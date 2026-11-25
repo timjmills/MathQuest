@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-24T17:34:15.046Z",
- "head": "8bb6c8dc1",
+ "generated": "2026-11-25T17:06:42.569Z",
+ "head": "014d94149",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -475,7 +475,7 @@
    "done": false,
    "usagePct": 71,
    "usageEstimated": false,
-   "rev": "8bb6c8dc1",
+   "rev": "014d94149",
    "skills": 742,
    "retired": 10,
    "presets": 130,
