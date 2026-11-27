@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-26T16:47:07.412Z",
- "head": "461955e70",
+ "generated": "2026-11-27T04:16:38.423Z",
+ "head": "373f104f2",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -472,10 +472,116 @@
   {
    "start": "2026-11-19",
    "end": "2026-11-26",
-   "done": false,
+   "done": true,
    "usagePct": 71,
    "usageEstimated": false,
-   "rev": "461955e70",
+   "rev": "373f104f2",
+   "skills": 742,
+   "retired": 10,
+   "presets": 130,
+   "core": 602,
+   "corePassed": 29,
+   "passed": 33,
+   "gates": 178,
+   "backtests": 821,
+   "ledger": 672,
+   "lessons": 57,
+   "lessonsPassed": 0,
+   "lessonsPending": 6,
+   "lessonsPassedSource": "master",
+   "wrm": {
+    "covered": 513,
+    "partial": 151,
+    "gap": 208,
+    "total": 872
+   },
+   "grades": [
+    {
+     "year": "Reception",
+     "grade": "PK",
+     "steps": 119,
+     "covered": 58,
+     "partial": 28,
+     "gap": 33
+    },
+    {
+     "year": "Year 1",
+     "grade": "K",
+     "steps": 116,
+     "covered": 72,
+     "partial": 24,
+     "gap": 20
+    },
+    {
+     "year": "Year 2",
+     "grade": "Grade 1",
+     "steps": 124,
+     "covered": 80,
+     "partial": 19,
+     "gap": 25
+    },
+    {
+     "year": "Year 3",
+     "grade": "Grade 2",
+     "steps": 134,
+     "covered": 78,
+     "partial": 24,
+     "gap": 32
+    },
+    {
+     "year": "Year 4",
+     "grade": "Grade 3",
+     "steps": 129,
+     "covered": 81,
+     "partial": 18,
+     "gap": 30
+    },
+    {
+     "year": "Year 5",
+     "grade": "Grade 4",
+     "steps": 136,
+     "covered": 81,
+     "partial": 23,
+     "gap": 32
+    },
+    {
+     "year": "Year 6",
+     "grade": "Grade 5",
+     "steps": 114,
+     "covered": 63,
+     "partial": 15,
+     "gap": 36
+    }
+   ],
+   "targets": {
+    "note": "Planned weekly pace, set by the lead and confirmed by the owner. The board shows the finish date at this pace beside the finish date at the pace actually reached. Owner confirmed 2026-11-21 for the weeks from 2026-11-26 (two-thirds of the budget on new skills and lessons).",
+    "corePassed": 12,
+    "lessonsPassed": 6,
+    "wrmGap": 8,
+    "wrmCovered": 10,
+    "todoChecks": 12,
+    "from": "2026-11-26"
+   },
+   "todoChecks": 24,
+   "liveRecorded": true,
+   "ledgerAdded": 153,
+   "added": {
+    "skills": 6,
+    "passed": 1,
+    "gates": 35,
+    "backtests": 219,
+    "lessons": 16,
+    "lessonsPassed": null,
+    "wrmCovered": 0
+   }
+  },
+  {
+   "start": "2026-11-26",
+   "end": "2026-12-03",
+   "done": false,
+   "usagePct": null,
+   "usageEstimated": null,
+   "rev": "373f104f2",
    "skills": 742,
    "retired": 10,
    "presets": 130,
@@ -564,14 +670,14 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 153,
+   "ledgerAdded": 0,
    "added": {
-    "skills": 6,
-    "passed": 1,
-    "gates": 35,
-    "backtests": 219,
-    "lessons": 16,
-    "lessonsPassed": null,
+    "skills": 0,
+    "passed": 0,
+    "gates": 0,
+    "backtests": 0,
+    "lessons": 0,
+    "lessonsPassed": 0,
     "wrmCovered": 0
    }
   }
@@ -1909,6 +2015,7 @@
     "kind": "check",
     "from": "STATUS.md"
    }
-  ]
+  ],
+  "2026-11-26": []
  }
 }
