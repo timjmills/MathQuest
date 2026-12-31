@@ -834,8 +834,9 @@ function mtSteps(q) {
         return [
             // (one line each beside the cell; the hint names the move and never gives its answer)
             Object.assign(step(mtNb(`Multiply: ${known[0]} × ${known[1]} = ${k}.`), [{ slot: 'inner', value: String(k) }]), { hint: 'Multiply the two you know.' }),
-            // (glued as "12 × what" and "= 48?": beside a cell at L the line may break before the =, never after a sign, WRAP-OP)
-            step(`Think: ${k}\u00a0×\u00a0what =\u00a0${m.P}?`),
+            // (in words, as its rule says it: "Think: 12 × what = 48?" broke after its sign beside a cell at L, and glued it no longer
+            // fitted there, WRAP-OP)
+            step(`Think: ${k} times what?`),
             step(`Write ${m.f[m.at]}.`, [{ slot: 'answer', value: String(m.f[m.at]) }]),
             step(mtNb(`Check: ${a} × ${b} × ${c} = ${m.P}.`)),
         ];
