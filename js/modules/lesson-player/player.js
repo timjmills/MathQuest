@@ -1229,7 +1229,7 @@ function renderCard(r) {
         st.className = 'mq-lp-stage mq-lp-stage-result';
         st.innerHTML = `<div class="mq-lp-result"><h2>You got ${y.score} of ${y.of} right.</h2>`
             + `<ol class="mq-lp-marks" aria-label="Your problems">${y.marks.map((m, i) => `<li class="mq-lp-mark" data-mark="${m === 'correct' ? 'ok' : 'none'}"><span>${i + 1}</span>${m === 'correct' ? BADGE_OK : ''}<em>${m === 'correct' ? 'Right' : 'Skipped'}</em></li>`).join('')}</ol>`
-            + '<p>Next, do the Exit ticket on your own.</p></div>';
+            + `${partBuilt('exit') ? '<p>Next, do the Exit ticket on your own.</p>' : ''}</div>`;
         setBar('Finished');
         return;
     }
