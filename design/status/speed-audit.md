@@ -1235,3 +1235,8 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Lost rounds: a fix of one host moved another (the quiz's 820 px fix put the side number on the worksheet's grid line). A geometry fix
   is measured on all three screen hosts before it goes back to a critic.
 - Speed-up: a merge that brings a new shared band (Quick review) is looked at on the lane's own pages at once: it showed the "+53" footer.
+
+### lf-builds chart lessons to 20-50, critic short r1 to r3 (2026-12-31)
+- Lost rounds: r1 failed the chart page, which the fix had not looked at: a page the packet prints is graded whether or not the change touched it. r2 failed on a chart printed twice in one packet: the rules read one page at a time.
+- Checks landed: PARTNER-RANGE, BAND-REASK (also across pages), BAND-SOLVE, BAND-FOOT, each proved on the state the critic failed.
+- Speed-up: two critics side by side took about 3 minutes a round; a rule about repeats is written for the whole packet from the start.
