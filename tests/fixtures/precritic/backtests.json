@@ -17118,6 +17118,26 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "sizes-q-opener-amodel",
+   "check": "ws-cell-checks OVERFLOW on the opener: an area model wider than the half-width Model cell runs over the Steps band and off the page",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes 2026-12-31 (PT-OPN-4: a visual wider than the half cell is one full-width worked row)",
+   "browser": true,
+   "fail": {
+    "commit": "d3de9c55e",
+    "state": "opener.js gave only a word-work Model the full width"
+   },
+   "pass": {
+    "commit": "d952eceae",
+    "state": "an area model takes the full width; its Guided row spills to page 2 when the page is full"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:area_model_3by2 --roles opener --size L --rules OVERFLOW 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }

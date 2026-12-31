@@ -3574,9 +3574,17 @@
    "items": 1,
    "reason": "a 4-part area model + its judgement is 117 mm at L, the body 210 mm: one a page (lead ruling A9, 2026-11-20)"
   },
+  "multiplication:area_model_4by1 reason-it M": {
+   "items": 1,
+   "reason": "A and B are two full worked models: a second item does not fit at M (lead ruling A9 4, 2026-12-31)"
+  },
   "multiplication:area_model_4by1 reason-it L": {
    "items": 1,
    "reason": "the A-over-B item is 149 mm, and 2 a page allows 113.5 mm: one a page (lead ruling A9d, 2026-11-21)"
+  },
+  "multiplication:area_model_2by2 reason-it M": {
+   "items": 1,
+   "reason": "A and B are two full worked models: a second item does not fit at M (lead ruling A9 4, 2026-12-31)"
   },
   "multiplication:area_model_2by2 reason-it L": {
    "items": 1,
@@ -3589,6 +3597,10 @@
   "multiplication:area_model_2by2 true-false L": {
    "items": 1,
    "reason": "4-part model under-layout; A9b (lead ruling A9c item 2, 2026-11-20)"
+  },
+  "multiplication:area_model_3by2 reason-it M": {
+   "items": 1,
+   "reason": "A and B are two full worked models: a second item does not fit at M (lead ruling A9 4, 2026-12-31)"
   },
   "multiplication:area_model_3by2 reason-it L": {
    "items": 1,

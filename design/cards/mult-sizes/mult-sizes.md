@@ -1,5 +1,5 @@
 <!-- spec-card
-{"card":"mult-sizes","kind":"family","template":"area-model","families":["multiplication"],"match":{"templates":["area-model","stack","long-multiplication"]},"config":"design/cards/mult-sizes/card.json","indexSha":"5eb60f823a61d7bfbe0dd3dace6970f20a184b09","bodySha":"bac15d947f37d325","format":2,"configSha":"1ce5e480bf52"}
+{"card":"mult-sizes","kind":"family","template":"area-model","families":["multiplication"],"match":{"templates":["area-model","stack","long-multiplication"]},"config":"design/cards/mult-sizes/card.json","indexSha":"5eb60f823a61d7bfbe0dd3dace6970f20a184b09","bodySha":"ba05e62e15b8efb7","format":2,"configSha":"4216e7f4718f"}
 {"cited":"AK-2 AX-4 AX-9 C1 CL-9 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 L1 L6 LR-4 LR-6 PG-12 PT-FRM-6 PT-GDP-1 PT-REV-3 RP-1 SL-1 SL-3a SP-20 TY-10a VA-10 WRM-rule-18","rules":"VA-1 12d322 SL-1 e3b064 12 3cbafa AK-1 a0cc12 P-1 5a3076 AK-2 d4709f TY-20 8964d2 21 53ed7d H13 36f579 L25 1b158f 26 bbd4cc SCC-01 8aa70b LS-8 59531d PG-12 8e75fd DN-1a 6ecf1e AX-4 2eb6c1 9 74e9a4 C1 a670d9 CL-9 accb97 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H4@RUBRIC 9ce1f3 H5@RUBRIC b3892d H6 e90105 7 3d3d38 8 44c23b 9 fd82d1 10 fbd802 11 bef034 12 2de4f7 L1 4f7d0c 6 6e19d8 PT-FRM-6 daac17 PT-GDP-1 a0e2cc PT-REV-3 d5e0d9 RP-1 d529bd SL-3a b8219f SP-20 cfb11a TY-10a 5e59f3 VA-10@WDS 9d9099 INK-1 0e2b59 P-LC-9 bc47bd PG-20 9c7999 SL-11 fc569a","entries":"D%3Atiles%3Dnull bcefeb D%3Atiles%3D11%40multiplication%3Amult_2by1_column%2Cmultiplication%3Amult_2by2_standard%2Cmultiplication%3Amult_3by1_column%2Cmultiplication%3Amult_3by2_standard%2Cmultiplication%3Amult_4by1_column%2Cmultiplication%3Amultiply bcefeb D%3Atiles%3D21 bcefeb D%3Atiles%3D31 bcefeb D%3Atiles%3D22 bcefeb D%3Atiles%3D23 bcefeb D%3Atiles%3D41 bcefeb D%3Atiles%3D32 bcefeb D%3AamEdges%3Dgiven bcefeb D%3AamEdges%3Dblank bcefeb D%3AamEdges%3Dmixed bcefeb D%3Anotation%3Dstacked bcefeb D%3Anotation%3Dacross%40multiplication%3Amultiply bcefeb D%3Anotation%3Dacross%40multiplication%3Amult_2by1_column%2Cmultiplication%3Amult_2by2_standard%2Cmultiplication%3Amult_3by1_column%2Cmultiplication%3Amult_3by2_standard%2Cmultiplication%3Amult_4by1_column bcefeb D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Alesson 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aopener 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Aword-problems 972948 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card bcefeb D%3Ahost%3Aonline-worksheet bcefeb D%3Ahost%3Aquiz bcefeb D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
 -->
 <!-- rulings
@@ -18,6 +18,8 @@
  {"id":"T-5.6","source":"§5.6","text":"Capacity (A9 1): Reason It at L - mult_2by2_standard and mult_3by2_standard take the UN..."},
  {"id":"T-5.7","source":"§5.7","text":"Capacity (A9 2): area_model_4by1 word-problems at L, 1 a page; the 4-part model stands ..."},
  {"id":"T-5.8","source":"§5.8","text":"Capacity (A9 3): area_model_4by1 true-false at L, 1 a page."},
+ {"id":"T-5.9","source":"§5.9","text":"Capacity (A9 4): area-model Reason It at M, 1 a page on area_model_4by1, area_model_2by..."},
+ {"id":"T-5.10","source":"§5.10","text":"The area-model Opener continues on page 2 (PT-OPN-10) when its Model takes the full wid..."},
  {"id":"T-9.1","source":"§9.1","text":"No card covered area_model_mult / area_model_mult_hard, and the stack card has no decis..."},
  {"id":"T-9.2","source":"§9.2","text":"area_model_3by2 on tiles 23: the item today reads '24 x 135' (2-digit first). Write the..."},
  {"id":"T-9.3","source":"§9.3","text":"mult_3by2_standard: multiply tiles 22 prints through the legacy column-mult format toda..."},
@@ -145,6 +147,8 @@ Each id's full text is in `design/cards/rule-index.json` (look it up by id) and 
 - **2026-11-20** — Capacity (A9 1): Reason It at L - mult_2by2_standard and mult_3by2_standard take the UNDER layout, 1 a page (the 2-digit multiplier grid and the response column are wider than an A/B panel); M keeps 2 a page. (`lead ruling A9, 2026-11-20`)
 - **2026-11-20** — Capacity (A9 2): area_model_4by1 word-problems at L, 1 a page; the 4-part model stands under its story, never past the cell; never a smaller font. (`lead ruling A9, 2026-11-20`)
 - **2026-11-20** — Capacity (A9 3): area_model_4by1 true-false at L, 1 a page. (`lead ruling A9, 2026-11-20`)
+- **2026-12-31** — Capacity (A9 4): area-model Reason It at M, 1 a page on area_model_4by1, area_model_2by2 and area_model_3by2 (A and B are two full worked models; a second item does not fit). Empty space allowed under the one item: up to 50 % of the body (measured 37-46 %), against the 30 % EB-PAGE / PAGEFILL cap, only while a second item cannot fit. No ink outside a cell or the page (rule 19). (`lead ruling, 2026-12-31`)
+- **2026-12-31** — The area-model Opener continues on page 2 (PT-OPN-10) when its Model takes the full width or its Guided row does not fit page 1. Empty space allowed at the foot of page 1: up to 50 % of the body, against the 30 % cap (SPILL-P1), only while the Guided row is taller than the space left. No ink outside a cell or the page (rule 19). (`lead ruling, 2026-12-31`)
 
 ## 6. Misconceptions
 
@@ -241,7 +245,7 @@ Each runs as `node tests/scripts/<script> …`.
 4. **G4-Y5.B5 is queue round 4, not the current round (FASTEST_PLAN rule 1). Build now?** Recommended: Lead decision; the lead requested it 2026-11-19. If built now, ship the five presets as one unit with their lessons.
 5. **MW4K / IXL research is from public pages only (no logins). Sign now?** Recommended: Yes: the size classes and responses agree across four sources; a logged-in pass can add item counts later without changing the card.
 
-Signed: (not yet signed)
+Signed: owner, 2026-12-31
 
 <!-- informational: not signed. Not hashed, not compared, never read by any check. -->
 ## 7b. What the repo offers today (informational, not signed)
@@ -271,19 +275,19 @@ Listed from the repo at generation. The decisions are signed in §7a; `--check-s
 
 - `role:independent` — the skill's own items (all 13) [offered, PROPOSED]
 - `role:more-practice` — the skill's own items (all 13) [offered, PROPOSED]
-- `role:opener` (also lesson-opener) — provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
+- `role:opener` (also lesson-opener) — provider stories: real 13/13 (all 13) [offered, PROPOSED]
 - `role:scripted-model` (also model) — provider workedSteps: real 13/13 (all 13) [offered, PROPOSED]
-- `role:guided` — provider workedSteps: real 13/13; provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
-- `role:error-analysis` (also check-it) — provider wrongAnswer: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply); provider misconceptions: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
-- `role:review` — earlier skills: data.js order (print-sheet.js earlierSkills); provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
-- `role:test` (also test-a, test-b) — provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
+- `role:guided` — provider workedSteps: real 13/13; provider stories: real 13/13 (all 13) [offered, PROPOSED]
+- `role:error-analysis` (also check-it) — provider wrongAnswer: real 13/13; provider misconceptions: real 13/13 (all 13) [offered, PROPOSED]
+- `role:review` — earlier skills: data.js order (print-sheet.js earlierSkills); provider stories: real 13/13 (all 13) [offered, PROPOSED]
+- `role:test` (also test-a, test-b) — provider stories: real 13/13 (all 13) [offered, PROPOSED]
 - `role:pre-skill-check` (also pre-skill) — earlier skills: data.js order (print-sheet.js earlierSkills) (all 13) [offered, PROPOSED]
-- `role:word-problems` — provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
-- `role:fact-rows` — provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [out of scope, PROPOSED]
+- `role:word-problems` — provider stories: real 13/13 (all 13) [offered, PROPOSED]
+- `role:fact-rows` — provider stories: real 13/13 (all 13) [out of scope, PROPOSED]
 - `role:fact-probe` — the skill's own items (all 13) [out of scope, PROPOSED]
-- `role:mixed-practice` (also mixed) — provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
-- `role:true-false` — provider wrongAnswer: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
-- `role:reason-it` (also reason) — provider workedSteps: real 13/13; provider wrongAnswer: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply); provider stories: real 7/13 (default on mult_2by1_column, mult_2by2_standard, mult_3by1_column, mult_3by2_standard, mult_4by1_column, multiply) (all 13) [offered, PROPOSED]
+- `role:mixed-practice` (also mixed) — provider stories: real 13/13 (all 13) [offered, PROPOSED]
+- `role:true-false` — provider wrongAnswer: real 13/13 (all 13) [offered, PROPOSED]
+- `role:reason-it` (also reason) — provider workedSteps: real 13/13; provider wrongAnswer: real 13/13; provider stories: real 13/13 (all 13) [offered, PROPOSED]
 - `role:stretch` — the skill's own items (all 13) [offered, PROPOSED]
 - `role:lesson` — lesson data: prereqs.js 6/13 (FALLBACK, warm-up from the earlier skills in data.js order, on area_model_2by1, area_model_3by1, area_model_mult, area_model_mult_hard, mult_2by1_column, mult_3by1_column, multiply) (all 13) [offered, PROPOSED]
 
