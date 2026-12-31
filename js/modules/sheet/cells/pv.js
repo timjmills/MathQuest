@@ -856,6 +856,13 @@ function pvRenderBody(p, ctx0) {
                             const on = !all && !!mk.digits && Number(mk.digits.value) === i;
                             return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true) : ch;   // (a comma stays with its digit)
                         });
+                        // (the missing 0: the digit a step names is not written - 46.5 beside 46.53 - so it is put on in grey, boxed)
+                        if (p.whole && !all && mk.digits && Number(mk.digits.value) >= di) {
+                            const at = Number(mk.digits.value), zero = '<span style="color:#949494">0</span>';
+                            if (!chars.includes('.')) chars.push('.');
+                            while (di < at) { chars.push(zero); di++; }
+                            chars.push(boxed(zero, col(mk.digits.ink), true));
+                        }
                         // (a page that deals decimals: the count stands over a bracket on the whole part alone - "2 digits" over the 75
                         // of 75.8 - since a point's digits are not counted; critic r6 D3)
                         const up = mk.digits ? 1.6 : 0.3;
@@ -870,7 +877,7 @@ function pvRenderBody(p, ctx0) {
                             + `<span${win ? ' data-pv-mark="win"' : ''} style="line-height:1.1;padding:0 0.5mm 0.3mm;border-bottom:2pt solid ${win ? col(mk.win.ink) : 'transparent'};">${body}</span></span>`;
                     };
                     return `<div class="pv-cell" style="text-align:center;"><div class="ws-eq pv-compare" style="font-weight:700;display:inline-flex;gap:${gapMm}mm;align-items:flex-end;${p.whole && mk.count && !p._noCount ? 'padding:0 3mm;' : ''}">`   // (the count over a short whole part is wider than it)
-                        + `${side(p.a, 'a')}<span style="padding-bottom:${p._noCount ? 0 : 1.4}mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
+                        + `${side(p.a, 'a')}<span style="display:inline-flex;padding-bottom:${p._noCount ? 0 : 1.4}mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
                 }
                 // (`data-ws-stretchmid`, lead 2026-11-13: the one line is centred down a row that stretches it by 30 % or more -
                 // css/sheet-kit.css, ws-print-lint L-TOPSTART - the white split above and below it, never all under it)

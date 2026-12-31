@@ -808,12 +808,12 @@ const compareDec = (missing, most) => Object.assign({}, COMPARE_WHOLE, {
     // (one routine that decides every pair of the page - 576 and 595, 16.5 and 30.4, 75.8 and 75.03 - critic r5 D2)
     steps: ['Count the whole-part digits: more is bigger.', 'Same count: find the first different digit from the left.', ...(missing ? ['No digit there? It is 0.'] : []), 'Bigger digit, bigger number. All the same? Write =.'],
     remember: missing ? 'Whole parts first. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
-    lessonRule: missing ? 'No digit there? It is 0. So 4.5 = 4.50.' : 'Whole parts first. Then the first different digit.',
-    lessonSteps: ['Count the whole-part digits.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
+    lessonRule: missing ? 'No digit there? It is 0. So 4.5\u00a0=\u00a04.50.' : 'Whole parts first. Then the first different digit.',
+    lessonSteps: ['Count the whole-part digits.', 'Find the first different digit.', 'Write <\u00a0or\u00a0>. All the same? Write\u00a0=.'],
 });
 
 /** A step's own Guided hint: where to look, never the sign (PT 2.3 "holds none of its answer"; critic r5 D3). */
-const look = (st, place, da, db) => Object.assign(st, { hint: `Look at the ${place} digits: ${da} and ${db}.` });
+const look = (st, place, da, db) => Object.assign(st, { hint: `Look at the ${place} digits: ${da}\u00a0and\u00a0${db}.` });
 
 /** The worked steps of one compare item (whole or decimal), each with the marks it draws. */
 function compareSteps(q) {
@@ -836,7 +836,7 @@ function compareSteps(q) {
         }
         const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
         return [first,
-            look(step(`The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []), dd.place, dd.da, dd.db),
+            look(step(`${both ? '' : 'Put a 0 there. '}The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, [{ slot: 'digits', value: String(wDigits + dd.i) }]), dd.place, dd.da, dd.db),
             step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: Number(p.a) > Number(p.b) ? 'a' : 'b' }, answer])];
     }
     const d = isDecimalItem(p) ? compareDecision(String(p.a).split('.')[0], String(p.b).split('.')[0]) : compareDecision(p.a, p.b);
@@ -847,7 +847,7 @@ function compareSteps(q) {
     const count = { slot: 'count', value: `${d.la},${d.lb}` };
     const answer = { slot: 'answer', value: String(q.ans) };
     if (d.kind === 'length') {
-        return [Object.assign(step(`${A} has ${digitsOf(d.la)}. ${B} has ${digitsOf(d.lb, true)}.`, [count]), { hint: `Count the ${w}digits: ${d.la} and ${d.lb}.` }),
+        return [Object.assign(step(`${A} has ${digitsOf(d.la)}. ${B} has ${digitsOf(d.lb, true)}.`, [count]), { hint: `Count the ${w}digits: ${d.la}\u00a0and\u00a0${d.lb}.` }),
             step(`More ${w}digits is bigger: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
             step(`Write ${rel(A, q.ans, B)}.`, [answer])];
     }

@@ -4789,6 +4789,8 @@ async function buildRoleSheet(n, metaOf) {
             if (n.role === 'scripted-model' && pass < 3 && !out.length && g.q && g.q.pv && g.q.pv.decimals && (!(Number(g.q.pv.dp) > 0) || String(g.q.pv.a).split('.')[0] !== String(g.q.pv.b).split('.')[0])) return false;   // (same whole part: all three steps happen)
             // (and the first problem dealt to a Guided or Opener page, which its Model is chosen from)
             if (/^(guided|opener)$/.test(n.role) && pass < 3 && !out.length && g.q && g.q.pv && g.q.pv.decimals && g.q.noModel) return false;
+            // (a page that teaches "No digit there? It is 0." models a pair that needs it: 46.5 and 46.53)
+            if (/^(guided|opener|scripted-model)$/.test(n.role) && pass < 2 && !out.length && g.q && g.q.pv && g.q.pv.missing && !g.q.pv.pad) return false;
             if (needsShow && (pass < 3 || strictShow) && !it.canShow()) return false;
             const rk = noRepeat ? repeatKeys(g.q) : null;
             const xk = noRepeat ? exactKeys(g.q) : null;

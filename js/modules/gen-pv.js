@@ -1037,6 +1037,14 @@ function compareDecimalPair(cap, dp, o, ord, close, mixedLen) {
             const short = dp === 1 ? String(w) : `${w}.${fracDigits(dp - 1)}`;
             return [short, dp === 1 ? `${w}.0` : `${short}0`];
         }
+        if (mixedLen && ord === 3) {
+            // the pair only the missing 0 decides: 46.5 and 46.53, 46 and 46.3 (critic r7 D5)
+            const n1 = dp === 1 ? 0 : randInt(1, dp - 1);
+            const f1 = n1 ? fracDigits(n1) : '';
+            const b = `${w}.${f1}${fracDigits(dp - n1)}`;
+            if (val(b) > hi) continue;
+            return [n1 ? `${w}.${f1}` : String(w), b];
+        }
         if (mixedLen && ord !== 4) {
             // fewer places, the bigger number: 4.6 against 4.56 (w2 the same whole part when close)
             // (one place against a whole number: 4 and 3.7 - the next whole number is the close one)
@@ -1076,15 +1084,16 @@ function genCompare(q, skill, o0) {
     const levelMix = nLevels > 1 ? { of: nLevels, key: `${o.band}|${dp}`, axes: [o0.band, o0.dp].map((l) => (Array.isArray(l) ? l.length : 1)) } : null;
     // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
     const decPage = { decimals: true, missing: o0.lengths !== 'equal', most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
+    const shift = nLevels > 1 ? 1 + Math.max(0, [].concat(o0.band).indexOf(o.band)) + Math.max(0, [].concat(o0.dp || 0).filter((d) => d > 0).indexOf(dp)) : 0;
     if (dp > 0) {
-        genCompareDecimal(q, skill, o, dp, lvAt, nLevels > 1 ? 1 + Math.max(0, [].concat(o0.band).indexOf(o.band)) + Math.max(0, [].concat(o0.dp).indexOf(dp)) : 0);
+        genCompareDecimal(q, skill, o, dp, lvAt, shift);
         Object.assign(q.pv, decPage);
         if (q.cell && q.cell.payload) q.cell.payload.whole = true;   // (the digit counts are of the whole part)
         if (String(q.pv.a).split('.')[0] !== String(q.pv.b).split('.')[0]) q.noModel = true;   // (the Model shows every step: same whole part)
         if (levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
         return;
     }
-    if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][((lvAt % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
+    if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][(((lvAt + shift) % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
     const atAll = _at;
     _at = lvAt;
     try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
@@ -1114,6 +1123,7 @@ function genCompareDecimal(q, skill, o, dp, lvAt, shift = 0) {
     const mixedLen = o.lengths === 'mixed' || (o.lengths === 'some' && [0, 1, 1, 0, 0, 1][loc] === 1);
     let [a, b] = compareDecimalPair(cap, dp, o, ord, close, mixedLen);
     const na = Number(a), nb = Number(b);
+    const pad = mixedLen && ord === 3;
     if (na !== nb && (na > nb) !== (planSign(P, _at) === 1)) [a, b] = [b, a];
     const A = fmtDec(a), B = fmtDec(b);
     q.text = `Compare: ${A} ___ ${B}`;
@@ -1129,7 +1139,7 @@ function genCompareDecimal(q, skill, o, dp, lvAt, shift = 0) {
         + `<div style="font-size:2rem;font-weight:700;">${B}</div></div>`;
     if (Number(a) === Number(b)) q.noModel = true;
     const wa = String(a).split('.')[0], wb = String(b).split('.')[0];
-    q.pv = { kind: 'compare', a, b, dp, closeness: wa === wb ? 'close' : 'far', lengths: (String(a).split('.')[1] || '').length === (String(b).split('.')[1] || '').length ? 'equal' : 'mixed' };
+    q.pv = { kind: 'compare', a, b, dp, closeness: wa === wb ? 'close' : 'far', lengths: (String(a).split('.')[1] || '').length === (String(b).split('.')[1] || '').length ? 'equal' : 'mixed', ...(pad ? { pad: true } : {}) };
     setCell(q, { kind: 'compare', a, b, keyValue: q.ans, inPlace: true });
 }
 

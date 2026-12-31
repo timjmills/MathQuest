@@ -1206,11 +1206,12 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
     // A framed hint's gap ("The short hand has passed ___.") is a short grey rule, never
     // underscore characters (SL-6).
     const hintHtml = gluePlaces(esc(hintLine).replace(/_{3}/g, '<span class="mq-hintgap" aria-label="gap"></span>'), it);
-    const withHint = (html) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace">${hintHtml}</div></div>`;
+    // (three across, a compare hint keeps two lines' room, so the row's circles stand level; critic r7 D4)
+    const withHint = (html, o) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o && o.cols >= 3 ? ' style="min-height:2.5em"' : ''}>${hintHtml}</div></div>`;
     return (c, o) => {
         if (c.state !== 'blank') {
             const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
-            if (hintLine) return withHint(cue(html));
+            if (hintLine) return withHint(cue(html), o);
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'model') {
@@ -1229,7 +1230,7 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
             } catch (e) { part = null; }
             if (part) return traceCarries(part, it, 1);
         }
-        if (hintLine) return withHint(cue(it.render(c, o)));
+        if (hintLine) return withHint(cue(it.render(c, o)), o);
         return cue(it.render(c, o));
     };
 }
