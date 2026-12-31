@@ -18993,7 +18993,7 @@
     "commit": "443a085f6",
     "state": "the footer falls back on the pools dealt"
    },
-   "command": "node tests/scripts/ws-psc-review.mjs --skills multiplication:area_model_4by1 --sizes M --only PSC-FOOT-SKILLS",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-FOOT-SKILLS",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"

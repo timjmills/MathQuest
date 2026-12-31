@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T05:55:21.545Z",
- "head": "ca4e0880a",
+ "generated": "2026-12-31T06:52:12.478Z",
+ "head": "966a087cf",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -564,7 +564,7 @@
    },
    "todoChecks": 24,
    "liveRecorded": true,
-   "ledgerAdded": 197,
+   "ledgerAdded": 220,
    "added": {
     "skills": 6,
     "passed": 1,
@@ -972,23 +972,23 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "ca4e0880a",
-   "skills": 742,
+   "rev": "966a087cf",
+   "skills": 747,
    "retired": 10,
-   "presets": 130,
+   "presets": 135,
    "core": 602,
    "corePassed": 29,
-   "passed": 33,
+   "passed": 39,
    "gates": 180,
-   "backtests": 904,
-   "ledger": 754,
-   "lessons": 57,
+   "backtests": 961,
+   "ledger": 811,
+   "lessons": 63,
    "lessonsPassed": 0,
    "lessonsPending": 6,
    "lessonsPassedSource": "master",
    "wrm": {
-    "covered": 513,
-    "partial": 151,
+    "covered": 514,
+    "partial": 150,
     "gap": 208,
     "total": 872
    },
@@ -1037,8 +1037,8 @@
      "year": "Year 5",
      "grade": "Grade 4",
      "steps": 136,
-     "covered": 81,
-     "partial": 23,
+     "covered": 82,
+     "partial": 22,
      "gap": 32
     },
     {
@@ -1061,15 +1061,15 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 31,
+   "ledgerAdded": 65,
    "added": {
-    "skills": 0,
-    "passed": 0,
+    "skills": 5,
+    "passed": 6,
     "gates": 2,
-    "backtests": 83,
-    "lessons": 0,
+    "backtests": 140,
+    "lessons": 6,
     "lessonsPassed": 0,
-    "wrmCovered": 0
+    "wrmCovered": 1
    }
   }
  ],
@@ -1118,8 +1118,8 @@
    "year": "Year 5",
    "grade": "Grade 4",
    "steps": 136,
-   "covered": 81,
-   "partial": 23,
+   "covered": 82,
+   "partial": 22,
    "gap": 32
   },
   {
