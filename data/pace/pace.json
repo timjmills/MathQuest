@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T02:17:09.595Z",
- "head": "118acafce",
+ "generated": "2026-12-31T03:20:40.548Z",
+ "head": "3286be3bf",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -564,7 +564,7 @@
    },
    "todoChecks": 24,
    "liveRecorded": true,
-   "ledgerAdded": 153,
+   "ledgerAdded": 154,
    "added": {
     "skills": 6,
     "passed": 1,
@@ -972,7 +972,7 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "118acafce",
+   "rev": "3286be3bf",
    "skills": 742,
    "retired": 10,
    "presets": 130,
@@ -980,8 +980,8 @@
    "corePassed": 29,
    "passed": 33,
    "gates": 178,
-   "backtests": 821,
-   "ledger": 672,
+   "backtests": 823,
+   "ledger": 674,
    "lessons": 57,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1061,12 +1061,12 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 0,
+   "ledgerAdded": 1,
    "added": {
     "skills": 0,
     "passed": 0,
     "gates": 0,
-    "backtests": 0,
+    "backtests": 2,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
@@ -2411,6 +2411,14 @@
   "2026-12-03": [],
   "2026-12-10": [],
   "2026-12-17": [],
-  "2026-12-24": []
+  "2026-12-24": [
+   {
+    "date": "2026-12-31",
+    "title": "Deploy lf-engine nosteps (bug fix, no critic)",
+    "detail": "404 of 843 White Rose lessons printed an EMPTY \"Steps:\" panel beside Guided Practice. A lesson with no worked steps now draws no Steps band; the Guided cells take the page's width (often one more guided problem fits). Row growth counts from the drawn height (EB-STRETCH).",
+    "kind": "fix",
+    "from": "STATUS.md"
+   }
+  ]
  }
 }
