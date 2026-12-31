@@ -1,0 +1,57 @@
+{
+ "about": "measured on master f2601c894: the same rotated figure, options A-D in another order",
+ "lessons": [
+  {
+   "id": "Y4.B14.S4",
+   "step": "Y4.B14.S4",
+   "block": "Y4.B14",
+   "title": "Translate on a grid",
+   "skill": "coordinates:geo_translate",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "legacy",
+    "text": "Which figure shows this shape rotated 90° clockwise around the origin? Original Shape original A. B. C. D. Answer:",
+    "art": [
+     "16sgfj2",
+     "1ah1ipm",
+     "1gafoym",
+     "1n27owu",
+     "1wb1wq2",
+     "736qk9",
+     "mvtx3y"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B14.S5",
+   "step": "Y4.B14.S5",
+   "block": "Y4.B14",
+   "title": "Describe translation on a grid",
+   "skill": "coordinates:geo_translate",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "legacy",
+    "text": "Which figure shows this shape rotated 90° clockwise around the origin? Original Shape original A. B. C. D. Answer:",
+    "art": [
+     "16sgfj2",
+     "1ah1ipm",
+     "1gafoym",
+     "1n27owu",
+     "1wb1wq2",
+     "736qk9",
+     "mvtx3y"
+    ]
+   }
+  }
+ ]
+}
