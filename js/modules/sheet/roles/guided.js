@@ -1184,6 +1184,14 @@ function withCue(html, it, stage) {
  *              the blanks traced reads as a half-worked item (critic round 2).
  *   'blank'    every later row: structural supports only
  */
+/** The worked marks a one-line Model draws (compare: the deciding digits boxed, the bigger number underlined); {} for every other. */
+export function modelPayloadOf(it, o, count = false) {
+    const t = it && it.footprint && it.footprint.inkHMm ? stepTemplateOf(it) : null;
+    // (the two boxes take 5 mm more: in a narrow cell the gaps beside the circle give it, so the numbers keep clear of the rules)
+    const over = Number(it.footprint && it.footprint.inkWMm) + 8 - (186 / Math.max(1, Number(o && o.cols) || 1) - 7);
+    const gap = !count && over > 0 ? { gapMm: Math.max(1.5, Math.round((4 - over / 2) * 10) / 10) } : {};
+    return t && t.modelPayload ? { payload: Object.assign({}, o && o.payload, gap, t.modelPayload(it.q.cell.payload || {}, providerWorkedSteps(it, 6), count)) } : {};
+}
 function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } = {}) {
     // (`side`: a two-cell Model, its working beside the drawing - sideLinesOf, GUIDED-MODEL-SPAN)
     const work = stage === 'model' && lines ? workHtml(side ? sideLinesOf(it) : workLinesOf(it), it) : '';
@@ -1206,7 +1214,7 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'model') {
-            const html = it.render(c, Object.assign({}, o, { shown: ans, ink: 'trace' }));
+            const html = it.render(c, Object.assign({}, o, { shown: ans, ink: 'trace' }, modelPayloadOf(it, o)));
             return cue(it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'partial' && it.template === 'stack') {

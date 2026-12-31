@@ -796,47 +796,50 @@ const COMPARE_WHOLE = {
     instructionKey: 'compare',
     steps: ['Count the digits: more digits is bigger.', 'Same count: find the first different digit from the left.', 'The bigger digit is the bigger number.'],
     say: '__ is __ __.',
+    sayBank: 'less than · greater than · equal to',   // (the Opener's blank frame carries its relation words; critic r5 D6)
     sayValues: (q) => { const p = pvOf(q); return p.a !== undefined ? [p.a, q.ans === '>' ? 'greater than' : q.ans === '<' ? 'less than' : 'equal to', p.b] : null; },
 };
 // A page that deals decimals (alone or mixed with whole numbers): "more digits is bigger" is false after the point, so its
 // Steps, and the lesson's step list, Remember line and Rule (roles/lesson.js fitLessonData), start from the whole parts.
 // `missing`: the page deals different numbers of decimal places (12 and 12.0, 76.6 and 76.60), so it teaches "No digit there?
 // It is 0."; a page whose places match never prints that line. `most`: the most decimal places ticked, for the Remember line.
-// `wholes`: whole numbers of different lengths are on it too, so step 1 says how to compare those (716 and 79).
-const compareDec = (missing, most, wholes) => Object.assign({}, COMPARE_WHOLE, {
+const compareDec = (missing, most) => Object.assign({}, COMPARE_WHOLE, {
     sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
-    steps: [wholes ? 'The bigger whole part wins. Count its digits first.' : 'Compare the whole parts. The bigger whole part wins.', 'Same whole part: find the first different digit after the point.', missing ? 'No digit there? It is 0. The bigger digit is the bigger number.' : 'The bigger digit is the bigger number.'],
+    // (one routine that decides every pair of the page - 576 and 595, 16.5 and 30.4, 75.8 and 75.03 - critic r5 D2)
+    steps: ['Count the whole-part digits: more is bigger.', 'Same count: find the first different digit from the left.', missing ? 'No digit there? It is 0. Bigger digit, bigger number.' : 'Bigger digit, bigger number. All the same? Write =.'],
     remember: missing ? 'Whole parts first. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
     lessonRule: missing ? 'No digit there? It is 0. So 4.5 = 4.50.' : 'Whole parts first. Then the first different digit.',
     lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
 });
 
+/** A step's own Guided hint: where to look, never the sign (PT 2.3 "holds none of its answer"; critic r5 D3). */
+const look = (st, place, da, db) => Object.assign(st, { hint: `Look at the ${place} digits: ${da} and ${db}.` });
+
 /** The worked steps of one compare item (whole or decimal), each with the marks it draws. */
 function compareSteps(q) {
     const p = pvOf(q);
     if (p.a === undefined) return [];
-    if (isDecimalItem(p)) {
+    // (a page that deals decimals counts the WHOLE-PART digits, whole numbers and decimals alike: "more digits" is false after the point)
+    const w = p.decimals ? 'whole ' : '';
+    const digitsOf = (n, bare) => `${COUNT_WORD[n] || n}${bare ? '' : ` ${w}digit${n === 1 ? '' : 's'}`}`;
+    if (isDecimalItem(p) && decimalDecision(p.a, p.b).kind !== 'whole') {
         const dd = decimalDecision(p.a, p.b);
         const A = f(p.a), B = f(p.b);
         const rel = (x, s2, y) => `${x}\u00a0${s2}\u00a0${y}`;
         const answer = { slot: 'answer', value: String(q.ans) };
-        const win = Number(p.a) > Number(p.b) ? 'a' : 'b';
-        if (dd.kind === 'whole') {
-            return [step(`The whole parts differ: ${rel(fmt(dd.wa), dd.wa > dd.wb ? '>' : '<', fmt(dd.wb))}.`, [{ slot: 'win', value: win }]),
-                step(`Write ${rel(A, q.ans, B)}.`, [answer])];
-        }
+        const wDigits = String(dd.wa).length;
+        const first = step(`Both have ${digitsOf(wDigits)}.`, [{ slot: 'count', value: `${wDigits},${wDigits}` }]);
         if (dd.kind === 'equal') {
-            return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
-                step(`Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
+            return [first,
+                step(dd.fa === dd.fb ? `Every digit is the same: ${A} and ${B}.` : `Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
                 step(`Write ${rel(A, '=', B)}.`, [answer])];
         }
-        const wDigits = String(dd.wa).length;
         const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
-        return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
-            step(`The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []),
-            step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: win }, answer])];
+        return [first,
+            look(step(`The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []), dd.place, dd.da, dd.db),
+            step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: Number(p.a) > Number(p.b) ? 'a' : 'b' }, answer])];
     }
-    const d = compareDecision(p.a, p.b);
+    const d = isDecimalItem(p) ? compareDecision(String(p.a).split('.')[0], String(p.b).split('.')[0]) : compareDecision(p.a, p.b);
     const A = f(p.a), B = f(p.b);
     // (critic compare r3 N9, the wrap class a second time: EVERY relation a step writes is one unbreakable unit - "Write
     // 501,765 > / 179,619." broke at band 999,999; ws-pv-compare-pages WRAP-SIGN runs the wide bands too)
@@ -844,20 +847,20 @@ function compareSteps(q) {
     const count = { slot: 'count', value: `${d.la},${d.lb}` };
     const answer = { slot: 'answer', value: String(q.ans) };
     if (d.kind === 'length') {
-        return [step(`${A} has ${COUNT_WORD[d.la] || d.la} digits. ${B} has ${COUNT_WORD[d.lb] || d.lb}.`, [count]),
-            step(`${p.decimals ? 'Bigger whole part' : 'More digits is bigger'}: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
+        return [Object.assign(step(`${A} has ${digitsOf(d.la)}. ${B} has ${digitsOf(d.lb, true)}.`, [count]), { hint: `Count the ${w}digits: ${d.la} and ${d.lb}.` }),
+            step(`More ${w}digits is bigger: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
             step(`Write ${rel(A, q.ans, B)}.`, [answer])];
     }
     if (d.kind === 'equal') {
-        return [step(`Both have ${COUNT_WORD[d.la] || d.la} digits.`, [count]),
+        return [step(`Both have ${digitsOf(d.la)}.`, [count]),
             // (critic r2 N7: the step names the digits it judges, so the Guided cue - hintOf, the first step that names a number
             // - is this step, the one that decides "=", never "Both have three digits.")
             step(`Every digit is the same: ${A} and ${B}.`, [{ slot: 'digits', value: 'all' }]),
             step(`Write ${rel(A, '=', B)}.`, [answer])];
     }
-    return [step(`Both have ${COUNT_WORD[d.la] || d.la} digits.`, [count]),
+    return [step(`Both have ${digitsOf(d.la)}.`, [count]),
         // (critic r2: "7 >" / "5." broke over two lines - the sign is held to its digits with no-break spaces; ws-pv-compare-pages WRAP-SIGN)
-        step(`The ${d.place} digits differ: ${d.da}\u00a0${d.da > d.db ? '>' : '<'}\u00a0${d.db}.`, [{ slot: 'digits', value: String(d.i) }]),
+        look(step(`The ${d.place} digits differ: ${d.da}\u00a0${d.da > d.db ? '>' : '<'}\u00a0${d.db}.`, [{ slot: 'digits', value: String(d.i) }]), d.place, d.da, d.db),
         step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: d.da > d.db ? 'a' : 'b' }, answer])];
 }
 
@@ -865,7 +868,7 @@ registerSkill('placevalue:compare', {
     // (compare r4, critic r2 N1: an item M6 gets right - "=", a pair the ones place decides - names no error on purpose; a True
     // or False? False slot skips it, as Error analysis does, instead of printing it True: 12-33 % false, PT-TOF-1 asks 40-60 %)
     falseNeedsWrong: true,
-    strings: stringsBy((q) => (pvOf(q).decimals ? compareDec(!!pvOf(q).missing, Number(pvOf(q).most) || 2, !!pvOf(q).wholes) : null), COMPARE_WHOLE),
+    strings: stringsBy((q) => (pvOf(q).decimals ? compareDec(!!pvOf(q).missing, Number(pvOf(q).most) || 2) : null), COMPARE_WHOLE),
     misconceptions: ['M-C1', 'M-C2', 'M-C3', 'M-D1', 'M-D2'],
     // HINT-NO-BLANK r3 (critic r2 R2-7): the printed steps write the sign; the screen teaches the order of the checks on the
     // item's two numbers, and the Say line keeps the relation as its one gap
@@ -888,12 +891,7 @@ registerSkill('placevalue:compare', {
             say: `${A} is ___ ${B}.`,
         };
     },
-    // (a whole-number item of a page that also deals decimals: its first step is the page's own - compare the whole parts - never a
-    // count of the digits, which is no rule for decimals)
-    workedSteps: (q) => {
-        const steps = compareSteps(q);
-        return pvOf(q).decimals && !isDecimalItem(pvOf(q)) && steps.length ? [step('Compare the whole parts.', []), ...steps.slice(1)] : steps;
-    },
+    workedSteps: compareSteps,
     wrongAnswer: (q) => {
         const p = pvOf(q);
         if (p.a === undefined) return null;

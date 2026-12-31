@@ -19,8 +19,9 @@
 // ZERO-RULE     a page prints "No digit there? It is 0." when, and only when, it can deal pairs with different numbers of places
 //               (critic r2 N1: a lesson asked 76.6 ( ) 76.60 and never taught it; N3: the step on a page with no such pair).
 // PANEL-FITS    on Reason It no number crosses its panel's border (172,928.38 ( ) 789,428.12 at L; critic r4 D1).
-// STEP-MODEL    a page whose Steps say "after the point" models a decimal pair with the same whole part (Guided, Opener; r4 D3).
-// STEP-COVERS   its Steps also say how a pair with different whole parts is decided: "bigger whole part wins" (r4 D2).
+// STEP-MODEL    a page that deals decimals models a decimal pair with the same whole part (Guided, Opener; r4 D3).
+// STEP-COVERS   its Steps decide every pair, 576 and 595 too: the first different digit from the left (r4 D2, r5 D2).
+// MODEL-MARKS   the Guided and Opener Model draws its working, and the first try's hint never shows the sign (r5 D3, D4).
 // MODEL-FULL    a Scripted Model of states that leave room for a second example prints it: never 60 % white (r4 D4).
 // BODY-FITS     no band or grid of a page reaches its foot (a second worked example of 7-digit numbers ran over it).
 // FOOT-CLEAR    nothing at the foot of a page overlaps: a three-line teacher line pushed the page number onto the copyright (N2).
@@ -70,7 +71,9 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         await sheet.setContent(r.html, { waitUntil: 'load', timeout: 60000 });
         const got = await sheet.evaluate(async () => {
             await document.fonts.ready;
-            const pairs = [...document.querySelectorAll('.pv-compare')].map((el) => (el.innerText.replace(/\d+ digits?/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2));
+            // (the two numbers as written: the count over a number is not one, and a boxed digit is part of its number)
+            const nums = (el) => [el.firstElementChild, el.lastElementChild].map((x) => { const k = x.cloneNode(true); k.querySelectorAll('[data-pv-mark="count"]').forEach((c) => c.remove()); return k.textContent.trim(); }).filter((t) => /^\d[\d,]*(\.\d+)?$/.test(t));
+            const pairs = [...document.querySelectorAll('.pv-compare')].map((el) => nums(el));
             const pages = [...document.querySelectorAll('.ws-page')];
             const out = [];
             for (const p of pages) {
@@ -105,7 +108,11 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             document.querySelectorAll('.mq-abbox').forEach((b) => { const r = box(b); b.querySelectorAll('.pv-compare > *').forEach((k) => { const q = box(k); if (q.left < r.left + 1 * mm || q.right > r.right - 1 * mm) panel.push(k.innerText.trim()); }); });
             const blocks = [...document.querySelectorAll('.ws-page .ws-grid')], lastG = blocks[blocks.length - 1], foot0 = document.querySelector('.ws-foot') || document.querySelector('footer');
             const white = lastG && foot0 ? (box(foot0).top - box(lastG).bottom) / box(document.querySelector('.ws-page')).height : 0;
-            const model = ((document.querySelector('.pv-compare') || { innerText: '' }).innerText.replace(/\d+ digits?/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2);
+            const model = document.querySelector('.pv-compare') ? nums(document.querySelector('.pv-compare')) : [];
+            const off = [];
+            document.querySelectorAll('.mq-abbox').forEach((b) => { const r = box(b), l = b.querySelector('.pv-compare'); if (!l) return; const L = box(l.firstElementChild).left - r.left, R = r.right - box(l.lastElementChild).right; if (Math.abs(L - R) > 0.2 * r.width) off.push(l.innerText.replace(/\s+/g, ' ')); });
+            const marked = !!document.querySelector('.pv-compare') && !!document.querySelector('.pv-compare').querySelector('[data-pv-box], [data-pv-mark="win"]');
+            const hint = [...document.querySelectorAll('.mq-hintline')].map((h) => h.innerText).join(' ');
             const foot = [];
             document.querySelectorAll('.ws-page').forEach((p) => {
                 const f = p.querySelector('.ws-foot') || p.querySelector('footer'); if (!f) { foot.push('no foot found'); return; }
@@ -113,15 +120,21 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) rs.push([q, n]); }
                 for (const [a, x] of rs) for (const [b, y] of rs) if (x !== y && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 3 && b.top < a.bottom - 3) foot.push(`"${x.textContent.trim().slice(0, 24)}" on "${y.textContent.trim().slice(0, 24)}"`);
             });
-            const plain = [...document.querySelectorAll('.pv-compare')].filter((el) => !el.querySelector('[data-pv-box]')).map((el) => (el.innerText.replace(/\d+ digits?/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2));   // (a worked model's boxed digit splits its number)
+            const plain = [...document.querySelectorAll('.pv-compare')].filter((el) => !el.querySelector('[data-pv-box]')).map((el) => nums(el));   // (a worked model's boxed digit splits its number)
             const low = [...document.querySelectorAll('.ws-page')].filter((p) => { const f = p.querySelector('.ws-foot') || p.querySelector('footer'), b = p.querySelector('.ws-body'); if (!f || !b) return true; return [...b.querySelectorAll('.ws-grid, .ws-say, .ws-band, .ws-cell')].some((x) => box(x).bottom > box(f).top + 1); }).length;
-            return { low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            return { off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
+        const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
         if (on('PANEL-FITS') && got.panel.length) bad.push(`PANEL-FITS ${at}: ${got.panel[0]} crosses its panel`);
-        if (/^(guided|opener)$/.test(role) && /after the point/.test(got.text)) {
+        if (on('MODEL-MARKS') && /^(guided|opener)$/.test(role)) {
+            if (!got.marked) bad.push(`MODEL-MARKS ${at}: the Model shows its sign and no working`);
+            if (/[<>=]|bigger/i.test(got.hint)) bad.push(`MODEL-MARKS ${at}: the hint gives the sign away: ${got.hint}`);
+        }
+        if (on('PANEL-FITS') && got.off.length) bad.push(`PANEL-FITS ${at}: ${got.off[0]} stands to one side of its panel`);
+        if (/^(guided|opener)$/.test(role) && dec) {
             if (on('STEP-MODEL') && !(got.model.length === 2 && got.model.some((x) => x.includes('.')) && got.model[0].split('.')[0] === got.model[1].split('.')[0])) bad.push(`STEP-MODEL ${at}: the Model is ${got.model.join(' and ')}`);
-            if (on('STEP-COVERS') && !/bigger whole part wins/i.test(got.text)) bad.push(`STEP-COVERS ${at}: no step for different whole parts`);
+            if (on('STEP-COVERS') && !/first different digit from the left/i.test(got.text)) bad.push(`STEP-COVERS ${at}: no step for different whole parts`);
         }
         if (on('MODEL-FULL') && role === 'scripted-model' && got.pairs.length > 3 && new Set(got.pairs.map((p) => p.join('|'))).size < 2) bad.push(`MODEL-FULL ${at}: both examples are ${got.model.join(' and ')}`);
         if (on('MODEL-FULL') && role === 'scripted-model' && got.white > 0.5) bad.push(`MODEL-FULL ${at}: ${(got.white * 100).toFixed(0)} % of the page is white`);
@@ -136,7 +149,6 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         if (on('TWO-COLS') && got.oneCol.length) bad.push(`TWO-COLS ${at}: ${got.oneCol[0]}`);
         if (on('SIGN-ROOM') && (got.tight.length || got.shapes > 1)) bad.push(`SIGN-ROOM ${at}: ${got.tight[0] || 'two layouts on one page'}`);
         if (on('INK-IN-PAGE') && got.out.length) bad.push(`INK-IN-PAGE ${at}: ${got.out.slice(0, 3).map((x) => `"${x}"`).join(', ')}`);
-        const dec = (opts.dp || []).some((d) => d > 0);
         const uniq = [...new Set(got.pairs.filter((p) => p.length === 2).map((p) => p.join('|')))].map((p) => p.split('|').map(levelOf));
         if (on('MIX-ON-PAGE') && role !== 'scripted-model') {   // (a Scripted Model is ONE worked example)
             const want = [];

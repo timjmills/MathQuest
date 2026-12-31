@@ -20,6 +20,7 @@ import {
     poolItems, answerOf, labelStyleOf, stripExtraMm, oneKindFirst, stepsKindOf,
 } from './compose.js';
 import { slotScore } from '../paginate.js';
+import { modelPayloadOf } from './guided.js';
 import { koMm, rowCapMm, drawnRowMm, spreadLevels } from '../layout.js';
 
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
@@ -80,10 +81,10 @@ function geometry(items, input, cap = {}) {
     // 93 mm zone it ran off the page's left edge)
     const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && first.template === 'word-work';
     // (a compare line whose true ink is wider than the half-width Model cell - two 7-digit numbers at M, 6-digit at L - as well)
-    const inkOver = !!first && !!first.footprint && !!first.footprint.inkHMm && Number(first.footprint.inkWMm) > 88;
+    const inkOver = !!first && !!first.footprint && !!first.footprint.inkHMm && Number(first.footprint.inkWMm) > 80;
     const modelFull = !twoModels && !!first && (inkOver || (steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
-    const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx);
+    const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx) + (first && first.footprint && first.footprint.inkHMm ? 7 : 0);   // (a compare Model carries its digit counts over the line)
     // (SPILL: under a full-width word-work Model the Steps print in two columns, 1 2 / 3 4 - the guided Steps band's mq-steps-rows -
     // so the Model, its Steps and the Say band share page 1: one column of four steps cost 45 mm and ran page 1 over at L)
     const stepPairs = halfOver && steps.length > 2;
@@ -268,7 +269,7 @@ export function plan(input = {}) {
     const lesson = Math.max(1, Number(input.lesson) || 1);
     const frame = frameOf({ skills: input.skills || [], input, tabId: `Lesson ${lesson}`, score: slotScore(indep) });
     const key = instructionKeyOf(guided.length ? guided : items, input.skills);
-    const traced = (it) => (c, o) => it.render(c, Object.assign({}, o, c.state === 'blank' && answerOf(it) ? { shown: answerOf(it), ink: 'trace' } : {}));
+    const traced = (it) => (c, o) => it.render(c, Object.assign({}, o, c.state === 'blank' && answerOf(it) ? { shown: answerOf(it), ink: 'trace' } : {}, c.state === 'blank' ? modelPayloadOf(it, o, true) : {}));
     // keyList (critic r2, R2-2): the second Model cell is the pupil's to write - the short key lists it
     const modelItems = models.map((it, i) => Object.assign(planItem(it, { cols: g.mc, level: i === 0 ? 3 : 2, nolabel: true, model: ctx.look === 'daily', render: i === 0 ? traced(it) : undefined }), i > 0 ? { keyList: 'Model' } : {}));
     const sections = [];
@@ -293,7 +294,7 @@ export function plan(input = {}) {
             ],
         });
     } else sections.push(modelBandPart);
-    sections.push({ kind: 'say', frame: oralFrameOf(items[0] || {}), digits: 2 });
+    sections.push({ kind: 'say', frame: oralFrameOf(items[0] || {}), bank: stringsOf(items[0] || {}).sayBank || '', digits: 2 });
     // SPILL (lf-roles r9): page 2 holds the Guided row and the Independent rows, each row at the height it draws
     const page2 = [];
     if (g.spill) {

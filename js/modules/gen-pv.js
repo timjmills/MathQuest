@@ -1075,10 +1075,11 @@ function genCompare(q, skill, o0) {
     const nLevels = [o0.band, o0.dp].reduce((n, l) => n * (Array.isArray(l) && l.length > 1 ? l.length : 1), 1);
     const levelMix = nLevels > 1 ? { of: nLevels, key: `${o.band}|${dp}`, axes: [o0.band, o0.dp].map((l) => (Array.isArray(l) ? l.length : 1)) } : null;
     // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
-    const decPage = { decimals: true, missing: o0.lengths !== 'equal', wholes: o0.lengths !== 'equal' && [].concat(o0.dp || 0).includes(0), most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
+    const decPage = { decimals: true, missing: o0.lengths !== 'equal', most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
     if (dp > 0) {
         genCompareDecimal(q, skill, o, dp, lvAt, nLevels > 1 ? 1 + Math.max(0, [].concat(o0.band).indexOf(o.band)) + Math.max(0, [].concat(o0.dp).indexOf(dp)) : 0);
         Object.assign(q.pv, decPage);
+        if (q.cell && q.cell.payload) q.cell.payload.whole = true;   // (the digit counts are of the whole part)
         if (String(q.pv.a).split('.')[0] !== String(q.pv.b).split('.')[0]) q.noModel = true;   // (the Model shows every step: same whole part)
         if (levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
         return;
@@ -1089,6 +1090,7 @@ function genCompare(q, skill, o0) {
     try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
     // (a whole-number item of a page that also deals decimals: the page's steps must be true of both)
     if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) Object.assign(q.pv, decPage);
+    if (q.pv && q.pv.decimals && q.cell && q.cell.payload) q.cell.payload.whole = true;
     if (q.pv && q.pv.decimals) q.noModel = true;   // (a page that deals decimals models a decimal pair)
     if (q.pv && levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
 }

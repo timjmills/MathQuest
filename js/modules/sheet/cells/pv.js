@@ -856,13 +856,13 @@ function pvRenderBody(p, ctx0) {
                         }).join('');
                         const body = all ? boxed(body0, col(mk.digits.ink), false) : body0;
                         const len = sd(n).length;
-                        const cnt = `<span data-pv-mark="count" style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${mk.digits ? 2.6 : 1.2}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${len} digit${len === 1 ? '' : 's'}</span>`;
+                        const cnt = `<span data-pv-mark="count" style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${mk.digits ? 2.6 : 1.2}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? `whole: ${len}` : `${len} digit${len === 1 ? '' : 's'}`}</span>`;
                         const win = mk.win && mk.win.value === who;
-                        return `<span style="display:inline-flex;flex-direction:column;align-items:center;">${cnt}`
+                        return `<span style="display:inline-flex;flex-direction:column;align-items:center;">${p._noCount ? '' : cnt}`
                             + `<span${win ? ' data-pv-mark="win"' : ''} style="line-height:1.1;padding:0 0.5mm 0.3mm;border-bottom:2pt solid ${win ? col(mk.win.ink) : 'transparent'};">${body}</span></span>`;
                     };
                     return `<div class="pv-cell" style="text-align:center;"><div class="ws-eq pv-compare" style="font-weight:700;display:inline-flex;gap:${gapMm}mm;align-items:flex-end;">`
-                        + `${side(p.a, 'a')}<span style="padding-bottom:1.4mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
+                        + `${side(p.a, 'a')}<span style="padding-bottom:${p._noCount ? 0 : 1.4}mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
                 }
                 // (`data-ws-stretchmid`, lead 2026-11-13: the one line is centred down a row that stretches it by 30 % or more -
                 // css/sheet-kit.css, ws-print-lint L-TOPSTART - the white split above and below it, never all under it)
@@ -1108,6 +1108,12 @@ register('pv', {
             for (const x of (s && s.marks) || []) if (x && x.slot) mk[x.slot] = { value: String(x.value), ink: i < k ? 'solid' : 'trace' };
         });
         return { payload: { _marks: mk }, answer: mk.answer ? mk.answer.ink : null };
+    },
+    /** The Model cell of a Guided page or an Opener: the final state's marks, all grey (PT 2.3; critic r5 D4). `count`: with the counts. */
+    modelPayload(p, steps, count) {
+        const mk = this.statePayload(p, steps, (steps || []).length - 1).payload._marks;
+        for (const x of Object.values(mk)) x.ink = 'trace';
+        return { _marks: mk, _noCount: !count };
     },
     stepState(p, steps, k, ctx) {
         const st = this.statePayload(p, steps, k);

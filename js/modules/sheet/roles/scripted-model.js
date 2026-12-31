@@ -523,7 +523,9 @@ export function plan(input = {}) {
     // (a compare state one across draws its step, its count row and the boxed digits: planned at that height, or the winner's
     // underline met the rule under it at L)
     const lineState = cols === 1 && !!(it.footprint && it.footprint.inkHMm);
-    if (lineState) H = Math.max(H, it.footprint.inkHMm + 33.5);
+    // (one-line step texts take a one-line band over the state, not two: the drawing stood 30 % of the cell under its words; critic r5 D10)
+    if (lineState && steps.every((t) => t.length <= 48)) tightTop = true;
+    if (lineState) H = Math.max(tightTop ? 0 : H, it.footprint.inkHMm + 33.5 - (tightTop ? m.textPt * 1.3 * (25.4 / 72) : 0));
     if (!laid && !lineState) { const off = 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
     const ans = answerOf(it);
     // the sentence story: the step that first writes each place (the provider's worked-step marks)

@@ -185,6 +185,7 @@ export function strings(def) {
         if (q && typeof def.sayFrame === 'function') {
             try { const f = def.sayFrame(q); if (f) { out.say = f; out.oralFrame = f; } } catch (e) { /* keep the fixed frame */ }
         }
+        if (def.sayBank) out.sayBank = def.sayBank;
         out.sayFill = (item) => sayFill(def, item);
         if (def.instructionVars) out.instructionVars = def.instructionVars;
         if (def.whatsNew) out.whatsNew = def.whatsNew;
