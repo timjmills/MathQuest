@@ -16438,6 +16438,26 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "wrmsend-uncovered",
+   "check": "SEND-UNCOVERED: while the What-to-send card sticks (1280 / 1366 / 1024) its heading, every choice and every action is what a click on it hits",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-UNCOVERED (lf-wrmsend, merge with the lessons browser)",
+   "browser": true,
+   "fail": {
+    "commit": "7506b350",
+    "state": "merged with the lessons browser: its sticky All lessons bar lies over the choice"
+   },
+   "pass": {
+    "commit": "8e208243",
+    "state": "the card sticks under the bar (--tvw-top-h)"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send tray",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }

@@ -683,3 +683,5 @@ body.teacher-mode:has(#teacherMain .tv-screen.is-active[data-screen="wrm"]) .tv-
   #teacherApp .tvw-acts .tvw-acts-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #teacherApp .tvw-acts-after .tv-cap { white-space: normal; overflow: visible; text-overflow: clip; }
+/* "+ New set…" reads as one label (the set rows above it keep name left, count right) */
+#teacherApp .tvw-setpop [data-w-setnew] { justify-content: center; }
