@@ -3,7 +3,7 @@ Title: Split, grouped and narrow reviews
 Session: —
 Branch: claude/project-thread-y1l60r
 Owner of files: tests/scripts/ws-review-plan.mjs; the review sections of RUBRIC.md; design/lessons-first/briefs/critic-*.md
-State: pass
+State: passed
 Updated: 2026-12-31
 Builder profile: mq-opus-medium
 Critic rounds: 3, FAIL (lowest 6, one finding); then confirmed after the fixes: PASS 9 / 8 / 9 / 8 at 3008aa22
