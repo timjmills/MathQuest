@@ -674,3 +674,12 @@ body.teacher-mode:has(#teacherMain .tv-screen.is-active[data-screen="wrm"]) .tv-
 @media (min-width: 1024px) {
   #teacherApp .tvw-acts:not(:has(.tvw-setpop)) { box-shadow: var(--shadow-1); }
 }
+/* the card sticks below the lessons browser's own sticky "All lessons" bar (its height: --tvw-top-h, set by teacher-wrm.js) */
+@media (min-width: 1024px) {
+  #teacherApp .tvw-acts:not(:has(.tvw-setpop)) { top: calc(var(--tvw-top-h, 0px) + var(--sp-8)); }
+}
+/* tablet: the four actions two by two, never three and one */
+@media (max-width: 1023px) {
+  #teacherApp .tvw-acts .tvw-acts-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#teacherApp .tvw-acts-after .tv-cap { white-space: normal; overflow: visible; text-overflow: clip; }

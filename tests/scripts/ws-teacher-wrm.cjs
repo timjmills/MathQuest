@@ -525,6 +525,10 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
         if (W >= 1024) {
           check(r.y > 0 && r.pos === 'sticky' && r.top >= r.viewTop && r.bottom <= r.tray, `${tag}: the What-to-send card is not in view after scrolling ${JSON.stringify(r)}`);
           check(r.h <= 0.5 * (r.tray - r.viewTop), `${tag}: the sticky card covers ${r.h}px of ${r.tray}px (over half the page)`);
+          // SEND-UNCOVERED: while the card sticks, its heading, every choice and every action is what a click on it hits (the
+          // lessons browser's own sticky "All lessons" bar once lay over the choice)
+          const cov = await p.evaluate(() => [...document.querySelectorAll('#tvwBar #tvwSendH, #tvwBar button')].map((el) => { const b = el.getBoundingClientRect(); const bad = [[b.left + b.width / 2, b.top + 3], [b.left + b.width / 2, b.top + b.height / 2], [b.left + b.width / 2, b.bottom - 3]].map(([x, y]) => document.elementFromPoint(x, y)).find((h) => !h || !(el === h || el.contains(h))); return bad === undefined ? '' : `${el.textContent.trim()} under ${bad ? bad.className || bad.id || bad.tagName : 'nothing'}`; }).filter(Boolean));
+          check(!cov.length, `${tag}: SEND-UNCOVERED the sticky card is covered: ${cov.join(' | ')}`);
           if (SHOTS && W === 1280) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, 'send-sticky-1280.png') }); }
         } else {
           check(r.y > 0 && r.pos !== 'sticky' && r.pos !== 'fixed' && Math.abs((r.top + r.y) - Math.round(before.top)) <= 2, `${tag}: the card is not in flow at 820 ${JSON.stringify(r)} (was at ${Math.round(before.top)})`);

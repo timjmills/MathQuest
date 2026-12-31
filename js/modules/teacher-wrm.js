@@ -1208,7 +1208,11 @@ function barH() {
     // the What-to-send card's height: the page's scroll-padding while it sticks (lf-wrmsend)
     const acts = root && root.querySelector('#tvwBar');
     const stuck = acts && acts.getClientRects().length && getComputedStyle(acts).position === 'sticky';
-    document.documentElement.style.setProperty('--tvw-acts-h', `${stuck ? acts.offsetHeight + 8 : 0}px`);
+    // the "← All lessons" bar sticks to the top too (the lessons browser): the card sticks under it, never behind it
+    const top = root && root.querySelector('.tvw-panel-top');
+    const topH = top && top.getClientRects().length && getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0;
+    document.documentElement.style.setProperty('--tvw-top-h', `${topH}px`);
+    document.documentElement.style.setProperty('--tvw-acts-h', `${stuck ? topH + acts.offsetHeight + 8 : topH}px`);
 }
 
 /** The list stays; the current row, the domain buttons, the slide-over state and the panel follow v.lesson. */
