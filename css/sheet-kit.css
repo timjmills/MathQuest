@@ -654,3 +654,8 @@
 .ws-page .ws-grid > .ws-cell.ws-rowstretch[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) > [data-ws-stretchmid] { margin-top: 1.5mm !important; margin-bottom: -1.5mm !important; }
 .ws-page .ws-grid > .ws-cell.ws-rowstretch[data-ws-cell]:has(> :is(.ws-tab, .ws-letter)):not([data-ws-writeabove]):not(.blankrun) > [data-ws-stretchmid]:not(.pv-nospacer):has(> .ws-eq:first-child) {
     margin-top: calc(1.5mm - max(0mm, calc(var(--ws-tab, 5mm) - 2mm)) / 2) !important; margin-bottom: calc(max(0mm, calc(var(--ws-tab, 5mm) - 2mm)) / 2 - 1.5mm) !important; }
+/* Quick review (Pre-skill Check, critic qreview r2 F4): a review cell's prompt stands at the cell's top, right of the number tab and
+   level with its row's other prompts; the drawing follows it and the spare height is the foot, where the key prints its label. The
+   prompt clears the tab, so the cell takes no tab spacer above it. Only the review band prints .mq-revcell. */
+:is(.ws-page, .ws-sheet) .ws-cell.mq-revcell { justify-content: flex-start !important; }
+:is(.ws-page .ws-grid, .ws-sheet) > .ws-cell.mq-revcell::before { display: none !important; }

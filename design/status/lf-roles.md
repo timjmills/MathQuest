@@ -471,6 +471,65 @@ on master, queued for next week's PSC layout pass (with the trim to the ceiling 
 - D2 sub_1k PSC title "Pre-skill check: subtracting sub 1k" (skill id leaks): check = PSC title lint for id fragments.
 - D3 sub_wp_20 M p1: two adjacent bands with the same "Subtract." instruction, ragged 8 / 4: check = adjacent-band identical-instruction lint.
 - D4 add_facts M seed 7: three items answer 12, a turnaround pair in one band: check = deal-diversity (<= 2 share an answer, no turnaround pair per band).
+- 2026-11-20 PSC layout round (branch claude/sweet-newton-c8wrv1-lf-roles-psc2). DO NOT DEPLOY THIS BRANCH before next week's
+  build: its checks are red on purpose until then - item 1 EB-PAGE on every PSC page (6e130f36f, 9 master findings), item 2
+  EB-PSCCAP (1f11f3c1e, 10 master findings; its ws-empty-band self-test rule coverage stays red until its backtest row lands),
+  PSC-REVIEW-DOMAINS / PSC-SCORES (ws-psc-review, 12 master findings). Card design/cards/psc-review/PSC_REVIEW_CARD.md (signed
+  by the lead) committed. A / B layout measurements: see the round report (A capped at fillLimit: 20 % / 45 % white with
+  37 % EB-BAND; B rows of 3: 38 % / 63 %); the owner's ruling fills the white with a Quick review band instead.
+- NEXT WEEK'S QUEUE (lead ruling on item 2, option iii, 2026-11-20): a QUADRANT page (one 2 x 2 block per prerequisite, 4
+  prerequisites) may hold 16 items on one page - a declared exception in role-capacity.js that EB-PSCCAP reads; every other PSC
+  page is trimmed to its ceiling (12 M / 8 L). Folds into the Quick review build.
+- NEXT WEEK'S QUEUE (lead, via lf-algebra patterns r3, 2026-11-20; not built now):
+  - R3-4: pattern_features Opener M deals 0 independent items - roles/opener.js geometry() estimates "taller than the page" for
+    135 mm of a 239 mm body. Check first: PAGEFILL --roles opener must FAIL; fix the geometry estimate.
+  - R3-6: growing_shape_patterns' Pre-skill Check prints doubled answer areas (PSC cells from the prerequisites' legacy print via
+    print-generate.js + the adapters.js legacy stamp). Folds into the Quick review build, check first.
+
+## For lf-ops: stack-cell EB-BAND on PSC
+
+Ruling (lead, 2026-11-20, item 3): the stack template's footprint and measure (`js/modules/sheet/cells/stack.js`) belong to
+lf-ops. The 3-column Pre-skill Check choice (`measureCols` 3) goes into next week's lf-roles build.
+
+Measured on the PSC, seed 7, master 9ae9ccd5d, ws-empty-band --only EB-BAND,EB-SIDE. "Ink" = cell height minus the band.
+Drawn height vs hMinAt: the stacked bands (L, and M page 2) draw every cell AT its measured minimum height (`hMinAt`, no growth),
+so drawn = hMinAt and the band lies inside the measure itself: the measure asks about 34-40 % more height than the stack draws.
+The M page-1 quadrant cells (45.8-53.8 mm) are also grown by the quadrant layout ((quadH - strip) / 2), which is role-side.
+EB-SIDE at 92.3 mm is the 2-column band (no 3-column choice yet): role-side, next week.
+
+| Page | Rule | Cells | Cell mm | Ink mm (EB-BAND) | Band / side % |
+|---|---|---|---|---|---|
+| subtraction:sub_100_no_regroup M p1 | EB-BAND | 6 | 53.8 | 33.9-34.0 | 36.8-37 % |
+| subtraction:sub_100_no_regroup M p1 | EB-SIDE | 8 | 45.8 | - | 31.5-31.8 % |
+| subtraction:sub_100_no_regroup L p1 | EB-SIDE | 4 | 92.3 | - | 34.6-34.6 % |
+| subtraction:sub_100_no_regroup L p2 | EB-BAND | 5 | 62.6 | 40.8-41.0 | 34.6-34.9 % |
+| subtraction:sub_100_no_regroup L p2 | EB-SIDE | 6 | 92.3 | - | 38.3-38.3 % |
+| subtraction:sub_1k_no_regroup M p1 | EB-BAND | 7 | 53.8 | 33.8-34.0 | 36.8-37.1 % |
+| subtraction:sub_1k_no_regroup M p1 | EB-SIDE | 12 | 45.8 | - | 31.5-31.8 % |
+| subtraction:sub_1k_no_regroup L p1 | EB-BAND | 2 | 62.6 | 40.8-40.9 | 34.7-34.8 % |
+| subtraction:sub_1k_no_regroup L p1 | EB-SIDE | 6 | 92.3 | - | 34.6-38.3 % |
+| subtraction:sub_1k_no_regroup L p2 | EB-BAND | 5 | 62.6 | 40.8-41.0 | 34.6-34.9 % |
+| subtraction:sub_1k_no_regroup L p2 | EB-SIDE | 6 | 92.3 | - | 38.3-38.3 % |
+| subtraction:sub_10k_no_regroup M p1 | EB-SIDE | 4 | 45.8 | - | 31.5-31.7 % |
+| subtraction:sub_10k_no_regroup M p1 | EB-BAND | 8 | 53.8 | 33.9-34.0 | 36.8-37 % |
+| subtraction:sub_10k_no_regroup L p1 | EB-SIDE | 4 | 92.3 | - | 38.3-38.3 % |
+| subtraction:sub_10k_no_regroup L p1 | EB-BAND | 1 | 62.6 | 40.8-40.8 | 34.8-34.8 % |
+| subtraction:sub_10k_no_regroup L p2 | EB-BAND | 5 | 62.6 | 40.8-41.0 | 34.6-34.9 % |
+| subtraction:sub_10k_no_regroup L p2 | EB-SIDE | 6 | 92.3 | - | 34.6-34.6 % |
+| subtraction:sub_100k_no_regroup M p1 | EB-BAND | 6 | 52.6 | 34.0-34.1 | 35.2-35.3 % |
+| subtraction:sub_100k_no_regroup M p2 | EB-BAND | 8 | 52.6 | 33.9-34.1 | 35.2-35.6 % |
+| subtraction:sub_100k_no_regroup M p2 | EB-SIDE | 8 | 92.3 | - | 34.9-34.9 % |
+| subtraction:sub_100k_no_regroup L p1 | EB-BAND | 3 | 62.6 | 40.8-40.9 | 34.7-34.8 % |
+| subtraction:sub_100k_no_regroup L p1 | EB-SIDE | 4 | 92.3 | - | 34.6-34.6 % |
+| subtraction:sub_100k_no_regroup L p2 | EB-BAND | 6 | 62.6 | 40.8-41.0 | 34.6-34.9 % |
+| subtraction:sub_100k_no_regroup L p2 | EB-SIDE | 6 | 92.3 | - | 30.6-30.6 % |
+| subtraction:sub_1m_no_regroup M p1 | EB-BAND | 3 | 52.6 | 34.0-34.1 | 35.2-35.3 % |
+| subtraction:sub_1m_no_regroup M p1 | EB-SIDE | 4 | 92.3 | - | 34.9-34.9 % |
+| subtraction:sub_1m_no_regroup M p2 | EB-BAND | 6 | 52.6 | 33.9-34.0 | 35.4-35.5 % |
+| subtraction:sub_1m_no_regroup M p2 | EB-SIDE | 6 | 92.3 | - | 31.7-31.7 % |
+| subtraction:sub_1m_no_regroup L p1 | EB-BAND | 3 | 62.6 | 40.7-40.9 | 34.7-34.9 % |
+| subtraction:sub_1m_no_regroup L p1 | EB-SIDE | 4 | 92.3 | - | 30.6-30.6 % |
+| subtraction:sub_1m_no_regroup L p2 | EB-BAND | 6 | 62.6 | 40.7-41.1 | 34.4-34.9 % |
 
 ### d2d5 (D3 / D4 / twin pools / Opener GROWCAP): narrow critic r2 PASS (2026-11-20, efe036cd5)
 Critic r1 FAIL (C1 6, C2 8, C3 6, C4 6: label-built instructions, lesson footer overprint, Form B sign floor, twin variety);
@@ -481,3 +540,101 @@ Noted by the critic (not this lane, queued):
 - H16 doubled answer area in division:div_equation_parts' cell (inside div_facts_long's check; identical on master): division family.
 - D2's "subtracting sub 1k / sub 50" title comes from a NON-LIVE skill id (subtraction:sub_50): buildSheet builds it anyway. Check:
   buildSheet / PSC title judge refuse an id not in SKILLS (next week, with the Quick review build).
+
+### qreview: Pre-skill Check + Quick review build (card design/cards/psc-review, 2026-11-20, edfa8cd7a)
+Built at medium (first build of a new page section). `roles/pre-skill-check.js` `sources` adds one-item review pools from the
+bridge's `reviewCandidates` (print-sheet.js: SKILL_STANDARDS primary-code domain CC/OA/NBT/NF/MD-m/MD-d/G, grade <= the
+pupil's, NF from grade 3, 8/10-passed first, kit cells only, never the lesson skill / a prerequisite / a prerequisite host's
+preset); `reviewRows` lays at most one item per domain in whole rows of 4 or 2 like-height cells (spread 1.25, ink >= 72 % of
+the cell, +1 mm room), on the LAST page only. Scores "Check __/n" (one-strip checks) and "Review __/m"; header Score = n + m;
+key labels `[data-review-label]` "<domain> · <skill>" in grey. EB-PSCCAP counts check cells only ([data-psc-review]).
+- ws-psc-review FAIL e4b28d588 -> OK edfa8cd7a (row psc-review-band); EB-PAGE (row psc-review-ebpage) OK on add/sub/mult/div_facts M
+  and add/sub_facts L.
+- Still red, for a ruling: EB-PAGE mult/div_facts L 31 / 33 % (no second like-height pair among the grade-3 kit cells at L) and
+  sub_wp_20 L p1 51 % (an R13 2 + 2 split's first page: the card puts the review on the last page only). Capped A (check
+  cells grown to the EB-BAND limit) is NOT built: it conflicts with EB-STRETCH (drawn + 3 mm).
+- Passed over by rule (template defects, not this band): word-work at L (two-digit tab 1.6 mm, TAB-CLEAR; red on sub_wp_20's own
+  L check on master) and composing:fraction_number_line (its line touches a two-digit tab at M).
+- EB-PSCCAP (1f11f3c1e) stays red as briefed; ws-empty-band --self-test fails on its missing backtest row (as on psc2).
+
+### Quick review: lead rulings A24 (2026-11-20) - next week's build, in this order
+1. EB-PAGE reds (mult_facts L 31 %, div_facts L 33 %, sub_wp_20 L p1 51 %): first (a) the 3-column PSC choice (measureCols 3) for
+   the L pages; then (b) for anything still > 30 % white, the review may fill page 1 of a 2-page check (the last page stays first choice).
+   (c) blanket acceptance REFUSED.
+2. Capped A DROPPED: EB-STRETCH (drawn + 3 mm) is a ruled engine cap and stays; white is filled with review items, not taller check rows.
+3. Selection beyond the card ACCEPTED (like-height preference within a domain; one domain cycle). Skipped review skills are template
+   defects routed by the lead: word-work tab labels at L -> lf-builds; composing:fraction_number_line TAB-CLEAR -> its family.
+4. "Check __/n" only under a single strip; a multi-strip check keeps per-prerequisite scores: ACCEPTED.
+5. Before the critic: check KEYLABEL-CLEAR (on every review answer, the key label's box does not intersect the cell's ink box);
+   grade window: review items only from the pupil's grade down to 2 grades below; a domain with nothing in the window is skipped
+   (a grade-3 page takes no K counting). Both check first.
+Then: critic; then PSC-QUADRANT-16, the EB-PSCCAP trim, R3-6 (growing_shape_patterns doubled answer areas), the non-live-id guard.
+
+### Quick review: lead rulings A24 items 1 and 5 built (2026-11-21, 352c8244a)
+Built at medium (continuation of the first build of the Quick review section). Each check first (FAIL commit, fix, backtest row).
+- Item 1 (EB-PAGE reds), row `psc-review-ebpage-l` FAIL 39cdc584e -> OK d8ff5a1c6: (a) `measureCols` [1, 2, 3, 4]; stacked check
+  bands take 3 columns only when it needs fewer rows than 2 (`checkColsOf`: 4 items stay 2 + 2); review rows of 4, 3 or 2. 3 columns
+  alone filled nothing (no three like-height grade-3 cells passed the 72 % ink rule), so the review's ink rule now reads EB-SIDE's own
+  measure where the bridge has it: the wider empty side (cell width - ink - narrower side) < 27 % of the cell (`REVIEW_SIDE_MAX`); the
+  72 % rule stays only for an item without a side reading. (b) page 1 of a two-page check takes review rows when it is > 30 % white,
+  from the domains the last page did not take (one domain cycle over the sheet); numbering runs in page order; each band scores its
+  own items and PSC-SCORES S2 sums them. White before -> after: mult_facts L 31 -> 5 %, div_facts L 33 -> 4 %, sub_wp_20 L p1 51 ->
+  16 % (p2 23 %); add/sub_facts L 24 %, M pages 4-13 %. ws-empty-band prints every PSC page's white as a note.
+  Template skip added: frac-wall (its "1 whole" bar sits 0.0 mm from a two-digit tab, TAB-CLEAR at L) - routed like the others.
+- Item 5a KEYLABEL-CLEAR (ws-psc-review), row `psc-keylabel-clear` FAIL 4b78a07ef (8 overlaps, none planted) -> OK 8b520fd20: the
+  bridge measures each cell's ink box (inkTop/Bot/Left/RightMm, blank and answered states); `keyTagPlace` lays the label in the foot,
+  the top (right of the tab) or a column beside the ink, the fewest lines first, with measured tolerances (drawn cell 0.5 mm shorter,
+  content 0.8 mm lower, key answers up to 2.3 mm wider a side); an item with no clear strip is passed over. Many labels are side
+  columns (2-4 lines) - for the critic's eye.
+- Item 5b PSC-REVIEW-GRADE (ws-psc-review), row `psc-review-grade` FAIL 87fb8dcf5 (div/mult_facts take K classify_count /
+  count_objects) -> OK 352c8244a: `reviewCandidates` skips grade < pupil - 2; 12 candidates a domain (was 6) keeps the L pages full;
+  a review row keeps every cell's band under the ink < 27 % of the row (EB-BAND 33.9 % on a 20.5 mm equation cell, mult_facts M).
+- `psc-review-band` pinned to its own rules (`--only PSC-REVIEW-DOMAINS,PSC-SCORES`), so the new judges do not fail its
+  older pass commit.
+- Gates (352c8244a + rows): role hashes vs origin/master e0c90f8ad - only Pre-skill Check pages differ (29 of 99; every other role 0 of
+  99); lesson baseline 2700 hashes identical; ws-layout-unit the same 31 failures as master; capacity pin OK (74 rises, 0 drops).
+  Still red, same on master: word-work EB-STRETCH / TAB-CLEAR on sub_wp_20 and add_wp_20's own check cells (lf-builds); add_wp_20 M p1
+  32 % (a 2-page check whose page 1 the plan reads under 30 %: not briefed, master 32 % too); ws-empty-band --self-test rule coverage
+  (EB-PSCCAP has no backtest row - its trim is next).
+- (lead A32-5, 2026-11-21) EB-PSCCAP PARKED before DEPLOY: out of ws-empty-band RULES and judged only with the opt-in
+  `--psccap` flag (pscCapBad and its self-test rows kept). It returns, blocking, with the PSC-QUADRANT-16 trim next week.
+- (lead A32) Review cells judged by EB-SIDE's wider-side < 27 % (review cells only); add_wp_20 M p1 32 % QUEUED (plan the review
+  against the printed measure); frac-wall (compose_whole "1 whole" vs the tab at L) routed to the fractions family.
+
+### Quick review: critic qreview r1 FAIL 7/7/7/7 - rebuild at medium (round 2 of 2, 2026-11-21)
+Each finding check first: one check commit bd27ee70d (ws-psc-review gains five judges, each FAILS on 8b0d78056), then a fix
+commit each; backtest rows PASS (FAIL bd27ee70d -> OK fix).
+- KEYLABEL-GREY (`psc-keylabel-grey`, OK de58999de): tagKeyAnswers tagged the key-only label data-ws-key-ans (orange via the
+  !important key ink); it now passes [data-review-label] over - an untagged sibling in the cell, grey. No CSS changed.
+- KEYLABEL-WORDS (`psc-keylabel-words`, OK baedb54be; lead A32-2): one line in the foot (on the bottom edge) or the top strip
+  right of the tab; full "<domain> · <skill>", else the domain name alone; else the item is passed over. No side columns; nowrap.
+- REVIEW-TAG-ID (`psc-review-tag-id`, OK b8dc5c2e9): the tag cleans that category's own skill label (data.js cleanSkillLabel);
+  fractions:identify read placevalue:identify's "Name the Place". The check reads every candidate's tag (meta.reviewFit.cands).
+- PSC-REVIEW-ORDER (`psc-review-order`, OK e3db32ba6): review numbered after the whole check - sub_wp_20 L p1 review 9-10 -> 15-16,
+  p2 check 11-16 -> 9-14. sub_wp_20 L joins the default fixtures.
+- REVIEW-INSTR (`psc-review-instr`, OK 5d6597615): the role's prepare hook gives each review item its LIBRARY instruction as a
+  prompt line at the top of its cell (measured into the cell; pure compute instructions rely on the band line); its words sit in a
+  span so the bridge's ink reads the text width (EB-SIDE, follow-up commit).
+- Review-cell acceptance also caps the cell's total horizontal white at 50 % (REVIEW_EMPTY_MAX).
+- ws-psc-review's fixture judge accepts the ruled cases: a multi-strip check keeps per-prerequisite scores (no "Check __/n"); a page
+  whose room is under the shortest whole review row (second-shortest candidate at one column count) + strip has no band.
+- Gates (merged with origin/master ca8ab6adf): role hashes vs master - only Pre-skill Check pages differ (26 of 99), every other role
+  0 of 99; lesson baseline 334 identical; ws-layout-unit the same 31 failures as master; ws-empty-band --page-fill on the PSC fact +
+  word skills: EB-PAGE 1 (add_wp_20 M p1 32 %, QUEUED by A32; master 3), EB-STRETCH 4 / TAB-CLEAR 10 word-work (same on master,
+  lf-builds), EB-SIDE / EB-BAND / EB-LASTPAGE PASS.
+- Still red, by ruling: add_wp_20 M p1 32 % (queued). Fewer review items can be chosen now that a label needs one line in a strip.
+
+### Quick review: critic rounds r2 to r4 and the root cause (2026-12-31)
+- r2 FAIL (C1 7, C2 7, C3 6), r3 three critics: two PASS, one FAIL (C2 7), r4 FAIL (C1 6 at L). No wrong key in any round.
+- Root cause of the repeats: the band deals ONE item of ANY live skill, and three things were written for a whole page of one skill: its
+  page deal (item 0 is the edge case), its instruction (one string for every task form) and its spare-room layout. Fixed at the band:
+  a seeded deal place (print-sheet dealPool), a prompt per task form (formPrompt), the prompt at the cell top (mq-revcell).
+- REVIEW-FORM reads the WHOLE pool (134 skills, ten deals each), not the sampled sheets, so the next odd prompt is found by the gate.
+- REVIEW-REPEAT: two items of one band never share a fact (pupil saw 14, 4, 10 and then 10 + __ = 14). It has no backtest row: no pinned
+  seed reproduced the case; its self-test holds the critic's two items.
+- Ruling kept: a page under 30 % white may stay without a band when no whole row fits (f_to_d, perimeter_intro, identify at L take a band
+  only at some seeds). add_wp_20 M page 1 stays 32 % white, as on master (queued by A32).
+- Queued, in the check part and not the band: add_decimal's title and doubled answer places; add_100_regroup's footer wraps onto the
+  standard's line; story-item number ranges have no score; the fact-family non-example can pass 20 (16, 20, 23).
+- r5 (fresh critic, abf8ebb1, 4 skills, M and L): PASS, M 8 / 9 / 8 / 9, L 8 / 9 / 8 / 9, no wrong key. Its F1 ("yes or / no" parted at a line end) is
+  fixed with no-break spaces. Queued: the gap over the line of a one-number nl-place item (F2); RP-101's minute hand length against tmkit (F3).

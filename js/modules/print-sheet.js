@@ -32,7 +32,9 @@ const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), r
 import { factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
-import { getSkillGrade, getSkillPrintSize, SKILL_FULL_LABELS, SKILLS, isMixedMetaSkill, getMixedPoolSkills, DOMAINS } from './data.js';
+import { getSkillGrade, getSkillPrintSize, SKILL_FULL_LABELS, cleanSkillLabel, SKILLS, isMixedMetaSkill, getMixedPoolSkills, DOMAINS } from './data.js';
+import { SKILL_STANDARDS } from './standards.js';
+import { REDESIGN_PASSED } from './redesign-passed.js';
 import { kitCellSpec } from './print-generate.js';
 import { applySheetTags, ebItemOf } from './sheet/index.js';
 import { renderCell, cellAnswerKey, cellFootprint, resolveCtx, SIZES, INSTRUCTION_LIBRARY, getProvider, roleOptions, cellMinSize, sizeFloor, nlResolveLine, nlLineNumbers, nlStepName as stepName, refLineHTML, legacyReadFig, hasCell, getCell } from './sheet/index.js';
@@ -2545,22 +2547,27 @@ function measureFresh(items, { size, look, cols, bodies, ctxOf, serial = false }
         // read by ws-empty-band measureCells' own ink rule (text runs, a drawing, a stroked box, an answer slot; labels aside).
         // A cell drawn H tall leaves H - neededMm empty under its ink: the lesson's offer gate predicts EB-BAND with it.)
         let neededPx = 0;
-        if (state === 'blank') {
+        // (KEYLABEL-CLEAR, lead A24 item 5: the ink's top and bottom from the cell's top, in BOTH states - the key's answered cell
+        // too - so a role can lay a key label in the clear strip above or under the ink without moving the cell's content)
+        let inkTopPx = Infinity, inkBotPx = -Infinity, inkLeftPx = Infinity, inkRightPx = Infinity;
+        {
             const isSvg = (d) => d.namespaceURI === 'http://www.w3.org/2000/svg';
-            let inkB = -Infinity;
+            let inkB = -Infinity, inkT = Infinity, inkL = Infinity, inkR = -Infinity;
+            const take = (q) => { inkB = Math.max(inkB, q.bottom); inkT = Math.min(inkT, q.top); inkL = Math.min(inkL, q.left); inkR = Math.max(inkR, q.right); };
             for (const d of cell.querySelectorAll('*')) {
                 if (d.closest('[data-ws-label], .ws-letter, .ws-tab')) continue;
                 const st = getComputedStyle(d);
                 if (st.display === 'none' || parseFloat(st.opacity || '1') <= 0.05) continue;
                 const ownText = [...d.childNodes].some((nd) => nd.nodeType === 3 && nd.textContent.trim());
-                if (ownText) { const rg = d.ownerDocument.createRange(); rg.selectNodeContents(d); for (const q of rg.getClientRects()) if (q.width && q.height) inkB = Math.max(inkB, q.bottom); continue; }
+                if (ownText) { const rg = d.ownerDocument.createRange(); rg.selectNodeContents(d); for (const q of rg.getClientRects()) if (q.width && q.height) take(q); continue; }
                 const stroked = (parseFloat(st.borderTopWidth) > 0 && st.borderTopStyle !== 'none') || (parseFloat(st.borderBottomWidth) > 0 && st.borderBottomStyle !== 'none') || (parseFloat(st.borderLeftWidth) > 0 && st.borderLeftStyle !== 'none');
                 const drawn = isSvg(d) ? d.tagName.toLowerCase() === 'svg' : /^(img|canvas|input)$/i.test(d.tagName);
-                if (drawn || stroked || d.hasAttribute('data-ws-slot')) { const q = d.getBoundingClientRect(); if (q.width && q.height) inkB = Math.max(inkB, q.bottom); }
+                if (drawn || stroked || d.hasAttribute('data-ws-slot')) { const q = d.getBoundingClientRect(); if (q.width && q.height) take(q); }
             }
-            if (inkB > -Infinity) { const cs0 = getComputedStyle(cell); neededPx = (inkB - r.top) + parseFloat(cs0.paddingBottom || 0) + parseFloat(cs0.borderBottomWidth || 0); }
+            if (inkB > -Infinity && state === 'blank') { const cs0 = getComputedStyle(cell); neededPx = (inkB - r.top) + parseFloat(cs0.paddingBottom || 0) + parseFloat(cs0.borderBottomWidth || 0); }
+            if (inkB > -Infinity) { inkTopPx = inkT - r.top; inkBotPx = inkB - r.top; inkLeftPx = inkL - r.left; inkRightPx = r.right - inkR; }
         }
-        return { fits, hPx, rH: r.height, padL, padR, ctx, slackPx, inkPx: inkHi > inkLo ? inkHi - inkLo : 0, neededPx };
+        return { fits, hPx, rH: r.height, padL, padR, ctx, slackPx, inkPx: inkHi > inkLo ? inkHi - inkLo : 0, neededPx, inkTopPx, inkBotPx, inkLeftPx, inkRightPx };
     };
     /** Fold one cell's reading into the item's figures (and measure its judge modes, which re-lay the root). */
     const fold = (it, c, inner, m) => {
@@ -2599,7 +2606,11 @@ function measureFresh(items, { size, look, cols, bodies, ctxOf, serial = false }
         const modes = Object.assign({}, b0.modes || {});
         for (const mode of Object.keys(vary)) modes[mode] = vary[mode] === null || modes[mode] === null ? null : Math.max(modes[mode] || 0, vary[mode]);
         best.set(it, { hMm: Math.max(b0.hMm, m.hPx / PX_PER_MM), fits: b0.fits && m.fits, modes, inkW,
-            slackMm: Math.min(b0.slackMm === undefined ? Infinity : b0.slackMm, m.slackPx / PX_PER_MM), inkMm: Math.max(b0.inkMm || 0, (m.inkPx || 0) / PX_PER_MM), neededMm: Math.max(b0.neededMm || 0, (m.neededPx || 0) / PX_PER_MM) });
+            slackMm: Math.min(b0.slackMm === undefined ? Infinity : b0.slackMm, m.slackPx / PX_PER_MM), inkMm: Math.max(b0.inkMm || 0, (m.inkPx || 0) / PX_PER_MM), neededMm: Math.max(b0.neededMm || 0, (m.neededPx || 0) / PX_PER_MM),
+            inkTopMm: Math.min(b0.inkTopMm === undefined ? Infinity : b0.inkTopMm, Number.isFinite(m.inkTopPx) ? m.inkTopPx / PX_PER_MM : Infinity),
+            inkBotMm: Math.max(b0.inkBotMm === undefined ? -Infinity : b0.inkBotMm, Number.isFinite(m.inkBotPx) ? m.inkBotPx / PX_PER_MM : -Infinity),
+            inkLeftMm: Math.min(b0.inkLeftMm === undefined ? Infinity : b0.inkLeftMm, Number.isFinite(m.inkLeftPx) ? m.inkLeftPx / PX_PER_MM : Infinity),
+            inkRightMm: Math.min(b0.inkRightMm === undefined ? Infinity : b0.inkRightMm, Number.isFinite(m.inkRightPx) ? m.inkRightPx / PX_PER_MM : Infinity) });
     };
     try {
         cols.forEach((c, ci) => {
@@ -2631,6 +2642,9 @@ function measureFresh(items, { size, look, cols, bodies, ctxOf, serial = false }
                 if (b.inkMm > 0) it.measured[c].inkMm = Math.ceil(b.inkMm * 10) / 10;
                 // (lf-partopts A r3: the blank cell's needed height - its ink's bottom and bottom padding; the offer gate's EB-BAND)
                 if (b.neededMm > 0) it.measured[c].neededMm = Math.floor(b.neededMm * 10) / 10;
+                // (KEYLABEL-CLEAR: the ink's top and bottom from the cell's top over both states - a key label's clear strips)
+                if (Number.isFinite(b.inkTopMm) && Number.isFinite(b.inkBotMm)) { it.measured[c].inkTopMm = Math.floor(b.inkTopMm * 10) / 10; it.measured[c].inkBotMm = Math.ceil(b.inkBotMm * 10) / 10; }
+                if (Number.isFinite(b.inkLeftMm) && Number.isFinite(b.inkRightMm)) { it.measured[c].inkLeftMm = Math.floor(b.inkLeftMm * 10) / 10; it.measured[c].inkRightMm = Math.floor(b.inkRightMm * 10) / 10; }
                 if (b.modes && Object.keys(b.modes).length) {
                     it.measured[c].modes = {};
                     for (const [mode, h] of Object.entries(b.modes)) it.measured[c].modes[mode] = h === null ? null : Math.ceil(h * 10) / 10;
@@ -4577,6 +4591,67 @@ function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     return out;
 }
 
+/**
+ * PSC-REVIEW (card design/cards/psc-review, signed 2026-11-20): the Quick review's candidate skills for a Pre-skill Check of `sk`,
+ * per CCSS domain - {domain: [{categoryId, skillId, domain, tag}]}, each list in pool order: the 8/10-passed skills
+ * (redesign-passed.js) first, then the earlier grades nearest first, then the pupil's own grade. A skill is a candidate when it
+ * is live, tagged (SKILL_STANDARDS, its primary CCSS code gives the domain), at the pupil's grade or up to two below, and is neither the
+ * lesson skill nor one of `exclude` (its prerequisites: they are the check). Pure over the app's tables, so reproducible.
+ */
+const REVIEW_DOMAIN_NAMES = Object.freeze({ CC: 'Counting', OA: 'Operations', NBT: 'Base Ten', NF: 'Fractions', 'MD-m': 'Measurement', 'MD-d': 'Data', G: 'Geometry' });
+// (the CCSS Measurement & Data clusters that are DATA, by grade: K.MD.B classify, 1.MD.C, 2.MD.D, 3-5.MD.B represent and interpret)
+const MD_DATA_CLUSTER = Object.freeze({ K: 'B', 1: 'C', 2: 'D', 3: 'B', 4: 'B', 5: 'B' });
+export function reviewDomainOf(categoryId, skillId) {
+    const e = SKILL_STANDARDS[`${categoryId}:${skillId}`];
+    const code = e && !e.approx && !e.pool && Array.isArray(e.ccss) ? e.ccss[0] : '';
+    const m = /^(K|\d)\.([A-Z]+)\.([A-Z])?/.exec(String(code || '').toUpperCase());
+    if (!m) return '';
+    const [, g, d, c] = m;
+    if (d === 'MD') return MD_DATA_CLUSTER[g] && c === MD_DATA_CLUSTER[g] ? 'MD-d' : 'MD-m';
+    if (d === 'SP') return 'MD-d';
+    return REVIEW_DOMAIN_NAMES[d] ? d : '';
+}
+const REVIEW_GRADE_SPAN = 2;
+export function reviewCandidates(sk, exclude = [], perDomain = 12) {
+    const own = (() => { try { return GRADE_RANK(getSkillGrade(sk.skillId, sk.categoryId)); } catch (e) { return null; } })();
+    if (own === null) return {};
+    const out = Object.fromEntries(Object.keys(REVIEW_DOMAIN_NAMES).map((d) => [d, []]));
+    // (K has no Fractions; Fractions from grade 3 - card)
+    if (own < 3) delete out.NF;
+    const skip = new Set([`${sk.categoryId}:${sk.skillId}`, ...exclude.map((x) => `${x.categoryId}:${x.skillId}`)]);
+    // (a prerequisite named by a provider may carry a preset or host id only: its id is passed over in every category)
+    const skipIds = new Set([sk.skillId, ...exclude.flatMap((x) => [x.skillId, x.presetId]).filter(Boolean)]);
+    const all = [];
+    let order = 0;
+    for (const [cat, list] of Object.entries(SKILLS)) {
+        if (!Array.isArray(list) || /mixed/.test(cat)) continue;
+        for (const s of list) {
+            order++;
+            if (!s || !s.v || s.retired || s.tombstone || s.hidden || /^mixed_/.test(s.v)) continue;
+            const key = `${cat}:${s.v}`;
+            if (skip.has(key) || skipIds.has(s.v)) continue;
+            try { if (isMixedMetaSkill(s.v)) continue; } catch (e) { /* keep */ }
+            let g = null;
+            try { g = GRADE_RANK(getSkillGrade(s.v, cat)); } catch (e) { g = null; }
+            // (lead A24 item 5, 2026-11-21: the 2-grade window - the pupil's grade down to two grades below; a domain with nothing
+            // in it is skipped, so a grade-3 page takes no K counting)
+            if (g === null || g > own || g < own - REVIEW_GRADE_SPAN) continue;
+            const domain = reviewDomainOf(cat, s.v);
+            if (!domain || !out[domain]) continue;
+            all.push({ categoryId: cat, skillId: s.v, domain, rank: [REDESIGN_PASSED.has(key) ? 0 : 1, g < own ? own - g : 99, order],
+                // (critic qreview r1 REVIEW-TAG-ID: the label of THIS category's skill - SKILL_FULL_LABELS is keyed by id alone, and
+                // fractions:identify took placevalue:identify's "Name the Place")
+                tag: `${REVIEW_DOMAIN_NAMES[domain]} \u00b7 ${String(cleanSkillLabel(s.l) || s.t || s.v).replace(/\s*\([^)]*\)/g, "").trim()}`, domainName: REVIEW_DOMAIN_NAMES[domain] });
+        }
+    }
+    all.sort((a, b) => a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1] || a.rank[2] - b.rank[2]);
+    // (card: each review item keeps its own KIT cell - a skill still drawn by the legacy print path is passed over - and is never a
+    // preset dealt by a prerequisite's host (sub_2d_1d under sub_100_no_regroup, PSC-TWIN-MIX); one seeded question tells, unmeasured)
+    const kit = (c) => { try { const q = generateQuestionFor({ category: c.categoryId, skill: c.skillId, seed: 1 }); return !!kitCellSpec(q) && !(q && (skipIds.has(q.skillId) || skipIds.has(q.presetId)));  } catch (e) { return false; } };
+    for (const c of all) if (out[c.domain].length < perDomain && kit(c)) out[c.domain].push({ categoryId: c.categoryId, skillId: c.skillId, domain: c.domain, tag: c.tag, short: c.domainName });
+    return out;
+}
+
 /** Roles whose cells show a finished answer in the skill's own slot (they need `canShow`). */
 const SHOWS_WORK = new Set(['error-analysis', 'true-false', 'reason-it']);
 
@@ -4594,7 +4669,7 @@ const SHOWS_WORK = new Set(['error-analysis', 'true-false', 'reason-it']);
 async function buildRoleSheet(n, metaOf) {
     const mod = ROLE_MODULES[n.role];
     const reqSkills = n.sections.flatMap((s) => s.skills);
-    const pools = (mod.sources(reqSkills, { earlier: earlierSkills, lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
+    const pools = (mod.sources(reqSkills, { earlier: earlierSkills, review: n.perQuestion || n.routes ? null : reviewCandidates, lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
     if (!pools.length) throw new Error(`buildSheet: ${n.role} has no skill to print`);
     // (the skills a role sources for itself - a pre-skill check's earlier skills, a review's - take the role's option values
     // too: provider roleOpts, identify's place heads off on the unaided roles, lead ruling PEDAGOGY 4.1a 2026-11-13)
@@ -4630,7 +4705,7 @@ async function buildRoleSheet(n, metaOf) {
     const needsShow = SHOWS_WORK.has(n.role);
     const strictShow = n.role === 'error-analysis';
     const input = {
-        items: [], skills: allSkills, pools: pools.map((p) => ({ id: p.id, weight: p.weight || 1 })),
+        items: [], skills: allSkills, pools: pools.map((p) => Object.assign({ id: p.id, weight: p.weight || 1 }, p.review ? { review: p.review } : {})),
         ctx, header, form: n.form, seed: n.seed, labels: n.labels, lesson: n.lesson,
         // (lf-roles: the title's MEASURED lines, for a role whose title it composes itself - review.js "Review: <topic>")
         titleLinesOf: (text, size) => measureTitleLines(text, size || n.size),
@@ -4700,6 +4775,13 @@ async function buildRoleSheet(n, metaOf) {
     const dealPool = (pool, pi, want, seen0 = null, pageFam = null) => {
         const base = (n.seed + pi * 100003) >>> 0;
         const st = { seen: new Set(seen0 || []), kept: new Map() };
+        // (critic qreview r3, REVIEW-VARIES: a Quick review pool deals ONE item, and a generator puts its edge case at a page's first
+        // place - 12:00, 12:30, one coin, the hundreds digit - so every sheet printed that same case. The pool starts at a seeded
+        // later place of the page, on a freshly opened page deal: itemIndex 0 would have opened it)
+        if (pool.review) {
+            resetPageDeals();
+            for (const sk of pool.skills) { const k = `${sk.categoryId}:${sk.skillId}`; let h = (Number(n.seed) >>> 0) || 1; for (const ch of k) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; st.kept.set(k, 1 + ((h ^ (h >>> 15)) >>> 0) % 6); }
+        }
         const flags = flagsFor(want);
         const out = [];
         let next = 0;
@@ -4764,7 +4846,8 @@ async function buildRoleSheet(n, metaOf) {
             }
             const k = out.length;
             const prepared = typeof mod.prepare === 'function'
-                ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look })
+                // (a Pre-skill Check's Quick review pool names its review and the sheet's skills: its item takes its own prompt)
+                ? mod.prepare(it, Object.assign({ index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look }, pool.review ? { review: pool.review, skills: allSkills } : {}))
                 : it;
             if (!prepared) return false;
             prepared.pool = pool.id;
@@ -4878,7 +4961,8 @@ async function buildRoleSheet(n, metaOf) {
     const PROBE = mod.PROBE || { 'scripted-model': 1, stretch: 2, 'word-problems': 4, 'reason-it': 4, 'fact-probe': 20 }[n.role] || 8;
     const probe = {};
     pools.forEach((p, pi) => {
-        probe[p.id] = dealPool(p, pi, PROBE);
+        // (a pool may ask a smaller probe - the Pre-skill Check's Quick review pools deal one item each, PSC-REVIEW)
+        probe[p.id] = dealPool(p, pi, p.probe || PROBE);
         measure(probe[p.id]);
         input.floors[p.id] = floorOf(probe[p.id]);
     });

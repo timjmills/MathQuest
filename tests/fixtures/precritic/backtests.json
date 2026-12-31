@@ -16598,6 +16598,346 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "psc-review-band",
+   "kind": "commit-pair",
+   "check": "card design/cards/psc-review (owner ruling 2026-11-20): a Pre-skill Check with room under its check prints a Quick review band of earlier skills, one per CCSS domain in turn (the grade's), never the lesson skill or a prerequisite, seeded; two scores Check __/n and Review __/m; the key labels each review answer <domain> · <skill>",
+   "rule": "ws-psc-review PSC-REVIEW-DOMAINS / PSC-SCORES",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-REVIEW-DOMAINS,PSC-SCORES",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "e4b28d588",
+    "state": "no Quick review band, one Score: 12 findings on add_facts M/L, div_facts M (R1, S1, S2, S3)"
+   },
+   "pass": {
+    "commit": "edfa8cd7a",
+    "state": "pre-skill-check.js reviewRows + print-sheet.js reviewCandidates: add_facts M 4 / L 2, div_facts M 4 review items, both scores, key labels"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-ebpage",
+   "kind": "commit-pair",
+   "check": "EB-PAGE on every Pre-skill Check page (6e130f36f, lead 2026-11-20 item 1): the at-ceiling fact check page is filled by the Quick review band (card design/cards/psc-review), not left 42-61 % white",
+   "rule": "ws-empty-band EB-PAGE (pre-skill-check, every page)",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill addition:add_facts,subtraction:sub_facts,multiplication:mult_facts,division:div_facts --roles pre-skill-check --sizes M --hosts none --page-fill --only EB-PAGE && node tests/scripts/ws-empty-band.cjs --skill addition:add_facts,subtraction:sub_facts --roles pre-skill-check --sizes L --hosts none --page-fill --only EB-PAGE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "e4b28d588",
+    "state": "add/sub/mult_facts M 42 %, div_facts M 53 %, add/sub_facts L 60 % white"
+   },
+   "pass": {
+    "commit": "edfa8cd7a",
+    "state": "the Quick review rows fill the last page (M 4 items, add/sub L 2 items); mult/div_facts L (31 / 33 %) and sub_wp_20 L p1 (51 %, not the last page) stay red, for a ruling"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-ebpage-l",
+   "kind": "commit-pair",
+   "check": "EB-PAGE on every Pre-skill Check page, the L pages left red by the first Quick review build (lead ruling A24 item 1): mult_facts L 31 %, div_facts L 33 %, sub_wp_20 L p1 51 % white",
+   "rule": "ws-empty-band EB-PAGE (pre-skill-check, every page)",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill multiplication:mult_facts,division:div_facts,subtraction:sub_wp_20 --roles pre-skill-check --sizes L --hosts none --page-fill --only EB-PAGE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "39cdc584e",
+    "state": "mult_facts L 31 %, div_facts L 33 %, sub_wp_20 L p1 51 % white (review rows of 4 or 2 only, ink >= 72 % of the cell, last page only)"
+   },
+   "pass": {
+    "commit": "d8ff5a1c6",
+    "state": "pre-skill-check.js: 3-column choice (measureCols, checkColsOf, review rows of 3), the review side rule (the wider empty side < 27 % of the cell), page 1 of a 2-page check takes review rows: mult_facts L 9 %, div_facts L 11 %, sub_wp_20 L p1 16 % / p2 23 %"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-clear",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-CLEAR (lead ruling A24 item 5): on every Quick review answer in the key, the grey <domain> · <skill> label box does not intersect the cell's ink box (union of the painted parts, label and number tab aside) and stays inside its cell",
+   "rule": "ws-psc-review KEYLABEL-CLEAR",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-CLEAR",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b78a07ef",
+    "state": "the label at the cell's top-right corner over the item's first line: 8 overlaps on add_facts M, div_facts M/L, mult_facts M/L (e.g. Operations · Addition Word Problems 40.3 x 2.0 mm)"
+   },
+   "pass": {
+    "commit": "8b520fd20",
+    "state": "print-sheet.js measures each cell's ink box in both states (inkTop/Bot/Left/RightMm); pre-skill-check.js keyTagPlace lays the label in a clear strip (foot, top right of the tab, or a column beside the ink) and passes over an item with none; answer-key.js draws it there"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-grade",
+   "kind": "commit-pair",
+   "check": "PSC-REVIEW-GRADE (lead ruling A24 item 5): Quick review items come only from the pupil's grade down to two grades below; a domain with nothing in that window is skipped (a grade-3 page takes no K counting)",
+   "rule": "ws-psc-review PSC-REVIEW-GRADE",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-REVIEW-GRADE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "87fb8dcf5",
+    "state": "div_facts / mult_facts (grade 3) review K skills: comparing:classify_count at M, counting:count_objects at L (4 findings)"
+   },
+   "pass": {
+    "commit": "352c8244a",
+    "state": "print-sheet.js reviewCandidates skips a skill below the pupil's grade minus 2 (REVIEW_GRADE_SPAN), 12 candidates a domain"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-grey",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-GREY (lf-roles critic qreview r1 #1): every Quick review key label prints in the one grey (computed colour = the --ws-grey token) and has no [data-ws-key-ans] on it or an ancestor",
+   "rule": "ws-psc-review KEYLABEL-GREY",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-GREY",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): tagKeyAnswers tagged the key-only label as an added mark (data-ws-key-ans data-ws-key-add), so the key ink !important rule printed it rgb(194,65,12): 44 labels on the default fixtures"
+   },
+   "pass": {
+    "commit": "de58999de",
+    "state": "key-short.js tagKeyAnswers passes [data-review-label] over; the label stays an untagged sibling in the cell, grey (no CSS change)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-words",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-WORDS (critic qreview r1 #2, lead A32-2): each key label is one line and no word of it spans two line boxes (Range rects)",
+   "rule": "ws-psc-review KEYLABEL-WORDS",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-WORDS",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): side-column labels 10-15 mm wide under overflow-wrap:anywhere: 53 findings, e.g. \"Counting · More/Fewer/Same Groups\" on 8 lines, \"Operations\" broken"
+   },
+   "pass": {
+    "commit": "baedb54be",
+    "state": "keyTagPlace lays one line in the foot or the top strip (full tag, then the domain name alone), else passes the item over; answer-key draws it nowrap"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-tag-id",
+   "kind": "commit-pair",
+   "check": "REVIEW-TAG-ID (critic qreview r1 #3): each review tag (chosen items and every candidate in meta.reviewFit.cands) names the label of that category + skill in SKILLS",
+   "rule": "ws-psc-review REVIEW-TAG-ID",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-TAG-ID",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): reviewCandidates read SKILL_FULL_LABELS[id] (keyed by id alone): fractions:identify tagged \"Name the Place\" (placevalue:identify) on div/mult_facts M and L"
+   },
+   "pass": {
+    "commit": "b8dc5c2e9",
+    "state": "the tag cleans the skill's own l (data.js cleanSkillLabel, shared with SKILL_FULL_LABELS)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-instr",
+   "kind": "commit-pair",
+   "check": "REVIEW-INSTR (critic qreview r1 #4): a Quick review cell answering in a choice / check / shade / circle slot prints its own verb prompt ([data-review-prompt])",
+   "rule": "ws-psc-review REVIEW-INSTR",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-INSTR",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): 13 review cells (fact family Yes/No, odd/even boxes, a.m./p.m., more/fewer groups) under only \"Quick review. Solve each one.\""
+   },
+   "pass": {
+    "commit": "5d6597615",
+    "state": "pre-skill-check prepare gives each review item its library instruction as a measured prompt line at the top of its cell (pure compute instructions excepted)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-order",
+   "kind": "commit-pair",
+   "check": "PSC-REVIEW-ORDER (critic qreview r1 #5): every review number is after every check number, on two-page checks too",
+   "rule": "ws-psc-review PSC-REVIEW-ORDER",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-REVIEW-ORDER",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): sub_wp_20 L: review 9-10 on page 1, check 11-16 on page 2"
+   },
+   "pass": {
+    "commit": "e3db32ba6",
+    "state": "review grids start after the whole check (rStart): sub_wp_20 L page 1 review 15-16, page 2 check 9-14"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-bank",
+   "kind": "commit-pair",
+   "check": "REVIEW-BANK (critic qreview r2 F1): a review story prints no word bank holding a word its story never says",
+   "rule": "ws-psc-review REVIEW-BANK",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-BANK",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_decimal M item 9: \"beads, boxes, days\" beside a story of beads"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "a column story with a unit bank is never a review item (reviewBarred)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-giveaway",
+   "kind": "commit-pair",
+   "check": "REVIEW-GIVEAWAY (critic qreview r2 F2): no one-ten rod item under \"One rod is one ten.\", no single coin to count",
+   "rule": "ws-psc-review REVIEW-GIVEAWAY",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-GIVEAWAY",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "sub_facts L item 10: one rod, \"1 tens\""
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "one ten is dealt again (reviewBarred)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-plural",
+   "kind": "commit-pair",
+   "check": "REVIEW-PLURAL (critic qreview r2 F6): a prompt that says \"numbers\" / \"each number\" has two or more answers",
+   "rule": "ws-psc-review REVIEW-PLURAL",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-PLURAL",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_facts M item 14: \"Write the missing numbers.\" over one box"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "onePrompt says it in the singular over one gap"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-prompt-top",
+   "kind": "commit-pair",
+   "check": "REVIEW-PROMPT-TOP (critic qreview r2 F4): the prompts of one review row start within 1 mm of one height",
+   "rule": "ws-psc-review REVIEW-PROMPT-TOP",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-PROMPT-TOP",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_facts M: prompts 3.0 / 11.5 mm under the cell top"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": ".mq-revcell: the prompt stands at the cell top, no tab spacer above it"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-foot",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-FOOT (critic qreview r2 F5): every review key label stands in its cell foot",
+   "rule": "ws-psc-review KEYLABEL-FOOT",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-FOOT",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "sub_facts L, add_decimal L: labels at the cell top"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "reviewPadMm gives every review cell the room its label needs in the foot"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-varies",
+   "kind": "commit-pair",
+   "check": "REVIEW-VARIES (critic qreview r3): over 8 seeds a review skill deals more than one item",
+   "rule": "ws-psc-review REVIEW-VARIES",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-VARIES",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4a0635a31",
+    "state": "the pool starts at place 0 of the page deal: Time to the Hour 12:00 and Time to Half Hour 12:30 on every seed"
+   },
+   "pass": {
+    "commit": "c8329957b",
+    "state": "a review pool starts at a seeded place 1-6 of a fresh page deal"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-form",
+   "kind": "commit-pair",
+   "check": "REVIEW-FORM (critic qreview r4 F1, F3): over every skill the band can deal, the prompt says what this item asks",
+   "rule": "ws-psc-review REVIEW-FORM",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-FORM",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "273be5627",
+    "state": "fractions:identify \"Write the fraction, or circle the model that shows it.\" over one bar; 17 mismatches over 134 pool skills"
+   },
+   "pass": {
+    "commit": "abf8ebb17",
+    "state": "formPrompt gives each item the prompt of its own task form"
+   },
+   "browser": true
   }
  ]
 }
