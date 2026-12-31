@@ -740,7 +740,7 @@ export function prepare(it, info = {}) {
         // (a partition's bars are printed, its diagram is what the pupil wrote: the tag stands over the diagram, not over the gap between them -
         // critic lf-algebra r1 D11)
         const overDiagram = partitionFix && !story && kind !== 'draw' && /<span class="fm-pw" /.test(body);
-        const tagAt = (html) => (overDiagram ? html.replace(/(<span class="fm-pw" [^>]*?style=")([^"]*"[^>]*>)/, `$1position:relative;$2<span class="mq-pupiltag" style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:50%;transform:translateX(-50%)">${esc(who)} ${verb}:</span>`) : html);
+        const tagAt = (html) => (overDiagram ? html.replace(/(<(?:span|div)[^<>]*? style=")([^"]*"[^<>]*>)(?=<span class="fm-pw" )/, `$1position:relative;$2<span class="mq-pupiltag" style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:50%;transform:translateX(-50%)">${esc(who)} ${verb}:</span>`) : html);
         const shownWork = overDiagram ? `<div class="mq-judge-work" style="position:relative${workW}">${task}${tagAt(noLeadMargin(pupilInk(body)))}`
             + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>'
             : `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
