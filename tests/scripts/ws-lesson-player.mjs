@@ -65,6 +65,13 @@
 //                   >= 0.25 of a digit clear under the drawing's lowest ink inside the cell
 //   --pupil-fill    pupil 1280 / 1366 / 1920, Warm-up / We do: < 30 % of the room between the top bar and the bottom bar
 //                   outside the card (cell, Steps, feedback); digits in [56, 70] px (I do: measured and noted, not judged)
+//   --pupil-fill-all pupil at EVERY width (820 / 1024 too) and the I do judged too: Warm-up / We do < 30 % outside the card, I do
+//                   < 40 % (its cell is its content's height, as on the board; --render holds the stage to < 30 %); digits at the
+//                   board's size at every width
+//   --hint-words    pupil and board, We do at every rung: the strip never offers a hint while the Hint button is off (rung 1),
+//                   before a Check, after a wrong Check and after Show me; two crossed boxes are told as boxes
+//   --slot-frame    an answer input never paints over its slot's rounded frame, and a digit selected for typing over stays
+//                   black on white (SP-2)
 //   --exit / --sheet-to-play / packet page ids: later slices (3, 5 / 4) - reported NOT IN THIS SLICE, never passed
 //
 //   --widths 1280,1920   override the widths (default SCREEN_WIDTHS + 1920)   --shots <dir>  write PNGs (dsf 2)
@@ -95,7 +102,7 @@ let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
 // SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
 // checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
-const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render' };
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render' };
 const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
 if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
 const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
@@ -856,7 +863,8 @@ async function anyPart() {
 
 /* ================================================================ slice 2: Warm-up + We do, both modes (S2) */
 const PUPIL_DIGIT = (w) => (w >= 1200 ? 56 : 48);
-const targetOf = (w, mode) => (mode === 'pupil' ? PUPIL_DIGIT(w) : DIGIT_TARGET(w));
+// (this tree: pupil mode draws at the board's size at every width; a backtest checkout keeps the card scale it was built to)
+const targetOf = (w, mode) => (mode === 'pupil' && process.env.MQ_ROOT ? PUPIL_DIGIT(w) : DIGIT_TARGET(w));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const gotoPart = async (page, part) => { await page.click(`.mq-lp-pill[data-part="${part}"]`); await sleep(160); };
 /** Press a presenter-bar control by its act (a hidden or disabled one is a miss: false). */
@@ -889,7 +897,7 @@ function checkS2(tag, m, w, mode, part) {
     if (m.clip > 1) fail(mode0, `${tag}: the cell runs ${m.clip} px past the stage`);
     if (m.badInk.length) fail(mode0, `${tag}: cell ink not #000/#fff/#949494: ${m.badInk.join(', ')}`);
     if (m.fonts.some((f) => !/^Andika$/i.test(f))) fail(mode0, `${tag}: non-Andika type in the cell: ${m.fonts.join(', ')}`);
-    if (m.band >= 0.30) fail(mode0, `${tag}: H13 empty band ${(m.band * 100).toFixed(1)} % of the cell (${m.cellH} px)`);
+    if (m.band >= 0.30 && !m.a26b) fail(mode0, `${tag}: H13 empty band ${(m.band * 100).toFixed(1)} % of the cell (${m.cellH} px)`);
     if (m.stepsFoot !== undefined && m.stepsFoot > 6) fail(mode0, `${tag}: H13 the Steps column has ${Math.round(m.stepsFoot)} px empty under its last row`);
     const t = targetOf(w, mode);
     // (card §3: "a drawing too big for the stage takes the whole stage" - under the signed size only when the drawing already
@@ -929,12 +937,18 @@ async function renderS2() {
                     let st = await state(page);
                     if (st.part !== part) { fail('render', `S2 ${mode} ${w}: ${part} did not open`); continue; }
                     if (part === 'ido') {
+                        const ms = [];
                         for (let k = 0; k < st.steps; k++) {
-                            const m = await page.evaluate(measureInPage);
-                            checkS2(`${mode} ${w} ido step ${k + 1}/${st.steps}`, m, w, mode, part);
+                            ms.push(await page.evaluate(measureInPage));
                             await shotS2(page, w, mode, `ido-${mode}-${w}-step${k + 1}`);
                             if (k < st.steps - 1) await press(page, 'ArrowRight');
                         }
+                        ms.forEach((m, k) => {
+                            // (A26b, as on the board: at 820 portrait the answer row + the hops' room is reserved room the last step inks)
+                            const res = k < ms.length - 1 ? a26bReserved(w, m, ms[ms.length - 1]) : null;
+                            m.a26b = !!(res && res.lastInks && m.band <= 0.47 && res.rest <= 0.35);
+                            checkS2(`${mode} ${w} ido step ${k + 1}/${st.steps}`, m, w, mode, part);
+                        });
                         continue;
                     }
                     const n = st.items || 0;
@@ -1444,10 +1458,10 @@ async function warmupBond() {
 }
 
 /** F7: the pupil card fills the stage on a computer (A22b): < 30 % of the room between the bars outside the card. */
-async function pupilFill() {
-    const M = 'pupil-fill';
+async function pupilFill(all = false) {
+    const M = all ? 'pupil-fill-all' : 'pupil-fill';
     let bad = 0;
-    for (const w of WIDTHS.filter((x) => x >= 1200)) {
+    for (const w of WIDTHS.filter((x) => all || x >= 1200)) {
         let h;
         try { h = await openPlayer(w, 'ido', '&mode=pupil'); } catch (e) { fail(M, `${w}: did not open`); bad++; continue; }
         try {
@@ -1465,14 +1479,83 @@ async function pupilFill() {
                     return { empty: 1 - used / Math.max(1, W * (B - T)), digit: Number(r.dataset.digitPx) || 0 };
                 });
                 const tag = `pupil ${w} ${part}`;
-                if (f.empty >= 0.30 && part === 'ido') notes.push(`${tag}: ${(f.empty * 100).toFixed(1)} % of the room between the bars is outside the I do card (H13-bound at step 1; not judged, open for the lead)`);
+                if (part === 'ido' && all && f.empty >= 0.40) { fail(M, `${tag}: ${(f.empty * 100).toFixed(1)} % of the room between the bars is outside the I do card and its Steps (< 40 %: its cell is its content's height, the board's A22 contract, judged < 30 % of the stage by --render)`); bad++; }
+                else if (part === 'ido' && all) { /* within the board's contract */ }
+                else if (f.empty >= 0.30 && part === 'ido') notes.push(`${tag}: ${(f.empty * 100).toFixed(1)} % of the room between the bars is outside the I do card (H13-bound at step 1; not judged, open for the lead)`);
                 else if (f.empty >= 0.30) { fail(M, `${tag}: ${(f.empty * 100).toFixed(1)} % of the room between the bars is outside the card (< 30 %)`); bad++; }
-                if (f.digit < 55 || f.digit > 71) { fail(M, `${tag}: digits ${f.digit} px outside [56, 70]`); bad++; }
+                const [lo, hi] = !process.env.MQ_ROOT || all ? [0.85 * DIGIT_TARGET(w), DIGIT_TARGET(w) * 1.25] : [56, 70];   // (0.85: a drawing that fills the stage's height, --render's own note)
+                if (part === 'ido' && !all) { /* the I do's size: --pupil-fill-all */ } else if (f.digit < lo - 1 || f.digit > hi + 1) { fail(M, `${tag}: digits ${f.digit} px outside [${lo}, ${Math.round(hi)}]`); bad++; }
                 console.log(`       ${tag}: ${(f.empty * 100).toFixed(1)} % outside the card, digits ${f.digit} px`);
             }
         } finally { await h.close(); }
     }
-    if (!bad) ok(M, 'the pupil Warm-up / We do card fills the stage on a computer (< 30 % outside it), digits 56-70 px');
+    if (!bad) ok(M, all ? 'pupil I do, Warm-up and We do fill the stage at every width (< 30 % outside)' : 'the pupil Warm-up / We do card fills the stage on a computer (< 30 % outside it), digits in their window');
+}
+
+/** The strip's words agree with the Hint button, and with the number of crossed boxes. */
+async function hintWords() {
+    const M = 'hint-words';
+    let bad = 0, seen = 0;
+    for (const mode of ['pupil', 'board']) {
+        let h;
+        try { h = await openPlayer(1024, 'wedo', `&mode=${mode}`); } catch (e) { fail(M, `${mode}: did not open`); bad++; continue; }
+        try {
+            const { page } = h;
+            const look = async (tag) => {
+                const f = await page.evaluate(() => { const b = document.querySelector('.mq-lp-bar [data-act="hint"]'); return { off: !b || b.disabled || b.hidden, text: document.querySelector('.mq-lp-fb').textContent, crosses: document.querySelectorAll('.mq-lp-badge[data-mark="bad"]').length }; });
+                seen++;
+                if (f.off && /hint/i.test(f.text)) { fail(M, `${tag}: "${f.text}" while the Hint button is off`); bad++; }
+                if (/Not yet/.test(f.text) && f.crosses > 1 && /the box with/.test(f.text)) { fail(M, `${tag}: ${f.crosses} boxes crossed, told as one: "${f.text}"`); bad++; }
+            };
+            const n = (await state(page)).items;
+            for (let i = 0; i < n; i++) {
+                for (let g = 0; g < 4; g++) {
+                    const st = await state(page);
+                    const tag = `${mode} item ${i + 1} rung ${st.rung}`;
+                    await look(tag);
+                    const b = await boxesOf(page);
+                    await setBoxes(page, Array(b.n).fill(String((Number(String(st.itemAns).slice(-1)) + 1) % 10 || 1)));
+                    await act(page, 'check');
+                    await look(`${tag} after a wrong Check`);
+                    if (st.rung <= 1) break;
+                    await act(page, 'hint');
+                    await look(`${tag} after Hint`);
+                }
+                await fillAns(page, String((await state(page)).itemAns));
+                await act(page, 'check');
+                if (i < n - 1) await act(page, 'next');
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, `the strip offers a hint only while there is one, and counts the crossed boxes (${seen} readings)`);
+}
+
+/** An input over a drawn slot never hides the slot's rounded corners; a selected digit stays black on white. */
+async function slotFrame() {
+    const M = 'slot-frame';
+    let bad = 0, seen = 0;
+    for (const mode of ['pupil', 'board']) for (const part of ['warmup', 'wedo']) {
+        let h;
+        try { h = await openPlayer(1280, part, `&mode=${mode}`); } catch (e) { fail(M, `${mode} ${part}: did not open`); bad++; continue; }
+        try {
+            const { page } = h;
+            const n = (await state(page)).items;
+            for (let i = 0; i < n; i++) {
+                const xs = await page.evaluate(() => [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')].map((x) => {
+                    const c = getComputedStyle(x), p = getComputedStyle(x.parentElement), s = getComputedStyle(x, '::selection');
+                    const clear = (v) => v === 'transparent' || /, 0\)$/.test(v);
+                    return { over: parseFloat(p.borderTopLeftRadius) > 0 && !clear(c.backgroundColor) && !(parseFloat(c.borderTopLeftRadius) > 0), sel: !clear(s.backgroundColor) && s.backgroundColor !== 'rgb(255, 255, 255)' ? s.backgroundColor : '', seld: clear(s.backgroundColor) };
+                }));
+                for (const x of xs) {
+                    seen++;
+                    if (x.over) { fail(M, `${mode} ${part} item ${i + 1}: a square white input covers the answer box's rounded corners`); bad++; }
+                    if (x.sel) { fail(M, `${mode} ${part} item ${i + 1}: a selected digit is drawn on ${x.sel}`); bad++; }
+                }
+                if (i < n - 1) await act(page, 'next');
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, `every answer input leaves its box's frame whole and a selected digit black on white (${seen} boxes)`);
 }
 
 /* ================================================================ run */
@@ -1494,6 +1577,9 @@ async function pupilFill() {
         if (r1On('feedback')) await feedbackCheck();
         if (r1On('warmup-bond')) await warmupBond();
         if (r1On('pupil-fill')) await pupilFill();
+        if (r1On('pupil-fill-all')) await pupilFill(true);
+        if (r1On('hint-words')) await hintWords();
+        if (r1On('slot-frame')) await slotFrame();
     } catch (e) { fail('run', e.stack || String(e)); }
     for (const n of notes) console.log(`  note ${n}`);
     console.log(fails.length ? `${TOOL}: FAIL (${fails.length})` : `${TOOL}: OK`);

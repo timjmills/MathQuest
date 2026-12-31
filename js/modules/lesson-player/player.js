@@ -21,7 +21,7 @@
 // where the packet prints no such band. Each answer slot of the kit drawing becomes an input in place (one per digit where
 // the paper slot has digit places), with live per-digit marks (SP-31, chrome: data-ws-feedback, SP-30). We do runs the hint
 // fade (P-ON-7): item i opens at rung i+1 - board: the teacher drives the rung with Hint / Next; pupil: a right Check moves
-// the next item down a rung, a wrong one keeps it - and no hint ever writes into a box (P-ON-8). Pupil mode is the card
+// the next item down a rung, a wrong one keeps it - and no hint ever writes into a box (P-ON-8). Pupil mode is the board's
 // scale (D5), saves only the part reached and resumes there (D4); its I do reads itself, only while sound is on (D6, A17).
 // Later slices add their parts' renderers (youdo, exit) beside renderItem and their plans to plan.js.
 
@@ -422,7 +422,6 @@ function renderIdo(r) {
     const cur = p.steps[k];
     const last = k === n - 1;
     st.className = 'mq-lp-stage mq-lp-stage-ido';
-    fullStage(r);
     const instr = (S.item && S.item.cellPrompt) || '';
     const pc = statePieces(cur ? cur.group : 0);
     const stepsHtml = p.steps.map((s, i) => {
@@ -448,14 +447,7 @@ function renderIdo(r) {
 </section>`;
     setBar(n ? `Step ${k + 1} of ${n}${last && p.say ? ' <span class="mq-lp-together">· Say it together</span>' : ''}` : 'Worked example');
     fitDrawing();
-    // (critic s2 r1 F7: the grown pupil card trimmed once per viewport to H13's limit on the state it opens at, then kept, so
-    // the cell never changes height between steps)
-    if (S.launch.mode === 'pupil' && pupilDesk() && S.fit && n) {
-        const cell = r.querySelector('.mq-lp-cell');
-        if (S.fit.trimH) cell.style.height = `${S.fit.trimH}px`;
-        else if (cell) { trimBand(cell); S.fit.trimH = Math.floor(cell.getBoundingClientRect().height); }
-    }
-    if (S.launch.mode === 'pupil') { fitPupilStage(r); autoRead(); }
+    if (S.launch.mode === 'pupil') autoRead();
 }
 
 /** D6 + A17: pupil I do reads each step itself through the sound toggle (speakExplanation: nothing while sound is off). */
@@ -481,51 +473,10 @@ function renderSoon(r, id) {
 const kOf = (r) => parseFloat(getComputedStyle(r).getPropertyValue('--lp-k')) || 1;
 // The signed cell-digit size (card drawing.sizes, D5): board 104 px at 1280 / 1366, x1.5 at 1920 (156 px); the tablet board
 // at the player's tablet scale (--lp-k 0.8: 83 px - the card names no tablet figure).
-const digitTarget = (r) => (r.dataset.mode === 'pupil' ? pupilDigit() : 104 * kOf(r));
-// D5: pupil mode is the card scale of .mq-scell (RUBRIC C3: 56 px on a computer, 48 px on a tablet)
-const pupilDigit = () => (window.innerWidth >= 1200 ? 56 : 48);
-/** Pupil mode on a computer (critic s2 r1 F7): the card fills the stage as the board does (A22b). */
-const pupilDesk = () => window.innerWidth >= 1200;
-// (the I do card's growth over its content: its states keep room for words, hops and the Say line, so it grows less)
-const IDO_GROW = 1.8;
+const digitTarget = (r) => 104 * kOf(r);
+// Pupil mode draws at the board's size at every width (one drawing for both modes): the smaller card scale left up to 70 % of a
+// tablet's screen and 60 % of a computer's empty.
 
-/**
- * Critic s2 r1 F7 with H13: a pupil card grown into the stage keeps every empty band of its height under 28 % - the
- * largest band between its ink (borders, text, drawn shapes, answer boxes) is measured and the cell trimmed (its content
- * is centred, so a trim takes from the bands above and below alike).
- */
-function bandOf(cell) {
-    const cq = cell.getBoundingClientRect();
-    const bw = parseFloat(getComputedStyle(cell).borderTopWidth) || 0;
-    const top = cq.top + bw, bottom = cq.bottom - bw;
-    const ys = [];
-    const add = (a, b) => { if (b > a) ys.push([Math.max(a, top), Math.min(b, bottom)]); };
-    for (const el of cell.querySelectorAll('*')) {
-        const cs = getComputedStyle(el);
-        if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[data-ws-feedback]')) continue;
-        const q = el.getBoundingClientRect();
-        if (!(q.width > 0.5 && q.height > 0.5)) continue;
-        if (el instanceof SVGElement) { if (['path', 'text', 'rect', 'circle', 'ellipse', 'line', 'polygon', 'polyline'].includes(el.tagName)) add(q.top, q.bottom); continue; }
-        if (el.tagName === 'INPUT') add(q.top, q.bottom);
-        if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none') add(q.top, q.top + 1);
-        if (parseFloat(cs.borderBottomWidth) > 0 && cs.borderBottomStyle !== 'none') add(q.bottom - 1, q.bottom);
-        if (parseFloat(cs.borderLeftWidth) > 0 && cs.borderLeftStyle !== 'none') add(q.top, q.bottom);
-        for (const c of el.childNodes) if (c.nodeType === 3 && c.nodeValue.trim()) { const rg = document.createRange(); rg.selectNodeContents(c); const t = rg.getBoundingClientRect(); add(t.top, t.bottom); }
-    }
-    ys.sort((a, b) => a[0] - b[0]);
-    let cur = top, gap = 0;
-    for (const [a, b] of ys) { gap = Math.max(gap, a - cur); cur = Math.max(cur, b); }
-    gap = Math.max(gap, bottom - cur);
-    return { gap, h: bottom - top };
-}
-function trimBand(cell, limit = 0.28) {
-    for (let n = 0; n < 4; n++) {
-        const { gap, h } = bandOf(cell);
-        if (!(h > 0) || gap <= limit * h) return;
-        const d = Math.ceil((gap - limit * h) / (0.5 - limit)) + 2;
-        cell.style.height = `${Math.max(40, Math.floor(cell.getBoundingClientRect().height - d))}px`;
-    }
-}
 const basePxOf = () => (resolveCtx({ mode: 'print', size: 'L', look: 'ican' }).metrics.digitPt || 28) * (4 / 3);
 
 /**
@@ -680,9 +631,6 @@ function solveFit(r) {
     // room adds to the step-1 band inside the cell (cell H13); at most the stage.
     const c = best.chromeH + best.groupH;
     best.cellH = Math.min(best.stageH, Math.ceil(c) + 2);
-    // (critic s2 r1 F7, as A22b: pupil mode on a computer - the card grows into the stage, up to 2.2 x its content, the
-    // content centred in it, so each band around it stays under H13's 30 %)
-    if (r.dataset.mode === 'pupil' && pupilDesk()) best.cellH = Math.min(best.stageH, Math.max(best.cellH, Math.ceil(c * IDO_GROW)));
     return best;
 }
 
@@ -835,11 +783,13 @@ function wrongWords(wrongs) {
     return `${list.charAt(0).toUpperCase()}${list.slice(1)}.`;
 }
 
+// (said only while there is a hint left to ask for: at rung 1 the Hint button is off)
+const HINT_TAIL = ', or ask for a hint';
 /** The whole wrong-answer message of an item (words only; the strip adds the drawn cross). */
-function wrongMsg(wrongs, part, it) {
+function wrongMsg(wrongs, part, it, canHint = true) {
     // (short enough for one line on the board: the strip's height is reserved from the start, fitItem)
     const miss = part === 'warmup' && it && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
-    return `Not yet. ${[wrongWords(wrongs), `Fix the box with the cross${part === 'wedo' ? ', or ask for a hint' : ''}.`].filter(Boolean).join(' ')}${miss}`;
+    return `Not yet. ${[wrongWords(wrongs), `${wrongs.length > 1 ? 'Fix the boxes with a cross' : 'Fix the box with the cross'}${part === 'wedo' && canHint ? HINT_TAIL : ''}.`].filter(Boolean).join(' ')}${miss}`;
 }
 
 /** SP-32: the caret's box - after a wrong Check the right-most wrong box, else the ones box (the right-most). */
@@ -872,7 +822,7 @@ function checkItem() {
     cellInputs().forEach((x) => markInput(x, true));
     const cell = rootEl().querySelector('.mq-lp-cell');
     if (cell) cell.closest('.mq-lp-cellwrap').dataset.verdict = S.checked[k];
-    feedback(right ? 'Right!' : wrongMsg(jd.wrongs, S.part, it), right ? 'right' : 'wrong');
+    feedback(right ? 'Right!' : wrongMsg(jd.wrongs, S.part, it, S.part === 'wedo' && rungOf(i) > 1), right ? 'right' : 'wrong');
     syncButtons(rootEl());
     if (!right && S.launch.mode === 'pupil') focusCaret(true);
 }
@@ -1030,15 +980,12 @@ function renderItem(r, part) {
     if (S.shown[k]) cellInputs().forEach((x) => { x.dataset.mqShown = '1'; });
     cellInputs().forEach((x) => markInput(x, !!S.checked[k]));
     const fbs = S.fb && S.fb[k];
-    if (fbs) feedback(fbs.text, fbs.kind);
-    else feedback(S.launch.mode === 'pupil' ? 'Type your answer, then press Check.' : (part === 'wedo' ? 'Work it together. Hint gives more help.' : 'Answer together, then Check.'), '');
+    if (fbs && fbs.kind) feedback(rung <= 1 ? fbs.text.replace(HINT_TAIL, '') : fbs.text, fbs.kind);
+    else feedback(S.launch.mode === 'pupil' ? 'Type your answer, then press Check.' : (part === 'wedo' && rung > 1 ? 'Work it together. Hint gives more help.' : part === 'wedo' ? 'Work it together, then Check.' : 'Answer together, then Check.'), '');
     const label0 = `Item ${i + 1} of ${n}`;
     setBar(esc(label0));
     syncButtons(r);
-    fullStage(r);
     fitItem(r, part, i);
-    if (S.launch.mode === 'pupil' && pupilDesk()) { const c = r.querySelector('.mq-lp-cell'); if (c) trimBand(c); }
-    if (S.launch.mode === 'pupil') fitPupilStage(r);
     // (pupil: the caret waits in the ONES box - the right-most (SP-32; critic s2 r1 F1), or the right-most wrong box after a
     // wrong Check; the board is the teacher's clicker - nothing takes the keys from it)
     if (S.launch.mode === 'pupil') focusCaret(S.checked[k] === 'wrong');
@@ -1046,8 +993,8 @@ function renderItem(r, part) {
 
 /**
  * Size an item part (one zoom for every rung of the item, so no mark moves and the cell never jumps): the drawing at the
- * signed digit size, up to +25 % to fill free room (A22), the words beside it where they fit, else under it. Board: the
- * cell takes the stage's height, its content centred; pupil: the cell is its content's height (the card).
+ * signed digit size, up to +25 % to fill free room (A22), the words beside it where they fit, else under it. The cell
+ * takes the stage's height, its content centred, in both modes.
  */
 function fitItem(r, part, i) {
     const cell = r.querySelector('.mq-lp-cell');
@@ -1078,8 +1025,7 @@ function fitItem(r, part, i) {
     sizer.querySelectorAll('.mq-lp-sz').forEach((el) => widenPlaces(el, minW));
     widenPlaces(r.querySelector('.mq-lp-draw'), minW);
     // (a tall stage - a tablet held upright - puts a counting picture's answer box under the picture, not beside it)
-    // (critic s2 r1 F7: pupil mode on a computer too - the card fills the stage, so the box under the picture fills it best)
-    const portrait = wrap.clientHeight > wrap.clientWidth * 1.1 || (S.launch.mode === 'pupil' && pupilDesk());
+    const portrait = wrap.clientHeight > wrap.clientWidth * 1.1;
     r.querySelectorAll('.mq-lp-draw, .mq-lp-sizer').forEach((el) => { if (portrait) el.dataset.portrait = '1'; else delete el.dataset.portrait; });
     wD = 1; hD = 1;
     sizer.querySelectorAll('.mq-lp-sz > .mq-lp-zoom').forEach((el) => { const q = el.getBoundingClientRect(); wD = Math.max(wD, q.width); hD = Math.max(hD, q.height); });
@@ -1149,16 +1095,13 @@ function fitItem(r, part, i) {
     draw.style.width = `${Math.ceil(wD * best.z)}px`;
     draw.style.height = `${Math.ceil(hD * best.z)}px`;
     if (side && wb) { side.style.width = `${Math.ceil(best.sw)}px`; wb.style.width = `${Math.ceil(best.sw)}px`; wb.style.minHeight = `${Math.ceil(wordsAt(best.sw))}px`; }
-    const contentH = Math.ceil(best.h + instrH + padY + bw) + 2;
-    // board: the cell fills the stage (its content centred); pupil: the card, its content's height - on a computer (critic s2
-    // r1 F7, as A22b) the card grows into the stage too, up to 2.2 x its content (each band around the centred content < 30 %)
+    // the cell fills the stage, its content centred
     const full = stageH - fbH;
-    cell.style.height = `${Math.floor(S.launch.mode !== 'pupil' ? full : pupilDesk() ? Math.min(full, Math.max(contentH, contentH * 2.2)) : Math.min(contentH, full))}px`;
+    cell.style.height = `${Math.floor(full)}px`;
     r.dataset.digitPx = String(Math.round(base * best.z));
     r.dataset.digitTarget = String(Math.round(digitTarget(r)));
 }
 
-/** Pupil mode is the card (D5): the stage holds its content's height, centred on the page - no stage of empty room. */
 /** Widen a fact's digit tracks so each digit box is at least `minPx` wide at zoom 1 (0.72 em on paper). */
 function widenPlaces(root, minPx) {
     if (!root) return;
@@ -1170,25 +1113,6 @@ function widenPlaces(root, minPx) {
         fix(f);
         f.querySelectorAll('[style*="grid-template-columns"]').forEach(fix);
     });
-}
-
-/** Pupil mode sizes against the whole stage row first (the card then shrinks to its content: fitPupilStage). */
-function fullStage(r) {
-    const st = r.querySelector('.mq-lp-stage');
-    if (!st) return;
-    if (r.dataset.mode !== 'pupil') { st.style.height = ''; return; }
-    const top = r.querySelector('.mq-lp-top'), bar = r.querySelector('.mq-lp-bar');
-    st.style.height = `${Math.max(200, r.clientHeight - (top ? top.offsetHeight : 0) - (bar ? bar.offsetHeight : 0))}px`;
-}
-
-function fitPupilStage(r) {
-    const st = r.querySelector('.mq-lp-stage');
-    if (!st) return;
-    const cs = getComputedStyle(st);
-    const top = st.getBoundingClientRect().top + parseFloat(cs.paddingTop);
-    let bottom = top;
-    st.querySelectorAll('.mq-lp-steps, .mq-lp-cell, .mq-lp-fb').forEach((el) => { bottom = Math.max(bottom, el.getBoundingClientRect().bottom); });
-    st.style.height = `${Math.ceil(bottom - top + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom))}px`;
 }
 
 export default { openLessonPlayer, closeLessonPlayer, lessonPlayerState };
