@@ -115,7 +115,7 @@ const UI_KEY = 'mq_teacher_tray_ui';
 const T = {
     locks: {},           // 'a:OA' | 'g:OA|3' → held %
     groups: [],          // owner 2026-10-24: "Problems for these" — [{ skills: ['cat:skill'], total } | { skills, pct }]
-    entries: [],         // lf-wrmsend: lessons an opened set holds as lessons, [{ kind: 'lesson', key, name }]
+    entries: [],         // lf-wrmsend: the lessons held as lessons, however they came in, [{ kind: 'lesson', key, name }]: the ONE place
     lessons: [],         // T4 (owner, multi-lesson sets): lesson groups [{ id, name, ord, skills: ['cat:skill'] }] in lesson order
     groupMode: 'total',  // the bulk bar's toggle: 'total' (problems) | 'pct'
     groupN: 12,
@@ -305,10 +305,10 @@ export function trayRecord() {
     if (ents.length) rec.entries = ents;
     return rec;
 }
-/** The lessons the tray holds as lessons (lf-wrmsend): the opened set's own entries, and every group added with its lesson. */
-export function trayEntries() {
-    return setLessonEntries({ entries: [...T.entries, ...T.lessons.filter((g) => g.made).map((g) => ({ kind: 'lesson', key: g.id, name: g.name }))] });
-}
+/** The lessons the tray holds as lessons (lf-wrmsend). A lesson GROUP (T.lessons) only says whose practice skills are whose. */
+export function trayEntries() { return setLessonEntries(T); }
+/** The held lessons that have no skill group in the tray (they came with a saved set). */
+function loneLessons() { return trayEntries().filter((x) => !T.lessons.some((g) => g.id === x.key)); }
 function printNow() { try { return window.tvSheetPrint ? window.tvSheetPrint.get() : null; } catch (e) { return null; } }
 function fromSetRec() { return T.fromSet ? savedSets().find((s) => s.id === T.fromSet) || null : null; }
 /** The name of the saved set the tray was opened from, or ''. */
@@ -319,20 +319,22 @@ export function trayFromSetName() { const r = fromSetRec(); return r ? r.name ||
  * their lesson order (ord), are saved with the tray (and with Save as set), and the Print sheet offers one worksheet
  * per lesson, one for all, or both. A skill can sit in two lessons' groups; it is in the tray once. */
 function cleanLessons(list) {
-    // made (lf-wrmsend, additive): the group stands for the lesson itself too ("Lesson + N skills"), not only its skills
-    return (Array.isArray(list) ? list : []).map((g) => Object.assign({ id: String(g.id || g.name || ''), name: String(g.name || 'Lesson'), ord: Number(g.ord) || 0, skills: [...new Set((g.skills || []).filter(trayHas))] }, g.made ? { made: true } : {}))
+    return (Array.isArray(list) ? list : []).map((g) => ({ id: String(g.id || g.name || ''), name: String(g.name || 'Lesson'), ord: Number(g.ord) || 0, skills: [...new Set((g.skills || []).filter(trayHas))] }))
         .filter((g) => g.id && g.skills.length).sort((a, b) => a.ord - b.ord);
 }
 /** The lesson groups in lesson order: [{ id, name, ord, skills }]. */
 export function trayLessons() { return cleanLessons(T.lessons).map((g) => ({ ...g, skills: g.skills.slice() })); }
-/** Add a lesson's skills as its group (the same lesson again replaces its group), with Undo. */
+/** Add a lesson's skills to its group (the same lesson again adds to it: an add never takes anything out), with Undo.
+ *  made: the lesson itself goes in too ("Lesson + N skills"). */
 export function trayAddLesson({ id, name, ord = 0, keys = [], opts = {}, made = false, msg = '' }) {
     const before = snapshot();
     let n = 0;
     for (const k of keys) if (addOne(k, opts[k] ? { opts: opts[k] } : {})) n++;
     const live = keys.filter(trayHas);
     if (!live.length) { undoToast('Tick skills first: they go in the tray as this lesson.', null); return 0; }
-    T.lessons = cleanLessons([...T.lessons.filter((g) => g.id !== id), Object.assign({ id, name, ord, skills: live }, made ? { made: true } : {})]);
+    const was = T.lessons.find((g) => g.id === id);
+    T.lessons = cleanLessons([...T.lessons.filter((g) => g.id !== id), { id, name, ord, skills: [...(was ? was.skills : []), ...live] }]);
+    if (made) T.entries = setLessonEntries({ entries: [...T.entries, { kind: 'lesson', key: id, name }] });
     changed();
     const nl = T.lessons.length;
     if (msg) { undoToast(`${msg}${n < live.length ? ` (${live.length - n} already there)` : ''} · ${plural(trayItems().length, 'skill')} in the tray.`, before); return live.length; }
@@ -432,7 +434,7 @@ function save() {
     if (Object.keys(T.locks).length) rec.locks = { ...T.locks };
     if (T.groups.length) rec.groups = trayGroups();
     if (T.lessons.length) rec.lessons = trayLessons();
-    if (T.entries.length) rec.entries = T.entries.slice();
+    if (T.entries.length) rec.entries = trayEntries();
     const pr = printNow();
     if (pr) rec.print = pr;
     if (T.fromSet) rec.fromSet = T.fromSet;
@@ -759,10 +761,11 @@ function barHTML() {
         lead = `<div class="tt-label"><b>Tray</b><span>Empty</span></div>`;
         mid = `<div class="tt-empty">Tick skills to put them here. Quiz can also start from a standard, a White Rose step or a lesson.</div>`;
     } else if (T.lessons.length) {
-        const nl = T.lessons.length;
+        const lone = loneLessons();
+        const nl = T.lessons.length + lone.length;
         const loose = keys.filter((k) => !T.lessons.some((g) => g.skills.includes(k))).length;
         lead = `<div class="tt-label"><b>Tray</b><span>${plural(nl, 'lesson')} · ${plural(n, 'skill')}</span></div>`;
-        mid = `<div class="tt-items tt-lessons">${T.lessons.map((g) => `<button type="button" class="tt-li tt-lesson" data-act="trayopen" title="${esc(g.name)}: ${plural(g.skills.length, 'skill')}"><span class="tt-name">${esc(g.name)}</span><span class="tt-li-a">${g.skills.length}</span></button>`).join('')}${loose ? `<button type="button" class="tt-li" data-act="trayopen"><span class="tt-name">Other skills</span><span class="tt-li-a">${loose}</span></button>` : ''}<button type="button" class="tt-btn tt-more" data-act="trayopen" hidden>+0 more</button></div>`;
+        mid = `<div class="tt-items tt-lessons">${T.lessons.map((g) => `<button type="button" class="tt-li tt-lesson" data-act="trayopen" title="${esc(g.name)}: ${plural(g.skills.length, 'skill')}"><span class="tt-name">${esc(g.name)}</span><span class="tt-li-a">${g.skills.length}</span></button>`).join('')}${lone.map((x) => `<button type="button" class="tt-li tt-lesson" data-act="trayopen" title="${esc(x.name)}: the lesson"><span class="tt-name">${esc(x.name)}</span></button>`).join('')}${loose ? `<button type="button" class="tt-li" data-act="trayopen"><span class="tt-name">Other skills</span><span class="tt-li-a">${loose}</span></button>` : ''}<button type="button" class="tt-btn tt-more" data-act="trayopen" hidden>+0 more</button></div>`;
     } else if (!big) {
         lead = `<div class="tt-label"><b>Tray</b><span>${T.entries.length ? `${plural(T.entries.length, 'lesson')} + ${plural(n, 'skill')}` : `${n} skill${n === 1 ? '' : 's'} selected`}</span></div>`;
         mid = `<div class="tt-items tt-v-${T.tview}">${keys.map((k) => barItemHTML(k, true)).join('')}<button type="button" class="tt-btn tt-more" data-act="trayopen" hidden>+0 more</button></div>`;
@@ -798,10 +801,14 @@ export function traySourceText(keys = trayKeys()) {
     if (!c || !keys.length) return '';
     const g = T.lessons.find((x) => x.id === c.id);
     const mine = g ? keys.filter((k) => g.skills.includes(k)) : [];
-    const earlier = keys.length - mine.length;
-    if (!mine.length) return `Tray: ${plural(earlier, 'skill')} from earlier (not this lesson)`;
-    const lead = `Tray: this lesson${g.made ? ' (the lesson + ' : ' ('}${plural(mine.length, 'skill')})`;
-    return earlier ? `${lead} · ${plural(earlier, 'skill')} from earlier` : lead;
+    const held = trayEntries();
+    const here = held.some((x) => x.key === c.id);   // this lesson is in the tray as a lesson, added here or in a set
+    const nl = held.filter((x) => x.key !== c.id).length;
+    const ns = keys.length - mine.length;
+    const earlier = [nl ? plural(nl, 'lesson') : '', ns ? plural(ns, 'skill') : ''].filter(Boolean).join(' + ');
+    if (!mine.length && !here) return `Tray: ${earlier} from earlier (not this lesson)`;
+    const what = here ? (mine.length ? ` (the lesson + ${plural(mine.length, 'skill')})` : '') : ` (${plural(mine.length, 'skill')})`;
+    return `Tray: this lesson${what}${earlier ? ` · ${earlier} from earlier` : ''}`;
 }
 
 /** Draw the tray bar (it is in the page from the first Skills visit; CSS shows it only on Skills). */
@@ -1015,7 +1022,7 @@ function popHTML() {
             + dots(s, gradeName(x.g)) + `<span class="tt-ctl">${howOftenHTML(s)}<span class="tt-pp"><span class="tt-p">${Math.round(sumOf(x.ks))} %</span></span><button type="button" class="tt-btn tt-text tt-rm" data-act="tpremove" data-arg="${esc(s)}">Remove grade</button></span></div>`;
     }).join('')}</section>` : '';
     // a lesson the tray holds with no skill group of its own (it came with a saved set)
-    const lone = T.entries.filter((x) => !T.lessons.some((g) => g.id === x.key));
+    const lone = loneLessons();
     const lessonsBox = (T.lessons.length || lone.length) && !q ? `<section class="tt-lessonbox" aria-label="Lessons in the tray"><p class="tt-row-label">Lessons · in lesson order</p>${T.lessons.map((g) => `<div class="tt-lgroup" data-tt-lesson="${esc(g.id)}"><div class="tt-ghead"><span class="tt-hname"><b>${esc(g.name)}</b><span class="tt-count-t">${plural(g.skills.length, 'skill')}</span></span><button type="button" class="tt-btn tt-text tt-rm" data-act="lessonrm" data-arg="${esc(g.id)}" aria-label="Take ${esc(g.name)} out of the tray">Remove lesson</button></div>`
         + `<div class="tt-items-p tt-pv-list">${g.skills.map((k) => { const x = infoOf(k); return `<button type="button" class="tt-li" data-domain="${x.a}" data-act="chip" data-arg="${esc(k)}">${gbadge(x.g)}${areaIcon(x.a, 16)}<span class="tt-name">${esc(shortName(x.label))}</span></button>`; }).join('')}</div></div>`).join('')}${lone.map((x) => `<div class="tt-lgroup" data-tt-lesson="${esc(x.key)}"><div class="tt-ghead"><span class="tt-hname"><b>${esc(x.name)}</b><span class="tt-count-t">the lesson</span></span><button type="button" class="tt-btn tt-text tt-rm" data-act="lessonrm" data-arg="${esc(x.key)}" aria-label="Take ${esc(x.name)} out of the tray">Remove lesson</button></div></div>`).join('')}</section>` : '';
     const nSel = T.sel.size;

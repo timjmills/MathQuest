@@ -935,7 +935,7 @@ export async function withLessonPractice(set, kind) {
         const r = await lessonByRef(e.key);
         if (!r || !r.items.length) continue;
         for (const x of r.items) if (!skills.some((y) => kOf(y) === kOf(x))) skills.push(x);
-        if (!own.length && !groups.some((g) => g.id === e.key)) groups.push({ id: e.key, name: e.name, ord: ordOf(r.l), skills: r.items.map(kOf), made: true });
+        if (!own.length && !groups.some((g) => g.id === e.key)) groups.push({ id: e.key, name: e.name, ord: ordOf(r.l), skills: r.items.map(kOf) });
     }
     return { ...set, skills, ...(groups.length ? { lessons: groups } : {}) };
 }
@@ -1230,8 +1230,9 @@ setPrintExtra({
         const own = ents.length ? `<section class="tvs-row tvw-lp-own" data-w-lp-own="${ents.length}"><div class="tvs-row-head"><h3 class="tvs-row-title">The lesson${ents.length === 1 ? '' : 's'}</h3>
             <p class="tvs-row-sub">Print here makes practice only. Print each lesson with its button.</p></div>
           <div class="tvs-row-body">${ents.map((x) => `<button type="button" class="tvs-btn" data-act="x-lesson" data-v="${esc(x.key)}">${icon('print', 18)}<span>Print ${esc(x.name)}</span></button>`).join('')}</div></section>` : '';
-        if (!ls.length) return own;
         const units = lpUnits();
+        // one lesson and only its own practice: its row above says it all
+        if (!ls.length || (units.length === 1 && ents.length === 1 && ents[0].key === ls[0].id)) return own;
         const parts = lpParts();
         const loose = units.length > ls.length ? units[units.length - 1].keys.length : 0;
         const choose = units.length > 1

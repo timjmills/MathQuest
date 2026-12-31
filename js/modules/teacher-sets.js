@@ -23,7 +23,7 @@ import { state } from './state.js';
 import { DOMAINS } from './data.js';
 import {
     icon, esc, toast, copyText, skillCatalogue, findSkill, levelText, currentSet, addToCurrentSet,
-    removeFromCurrentSet, loadSetIntoQueue, snapshotCurrentSet, savedSets, writeSets, optionsSummary,
+    removeFromCurrentSet, loadSetIntoQueue, snapshotCurrentSet, savedSets, setLessonEntries, writeSets, optionsSummary,
     optionsReadOnlyHTML, readStore, writeStore, pupilCode,
 } from './teacher-ui.js';
 import {
@@ -443,11 +443,14 @@ function renderSet() {
     if (!box) return;
     const set = currentSet();
     root.querySelector('#tvSetCount').textContent = `${set.length} skill${set.length === 1 ? '' : 's'}`;
+    // the lessons the open set holds (lf-wrmsend): they are not skills, so they are named here and stay when it is saved
+    const holds = setLessonEntries(savedSets().find((s) => s.id === ui.setId));
+    const holdsHTML = holds.length ? `<p class="tv-cap" data-set-holds="${holds.length}" style="margin:4px;">Also in this set: ${holds.map((x) => esc(x.name)).join(', ')}. Save set keeps ${holds.length === 1 ? 'it' : 'them'}.</p>` : '';
     if (!set.length) {
-        box.innerHTML = '<p class="tv-empty" style="margin:4px;">No skills yet. Add skills from the list on the left.</p>';
+        box.innerHTML = holdsHTML + '<p class="tv-empty" style="margin:4px;">No skills yet. Add skills from the list on the left.</p>';
         return;
     }
-    box.innerHTML = set.map((s) => {
+    box.innerHTML = holdsHTML + set.map((s) => {
         const k = `${s.categoryId}|${s.skillId}`;
         const hit = findSkill(s.categoryId, s.skillId);
         const label = hit ? hit.label : s.skillId;

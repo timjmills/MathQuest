@@ -583,11 +583,12 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
               const t = document.querySelector('#tvTray');
               const foot = t && t.getClientRects().length ? t.getBoundingClientRect().top : innerHeight;
               const seen = (el) => { const e = el.getBoundingClientRect(); const h = document.elementFromPoint(e.left + e.width / 2, e.top + e.height / 2); return !!h && (el === h || el.contains(h)); };
-              return { top: Math.round(q.top), bottom: Math.round(q.bottom), foot: Math.round(foot), y: window.scrollY, focus: !!document.activeElement && pop.contains(document.activeElement) && seen(document.activeElement), neu: seen(pop.querySelector('[data-w-setnew]')),
+              return { top: Math.round(q.top), bottom: Math.round(q.bottom), foot: Math.round(foot), y: window.scrollY, ring: (() => { const l = pop.querySelector('.tvw-setpop-list'), f = l && l.querySelector('button'); return f ? Math.min(f.getBoundingClientRect().left - l.getBoundingClientRect().left, f.getBoundingClientRect().top - l.getBoundingClientRect().top) : 9; })(), focus: !!document.activeElement && pop.contains(document.activeElement) && seen(document.activeElement), neu: seen(pop.querySelector('[data-w-setnew]')),
                 cut: [...pop.querySelectorAll('[data-w-setto], [data-w-setto] span')].filter((x) => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').map((x) => x.textContent.slice(0, 30)), small: [...pop.querySelectorAll('button')].filter((x) => x.getBoundingClientRect().height < 47.5).length };
             });
             check(r && r.top >= 0 && r.bottom <= r.foot && r.focus && r.neu, `${tag}: SET-POP-IN-VIEW at scroll ${y0}: ${JSON.stringify(r)}`);
             check(r && (W < 1024 || Math.abs(r.y - y0) <= 2), `${tag}: SET-POP-IN-VIEW the page jumped ${y0} -> ${r && r.y}`);
+            check(r && r.ring >= 3.5, `${tag}: SET-RING-CLIP the first row's focus ring has ${r && r.ring} px of room`);
             check(r && !r.cut.length && !r.small, `${tag}: SET-ROWS-FIT ${JSON.stringify(r && [r.cut, r.small])}`);
             if (SHOTS && y === 0) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, `send-set-popover-${W}.png`) }); }
             await p.keyboard.press('Escape');
@@ -617,6 +618,36 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
             check(fit.h <= 130 && fit.w >= 180 && (!fit.stuck || fit.over <= 0), `${tag}: TRAY-FIT ${when}: ${JSON.stringify(fit)}`);
             check(/^this lesson \(the lesson \+ /.test(t.src) && t.clear === 'Clear tray', `${tag}: TRAY-SOURCE-LOAD ${when}: ${JSON.stringify(t)}`);
           }
+          // (critic r2) the lesson is held ONE way: adding skills after it keeps it in the tray, on the bar and on the Print sheet
+          const trayUrl = await p.evaluate(() => { const l = document.querySelector('link[rel="modulepreload"][href*="/teacher-tray.js"]'); return l ? l.href : new URL('js/modules/teacher-tray.js', location.href).href; });
+          const held = () => p.evaluate(async (u) => { const m = await import(u); return { ents: m.trayEntries().map((x) => x.key), groups: m.trayLessons().map((g) => [g.id, g.skills.length]), n: m.trayKeys().length, src: ((document.querySelector('#tvTray [data-tt-src]') || {}).textContent || '') }; }, trayUrl);
+          const h0 = await held();
+          await press(p, '#tvwBar [data-w-send="skills"]', touch);
+          await p.evaluate(() => { const t = [...document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick')]; const on = t.filter((x) => x.getAttribute('aria-checked') === 'true' || x.getAttribute('aria-pressed') === 'true' || x.checked); if (!on.length && t[0]) t[0].click(); });
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await sleep(200);
+          const h1 = await held();
+          check(h1.ents.join() === sendLesson.key && h1.groups.length === 1 && h1.groups[0][1] >= h0.groups[0][1] && /^this lesson \(the lesson \+ /.test(h1.src) && !/earlier/.test(h1.src), `${tag}: TRAY-ADD-KEEPS-LESSON ${JSON.stringify([h0, h1])}`);
+          const btns = await p.evaluate(() => { const r = (q) => { const b = document.querySelector(q); return b ? Math.round(b.getBoundingClientRect().height) : 0; }; return [r('#tvTray .tt-src-open'), r('#tvTray [data-act="tray-clear"]')]; });
+          check(btns.every((h) => h >= 48), `${tag}: TRAY-TARGETS Open tray / Clear tray ${btns} px high`);
+          // a set that holds this lesson, in the tray: the bar on the lesson's page names the lesson, never "not this lesson"
+          await p.evaluate(async (u, st) => { const m = await import(u); m.trayLoadSet(st, true); }, trayUrl, MIX);
+          await reload(p, SEND_HASH);
+          const h2 = await held();
+          check(h2.ents.join() === sendLesson.key && /^this lesson/.test(h2.src) && !/not this lesson/.test(h2.src), `${tag}: TRAY-SOURCE-SET this lesson came in a set: ${JSON.stringify(h2)}`);
+          const elsewhere = all.find((l) => l.grade === 'PK' && l.key !== sendLesson.key && links.linksFor(l).direct.length);
+          await reload(p, links.lessonHash(elsewhere));
+          const h3 = await held();
+          check(/^1 lesson \+ 2 skills from earlier \(not this lesson\)$/.test(h3.src), `${tag}: TRAY-SOURCE-SET on another lesson's page: "${h3.src}"`);
+          // its Print sheet: one row for the lesson, its button readable
+          await p.evaluate(async (u, st) => { const m = await import(u); m.trayLoadSet({ ...st, lessons: [{ id: st.entries[0].key, name: st.entries[0].name, ord: 1, skills: st.skills.map((x) => `${x.categoryId}:${x.skillId}`) }] }, true); }, trayUrl, { ...MIX, entries: [{ ...les, name: LONG }] });
+          await press(p, '#tvTray [data-act="tray-print"]', touch);
+          await waitFor(p, () => !!document.querySelector('[data-act="x-lesson"]'), 10000, 'print sheet lesson button').catch(() => {});
+          const ps = await p.evaluate(() => { const b = document.querySelector('[data-act="x-lesson"]'); if (!b) return null; const i = b.querySelector('svg').getBoundingClientRect(); return { icon: Math.round(i.width), h: Math.round(b.getBoundingClientRect().height), rows: document.querySelectorAll('[data-w-lp-own], [data-w-lp]').length }; });
+          check(ps && ps.icon >= 16 && ps.h <= 104 && ps.rows === 1, `${tag}: PRINT-LESSON-ROW ${JSON.stringify(ps)}`);
+          await p.evaluate(() => window.tvCloseSheet?.());
+          await reload(p, SEND_HASH);
+          await seed(p);
           if (W === 1280) {
             // the skills-only toast names no lesson; the suggested set name is free
             await press(p, '#tvwBar [data-w-send="skills"]', touch);
@@ -684,6 +715,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
             await p.click('[data-open-set="set_only"]');
             await sleep(700);
             check((await queue(p)).length >= 1, `${tag}: SET-ONLY-USABLE Home opens an empty builder`);
+            check(await p.evaluate((n) => ((document.querySelector('[data-set-holds]') || {}).textContent || '').includes(n), lname), `${tag}: BUILDER-NAMES-LESSON the set builder does not say the set holds its lesson`);
             // a lesson with no skills asks for none
             const bare = all.filter((l) => l.type !== 'assessment').filter((l) => { const r = links.linksFor(l); return !r.direct.length && !r.prereq.length && !r.related.length; }).slice(0, 8);
             let none = null;
