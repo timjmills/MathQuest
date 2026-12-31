@@ -311,6 +311,8 @@ export function trayEntries() { return currentLessons(); }
 /** The held lessons that have no skill group in the tray (they came with a saved set). */
 function loneLessons() { const gs = trayLessons(); return trayEntries().filter((x) => !gs.some((g) => g.id === x.key)); }
 function printNow() { try { return window.tvSheetPrint ? window.tvSheetPrint.get() : null; } catch (e) { return null; } }
+/** The set builder opened another saved set (or a new one) in the tray: Save must offer that one, never the set held before. */
+export function setTrayFrom(id) { T.fromSet = id && id !== TRAY_SET_ID ? id : null; }
 function fromSetRec() { return T.fromSet ? savedSets().find((s) => s.id === T.fromSet) || null : null; }
 /** The name of the saved set the tray was opened from, or ''. */
 export function trayFromSetName() { const r = fromSetRec(); return r ? r.name || '' : ''; }
@@ -712,7 +714,9 @@ async function addHeldPractice(kind) {
     try { full = await (await import('./teacher-wrm.js')).withLessonPractice(trayRecord(), kind); } catch (e) { console.warn('[teacher-tray] lesson practice', e); }
     if (!full) return;
     let n = 0;
-    for (const x of full.skills) if (addOne(keyOfItem(x), x.opts ? { opts: x.opts } : {})) n++;
+    const ws = [...new Set(trayItems().map((it) => it.weight))];   // as often as the set's own skills when they are all alike
+    const weight = ws.length === 1 ? ws[0] : 2;
+    for (const x of full.skills) if (addOne(keyOfItem(x), x.opts ? { opts: x.opts, weight } : { weight })) n++;
     if (!n) return;
     changed();
     toast(`Added the lesson's practice: ${plural(n, 'skill')}`);   // no Undo: the sheet opens on these skills now

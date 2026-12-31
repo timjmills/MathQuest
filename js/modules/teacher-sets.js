@@ -26,7 +26,7 @@ import {
     removeFromCurrentSet, loadSetIntoQueue, snapshotCurrentSet, savedSets, setLessonEntries, currentLessons, writeSets, optionsSummary,
     optionsReadOnlyHTML, readStore, writeStore, pupilCode,
 } from './teacher-ui.js';
-import { trayOpenSheet } from './teacher-tray.js';
+import { trayOpenSheet, setTrayFrom } from './teacher-tray.js';
 import {
     skillView, setSkillView, viewToggleHTML, lazyThumbs, tvpAttrs, infoButtonHTML, installPreview, modeAttrs,
 } from './teacher-preview.js';
@@ -89,6 +89,7 @@ function openSavedSet(id, practice = null) {
     loadSetIntoQueue({ ...(practice || set), entries: setLessonEntries(set) });
     ui.name = set.name || '';
     ui.setId = set.id;
+    setTrayFrom(set.id);
     if (set.type === 'qs' || set.type === 'direct') ui.type = set.type;
     if (set.settings) Object.assign(ui.send, set.settings);
     ui.lock = !!set.lock;
@@ -108,6 +109,7 @@ export async function openSetWithLesson(id) {
 export function currentSetName() { return ui.name; }
 export function startNewSet() {
     ui.name = ''; ui.setId = null; ui.result = null;
+    setTrayFrom(null);
     window.UnifiedSkills?.clear?.();
 }
 

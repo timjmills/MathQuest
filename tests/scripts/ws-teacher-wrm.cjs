@@ -659,6 +659,8 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
           await homeOpen('[data-open-set="set_plain"]');
           const f1 = await held();
           check(!f1.ents.length && f1.n === 1, `${tag}: LESSON-FOLLOWS-SET a plain set opened from Home keeps the old lesson ${JSON.stringify(f1)}`);
+          const from = () => p.evaluate(async (u) => (await import(u)).trayFromSetName(), trayUrl);
+          check((await from()) === 'Plain', `${tag}: SAVE-RIGHT-SET Save in the tray would write over "${await from()}", not the opened set Plain`);
           await homeOpen('[data-open-set="set_mix"]');
           const f2 = await held();
           check(f2.ents.join() === sendLesson.key && f2.n === 2, `${tag}: LESSON-FOLLOWS-SET a set opened from Home brings its lesson ${JSON.stringify(f2)}`);
@@ -673,6 +675,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
           check((await p.$eval('[data-set-holds]', (e) => e.textContent).catch(() => '')).includes('practice'), `${tag}: SET-BUILDER-LINK the builder does not say the link carries the lesson's practice`);
           await homeOpen('[data-home-new]');
           const f5 = await held();
+          check((await from()) === '', `${tag}: SAVE-RIGHT-SET after New set, Save in the tray would write over "${await from()}"`);
           check(!f5.ents.length && f5.n === 0, `${tag}: LESSON-FOLLOWS-SET New set keeps the old lesson ${JSON.stringify(f5)}`);
           for (const kind of ['share', 'quiz']) {
             await load(MIX);
@@ -699,7 +702,10 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
           check(f6.n === 1 && f6.ents.length === 1, `${tag}: SET-ONLY-USABLE "Open a saved set" opens a lesson-only set as ${JSON.stringify(f6)}`);
           for (const go of ['print', 'quizzes']) {
             await homeOpen('[data-open-set="set_mix"]');
+            await p.evaluate(() => { window.UnifiedSkills.skills.forEach((x) => { x.weight = 1; }); });
             await p.evaluate((g) => document.querySelector(`.tv-screen.is-active [data-go="${g}"]`).click(), go); await sleep(1000);
+            const wts = await p.evaluate(() => [...new Set((window.UnifiedSkills.skills).map((x) => x.weight))]);
+            check(wts.length === 1, `${tag}: PRACTICE-WEIGHT the lesson's practice comes up more often than the set's own skills (${wts})`);
             const g = await p.evaluate(() => ({ les: !!document.querySelector('[data-act="x-lesson"]'), q: (window.skillQueue || []).length }));
             check(go === 'print' ? g.les : g.q === 3, `${tag}: LESSON-FOLLOWS-SET the builder's ${go} link loses the lesson ${JSON.stringify(g)}`);
             await p.evaluate(() => window.tvCloseSheet?.());

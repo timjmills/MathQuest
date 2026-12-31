@@ -455,7 +455,7 @@ function onClick(e) {
             renderWhat(); scheduleBuild();
             // a lesson the set holds is not a skill (lf-wrmsend): say where it prints
             const ls = d.set === '__current' ? currentLessons() : setLessonEntries(savedSets().find((x) => x.id === d.set));
-            if (ls.length) toast(`Added the set's skills. Print ${ls.length === 1 ? ls[0].name : 'its lessons'} from My sets.`);
+            if (ls.length) toast(`${src.length ? 'Added the set\'s skills' : 'This set has no skills'}. Print ${ls.length === 1 ? ls[0].name : 'its lessons'} from My sets.`);
             break;
         }
         case 'clear-section': sec(d.sec).skills = []; sec(d.sec).menu = ''; renderWhat(); scheduleBuild(); break;
