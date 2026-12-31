@@ -165,6 +165,17 @@ const cueRowFits = (pool, c) => ordered(pool, c).slice(0, c).every((it) => {
     const mm = it.measured && it.measured[c];
     return !(mm && Number.isFinite(mm.slackMm)) || 2 * mm.slackMm >= CUE_W_MM + CUE_EDGE_MM;
 });
+/**
+ * GUIDED-PAIR (lf-ops sizes r3 area, critic F4): a two-row area model at L stood alone on each of three Guided pages, two millimetres too
+ * tall for a second one. On this page it is drawn `tight` - the white between its rows and lines, never its type or its boxes - and two
+ * lie on a page.
+ */
+export function prepare(it, info = {}) {
+    const p = (it && it.template === 'area-model' && it.q && it.q.cell && it.q.cell.payload) || null;
+    if (!p || info.size !== 'L' || !Array.isArray(p.rows) || p.rows.length < 2 || typeof it.render !== 'function') return it;
+    return Object.assign({}, it, { measured: null, render: (c, o = {}) => it.render(c, Object.assign({}, o, { payload: Object.assign({}, o.payload || {}, { tight: true }) })) });
+}
+
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
 export const MEASURE_LEVEL = 3;
 /**
@@ -789,12 +800,22 @@ export function hintGivesAnswer(text, it) {
     return answerTokens(it).some((a) => (/\d/.test(a) ? nums.has(a) && !given.has(a) : words.includes(a))) || placeLeak(t, it, given);
 }
 
+/**
+ * HINT-WHOLE (lf-ops sizes r3 area, critic F5): the numbers an area model prints round its edges - the split of each factor - are on the
+ * try already, so a hint names them all; masked where one also stood in a part box, "Split 21 into 20 + 1. Split 85 into ___ + ___."
+ * was half filled. None when the pupil writes the edges (`edges: 'blank'`): every part of the split is then a gap, filled on the key.
+ */
+const edgeNumbers = (it) => {
+    const p = (it && it.template === 'area-model' && it.q && it.q.cell && it.q.cell.payload) || null;
+    return p && p.edges !== 'blank' ? [...(p.parts || []), ...(Array.isArray(p.rows) ? p.rows : [p.multiplier])].map(String) : [];
+};
+
 /** The numbers the problem itself prints: naming one gives nothing away ("Circle groups of 4." on 16 ÷ 4 = 4). */
 function givenNumbers(it) {
     const q = (it && it.q) || {};
     let ops = [];
     try { ops = operandsOf(q) || []; } catch (e) { ops = []; }
-    return new Set([...(String(q.text || '').replace(/,(?=\d{3}\b)/g, '').match(/\d+(?:\.\d+)?/g) || []), ...ops.map(String)]
+    return new Set([...(String(q.text || '').replace(/,(?=\d{3}\b)/g, '').match(/\d+(?:\.\d+)?/g) || []), ...ops.map(String), ...edgeNumbers(it)]
         .flatMap((n) => [n, String(Number(n))]));
 }
 
@@ -845,7 +866,7 @@ function hintAt(it, { raw = false } = {}) {
     // stays whole; "22 + 14 = 36." keeps 22 and 14 and gaps the Step 1 result. ws-guided-cellfit HINT-OVERMASK.)
     const pn = wp.n;
     const asked = new Set([...(String(q.text || '').replace(/,(?=\d{3}\b)/g, '').match(/\d+(?:\.\d+)?/g) || []),
-        ...(pn != null && pn !== '' && Number.isFinite(Number(pn)) ? [String(pn), ...String(pn).replace(/\D/g, '').split('')] : [])]
+        ...(pn != null && pn !== '' && Number.isFinite(Number(pn)) ? [String(pn), ...String(pn).replace(/\D/g, '').split('')] : []), ...edgeNumbers(it)]
         .flatMap((n) => [n, String(Number(n))]));
     for (const n of asked) boxToks.delete(n);
     const maskBoxes = (t) => {
@@ -1218,11 +1239,12 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
     // A framed hint's gap ("The short hand has passed ___.") is a short grey rule, never
     // underscore characters (SL-6).
     const hintHtml = gluePlaces(esc(hintLine).replace(/_{3}/g, '<span class="mq-hintgap" aria-label="gap"></span>'), it);
-    const withHint = (html) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace">${hintHtml}</div></div>`;
+    const withHint = (html, text = hintHtml) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace">${text}</div></div>`;
     return (c, o) => {
         if (c.state !== 'blank') {
             const html = it.render(c, o);
-            if (hintLine) return withHint(cue(html));
+            // (HINT-WHOLE: an area model's key writes the numbers its hint left as gaps)
+            if (hintLine) return withHint(cue(html), it.template === 'area-model' ? esc(hintOf(it, { raw: true })) : hintHtml);
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'model') {

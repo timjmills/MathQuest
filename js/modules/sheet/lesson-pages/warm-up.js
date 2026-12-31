@@ -54,12 +54,28 @@ export function warmShape(pools, input) {
             return out;
         }
     }
+    // (`warmFill`, lf-ops sizes r3 area, critic F3: two short facts under a full-width row of models left a third of the page blank; they
+    // take a second row while the two rows and the vocabulary over them stay on one page: WARM_STACK_MM)
+    const fillRow2 = () => {
+        if (!(ldata && ldata.warmFill)) return;
+        const hs = ids.map((id) => Math.max(20, hAt(pools[id].slice(0, out[id].k), out[id].cols)));
+        const total = hs.reduce((a, b) => a + b, 0);
+        ids.forEach((id, i) => { if (out[id].k === 2 && hs[i] <= 30 && pools[id].length >= 4 && total + hs[i] <= WARM_STACK_MM) out[id].rows = 2; });
+    };
+    // (`warmPairs`, a list of sizes, the same finding: a model beside a column of facts is 70-85 mm tall and the Guided band starts the
+    // next page; two models side by side over two rows of facts fill it)
+    if (ids.length > 1 && ldata && Array.isArray(ldata.warmPairs) && ldata.warmPairs.includes(ctx.size) && ids.every((id) => pools[id].length >= 2 && fitsWidth(pools[id].slice(0, 2), 2))) {
+        for (const id of ids) out[id] = { k: 2, cols: 2, stack: true };
+        fillRow2();
+        return out;
+    }
     // The halves hold the same number of cells, so the Warm-up's cells are one size (CL-3).
     if (ids.length > 1 && ids.some((id) => !fitsWidth(pools[id].slice(0, 3), 2))) {
         // A cell too wide for half the page (a sentence with two boxes, a number line) never
         // shrinks (PG-20): each skill then takes a full-width row of its own (`stack`), two cells
         // where two fit.
         for (const id of ids) out[id] = fitsWidth(pools[id].slice(0, 3), 2) ? { k: 2, cols: 2, stack: true } : { k: 1, cols: 1, stack: true };
+        fillRow2();
         return out;
     }
     if (ids.length > 1) {
@@ -93,6 +109,9 @@ export function warmShape(pools, input) {
     }
     return out;
 }
+
+/** The most two stacked Warm-up rows may take (mm) with the vocabulary and the Rule strip on the same page. */
+const WARM_STACK_MM = 145;
 
 /** H13 for the Warm-up: the most of a cell's height its own item may leave empty (RUBRIC: < 30 %). */
 export const WARM_BAND = 0.25;

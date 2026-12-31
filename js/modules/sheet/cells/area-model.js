@@ -40,6 +40,10 @@ const multiplicandOf = (p) => p.parts.reduce((s, n) => s + Number(n), 0);
 // A 4-digit part or factor prints with its thousands comma (3,000; 3,456): lf-ops sizes, area_model_4by1. Numbers under
 // 1,000 print as before, so no 2 x 1 / 3 x 1 page moves.
 const grp = (n) => (Math.abs(Number(n)) >= 1000 ? Number(n).toLocaleString('en-US') : String(n));
+// VA-42 (lf-ops sizes r3 area, critic F8, NUM-COMMA): a WRITTEN number of 4 or more digits - part box, work line, total; key, trace or
+// wrong work - carries its comma like the labels, so a page never prints 23088 beside 23,088. The slot's value stays raw digits
+// (keys, marking and the screen inputs read that).
+const grpWritten = (v) => (/^\d{4,}$/.test(String(v)) ? grp(v) : v);
 
 function keySlots(p) {
     const k = {};
@@ -86,7 +90,8 @@ function extGeom(p, g) {
     const sideMm = blank ? ew + 3 : Math.max(...R.map((v) => String(v).length)) * 0.62 * g.E + 5;
     // A grid's rows are shorter (box + 2.5 mm a side): two rows and two work lines still fit a
     // half page at L (r12b: a 2 x 3 grid overflowed its half-page cell on the Test role).
-    const hMm = g.stripMm + (R.length > 1 ? 5 : 8);
+    // (`tight`, a role's request - roles/guided.js GUIDED-PAIR: the white between rows and lines, never the type or the boxes)
+    const hMm = g.stripMm + (R.length > 1 ? (p.tight ? 4 : 5) : 8);
     // (`noWork`: a JUDGED copy - Reason It's A and B, lf-ops sizes r2 F5 - shows the parts and the total only; the work lines are
     // the pupil's place to add, and two copies of them ran A over B past the page at L)
     const work = !g.twin && partials.length >= 2 && !p.noWork;
@@ -116,6 +121,9 @@ function extInputs(p) {
     out.push({ id: 'total', kind: 'number', shape: 'box', graded: true, order: o, inputmode: 'numeric', scopes: ['full', 'answer-only'] });
     return out;
 }
+// SCREEN-BOX-GAP (lf-ops sizes r3 critic F14): a screen box is at least 48 px high (touch), so its part is at least 60: 6 px of white
+// above and below. (The worksheet's 29 px digits made the part 50 px, and the box 1 px from the grid lines read as a double line.)
+const ROW_PX = 'min-height:60px;';
 function renderExt(p, ctx, wMm) {
     const g = geo(ctx);
     const G = extGeom(p, g);
@@ -134,7 +142,7 @@ function renderExt(p, ctx, wMm) {
     const twin = g.twin;
     const uid = esc(p.uid || 'am');
     const sv = ctx.stepVals || null;
-    const vAt = (id) => (sv ? ((sv[id] && sv[id].value) || '') : vals[id] || '');
+    const vAt = (id) => grpWritten(sv ? ((sv[id] && sv[id].value) || '') : vals[id] || '');
     const iAt = (id) => (sv ? ((sv[id] && sv[id].ink) || null) : ink);
     const slot = (id, cls, ans, w, aria) => (twin
         ? `<input type="text" class="${cls}" inputmode="numeric" autocomplete="off" data-area-idx="${uid}-${id}" data-answer="${ans}" data-ws-slot="${id}" data-ws-shape="box" aria-label="${aria}" `
@@ -146,7 +154,7 @@ function renderExt(p, ctx, wMm) {
         const side = blank ? slot(`side-${r}`, 'area-model-input', rv, ew, `side part ${r + 1}`) : esc(rv);
         const rects = C.map((_, c) => {
             const i = r * C.length + c;
-            return `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
+            return `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};${twin ? ROW_PX : ''}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
                 + `${c ? `border-left:${HAIR} solid ${INK.ink};` : ''}">${slot(`part-${i}`, 'area-model-input', partials[i], bw, `area of part ${i + 1}`)}</span>`;
         }).join('');
         return `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:center">`
@@ -157,10 +165,10 @@ function renderExt(p, ctx, wMm) {
     // fix r1: four columns split each row's work line in two (c 0-1, then "+" c 2-3), so it never runs wider than the grid
     const lines = [];
     R.forEach((_, r) => { const cs = C.map((_, c) => c); if (C.length >= 4) { lines.push([r, cs.slice(0, 2)], [r, cs.slice(2)]); } else lines.push([r, cs]); });
-    const workRow = !G.work ? '' : lines.map(([r, cs], li) => `<div class="${NOWRAP}" data-mq-amwork="1" style="display:flex;flex-wrap:nowrap;align-items:flex-end;gap:0.28em;margin-top:${C.length >= 4 && li % 2 ? '0.2em' : '0.45em'};margin-left:${g.em(sideMm - (li ? g.E * 1.28 : 0))}">`
+    const workRow = !G.work ? '' : lines.map(([r, cs], li) => `<div class="${NOWRAP}" data-mq-amwork="1" style="display:flex;flex-wrap:nowrap;align-items:flex-end;gap:0.28em;margin-top:${C.length >= 4 && li % 2 ? '0.2em' : p.tight ? '0.16em' : '0.45em'};margin-left:${g.em(sideMm - (li ? g.E * 1.28 : 0))}">`
         + cs.map((c) => {
             const i = r * C.length + c;
-            const v = sv ? ((sv[`sum-${i}`] && sv[`sum-${i}`].value) || '') : vAt(`part-${i}`);
+            const v = sv ? grpWritten((sv[`sum-${i}`] && sv[`sum-${i}`].value) || '') : vAt(`part-${i}`);
             const wink = sv ? ((sv[`sum-${i}`] && sv[`sum-${i}`].ink) || null) : iAt(`part-${i}`);
             const fill = v && wink ? `<span data-ws-ink="${wink}" style="font-weight:${wink === 'trace' ? 400 : 700};color:${wink === 'trace' ? INK.grey : INK.ink}">${esc(v)}</span>` : '';
             return `${i ? '<span style="font-weight:700;width:1em;text-align:center">+</span>' : ''}`
@@ -168,10 +176,10 @@ function renderExt(p, ctx, wMm) {
         }).join('') + '</div>').join('');
     const A = R.reduce((s, n) => s + n, 0), B = C.reduce((s, n) => s + n, 0);
     const totalSlot = slot('total', 'area-model-total', total, boxMm(g, String(total).length + 1), 'total');
-    const model = `<div style="display:inline-flex;flex-direction:column;align-items:flex-start;white-space:nowrap${twin ? '' : `;padding-top:${g.em(3)}`}">`
+    const model = `<div style="display:inline-flex;flex-direction:column;align-items:flex-start;white-space:nowrap${twin ? '' : `;padding-top:${g.em(p.tight ? 0 : 3)}`}">`
         + `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:flex-end;margin-left:${g.em(sideMm)};margin-bottom:0.1em">${top}</div>`
         + rowHtml + workRow
-        + `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:center;gap:0.28em;margin-top:0.45em;white-space:nowrap">`
+        + `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:center;gap:0.28em;margin-top:${p.tight ? '0.16em' : '0.45em'};white-space:nowrap">`
         // payload.colsFirst (lf-ops sizes, lead Q2): the equation reads the top factor first ("135 × 24" for a 3-digit
         // by 2-digit grid); the grid itself is unchanged.
         + `<span>${esc(p.colsFirst ? B : A)}</span><span style="font-weight:700;width:1em;text-align:center">×</span><span>${esc(p.colsFirst ? A : B)}</span>`
@@ -210,16 +218,18 @@ register('area-model', {
         const uid = esc(p.uid || 'am');
         // S5 step state (stepState below): {slot: {value, ink}} replaces the state's one ink.
         const sv = ctx.stepVals || null;
-        const vAt = (id) => (sv ? ((sv[id] && sv[id].value) || '') : vals[id] || '');
+        const vAt = (id) => grpWritten(sv ? ((sv[id] && sv[id].value) || '') : vals[id] || '');
         const iAt = (id) => (sv ? ((sv[id] && sv[id].ink) || null) : ink);
         const partSlot = (i) => (twin
             ? `<input type="text" class="area-model-input" inputmode="numeric" autocomplete="off" data-area-idx="${uid}-part-${i}" data-answer="${partials[i]}" data-ws-slot="part-${i}" data-ws-shape="box" aria-label="area of part ${i + 1}" `
                 + `style="box-sizing:border-box;width:${g.em(bw)};height:${g.em(g.stripMm)};border:${HAIR} solid ${INK.ink};border-radius:${g.em(g.rMm)};background:#fff;color:${INK.ink};font:inherit;font-size:1em;text-align:center;padding:0">`
             : box(g, `part-${i}`, { wMm: bw, hMm: g.stripMm, value: vAt(`part-${i}`), ink: iAt(`part-${i}`), mark: null }));
         const labels = parts.map((v) => `<span style="flex:0 0 ${g.em(colMm)};text-align:center;font-weight:700">${esc(grp(v))}</span>`).join('');
-        const rects = parts.map((v, i) => `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
+        const rects = parts.map((v, i) => `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};${twin ? ROW_PX : ''}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
             + `${i ? `border-left:${HAIR} solid ${INK.ink};` : ''}">${partSlot(i)}</span>`).join('');
-        const mulMm = String(p.multiplier).length * 0.62 * g.E + 5;
+        // (SCREEN-BOX-GAP, lf-ops sizes r3 critic F15: on screen a four-part model gives its side factor 1 mm of white, not 5 - at the
+        // quiz's 820 px the 4th part lay on the cell's border)
+        const mulMm = String(p.multiplier).length * 0.62 * g.E + (twin && parts.length >= 4 ? 1 : 5);
         const totalW = boxMm(g, String(total).length + 1);
         const totalSlot = twin
             ? `<input type="text" class="area-model-total" inputmode="numeric" autocomplete="off" data-area-idx="${uid}-total" data-answer="${total}" data-ws-slot="total" data-ws-shape="box" aria-label="total" `
@@ -233,7 +243,7 @@ register('area-model', {
         // never runs wider than the model (it ran 207 mm at L on one line).
         const workLine = (idx, lead) => `<div class="${NOWRAP}" data-mq-amwork="1" style="display:flex;flex-wrap:nowrap;align-items:flex-end;gap:0.28em;margin-top:${lead ? '0.2em' : '0.45em'};margin-left:${g.em(mulMm)}">`
             + idx.map((i, j) => {
-                const v = sv ? ((sv[`sum-${i}`] && sv[`sum-${i}`].value) || '') : vAt(`part-${i}`);
+                const v = sv ? grpWritten((sv[`sum-${i}`] && sv[`sum-${i}`].value) || '') : vAt(`part-${i}`);
                 const wink = sv ? ((sv[`sum-${i}`] && sv[`sum-${i}`].ink) || null) : iAt(`part-${i}`);
                 const fill = v && wink ? `<span data-ws-ink="${wink}" style="font-weight:${wink === 'trace' ? 400 : 700};color:${wink === 'trace' ? INK.grey : INK.ink}">${esc(v)}</span>` : '';
                 return `${j || lead ? '<span style="font-weight:700;width:1em;text-align:center">+</span>' : ''}`
@@ -245,7 +255,7 @@ register('area-model', {
             + parts.map((_, i) => {
                 // A step-by-step anchor (stepVals) fills the part boxes one step at a time; its work
                 // row is written by the ADD step (stepState's `sum-<i>`, with the total), never before.
-                const v = sv ? ((sv[`sum-${i}`] && sv[`sum-${i}`].value) || '') : vAt(`part-${i}`);
+                const v = sv ? grpWritten((sv[`sum-${i}`] && sv[`sum-${i}`].value) || '') : vAt(`part-${i}`);
                 const wink = sv ? ((sv[`sum-${i}`] && sv[`sum-${i}`].ink) || null) : iAt(`part-${i}`);
                 const fill = v && wink ? `<span data-ws-ink="${wink}" style="font-weight:${wink === 'trace' ? 400 : 700};color:${wink === 'trace' ? INK.grey : INK.ink}">${esc(v)}</span>` : '';
                 return `${i ? '<span style="font-weight:700;width:1em;text-align:center">+</span>' : ''}`

@@ -247,6 +247,32 @@ function MEASURE_STRIP(rootSel) {
         return b.reduce((m, r, i) => (i ? Math.max(m, r.left - b[i - 1].right) : m), 0);
     }).filter((x) => x > 1).map((x) => Math.round(x * 10) / 10) : [];
 }
+// ---- SCREEN-BOX-GAP (lf-ops sizes r3 area, critic F14 / F15; runs with SCREEN-CLIP): on an area model, an answer box stands clear of
+// the lines round it - at least 4 px to its part's own rules (the worksheet's 48 px boxes sat 1 px from the grid lines and read as
+// double lines) - and the model stands at least 8 px inside its cell's border (the quiz at 820 px: the 4th part lay on it).
+/** In the page: the area models under `rootSel` with a box or a side too close to a line - [{what, px}]. */
+function MEASURE_BOX_GAP(rootSel) {
+    const root = document.querySelector(rootSel);
+    const out = [];
+    for (const m of root ? root.querySelectorAll('.ws-ops-area-model') : []) {
+        const parts = [...m.querySelectorAll('input[data-ws-slot^="part-"]')].filter((e) => e.getBoundingClientRect().width > 0);
+        if (!parts.length) continue;
+        let box = Infinity, side = Infinity;
+        for (const e of parts) {
+            const r = e.getBoundingClientRect(), b = e.parentElement.getBoundingClientRect();
+            box = Math.min(box, r.left - b.left, b.right - r.right, r.top - b.top, b.bottom - r.bottom);
+        }
+        let frame = m;
+        while (frame && frame !== root && !(parseFloat(getComputedStyle(frame).borderRightWidth) > 0)) frame = frame.parentElement;
+        if (frame && frame !== root) {
+            const f = frame.getBoundingClientRect(), w = parseFloat(getComputedStyle(frame).borderRightWidth);
+            for (const e of parts) side = Math.min(side, f.right - w - e.parentElement.getBoundingClientRect().right);
+        }
+        if (box < 4) out.push({ what: 'an answer box to its grid line', px: Math.round(box * 10) / 10 });
+        if (side < 8) out.push({ what: 'the model to the cell border', px: Math.round(side * 10) / 10 });
+    }
+    return out;
+}
 /** In the page: the cells under `rootSel` whose ink a clipping box (or the root) cuts - [{tmpl, by, mm}] (empty when none). */
 function MEASURE_CLIP(rootSel) {
     const root = document.querySelector(rootSel);
@@ -883,6 +909,7 @@ if (arg('digit-fixture', null)) {
                         for (let i = 1; i < wk.n && seen[i - 1] === String(i - 1); i++) { await page.keyboard.press('Tab'); seen.push(await page.evaluate(() => (document.activeElement && document.activeElement.dataset.mqChk) || '')); }
                         if (seen.length !== wk.n || seen[wk.n - 1] !== String(wk.n - 1)) hit('order', `SCREEN-WORK box ${seen.length} of ${wk.n} in written order is not where ${seen.length === 1 ? 'the focus starts' : 'Tab goes'} (it is at ${seen[seen.length - 1] === '' ? 'no box of the cell' : `box ${Number(seen[seen.length - 1]) + 1}`}; SP-20)`);
                     }
+                    for (const m of await page.evaluate(MEASURE_BOX_GAP, sel)) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-BOX-GAP ${m.what}: ${m.px} px`; findings.push({ key, id: `${host}@${vp.w}:boxgap`, line: l }); console.log(l); }
                     for (const m of await page.evaluate(MEASURE_CLIP, sel)) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-CLIP the ${m.tmpl} cell's ${m.el} runs ${m.mm} mm past ${m.by} (cut off)`; findings.push({ key, id: `${host}@${vp.w}:clip`, line: l }); console.log(l); }
                 };
                 const judgeTrain = async (host, sel) => {
@@ -950,6 +977,7 @@ if (arg('digit-fixture', null)) {
         if (SCREEN_CLIP) console.log(`SCREEN-CARET: ${findings.filter((f) => /:caret$/.test(f.id)).length} miss(es)`);
         if (SCREEN_CLIP) console.log(`SCREEN-WORK: ${findings.filter((f) => /:(order|line|strip)$/.test(f.id)).length} miss(es), ${workN} long-multiplication cell(s) read`);
         if (SCREEN_CLIP) console.log(`SCREEN-CLIP: ${findings.filter((f) => /:clip$/.test(f.id)).length} miss(es)`);
+        if (SCREEN_CLIP) console.log(`SCREEN-BOX-GAP: ${findings.filter((f) => /:boxgap$/.test(f.id)).length} miss(es)`);
         if (TRAIN_FIT) console.log(`TRAIN-FIT: ${findings.filter((f) => /:train$/.test(f.id)).length} miss(es)`);
         console.log(`SCREEN-DIGIT: ${judged.length} skill(s) x card, quiz x ${DIGIT_VIEWPORTS.map((v) => `${v.w} (>= ${v.px} px)`).join(', ')}, worksheet (>= ${WORKSHEET_DIGIT_PX} px): ${findings.filter((f) => /:digit$/.test(f.id)).length} miss(es)`);
     }

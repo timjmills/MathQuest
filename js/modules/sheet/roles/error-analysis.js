@@ -268,7 +268,8 @@ const REDO = new Set(['seqstrip', 'count-row', 'cloze-bank']);
 const TAG_LIFT = { 'count-row': 0.5, 'function-table': 0.5 };
 // ... and a column multiplication's stack, whose carry boxes over the top number are its first ink, flush with the work's top
 // (lane lf-ops sizes fix 2026-11-20: mult_4by1_column Error analysis M, the label 1.8 mm over the boxes; ws-cell-checks PUPILTAG)
-const tagLiftOf = (it) => TAG_LIFT[it.template] || (it.template === 'stack' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.op === '*' ? 0.5 : 0);
+// ... and an area model starts 3 mm under its box's top (the white over its part numbers), so its label comes 3 mm down (PUPILTAG, 6.4-6.9 mm)
+const tagLiftOf = (it) => (it.template === 'area-model' ? -3 : 0) || TAG_LIFT[it.template] || (it.template === 'stack' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.op === '*' ? 0.5 : 0);
 // TAB-CLEAR (critic lf-engine-rowcap-s2 F3): the "<Name> wrote:" tag over the work starts 2 mm right of the cell's number tab. A row held to
 // its drawing (ROW-STRETCH CAP) no longer centres the work low enough to clear the tab by chance (fact_family_sort M: the tab covered
 // "Sam chose:"); moving the tag ACROSS, not the work down, keeps every row's height (a margin over the work cost Error Analysis L an item).
@@ -603,7 +604,8 @@ export function prepare(it, info = {}) {
     // short key is running text)
     const run = runningText(it);
     const boxPlain = run('1000') !== '1000';
-    const fixText = !boxPlain && commas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
+    // (an area model writes its boxes grouped, so its correct answer is too - NUM-COMMA, lf-ops sizes r3 critic F7)
+    const fixText = it.template === 'area-model' ? run(correct) : !boxPlain && commas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
     if (kind === 'parts') P.parts.forEach((x, i) => { slots[`ea-ans-${i}`] = isWrong ? x.value : ''; });
     if (kind === 'line') (partsOfList(correct) || []).forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });

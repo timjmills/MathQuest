@@ -383,17 +383,18 @@ export const ROUTINES = Object.freeze({
             { id: 'add', text: 'Add the parts: that is the product.' },
         ],
         vocab: [
-            { word: 'part', meaning: 'one place of the number', picture: { kind: 'text', fit: 16, text: '1,000 + 500' } },
-            { word: 'area model', meaning: 'a rectangle split into parts', picture: { kind: 'text', fit: 16, text: '5 × 500 = 2,500' } },
-            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '4 × 3 = 12' } },
+            // (VOCAB-ONE, critic r3 F1: each word has ONE right picture - the shaded box, the whole model, the boxed answer)
+            { word: 'part', meaning: 'one place of the number', picture: { kind: 'amodel', cols: [4, 3, 3, 2], rows: 1, mark: 'part' } },
+            { word: 'area model', meaning: 'a rectangle split into parts', picture: { kind: 'amodel', cols: [4, 3, 3, 2], rows: 1 } },
+            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'answer', text: '4 × 3 =', ans: '12' } },
         ],
         steps: [
             { icon: 'look', text: 'Split the number by place.' },
-            { icon: 'start', text: 'Multiply the thousands.' },
-            { icon: 'regroup', text: 'Multiply the hundreds.' },
-            { icon: 'count', text: 'Multiply the tens.' },
-            { icon: 'write', text: 'Multiply the ones.' },
-            { icon: 'check', text: 'Add the parts.' },
+            { icon: 'part1', text: 'Multiply the thousands.' },
+            { icon: 'part2', text: 'Multiply the hundreds.' },
+            { icon: 'part3', text: 'Multiply the tens.' },
+            { icon: 'part4', text: 'Multiply the ones.' },
+            { icon: 'add', text: 'Add the parts.' },
         ],
         chant: 'Split it, multiply each part, add!',
         format: {
@@ -406,6 +407,12 @@ export const ROUTINES = Object.freeze({
         // (lf-ops sizes N-round, critic r2 N5: each panel a row - the drawing beside its step - so two panels and the Say / Rule bands
         // share a page and the chart takes 2 pages, not 3 or 4 with one panel on each, chart.js chartRowFit)
         chartRowFit: true,
+        // (critic r3 F2 / F3, CHART-ONE-STEP: a picture for EACH of the six steps, three a page; the add lines come with the add step)
+        chartMaxStates: 6,
+        chartHeadSide: true,
+        // (critic r3 F3: a second row of times-hundred facts on the sheet's first page)
+        warmFill: true,
+        chartWorkLast: true,
         // (GUIDED-EDGE: the area model is as wide as the cell beside the 62 mm Steps zone - its row label and last box touched the frame
         // at M, 9.7-13.6 mm past it at L; the zone narrows, or the steps go over the cell, we-do.js guidedFitOf)
         guidedFit: true,
@@ -424,15 +431,15 @@ export const ROUTINES = Object.freeze({
             { id: 'add', text: 'Add all the parts: that is the product.' },
         ],
         vocab: [
-            { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'text', fit: 16, text: '70 × 30 = 2,100' } },
-            { word: 'row', meaning: 'a line of boxes going across', picture: { kind: 'array', rows: 1, cols: 4, mark: 'row' } },
-            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '4 × 3 = 12' } },
+            { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'amodel', cols: [3, 2], rows: 2, mark: 'part' } },
+            { word: 'row', meaning: 'a line of boxes going across', picture: { kind: 'amodel', cols: [3, 2], rows: 2, mark: 'row' } },
+            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'answer', text: '4 × 3 =', ans: '12' } },
         ],
         steps: [
             { icon: 'look', text: 'Split both numbers by place.' },
-            { icon: 'start', text: 'Multiply across the first row.' },
-            { icon: 'write', text: 'Multiply across the second row.' },
-            { icon: 'check', text: 'Add all the parts.' },
+            { icon: 'row1', text: 'Multiply across the first row.' },
+            { icon: 'row2', text: 'Multiply across the second row.' },
+            { icon: 'add', text: 'Add all the parts.' },
         ],
         chant: 'Split, multiply each box, add!',
         // (PRACTICE-FILL: the 2 x 2 model printed 4 + 2 with no step strip; four fill one page with it. Where four do not lie 2 x 2 -
@@ -450,6 +457,8 @@ export const ROUTINES = Object.freeze({
         // (lf-ops sizes N-round, critic r2 N5: each panel a row - the drawing beside its step - so two panels and the Say / Rule bands
         // share a page and the chart takes 2 pages, not 3 or 4 with one panel on each, chart.js chartRowFit)
         chartRowFit: true,
+        // (critic r3 F3: the add lines come with the add step, so the four panels lie two a page on two pages)
+        chartWorkLast: true,
         // (GUIDED-EDGE: the area model is as wide as the cell beside the 62 mm Steps zone - its row label and last box touched the frame
         // at M, 9.7-13.6 mm past it at L; the zone narrows, or the steps go over the cell, we-do.js guidedFitOf)
         guidedFit: true,
@@ -564,6 +573,8 @@ export const LESSONS = Object.freeze({
     'Y5.B5.S2': {
         routine: 'mult-area-2digit',
         practice: { skill: 'multiplication:area_model_2by2' },
+        // (critic r3 F3: two models over the facts at L, where one model beside them left a third of the page blank)
+        teach: { warmPairs: ['L'] },
         defaultFor: true,
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the 1-digit area model and tens times tens) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         warmup: [
@@ -629,10 +640,12 @@ export const LESSONS = Object.freeze({
         practice: { skill: 'multiplication:area_model_3by2' },
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the 2 x 2 area model and tens times hundreds) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         teach: {
+            // (critic r3 F3: two models over the facts at M, where one model beside them left a third of the page blank)
+            warmPairs: ['M'],
             vocab: [
-                { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'text', fit: 16, text: '20 × 100 = 2,000' } },
-                { word: 'row', meaning: 'a line of boxes going across', picture: { kind: 'array', rows: 1, cols: 3, mark: 'row' } },
-                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '4 × 3 = 12' } },
+                { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'amodel', cols: [4, 3, 2], rows: 2, mark: 'part' } },
+                { word: 'row', meaning: 'a line of boxes going across', picture: { kind: 'amodel', cols: [4, 3, 2], rows: 2, mark: 'row' } },
+                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'answer', text: '4 × 3 =', ans: '12' } },
             ],
         },
         warmup: [

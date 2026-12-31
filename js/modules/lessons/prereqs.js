@@ -43,7 +43,7 @@
 import { LESSONS as LIBRARY_LESSONS, engineRecord, lessonData, lessonIdOf } from './library.js';
 
 /** The action icons a step may use (drawn by sheet/lesson-icons.js). */
-export const STEP_ICONS = Object.freeze(['look', 'start', 'count', 'write', 'regroup', 'subtract', 'subOnes', 'subTens', 'ends', 'decide', 'check', 'say']);
+export const STEP_ICONS = Object.freeze(['look', 'start', 'count', 'write', 'regroup', 'subtract', 'subOnes', 'subTens', 'ends', 'decide', 'check', 'say', 'part1', 'part2', 'part3', 'part4', 'row1', 'row2', 'add']);
 
 /**
  * The lesson data by practice skill: each skill's default lesson (library defaultLessonForSkill: the

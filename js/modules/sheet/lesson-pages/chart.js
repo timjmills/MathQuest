@@ -172,6 +172,9 @@ export function stateDrawing(it, steps, groups, k, c) {
     const t = stepTemplateOf(it);
     if (t) {
         const payload = Object.assign({}, it.q.cell.payload || {});
+        // (`chartWorkLast`, lesson data - lf-ops sizes r3 area, critic F2 / F3: the area model's add lines are drawn only from the step
+        // that adds; empty in every panel before it, they cost each a third of its height and the chart a third page)
+        if (c.chartWorkLast && it.q.cell.template === 'area-model' && !merged.slice(0, k + 1).some((g) => (g.marks || []).some((m) => m && m.slot === 'total'))) payload.noWork = true;
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
         // (critic cbt r1 D8: a count row in a full-width chart panel takes two lines - count-row arcsGeom `twoLines`)
         if (it.q.cell.template === 'count-row' && c.chartTwoLines) payload.twoLines = true;
@@ -242,7 +245,7 @@ export function stateItems(example, data) {
     const groups = head.length ? groups0.map((g) => Object.assign({}, g, { steps: g.steps.map((i) => i + 1) })) : groups0;
     const named = namedSteps(steps, data);
     const { variant } = chartLayout(groups.length, data);
-    const drawing = (k, c) => stateDrawing(example, steps, groups, k, c);
+    const drawing = (k, c) => stateDrawing(example, steps, groups, k, data && data.chartWorkLast ? Object.assign({}, c, { chartWorkLast: true }) : c);
     // Lessons r1: a closing step that draws nothing ("Check: add back") is not squeezed into the
     // last panel: it gets a line of its own under the panels, its words beside its name.
     const marked = (i) => ((steps[i] && steps[i].marks) || []).length > 0;
@@ -286,6 +289,8 @@ export function stateItems(example, data) {
             const draw = `<div class="mq-cdraw" style="zoom:${z}">${drawing(k, cz)}</div>`;
             return v === 'row'
                 ? `<div class="mq-cstate mq-cstate-row">${draw}<div class="mq-cside"><div class="mq-cheads">${heads}</div>${wordsHtml}${hops}</div></div>`
+                // (`chartHeadSide`: six panels of one step each, the step's name beside its drawing over its words, so three lie on a page)
+                : rowFit && data.chartHeadSide ? `<div class="mq-cstate mq-cstate-col mq-cstate-rowfit mq-cstate-headside"><div class="mq-crowfit">${draw}<div class="mq-cwords"><div class="mq-cheads">${heads}</div>${wordsHtml}</div></div></div>`
                 : rowFit ? `<div class="mq-cstate mq-cstate-col mq-cstate-rowfit"><div class="mq-cheads">${heads}</div><div class="mq-crowfit">${draw}${wordsHtml}</div></div>`
                 : `<div class="mq-cstate mq-cstate-col${cols >= 3 ? ' mq-cstate-n' : ''}"><div class="mq-cheads">${heads}</div>${draw}${wordsHtml}</div>`;
         },

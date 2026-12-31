@@ -63,6 +63,9 @@ ${ICON_CSS}
 :is(.ws-page,.ws-sheet) .mq-crowfit{flex:1 1 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5mm;min-height:0}
 :is(.ws-page,.ws-sheet) .mq-crowfit>.mq-cdraw{flex:0 0 auto}
 :is(.ws-page,.ws-sheet) .mq-crowfit>.mq-cwords{flex:0 1 auto;min-width:50mm;max-width:70mm;text-align:left}
+:is(.ws-page,.ws-sheet) .mq-cstate-headside .mq-chead{flex-wrap:wrap;font-size:calc(var(--ws-text) * 1.12);row-gap:.8mm}
+:is(.ws-page,.ws-sheet) .mq-cstate-headside .mq-chead>b{flex:0 0 100%}
+:is(.ws-page,.ws-sheet) .mq-cstate-headside .mq-crowfit>.mq-cwords{width:52mm}
 :is(.ws-page,.ws-sheet) .mq-hopwrap{display:flex;flex-direction:column;align-items:center}
 :is(.ws-page,.ws-sheet) .mq-chops>.mq-hops{margin:0!important}
 :is(.ws-page,.ws-sheet) :is(.mq-cfinal-h,.mq-cnote,.mq-cstate-n .mq-chead>b){text-wrap:balance}

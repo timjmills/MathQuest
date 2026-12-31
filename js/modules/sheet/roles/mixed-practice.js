@@ -87,12 +87,19 @@ function shelfRow(its, sh, s, ctx) {
     return { chunk, h, capH, shH: Math.min(h, capH) };
 }
 
+/** The part of the 4 mm budget reserve a Mixed page of area models uses (their measured heights carry it). */
+const AREA_RESERVE_MM = 2;
+
 /** Shelves: for each pool {id, k, h}, then how many shelves each gets. */
 function packing(poolsIn, input) {
     const ctx = ctxOf(input, DEFAULT_LOOK);
     const frame = frameOf({ skills: input.skills || [], input, tabId: 'Mixed 1', title: 'Mixed practice', twoLine: true, score: 1 });
     const m0 = bandMetrics(ctx, layoutHeader(frame.header));
     const m = Object.assign({}, m0, { budget: m0.budget - stripMmOf(input) });
+    // (MIX-ROW3, lf-ops sizes r3 area, critic F9: three area models of area_model_4by1 M - 233 mm, as the Review page prints them in the same
+    // 239 mm body - were refused for 1.1 mm of the budget's reserve and the page stood 31 % blank; a page of area models takes it)
+    const allArea = Object.values(poolsIn).every((l) => (l || []).every((it) => it && it.template === 'area-model'));
+    if (allArea) m.budget += AREA_RESERVE_MM;
     const mCont = bandMetrics(ctx, layoutHeader(frame.header), { cont: true });
     // A lesson packet's Mixed page keeps the L lattice (6) at M: a 3-across shelf of stacks, never
     // 2 half-empty cells (lessons r1, H13 width).

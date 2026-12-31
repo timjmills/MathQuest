@@ -21,7 +21,7 @@
 // Pure module (SCC-01).
 
 import {
-    ctxOf, frameOf, layoutHeader, planItem, gridPart, instructionPart, assemble, poolItems, labelStyleOf,
+    ctxOf, bandMetrics, frameOf, layoutHeader, planItem, gridPart, instructionPart, assemble, poolItems, labelStyleOf,
     resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, esc, blank, slotKey,
     slotOnly, operandsOf, opOf, opGlyphOf,
 } from './compose.js';
@@ -167,8 +167,12 @@ export function prepare(it, info = {}) {
     // A Kindergarten story (`k`): the label is printed beside the box (a word from the story),
     // so the pupil writes only the number (critic round 2: K reading and writing load).
     const kLevel = !!st.k;
+    // (lf-ops sizes r3 area, critic F8 / F10: a story over an area model writes its answer with the comma its model, its story and its
+    // equation line have, and reserves that line on the pupil page, so the key's frames stand where the pupil's do, AK-1)
+    const area = it.template === 'area-model';
+    const numShown = area && /^\d{4,}$/.test(num) ? Number(num).toLocaleString('en-US') : num;
     const key = kLevel ? slotKey({ 'wp-num': num }, label ? `${num} ${label}` : num)
-        : slotKey({ 'wp-num': num, 'wp-label': label }, label ? `${num} ${label}` : num);
+        : slotKey({ 'wp-num': numShown, 'wp-label': label }, label ? `${numShown} ${label}` : numShown);
     const digits = Math.max(2, Math.min(6, num.replace(/[^0-9]/g, '').length || 2));
     const model = hasModel(it);
     const render = (c) => {
@@ -186,12 +190,14 @@ export function prepare(it, info = {}) {
             const grid = gridModel(it, c.size);
             const mp = it.template === 'counters' ? { payload: { crossOnKey: true } } : grid ? { payload: { noWork: true } } : {};
             try { m = modelOnly(it.render(c, Object.assign({ cols: 1, prompt: false }, mp)), it.template); } catch (e) { m = ''; }
-            if (m) space = `<div class="mq-wpspace mq-wpmodel"><small>work space</small><div>${m}${grid && !answered ? `<div style="height:${ADD_STRIP_MM}mm"></div>` : ''}${grid && answered ? `<div style="height:${ADD_STRIP_MM}mm;display:flex;align-items:center">` : ''}${answered && st.equation ? `<b class="mq-wpsentence" data-ws-ink="solid">${esc(st.work || st.equation)}</b>` : ''}${grid && answered ? '</div>' : ''}</div></div>`;
+            if (m) space = `<div class="mq-wpspace mq-wpmodel"><small>work space</small><div>${m}${grid && !answered ? `<div style="height:${ADD_STRIP_MM}mm"></div>` : ''}${grid && answered ? `<div style="height:${ADD_STRIP_MM}mm;display:flex;align-items:center">` : ''}${answered && st.equation ? `<b class="mq-wpsentence" data-ws-ink="solid">${esc(st.work || st.equation)}</b>` : area && !grid && st.equation ? '<b class="mq-wpsentence" aria-hidden="true">&nbsp;</b>' : ''}${grid && answered ? '</div>' : ''}</div></div>`;
         }
         if (!space) space = `<div class="mq-wpspace"><small>work space</small>${answered && st.equation ? `<b class="mq-wpsentence" data-ws-ink="solid">${esc(st.work || st.equation)}</b>` : ''}</div>`;
+        // (critic F10: the 4-part model at M filled its work space to the border; the label line gives it 6 mm, 3 a side)
+        const labelW = area && c.size === 'M' && (((it.q || {}).cell || {}).payload || {}).parts.length >= 4 ? 40 : { S: 40, M: 46, L: 52 }[c.size] || 52;
         const labelPart = kLevel
             ? `<span class="mq-ansslot"><span class="mq-klabel">${esc(nounOf(st))}</span></span>`
-            : `<span class="mq-ansslot">${blank({ id: 'wp-label', kind: 'text', shape: 'line', widthMm: { S: 40, M: 46, L: 52 }[c.size] || 52 }, c, slotOnly(key, 'wp-label'))}<small>label</small></span>`;
+            : `<span class="mq-ansslot">${blank({ id: 'wp-label', kind: 'text', shape: 'line', widthMm: labelW }, c, slotOnly(key, 'wp-label'))}<small>label</small></span>`;
         // (lead ruling A9 (2), 2026-11-20: a 4-part area model - 4-digit x 1-digit - is 150 mm at L, wider than the 117 mm work
         // space beside the answer column: it ran 7.6 mm out of the cell. It takes the UNDER layout, the answer row under it.)
         const pl = (it.q && it.q.cell && it.q.cell.payload) || {};
@@ -199,7 +205,7 @@ export function prepare(it, info = {}) {
         // its labels 1.5 mm out of the cell's left edge beside the answer column: ws-cell-checks OVERFLOW, area_model_3by2 L)
         const wideModel = WIDE_MODELS.has(it.template) || (it.template === 'area-model' && c.size === 'L' && Array.isArray(pl.parts)
             && (pl.parts.length >= 4 || (pl.parts.length >= 3 && Array.isArray(pl.rows) && pl.rows.length >= 2)));
-        return `<div class="mq-wp mq-wp2${kLevel ? ' mq-wpk' : ''}${model && wideModel ? ' mq-wpunder' : ''}">`
+        return `<div class="mq-wp mq-wp2${area ? ' mq-wparea' : ''}${kLevel ? ' mq-wpk' : ''}${model && wideModel ? ' mq-wpunder' : ''}">`
             + `<div class="ws-story mq-wpstory">${st.lines.slice(0, 6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>`
             + space
             + `<div class="mq-wpanswer">`
@@ -210,7 +216,7 @@ export function prepare(it, info = {}) {
     return Object.assign({}, it, {
         render, key, measured: null, drawsAnswer: true, visual: false,
         footprint: { measure: true, hMm: null, maxCols: 1, size: 'spacious' },
-        fclass: 'word', story: true, kStory: kLevel, legacy: false, template: 'word', cellCls: [it.cellCls || '', 'mq-wpcellbox'].join(' ').replace(/\bmq-legacy\b/g, '').trim(),
+        fclass: 'word', story: true, kStory: kLevel, wpArea: area, legacy: false, template: 'word', cellCls: [it.cellCls || '', 'mq-wpcellbox'].join(' ').replace(/\bmq-legacy\b/g, '').trim(),
     });
 }
 
@@ -222,6 +228,9 @@ export function supports(items) {
     }
     return null;
 }
+
+/** The least of the body one lone area-model story takes (WP-LONE): the page under it stays under 30 % white. */
+const LONE_SHARE = 0.74;
 
 function layout(items, input) {
     const ctx = ctxOf(input);
@@ -246,7 +255,13 @@ export function plan(input = {}) {
     const frame = frameOf({ skills: input.skills || [], input, tabId: `Lesson ${lesson}`, score: items.length });
     const cols = Math.max(1, L.cols || 1);
     const grid = gridPart(items.map((it) => planItem(it, { cols })), { cols, rows: Math.ceil(items.length / cols), cellH: L.cellH, labels: labelStyleOf(ctx.look, input.labels), start: 1 });
-    if (Math.ceil(items.length / cols) === L.rows && L.fill !== false) { grid.cls = ''; grid.height = ''; }
+    // (WP-LONE, critic F10: ONE story over an area model - every L page - is as tall as it draws, never under LONE_SHARE of the page; the
+    // full page left half its work space and its story box empty)
+    const h1 = items.length === 1 && items[0].wpArea && items[0].measured && items[0].measured[1] && items[0].measured[1].hMm;
+    const body = h1 > 0 ? bandMetrics(ctx, layoutHeader(frame.header)).body : 0;
+    const lone = h1 > 0 ? Math.max(h1 + 1, LONE_SHARE * body) : 0;
+    if (lone > 0 && lone < body - 8) grid.height = `${lone.toFixed(1)}mm`;
+    else if (Math.ceil(items.length / cols) === L.rows && L.fill !== false) { grid.cls = ''; grid.height = ''; }
     // Kindergarten stories print their label: the pupil writes the number only.
     const instr = items.length && items.every((it) => it.wordWork) ? 'story-work'
         : items.length && items.every((it) => it.kStory) ? 'story-k2' : 'story-v2';

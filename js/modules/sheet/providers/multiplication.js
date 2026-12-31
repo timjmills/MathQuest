@@ -221,14 +221,17 @@ function areaModel(q) {
 
 /** "4,000 + 800 + 20": the numbers of a step's sentence carry their comma like the rest of the page (NUM-FMT, critic r1 F14). */
 const sumOf = (list) => list.map(fmt).join(' + ');
+/** EQ-WRAP (critic r3 F2 / F7): an equation is joined with no-break spaces, so no line of a step ends in "=" or starts with "+". */
+const oneLine = (t) => t.replace(/ (?=[+×=])|(?<=[+×=]) /g, '\u00a0');
 
 function areaSteps(q) {
     const M = areaModel(q);
     if (!M) return [];
     const out = [];
-    if (M.grid && M.colsFirst) out.push(step(`Split ${fmt(M.a)} into ${sumOf(M.cols)}. Split ${fmt(M.b)} into ${sumOf(M.rows)}.`));
-    else if (M.grid) out.push(step(`Split ${fmt(M.a)} into ${sumOf(M.rows)}. Split ${fmt(M.b)} into ${sumOf(M.cols)}.`));
-    else out.push(step(`Split ${fmt(M.b)} into ${sumOf(M.cols)}.`));
+    const split = (n, list) => `Split ${fmt(n)} into ${oneLine(sumOf(list))}.`;
+    if (M.grid && M.colsFirst) out.push(step(`${split(M.a, M.cols)} ${split(M.b, M.rows)}`));
+    else if (M.grid) out.push(step(`${split(M.a, M.rows)} ${split(M.b, M.cols)}`));
+    else out.push(step(split(M.b, M.cols)));
     const partials = [];
     M.rows.forEach((r, i) => {
         const bits = [];
@@ -236,13 +239,14 @@ function areaSteps(q) {
         M.cols.forEach((c, j) => {
             const p = r * c;
             partials.push(p);
-            bits.push(`${fmt(r)} × ${fmt(c)} = ${fmt(p)}`);
+            bits.push(oneLine(`${fmt(r)} × ${fmt(c)} = ${fmt(p)}`));
             marks.push({ slot: M.grid ? `r${i}c${j}` : `part${j}`, value: String(p) });
         });
         if (M.grid) out.push(step(`Row ${r}: ${bits.join(', ')}.`, marks));
         else bits.forEach((b, j) => out.push(step(`${b}. Write it in part ${j + 1}.`, [marks[j]])));
     });
-    out.push(step(`Add the parts: ${sumOf(partials)} = ${fmt(M.product)}.`, [{ slot: 'total', value: String(M.product) }]));
+    // (the sum itself stands on the model's work lines in this step: written out here too it ran to 2-3 lines, cut after "=")
+    out.push(step(`Add ${partials.length > 2 ? 'all ' : ''}the parts. The total is ${fmt(M.product)}.`, [{ slot: 'total', value: String(M.product) }]));
     return clampSteps(out);
 }
 
@@ -288,15 +292,13 @@ function areaWrong(q) {
 
 const AREA_STRINGS = {
     instructionKey: 'multiply',
-    steps: [
-        'Read the parts at the top: the number split by place.',
-        'Multiply to find the area of each part.',
-        'Write each product in its part of the model.',
-        'Add the parts. Write the total.',
-    ],
+    // (one line each in the half-width Steps columns at L, so the Model and a first try share page 1: critic r3 F4)
+    steps: ['Read the parts at the top.', 'Multiply each part.', 'Write each part in its box.', 'Add all the parts.'],
     say: '__ times __ equals __.',
     sayValues: (q) => { const M2 = areaModel(q); return M2 ? [M2.a, M2.b, M2.product] : null; },
 };
+/** The two-row models: BOTH numbers are split, so the steps name the side parts too (critic r3 F6, STEP-SIDE). */
+const AREA_GRID_STEPS = ['See the top and side parts.', 'Multiply top by side.', 'Write each part in its box.', 'Add all the parts.'];
 
 /**
  * The size an area page is built with names itself, as the column presets do (critic r1 F15): area_model_2by1 / 3by1 / 4by1 / 2by2 /
@@ -309,8 +311,8 @@ const AREA_SIZE_ICAN = Object.freeze({
     22: 'I Can multiply 2-digit by 2-digit numbers (area model)',
     23: 'I Can multiply 3-digit by 2-digit numbers (area model)',
 });
-function areaStrings(iCan) {
-    const base = strings(Object.assign({ iCan }, AREA_STRINGS));
+function areaStrings(iCan, own0 = {}) {
+    const base = strings(Object.assign({ iCan }, AREA_STRINGS, own0));
     const out = (ref = {}) => {
         const s = base(ref);
         const own = AREA_SIZE_ICAN[Number(ref && ref.opts && ref.opts.tiles)];
@@ -331,7 +333,7 @@ registerSkill('multiplication:area_model_mult', {
 });
 
 registerSkill('multiplication:area_model_mult_hard', {
-    strings: areaStrings('I Can multiply two numbers with an area model'),
+    strings: areaStrings('I Can multiply two numbers with an area model', { steps: AREA_GRID_STEPS }),
     misconceptions: ['dropped-zeros', 'left-out-part'],
     workedSteps: areaSteps,
     wrongAnswer: areaWrong,
