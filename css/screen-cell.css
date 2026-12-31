@@ -2287,3 +2287,17 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
     width: var(--mq-sg) !important; height: var(--mq-sg) !important; min-width: 48px !important; min-height: 48px !important;
     margin: calc((var(--mq-sd) - var(--mq-sg)) / 2) !important;
 }
+
+/* The three-factor chain on screen (screen-cell.js chainTwin): the paper's lines, the working boxes typed in place. */
+html .mq-scell .mq-chaintwin input.mq-chainwork {
+    width: 2.1em !important; height: max(48px, 1.3em) !important; min-width: 48px !important; box-sizing: border-box; margin: 0; padding: 0;
+    font-family: inherit !important; font-size: 1em !important; font-weight: 700; text-align: center; border: 1px solid #000 !important;
+    border-radius: var(--mq-slot-r, 6px) !important; background: #fff !important; color: #000 !important;
+}
+html .mq-scell .mq-chaintwin input.mq-chainwork:focus { box-shadow: inset 0 0 0 2px #000 !important; outline: none !important; }
+.mq-scell .mq-chaintwin { display: flex; justify-content: center; }
+html body .mq-scell .mq-chaintwin :is(input.mq-slot, input.mq-cellslot) { height: max(48px, 1.3em) !important; min-height: 48px !important; box-sizing: border-box; }
+.mq-scell .mq-chaintwin .ws-mt-chain { row-gap: 0.3em !important; }
+/* two groupings: side by side where the cell is wide enough (a Chromebook card needs no scroll), else one under the other */
+.mq-scell .mq-chaintwin .ws-mt-both { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.6em !important; margin: 0 auto; }
+.mq-scell .mq-chaintwin .ws-mt-chain, .mq-scell .mq-chaintwin .ws-mt-expr { align-items: center !important; }

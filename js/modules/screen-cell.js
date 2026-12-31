@@ -4318,10 +4318,62 @@ function wordsTwin(q, categoryId) {
     return { mode, html: body, instr: printInstructionFor(q, categoryId) || plainText(q.text), count: 0, kit: 'words' };
 }
 
+/**
+ * The three-factor chain (`equation` cell, payload `chain`: multiply_three_numbers and its presets): the screen draws the
+ * paper's own lines. The hosts had dropped the chain's boxes and printed its symbols run together over a loose answer box
+ * ("(2×)×6=602×6="), and the online worksheet drew no sum at all (ws-screen-slots, 2026-12-31). The working boxes are typed
+ * in place and never graded (`mq-work`); the one product takes the host's answer box; two groupings take one box each,
+ * joined "60, 60" as the key reads. Returns null when the item is not a chain.
+ */
+function chainTwin(q, categoryId = '') {
+    const c = q && q.cell;
+    const p = c && c.template === 'equation' ? c.payload : null;
+    if (!p || !p.chain || typeof document === 'undefined') return null;
+    let html = '';
+    let digitPt = 28;
+    try {
+        const ctx = resolveCtx({ mode: 'print', size: 'L', look: 'ican', state: 'blank' });
+        digitPt = (ctx.metrics && ctx.metrics.digitPt) || 28;
+        html = renderCell(Object.assign({}, q, { cell: { template: 'equation', payload: p, v: 1 } }), ctx);
+    } catch (e) { return null; }
+    if (!html || /data-ws-refused/.test(html)) return null;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = _screenSizes(html, digitPt);
+    const all = Array.from(tpl.content.querySelectorAll('[data-ws-slot]'));
+    const graded = all.filter((s) => s.getAttribute('data-ws-graded') !== '0');
+    const digits = Math.max(2, String(p.f.reduce((x, y) => x * y, 1)).length);
+    all.filter((s) => !graded.includes(s)).forEach((s, k) => {
+        const w = document.createElement('template');
+        w.innerHTML = `<input type="text" class="mq-work mq-chainwork" inputmode="numeric" maxlength="${digits}" autocomplete="off" spellcheck="false" tabindex="-1"`
+            + ` data-ws-graded="0" data-_box-val-attached="1" data-_col-adv-attached="1" aria-label="working ${k + 1}">`;
+        s.replaceWith(w.content.firstChild);
+    });
+    if (!graded.length) return null;
+    const wrap = document.createElement('div');
+    wrap.appendChild(tpl.content);
+    let mode = 'blank';
+    if (graded.length === 1) {
+        const b = document.createElement('span');
+        b.className = 'mq-kblank mq-kblank--box';
+        b.setAttribute('data-mq-blank', 'box');
+        graded[0].replaceWith(b);
+    } else {
+        graded.forEach((s, k) => {
+            const t = document.createElement('template');
+            t.innerHTML = cellSlot(digits, `product ${k + 1} of ${graded.length}`);
+            s.replaceWith(t.content.firstChild);
+        });
+        mode = 'slots';
+    }
+    const body = `<div class="ws-sheet ws-L ws-ican mq-kit mq-kittwin mq-chaintwin" data-mq-kit="equation" data-mq-kind="chain"${mode === 'slots' ? ' data-mq-join=", "' : ''}>${wrap.innerHTML}</div>`;
+    return { mode, html: body, instr: q.screenInstr || printInstructionFor(q, categoryId) || plainText(q.text), count: 0, kit: 'equation' };
+}
+
 export function kitCellTwin(q, { categoryId = '', typedOrder = false } = {}) {
     const c = q && q.cell;
     if (c && c.template === 'pv-times' && c.payload) return pvTimesTwin(q, categoryId);
     if (c && c.template === 'words' && c.payload) return wordsTwin(q, categoryId);
+    if (c && c.template === 'equation' && c.payload && c.payload.chain) return chainTwin(q, categoryId);
     const eqTwin = equationKitTwin(q, categoryId);
     if (eqTwin !== undefined) return eqTwin;
     if (!c || c.template !== 'pv' || !c.payload || typeof c.payload !== 'object') return null;

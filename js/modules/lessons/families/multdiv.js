@@ -29,6 +29,8 @@ export const ROUTINES = Object.freeze({
             { icon: 'check', text: 'Multiply by the last one.' },
             { icon: 'say', text: 'Say it.' },
         ],
+        // (densest first: the first that prints on its page wins; six chains left 27-46 % of the Practice page white)
+        practiceShapes: [[10, 2], [8, 2], [6, 2]],
         chant: 'Easy pair first, then the last one.',
         format: {
             kind: 'numbered steps with icons + a chant',
@@ -56,6 +58,7 @@ export const ROUTINES = Object.freeze({
             { icon: 'turn', text: 'Move the brackets. Multiply that pair.' },
             { icon: 'check', text: 'Multiply by the first number. Same product?' },
         ],
+        practiceShapes: [[6, 2], [4, 2]],
         chant: 'Brackets first. Two ways, one product.',
         format: {
             kind: 'numbered steps with icons + a chant',
@@ -76,11 +79,12 @@ export const ROUTINES = Object.freeze({
             { word: 'missing', meaning: 'not there: we find it', picture: { kind: 'text', text: '2 × ? = 10' } },
         ],
         steps: [
-            { icon: 'look', text: 'Multiply the two numbers you know.' },
-            { icon: 'decide', text: 'Think: times what makes the product?' },
+            { icon: 'look', text: 'Multiply what you know.' },
+            { icon: 'decide', text: 'Think: times what?' },
             { icon: 'write', text: 'Write the missing factor.' },
             { icon: 'check', text: 'Check: multiply all three.' },
         ],
+        practiceShapes: [[10, 2], [8, 2], [6, 2]],
         chant: 'Multiply what you know. Then ask: times what?',
         format: {
             kind: 'numbered steps with icons + a chant',
@@ -367,6 +371,12 @@ export const ROUTINES = Object.freeze({
         },
     },
 });
+
+// (the host's lesson printed for another task teaches THAT task: the preset's own routine - prereqs.js optionLesson)
+{
+    const pick = ({ concepts, vocab, steps, chant, format, practiceShapes }) => ({ concepts, vocab, steps, chant, format, practiceShapes, example: undefined });
+    ROUTINES['mult-three-easy-pair'].byOption = { mtForm: { both: pick(ROUTINES['mult-three-two-ways']), missing: pick(ROUTINES['mult-three-missing']) } };
+}
 
 export const LESSONS = Object.freeze({
     'skill:division:div_facts': {

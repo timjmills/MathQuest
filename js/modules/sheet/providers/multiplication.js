@@ -553,7 +553,7 @@ const MT_STRINGS = {
     missing: strings({
         iCan: 'I Can find a missing factor',
         instructionKey: 'mult3-missing',
-        steps: ['Multiply the two numbers you know.', 'Think: what times that makes the product?', 'Write the missing factor.'],
+        steps: ['Multiply what you know.', 'Think: times what?', 'Write the missing factor.'],
         say: 'The missing factor is __.',
         sayValues: (q) => { const m = mtOf(q); return m ? [m.f[m.at]] : ''; },
         vocabulary: ['factor', 'product'],
@@ -569,7 +569,8 @@ function mtSteps(q) {
         const known = m.f.filter((_, i) => i !== m.at);
         const k = known[0] * known[1];
         return [
-            step(mtNb(`Multiply the numbers you know: ${known[0]} × ${known[1]} = ${k}.`), [{ slot: 'inner', value: String(k) }]),
+            // (one line each beside the cell; the hint names the move and never gives its answer)
+            Object.assign(step(mtNb(`Multiply: ${known[0]} × ${known[1]} = ${k}.`), [{ slot: 'inner', value: String(k) }]), { hint: 'Multiply the two you know.' }),
             step(mtNb(`Think: ${k} × what = ${m.P}?`)),
             step(`Write ${m.f[m.at]}.`, [{ slot: 'answer', value: String(m.f[m.at]) }]),
             step(mtNb(`Check: ${a} × ${b} × ${c} = ${m.P}.`)),

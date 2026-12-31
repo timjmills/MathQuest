@@ -2386,13 +2386,19 @@ export const PRESET_HIDE_VALUES = {
     'algebra:two_step_mult_div_first': { band: [50] },
     'algebra:two_step_add_then_mult': { band: [50] },
 };
+// A whole control a preset does not offer: on the preset's own task it changes nothing. The two groupings are told apart by
+// their brackets, so "Print the bracket" cannot be off there (ws-options-verify, 2026-12-31). Codes decode as before.
+export const PRESET_HIDE_OPTIONS = {
+    'multiplication:mult_three_two_ways': ['mtBracket'],
+};
 // A PRESET skill (skill-presets.js) shows its HOST's controls with the preset values as their
 // defaults: "preset values under any explicit opts", and a share code packs only the changes.
 function _presetDefs(categoryId, skillId, fn) {
     const p = presetOf(categoryId, skillId);
     if (!p) return null;
     const hide = PRESET_HIDE_VALUES[`${categoryId}:${skillId}`] || null;
-    return fn(categoryId, p.skillId).map((o) => (o && o.id in p.opts
+    const drop = PRESET_HIDE_OPTIONS[`${categoryId}:${skillId}`] || [];
+    return fn(categoryId, p.skillId).filter((o) => !(o && drop.includes(o.id))).map((o) => (o && o.id in p.opts
         ? { ...o, default: JSON.parse(JSON.stringify(p.opts[o.id])), presetValue: true } : o))
         .map((o) => (o && hide && hide[o.id] && Array.isArray(o.values)
             ? { ...o, values: o.values.filter((v) => !hide[o.id].includes(v.v)) } : o));
@@ -4059,11 +4065,11 @@ SKILL_OPTIONS['multiplication:multiply_three_numbers'] = [
             { v: 'both', l: 'Both ways: two groupings, one product' },
             { v: 'missing', l: 'Missing factor' },
         ],
-        // (the two-ways task draws two chains a cell, the missing factor one line)
+        // (the two-ways task draws two chains a cell, the missing factor two lines)
         addsDrawingValues: ['both'],
         helpShort: 'Multiply three numbers; show both groupings give one product; or find a missing factor.',
         help: 'One task a page. Multiply: the pair is multiplied first, then the last number; one answer, the product. '
-            + 'Both ways: the two groupings side by side, a product for each. Missing factor: one box in the fact.',
+            + 'Both ways: the two groupings one under the other, a product for each. Missing factor: one box in the fact.',
     },
     {
         id: 'mtPair', label: 'Easy pair', type: 'enum', default: 'ten', group: 'difficulty',

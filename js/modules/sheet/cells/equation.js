@@ -318,7 +318,7 @@ export function equationColumns(sampleWMm, availableWMm = 186, maxCols = 4) {
 // after '=' is a line, a number inside an expression is a box.
 
 /** The gap between a 'missing' chain's two lines (em): generous, so the card's 10 at M and 8 at L (Q8) fill their page. */
-const MISSING_GAP_EM = 1.14, MISSING_FOOT_EM = 0.22;
+const MISSING_GAP_EM = 1.6, MISSING_FOOT_EM = 0.2;
 const chainProduct = (p) => p.f.reduce((x, y) => x * y, 1);
 /** The pair the chain multiplies first and the factor left: from the group, or the turned pair (a and c). */
 function chainPair(p, group = p.group) {
@@ -386,7 +386,11 @@ function chainSlotHtml(s, ctx, marks) {
     }
     let html = blank(s, c, st === 'wrong' ? null : key);
     // AK-2: a value on the answer line is written at the digit size, as the one-line sentence draws it.
-    if (s.shape === 'line') html = html.replace(/(<span class="ws-line[^"]*" style="[^"]*)"/, `$1;font-size:1em;font-weight:${st === 'answered' || st === 'wrong' ? 700 : 400};display:inline-flex;align-items:flex-end;justify-content:center;line-height:1.1"`);
+    // Every value written in a chain is bold (AK-2): a working place and a model's step too - the Scripted Model's states print the
+    // same on the pupil page and the key (ws-role-cover L-KEY, 2026-12-31). A Guided trace keeps its own weight.
+    const bold = st === 'answered' || st === 'wrong' || (st === 'traced' && !!(marks || ctx.keyPage));
+    if (s.shape === 'line') html = html.replace(/(<span class="ws-line[^"]*" style="[^"]*)"/, `$1;font-size:1em;font-weight:${bold ? 700 : 400};display:inline-flex;align-items:flex-end;justify-content:center;line-height:1.1"`);
+    else if (bold) html = html.replace(/(<span class="ws-box[^"]*" style="[^"]*)"/, '$1;font-weight:700"');
     return html;
 }
 
@@ -399,7 +403,12 @@ function chainRender(p, ctx, marks = p.marks || null) {
     const op = (v) => `<span class="o" style="width:0.4em">${v}</span>`;
     const expr = (bits) => `<span class="ws-mt-expr" style="display:inline-flex;align-items:flex-end;gap:0.14em;white-space:nowrap">${bits.join('')}</span>`;
     const row = (eq, bits) => `<span class="ws-mt-eq" style="text-align:center">${eq ? '<span class="o">=</span>' : ''}</span>${expr(bits)}`;
-    const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${p.half ? 0.75 : 0.3}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
+    // The white between the lines (em). A practice cell takes generous rows, so three rows of the chain (L), or two of the pair of
+    // chains (L), fill the page a sheet's later pages open - no title there, 22-25 % stood white (ws-sibling-compare PAGEFILL).
+    // Where a panel or a step already fills its frame (a worked wrong answer, a step mark) the lines keep the close gap.
+    const roomy = !marks && !ctx.wrong && !p.half;
+    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.3) : p.form === 'choose' || p.bracket === false ? 0.45 : roomy ? 0.45 : 0.3;
+    const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${gapEm}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
         ? [...(bracket ? [op('(')] : []), n(a), X, n(b), ...(bracket ? [op(')')] : []), X, n(c)]
         : [n(a), X, ...(bracket ? [op('(')] : []), n(b), X, n(c), ...(bracket ? [op(')')] : [])]);
@@ -416,7 +425,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
         const k = chainKnown(p);
         const line = (bits) => `<span class="ws-mt-expr" style="display:inline-flex;align-items:flex-end;white-space:nowrap">${bits.join('')}</span>`;
         const eq = '<span class="o">=</span>';
-        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="margin-top:auto;margin-bottom:auto;flex-direction:column;align-items:center;gap:${MISSING_GAP_EM}em;padding-bottom:${MISSING_FOOT_EM}em">`
+        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="flex-direction:column;align-items:center;gap:${MISSING_GAP_EM}em;padding-bottom:${MISSING_FOOT_EM}em">`
             + `${line([...bits, eq, n(chainProduct(p))])}${line([n(k[0]), X, n(k[1]), eq, S.inner])}</div>`;
     }
     if (p.form === 'both') {
@@ -426,7 +435,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
             row(true, [ans]),
         ]);
         // (the two chains stacked: side by side they overran a lesson cell - ws-cell-checks OVERFLOW)
-        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:0.6em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
+        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:${roomy && ctx.size === 'L' ? 0.95 : 0.6}em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
     }
     const pr = chainPair(p);
     const rows = [];
