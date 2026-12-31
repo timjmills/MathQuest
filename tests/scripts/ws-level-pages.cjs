@@ -10,6 +10,7 @@
 // TRUE-WORDS    a page that deals decimals never prints the whole-number rule ("More digits wins", "more digits is bigger"
 //               without "whole"): 0.45 has more digits than 0.5 and is smaller.
 // SAYS-MIX      the teacher line at the foot of a mixed page names the mix; a page with one level ticked has no such words.
+// ONE-LINE      on the online worksheet (1366 and 820 wide) "a ( ) b" stands on one line: no second number under the first.
 // Prints `ws-level-pages: OK` / `FAIL (n)` last; exits 1 on FAIL.
 const H = require('../lib/ws-harness.cjs');
 const argv = process.argv.slice(2);
@@ -79,6 +80,21 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         if (on('TRUE-WORDS') && dec && (/More digits wins/i.test(got.text) || /(?<!whole parts: )more digits is bigger/i.test(got.text))) bad.push(`TRUE-WORDS ${at}: "${(got.text.match(/.{0,30}more digits (?:wins|is bigger).{0,20}/i) || [''])[0]}"`);
         const mixed = Object.values(opts).some((v) => Array.isArray(v) && v.length > 1);
         if (on('SAYS-MIX') && mixed !== /Mixed: /.test(got.text)) bad.push(`SAYS-MIX ${at}: the foot ${mixed ? 'does not name the mix' : 'names a mix on a one-level page'}`);
+    }
+    if (on('ONE-LINE')) for (const w of [1366, 820]) for (const [tag, skillId, opts] of CASES) {
+        await page.setViewport({ width: w, height: 900 });
+        const r = await page.evaluate(({ skillId, opts }) => {
+            window.setSetOptions('placevalue', skillId, opts, { silent: true });
+            const st = window.state;
+            Object.assign(st, { category: 'placevalue', skill: skillId, gameMode: 'worksheet', isMixedMode: false, problemCount: 6 });
+            window.initWorksheet();
+            window.setSetOptions('placevalue', skillId, {}, { silent: true });
+            const mid = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
+            return [...document.querySelectorAll('#worksheetGrid .pv-compare')].map((e) => ({ t: e.innerText.replace(/\s+/g, ' ').slice(0, 40), off: Math.abs(mid(e.firstElementChild) - mid(e.lastElementChild)) }));
+        }, { skillId, opts });
+        if (!r.length) bad.push(`ONE-LINE ${tag} ${w}: no compare card on the worksheet`);
+        const w0 = r.find((x) => x.off > 6);
+        if (w0) bad.push(`ONE-LINE ${tag} ${w}: "${w0.t}" is on two lines`);
     }
     bad.forEach((b) => console.log(`  FAIL ${b}`));
     console.log(bad.length ? `ws-level-pages: FAIL (${bad.length})` : `ws-level-pages: OK (${built} pages)`);

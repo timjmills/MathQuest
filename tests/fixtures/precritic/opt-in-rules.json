@@ -12,6 +12,7 @@
     "placevalue:unit_form",
     "composing:number_word_form",
     "placevalue:compare",
+    "placevalue:compare_to_ten_million",
     "placevalue:more_less_10",
     "placevalue:more_less_100"
    ],
@@ -316,6 +317,22 @@
      "newRow": {
       "name": "ws-pv-compare-pages (opt-in lf-placevalue compare r1 F2 / F3 / F4: M6-SHOWN on the thinking pages, EQ-MODEL, STATE-MARKS; lf-roles review of compare r3 b2: MODEL-RESERVE; compare r2 N1 / N2 / N4 / N7 / F9: TOF-SHARE, MARK-CLEAR, MODEL-M6, EQ-SHARE-PAGE, WRAP-SIGN, SIDE-PAD)",
       "script": "ws-pv-compare-pages",
+      "kind": "browser",
+      "args": []
+     }
+    },
+    "level-sets": {
+     "newRow": {
+      "name": "ws-level-sets (tick-one-or-more levels, owner request 1 of 2026-12-31: MIX-LEVELS, WITHIN, DIGIT-COUNTS, DEC-TRAPS, OPEN-SKILL, SET-CODE, KEEP-ONE, SAYS-MIX, OLD-SAME)",
+      "script": "ws-level-sets",
+      "kind": "node",
+      "args": []
+     }
+    },
+    "level-pages": {
+     "newRow": {
+      "name": "ws-level-pages (the printed pages of ticked levels: MIX-ON-PAGE, INK-IN-PAGE, TRUE-WORDS, SAYS-MIX)",
+      "script": "ws-level-pages",
       "kind": "browser",
       "args": []
      }
