@@ -1066,3 +1066,9 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 - Independent critic: r1 5/4/6/8, r2 8/6/8/8, r3 8/6/8/8, r4 8/7/8/8, r5 PASS 8/8/8/8 (design/wrm-send/).
 - Bug fixed on the way (older, live before): after opening another set from Home, Save in the tray wrote its skills over the set held before.
 - Left: R3 (a set holding only a lesson with no skills; no real lesson can reach it). Known on master, not from this deploy: the "..." menu of a left-hand card in My sets opens under the side menu.
+
+## 2026-12-31 — Deploy lesson player slice 2: Warm-up and We do (board and pupil)
+- The lesson player plays Warm-up and We do, for a class (board) and for one pupil. Independent critics: board PASS, pupil PASS, every criterion >= 8 at 1280 / 1366 x 768 / 1366 x 650 / 820 / 1024 (board also 1920). 7 new checks in ws-lesson-player, each with a backtest row.
+- 45 library lessons: Warm-up plays in 20, We do in 5; the other parts say "coming soon". You do and Exit ticket are slice 3. Pupil mode needs the on-screen keypad before pupils use it.
+- Gates: ws-lesson-player all modes OK; lesson baseline identical (session 4 OK); session 1 and the screen-slots / chromebook-fit shards of session 2 compared with master, no new red. Not run: the dark and big-board sweeps of session 2, the matrix and performance gates of session 3, sessions 5 and 6 (Options panel): the change is the player's own files plus data the lesson composer hands to it.
+- Found red on master, not from this deploy: ws-chromebook-fit, 5 quiz pages with the answer box 6 to 10 px under the fold (add_column_multi, perimeter_intro at 1366 x 650; tape_diagram, time_hour, time_quarter at 1280 x 600); ws-detailed-lesson --check on 6 lessons; ws-student-opts; backtest rows sibling-compare-unpinned-pilot, frame-title-ident-planted.
