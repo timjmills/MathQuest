@@ -16390,7 +16390,7 @@
     "state": "master: the dead id is not refused on any of 5 request shapes"
    },
    "pass": {
-    "commit": "43d7824fa",
+    "commit": "87abb07f9",
     "state": "buildSheet refuses it by name; live, retired, aliased and other-category ids are let through"
    },
    "command": "node tests/scripts/ws-roles-unit.mjs --only NON-LIVE-ID",
