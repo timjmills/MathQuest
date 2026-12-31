@@ -230,7 +230,9 @@ function weDoBandOwn(env) {
     // `chartWide` (the detailed lesson maker): a Guided problem too wide to stand beside the Steps
     // takes the strip over the cells and two full-width rows (cell 1 the Model's case).
     // (`guidedRows: 1` - lf-algebra: ONE full-width row when the lesson asks for it; 2-4 as before, 2 when absent)
-    const wideG = !!(data && data.chartWide);
+    // (or a compare line whose own ink is wider than its cell beside the Steps: 6-digit numbers at L beside 2-digit ones)
+    const inkWide = weDo.some((it) => it.footprint && it.footprint.inkHMm && Number(it.footprint.inkWMm) > 124 / gcols * (stackRows ? 2 : 1) - 4);
+    const wideG = !!(data && data.chartWide) || inkWide;
     if (wideG && stepsZone && stripX && example) {
         const gw = guidedRowsOf(data);
         const set = pickWeDo(weDoPool, example, data, gw, exOthers).slice(0, gw);
@@ -239,7 +241,8 @@ function weDoBandOwn(env) {
         // rows that left the page before it 43 % empty; opt-in, every other wide lesson keeps its rows)
         const gc = Math.max(0, Math.min(3, Number(data.guidedCols) || 0));
         if (set.length && gc >= 2 && set.length <= gc && fitsWidth(set, gc)) top = { set, cols: gc, h: Math.max(20, hAt(set, gc)) };
-        else if (set.length) top = { set, cols: 1, rows: set.length, h: Math.max(20, hAt(set, 1)) };
+        // (a one-line compare row with its grey count over it - "7 digits" - is 2 mm taller than its measure)
+        else if (set.length) top = { set, cols: 1, rows: set.length, h: Math.max(20, hAt(set, 1)) + (set.some((it) => it.footprint && it.footprint.inkHMm) ? 2 : 0) };
     } else if (stepsZone && stripX && weDo.length && !stackRows && (gH < 0.72 * zH || wantN > weDo.length)) {
         const w3 = example ? pickWeDo(weDoPool, example, data, 3, exOthers) : rest.slice(0, 3);
         const k = w3.length >= 3 && fitsWidth(w3.slice(0, 3), 3) ? 3 : Math.min(2, w3.length);

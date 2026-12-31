@@ -4548,6 +4548,8 @@ function settleMixedGrades(metas, items) {
 const EARLIER_STEPS = Object.freeze({
     // (critic cbt r2 m2: in boxes - number_seq_fill's default mixes circles and hexagons beside the count rows' boxes)
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
+    // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
+    'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];

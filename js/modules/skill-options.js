@@ -724,7 +724,7 @@ const _pvLengths = () => ({
 // old one-value code decodes as that one tick. 9,999,999 (numbers to ten million) is appended.
 const _pvCompareBand = () => {
     const base = _pvBand([99, 999, 9999, 99999, 999999, 9999999], 999,
-        'The size of the numbers: 100 is 2-digit numbers, 1,000 is 3-digit numbers. Tick more than one and the page mixes them, smallest first.');
+        'How big the numbers are, from 2 digits up to 7 digits. Tick more than one and the page mixes them, smallest first.');
     // (each value is the biggest number dealt, as before; the teacher reads the round number it stops below)
     return levelSetOption({ ...base, values: base.values.map((x) => ({ v: x.v, l: (x.v + 1).toLocaleString('en-US') })),
         mixWords: (labels) => `numbers to ${labels}` });
@@ -4404,7 +4404,9 @@ export function levelSetLabel(categoryId, skillId, opts) {
     for (const def of levelSetDefs(categoryId, skillId)) {
         const v = Array.isArray(o[def.id]) ? o[def.id] : [];
         if (v.length < 2) continue;
-        const words = and(def.values.filter(x => v.includes(x.v)).map(x => String(x.l)));
+        const labels = def.values.filter(x => v.includes(x.v)).map(x => String(x.l));
+        // (the teacher line holds two lines: four sizes or more are named by their first and last)
+        const words = labels.length > 3 ? `${labels[0]} \u2013 ${labels[labels.length - 1]} (${labels.length} sizes)` : and(labels);
         parts.push(typeof def.mixWords === 'function' ? def.mixWords(words) : words);
     }
     return parts.join(' · ');

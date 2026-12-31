@@ -25,6 +25,7 @@ const CASES = [
     ['decimals', 'compare', { dp: [2], lengths: 'some' }],
     ['millions and decimal', 'compare', { band: [9999999], dp: [0, 1] }],
     ['ten million', 'compare_to_ten_million', {}],
+    ['every size', 'compare', { band: [99, 999, 9999, 99999, 999999] }],
     ['one size', 'compare', { band: [9999] }],
 ];
 const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: d, n: s.split('.')[0].replace(/,/g, '').length }; };

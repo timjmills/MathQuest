@@ -24,7 +24,7 @@ Sources:
 - 7 years, 97 blocks, 872 small steps (Taskmaster and Year 6 Projects folders hold no small steps and are not counted).
 - Covered 513 (59%), partial only 151 (17%), gap 208 (24%).
 - Key vocabulary (the Teaching Guides' "Pre-teach" words, `data/curriculum/wrm-vocab.json`): 872 of 872 steps, 2857 words.
-- 404 skills carry WRM tags. 162 proposals (120 new skills, 42 options on existing skills) would close every gap.
+- 405 skills carry WRM tags. 162 proposals (120 new skills, 42 options on existing skills) would close every gap.
 
 | Year | US grade | Blocks | Steps | Covered | Partial only | Gap |
 |---|---|---|---|---|---|---|
@@ -3385,7 +3385,8 @@ whatever happens to the WRM gaps.
   Proposal: Numbers to 10,000,000 (option)  
   Vocabulary: interval, difference, midpoint  
 - **Y6.B1.S6** Compare and order any integers — covered. _4.NBT.A.2, M.EE.4.NBT.2_  
-  Skills: Order Integers: Least to Greatest (`integers:order_negatives`); Compare Numbers (>, <, =) (`placevalue:compare`) {band 999999}; Order: Least to Greatest (`placevalue:order_least_to_greatest`)  
+  Skills: Order Integers: Least to Greatest (`integers:order_negatives`); Order: Least to Greatest (`placevalue:order_least_to_greatest`)  
+  Partial: Compare Numbers to 10,000,000 (`placevalue:compare_to_ten_million`), missing comparing two whole numbers to 10,000,000 (not ordering, not negative numbers)  
   Vocabulary: greater than, less than, ascending, descending  
 - **Y6.B1.S7** Round any integer — covered. _4.NBT.A.3, M.EE.4.NBT.3_  
   Skills: Round to Nearest 100,000 (`number_sense:nearest_100000`); Round to Nearest 1,000,000 (`number_sense:nearest_million`); Rounding Sort: Nearest 1,000,000 (`number_sense:round_sort_million`)  

@@ -360,7 +360,7 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'New: its Warm-up until its Prerequisite Check is written (LR-17).',
         warmup: [
             { key: 'placevalue:identify', opts: { writeValue: false }, why: 'Comparing reads the digits place by place.' },
-            { key: 'placevalue:compare', opts: { band: 99999 }, why: 'Five-digit numbers first: the same steps, fewer digits.' },
+            { key: 'placevalue:compare', opts: { band: 9999 }, why: 'Four-digit numbers first: the same steps, fewer digits.' },
         ],
         mixWith: [{ key: 'placevalue:compare', opts: { band: 999999 } }, { key: 'placevalue:identify' }],
     },

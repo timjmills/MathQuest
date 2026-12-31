@@ -11,28 +11,28 @@ Readiness is measured against the role groups in `design/PAGE_TYPES.md` section 
 - **n/a**: fact layouts apply to fact-like skills only.
 - **broken**: the generator threw or returned nothing in this run.
 
-## Totals (742 skills)
+## Totals (743 skills)
 
 | Role group | ready | basic | author | wrap | n/a | broken |
 |---|---|---|---|---|---|---|
-| Practice / review / test | 742 | 0 | 0 | 0 | 0 | 0 |
-| Answer key (every page) | 741 | 0 | 1 | 0 | 0 | 0 |
-| Opener / Model / Guided | 0 | 685 | 57 | 0 | 0 | 0 |
-| Error analysis / T-F / Reason It | 0 | 391 | 351 | 0 | 0 | 0 |
-| Sub-skill pages | 0 | 0 | 742 | 0 | 0 | 0 |
-| Stretch | 0 | 339 | 403 | 0 | 0 | 0 |
-| Word problems | 0 | 109 | 0 | 633 | 0 | 0 |
-| Fact layouts | 0 | 94 | 0 | 0 | 648 | 0 |
+| Practice / review / test | 743 | 0 | 0 | 0 | 0 | 0 |
+| Answer key (every page) | 742 | 0 | 1 | 0 | 0 | 0 |
+| Opener / Model / Guided | 0 | 687 | 56 | 0 | 0 | 0 |
+| Error analysis / T-F / Reason It | 0 | 391 | 352 | 0 | 0 | 0 |
+| Sub-skill pages | 0 | 0 | 743 | 0 | 0 | 0 |
+| Stretch | 0 | 337 | 406 | 0 | 0 | 0 |
+| Word problems | 0 | 109 | 0 | 634 | 0 | 0 |
+| Fact layouts | 0 | 96 | 0 | 0 | 647 | 0 |
 
 ## Design and content flags
 
 | Flag | Skills |
 |---|---|
 | Generator error or empty question | 0 |
-| Colour inside the question or its visual | 321 |
-| Emoji inside the question or its visual | 26 |
+| Colour inside the question or its visual | 320 |
+| Emoji inside the question or its visual | 23 |
 | Multiple choice on screen (check print/screen parity) | 99 |
-| No print format set | 72 |
+| No print format set | 73 |
 | No worked steps from either source | 43 |
 | No hint | 0 |
 | Low variety (fewer than half the samples distinct) | 47 |
@@ -42,34 +42,34 @@ Readiness is measured against the role groups in `design/PAGE_TYPES.md` section 
 
 **Base pages** are open to every skill and need no tag: opener, scripted model, guided, independent, more practice, error analysis, review, test A/B, pre-skill check, daily spiral, mixed skill practice, Daily 4, True or False?, Reason It, stretch, steps card, anchor chart, blank template. **Every page of every skill also prints a facsimile answer key.**
 
-**Host layout** (exactly one per skill) is the practice grid the skill's cell naturally sits in. **Specialised pages** are offered only to skills that carry the tag. Tags are derived from behaviour, then corrected by the family reviews in `design/catalogue/*.overrides.json` (573 of 742 skills reviewed so far).
+**Host layout** (exactly one per skill) is the practice grid the skill's cell naturally sits in. **Specialised pages** are offered only to skills that carry the tag. Tags are derived from behaviour, then corrected by the family reviews in `design/catalogue/*.overrides.json` (573 of 743 skills reviewed so far).
 
 | Host layout | Skills |
 |---|---|
 | computation-grid | 72 |
 | equation-drill | 150 |
 | long-division | 6 |
-| visual-grid | 314 |
+| visual-grid | 316 |
 | k-counting | 13 |
 | chart-table | 85 |
-| word-problems | 95 |
+| word-problems | 94 |
 | unassigned | 7 |
 
 | Specialised page tag | Pages it unlocks | Skills |
 |---|---|---|
-| fact-layouts | fact rows 5-10 columns, fact fluency probe, practice strips, cumulative fact review | 71 |
-| fact-family | fact-family intro, warm-up, probe A-D | 14 |
-| flashcards | flashcards (hands-on) | 128 |
-| todays-number | Today's Number | 70 |
+| fact-layouts | fact rows 5-10 columns, fact fluency probe, practice strips, cumulative fact review | 73 |
+| fact-family | fact-family intro, warm-up, probe A-D | 16 |
+| flashcards | flashcards (hands-on) | 130 |
+| todays-number | Today's Number | 71 |
 | k-one-page | K one-page lesson (2 model / 2 guided / 2 alone) | 89 |
 | sub-decide | sub-skill: decide-only | 106 |
 | sub-notate | sub-skill: notate-only | 97 |
-| sub-setup | sub-skill: set-up (rewrite horizontal to vertical) | 75 |
-| schema-story | schema word problems v1 / v2 / two-step, keyword panel | 94 |
-| hands-sort | cut-and-glue sort | 90 |
+| sub-setup | sub-skill: set-up (rewrite horizontal to vertical) | 74 |
+| schema-story | schema word problems v1 / v2 / two-step, keyword panel | 93 |
+| hands-sort | cut-and-glue sort | 91 |
 | hands-order | cut-and-order | 21 |
-| hands-match | match with a line | 82 |
-| hands-find | find-and-colour | 16 |
+| hands-match | match with a line | 85 |
+| hands-find | find-and-colour | 17 |
 | hands-strips | layered place-value strips | 2 |
 
 ## By category
@@ -82,7 +82,7 @@ Readiness is measured against the role groups in `design/PAGE_TYPES.md` section 
 | counting_mixed | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | addition | 61 | 0 | 31 | 0 | 0 | 61 | 0 | 20 | 17 |
 | subtraction | 57 | 0 | 22 | 0 | 0 | 57 | 0 | 21 | 15 |
-| multiplication | 53 | 0 | 9 | 0 | 0 | 53 | 1 | 6 | 31 |
+| multiplication | 53 | 0 | 7 | 0 | 0 | 53 | 1 | 5 | 33 |
 | division | 30 | 0 | 4 | 0 | 0 | 30 | 0 | 9 | 19 |
 | integers | 12 | 0 | 3 | 0 | 1 | 12 | 3 | 0 | 4 |
 | number_ops_mixed | 9 | 0 | 5 | 0 | 0 | 9 | 0 | 3 | 0 |
@@ -105,11 +105,11 @@ Readiness is measured against the role groups in `design/PAGE_TYPES.md` section 
 | patterns | 20 | 0 | 11 | 1 | 1 | 20 | 2 | 2 | 2 |
 | algebra | 40 | 0 | 22 | 6 | 0 | 40 | 5 | 11 | 3 |
 | order_of_operations | 14 | 0 | 0 | 2 | 2 | 14 | 5 | 0 | 0 |
-| placevalue | 23 | 0 | 0 | 0 | 3 | 23 | 4 | 3 | 0 |
+| placevalue | 24 | 0 | 0 | 0 | 3 | 24 | 5 | 3 | 0 |
 | number_sense | 32 | 0 | 4 | 0 | 2 | 32 | 2 | 6 | 0 |
-| number_theory | 19 | 0 | 15 | 0 | 0 | 8 | 7 | 3 | 0 |
-| algebra_mixed | 7 | 0 | 5 | 2 | 1 | 6 | 5 | 0 | 0 |
-| all_mixed | 9 | 0 | 8 | 3 | 6 | 8 | 9 | 0 | 0 |
+| number_theory | 19 | 0 | 15 | 0 | 0 | 8 | 8 | 4 | 0 |
+| algebra_mixed | 7 | 0 | 5 | 1 | 2 | 6 | 3 | 0 | 0 |
+| all_mixed | 9 | 0 | 9 | 1 | 5 | 9 | 7 | 0 | 0 |
 | vocabulary | 52 | 0 | 50 | 0 | 50 | 52 | 50 | 0 | 0 |
 
 ## Every skill
@@ -301,7 +301,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `multiply` Basic Multiplication | 3 | compact | number | mult-facts-vertical | ready | ready | basic | basic | author | basic | wrap | basic | CV | computation-grid (reviewed) | fact-layouts, flashcards, sub-setup |
 | `arrays_groups` Arrays & Equal Groups (Visual) | 2 | medium | inline-blanks | arrays-groups | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid (reviewed) |  |
 | `dot_array_mult` Dot Array Multiplication (B&W) | 2 | medium | number | dot-array-visual | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid (reviewed) |  |
-| `mult_properties` Multiplication Properties (Visual) | 3 | medium | number, text | mult-properties | ready | ready | basic | basic | author | basic | wrap | n/a | CV | visual-grid (reviewed) |  |
+| `mult_properties` Multiplication Properties (Visual) | 3 | medium | text | mult-properties | ready | ready | basic | author | author | author | wrap | basic | VD | visual-grid (reviewed) | fact-layouts, flashcards |
 | `mult_word_problems` Multiplication Word Problems | 3 | spacious | number | story-work | ready | ready | basic | basic | author | basic | basic | basic | V | word-problems (reviewed) | schema-story |
 | `mult_word_problems_plain` Multiplication Word Problems (No Pictures) | 3 | spacious | number | story-work | ready | ready | basic | basic | author | basic | basic | basic | V | word-problems (reviewed) | schema-story |
 | `mult_comparison` Times as Many Word Problems (Visual) | 4 | spacious | number | story-work | ready | ready | basic | basic | author | basic | basic | n/a | V | word-problems (reviewed) | schema-story |
@@ -331,7 +331,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `mult_chart_pattern` Multiplication Chart: Find the Pattern in a Row | 3 | medium | text | mult-grid | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid |  |
 | `mult_chart_headers` Multiplication Chart: Find the Missing Factors | 3 | medium | text | mult-grid | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid |  |
 | `mult_multiples_of_ten` Multiply by Multiples of Ten (6 × 40) | 3 | compact | number | mult-facts-horizontal | ready | ready | basic | basic | author | basic | wrap | basic |  | equation-drill | fact-layouts, flashcards |
-| `mult_break_apart` Break Apart a Fact (Distributive Property) | 3 | medium | number | mult-properties | ready | ready | basic | basic | author | basic | basic | n/a | CV | word-problems | schema-story |
+| `mult_break_apart` Break Apart a Fact (Distributive Property) | 3 | medium | text | mult-properties | ready | ready | basic | author | author | author | wrap | basic | V | visual-grid | fact-layouts, flashcards |
 | `area_model_2by1` Area Model: Multiply 2-Digit by 1-Digit | 4 | medium | area-model | area-model-mult | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid |  |
 | `area_model_3by1` Area Model: Multiply 3-Digit by 1-Digit | 4 | medium | area-model | area-model-mult | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid |  |
 | `mult_arrays` Arrays: Rows of Dots | 2 | medium | inline-blanks | arrays-groups | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid |  |
@@ -794,7 +794,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `number_patterns_rule` Number Patterns: Count On, Count Back, Double | 3 | wide | text | count-row | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid |  |
 | `notice_patterns` What Do You Notice? Even and Odd Products, Pattern Features | 3 | medium | text | notice-pattern | ready | ready | basic | author | author | author | wrap | n/a | VD | visual-grid |  |
 | `growing_shape_patterns` Growing Shape Patterns: Draw and Count the Next Term | 4 | wide | number | growing-pattern | ready | ready | basic | basic | author | basic | basic | n/a | V | word-problems |  |
-| `pattern_features` Features of a Number Pattern: Odd, Even and Ones Digits | 4 | medium | text | notice-pattern | ready | ready | basic | basic | author | author | wrap | n/a | V | visual-grid |  |
+| `pattern_features` Features of a Number Pattern: Odd, Even and Ones Digits | 4 | medium | text | notice-pattern-feature | ready | ready | basic | basic | author | author | wrap | n/a | V | visual-grid |  |
 | `follow_given_rule` Follow a Given Rule: Extend a Number Pattern | 4 | wide | text | count-row | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid |  |
 
 ### algebra
@@ -888,6 +888,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `ten_times_value` 10 Times and One Tenth: the Same Digit One Place Apart | 4 | compact | inline-blanks | pv-cell | ready | ready | basic | author | author | author | basic | n/a |  | word-problems | todays-number |
 | `one_tenth_value` One Tenth of a Digit's Value (One Place Right) | 4 | compact | inline-blanks | pv-cell | ready | ready | basic | author | author | author | basic | n/a |  | word-problems | todays-number |
 | `ten_times_story` How Many Times as Many? (700 ÷ 70 = 10) | 4 | compact | inline-blanks | (none) | ready | ready | basic | basic | author | basic | basic | n/a | V | word-problems | todays-number |
+| `compare_to_ten_million` Compare Numbers to 10,000,000 | 5 | compact | symbol | pv-cell | ready | ready | basic | basic | author | author | wrap | n/a | V | visual-grid | todays-number |
 
 ### number_sense
 
@@ -917,7 +918,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `make_a_ten` Make a Ten Strategy | 1 | medium | number, multiple-choice | make-a-ten | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | fact-layouts, flashcards, k-one-page |
 | `doubles_near_doubles` Doubles & Near Doubles | 1 | medium | number | doubles | ready | ready | basic | basic | author | basic | wrap | n/a | CV | visual-grid (reviewed) | fact-layouts, flashcards, k-one-page |
 | `compensation` Compensation Strategy | 2 | medium | number | compensation | ready | ready | basic | basic | author | basic | wrap | n/a | CV | equation-drill (reviewed) |  |
-| `mixed_number_sense` Mixed Rounding & Estimation | M | standard | inline-blanks, dnd-generic | pv-cell | ready | ready | basic | author | author | author | wrap | n/a |  | equation-drill (reviewed) |  |
+| `mixed_number_sense` Mixed Rounding & Estimation | M | standard | inline-blanks, number-line-extended, number, dnd-generic | pv-cell | ready | ready | basic | author | author | author | wrap | n/a | V | equation-drill (reviewed) |  |
 | `between_tens` Find the Two Tens a Number Is Between | 3 | compact | inline-blanks | pv-cell | ready | ready | basic | author | author | author | wrap | n/a |  | equation-drill | todays-number |
 | `place_on_number_line` Mark a Number on a Number Line | 2 | wide | number-line-extended | pv-cell | ready | ready | basic | basic | author | basic | wrap | n/a |  | equation-drill | todays-number |
 | `round_nl_thousands` Round on a Number Line: Thousands | 4 | wide | inline-blanks | pv-cell | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid | todays-number |
@@ -930,20 +931,20 @@ Columns: grade, print size class, answer types, print formats, then role readine
 
 | Skill | Gr | Size | Answer types | Print formats | core | key | model | error | sub | stretch | word | fact | Flags | Host layout | Specialised pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `prime_composite` Prime vs Composite | 4 | compact | dnd-generic, multi-select-check, number, choice | dnd-generic, multi-select, nt-prime-compare, nt-prime | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) | flashcards, todays-number, hands-sort |
+| `prime_composite` Prime vs Composite | 4 | compact | number, choice, multi-select-check, dnd-generic | nt-prime-compare, nt-prime, multi-select, dnd-generic | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) | flashcards, todays-number, hands-sort |
 | `factors_identify` Identify Factors (Circle All) | 4 | medium | factor-pairs | factor-pairs | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid (reviewed) | todays-number, hands-find |
-| `factor_tchart_easy` Factor T-Chart - Easy (Visual) | 4 | medium | tchart-cells | nt-factor-tchart-medium | ready | ready | author | author | author | author | basic | n/a | CVD | chart-table (reviewed) |  |
-| `factor_tchart_medium` Factor T-Chart - Medium (Visual) | 4 | medium | tchart-cells | nt-factor-tchart-medium | ready | ready | author | author | author | author | basic | n/a | CV | chart-table (reviewed) |  |
-| `factor_tchart_hard` Factor T-Chart - Hard (Visual) | 4 | medium | tchart-cells | nt-factor-tchart-medium | ready | ready | author | author | author | author | basic | n/a | CVD | chart-table (reviewed) |  |
+| `factor_tchart_easy` Factor T-Chart - Easy (Visual) | 4 | medium | tchart-cells | nt-factor-tchart-medium | ready | ready | author | author | author | author | basic | n/a | CV | chart-table (reviewed) |  |
+| `factor_tchart_medium` Factor T-Chart - Medium (Visual) | 4 | medium | tchart-cells | nt-factor-tchart-medium | ready | ready | author | author | author | author | basic | n/a | CVD | chart-table (reviewed) |  |
+| `factor_tchart_hard` Factor T-Chart - Hard (Visual) | 4 | medium | tchart-cells | nt-factor-tchart-medium | ready | ready | author | author | author | author | basic | n/a | CV | chart-table (reviewed) |  |
 | `factor_links_easy` Factor Links - Easy (Visual) | 4 | medium | factor-links | factor-links-medium | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
 | `factor_links_medium` Factor Links - Medium (Visual) | 4 | medium | factor-links | factor-links-medium | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
 | `factor_links_hard` Factor Links - Hard (Visual) | 4 | medium | factor-links | factor-links-medium | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
-| `multiples` Multiples of a Number | 4 | standard | multi-select-check, text, multi-select | multi-select, nt-multiples-fill, nt-multiples-identify, nt-multiples | ready | ready | author | author | author | author | wrap | n/a | CV | equation-drill (reviewed) | todays-number, hands-sort, hands-find |
+| `multiples` Multiples of a Number | 4 | standard | multi-select, multi-select-check, text | nt-multiples-identify, multi-select, nt-multiples-fill, nt-multiples | ready | ready | author | author | author | author | wrap | n/a | CV | equation-drill (reviewed) | todays-number, hands-sort, hands-find |
 | `gcf_easy` Greatest Common Factor (Easy) | 6 | standard | number, multi-select-check | nt-gcf-easy, multi-select | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
 | `gcf_hard` Greatest Common Factor (Hard) | 6 | standard | number, multi-select-check | nt-gcf-easy, multi-select | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
-| `lcm` Least Common Multiple | 6 | standard | number, multi-select-check | nt-lcm, multi-select | ready | ready | basic | basic | author | basic | wrap | n/a | CV | equation-drill (reviewed) |  |
+| `lcm` Least Common Multiple | 6 | standard | multi-select-check, number | multi-select, nt-lcm | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
 | `divisibility_sort` Divisibility Sort | 4 | medium | divisibility-sort | nt-divisibility-sort | ready | ready | author | author | author | author | wrap | n/a | CV | chart-table (reviewed) | todays-number, hands-sort |
-| `mixed_number_theory` Mixed Number Theory | M | standard | factor-links, tchart-cells, factor-pairs, text, number | factor-links-medium, nt-factor-tchart-medium, factor-pairs, nt-multiples, nt-factor-tchart-easy, nt-lcm, factor-links-hard, factor-links-easy | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
+| `mixed_number_theory` Mixed Number Theory | M | standard | factor-links, tchart-cells, multi-select-check, choice | factor-links-hard, nt-factor-tchart-hard, factor-links-medium, multi-select, nt-prime, nt-factor-tchart-medium, factor-links-easy | ready | ready | author | author | author | author | basic | n/a | CV | visual-grid (reviewed) |  |
 | `sort_prime_composite` Sort Numbers into Prime and Composite | 4 | compact | dnd-generic | dnd-generic | ready | ready | basic | author | author | author | wrap | n/a | VD | visual-grid | hands-sort |
 | `list_multiples` List the First Multiples of a Number | 4 | standard | text | nt-multiples | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid |  |
 | `missing_multiples` Fill In the Missing Multiples | 4 | standard | text | nt-multiples-fill | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid |  |
@@ -954,81 +955,81 @@ Columns: grade, print size class, answer types, print formats, then role readine
 
 | Skill | Gr | Size | Answer types | Print formats | core | key | model | error | sub | stretch | word | fact | Flags | Host layout | Specialised pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `patterns_all` All Pattern Skills | M | standard | number, text, grid-fill, dnd-generic | growing-pattern, number-pattern, grid-fill, notice-pattern, count-row, pattern-count-by-fill, dnd-generic | ready | ready | basic | author | author | author | wrap | n/a | CEV | chart-table (reviewed) |  |
-| `algebra_all` All Algebra Skills | M | standard | number, text, choice | story-work, tape-diagram, algebra-solve, algebra-twostep, algebra-write-eq, function-table, algebra-inequality | ready | ready | basic | author | author | author | wrap | n/a | CEV | equation-drill (reviewed) |  |
-| `order_ops_all` All Order of Operations | M | standard | number, dnd-generic | order-of-ops, dnd-generic | ready | ready | basic | basic | author | basic | wrap | n/a |  | equation-drill (reviewed) |  |
-| `placevalue_all` All Place Value Skills | M | standard | multiple-choice, inline-blanks, number, pv-build, interactive, symbol | pv-cell, (none) | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid (reviewed) |  |
-| `number_sense_all` All Number Sense Skills | M | standard | number, dnd-generic, number-line-extended, inline-blanks | doubles, compensation, pv-cell | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
-| `number_theory_all` All Number Theory Skills | M | standard | factor-links, tchart-cells, text, multi-select-check, factor-pairs, dnd-generic, multi-select, number | factor-links-medium, nt-factor-tchart-medium, nt-multiples, multi-select, factor-pairs, dnd-generic, nt-multiples-identify, nt-gcf-easy | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
-| `algebraic_all` All Algebraic Thinking | M | standard | number, text, inline-blanks, pv-digit-drag, multi-select-check | pv-cell, standard, tape-diagram, count-row, (none), algebra-solve, multi-select | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
+| `patterns_all` All Pattern Skills | M | standard | number, text, dnd-generic, grid-fill | growing-pattern, count-row, notice-pattern, dnd-generic, (none), shape-pattern, grid-fill, number-pattern | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) |  |
+| `algebra_all` All Algebra Skills | M | standard | number, text, build-expr | algebra-twostep, function-table, build-expr, algebra-solve, standard | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
+| `order_ops_all` All Order of Operations | M | standard | number, multiple-choice | order-of-ops, compare-expressions | ready | ready | basic | basic | author | basic | wrap | n/a | E | equation-drill (reviewed) |  |
+| `placevalue_all` All Place Value Skills | M | standard | inline-blanks, number, symbol, pv-digit-drag, pv-build, interactive, multiple-choice | (none), pv-cell | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid (reviewed) |  |
+| `number_sense_all` All Number Sense Skills | M | standard | dnd-generic, number, inline-blanks | pv-cell, make-a-ten, doubles | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
+| `number_theory_all` All Number Theory Skills | M | standard | number, divisibility-sort, factor-links, dnd-generic, text, multi-select-check, tchart-cells | nt-gcf-easy, nt-lcm, nt-divisibility-sort, factor-links-medium, dnd-generic, nt-multiples-fill, multi-select, nt-factor-tchart-medium | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
+| `algebraic_all` All Algebraic Thinking | M | standard | number, inline-blanks, text, pv-digit-drag, tchart-cells | algebra-solve, pv-cell, nt-lcm, function-table, order-of-ops, nt-factor-tchart-medium, story-work | ready | ready | basic | author | author | author | wrap | n/a | CV | equation-drill (reviewed) |  |
 
 ### all_mixed
 
 | Skill | Gr | Size | Answer types | Print formats | core | key | model | error | sub | stretch | word | fact | Flags | Host layout | Specialised pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `all_domains_mixed` All Skills from All Domains | M | standard | area-model, text, number, multiple-choice | area-model-div, (none), div-equation-parts, count-row, number-line-visual, mult-facts-vertical, column-sub, inline-cloze, tm-clock | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | sub-setup |
-| `custom_mixed` Custom Mixed (From Settings) | M | standard | col-arith, text, number, multiple-choice, dual | unit-conversion-word, function-table, tm-clock, seq-strip, count-row, geometry-additive-angles, story-work, column-add, mult-facts-vertical, long-div-kit, vocab-mc, geometry-area-perimeter | ready | ready | basic | author | author | author | wrap | n/a | CEV | visual-grid (reviewed) |  |
-| `grade_k_mixed` All Kindergarten Skills | null | standard | number, multiple-choice, text | story-work, shape-corners, (none), column-add, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
-| `grade_1_mixed` All Grade 1 Skills | null | standard | number, vocab-match, base10-build, multiple-choice | number-line-visual, vocab-match, geometry-partitions, story-work, base10-build, vocab-mc, (none) | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
-| `grade_2_mixed` All Grade 2 Skills | null | standard | symbol, text, vocab-match, number, base10-build, multi-select-check, inline-blanks | pv-cell, tm-notes-coins, vocab-match, base10-build, multi-select, tm-notes, tm-coins, tm-clock, arrays-groups | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid (reviewed) | hands-sort, hands-match |
-| `grade_3_mixed` All Grade 3 Skills | null | standard | number, multi-select-check, text | measurement-mass-volume, multi-select, mult-facts-horizontal, column-sub, column-add, story-work, tm-clock, area-unit-squares, data-pictograph, fraction-of-set, tm-timeline, count-row | ready | ready | basic | author | author | author | wrap | n/a | CEV | visual-grid (reviewed) | hands-sort |
-| `grade_4_mixed` All Grade 4 Skills | null | standard | inline-blanks, dual, text, number, factor-pairs, multi-select-check, dnd-generic | pv-cell, geometry-area-perimeter, number-pattern, (none), measurement-conversions, factor-pairs, multi-select, function-table, fraction-round, geometry-additive-angles, dnd-generic | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
-| `grade_5_mixed` All Grade 5 Skills | null | standard | multi-select-check, multiple-choice, vocab-match, number | geo-transform-mc, vocab-mc, vocab-match, data-pie, multi-select, geometry-volume, net-identify, pv-cell | ready | ready | author | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
-| `grade_6_mixed` All Grade 6 Skills | null | standard | number, text, multiple-choice, dual | algebra-twostep, algebra-write, number-line-visual, nt-gcf-easy, algebra-solve, vocab-mc, geometry-composite, area-triangle | ready | ready | basic | author | author | author | wrap | n/a | CEV | visual-grid (reviewed) |  |
+| `all_domains_mixed` All Skills from All Domains | M | standard | text, number, choice, number-family, image-hotspot, multi-select-check | tm-clock, nt-gcf-easy, vocab-tf, number-family-mult-div, seq-strip, count-row, image-hotspot, story-work, geometry-measure-angle, pv-cell, multi-select | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | fact-family, hands-find |
+| `custom_mixed` Custom Mixed (From Settings) | M | standard | text, number, vocab-match, multi-select-check | frac-as-div-nv, geometry-volume, vocab-match, (none), inline-cloze, column-add, tm-money-columns, column-sub, pv-cell, multi-select | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | hands-match |
+| `grade_k_mixed` All Kindergarten Skills | null | standard | number, vocab-match, multiple-choice | column-sub, vocab-match, geometry-compose, (none), heavier-lighter, add-5-pictures, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CEV | visual-grid (reviewed) | hands-match |
+| `grade_1_mixed` All Grade 1 Skills | null | standard | number, base10-build, text, multiple-choice, dnd-generic | doubles, column-add, story-work, base10-build, tm-coins, tm-clock-hands, tm-clock, vocab-mc, pictograph-intro, dnd-generic | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | hands-sort |
+| `grade_2_mixed` All Grade 2 Skills | null | standard | number, text, vocab-match, base10-build | (none), tm-clock, story-work, pv-cell, vocab-match, column-add, base10-build, count-row, tm-coins | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | hands-match |
+| `grade_3_mixed` All Grade 3 Skills | null | standard | number, dnd-generic, number-family, text, inline-blanks | story-work, mult-facts-horizontal, pv-cell, number-family-all-four, column-sub, fraction-bar-visual, hop-line, div-equation-parts, mult-facts-vertical | ready | ready | basic | basic | author | basic | wrap | n/a | CV | visual-grid (reviewed) | fact-family, hands-sort |
+| `grade_4_mixed` All Grade 4 Skills | null | standard | text, fraction-input, inline-blanks, number, multiple-choice, area-model | function-table, (none), pv-cell, order-of-ops, nt-multiples-fill, vocab-mc, word-plain, standard, geometry-additive-angles, area-model-div | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
+| `grade_5_mixed` All Grade 5 Skills | null | standard | number, multi-select-check, text, col-arith, vocab-match, area-model, coord-plot, multiple-choice | order-of-ops, geo-transform-mc, word-plain, story-work, div-unit-frac-nv, decimal-column-sub, vocab-match, area-model-mult-hard, geometry-coordinates, compact | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) |  |
+| `grade_6_mixed` All Grade 6 Skills | null | standard | number, multiple-choice, text, multi-select-check, vocab-match | order-of-ops, vocab-mc, double-num-line, algebra-solve, number-line-visual, (none), nl-drag, multi-select, standard, compact, vocab-match, algebra-twostep | ready | ready | basic | author | author | author | wrap | n/a | CV | visual-grid (reviewed) | hands-sort, hands-match |
 
 ### vocabulary
 
 | Skill | Gr | Size | Answer types | Print formats | core | key | model | error | sub | stretch | word | fact | Flags | Host layout | Specialised pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `vocab_grade_K` Math Vocabulary – Kindergarten (Match) | K | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_1` Math Vocabulary – Grade 1 (Match) | 1 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_2` Math Vocabulary – Grade 2 (Match) | 2 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_3` Math Vocabulary – Grade 3 (Match) | 3 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_4` Math Vocabulary – Grade 4 (Match) | 4 | wide | vocab-match, multi-select-check, multiple-choice, choice | vocab-match, multi-select, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_5` Math Vocabulary – Grade 5 (Match) | 5 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_6` Math Vocabulary – Grade 6 (Match) | 6 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_K` Math Vocabulary – Kindergarten (Match) | K | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_1` Math Vocabulary – Grade 1 (Match) | 1 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_2` Math Vocabulary – Grade 2 (Match) | 2 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_3` Math Vocabulary – Grade 3 (Match) | 3 | wide | vocab-match, multiple-choice, multi-select-check, choice | vocab-match, vocab-mc, multi-select, vocab-tf | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_4` Math Vocabulary – Grade 4 (Match) | 4 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_5` Math Vocabulary – Grade 5 (Match) | 5 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_6` Math Vocabulary – Grade 6 (Match) | 6 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
 | `vocab_grade_K_operations` Math Vocabulary – Kindergarten: Operations (Match) | K | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
-| `vocab_grade_K_counting` Math Vocabulary – Kindergarten: Counting (Match) | K | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_K_geometry` Math Vocabulary – Kindergarten: Geometry (Match) | K | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
-| `vocab_grade_K_data` Math Vocabulary – Kindergarten: Data (Match) | K | wide | multiple-choice, choice, vocab-match | vocab-mc, vocab-tf, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_K_algebra` Math Vocabulary – Kindergarten: Algebra (Match) | K | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_K_measurement` Math Vocabulary – Kindergarten: Measurement (Match) | K | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_1_operations` Math Vocabulary – Grade 1: Operations (Match) | 1 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
-| `vocab_grade_1_counting` Math Vocabulary – Grade 1: Counting (Match) | 1 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_1_geometry` Math Vocabulary – Grade 1: Geometry (Match) | 1 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
-| `vocab_grade_1_data` Math Vocabulary – Grade 1: Data (Match) | 1 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_1_algebra` Math Vocabulary – Grade 1: Algebra (Match) | 1 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_1_measurement` Math Vocabulary – Grade 1: Measurement (Match) | 1 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
-| `vocab_grade_2_operations` Math Vocabulary – Grade 2: Operations (Match) | 2 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_K_counting` Math Vocabulary – Kindergarten: Counting (Match) | K | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_K_geometry` Math Vocabulary – Kindergarten: Geometry (Match) | K | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
+| `vocab_grade_K_data` Math Vocabulary – Kindergarten: Data (Match) | K | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_K_algebra` Math Vocabulary – Kindergarten: Algebra (Match) | K | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_K_measurement` Math Vocabulary – Kindergarten: Measurement (Match) | K | wide | multiple-choice, choice, vocab-match | vocab-mc, vocab-tf, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_1_operations` Math Vocabulary – Grade 1: Operations (Match) | 1 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
+| `vocab_grade_1_counting` Math Vocabulary – Grade 1: Counting (Match) | 1 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_1_geometry` Math Vocabulary – Grade 1: Geometry (Match) | 1 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-sort, hands-match |
+| `vocab_grade_1_data` Math Vocabulary – Grade 1: Data (Match) | 1 | wide | vocab-match, choice, multiple-choice | vocab-match, vocab-tf, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_1_algebra` Math Vocabulary – Grade 1: Algebra (Match) | 1 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_1_measurement` Math Vocabulary – Grade 1: Measurement (Match) | 1 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, k-one-page, hands-match |
+| `vocab_grade_2_operations` Math Vocabulary – Grade 2: Operations (Match) | 2 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
 | `vocab_grade_2_counting` Math Vocabulary – Grade 2: Counting (Match) | 2 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_2_fractions` Math Vocabulary – Grade 2: Fractions (Match) | 2 | wide | choice, multiple-choice, vocab-match | vocab-tf, vocab-mc, vocab-match | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_2_geometry` Math Vocabulary – Grade 2: Geometry (Match) | 2 | wide | vocab-match, choice, multiple-choice | vocab-match, vocab-tf, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_2_data` Math Vocabulary – Grade 2: Data (Match) | 2 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_2_fractions` Math Vocabulary – Grade 2: Fractions (Match) | 2 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_2_geometry` Math Vocabulary – Grade 2: Geometry (Match) | 2 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_2_data` Math Vocabulary – Grade 2: Data (Match) | 2 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
 | `vocab_grade_2_algebra` Math Vocabulary – Grade 2: Algebra (Match) | 2 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_2_measurement` Math Vocabulary – Grade 2: Measurement (Match) | 2 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_3_operations` Math Vocabulary – Grade 3: Operations (Match) | 3 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_2_measurement` Math Vocabulary – Grade 2: Measurement (Match) | 2 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_3_operations` Math Vocabulary – Grade 3: Operations (Match) | 3 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
 | `vocab_grade_3_fractions` Math Vocabulary – Grade 3: Fractions (Match) | 3 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_3_geometry` Math Vocabulary – Grade 3: Geometry (Match) | 3 | wide | multiple-choice, choice, vocab-match | vocab-mc, vocab-tf, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_3_geometry` Math Vocabulary – Grade 3: Geometry (Match) | 3 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
 | `vocab_grade_3_data` Math Vocabulary – Grade 3: Data (Match) | 3 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_3_algebra` Math Vocabulary – Grade 3: Algebra (Match) | 3 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_3_measurement` Math Vocabulary – Grade 3: Measurement (Match) | 3 | wide | multiple-choice, choice, vocab-match | vocab-mc, vocab-tf, vocab-match | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_4_operations` Math Vocabulary – Grade 4: Operations (Match) | 4 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_4_fractions` Math Vocabulary – Grade 4: Fractions (Match) | 4 | wide | multiple-choice, choice, vocab-match | vocab-mc, vocab-tf, vocab-match | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_4_geometry` Math Vocabulary – Grade 4: Geometry (Match) | 4 | wide | vocab-match, multiple-choice, multi-select-check, choice | vocab-match, vocab-mc, multi-select, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_4_data` Math Vocabulary – Grade 4: Data (Match) | 4 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_3_algebra` Math Vocabulary – Grade 3: Algebra (Match) | 3 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_3_measurement` Math Vocabulary – Grade 3: Measurement (Match) | 3 | wide | vocab-match, choice, multiple-choice | vocab-match, vocab-tf, vocab-mc | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_4_operations` Math Vocabulary – Grade 4: Operations (Match) | 4 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_4_fractions` Math Vocabulary – Grade 4: Fractions (Match) | 4 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_4_geometry` Math Vocabulary – Grade 4: Geometry (Match) | 4 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_4_data` Math Vocabulary – Grade 4: Data (Match) | 4 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
 | `vocab_grade_4_algebra` Math Vocabulary – Grade 4: Algebra (Match) | 4 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_4_measurement` Math Vocabulary – Grade 4: Measurement (Match) | 4 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_5_operations` Math Vocabulary – Grade 5: Operations (Match) | 5 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_5_fractions` Math Vocabulary – Grade 5: Fractions (Match) | 5 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_4_measurement` Math Vocabulary – Grade 4: Measurement (Match) | 4 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_5_operations` Math Vocabulary – Grade 5: Operations (Match) | 5 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_5_fractions` Math Vocabulary – Grade 5: Fractions (Match) | 5 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
 | `vocab_grade_5_geometry` Math Vocabulary – Grade 5: Geometry (Match) | 5 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_5_data` Math Vocabulary – Grade 5: Data (Match) | 5 | wide | vocab-match, choice, multiple-choice | vocab-match, vocab-tf, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_5_algebra` Math Vocabulary – Grade 5: Algebra (Match) | 5 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_5_measurement` Math Vocabulary – Grade 5: Measurement (Match) | 5 | wide | vocab-match, choice, multiple-choice | vocab-match, vocab-tf, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_6_operations` Math Vocabulary – Grade 6: Operations (Match) | 6 | wide | vocab-match, multiple-choice | vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_5_data` Math Vocabulary – Grade 5: Data (Match) | 5 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_5_algebra` Math Vocabulary – Grade 5: Algebra (Match) | 5 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_5_measurement` Math Vocabulary – Grade 5: Measurement (Match) | 5 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_6_operations` Math Vocabulary – Grade 6: Operations (Match) | 6 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | basic | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
 | `vocab_grade_6_fractions` Math Vocabulary – Grade 6: Fractions (Match) | 6 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_6_geometry` Math Vocabulary – Grade 6: Geometry (Match) | 6 | wide | multiple-choice, vocab-match, choice | vocab-mc, vocab-match, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
-| `vocab_grade_6_data` Math Vocabulary – Grade 6: Data (Match) | 6 | wide | choice, multiple-choice, vocab-match | vocab-tf, vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_6_algebra` Math Vocabulary – Grade 6: Algebra (Match) | 6 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
-| `vocab_grade_6_measurement` Math Vocabulary – Grade 6: Measurement (Match) | 6 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_6_geometry` Math Vocabulary – Grade 6: Geometry (Match) | 6 | wide | choice, multiple-choice, vocab-match | vocab-tf, vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-sort, hands-match |
+| `vocab_grade_6_data` Math Vocabulary – Grade 6: Data (Match) | 6 | wide | multiple-choice, vocab-match | vocab-mc, vocab-match | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_6_algebra` Math Vocabulary – Grade 6: Algebra (Match) | 6 | wide | vocab-match, multiple-choice, choice | vocab-match, vocab-mc, vocab-tf | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
+| `vocab_grade_6_measurement` Math Vocabulary – Grade 6: Measurement (Match) | 6 | wide | choice, vocab-match, multiple-choice | vocab-tf, vocab-match, vocab-mc | ready | ready | basic | author | author | author | wrap | n/a | CV | chart-table (reviewed) | flashcards, hands-match |
 | `vocab_grade_pictures` Vocabulary: Match 3 Pictures (Lesson Words) | M | wide | text | vocab-match | ready | ready | basic | author | author | author | wrap | n/a | VD | visual-grid | hands-match |
 | `vocab_pick3_words` Vocabulary: 1 Picture, 3 Words | M | wide | text | vocab-match | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid | hands-match |
