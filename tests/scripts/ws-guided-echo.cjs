@@ -59,6 +59,18 @@
 //                      title of every page titled "I Can ...".
 //   EA-WRONG-KIND also (critic r2 N4) an area model of 4 or more parts: the wrong works a skill's Error analysis, True or False? and
 //                      Reason It pages show at ONE seed and size are two kinds or more (left a part out | dropped a part's zeros).
+//   (lf-ops sizes r3 area, critic 2026-12-31 - multiplication:area_model_* only, laid out at the printed size:)
+//   VOCAB-ONE          (F1) at most ONE picture of a lesson's vocabulary match is an equation "a × b = c".
+//   CHART-ONE-STEP     (F2, F3) every panel of the lesson's anchor chart holds one step beside its own drawing, and the chart takes at
+//                      most 2 pages.
+//   EQ-WRAP            (F2) no equation of the chart's or the Scripted Model's words breaks over two lines.
+//   AREA-WHITE         (F3, F4, F10) no page of lesson, guided or (M) mixed practice leaves more than 30 % of its body blank.
+//   HINT-WHOLE         (F5) a Guided hint line is whole sentences or whole gaps, never both; the key's holds no gap.
+//   STEP-SIDE          (F6) a model of two rows names its side parts in the Steps band of Guided and the opener.
+//   NUM-COMMA          (F7, VA-42) every number of 4+ digits on the page and its key is grouped - boxes, work lines, totals and text.
+//   WP-FRAME           (F10, AK-1) an area model stands 2 mm or more inside its work space on word problems, and the key's frames lie
+//                      within 1 px of the pupil page's.
+//   RULE-DRAWN         (F4) an area-model cell of a ruled grid draws its own rule: the grid-gap rule prints no ink in the PDF.
 //   SAY-AGREE          every Say frame a page prints - the opener's UNFILLED one among them - agrees in number with the page's
 //                      Model item (N3: "The missing number is __." under a two-gap Model): an item of k > 1 answer parts
 //                      (`keyParts`) prints a plural frame, with k blanks when it is unfilled. Judged on chart windows.
@@ -96,7 +108,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const { seedFrom = 1, seedTo = N, vBand = null, finalize = false, screen = 0 } = part || {};
             const variantsOnly = vBand !== null;
             const on = (id) => !only || only.includes(id);
-            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE'].some(on);
+            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE', 'VOCAB-ONE', 'CHART-ONE-STEP', 'EQ-WRAP', 'AREA-WHITE', 'HINT-WHOLE', 'STEP-SIDE', 'NUM-COMMA', 'WP-FRAME', 'RULE-DRAWN'].some(on);
             // (the templates whose Model states draw their marks; absent on a tree without the export - every template then)
             let TRACE = null;
             try { const SMm = await import(new URL('js/modules/sheet/roles/scripted-model.js', location.href).href); TRACE = SMm.TRACE_TEMPLATES || null; } catch (e) { TRACE = null; }
@@ -289,9 +301,10 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 const tot = val('total');
                                 if (!parts.length || tot === null || !tot || parts.some((x) => !x)) return;
                                 const lab = `${key} ${role} ${size} seed ${s} model ${ci + 1}`;
-                                const grouped = parts.concat([tot]).filter((x) => /\d,\d/.test(x));
-                                if (grouped.length) { out.push(`EA-WORK-COHERENT ${lab}: a box holds a grouped number (${grouped.join(', ')}) - parts ${parts.join(' | ')}, total ${tot}`); return; }
-                                const P = parts.map(Number), T = Number(tot), S = P.reduce((a, b) => a + b, 0);
+                                // (critic r3 F7: a well grouped number - "1,590" - is one value; "1,59" or a list "1,590,90" is not)
+                                const grouped = parts.concat([tot]).filter((x) => /,/.test(x) && !/^\d{1,3}(,\d{3})+$/.test(x));
+                                if (grouped.length) { out.push(`EA-WORK-COHERENT ${lab}: a box holds a badly grouped number (${grouped.join(', ')}) - parts ${parts.join(' | ')}, total ${tot}`); return; }
+                                const un = (x) => Number(x.replace(/,/g, '')); const P = parts.map(un), T = un(tot), S = P.reduce((a, b) => a + b, 0);
                                 if (T !== S && !P.some((x) => S - x === T)) out.push(`EA-WORK-COHERENT ${lab}: the parts ${parts.join(' + ')} = ${S} do not make the total ${tot} (nor does any part left out)`);
                             });
                         }
@@ -436,6 +449,74 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             }
                             if (plain.length && grouped.length) out.push(`NUM-FMT ${key} ${role} ${size} seed ${s}: running text writes ${plain[0]} (${plain.length}x) beside ${grouped[0]} (${grouped.length}x)`);
                         }
+                        // the area-model pages (lf-ops sizes r3 area), laid out at their printed size
+                        const areaOn = mul && /^area_model_/.test(skillId) && ['VOCAB-ONE', 'CHART-ONE-STEP', 'EQ-WRAP', 'AREA-WHITE', 'HINT-WHOLE', 'STEP-SIDE', 'NUM-COMMA', 'WP-FRAME', 'RULE-DRAWN'].some(on);
+                        if (areaOn) {
+                            let kh = '';
+                            try { kh = (await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }] }], size, paper: 'A4', seed: s, key: true })).keyHtml || ''; } catch (e) { kh = ''; }
+                            const lab = `${key} ${role} ${size} seed ${s}`;
+                            const lay = (h) => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden'; e.innerHTML = h; document.body.appendChild(e); return e; };
+                            const txt = (e) => e.textContent.replace(/[\u00a0\s]+/g, ' ').trim();
+                            const box = (e) => e.getBoundingClientRect();
+                            const P = lay(r.pupilHtml), K = lay(kh);
+                            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+                            if (on('VOCAB-ONE') && role === 'lesson') {
+                                const eqs = [...P.querySelectorAll('.mq-lvpic-in')].map(txt).filter((t) => /^[\d,]+ × [\d,]+ = ?[\d,]+$/.test(t));
+                                if (eqs.length > 1) out.push(`VOCAB-ONE ${lab}: ${eqs.length} match pictures are products (${eqs.join(' | ')}) - each fits the word "product"`);
+                            }
+                            if (on('CHART-ONE-STEP') && role === 'lesson') {
+                                const sts = [...P.querySelectorAll('.mq-cstate:not(.mq-ctailp)')];
+                                sts.forEach((c, i) => { const n = c.querySelectorAll('.mq-chead').length; if (n !== 1 || !c.querySelector('.mq-cdraw')) out.push(`CHART-ONE-STEP ${lab}: panel ${i + 1} holds ${n} steps and ${c.querySelectorAll('.mq-cdraw').length} drawing(s)`); });
+                                const cp = [...P.querySelectorAll('.ws-page')].filter((p) => p.querySelector('.mq-cstate')).length;
+                                if (cp > 2) out.push(`CHART-ONE-STEP ${lab}: the chart takes ${cp} pages`);
+                            }
+                            if (on('EQ-WRAP') && (role === 'lesson' || role === 'scripted-model')) P.querySelectorAll('.mq-cwords, .mq-steptext').forEach((e) => {
+                                const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+                                for (let t = w.nextNode(); t; t = w.nextNode()) for (const m of t.data.matchAll(/\d[\d,]*(?:[\s\u00a0]+[×+][\s\u00a0]+\d[\d,]*)+[\s\u00a0]+=[\s\u00a0]+\d[\d,]*/g)) {
+                                    const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length);
+                                    const tops = [...g.getClientRects()].filter((q) => q.width > 1).map((q) => q.top);
+                                    if (tops.length && Math.max(...tops) - Math.min(...tops) > 4) out.push(`EQ-WRAP ${lab}: "${m[0]}" breaks over two lines`);
+                                }
+                            });
+                            if (on('AREA-WHITE') && (role === 'lesson' || role === 'guided' || (role === 'mixed-practice' && size === 'M'))) P.querySelectorAll('.ws-page').forEach((pg, pi) => {
+                                const b = pg.querySelector('.ws-body'); if (!b) return;
+                                const bb = box(b); let last = bb.top;
+                                b.querySelectorAll('.ws-grid,.ws-band,.ws-cell,.mq-lband').forEach((e) => { last = Math.max(last, box(e).bottom); });
+                                const w = Math.round(100 * (bb.bottom - last) / bb.height);
+                                if (w > 30) out.push(`AREA-WHITE ${lab} p${pi + 1}: ${w} % of the page is blank (at most 30 %)`);
+                            });
+                            if (on('HINT-WHOLE') && role === 'guided') for (const [which, d] of [['pupil', P], ['key', K]]) d.querySelectorAll('.mq-hintline').forEach((h) => {
+                                const gaps = h.querySelectorAll('.ws-line, [data-ws-blank], [class*="blank"], [class*="gap"]').length || (h.textContent.match(/_{2,}/g) || []).length;
+                                const sums = (txt(h).match(/\d[\d,]* \+ \d/g) || []).length;
+                                if (gaps && (which === 'key' || sums)) out.push(`HINT-WHOLE ${lab} ${which}: "${txt(h)}" ${which === 'key' ? `leaves ${gaps} gap(s)` : 'is half filled, half gaps'}`);
+                            });
+                            if (on('STEP-SIDE') && (role === 'guided' || role === 'opener') && (pp.flatMap((pg) => pg.items).some((it) => it && it.q && it.q.cell && it.q.cell.template === 'area-model' && Array.isArray(it.q.cell.payload.rows) && it.q.cell.payload.rows.length > 1))) {
+                                const b = [...P.querySelectorAll('.ws-band')].find((e) => /^Steps:/.test(txt(e)));
+                                if (b && !/\bside\b/.test(txt(b))) out.push(`STEP-SIDE ${lab}: the Steps of a two-row model never name its side parts ("${txt(b).slice(0, 80)}")`);
+                            }
+                            if (on('NUM-COMMA')) for (const [which, d] of [['pupil', P], ['key', K]]) {
+                                const bad = new Set();
+                                const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+                                for (let t = w.nextNode(); t; t = w.nextNode()) if (!t.parentElement.closest('style, script, .ws-foot')) (t.data.match(/(?<![\d.,])\d{4,}(?![\d,])/g) || []).forEach((x) => bad.add(x));
+                                if (bad.size) out.push(`NUM-COMMA ${lab} ${which}: ${[...bad].slice(0, 4).join(', ')} (${bad.size}) without a comma`);
+                            }
+                            if (on('WP-FRAME') && role === 'word-problems') {
+                                const fr = (d) => [...d.querySelectorAll('.mq-wpcellbox, .mq-wpmodel, .mq-wp2')].map(box);
+                                const a = fr(P), b = fr(K);
+                                const dy = a.length === b.length ? Math.max(0, ...a.map((x, i) => Math.max(Math.abs(x.top - b[i].top), Math.abs(x.bottom - b[i].bottom), Math.abs(x.left - b[i].left), Math.abs(x.right - b[i].right)))) : Infinity;
+                                if (kh && dy > 1) out.push(`WP-FRAME ${lab}: the key's frames lie ${dy.toFixed(1)} px off the pupil page's`);
+                                P.querySelectorAll('.mq-wpmodel').forEach((m) => {
+                                    const parts = [...m.querySelectorAll('[data-ws-slot^="part-"]')]; if (!parts.length) return;
+                                    const gap = (box(m).right - Math.max(...parts.map((e) => box(e.parentElement).right))) * 25.4 / 96;
+                                    if (gap < 2) out.push(`WP-FRAME ${lab}: the model ends ${gap.toFixed(1)} mm from its work space's border (at least 2)`);
+                                });
+                            }
+                            if (on('RULE-DRAWN')) {
+                                const n = [...P.querySelectorAll('.ws-grid:not(.facts, .open) > .ws-cell')].filter((c) => c.matches('[data-ws-cell="area-model"]') || c.querySelector('[data-ws-cell="area-model"]')).filter((c) => { const cs = getComputedStyle(c); return !(cs.outlineStyle === 'solid' && parseFloat(cs.outlineWidth) > 0) && !(parseFloat(cs.borderBottomWidth) > 0); }).length;
+                                if (n) out.push(`RULE-DRAWN ${lab}: ${n} area-model cell(s) draw no rule of their own (the grid gap prints none)`);
+                            }
+                            P.remove(); K.remove();
+                        }
                         if (on('SIZE-TITLE')) {
                             const me = ((window.SKILLS || {})[categoryId] || []).find((x) => x.v === skillId);
                             const pair = me && me.presetOf ? /(\d)-digit by (\d)-digit/i.exec(me.l || '') : null;
@@ -514,7 +595,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     } catch (e) { console.log(`${TOOL}: FAIL - error ${String(e && e.message || e).slice(0, 200)}`); await app.close(); process.exit(2); }
     await app.close();
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE|VOCAB-ONE|CHART-ONE-STEP|EQ-WRAP|AREA-WHITE|HINT-WHOLE|STEP-SIDE|NUM-COMMA|WP-FRAME|RULE-DRAWN) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     console.log(`${TOOL}: ${bad.length ? `FAIL - ${bad.length} finding(s)` : 'OK'} (${res.pages} pages, ${keys.join(', ')}, sizes ${sizes.join('/')}, ${N} seeds${notComposed ? `; ${notComposed} not composed` : ''})`);
     process.exit(bad.length ? 1 : 0);

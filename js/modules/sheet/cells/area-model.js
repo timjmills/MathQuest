@@ -121,6 +121,9 @@ function extInputs(p) {
     out.push({ id: 'total', kind: 'number', shape: 'box', graded: true, order: o, inputmode: 'numeric', scopes: ['full', 'answer-only'] });
     return out;
 }
+// SCREEN-BOX-GAP (lf-ops sizes r3 critic F14): a screen box is at least 48 px high (touch), so its part is at least 60: 6 px of white
+// above and below. (The worksheet's 29 px digits made the part 50 px, and the box 1 px from the grid lines read as a double line.)
+const ROW_PX = 'min-height:60px;';
 function renderExt(p, ctx, wMm) {
     const g = geo(ctx);
     const G = extGeom(p, g);
@@ -151,7 +154,7 @@ function renderExt(p, ctx, wMm) {
         const side = blank ? slot(`side-${r}`, 'area-model-input', rv, ew, `side part ${r + 1}`) : esc(rv);
         const rects = C.map((_, c) => {
             const i = r * C.length + c;
-            return `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
+            return `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};${twin ? ROW_PX : ''}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
                 + `${c ? `border-left:${HAIR} solid ${INK.ink};` : ''}">${slot(`part-${i}`, 'area-model-input', partials[i], bw, `area of part ${i + 1}`)}</span>`;
         }).join('');
         return `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:center">`
@@ -222,9 +225,11 @@ register('area-model', {
                 + `style="box-sizing:border-box;width:${g.em(bw)};height:${g.em(g.stripMm)};border:${HAIR} solid ${INK.ink};border-radius:${g.em(g.rMm)};background:#fff;color:${INK.ink};font:inherit;font-size:1em;text-align:center;padding:0">`
             : box(g, `part-${i}`, { wMm: bw, hMm: g.stripMm, value: vAt(`part-${i}`), ink: iAt(`part-${i}`), mark: null }));
         const labels = parts.map((v) => `<span style="flex:0 0 ${g.em(colMm)};text-align:center;font-weight:700">${esc(grp(v))}</span>`).join('');
-        const rects = parts.map((v, i) => `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
+        const rects = parts.map((v, i) => `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};${twin ? ROW_PX : ''}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
             + `${i ? `border-left:${HAIR} solid ${INK.ink};` : ''}">${partSlot(i)}</span>`).join('');
-        const mulMm = String(p.multiplier).length * 0.62 * g.E + 5;
+        // (SCREEN-BOX-GAP, lf-ops sizes r3 critic F15: on screen a four-part model gives its side factor 1 mm of white, not 5 - at the
+        // quiz's 820 px the 4th part lay on the cell's border)
+        const mulMm = String(p.multiplier).length * 0.62 * g.E + (twin && parts.length >= 4 ? 1 : 5);
         const totalW = boxMm(g, String(total).length + 1);
         const totalSlot = twin
             ? `<input type="text" class="area-model-total" inputmode="numeric" autocomplete="off" data-area-idx="${uid}-total" data-answer="${total}" data-ws-slot="total" data-ws-shape="box" aria-label="total" `
