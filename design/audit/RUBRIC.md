@@ -4,7 +4,7 @@
 
 > **Scope (owner ruling 2026-09-26, three kinds of paper):** a skill passes on **Practice** (single skill and mixed, M and L since 2026-11-13 when S was dropped, with keys), **Quiz** (with key), its **Lesson** where it has one, the three screen hosts and its option panel. Stand-alone Guided, Worked example, Review, Opener, Pre-skill check, Find the mistake, True or False?, Reason It and Stretch are not graded as separate pages. See `design/LESSON_LIBRARY_PLAN.md` §8e.
 
-**Version 1 · 2026-09-24 · owner-approved rules** (2026-10-23 additions: how a page counts as graded, batch critic, near-miss re-check, the benchmark, finding classes — the bar is unchanged)**:** every criterion must score **8 or more** on
+**Version 1 · 2026-09-24 · owner-approved rules** (2026-10-23 additions: how a page counts as graded, batch critic, narrow re-check, the benchmark, finding classes — the bar is unchanged)**:** every criterion must score **8 or more** on
 **every** graded version of a skill, on paper and on screen. One criterion at 7 anywhere is a fail,
 and the skill goes back for redesign until it passes.
 
@@ -194,6 +194,18 @@ A cap sets the **maximum** for the criterion named, whatever else is right.
 
 ---
 
+### 4.1 Sizes and legibility are scored
+
+**Every size (owner, 2026-10-23; revised 2026-11-13: two print sizes, M and L - size S is dropped).** Every grade covers
+the print sizes: an independent critic grades sizes **M and L in full** on every page type it grades; the machine checks
+(print-lint, the coverage matrix, empty-band, cell-checks, grade-render) cover M and L on every page. A grade given at one
+size only is not a grade of the page (it hides L1, "Size S ignored", now "the small size ignored"). Every critic brief names <!-- nos: history: the old name of failure class L1 -->
+the sizes. Size S is not graded: no picker offers it and an old S setting prints at M (`ws-no-size-s` is the gate).
+
+**No unscored legibility notes (owner, 2026-11-13).** A critic's note that anything on the page or screen is small, hard to
+read, cramped, faint or thin is a SCORED defect, filed and capped like any other. It is never an "unscored note", and a page
+carrying one does not pass (LESSONS_LEARNED process rule 10; the div_facts screen array case).
+
 ## 5. Calibration references
 
 - **What 10 looks like** — the approved mock-up pack, built by `node design/mockups/build.cjs`:
@@ -211,16 +223,8 @@ A cap sets the **maximum** for the criterion named, whatever else is right.
 
 ## How a page counts as graded (owner Q-S4, 2026-10-23)
 
-**Every size (owner, 2026-10-23; revised 2026-11-13: two print sizes, M and L - size S is dropped).** Every grade covers
-the print sizes: an independent critic grades sizes **M and L in full** on every page type it grades; the machine checks
-(print-lint, the coverage matrix, empty-band, cell-checks, grade-render) cover M and L on every page. A grade given at one
-size only is not a grade of the page (it hides L1, "Size S ignored", now "the small size ignored"). Every critic brief names <!-- nos: history: the old name of failure class L1 -->
-the sizes. Size S is not graded: no picker offers it and an old S setting prints at M (`ws-no-size-s` is the gate).
-
 The bar does not change: 8 or more on all four criteria, on every page and every screen host. One 7 is a fail.
-**No unscored legibility notes (owner, 2026-11-13).** A critic's note that anything on the page or screen is small, hard to
-read, cramped, faint or thin is a SCORED defect, filed and capped like any other. It is never an "unscored note", and a page
-carrying one does not pass (LESSONS_LEARNED process rule 10; the div_facts screen array case).
+Sizes and legibility are scored as section 4.1 says.
 What changes is how a page reaches that bar (`design/IMPROVEMENT_PLAN.md` §1.3, §1.6.3, §1.6.4). A page counts as
 graded in one of four ways:
 
@@ -231,21 +235,22 @@ graded in one of four ways:
    - 1 in 5 of the instance's pages is graded in full on all four criteria;
    - every machine gate for the instance is green.
 
-3. **Copy-light route** (owner rule 2026-11-13, CLAUDE.md "Fastest-implementation plan" item 2). A skill whose every kit
-   template was already passed by another skill (its ANCHOR in `js/modules/redesign-passed.js`), with every page role and
-   screen host the skill's signed card offers on the anchor's own card, takes the machine gates (`ws-precritic --skill X
-   --copy-light --strict`: all of them, nothing skipped; its `ws-copy-light` row decides eligibility and names the anchor)
-   plus a NARROW critic (`design/lessons-first/briefs/critic-copy-light.md`) on the skill's OWN content only — answers,
-   ladder / one new thing, words and instruction strings, option behaviour — on the deterministic page sample that run
-   writes (every offered role, host and option value at least once). Layout and drawing are inherited from the anchor.
-4. **Batch route** (owner rule 2026-11-13, item 3). 3–6 copy-light skills on ONE passed template share one narrow critic run
-   (`design/lessons-first/briefs/critic-batch.md`; `ws-precritic --batch k1,k2,… --strict` FAILS a batch that is not on one
-   passed template): one report with a per-skill verdict table, one shared sample budget, and a skill that fails does not
-   fail the others.
+3. **Copy-light route** (owner rule 2026-11-13, CLAUDE.md "Fastest-implementation plan" item 2; switched on for every skill it
+   fits by the owner on 2026-12-31). A skill is NOMINATED by `ws-copy-light` when every kit template it draws was passed by
+   another skill (its ANCHOR in `js/modules/redesign-passed.js`) that shares a drawing with it, and the anchor's signed card
+   offers every page role and screen host the skill offers. It takes every machine gate (`ws-precritic --skill X --copy-light
+   --strict`) plus a NARROW critic (`design/lessons-first/briefs/critic-copy-light.md`). **The critic's first step is "same
+   drawing?"**, the skill's pages beside the anchor's: a different drawing leaves this route for a full critic. The tool only
+   nominates, because its drawing key failed three critic rounds as proof (`critic-lf-tools-r3.md`). Then the critic grades the
+   skill's OWN content (answers, ladder / one new thing, words and instruction strings, option behaviour) on the page sample
+   (every offered role, host and option value at least once). Layout and drawing are inherited from the anchor.
+4. **Batch route** (owner rules 2026-11-13 and 2026-12-31). Look-alikes that are ready together are reviewed together, every
+   time: 3-6 copy-light skills on ONE passed template share one narrow critic run (`critic-batch.md`), with one report, a
+   verdict per skill and one shared page sample. A skill that fails does not fail the others. `ws-review-plan` forms the groups.
 
-Routes 3 and 4 **never apply to a template's FIRST skill**: the first skill on a template (no anchor) gets the full critic
-(route 1). The bar is the same (8 or more on all four criteria on every sampled page; legibility is scored), and **any layout
-or drawing defect a narrow or batch critic finds sends that skill to a full critic**.
+Routes 3 and 4 **never apply to a template's FIRST skill** or to a new drawing: that skill gets the full critic (route 1). The
+bar is the same (8 or more on all four criteria on every sampled page; legibility is scored), and **any layout or drawing
+defect a narrow or batch critic finds sends that skill to a full critic**.
 
 Limits:
 - There is no inheritance across pairs. A pair nobody certified gives nothing.
@@ -273,17 +278,40 @@ For copies of an approved template only (§1.3). It is allowed only when:
 - the critic also opens a random **20 %** of the (role, size, host) pages at full scale;
 - any role whose code path differs from the approved model gets a **full grade**.
 
-## Near-miss re-check (Q-S2)
+## Splitting a review (owner, 2026-12-31)
 
-Allowed only when **every failed score in the round is a 7 and no score in the sample is below 7**. The bar is the
-minimum, not the average. The re-check grades:
-- the failed items;
-- every changed page;
-- a fresh 20 % sample.
+One critic never holds a whole round. A full critic grades 2 or 3 skills (2 when three would pass 240 pictures,
+answer keys counted; a very heavy skill alone); a shared
+look-alike review holds 3-6. All of a round's critics start in one message and run side by side.
+
+- `node tests/scripts/ws-review-plan.mjs --lane <lane> --round <n> --skills <k1,k2,...>` makes the split, each critic's page list
+  and its brief. A skill on a full critic still gets every offered role at M and L, every screen host and every option value.
+- The lane renders all pages BEFORE the critics start. Critics read pictures and never wait for a browser.
+- A critic writes its grades after each skill, so a stopped review keeps what it graded. The rest goes to a fresh critic.
+- The round passes only when `ws-review-plan --verdict --plan <plan.json>` prints OK: everything asked for rendered, every page
+  graded, every score 8 or more, no cap, no skill escalated. Each skill has its own verdict, so one failure holds up only itself.
+- A skill a critic ESCALATES is planned again with `--full <skill>`; it passes only when that full review passes.
+- A page graded twice in one round keeps the lowest score of each criterion.
+- Every grade carries the `render` key of the picture it was given to (from the render's `grade-sheet.jsonl`). A page drawn again
+  since then needs a fresh grade; importing the old file again is refused.
+- Work that is not a skill (a tool, a screen, a lesson) is split the same way when it has more than one independent part.
+
+## Narrow re-check (owner, 2026-12-31; it replaces the near-miss-only rule Q-S2)
+
+After a fix, a fresh critic grades only what the fix can have touched. It applies after ANY failed round, whatever the lowest
+score was. The bar does not change. The re-check (`design/lessons-first/briefs/critic-recheck.md`) grades:
+- every page that failed, by score or by hard cap, changed or not;
+- every page that changed, in content or only in how it looks, and every page without a score that still stands;
+- a fresh 20 % sample of the rest, for new faults.
+
+It widens to a full grade of a skill when a sampled page of that skill scores below 8. If the same defect class fails two
+rounds, the round cap applies (LESSONS_LEARNED process rule 7). Passed skills of the round are not re-opened unless a page of
+theirs changed. `node tests/scripts/ws-grade-render.cjs --sample <the round's sample> --golden diff --recheck` finds the pages.
 
 Unchanged pages keep their score through the golden manifest (`design/audit/golden/<template>/manifest.json`). It stores
 the renders (pages and screen hosts), a content hash, the rule-set version (RUBRIC, standards, LESSONS_LEARNED) and the
-per-criterion scores. A rule change, or a score older than 2 rounds, forces a re-grade.
+per-criterion scores. A change to what a critic grades against (the criteria, anchors, caps, failure classes and standards; not
+the process sections of RUBRIC and LESSONS_LEARNED), or a score older than 2 rounds, forces a re-grade.
 
 ## The benchmark (Q-Q1)
 

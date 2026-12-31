@@ -96,6 +96,10 @@
 //                   Last line `ws-grade-render: OK` when no page changed, else FAIL (exit 1;
 //                   --report-only exits 0). Content hashes only say WHICH PAGES CHANGED; they never
 //                   decide inheritance (that is the structural fingerprint, ws-envelope, §1.6.2).
+// --golden diff --recheck   THE NARROW RE-CHECK after a fix (owner 2026-12-31, RUBRIC "Narrow re-check"): writes
+//                   <out>/recheck-brief.md with only the pages that failed, the pages the fix changed (DOM or picture) and a
+//                   fresh 20 % sample of the rest. OK when the last round's scores are in the manifest; FAIL when none are.
+//                   Which pages to render comes from --sample <the round's sample.json> (ws-review-plan prints the command).
 // --scores <grades.jsonl>  imports a critic's grades into the manifest (no browser): records match by
 //                   "page" (a manifest page id) or by skill + version ("independent@M", "independent-M",
 //                   "card-1280") + size + page ("pupil"|"key"), the shapes past runs used. --run and
@@ -131,6 +135,24 @@ const { ROOT, open, waitFor, listSkills, renderPrint, hideOverlays } = require('
 const G = require('../lib/ws-golden.cjs');
 const FONTS = require('../lib/ws-fonts.cjs');
 // MQ_GOLDEN_DUMP=1 writes each hashed canonical DOM beside its PNG (<file>.canon.html), to see why a hash moved
+/** The comparison picture's hash: the same shot with the timer, caret and animations held still (G.STILL_CSS). */
+async function lookOf(page, shoot, file) {
+    const tag = await page.addStyleTag({ content: G.STILL_CSS });
+    try {
+        await page.evaluate(async () => {
+            const two = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            // a rule marked !important keeps its own transition (the focus ring's glow was caught half way): end those by hand
+            const end = () => { for (const a of document.getAnimations()) { try { a.finish(); } catch (e) { a.cancel(); } } };
+            await two(); end(); await two(); end();
+            // a page still gliding to its first answer box puts the sticky bar at another height each time
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            await two();
+        });
+        const buf = await shoot({});
+        if (process.env.MQ_GOLDEN_DUMP && file) fs.writeFileSync(file.replace(/\.png$/, '') + '.still.png', buf);
+        return require('crypto').createHash('sha256').update(buf).digest('hex').slice(0, 16);
+    } finally { await tag.evaluate((t) => t.remove()); }
+}
 const hashOf = (html, file) => { if (process.env.MQ_GOLDEN_DUMP && file) fs.writeFileSync(file.replace(/\.png$/, '') + '.canon.html', html); return G.contentHash(html); };
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; };
@@ -222,7 +244,7 @@ function copyLightUnits(json) {
         if (!categoryId || !skillId) throw new Error('copy-light sample: an entry with no skill ("cat:skill")');
         for (const p of sk.pages || []) {
             const opts = p.opts && Object.keys(p.opts).length ? p.opts : null;
-            if (p.host === 'print') units.push({ categoryId, skillId, role: p.role || 'independent', size: p.size || 'M', opts, req: null, hosts: null, seed: p.seed, width: null, index: `p${p.n}` });
+            if (p.host === 'print') units.push({ categoryId, skillId, role: p.role || 'independent', size: p.size || 'M', opts, req: null, hosts: null, seed: p.seed, width: null, required: !!sk.card, index: `p${p.n}` });
             else units.push({ categoryId, skillId, role: null, size: null, opts, req: null, hosts: [p.host], seed: p.seed, width: p.width, index: `p${p.n}` });
         }
     }
@@ -435,9 +457,9 @@ async function renderCard(page, skill, width, height, file, fitOnly = false, see
     // display: contents - no box of its own to shoot, so the page is shot instead (owner 2026-11-13: 1024 is a host)
     if (el && !(await el.boundingBox())) el = null;
     // the Chromebook fit (1366 x 768): what one screen shows, not the whole card
-    if (fitOnly) await page.screenshot({ path: file });
-    else await (el || page).screenshot({ path: file, ...(el ? {} : { fullPage: true }) });
-    return { ...info, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':card'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#questionCard'), file), measure: await measure(page, '#questionCard') };
+    const shoot = (o) => (fitOnly ? page.screenshot(o) : (el || page).screenshot({ ...o, ...(el ? {} : { fullPage: true }) }));
+    await shoot({ path: file });
+    return { ...info, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':card'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#questionCard'), file), measure: await measure(page, '#questionCard'), lookHash: await lookOf(page, shoot, file) };
 }
 
 async function renderWorksheet(page, skill, file, width = 1280, height = 900, seedOver = null) {
@@ -461,8 +483,9 @@ async function renderWorksheet(page, skill, file, width = 1280, height = 900, se
     let el = await page.$('#worksheetView');
     // a short landscape screen (1366 x 768, 1024 x 768) lays the view out with no box of its own: shoot the page
     if (el && !(await el.boundingBox())) el = null;
-    await (el || page).screenshot({ path: file, ...(el ? {} : { fullPage: true }) });
-    return { ...info, width, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':worksheet'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#worksheetGrid'), file), measure: await measure(page, '#worksheetGrid') };
+    const shoot = (o) => (el || page).screenshot({ ...o, ...(el ? {} : { fullPage: true }) });
+    await shoot({ path: file });
+    return { ...info, width, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':worksheet'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#worksheetGrid'), file), measure: await measure(page, '#worksheetGrid'), lookHash: await lookOf(page, shoot, file) };
 }
 
 async function renderQuiz(page, skill, file, width = 1280, height = 900, seedOver = null) {
@@ -510,13 +533,15 @@ async function renderQuiz(page, skill, file, width = 1280, height = 900, seedOve
     await sleep(400);
     let el = await page.$('#quizTakeView');
     if (el && !(await el.boundingBox())) el = null;   // (as the worksheet: no box of its own at 768 px tall)
-    await (el || page).screenshot({ path: file, ...(el ? {} : { fullPage: true }) });
+    const shoot = (o) => (el || page).screenshot({ ...o, ...(el ? {} : { fullPage: true }) });
+    await shoot({ path: file });
     if (QUIZ_BUILDER) fs.writeFileSync(file.replace(/\.png$/, '.html'), await page.evaluate(() => { const v = document.getElementById('quizTakeView'); return v ? v.outerHTML : ''; }));
     const m = await measure(page, '#quizTakeView');
     const contentHash = hashOf(await page.evaluate(G.canonicalHostInPage, '#quizTakeView'), file);
+    const lookHash = await lookOf(page, shoot, file);
     // leave quiz mode so the next host starts clean
     await page.evaluate(() => { try { window.state.quizMode = false; } catch (e) {} });
-    return { ...info, width, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':quiz'), contentHash, measure: m };
+    return { ...info, width, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':quiz'), contentHash, lookHash, measure: m };
 }
 
 // ---------------------------------------------------------------- the printed sheet
@@ -734,7 +759,7 @@ function loadEnvelopeSample() {
     // at its size with its seed and opts; a screen page is its host at its width with its seed and opts
     if (json && json.tool === 'ws-copy-light') {
         const units = copyLightUnits(json);
-        return { units, from: `${from} [ws-copy-light ${json.mode || ''} sample, ${units.length} pages]`, skipped: [] };
+        return { units, from: `${from} [ws-copy-light ${json.mode || ''} sample, ${units.length} pages]`, mode: json.mode || null, asked: G.askedOf(json), skipped: [] };
     }
     const kindOfPair = ENVELOPE ? ENVELOPE.split('--')[1] : (json.kind || null);
     const skillOf = (e, i) => {
@@ -816,6 +841,9 @@ async function resolveAllOf(page, units) {
 }
 
 // ---------------------------------------------------------------- S4: page records
+/** The picture of a printed page (sha256-16 of its PNG): a CSS-only change moves the drawing but not the DOM hash (owner 2026-12-31,
+ *  narrow re-check). A screen host uses lookHash instead: its own screenshot holds a running timer (lookOf). */
+const pixelHashOf = (file) => { try { return require('crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 16); } catch (e) { return null; } };
 const optsKeyOf = (o) => (o && Object.keys(o).length ? G.contentHash(JSON.stringify(o)).slice(0, 8) : null);
 const relRepo = (p) => path.relative(G.REPO, p).split(path.sep).join('/');
 
@@ -832,7 +860,7 @@ function pageRecords(meta, unit, dir) {
                     id: [skill, r.role, r.size, ok ? 'o:' + ok : null, part, `p${i + 1}`].filter(Boolean).join('|'),
                     kind: 'print', skill, label: meta.label, role: r.role, size: r.size, part, page: i + 1,
                     opts: unit.opts || null, optsKey: ok, seed: r.seed,
-                    render: relRepo(path.join(dir, p.file)),
+                    render: relRepo(path.join(dir, p.file)), pixelHash: pixelHashOf(path.join(dir, p.file)),
                     // the DOM's .ws-page count matches the PDF when nothing overflows; otherwise the hash is the whole document's
                     contentHash: (check.pageHashes && check.pageHashes.length === list.length) ? check.pageHashes[i] : G.contentHash((check.pageHashes || []).join('|') + `#${i}`),
                     measured: Object.assign({}, (check.measured || [])[i] || {}, { fits: r.fits ? `${r.fits.cols}x${r.fits.rows}` : null, problems: (check.problems || []).length }),
@@ -847,7 +875,7 @@ function pageRecords(meta, unit, dir) {
         out.push({
             id: [skill, unit.opts ? 'o:' + optsKeyOf(unit.opts) : null, 'screen', host, wh].filter(Boolean).join('|'),
             kind: 'screen', skill, label: meta.label, host, width: w, height: ht || null, opts: unit.opts || null, optsKey: optsKeyOf(unit.opts), seed: h.seed,
-            render: relRepo(path.join(dir, `${hk}.png`)), contentHash: h.contentHash,
+            render: relRepo(path.join(dir, `${hk}.png`)), pixelHash: h.lookHash || null, contentHash: h.contentHash,
             measured: h.measure ? { hScroll: h.measure.hScroll, smallTargets: h.measure.smallTargetCount, colours: (h.measure.colours || []).length, fonts: (h.measure.fonts || []).map((f) => f[0]).slice(0, 3) } : null,
         });
     }
@@ -856,6 +884,7 @@ function pageRecords(meta, unit, dir) {
 
 // ---------------------------------------------------------------- S4: the golden manifest
 const manifestPath = () => path.join(GOLDEN_DIR, 'manifest.json');
+const nextManifestPath = () => path.join(GOLDEN_DIR, 'manifest.next.json');
 function readManifest() {
     try { return JSON.parse(fs.readFileSync(manifestPath(), 'utf8')); } catch (e) { return null; }
 }
@@ -865,27 +894,22 @@ function writeManifest(m) {
     fs.writeFileSync(manifestPath(), JSON.stringify(m, null, 1) + '\n');
     // the PNGs stay out of git (repo size); the manifest is the record
     const gi = path.join(G.REPO, 'design', 'audit', 'golden', '.gitignore');
-    if (!fs.existsSync(gi)) fs.writeFileSync(gi, '# golden PNGs and contact sheets are re-rendered on demand; only manifest.json is committed\n*/renders/\n');
+    if (!fs.existsSync(gi)) fs.writeFileSync(gi, '# golden PNGs and contact sheets are re-rendered on demand; only manifest.json is committed\n*/renders/\n*/manifest.next.json\n');
 }
 const currentRound = (old) => (arg('round', null) !== null ? Number(arg('round')) : Number((old && old.round) || 0));
 
 function goldenWrite(records, ctx) {
     const old = readManifest();
     const rs = G.ruleSetVersion();
-    const byId = new Map(((old && old.pages) || []).map((p) => [p.id, p]));
-    let kept = 0, dropped = 0;
-    const pages = records.map((p) => {
-        const was = byId.get(p.id);
-        if (was && was.scores && was.contentHash === p.contentHash) { kept++; return Object.assign({}, p, { scores: was.scores, scoreSource: was.scoreSource }); }
-        if (was && was.scores) dropped++;
-        return p;
-    });
+    const { pages, kept, dropped, escalated } = G.carryForward(old, records);
     const m = {
         tool: 'tests/scripts/ws-grade-render.cjs', version: 1, name: GOLDEN_NAME, template: TEMPLATE || (ENVELOPE ? ENVELOPE.split('--')[0] : null), envelope: ENVELOPE || null,
         args: ctx.args, ruleSet: rs.version, ruleSetFiles: rs.files, round: currentRound(old), written: new Date().toISOString().slice(0, 10),
-        renders: relRepo(OUT), skills: ctx.skills, pages,
+        renders: relRepo(OUT), skills: ctx.skills, review: ctx.review || null, missing: G.missingAfter(old, records, ctx.missing || []), asked: ctx.asked || null, ...(escalated ? { escalated } : {}), pages,
     };
     writeManifest(m);
+    if (fs.existsSync(nextManifestPath())) fs.unlinkSync(nextManifestPath());   // a whole new render ends any open re-check
+    if (m.asked) { fs.writeFileSync(path.join(OUT, 'grade-sheet.jsonl'), G.gradeSheet(pages.filter((p) => !p.scores))); console.log(`  grade sheet for the critic: ${relRepo(path.join(OUT, 'grade-sheet.jsonl'))}`); }
     console.log(`ws-grade-render golden write: ${pages.length} pages -> ${relRepo(manifestPath())} (scores kept ${kept}, dropped on a changed hash ${dropped}; rule set ${rs.version}, round ${m.round})`);
 }
 
@@ -894,25 +918,9 @@ function goldenImportScores() {
     if (!m) throw new Error(`no golden manifest at ${relRepo(manifestPath())}: run --golden write first`);
     const rs = G.ruleSetVersion();
     const lines = fs.readFileSync(path.resolve(G.REPO, SCORES), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
-    let matched = 0;
-    const unmatched = [];
-    for (const [i, l] of lines.entries()) {
-        let rec;
-        try { rec = JSON.parse(l); } catch (e) { unmatched.push(`line ${i + 1}: not JSON`); continue; }
-        if (!rec.scores) { unmatched.push(`line ${i + 1}: no scores`); continue; }
-        const run = rec.run || arg('run', null);
-        const round = rec.round !== undefined ? Number(rec.round) : (arg('round', null) !== null ? Number(arg('round')) : null);
-        if (!run || round === null) { unmatched.push(`line ${i + 1}: no run / round (give --run and --round)`); continue; }
-        const hits = G.matchGrade(rec, m.pages);
-        if (!hits.length) { unmatched.push(`line ${i + 1}: ${rec.page || [rec.skill, rec.version, rec.size, rec.page].filter(Boolean).join(' ')} matches no page`); continue; }
-        for (const p of hits) {
-            p.scores = { C1: rec.scores.C1, C2: rec.scores.C2, C3: rec.scores.C3, C4: rec.scores.C4 };
-            p.scoreSource = { run, round, ruleSet: rec.ruleSet || rs.version, contentHash: p.contentHash, commit: rec.commit || null, line: i + 1 };
-            matched++;
-            m.round = Math.max(Number(m.round) || 0, round);
-        }
-    }
+    const { matched, unmatched, lower } = G.importScores(m, lines, { run: arg('run', null), round: arg('round', null), replace: has('replace'), ruleSet: rs.version });
     writeManifest(m);
+    if (lower) console.log(`ws-grade-render scores: ${lower} page(s) graded twice this round: the lowest score counts`);
     console.log(`ws-grade-render scores: ${lines.length} records, ${matched} page scores set, ${unmatched.length} unmatched -> ${relRepo(manifestPath())}`);
     for (const u of unmatched.slice(0, 20)) console.log('  ' + u);
     return unmatched.length;
@@ -920,6 +928,55 @@ function goldenImportScores() {
 
 const fmtScores = (s) => (s ? ['C1', 'C2', 'C3', 'C4'].map((k) => s[k]).join(' / ') : '—');
 const pageLabel = (p) => (p.kind === 'print' ? `${p.skill} · ${p.role} ${p.size}${p.optsKey ? ' o:' + p.optsKey : ''} · ${p.part} p${p.page}` : `${p.skill}${p.optsKey ? ' o:' + p.optsKey : ''} · ${p.host} ${p.width}${p.height ? '×' + p.height : ''}`);
+
+/**
+ * --golden diff --recheck: the narrow re-check brief (owner 2026-12-31). Section 1: what failed. Section 2: everything the fix
+ * changed. Section 3: a fresh 20 % sample of the rest. Writes <out>/recheck-brief.md and <out>/recheck-pages.json.
+ */
+function recheckDiff(records, missingNow) {
+    const m = readManifest();
+    const rs = G.ruleSetVersion();
+    // the round being re-checked is the one just graded, so its scores are at most one round old
+    const round = arg('round', null) !== null ? Number(arg('round')) : (Number(m.round) || 0) + 1;
+    const s = G.recheckSplit(records, m.pages, { ruleSet: rs.version, round, maxAge: 2 });
+    const seed = arg('sample-seed', null) !== null ? Number(arg('sample-seed')) : hash(`${GOLDEN_NAME}:recheck:${round}`);
+    const pct = Number(arg('sample-pct', '20'));
+    const pick = G.seededSample(s.standing.map((p) => p.id).sort(), pct, seed);
+    const sample = s.standing.filter((p) => pick.has(p.id));
+    const moved = [...s.changed, ...s.added, ...s.stale, ...s.ungraded];
+    const all = [...s.failed, ...moved, ...sample];
+    const missing = G.missingAfter(m, records, missingNow);
+    const lost = missing.filter((x) => !x.note);
+    const nothingGraded = !m.pages.some((p) => p.scores);
+    const row = (p) => `| \`${p.id}\` | ${p.why} | ${fmtScores(p.scores)} | \`${p.render}\` |`;
+    const L = [`# Narrow re-check: \`${GOLDEN_NAME}\` round ${round}`, '',
+        `**${all.length} of ${records.length} pages to grade**: ${s.failed.length} failed last round, ${moved.length} changed or without a standing score, ${sample.length} sampled from the ${s.standing.length} that stand.`, '',
+        'Rules: `design/lessons-first/briefs/critic-recheck.md`. The bar is unchanged: 8 or more on all four criteria on every page below; one 7 is a FAIL.', '',
+        `## 1. What failed last round (${s.failed.length})`, '', '| page | why | last C1 / C2 / C3 / C4 | render |', '|---|---|---|---|', ...s.failed.map(row)];
+    const said = s.failed.filter((p) => (p.defects || []).length);
+    if (said.length) { L.push('', 'What the last critic said (check each one is gone):', ''); for (const p of said) for (const d of p.defects) L.push(`- \`${p.id}\`: ${d}`); }
+    L.push('', `## 2. Changed since it was graded (${moved.length})`, '', '| page | why | last C1 / C2 / C3 / C4 | render |', '|---|---|---|---|', ...moved.map(row));
+    L.push('', `## 3. Fresh ${pct} % sample of the pages that stand (${sample.length} of ${s.standing.length})`, '', `A page here below 8 means last round missed it: grade every page of that skill now (the lines of its other pages are in \`${relRepo(path.join(OUT, 'grade-sheet-rest.jsonl'))}\`).`, '', '| page | why | last C1 / C2 / C3 / C4 | render |', '|---|---|---|---|', ...sample.map(row));
+    if (lost.length) L.push('', `## MISSING (${lost.length}): the lane renders these before the review can pass`, '', ...lost.map((x) => `- \`${x.id}\`: ${x.why}`));
+    if (s.removed.length) L.push('', `## 4. No longer rendered (${s.removed.length}): say whether each was meant to go`, '', ...s.removed.map((p) => `- \`${p.id}\` (last ${fmtScores(p.scores)})`));
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'recheck-brief.md'), L.join('\n') + '\n');
+    fs.writeFileSync(path.join(OUT, 'recheck-pages.json'), JSON.stringify({ name: GOLDEN_NAME, round, seed, total: records.length, failed: s.failed.map((p) => p.id), changed: moved.map((p) => p.id), sample: sample.map((p) => p.id), standing: s.standing.map((p) => p.id), removed: s.removed.map((p) => p.id) }, null, 1) + '\n');
+    const sheets = G.recheckSheets(records, new Set(all.map((p) => p.id)));
+    fs.writeFileSync(path.join(OUT, 'grade-sheet.jsonl'), sheets.grade);
+    fs.writeFileSync(path.join(OUT, 'grade-sheet-rest.jsonl'), sheets.rest);
+    // the manifest the re-check's grades land in (`--scores ... --recheck` makes it live): this render's pages, every page above
+    // with its old score cleared, so a page the critic skips reads "never graded" and cannot ride on it (ws-review-plan --verdict)
+    const toGrade = new Set(all.map((p) => p.id));
+    const standing = new Map(s.standing.map((p) => [p.id, p]));
+    const next = { ...m, args: process.argv.slice(2).join(' '), ruleSet: rs.version, ruleSetFiles: rs.files, round, recheck: true, missing, written: new Date().toISOString().slice(0, 10), renders: relRepo(OUT), pages: records.map((p) => (toGrade.has(p.id) ? p : { ...p, scores: standing.get(p.id).scores, scoreSource: standing.get(p.id).scoreSource })) };
+    fs.writeFileSync(nextManifestPath(), JSON.stringify(next, null, 1) + '\n');
+    console.log(`ws-grade-render recheck: ${records.length} pages, grade ${all.length} (${s.failed.length} failed last round, ${moved.length} changed / new / stale / ungraded, ${sample.length} of ${s.standing.length} standing sampled)`);
+    console.log(`  brief: ${relRepo(path.join(OUT, 'recheck-brief.md'))}, grade sheet: ${relRepo(path.join(OUT, 'grade-sheet.jsonl'))}`);
+    for (const x of lost.slice(0, 12)) console.log(`  MISSING ${x.id}: ${x.why}`);
+    if (nothingGraded) console.log('  NO SCORES: import the last round first (--golden-name <name> --scores grades.jsonl --run <run> --round <n>), or this is a full review');
+    return (nothingGraded ? 1 : 0) + lost.length;
+}
 
 function goldenDiff(records) {
     const m = readManifest();
@@ -1093,10 +1150,19 @@ td{padding:3px 0;word-break:break-word}`;
     // --scores alone: import a critic's grades into the golden manifest, no browser
     if (SCORES && !GOLDEN) {
         if (!GOLDEN_DIR) throw new Error('--scores needs --template, --envelope or --golden-name (which manifest)');
+        const open = fs.existsSync(nextManifestPath());
+        // D2: grades of a re-check land on the re-check's own render, never on the round before it
+        if (open && !has('recheck')) throw new Error(`a re-check of ${GOLDEN_NAME} is open (${relRepo(nextManifestPath())}): import its grades with --recheck`);
+        if (has('recheck')) {
+            const live = readManifest();
+            if (open) fs.renameSync(nextManifestPath(), manifestPath());   // the first import makes its render live; a second critic's file adds to it
+            else if (!live || !live.recheck || Number(live.round) !== Number(arg('round', live.round))) throw new Error(`--scores --recheck: no re-check of ${GOLDEN_NAME} is open: run --golden diff --recheck first`);
+        }
         const bad = goldenImportScores();
-        console.log(bad && !REPORT_ONLY ? `ws-grade-render: FAIL - ${bad} grade record(s) matched no page` : 'ws-grade-render: OK');
+        console.log(bad && !REPORT_ONLY ? `ws-grade-render: FAIL - ${bad} grade record(s) not taken (listed above)` : 'ws-grade-render: OK');
         process.exit(bad && !REPORT_ONLY ? 1 : 0);
     }
+    if (has('recheck') && RESUME) throw new Error('--recheck renders every page again: --resume would compare the pictures from before the fix');
     if (GOLDEN && !GOLDEN_NAME) throw new Error('--golden needs --template, --envelope or --golden-name');
     if (GOLDEN === 'diff' && !readManifest()) throw new Error(`no golden manifest at ${relRepo(manifestPath())}: run --golden write first`);
     fs.mkdirSync(OUT, { recursive: true });
@@ -1148,9 +1214,11 @@ td{padding:3px 0;word-break:break-word}`;
     // A unit is one rendered directory: a skill with every --roles x --size (the usual case), or one
     // entry of the envelope's all-pairs sample (one role, one size, one option set).
     let units;
-    let sampleFrom = null;
+    let sampleFrom = null, sampleMode = null, sampleAsked = null;
     if (ENVELOPE || SAMPLE_FILE) {
-        const { units: entries, from } = loadEnvelopeSample();
+        const { units: entries, from, mode, asked: askedAll } = loadEnvelopeSample();
+        sampleMode = mode || null;
+        sampleAsked = askedAll || null;
         await resolveAllOf(page, entries);
         sampleFrom = from;
         const hasScreenRows = entries.some((e) => e.hosts);
@@ -1163,7 +1231,7 @@ td{padding:3px 0;word-break:break-word}`;
             // ws-envelope's own screen rows name their hosts; the older list renders the hosts once a skill
             const screens = e.hosts ? true : !hasScreenRows && !screened.has(sk);
             if (!e.hosts) screened.add(sk);
-            return { skill: s, roles: e.role ? [e.role] : [], sizes: [e.size], opts: e.opts, req: e.req, hosts: e.hosts, screens, seed: e.seed ?? null, width: e.width || null, dirName: `${slug(s)}__e${e.index}${ok ? '-o' + ok : ''}` };
+            return { skill: s, roles: e.role ? [e.role] : [], sizes: [e.size], opts: e.opts, req: e.req, hosts: e.hosts, screens, seed: e.seed ?? null, width: e.width || null, required: !!e.required, dirName: `${slug(s)}__e${e.index}${ok ? '-o' + ok : ''}` };
         });
     } else {
         units = skills.map((s) => ({ skill: s, roles: ROLES, sizes: ROLE_SIZES, opts: null, screens: true, dirName: slug(s) }));
@@ -1173,6 +1241,7 @@ td{padding:3px 0;word-break:break-word}`;
 
     const manifest = [];
     const records = [];
+    const missing = [];   // what a unit was asked for and did not render (G.missingOf)
     const t0 = Date.now();
     // owner 2026-11-13 (CLAUDE.md "Fastest-implementation plan" 7): no phone width. The practice card at 1280, 1366 x 768 (the
     // Chromebook fit host, always on now; --chromebook is kept as a no-op), 820 and 1024 (tablets). --widths overrides
@@ -1180,12 +1249,19 @@ td{padding:3px 0;word-break:break-word}`;
     const HOSTS = SW.widthsArg(process.argv).map((w) => (w === 1366 ? [1366, 768, true] : [w, SW.heightOf(w)]));
     const HOSTS_ALL = [...SW.SCREEN_WIDTHS, 390].map((w) => (w === 1366 ? [1366, 768, true] : [w, SW.heightOf(w)]));
     void CHROMEBOOK;
+    /** What one unit was asked for: its roles and sizes, and its screen hosts as meta.screen keys. The same on --resume. */
+    const askedOfUnit = (unit) => {
+        const wk = (w) => { const h = HOSTS_ALL.find(([x]) => x === w); return h && h[2] ? `${w}x${h[1]}` : `${w}`; };
+        const hostKey = { 'practice-card': (w) => `card-${wk(w)}`, 'online-worksheet': (w) => `worksheet-${w}`, quiz: (w) => `quiz-${w}` };
+        const screens = NO_SCREEN || unit.skill.set || !unit.screens ? [] : unit.hosts ? unit.hosts.map((h) => (hostKey[h] || ((w) => `${h}-${w}`))(unit.width || 1280)) : [...HOSTS.map(([w]) => hostKey['practice-card'](w)), 'worksheet-1280', 'quiz-1280'];
+        return { roles: NO_PRINT ? [] : unit.roles, sizes: unit.sizes, screens, required: unit.required };
+    };
     for (const [i, unit] of units.entries()) {
         const s = unit.skill;
         const dir = path.join(OUT, unit.dirName);
         if (RESUME && fs.existsSync(path.join(dir, 'meta.json'))) {
             const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
-            manifest.push(meta); records.push(...pageRecords(meta, unit, dir));
+            manifest.push(meta); records.push(...pageRecords(meta, unit, dir)); missing.push(...G.missingOf(meta, askedOfUnit(unit), optsKeyOf(unit.opts)));
             continue;
         }
         fs.mkdirSync(dir, { recursive: true });
@@ -1230,6 +1306,7 @@ td{padding:3px 0;word-break:break-word}`;
         fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2));
         manifest.push(meta);
         records.push(...pageRecords(meta, unit, dir));
+        missing.push(...G.missingOf(meta, askedOfUnit(unit), optsKeyOf(unit.opts)));
         const el = ((Date.now() - t0) / 1000).toFixed(0);
         const roleLine = meta.roles ? Object.entries(meta.roles).map(([r, v]) => v.error ? `${r} ERR` : v.unsupported ? `${r} n/a` : `${r} ${v.pages.length}p+${v.keyPages.length}k ${v.fits && v.fits.cols}x${v.fits && v.fits.rows}${(v.check.problems.length + v.keyCheck.problems.length) ? ' OVERFLOW' : ''}`).join('  ') : '';
         const printLine = meta.print ? `print ${meta.print.pages ? meta.print.pages.length + 'p' : 'ERR'}` : '';
@@ -1243,10 +1320,10 @@ td{padding:3px 0;word-break:break-word}`;
     const errs = manifest.flatMap((m) => [...Object.entries(m.roles || {}).filter(([, v]) => v && v.error).map(([k, v]) => `${m.skill} ${k}: ${String(v.error).split('\n')[0]}`),
         ...Object.entries(m.screen || {}).filter(([, v]) => v && v.error).map(([k, v]) => `${m.skill} ${k}: ${v.error}`)]);
     if (GOLDEN === 'write') {
-        goldenWrite(records, { args: process.argv.slice(2).join(' '), skills: [...new Set(units.map((u) => `${u.skill.categoryId}:${u.skill.skillId}`))] });
+        goldenWrite(records, { missing, asked: sampleAsked, review: sampleMode, args: process.argv.slice(2).join(' '), skills: [...new Set(units.map((u) => `${u.skill.categoryId}:${u.skill.skillId}`))] });
         if (SCORES) goldenImportScores();
     } else if (GOLDEN === 'diff') {
-        fail += goldenDiff(records);
+        fail += has('recheck') ? recheckDiff(records, missing) : goldenDiff(records);
     }
     console.log(`ws-grade-render: done, ${manifest.length} units, ${records.length} pages, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     for (const e of errs.slice(0, 12)) console.log('  ERROR ' + e);

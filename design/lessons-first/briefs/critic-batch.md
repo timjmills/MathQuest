@@ -1,7 +1,7 @@
 # Critic brief template — BATCH critic: 3–6 skills on ONE already-passed template
 
 Owner rule (2026-11-13, CLAUDE.md "Fastest-implementation plan" item 3): batch critics, 3–6 same-template skills per
-critic run. Each skill in the batch is on the copy-light route (item 2), so this brief is `critic-copy-light.md` run once
+critic run, every time look-alikes are ready together (owner, 2026-12-31; `ws-review-plan` forms the groups). Each skill in the batch is on the copy-light route (item 2), so this brief is `critic-copy-light.md` run once
 for several skills: read that brief whole; this one only adds what changes. RUBRIC.md "How a page counts as graded" →
 "Batch route" is the rule. **A batch never holds a template's FIRST skill** (that one gets the full critic).
 
@@ -25,6 +25,11 @@ Template: `<template>`. Anchor(s): `<anchor cat:skill>` (`js/modules/redesign-pa
    exactly those pages: `node tests/scripts/ws-grade-render.cjs --sample <logs>/copy-light-batch-sample.json --out <dir>`
    renders each with its own role, size, seed, host, width and opts.
 
+## Step 1 — same drawing?
+
+`critic-copy-light.md` "Step 1", for every skill, before you grade any. A skill whose drawing differs from the anchor's leaves the
+batch for a full critic; the others go on.
+
 ## What you grade
 
 The same as `critic-copy-light.md`: each skill's OWN content only (answers, ladder / one new thing, words and instruction
@@ -34,8 +39,7 @@ the bar is unchanged: **8 or more on all four criteria on every sampled page of 
 
 > **Legibility is scored.** Anything you notice that is small, hard to read, cramped, faint or thin (dots, digits, labels,
 > strokes, a tall narrow drawing in a wide cell) is a numbered defect with its criterion and hard cap, never an "unscored note".
-> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC "How a page counts as
-> graded".)
+> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC section 4.1.)
 
 ## Verdicts are per skill
 
