@@ -498,5 +498,5 @@ function chainFootprint(p, ctx) {
     const hMm = lines * em * 1.15 + (lines - 1) * 0.3 * em + (p.form === 'both' ? 0.3 * em : 0) + 4;
     // (the chain stands at the TOP of its cell: centred in a stretched cell, the white above it read as drawn height - ws-empty-band
     // EB-FOOT 12-17 % on Independent / More practice; lf-algebra rebuild 2026-11-20)
-    return { wMm: Math.ceil(wMm), hMm: Math.ceil(hMm), factLike: false, measure: true, hardCap: true, maxCols: beside ? 1 : 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
+    return { wMm: Math.ceil(wMm), hMm: Math.ceil(hMm), factLike: false, measure: true, hardCap: true, maxCols: beside ? 1 : 2, ownPage: !!beside, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
 }

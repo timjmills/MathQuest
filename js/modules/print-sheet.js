@@ -3718,7 +3718,7 @@ async function buildSheetDeal(req = {}) {
         const gen1 = sec.divFade ? gen0.map((g, _i, all) => factFade(g, sec, fadeFactEm(all))) : gen0.map((g) => (sec.divUnder ? factUnder(g, { plain: true }) : KEEPOUT_ROLES.has(n.role) ? factKeepout(g) : g));
         const gen2 = divUnderTabSection(sec, n.size) ? gen1.map(factUnderTab) : gen1;
         // (an example above the problems: the two ways of mult_three_two_ways side by side, one problem a row - equation.js `beside`)
-        const besideOk = anchorMode === 'sections' && !(Number(sec.columns) >= 2);
+        const besideOk = anchorMode === 'sections';
         const gen = besideOk ? gen2.map((g) => { const cl = g && g.q && g.q.cell; return cl && cl.payload && cl.payload.chain && cl.payload.form === 'both'
             ? Object.assign({}, g, { q: Object.assign({}, g.q, { cell: Object.assign({}, cl, { payload: Object.assign({}, cl.payload, { beside: true }) }) }) }) : g; }) : gen2;
         const mix = { key: sectionIdx, count: n.sections.length, sheet: n.mix, alt: sec.supportAlt, stage: sec.fadeStage };
