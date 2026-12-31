@@ -17138,6 +17138,186 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "sizes-c-key-carries",
+   "check": "ws-guided-echo KEY-CARRIES: a key fills the carry boxes of every column multiplication by one digit that regroups",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F1 (AK-2: every key left the carry strip empty)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "stack.js wrote carries for + and - only"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "stack.js writes them for × too (keys and worked Models)"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column --seeds 1 --sizes M --only KEY-CARRIES --screen-seeds 0 --score-roles independent,guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-model-digits",
+   "check": "ws-guided-echo MODEL-DIGITS: a long multiplication's worked example has a tens digit and a ones digit of 2-9 and regroups in its tens row",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F6 / F7 (982 × 16 and 47 × 90 were the examples)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "the first item dealt was the example"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "the generator marks such items noModel; chart, Opener, Guided and Model pick the next"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_3by2_standard,multiplication:mult_2by2_standard --seeds 1 --sizes M --only MODEL-DIGITS --screen-seeds 0 --score-roles lesson,opener,guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-try-traced",
+   "check": "ws-guided-echo TRY-TRACED: the first tries of a long multiplication or a 4-digit by 1-digit column start in grey",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F8 (PT-OPN-6, card §7a: the tries were blank)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "no partial state for the long-multiplication grid; the Opener drew blank tries"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "guidedPartial / openerTrace draw the first row or digit in grey"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_3by2_standard,multiplication:mult_4by1_column --seeds 1 --sizes M --only TRY-TRACED --screen-seeds 0 --score-roles lesson,opener,guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-step-ink",
+   "check": "ws-guided-echo STEP-INK: the chart's \"write the 0\" state draws only the 0 grey",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F6 (P-LC-9: the finished ones row was still grey)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "the ones row stayed the newest mark"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "the earlier row turns black when the 0 is newest"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_3by2_standard --seeds 1 --sizes M --only STEP-INK --screen-seeds 0 --score-roles lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-vocab-ring",
+   "check": "ws-guided-echo VOCAB-RING: a vocabulary picture that is a whole number sentence rings the one part it names",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F9 (\"135 × 4 = 540\" matched product and placeholder 0)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "bare number sentences"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "one drawing with a different part ringed for each word"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_3by2_standard --seeds 1 --sizes M --only VOCAB-RING --screen-seeds 0 --score-roles lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-title-whole",
+   "check": "ws-guided-echo TITLE-WHOLE: no Review title stops at \"N-digit\"",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F2 (\"Review: multiplying 3-digit\")",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "reviewTitle cut the topic at \"by\""
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "the bracketed note goes first and a cut never ends at \"-digit\""
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_3by2_standard --seeds 1 --sizes M --only TITLE-WHOLE --screen-seeds 0 --score-roles review",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-guided-one-sheet",
+   "check": "ws-guided-echo GUIDED-ONE-SHEET: a long-multiplication Guided of six grids or fewer stands on one sheet",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F5 (L: 5 tries on two pages, 36 % and 50 % empty)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "the second row missed the reserve by a few mm"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "the page is measured as drawn, the last step text is shorter"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_3by2_standard --seeds 1 --sizes L --only GUIDED-ONE-SHEET --screen-seeds 0 --score-roles guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-eb-longmult",
+   "check": "ws-empty-band EB-BAND / EB-SIDE (existing) on the test, Review and lesson Practice of long multiplication",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F3 / F4 (31-34 % under and beside the grids)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "two to a row, or rows stretched past the grid"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "three to a row; the grid's rows keep their height"
+   },
+   "command": "node tests/scripts/ws-empty-band.cjs --skill multiplication:mult_3by2_standard --sizes M,L --hosts none --roles test,review",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-c-screen-work",
+   "check": "ws-screen-slots SCREEN-WORK (runs with --screen-digit / --screen-clip): the focus starts in the ones box of the first partial row and Tab follows the written order; the line above the cell is an instruction; a carry strip is one strip",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 F10 / F11 / F13 (SP-20, SL-12)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "first focus on the leftmost answer box, work boxes outside the tab order, \"642 × 63 = ?\" repeated, carry boxes 5 px apart"
+   },
+   "pass": {
+    "commit": "37e47a3bc",
+    "state": "boxes listed in written order, the instruction line, the carry box fills its track"
+   },
+   "command": "node tests/scripts/ws-screen-slots.cjs --skills multiplication:mult_3by2_standard,multiplication:mult_4by1_column --screen-clip 2>&1 | grep -E '^ws-screen-slots: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
