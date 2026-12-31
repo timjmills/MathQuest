@@ -1060,3 +1060,9 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 - 404 of 843 White Rose lessons printed an EMPTY "Steps:" panel beside Guided Practice. A lesson with no worked steps now draws no Steps band; the Guided cells take the page's width (often one more guided problem fits). Row growth counts from the drawn height (EB-STRETCH).
 - Gates: STEPS-PANEL-EMPTY 0 of 843; lesson baseline 2700 identical (no re-pin); both backtest rows PASS; deploy session 1 compared with master, no new red. In this container cdn.jsdelivr.net is blocked, so every gate that counts console errors is red here on master too. Sessions 2, 3, 5 and 6 (screen sweeps, matrix, option shots) not run: the change is one print lesson composer.
 - Found red on master, not from this deploy: ws-node-lint 72, ws-text-vs-gen 9, ws-codec-registry 2, ws-providers-unit 1, ws-plain-words / ws-lessons-first-queue stale, ws-no-size-s --browser 1, ws-content-audit, ws-print-lint --baseline 29 skills.
+
+## 2026-12-31 — Deploy lf-wrmsend (What to send + Add to a set on lesson pages)
+- The lesson page asks "What to send": this lesson, its skills, or both; Print, Share, Add to tray and Add to a set each say what goes. A set can hold a lesson, and it stays with the set wherever the set is opened, printed, sent or quizzed. The tray says what is from this lesson and what is from earlier.
+- Independent critic: r1 5/4/6/8, r2 8/6/8/8, r3 8/6/8/8, r4 8/7/8/8, r5 PASS 8/8/8/8 (design/wrm-send/).
+- Bug fixed on the way (older, live before): after opening another set from Home, Save in the tray wrote its skills over the set held before.
+- Left: R3 (a set holding only a lesson with no skills; no real lesson can reach it). Known on master, not from this deploy: the "..." menu of a left-hand card in My sets opens under the side menu.

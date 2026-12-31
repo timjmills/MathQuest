@@ -23,9 +23,10 @@ import { state } from './state.js';
 import { DOMAINS } from './data.js';
 import {
     icon, esc, toast, copyText, skillCatalogue, findSkill, levelText, currentSet, addToCurrentSet,
-    removeFromCurrentSet, loadSetIntoQueue, snapshotCurrentSet, savedSets, writeSets, optionsSummary,
+    removeFromCurrentSet, loadSetIntoQueue, snapshotCurrentSet, savedSets, setLessonEntries, currentLessons, writeSets, optionsSummary,
     optionsReadOnlyHTML, readStore, writeStore, pupilCode,
 } from './teacher-ui.js';
+import { trayOpenSheet, setTrayFrom } from './teacher-tray.js';
 import {
     skillView, setSkillView, viewToggleHTML, lazyThumbs, tvpAttrs, infoButtonHTML, installPreview, modeAttrs,
 } from './teacher-preview.js';
@@ -81,12 +82,14 @@ export function renderSetsScreen(el) {
 }
 
 /** Open a saved set on this screen (used by Home and Run practice). */
-export function openSavedSet(id) {
+function openSavedSet(id, practice = null) {
     const set = savedSets().find((s) => s.id === id);
     if (!set) return false;
-    loadSetIntoQueue(set);
+    // practice: a set that holds only a lesson opens on that lesson's own practice skills (lf-wrmsend)
+    loadSetIntoQueue({ ...(practice || set), entries: setLessonEntries(set) });
     ui.name = set.name || '';
     ui.setId = set.id;
+    setTrayFrom(set.id);
     if (set.type === 'qs' || set.type === 'direct') ui.type = set.type;
     if (set.settings) Object.assign(ui.send, set.settings);
     ui.lock = !!set.lock;
@@ -94,9 +97,19 @@ export function openSavedSet(id) {
     return true;
 }
 
+/** Open a saved set in the set builder; a set that holds only a lesson opens on the lesson's own practice (lf-wrmsend).
+ *  The ONE way in: Home, Run practice and this screen's own menu. */
+export async function openSetWithLesson(id) {
+    const set = savedSets().find((s) => s.id === id);
+    if (!set || set.skills.length || !setLessonEntries(set).length) return openSavedSet(id);
+    let full = null;
+    try { full = await (await import('./teacher-wrm.js')).withLessonPractice(set, 'edit'); } catch (e) { console.warn('[teacher-sets] set lesson', e); }
+    return openSavedSet(id, full);
+}
 export function currentSetName() { return ui.name; }
 export function startNewSet() {
     ui.name = ''; ui.setId = null; ui.result = null;
+    setTrayFrom(null);
     window.UnifiedSkills?.clear?.();
 }
 
@@ -189,7 +202,14 @@ function wire() {
             renderBrowser();
             return;
         }
-        if (d.go) { e.preventDefault(); window.tvGo?.(d.go); return; }
+        if (d.go) {
+            e.preventDefault();
+            // a set that holds a lesson prints and quizzes from the tray's sheets: they know the lesson (this screen's set IS the tray)
+            const kind = { print: 'print', quizzes: 'quiz' }[d.go];
+            if (kind && currentSet().length && currentLessons().length) { window.tvGo?.('skills'); trayOpenSheet(kind); return; }
+            window.tvGo?.(d.go);
+            return;
+        }
         if (d.toggle) { ui.open[d.toggle] = !ui.open[d.toggle]; renderBrowser(); return; }
         if (d.add) {
             const [cat, sk] = d.add.split('|');
@@ -221,6 +241,7 @@ function wire() {
             case 'remove': {
                 const [cat, sk] = d.key.split('|');
                 removeFromCurrentSet(cat, sk);
+                if (!currentSet().length) window.UnifiedSkills.clear();   // an empty set holds no lesson either (as the tray)
                 ui.result = null;
                 renderBrowser(); renderSet(); renderSend();
                 break;
@@ -241,8 +262,7 @@ function wire() {
             case 'lock': ui.lock = !ui.lock; ui.result = null; renderSend(); break;
             case 'create': {
                 const fromBar = !!b.closest('#tvSetsBar');
-                createLink();
-                if (fromBar && ui.result) scrollToSend();
+                createLink().then(() => { if (fromBar && ui.result) scrollToSend(); });
                 break;
             }
             case 'goto-send': scrollToSend(); break;
@@ -252,11 +272,12 @@ function wire() {
             case 'save': saveSet(); break;
             case 'open-menu': toggleMenu(b); break;
             case 'load-set': {
-                if (openSavedSet(d.id)) {
+                openSetWithLesson(d.id).then((ok) => {
+                    if (!ok) return;
                     closeMenu();
                     renderSetsScreen(root);
                     toast('Set opened');
-                }
+                });
                 break;
             }
             case 'delete-set': {
@@ -442,11 +463,14 @@ function renderSet() {
     if (!box) return;
     const set = currentSet();
     root.querySelector('#tvSetCount').textContent = `${set.length} skill${set.length === 1 ? '' : 's'}`;
+    // the lessons the open set holds (lf-wrmsend): they are not skills, so they are named here and stay when it is saved
+    const holds = currentLessons();
+    const holdsHTML = holds.length ? `<p class="tv-cap" data-set-holds="${holds.length}" style="margin:4px 4px 10px;">Also in this set: ${holds.map((x) => esc(x.name)).join(', ')}. Save set keeps ${holds.length === 1 ? 'it' : 'them'}, and a link carries ${holds.length === 1 ? 'its' : 'their'} practice skills too.</p>` : '';
     if (!set.length) {
-        box.innerHTML = '<p class="tv-empty" style="margin:4px;">No skills yet. Add skills from the list on the left.</p>';
+        box.innerHTML = holdsHTML + '<p class="tv-empty" style="margin:4px;">No skills yet. Add skills from the list on the left.</p>';
         return;
     }
-    box.innerHTML = set.map((s) => {
+    box.innerHTML = holdsHTML + set.map((s) => {
         const k = `${s.categoryId}|${s.skillId}`;
         const hit = findSkill(s.categoryId, s.skillId);
         const label = hit ? hit.label : s.skillId;
@@ -638,9 +662,18 @@ export function makeShareLink(send, type = 'direct', lock = false) {
 /** The Send screen's own rules (mode, problems, timer ...), for the Share sheet's More options. */
 export const SHARE_FIELDS = () => SEND_FIELDS;
 
-function createLink() {
+async function createLink() {
     if (!currentSet().length) { toast('Add at least one skill first'); return; }
-    const r = makeShareLink(ui.send, ui.type, ui.lock);
+    const own = snapshotCurrentSet();
+    let full = null;
+    // the lessons the set holds: pupils get their practice, as from My sets > Send; the set itself keeps its own skills
+    if (currentLessons().length) {
+        try { full = await (await import('./teacher-wrm.js')).withLessonPractice({ skills: own, entries: currentLessons() }, 'share'); } catch (e) { console.warn('[teacher-sets] set lesson', e); }
+    }
+    // the practice is in the set only while the link is made (added, then taken out: the set's own items are not touched)
+    const extra = (full ? full.skills : []).filter((x) => addToCurrentSet(x.categoryId, x.skillId, { weight: x.weight, opts: x.opts }));
+    let r;
+    try { r = makeShareLink(ui.send, ui.type, ui.lock); } finally { extra.forEach((x) => removeFromCurrentSet(x.categoryId, x.skillId)); window.skillQueue = [...currentSet()]; }
     if (!r) { toast('Could not make a link for this set'); return; }
     ui.result = r;
     upsertSet(r);
@@ -658,10 +691,12 @@ function upsertSet(extra = {}) {
         list.unshift(rec);
         ui.setId = rec.id;
     }
-    const changed = JSON.stringify(rec.skills || []) !== JSON.stringify(skills);
+    const ents = currentLessons();
+    const changed = JSON.stringify([rec.skills || [], setLessonEntries(rec)]) !== JSON.stringify([skills, ents]);
     Object.assign(rec, {
         name, skills, type: ui.type, settings: { ...ui.send }, lock: ui.lock, lastUsed: now,
     });
+    if (ents.length) rec.entries = ents; else delete rec.entries;
     if (extra.link) { rec.link = extra.link; rec.code = extra.code; }
     else if (changed) { delete rec.link; delete rec.code; }
     // most recently used first

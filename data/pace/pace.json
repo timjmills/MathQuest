@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T03:20:40.548Z",
- "head": "3286be3bf",
+ "generated": "2026-12-31T05:01:31.436Z",
+ "head": "4431a2244",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -564,7 +564,7 @@
    },
    "todoChecks": 24,
    "liveRecorded": true,
-   "ledgerAdded": 154,
+   "ledgerAdded": 157,
    "added": {
     "skills": 6,
     "passed": 1,
@@ -972,7 +972,7 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "3286be3bf",
+   "rev": "4431a2244",
    "skills": 742,
    "retired": 10,
    "presets": 130,
@@ -980,8 +980,8 @@
    "corePassed": 29,
    "passed": 33,
    "gates": 178,
-   "backtests": 823,
-   "ledger": 674,
+   "backtests": 832,
+   "ledger": 683,
    "lessons": 57,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1061,12 +1061,12 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 1,
+   "ledgerAdded": 7,
    "added": {
     "skills": 0,
     "passed": 0,
     "gates": 0,
-    "backtests": 2,
+    "backtests": 11,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
@@ -2412,6 +2412,13 @@
   "2026-12-10": [],
   "2026-12-17": [],
   "2026-12-24": [
+   {
+    "date": "2026-12-31",
+    "title": "Deploy lf-wrmsend (What to send + Add to a set on lesson pages)",
+    "detail": "The lesson page asks \"What to send\": this lesson, its skills, or both; Print, Share, Add to tray and Add to a set each say what goes. A set can hold a lesson, and it stays with the set wherever the set is opened, printed, sent or quizzed. The tray says what is from this lesson and what is from earlier.",
+    "kind": "lesson",
+    "from": "STATUS.md"
+   },
    {
     "date": "2026-12-31",
     "title": "Deploy lf-engine nosteps (bug fix, no critic)",
