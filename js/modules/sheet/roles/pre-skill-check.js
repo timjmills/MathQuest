@@ -44,14 +44,17 @@ const PER_QUAD = 4;
 /** The characters a strip keeps between its instruction and a shared strip's scores (the gap, the blanks' width, a margin). */
 export const STRIP_SCORE_PAD = 8;
 
-export function sources(skills, { earlier }) {
+export function sources(skills, { earlier, preSkillsOf }) {
     let list;
     if (skills.length >= 2) list = skills.slice(0, 4);
     else {
-        // (a provider may name the skills to check - `preSkills`, nearest first; lf-vocab r9 - else the earlier skills)
+        // (a provider may name the skills to check - `preSkills`, nearest first; lf-vocab r9 - else the skill's lesson
+        // names them - `preSkillsOf`, lessons/library.js lessonPreSkills: critic sizes F9, a size preset checks the size below - else
+        // the earlier skills)
         const sk = skills[0] || {};
         let own = null;
         try { const pv = getProvider(sk.categoryId || '', sk.skillId || ''); own = typeof pv.preSkills === 'function' ? pv.preSkills(sk) : null; } catch (e) { own = null; }
+        if (!(Array.isArray(own) && own.length) && typeof preSkillsOf === 'function') own = preSkillsOf(sk);
         const prev = Array.isArray(own) && own.length ? own.slice(0, 4) : earlier(skills[0], 4);
         list = prev.length ? prev.slice().reverse() : [skills[0]];
     }

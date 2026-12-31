@@ -340,9 +340,9 @@ export const ROUTINES = Object.freeze({
             { id: 'add-rows', text: 'Add the two rows to find the product.' },
         ],
         vocab: [
-            { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'text', text: '76 × 9 = 684' } },
-            { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'text', text: '76 × 30 = 2,280' } },
-            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '684 + 2,280 = 2,964' } },
+            { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'text', fit: 16, text: '76 × 9 = 684' } },
+            { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'text', fit: 16, text: '76 × 30 = 2,280' } },
+            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '76 × 39 = 2,964' } },
         ],
         // (longMultSteps' four worked steps: the ones row, the placeholder 0, the tens row, the sum)
         steps: [
@@ -358,6 +358,12 @@ export const ROUTINES = Object.freeze({
             why: 'The step pupils drop is the placeholder 0 of the tens row (the second row then is ten times too small): it is a step of its own, and the four step names said in order ("Ones row. Write the 0. Tens row. Add the rows.") are the rule, so a chant would repeat them - and its band would push the 4-panel chart off its page.',
         },
         example: { match: 'Multiply by the ones' },
+        // (PRACTICE-FILL: 2 x 3 of the long-multiplication grid ran to a second page of two; the same six lie 3 x 2 on one page at M,
+        // and four fill it at L)
+        practiceShapes: [[6, 2], [6, 3], [4, 2]],
+        growAll: true,
+        // (the times-ten facts beside a tall column problem stand in as many rows as its height holds, warm-up.js)
+        warmFill: true,
         // (the long-multiplication grid - top number, two rows, the sum, their carry boxes - is ~20 mm too tall for two panel rows
         // on one page at zoom 1 (118.5 mm a panel row, 195 mm free at M): it ran over the Say band. chart.js chartPage may draw
         // it down to LR-15's floor, 0.8)
@@ -377,9 +383,9 @@ export const ROUTINES = Object.freeze({
             { id: 'add', text: 'Add the parts: that is the product.' },
         ],
         vocab: [
-            { word: 'part', meaning: 'one place of the number', picture: { kind: 'text', text: '1,000 + 500' } },
-            { word: 'area model', meaning: 'a rectangle split into parts', picture: { kind: 'text', text: '5 × 500 = 2,500' } },
-            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '4 × 3 = 12' } },
+            { word: 'part', meaning: 'one place of the number', picture: { kind: 'text', fit: 16, text: '1,000 + 500' } },
+            { word: 'area model', meaning: 'a rectangle split into parts', picture: { kind: 'text', fit: 16, text: '5 × 500 = 2,500' } },
+            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '4 × 3 = 12' } },
         ],
         steps: [
             { icon: 'look', text: 'Split the number by place.' },
@@ -400,6 +406,13 @@ export const ROUTINES = Object.freeze({
         // (lf-ops sizes N-round, critic r2 N5: each panel a row - the drawing beside its step - so two panels and the Say / Rule bands
         // share a page and the chart takes 2 pages, not 3 or 4 with one panel on each, chart.js chartRowFit)
         chartRowFit: true,
+        // (GUIDED-EDGE: the area model is as wide as the cell beside the 62 mm Steps zone - its row label and last box touched the frame
+        // at M, 9.7-13.6 mm past it at L; the zone narrows, or the steps go over the cell, we-do.js guidedFitOf)
+        guidedFit: true,
+        // (LESSON-FILL: at L the second Mixed partner stood alone on a second page, two thirds of it blank)
+        mixedOnePage: true,
+        // (LESSON-FILL: the sheet's first page, whose Guided band starts the next one, shares its spare height with its bands)
+        growAll: true,
         example: { match: '^Split' },
     },
     'mult-area-2digit': {
@@ -411,9 +424,9 @@ export const ROUTINES = Object.freeze({
             { id: 'add', text: 'Add all the parts: that is the product.' },
         ],
         vocab: [
-            { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'text', text: '70 × 30 = 2,100' } },
+            { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'text', fit: 16, text: '70 × 30 = 2,100' } },
             { word: 'row', meaning: 'a line of boxes going across', picture: { kind: 'array', rows: 1, cols: 4, mark: 'row' } },
-            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '4 × 3 = 12' } },
+            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '4 × 3 = 12' } },
         ],
         steps: [
             { icon: 'look', text: 'Split both numbers by place.' },
@@ -422,6 +435,11 @@ export const ROUTINES = Object.freeze({
             { icon: 'check', text: 'Add all the parts.' },
         ],
         chant: 'Split, multiply each box, add!',
+        // (PRACTICE-FILL: the 2 x 2 model printed 4 + 2 with no step strip; four fill one page with it. Where four do not lie 2 x 2 -
+        // the 3 x 2 model, every L page - the last shape prints whole pages of two in one column: at two columns L paired the narrower
+        // models and left 1 + 2 + 2 + 1)
+        practiceShapes: [[6, 2], [4, 2], [6, 1]],
+        warmFill: true,
         format: {
             kind: 'numbered steps with icons + a chant',
             why: 'One step per row, so every box is filled (the left-out-part error); the chant names the three moves.',
@@ -432,6 +450,13 @@ export const ROUTINES = Object.freeze({
         // (lf-ops sizes N-round, critic r2 N5: each panel a row - the drawing beside its step - so two panels and the Say / Rule bands
         // share a page and the chart takes 2 pages, not 3 or 4 with one panel on each, chart.js chartRowFit)
         chartRowFit: true,
+        // (GUIDED-EDGE: the area model is as wide as the cell beside the 62 mm Steps zone - its row label and last box touched the frame
+        // at M, 9.7-13.6 mm past it at L; the zone narrows, or the steps go over the cell, we-do.js guidedFitOf)
+        guidedFit: true,
+        // (LESSON-FILL: at L the second Mixed partner stood alone on a second page, two thirds of it blank)
+        mixedOnePage: true,
+        // (LESSON-FILL: the sheet's first page, whose Guided band starts the next one, shares its spare height with its bands)
+        growAll: true,
         example: { match: '^Split' },
     },
 });
@@ -511,6 +536,11 @@ export const LESSONS = Object.freeze({
             { key: 'multiplication:mult_3by1_column', why: 'The same column steps with three digits.' },
             { key: 'multiplication:mult_facts', why: 'Each place is a times fact: 6 × 4.' },
         ],
+        preSkills: [
+            { key: 'multiplication:mult_3by1_column', why: 'The size below: one digit fewer on top.' },
+            { key: 'multiplication:mult_2by1_column', why: 'The same column steps with two digits.' },
+            { key: 'multiplication:mult_facts', why: 'Each place is a times fact.' },
+        ],
         mixWith: [{ key: 'multiplication:mult_3by1_column' }, { key: 'addition:add_10k_regroup' }],
         note: 'WRM Y5.B5.S1 "Multiply up to a 4-digit number by a 1-digit number": the column method; its area model is skill:multiplication:area_model_4by1.',
     },
@@ -521,6 +551,11 @@ export const LESSONS = Object.freeze({
         warmup: [
             { key: 'multiplication:area_model_3by1', why: 'The same area model with three parts.' },
             { key: 'multiplication:mult_by_hundred', why: 'A part is a fact times 10, 100 or 1,000: 5 × 500.' },
+        ],
+        preSkills: [
+            { key: 'multiplication:area_model_3by1', why: 'The size below: the same model with three parts.' },
+            { key: 'multiplication:area_model_2by1', why: 'The same model with two parts.' },
+            { key: 'multiplication:mult_by_hundred', why: 'A part is a fact times 100.' },
         ],
         mixWith: [{ key: 'multiplication:area_model_3by1' }, { key: 'addition:add_10k_regroup' }],
         steps: ['Y5.B5.S1'],
@@ -535,6 +570,11 @@ export const LESSONS = Object.freeze({
             { key: 'multiplication:area_model_2by1', why: 'The area model with one row: a 2-digit number times a 1-digit number.' },
             { key: 'multiplication:mult_multiples_of_ten', why: 'A part is a fact times tens: 6 × 40.' },
         ],
+        preSkills: [
+            { key: 'multiplication:area_model_2by1', why: 'The size below: the model with one row.' },
+            { key: 'multiplication:mult_multiples_of_ten', why: 'A part is a fact times tens.' },
+            { key: 'multiplication:mult_facts', why: 'The ones part is a times fact.' },
+        ],
         mixWith: [{ key: 'multiplication:area_model_2by1' }, { key: 'multiplication:mult_2by1_column' }],
         note: 'WRM Y5.B5.S2 "Multiply a 2-digit number by a 2-digit number (area model)".',
     },
@@ -545,7 +585,15 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the 1-digit column and the area model) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         warmup: [
             { key: 'multiplication:mult_2by1_column', why: 'Each row is a 2-digit number times a 1-digit number.' },
-            { key: 'multiplication:area_model_2by2', why: 'The area model shows the same two rows as parts.' },
+            // (LESSON-FILL: the 2 x 2 area model took the Warm-up to 105 mm and the Guided band off the page, a third of it blank; the
+            // model stays the Mixed page's partner)
+            { key: 'multiplication:mult_multiples_of_ten', why: 'The tens row is a digit times tens: 53 × 10.' },
+        ],
+        preSkills: [
+            { key: 'multiplication:mult_2by1_column', why: 'The size below: each row is a 2-digit number times one digit.' },
+            { key: 'multiplication:mult_multiples_of_ten', why: 'The tens row is a digit times tens.' },
+            { key: 'multiplication:area_model_2by1', why: 'The same row as two parts.' },
+            { key: 'multiplication:mult_facts', why: 'Each place is a times fact.' },
         ],
         mixWith: [{ key: 'multiplication:area_model_2by2' }, { key: 'multiplication:mult_2by1_column' }],
         note: 'WRM Y5.B5.S3 "Multiply a 2-digit number by a 2-digit number": the standard algorithm.',
@@ -557,14 +605,21 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the size below) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         teach: {
             vocab: [
-                { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'text', text: '135 × 4 = 540' } },
-                { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'text', text: '135 × 20 = 2,700' } },
-                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '540 + 2,700 = 3,240' } },
+                { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'text', fit: 16, text: '135 × 4 = 540' } },
+                { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'text', fit: 16, text: '135 × 20 = 2,700' } },
+                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '135 × 24 = 3,240' } },
             ],
         },
         warmup: [
             { key: 'multiplication:mult_2by2_standard', why: 'The same two rows with a 2-digit top number.' },
-            { key: 'multiplication:mult_3by1_column', why: 'Each row is a 3-digit number times a 1-digit number.' },
+            // (H13: a 3-digit x 1-digit column beside it left a third of its cell empty; it stays the Mixed page's partner)
+            { key: 'multiplication:mult_multiples_of_ten', why: 'The tens row is a digit times tens: 135 × 20.' },
+        ],
+        preSkills: [
+            { key: 'multiplication:mult_2by2_standard', why: 'The size below: the same two rows with a 2-digit top number.' },
+            { key: 'multiplication:mult_multiples_of_ten', why: 'The tens row is a digit times tens.' },
+            // (the 3-digit x 1-digit column shared a row with the 2 x 2 grid and left half its cell empty, H13; the Mixed page has it)
+            { key: 'multiplication:mult_facts', why: 'Each place is a times fact.' },
         ],
         mixWith: [{ key: 'multiplication:mult_2by2_standard' }, { key: 'multiplication:mult_3by1_column' }],
         note: 'WRM Y5.B5.S4 "Multiply a 3-digit number by a 2-digit number": the standard algorithm; its area model is skill:multiplication:area_model_3by2.',
@@ -575,14 +630,19 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the 2 x 2 area model and tens times hundreds) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         teach: {
             vocab: [
-                { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'text', text: '20 × 100 = 2,000' } },
+                { word: 'part', meaning: 'one box: a place times a place', picture: { kind: 'text', fit: 16, text: '20 × 100 = 2,000' } },
                 { word: 'row', meaning: 'a line of boxes going across', picture: { kind: 'array', rows: 1, cols: 3, mark: 'row' } },
-                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '4 × 3 = 12' } },
+                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '4 × 3 = 12' } },
             ],
         },
         warmup: [
             { key: 'multiplication:area_model_2by2', why: 'The same two rows with a 2-digit top number.' },
             { key: 'multiplication:mult_multiples_of_ten', why: 'A part is a fact times tens or hundreds: 20 × 100.' },
+        ],
+        preSkills: [
+            { key: 'multiplication:area_model_2by2', why: 'The size below: the same two rows with two parts each.' },
+            { key: 'multiplication:mult_multiples_of_ten', why: 'A part is a digit times tens.' },
+            { key: 'multiplication:mult_by_hundred', why: 'A part is a fact times 100.' },
         ],
         mixWith: [{ key: 'multiplication:area_model_2by2' }, { key: 'multiplication:mult_3by1_column' }],
         steps: ['Y5.B5.S4'],

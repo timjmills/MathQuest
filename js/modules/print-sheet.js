@@ -53,7 +53,7 @@ import { chartSizingOf } from './sheet/lesson-pages/chart.js';
 import { PREREQ_CHECK_TITLE } from './sheet/roles/pre-skill-check.js';
 import { normalizePartOpts, partOptsEmpty, lessonPartN, PRACTICE_GROW_CAP, practiceSplit } from './sheet/part-opts.js';
 import { lessonFor, optionLesson, skillRef } from './lessons/prereqs.js';
-import { lessonById, lessonData as libraryLessonData, practiceRef, defaultLessonForSkill, prereqCheckLive } from './lessons/library.js';
+import { lessonById, lessonData as libraryLessonData, practiceRef, defaultLessonForSkill, prereqCheckLive, lessonPreSkills } from './lessons/library.js';
 import { detailedLessonFor, validateDescription, fillPlaceholders } from './lessons/detailed/index.js';
 import { teacherBands, paginateTeacher, renderTeacherPage, measureShell, wordProblemPlan, exitSlipPlan, numberSensePlan, DETAILED_PUPIL_CSS, LIFT_MAX_CHARS, TEACHER_BODY_MM } from './sheet/roles/detailed-lesson.js';
 import { TEACHER_CSS, RCDWS_CSS, teacherParts, numberWords, pageRepeats, factOf, stackRegroups, stackCarryTop } from './sheet/index.js';
@@ -1779,6 +1779,11 @@ const LESSON_PM_CENTRE_CSS = `<style data-mq-lpmcentre>${LESSON_PM_SEL}:not(.bla
     // under the tab - at M / S they clear it sideways, and a 22 mm row has no room to drop them. Practice rows are tall:
     // their centred content clears the tab already.)
     + `.ws-page.ws-L[data-ws-sheet="lesson-mixed"] .ws-grid>.ws-cell:has(>.ws-tab)>.pv-cell{margin-top:calc(var(--ws-tab, 5mm) - 0.5mm)}</style>`;
+// (CL-4b, L-TOPSTART - lf-ops sizes 2026-12-31: a long multiplication is written DOWN from its two numbers, so its Practice cell starts
+// at the top of its box like every other page's; the working goes under it. Carried only by a page that draws one.)
+const LESSON_LONGMULT_TOP_CSS = `<style data-mq-lpmtop>${LESSON_PM_SEL}[data-ws-cell="long-multiplication"]:not(.blankrun){justify-content:flex-start !important}`
+    // (H13: 2.6 mm more over it, inside L-TOPSTART's 3 mm, so the working room under it is not a third of the cell)
+    + `${LESSON_PM_SEL}[data-ws-cell="long-multiplication"]:not(.blankrun)>:not(.ws-tab){margin-top:2.6mm}</style>`;
 const ROUND_PRACTICE_CSS = '<style data-mq-lpracround>.ws-page[data-ws-sheet="lesson-practice"] .ws-grid>.ws-cell:has(>.pv-round1){justify-content:center !important}</style>';
 
 /**
@@ -4594,7 +4599,7 @@ const SHOWS_WORK = new Set(['error-analysis', 'true-false', 'reason-it']);
 async function buildRoleSheet(n, metaOf) {
     const mod = ROLE_MODULES[n.role];
     const reqSkills = n.sections.flatMap((s) => s.skills);
-    const pools = (mod.sources(reqSkills, { earlier: earlierSkills, lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
+    const pools = (mod.sources(reqSkills, { earlier: earlierSkills, preSkillsOf: (sk) => lessonPreSkills(sk.categoryId, sk.skillId), lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
     if (!pools.length) throw new Error(`buildSheet: ${n.role} has no skill to print`);
     // (the skills a role sources for itself - a pre-skill check's earlier skills, a review's - take the role's option values
     // too: provider roleOpts, identify's place heads off on the unaided roles, lead ruling PEDAGOGY 4.1a 2026-11-13)
@@ -5520,11 +5525,15 @@ async function buildLesson(n, metaOf) {
         const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef) : earlierSkills(sk, 2));
         const withSkills = (packNums ? withSkills0.map((w) => Object.assign({}, w, { avoidKeys: packNums.slice(), tries: Math.max(200, Number(w.tries) || 0), lr6: true })) : withSkills0).map(avoid);
         // The mixed page (sheet/lesson-pages/mixed.js, the shared builder, §8c).
-        return buildSheetInner(mixedRequest({
-            common, lookAsked: n.lookAsked, lead: practiceSk, partners: withSkills, practiceTexts: avoidTexts, packNums,
+        const mixedOf = (partners) => buildSheetInner(mixedRequest({
+            common, lookAsked: n.lookAsked, lead: practiceSk, partners, practiceTexts: avoidTexts, packNums,
             mixedLattice: n.mixedLattice, mixedLeadDrop: n.mixedLeadDrop, seed,
             stripHtml, stripH, mixedStrip: n.mixedStrip, packTab: n.packTab, lessonFit: !n.lessonData,
         }));
+        // (`mixedOnePage`, lesson data - lf-ops sizes critic r3: a second partner that only starts a second page, most of it blank,
+        // gives way: the lesson skill and its nearest partner fill one page)
+        if (!(data && data.mixedOnePage && withSkills.length > 1)) return mixedOf(withSkills);
+        return mixedOf(withSkills).then((r) => (r.pageCount > 1 ? mixedOf(withSkills.slice(0, 1)).then((r1) => (r1.pageCount === 1 ? r1 : r)) : r));
     };
     if (built.includes('mixed')) {
         // (LR-5: the Mixed page never repeats a Prerequisite Check item - its partners are the same earlier skills; a lesson
@@ -5592,7 +5601,7 @@ async function buildLesson(n, metaOf) {
     const tagSheets = (html, first, rest) => {
         const out0 = tagSheets0(html, first, rest);
         // live-pm r2 (findings 1, 2, 4, 5): a library lesson's Practice / Mixed pages centre every cell kind (additive)
-        return !n.lessonData && (first === 'lesson-mixed' || first === 'lesson-practice') && /<main class="ws-body">/.test(out0) ? out0.replace(/<main class="ws-body">/g, `<main class="ws-body">${LESSON_PM_CENTRE_CSS}`) : out0;
+        return !n.lessonData && (first === 'lesson-mixed' || first === 'lesson-practice') && /<main class="ws-body">/.test(out0) ? out0.replace(/<main class="ws-body">/g, `<main class="ws-body">${LESSON_PM_CENTRE_CSS}${/data-ws-cell="long-multiplication"/.test(out0) ? LESSON_LONGMULT_TOP_CSS : ''}`) : out0;
     };
     const tagSheets0 = (html, first, rest) => {
         let k = 0;
