@@ -16618,6 +16618,66 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "lesson-player-s2-pupil-fill-all",
+   "check": "ws-lesson-player --pupil-fill-all: pupil I do / Warm-up / We do fill the stage at every width, digits at the board's size",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2, before critic r2",
+   "browser": true,
+   "fail": {
+    "commit": "aef51c137",
+    "state": "pupil mode at the card scale: up to 70 % of a tablet and 60 % of a computer screen empty"
+   },
+   "pass": {
+    "commit": "7de202b01",
+    "state": "pupil mode draws at the board's size"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --pupil-fill-all",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-hint-words",
+   "check": "ws-lesson-player --hint-words: the strip never offers a hint while the Hint button is off; several crossed boxes are told as boxes",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2, before critic r2",
+   "browser": true,
+   "fail": {
+    "commit": "aef51c137",
+    "state": "\"or ask for a hint\" and \"Hint gives more help\" at rung 1, where Hint is off"
+   },
+   "pass": {
+    "commit": "7de202b01",
+    "state": "the words follow the rung and the number of crosses"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --hint-words",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-slot-frame",
+   "check": "ws-lesson-player --slot-frame: an answer input never covers its box's rounded frame",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2, before critic r2",
+   "browser": true,
+   "fail": {
+    "commit": "aef51c137",
+    "state": "a square white input cut the four corners off the counting answer box"
+   },
+   "pass": {
+    "commit": "7de202b01",
+    "state": "the input is clear and takes the box's corners"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --slot-frame",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
