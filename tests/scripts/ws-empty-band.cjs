@@ -11,7 +11,7 @@
 //   node tests/scripts/ws-empty-band.cjs --skill a:b --json out.json --report-only
 //   node tests/scripts/ws-empty-band.cjs --html <page.html>                   # measure a saved page as is (fixtures, no pin)
 //   opt-in flags (each described below): --vocab-ink --page-fill --screen-parity --model-states --rule-skills a:b --margin N
-//                                         --grid-foot --columns N
+//                                         --grid-foot --lesson-fit --columns N
 //                                         --slot-ink off --only R1,R2 --baseline f --no-baseline --write-baseline f
 //
 // WHAT IS RENDERED (the plan): the roles the skill's SIGNED spec card offers (tests/lib/ws-card-plan.mjs, lf-ops: §7a
@@ -108,6 +108,10 @@
 //             With --columns N (a TEACHER-chosen, non-default column count; lead ruling 2026-11-13, WORKSHEET_DESIGN_STANDARD
 //             CL-2c) the rule judges one-page Independent / More practice / Test / Review renders by the tolerance instead: the
 //             white under the grid may be up to 25 % of the page body (one-line in-place items; compare 2 columns at S, 24 %).
+//   EB-LFIT   (opt-in --lesson-fit, --rule-skills; lf-ops sizes critic r3 items 1-4) every page of a lesson packet: PAGE-FILL, no page
+//             is 35 % or more empty under its last block; PRACTICE-WHOLE, every Practice page holds the same number of problems (six
+//             never print as 4 + 2); GUIDED-EDGE, the ink of a Guided problem stays 1.5 mm or more inside its cell's sides (a wide area
+//             model touched the frame beside the 62 mm Steps zone); VOCAB-LINE, a number-sentence picture keeps to one line.
 //   EB-PARITY (opt-in --screen-parity, --rule-skills) a kit-template skill's card / worksheet / quiz host draws no kit cell of its
 //             print template, or no answer place inside it, or an empty legacy box beside it (lf-placevalue critic nwf r1 N9).
 //   EB-VOCAB  (opt-in --vocab-ink) a lesson vocabulary picture drawn in under 70 % of its own box (see measureVocab), or a
@@ -130,7 +134,7 @@ const { ROOT, open } = require('../lib/ws-harness.cjs');
 // The opt-in flags, spelled out for ws-precritic's srcHas (it reads a flag from `'--flag'` or the first 80 lines; the master merge
 // of 2026-11-13 pushed EB-PARITY / EB-VOCAB's lines past line 80, so the lf-placevalue opt-in row silently ran without them)
 // ONE literal for both lanes' opt-in flags (lf-checks' header list + lf-placevalue's --grid-foot / --columns), merged 2026-11-13
-const OPT_IN_FLAGS = ['--vocab-ink', '--page-fill', '--screen-parity', '--model-states', '--rule-skills', '--margin', '--slot-ink', '--only', '--baseline', '--no-baseline', '--write-baseline', '--grid-foot', '--columns'];   // eslint-disable-line no-unused-vars
+const OPT_IN_FLAGS = ['--vocab-ink', '--page-fill', '--screen-parity', '--model-states', '--rule-skills', '--margin', '--slot-ink', '--only', '--baseline', '--no-baseline', '--write-baseline', '--grid-foot', '--lesson-fit', '--columns'];   // eslint-disable-line no-unused-vars
 
 const argv = process.argv.slice(2);
 // EB-GDPCAP: the Guided tries ceiling (PAGE_TYPES §12.1), and its verdict on one Guided render (null = within it)
@@ -270,6 +274,33 @@ const measurePageFill = (scope) => [...document.querySelectorAll(scope)].map((pg
     const rh = rows.map((r) => r.bottom - r.top).sort((a, b) => a - b);
     return { pct: Math.round(Math.max(0, br.bottom - last) / br.height * 100), whiteMm: Math.max(0, br.bottom - last) / MM, rowMm: rh.length ? rh[rh.length - 1] / MM : hs.length ? hs[Math.floor(hs.length / 2)] / MM : NaN, gapMm, rows: rows.length, items: tops.length, size };
 });
+// EB-LFIT (opt-in --lesson-fit): per page {practice: its problems on a Practice page, else null; guided: Guided problems read; edges; vocab}.
+const measureLessonFit = (scope) => [...document.querySelectorAll(scope)].map((pg) => {
+    const MM = 96 / 25.4; const EDGE_MM = 1.5; const out = { practice: null, guided: 0, edges: [], vocab: [] };
+    const tops = [...pg.querySelectorAll('[data-ws-cell]')].filter((c) => !c.parentElement.closest('[data-ws-cell]'));
+    if (pg.getAttribute('data-ws-sheet') === 'lesson-practice') out.practice = tops.length;
+    for (const t of pg.querySelectorAll('.mq-lvpic-text')) {
+        const r = document.createRange(); r.selectNodeContents(t);
+        const lines = new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top / 4)));
+        if (lines.size > 1) out.vocab.push(`"${t.textContent.trim()}" is written on ${lines.size} lines`);
+    }
+    // the Guided problems: the cells between the "Guided Practice:" label and the next band's label
+    const label = [...pg.querySelectorAll('*')].filter((e) => /^Guided Practice:/.test(e.textContent.trim())).pop();
+    if (!label) return out;
+    const after = (c) => !!(label.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const next = [...pg.querySelectorAll('*')].filter((e) => after(e) && /^Independent Practice:/.test(e.textContent.trim()) && !e.contains(label)).pop();
+    for (const c of tops.filter((x) => after(x) && !(next && next.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING))) {
+        out.guided++;
+        const cr = c.getBoundingClientRect(); let l = Infinity; let r = -Infinity;
+        const ext = (b) => { if (b.width > 0.5 && b.height > 0.5) { l = Math.min(l, b.left); r = Math.max(r, b.right); } };
+        const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim() || n.parentElement.closest('.ws-tab')) continue; const g = document.createRange(); g.selectNodeContents(n); for (const b of g.getClientRects()) ext(b); }
+        for (const e of c.querySelectorAll('*')) { if (e.closest('.ws-tab')) continue; const s = getComputedStyle(e); if (['Left', 'Right'].some((d) => parseFloat(s[`border${d}Width`]) > 0 && s[`border${d}Style`] !== 'none')) ext(e.getBoundingClientRect()); }
+        const room = Math.min(l - cr.left, cr.right - r) / MM;
+        if (room < EDGE_MM) out.edges.push(`the Guided problem's ink is ${room.toFixed(1)} mm from the side of its ${(cr.width / MM).toFixed(0)} mm cell (at least ${EDGE_MM} mm)`);
+    }
+    return out;
+});
 // EB-GRIDFOOT (opt-in --grid-foot): the verdict on one Test / Review render (null = fine). pages: its page count; whiteMm: the white
 // under the grid on its page; rowMm: one row's height (the median cell); cols / indCols: its columns and the Independent page's.
 // teacherFootBad: the --columns tolerance (CL-2c): white under the grid over 25 % of the body on a one-page practice / Test / Review.
@@ -307,7 +338,7 @@ function gapBad(role, cells, i, lim) {
     return true;
 }
 // every rule this script judges (printed in this order); --self-test asserts each has a live backtest row (critic eb-r3 D5)
-const RULES = ['EB-BAND', 'EB-SIDE', 'EB-EDGE', 'EB-SUPBAND', 'MOD-MARKS', 'MOD-LINES', 'MOD-GRID', 'EB-GAP', 'EB-FOOT', 'EB-ROLE', 'EB-READ', 'EB-VOCAB', 'EB-PAGE', 'EB-GDPCAP', 'EB-REFILL', 'EB-PARITY', 'EB-ITEMKEY', 'EB-ITEMPARITY', 'EB-GRIDFOOT', 'EB-LASTPAGE', 'CAP-PARITY', 'EB-STRETCH', 'EB-CLIP', 'TAB-CLEAR', 'EB-CHART'];
+const RULES = ['EB-BAND', 'EB-SIDE', 'EB-EDGE', 'EB-SUPBAND', 'MOD-MARKS', 'MOD-LINES', 'MOD-GRID', 'EB-GAP', 'EB-FOOT', 'EB-ROLE', 'EB-READ', 'EB-VOCAB', 'EB-PAGE', 'EB-GDPCAP', 'EB-REFILL', 'EB-PARITY', 'EB-ITEMKEY', 'EB-ITEMPARITY', 'EB-GRIDFOOT', 'EB-LASTPAGE', 'CAP-PARITY', 'EB-STRETCH', 'EB-CLIP', 'TAB-CLEAR', 'EB-CHART', 'EB-LFIT'];
 // the measured cases inside a rule that need a row of their own (named in the row's `rule` field)
 // --slot-ink off (opt-in, lf-vocab r6, critic r4 #1; carried into the pixel tool by lf-checks 2026-11-13): an empty PRINT answer
 // slot counts only for the pixels it draws (its line or box), never as one block over its whole box - the band reads as the
@@ -1410,6 +1441,17 @@ async function main() {
                             const pf = await sh.evaluate(measurePageFill, 'body > section.ws-page, body > .ws-page');
                             ch.idx.slice(1).forEach((pi) => { const v = pf[pi]; if (v && v.pct >= 35) F('EB-CHART', `${key} ${j.tag} p${pi + 1}`, `CHART-FILL: chart page ${pi + 1} is ${v.pct} % empty under its last block (a chart page past the first; limit 35 %)`); });
                         }
+                    }
+                    // EB-LFIT (opt-in --lesson-fit; lf-ops sizes critic r3 items 1-4): the lesson packet's pages fill, and nothing touches a side.
+                    if (has('lesson-fit') && j.role === 'lesson' && (!arg('rule-skills', null) || arg('rule-skills').split(',').includes(key))) {
+                        const scope = 'body > section.ws-page, body > .ws-page';
+                        const pf = await sh.evaluate(measurePageFill, scope);
+                        const lf = await sh.evaluate(measureLessonFit, scope);
+                        pf.forEach((v, i) => { if (v.pct >= 35) F('EB-LFIT', `${key} ${j.tag} p${i + 1}`, `PAGE-FILL: lesson page ${i + 1} is ${v.pct} % empty under its last block (limit 35 %)`); });
+                        const prac = lf.map((x, i) => ({ i, n: x.practice })).filter((x) => x.n !== null);
+                        if (new Set(prac.map((x) => x.n)).size > 1) F('EB-LFIT', `${key} ${j.tag}`, `PRACTICE-WHOLE: the Practice pages hold ${prac.map((x) => x.n).join(' + ')} problems (every page the same number)`);
+                        lf.forEach((x, i) => { for (const e of x.edges) F('EB-LFIT', `${key} ${j.tag} p${i + 1}`, `GUIDED-EDGE: ${e}`); for (const e of x.vocab) F('EB-LFIT', `${key} ${j.tag} p${i + 1}`, `VOCAB-LINE: ${e}`); });
+                        if (!lf.some((x) => x.guided) || !prac.length) F('EB-LFIT', `${key} ${j.tag}`, 'no Guided or no Practice problem found to judge (the page changed shape: fix the check)');
                     }
                     // EB-REFILL (GUIDED-TIGHT-REFILL, lf-roles critic r8b D1): a one-page Guided page under its §12.1 tries ceiling leaves
                     // white under its grid of at least one drawn row of tries (the grid's last row) - the fit counted rows at a taller

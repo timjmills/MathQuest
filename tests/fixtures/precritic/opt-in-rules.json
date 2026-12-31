@@ -555,6 +555,30 @@
      ]
     }
    }
+  },
+  {
+   "lane": "lf-ops-sizes",
+   "why": "critic sizes r3 (lessons): the six multiplication size lessons - Guided ink at its cell's side, Practice 4 + 2, pages over 35 % empty, a vocabulary sentence on two lines. ws-empty-band --lesson-fit (EB-LFIT) judges the lesson render of these skills only. F9: ws-node-lint PRE-SIZE-BELOW, the Pre-skill check tests the size just below the preset.",
+   "skills": [
+    "multiplication:mult_4by1_column",
+    "multiplication:mult_3by2_standard",
+    "multiplication:mult_2by2_standard",
+    "multiplication:area_model_4by1",
+    "multiplication:area_model_2by2",
+    "multiplication:area_model_3by2"
+   ],
+   "gates": {
+    "node-lint-s1": {
+     "addRules": [
+      "PRE-SIZE-BELOW"
+     ]
+    },
+    "empty-band": {
+     "args": [
+      "--lesson-fit"
+     ]
+    }
+   }
   }
  ]
 }
