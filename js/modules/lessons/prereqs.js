@@ -96,6 +96,8 @@ export function skillRef(entry) {
     const ref = entry.opts ? { categoryId, skillId, opts: Object.assign({}, entry.opts) } : { categoryId, skillId };
     // `minOperand` (lessons r2): the packet's floor on every operand (2-digit addition only).
     if (entry.minOperand !== undefined) ref.minOperand = entry.minOperand;
+    // `noTurnaround` (opt-in, multiply_three_numbers): a Warm-up of two sources never prints a fact twice, turned round or not.
+    if (entry.noTurnaround) ref.noTurnaround = true;
     return ref;
 }
 

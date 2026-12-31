@@ -66,7 +66,18 @@ export function prepare(it, info = {}) {
     // page held one item and stood half white, PAGEFILL 48 %)
     const pw = it.q && it.q.cell && it.q.cell.template === 'frac-model' ? it.q.cell.payload || {} : {};
     const pwSide = pw.task === 'partition' && pw.model === 'bar' && pw.form !== 'eq' && place.kind === 'one';
+    // (two ways of a three-factor chain, one over the other - multiply_three_numbers mtForm 'both' - at L: the judgement and the two
+    // answers stand beside the chains, one item across; under them a second row missed the page and 47 % of it stood white, critic D16)
+    const ch = it.q && it.q.cell && it.q.cell.template === 'equation' ? it.q.cell.payload || {} : {};
+    const chainSide = !!ch.chain && ch.form === 'both' && place.kind === 'list';
     const render = (c, o = {}) => {
+        if (chainSide && c.size === 'L') {
+            const w = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false }, isFalse && wrong.slots ? { shownSlots: wrong.slots } : {}));
+            return `<div class="mq-judge mq-tf" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6mm;align-items:center">`
+                + `<div class="mq-judge-work">${w}</div><div style="display:flex;flex-direction:column;gap:12mm;min-width:0">`
+                + judgeGroup('tf-judge', `${checkLine('tf-true', 'True', c, key, { graded: false })}${checkLine('tf-false', 'False', c, key, { graded: false })}`)
+                + `<div class="${isFalse ? '' : 'mq-tofblank '}${answerFrameCls(place)}">${esc(stem)}${answerPlaceHtml(place, 'tf-ans', c, key)}</div></div></div>`;
+        }
         if (pwSide && c.size === 'L') {
             const w = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false, payload: Object.assign({}, o.payload || {}, { _barsRow: 112 }) }));
             return `<div class="mq-judge mq-tf" style="grid-template-columns:112mm minmax(0,1fr);column-gap:6mm;align-items:center">`
@@ -94,7 +105,7 @@ export function prepare(it, info = {}) {
         render, key, measured: null, drawsAnswer: true,
         // The judgement column sits beside the work, so a cell is at most half the page wide; a
         // word problem or a wide picture keeps its own single column (PT-WPR-1).
-        footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(2, (it.footprint && it.footprint.maxCols) || 2) }),
+        footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: chainSide && info.size === 'L' ? 1 : Math.min(2, (it.footprint && it.footprint.maxCols) || 2) }),
         fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong: isFalse, frame: place.kind, misconception: isFalse ? wrong.misconception || '' : '' },
         cellCls: [it.cellCls || '', 'mq-thinkcell'].join(' ').trim(),
     });

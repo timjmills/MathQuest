@@ -96,6 +96,9 @@ const PAGE_CAP = Object.freeze({
     // (multiply-three card Q8: two short lines a cell, M 10 / L 8 in generous rows; `?mtForm=` names the host skill's option)
     'multiplication:mult_three_missing_factor': { S: 10, M: 10, L: 8 },
     'multiplication:multiply_three_numbers?mtForm=missing': { S: 10, M: 10, L: 8 },
+    // (the two ways stand one under the other, clearly apart: two rows a page, card Q8)
+    'multiplication:mult_three_two_ways': { S: 4, M: 4, L: 4 },
+    'multiplication:multiply_three_numbers?mtForm=both': { S: 4, M: 4, L: 4 },
 });
 /**
  * A div_facts across fact printed over its answer line (equation.js acrossBelow reads the payload's `mix`: paper only,
@@ -4602,6 +4605,8 @@ function settleMixedGrades(metas, items) {
 const EARLIER_STEPS = Object.freeze({
     // (critic cbt r2 m2: in boxes - number_seq_fill's default mixes circles and hexagons beside the count rows' boxes)
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
+    // (critic lf-algebra r1 D6: listed before it are the count-by strips, each printing the next one's answers)
+    'multiplication:multiply_three_numbers': [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }, { categoryId: 'multiplication', skillId: 'mult_properties', opts: { forms: [0] } }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
@@ -4839,6 +4844,10 @@ async function buildRoleSheet(n, metaOf) {
      * skipped and the run is extended; a last pass accepts an unshowable item, which then shows
      * its value on an answer line under the cell.
      */
+    // (`noTurnaround` refs - a lesson Warm-up of two sources of the same facts, multiply_three_numbers: 10 x 9 came from both. A later
+    // such pool keeps off the pairs an earlier one dealt; every pool without the flag deals as before)
+    const turnFree = (p) => p.skills.length > 0 && p.skills.every((k) => k.noTurnaround) && pools.filter((x) => x.skills.every((k) => k.noTurnaround)).length > 1;
+    const turnedBefore = (p, dealt) => (turnFree(p) && dealt.some((its) => its && its.turnPairs) ? dealt.flatMap((its) => (its && its.turnPairs) || []) : null);
     const flagsFor = (count) => (typeof mod.wrongFlags === 'function' ? mod.wrongFlags(count, n.seed) : []);
     const dealPool = (pool, pi, want, seen0 = null, pageFam = null) => {
         const base = (n.seed + pi * 100003) >>> 0;
@@ -5003,6 +5012,7 @@ async function buildRoleSheet(n, metaOf) {
             }
         }
         if (noRepeat) { out.counts = counts; out.short = Math.max(0, want - out.length); }
+        if (turnFree(pool)) out.turnPairs = [...st.seen].filter((x) => String(x).startsWith('pair:'));
         return out;
     };
     // (lf-roles r9, Guided DRAWN-FIT: a role that measures at its tallest level - the Model's - may also ask, item by item
@@ -5034,7 +5044,7 @@ async function buildRoleSheet(n, metaOf) {
     const probe = {};
     pools.forEach((p, pi) => {
         // (a pool may ask a smaller probe - the Pre-skill Check's Quick review pools deal one item each, PSC-REVIEW)
-        probe[p.id] = dealPool(p, pi, p.probe || PROBE);
+        probe[p.id] = dealPool(p, pi, p.probe || PROBE, turnedBefore(p, Object.values(probe)));
         measure(probe[p.id]);
         input.floors[p.id] = floorOf(probe[p.id]);
     });
@@ -5206,7 +5216,7 @@ async function buildRoleSheet(n, metaOf) {
     } else pools.forEach((p, pi) => {
         const w = Math.max(0, Math.min(MAX_ITEMS, Math.floor(Number(want[p.id]) || 0)));
         let its = w <= probe[p.id].length && !mod.wrongFlags && !(pageLr6 && pi > 0) ? coverSlice(p, probe[p.id], w) : null;
-        if (!its) { its = dealPool(p, pi, w, pageLr6 && pi > 0 ? pageLr6 : null); measure(its); }
+        if (!its) { its = dealPool(p, pi, w, pageLr6 && pi > 0 ? pageLr6 : turnedBefore(p, pools.slice(0, pi).map((x) => probe[x.id]))); measure(its); }
         if (pageLr6) for (const it of its) { lr6Record(it.q, `pool:${pi}`, pageLr6); pageLr6.add(`ansAll:${dlAns(it.q).replace(/[^0-9a-z<>=]/gi, '')}`); }
         items = items.concat(its);
     });

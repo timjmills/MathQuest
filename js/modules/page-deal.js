@@ -165,6 +165,23 @@ export function dealIndex(key, n, weights = null) {
 }
 
 /**
+ * An index into a list whose parts are used UP in order (multiply_three_numbers, 2026-12-31): `sizes` = [n1, n2, ...]. A page takes
+ * every item of the first part before any of the second, so a small pool never repeats an item while a later part still has one. With
+ * no page position (live play) or on a redraw it is a plain deal over the whole list.
+ */
+export function dealTiered(key, sizes) {
+    const n = sizes.reduce((a, b) => a + b, 0);
+    if (_redraw || !Number.isFinite(state.itemIndex)) return dealIndex(key, n);
+    const block = Math.floor(state.itemIndex / n);
+    let at = state.itemIndex % n, base = 0;
+    for (const [t, size] of sizes.entries()) {
+        if (at < size) return base + blockPermutation(`${key}:${t}`, size, block)[at];
+        at -= size; base += size;
+    }
+    return 0;
+}
+
+/**
  * A random order of 0..n-1 for block `block` of a page, drawn once (at its first use after the
  * page opens) from the seeded rng. For "k of the n places in each block" deals: take the first k.
  */

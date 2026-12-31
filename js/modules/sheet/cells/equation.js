@@ -321,6 +321,9 @@ export function equationColumns(sampleWMm, availableWMm = 186, maxCols = 4) {
  *  their page; no single band passes 28 % of the cell (ws-empty-band EB-BAND). A panel that already fills its frame stays close. */
 const MISSING_WHITE = { M: { gap: 1.28, foot: 0.3 }, L: { gap: 1.24, foot: 0.52 }, guided: { gap: 1.13, foot: 0.04 }, guidedL: { gap: 1.05, foot: 0.04 }, close: { gap: 1.14, foot: 0.2 } };
 const missingWhite = (ctx) => (ctx.wrong ? MISSING_WHITE.close : ctx.guided ? (ctx.size === 'L' ? MISSING_WHITE.guidedL : MISSING_WHITE.guided) : MISSING_WHITE[ctx.size] || MISSING_WHITE.M);
+/** Two ways, in em: the white between the lines of one way, and on each side of the rule between the ways. Practice cells take generous
+ *  rows (M and L two a column, card Q8); a panel, a Guided cell or a step state stays close. */
+const BOTH_GAP = { M: { line: 0.68, way: 0.98 }, L: { line: 0.42, way: 0.82 }, close: { line: 0.23, way: 0.62 }, closeL: { line: 0.15, way: 0.56 } };
 const chainProduct = (p) => p.f.reduce((x, y) => x * y, 1);
 /** The pair the chain multiplies first and the factor left: from the group, or the turned pair (a and c). */
 function chainPair(p, group = p.group) {
@@ -341,7 +344,7 @@ function chainSlots(p) {
     });
     if (p.form === 'missing') {
         const k = chainKnown(p);
-        return [base('answer', 'box', 1, true, p.f[p.at || 0], 0), base('inner', 'box', d, false, k[0] * k[1], 50)];
+        return [base('answer', 'box', 1, true, p.f[p.at || 0], 0), base('inner', 'box', 2, false, k[0] * k[1], 50)];
     }
     if (p.form === 'both') {
         const L = chainPair(p, 'L'), R = chainPair(p, 'R');
@@ -409,15 +412,17 @@ function chainRender(p, ctx, marks = p.marks || null) {
     // chains (L), fill the page a sheet's later pages open - no title there, 22-25 % stood white (ws-sibling-compare PAGEFILL).
     // Where a panel or a step already fills its frame (a worked wrong answer, a step mark) the lines keep the close gap.
     const roomy = !marks && !ctx.wrong && !p.half;
-    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.23) : roomy ? (ctx.size === 'M' && (p.form === 'choose' || p.bracket === false) ? 0.62 : 0.5) : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
+    const both = roomy && !ctx.guided ? BOTH_GAP[ctx.size] || BOTH_GAP.M : BOTH_GAP[ctx.size === 'L' ? 'closeL' : 'close'];
+    const gapEm = p.half ? 0.9 : p.form === 'both' ? both.line : roomy ? (ctx.size === 'M' && (p.form === 'choose' || p.bracket === false) ? 0.62 : 0.5) : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
     const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${gapEm}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
         ? [...(bracket ? [op('(')] : []), n(a), X, n(b), ...(bracket ? [op(')')] : []), X, n(c)]
         : [n(a), X, ...(bracket ? [op('(')] : []), n(b), X, n(c), ...(bracket ? [op(')')] : [])]);
     if (p.form === 'missing') {
         const fs = p.f.map((v, i) => (i === (p.at || 0) ? S.answer : n(v)));
+        // (the bracket holds the two KNOWN numbers; with the box between them there is no pair to bracket - card, critic MT1)
         const L = p.group !== 'R';
-        const br = p.bracket !== false;
+        const br = p.bracket !== false && (p.at || 0) !== 1 && (L ? p.at === 2 : (p.at || 0) === 0);
         const bits = L
             ? [...(br ? [op('(')] : []), fs[0], X, fs[1], ...(br ? [op(')')] : []), X, fs[2]]
             : [fs[0], X, ...(br ? [op('(')] : []), fs[1], X, fs[2], ...(br ? [op(')')] : [])];
@@ -438,7 +443,10 @@ function chainRender(p, ctx, marks = p.marks || null) {
             row(true, [ans]),
         ]);
         // (the two chains stacked: side by side they overran a lesson cell - ws-cell-checks OVERFLOW)
-        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:${roomy && ctx.size === 'L' ? 0.95 : 0.42}em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
+        // (a thin rule between the two ways, and white over and under it: read as one six-line chain, "= 60" ran on into the second
+        // way - critic D8; ws-cell-checks WAYS-GAP holds the step between the ways to 1.5 times the step inside one)
+        const rule = p.half ? '' : '<span class="ws-mt-rule" style="display:block;align-self:stretch;border-top:0.75pt solid #000"></span>';
+        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:${both.way}em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${rule}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
     }
     const pr = chainPair(p);
     const rows = [];
@@ -473,7 +481,7 @@ function chainFootprint(p, ctx) {
     if (p.form === 'missing') {
         // (the sentence: 2 factors and the product, 3 operator slots, 2 brackets, the box; two box-high lines and their gap)
         const w = em * (0.58 * (2 + String(chainProduct(p)).length) + 3 + 0.8) + blankWidth(1, ctx.size) + 12;
-        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (missingWhite(ctx).gap + missingWhite(ctx).foot) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
+        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (missingWhite(ctx).gap + missingWhite(ctx).foot) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
     }
     const lines = p.form === 'both' ? 6 : (p.form === 'choose' || p.bracket === false) ? 3 : 4;
     // the widest line: '(a × b) × c' (3 digits, two × tracks, two brackets), or '= [ ] × [ ]' (two boxes)

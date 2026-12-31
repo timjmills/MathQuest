@@ -56,19 +56,19 @@ export const ROUTINES = Object.freeze({
             { id: 'same', text: 'Any pair first gives the same product.' },
         ],
         vocab: [
-            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7' } },
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7', ring: '7' } },
             { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '70' } },
             { word: 'brackets', meaning: 'do this part first', picture: { kind: 'text', text: '(2 × 5) × 7' } },
         ],
         steps: [
             { icon: 'look', text: 'Find an easy pair.' },
             { icon: 'write', text: 'Multiply the pair.' },
-            { icon: 'check', text: 'Multiply by the last one.' },
+            { icon: 'check', text: 'Multiply by the number left.' },
             { icon: 'say', text: 'Say it.' },
         ],
         // (densest first: the first that prints on its page wins; six chains left 27-46 % of the Practice page white)
         practiceShapes: [[10, 2], [8, 2], [6, 2]],
-        chant: 'Easy pair first, then the last one.',
+        chant: 'Easy pair first, then the number left.',
         format: {
             kind: 'numbered steps with icons + a chant',
             why: 'Pupils add the last number or stop after the pair; the chant names both moves in order.',
@@ -85,7 +85,7 @@ export const ROUTINES = Object.freeze({
             { id: 'same', text: 'Both ways make the same product.' },
         ],
         vocab: [
-            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4' } },
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4', ring: '4' } },
             { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '24' } },
             { word: 'brackets', meaning: 'do this part first', picture: { kind: 'text', text: '(2 × 3) × 4' } },
         ],
@@ -107,7 +107,7 @@ export const ROUTINES = Object.freeze({
                         { id: 'same', text: 'Both ways make the same product.' },
                     ],
                     vocab: [
-                        { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4' } },
+                        { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4', ring: '4' } },
                         { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '24' } },
                         { word: 'pair', meaning: 'two numbers together', picture: { kind: 'text', text: '2 × 3' } },
                     ],
@@ -135,7 +135,7 @@ export const ROUTINES = Object.freeze({
             { id: 'missing', text: 'The answer is the missing factor.' },
         ],
         vocab: [
-            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7' } },
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7', ring: '7' } },
             { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '70' } },
             { word: 'missing', meaning: 'not there: we find it', picture: { kind: 'text', text: '2 × ? = 10' } },
         ],
@@ -630,8 +630,8 @@ export const LESSONS = Object.freeze({
         practice: { skill: 'multiplication:multiply_three_numbers' },
         prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
         warmup: [
-            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'The times facts each step of the chain uses.' },
-            { key: 'multiplication:mult_facts', opts: { constant: [10], band: 100 }, why: 'Times 10: the pair that makes 10 turns the chain into a ten fact.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { band: 100 }, why: 'The times facts each step of the chain uses.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { constant: [10], band: 100 }, why: 'Times 10: the pair that makes 10 turns the chain into a ten fact.' },
         ],
         mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
     },
@@ -640,8 +640,8 @@ export const LESSONS = Object.freeze({
         practice: { skill: 'multiplication:mult_three_two_ways' },
         prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
         warmup: [
-            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'The times facts each step of the two chains uses.' },
-            { key: 'multiplication:mult_facts', opts: { constant: [10], band: 100 }, why: 'Times 10: many of the pairs in brackets make 10.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { band: 100 }, why: 'The times facts each step of the two chains uses.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { constant: [10], band: 100 }, why: 'Times 10: many of the pairs in brackets make 10.' },
         ],
         mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
     },
@@ -650,8 +650,8 @@ export const LESSONS = Object.freeze({
         practice: { skill: 'multiplication:mult_three_missing_factor' },
         prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
         warmup: [
-            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'The times fact of the two numbers it shows.' },
-            { key: 'multiplication:mult_facts', opts: { constant: [10], band: 100 }, why: 'Times 10: many of the known pairs make 10 or a ten.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { band: 100 }, why: 'The times fact of the two numbers it shows.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { constant: [10], band: 100 }, why: 'Times 10: many of the known pairs make 10 or a ten.' },
         ],
         mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
     },

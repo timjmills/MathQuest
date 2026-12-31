@@ -62,7 +62,10 @@ function providerTask(q, size) {
         // the prompt and the table; a task without one draws as before)
         figure: t.figure && typeof t.figure === 'object' && t.figure.template ? t.figure : null,
         // (optional, the same: the closing frames UNDER the table rather than beside it - a short table under a figure)
-        closingUnder: !!t.closingUnder,
+        closingUnder: !!t.closingUnder || !!t.wide,
+        // (optional, multiply_three_numbers 2026-12-31: the table as wide as the cell with taller rows, and one question to answer
+        // in words under it - `ask`, its example answer `askKey` on the key - so the one-problem page is filled with work)
+        wide: !!t.wide, ask: t.ask ? String(t.ask) : '', askKey: t.askKey ? String(t.askKey) : '',
     };
 }
 
@@ -169,6 +172,10 @@ export function prepare(it, info = {}) {
         const rows = task.keyRows.slice(0, nRows).map((r) => (glyph && r.length === 3 ? `${r[0]} ${glyph} ${r[1]} = ${r[2]}` : `(${r.join(', ')})`));
         key.short = `${rows.join('; ')}. I found ${found}. ${all ? 'I found them all.' : 'There are more.'}`;
     } else key.short = 'Answers vary';
+    const rowMm = task.wide ? Math.min(20, (size === 'L' ? 84 : 96) / (nRows + 1)).toFixed(1) : 0;
+    const wideCss = task.wide ? `<style>:is(.ws-page,.ws-sheet) .mq-table.mq-stwide{width:100%;table-layout:fixed}:is(.ws-page,.ws-sheet) .mq-table.mq-stwide td{height:${rowMm}mm;width:auto;min-width:0}:is(.ws-page,.ws-sheet) .mq-stretch-main:has(>.mq-stwide)>.mq-closing{width:100%}</style>` : '';
+    const lineMm = size === 'L' ? 14 : 12;
+    const askHtml = (c) => (task.ask ? `<div class="mq-stask" style="width:100%;margin-top:2mm"><div>${esc(task.ask)}</div>${[0, 1].map((k) => `<div class="mq-askline" style="height:${lineMm}mm;border-bottom:0.75pt solid #000;display:flex;align-items:flex-end">${!k && c.state === 'answered' && task.askKey ? `<b data-ws-ink="solid">${esc(task.askKey)}</b>` : ''}</div>`).join('')}</div>` : '');
     const render = (c) => {
         const head = `<tr>${task.columns.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>`;
         const ex = `<tr class="mq-ex">${task.example.map((v) => `<td><span class="ws-trace" data-ws-ink="trace">${esc(String(v))}</span></td>`).join('')}</tr>`;
@@ -181,13 +188,13 @@ export function prepare(it, info = {}) {
                 return `<td data-ws-slot="st-${r}-${col}" data-ws-shape="open"${task.basic ? ' data-ws-graded="0"' : ''}>${v !== undefined && v !== '' ? `<b data-ws-ink="solid">${esc(String(v))}</b>` : ''}</td>`;
             }).join('')}</tr>`;
         }
-        return `<div class="mq-stretch">`
+        return `${wideCss}<div class="mq-stretch">`
             + `<div class="ws-story mq-prompt">${task.prompt.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`
             + (task.figure ? `<div class="mq-stfig" style="display:block;width:100%">${figureHtml(task.figure, c)}</div>` : '')
-            + `<div class="mq-stretch-main"${task.closingUnder ? ' style="flex-direction:column;align-items:flex-start;gap:6mm"' : ''}><table class="mq-table mq-cols${task.columns.length}">${head}${ex}${body}</table>`
+            + `<div class="mq-stretch-main"${task.closingUnder ? ` style="flex-direction:column;${task.wide ? 'flex-wrap:nowrap;' : ''}align-items:flex-start;gap:6mm"` : ''}><table class="mq-table mq-cols${task.columns.length}${task.wide ? ' mq-stwide' : ''}">${head}${ex}${body}</table>`
             + `<div class="mq-closing"><div class="mq-frame">I found ${writeLine('st-found', c, key, 2, { graded: !task.basic })} answers.</div>`
             + judgeGroup('st-judge', `${checkLine('st-more', 'There are more.', c, key, { graded: false })}${checkLine('st-all', 'I found them all.', c, key, { graded: false })}`, 'mq-stjudge')
-            + `</div></div></div>`;
+            + `</div>${askHtml(c)}</div></div>`;
     };
     return Object.assign({}, it, {
         render, key, measured: null, drawsAnswer: true, visual: false,
