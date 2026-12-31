@@ -18389,7 +18389,7 @@
     "commit": "fd8baef24",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-pages.cjs --roles guided --sizes L --only CIRCLE-LEVEL",
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds guided --sizes L --only CIRCLE-LEVEL --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -18413,7 +18413,7 @@
     "commit": "fd8baef24",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-pages.cjs --roles lesson --only LENGTHS-LIVE",
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds lesson --only LENGTHS-LIVE --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -18437,7 +18437,7 @@
     "commit": "fd8baef24",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-pages.cjs --roles guided --sizes L --only EDGE-ROOM",
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds guided --sizes L --only EDGE-ROOM --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -18461,7 +18461,7 @@
     "commit": "fd8baef24",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-pages.cjs --roles lesson --only ROW-PULLED,ROW-LOOSE",
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds lesson --only ROW-PULLED,ROW-LOOSE --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -18485,7 +18485,7 @@
     "commit": "fd8baef24",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-pages.cjs --roles lesson --only RULE-MID,STRIP-CLEAR",
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds lesson --only RULE-MID,STRIP-CLEAR --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -18509,7 +18509,7 @@
     "commit": "fd8baef24",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-sets.mjs --only EQ-EARLY",
+   "command": "node tests/scripts/ws-level-sets.mjs --only EQ-EARLY --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -18533,7 +18533,7 @@
     "commit": "b47ed3c69",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-level-pages.cjs --roles anchors --only EXAMPLE-FITS",
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds anchors --only EXAMPLE-FITS --skills placevalue:compare",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"

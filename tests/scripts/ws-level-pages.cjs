@@ -45,7 +45,7 @@ const arg = (k, d) => { const i = argv.indexOf('--' + k); return i > -1 ? argv[i
 const list = (v) => String(v || '').split(',').filter(Boolean);
 const ONLY = arg('only', '') ? list(arg('only')) : null;
 const on = (id) => !ONLY || ONLY.includes(id);
-const ROLES = list(arg('roles', 'independent,more-practice,guided,scripted-model,opener,lesson,test,review,error-analysis,true-false,reason-it,stretch,mixed-practice,anchors'));
+const ROLES = list(arg('kinds', '') || arg('roles', 'independent,more-practice,guided,scripted-model,opener,lesson,test,review,error-analysis,true-false,reason-it,stretch,mixed-practice,anchors'));
 const SIZES = list(arg('sizes', 'M,L'));
 const CASES = [
     ['three sizes', 'compare', { band: [99, 999, 9999] }],
