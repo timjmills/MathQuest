@@ -1,0 +1,8030 @@
+{
+ "tool": "tests/scripts/ws-grade-render.cjs",
+ "version": 1,
+ "name": "lf-algebra-r1-c2",
+ "template": null,
+ "envelope": null,
+ "args": "--sample /tmp/rev1/critic-2.sample.json --golden write --golden-name lf-algebra-r1-c2 --round 1",
+ "ruleSet": "87bd7550687a9ddb",
+ "ruleSetFiles": {
+  "design/audit/RUBRIC.md": "4e96cfffaedcecae",
+  "design/audit/LESSONS_LEARNED.md": "dbd7efc82b745fc3",
+  "WORKSHEET_DESIGN_STANDARD.md": "a0701ff08f2e9258",
+  "PEDAGOGY_STANDARD.md": "428a74fd164ee107",
+  "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
+  "design/PROBLEM_TYPES.md": "5eb4215072665045"
+ },
+ "round": 1,
+ "written": "2026-12-31",
+ "renders": "design/audit/golden/lf-algebra-r1-c2/renders",
+ "skills": [
+  "multiplication:mult_three_missing_factor",
+  "fractions:mixed_numbers_intro"
+ ],
+ "review": "review-plan full",
+ "missing": [],
+ "asked": [
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|test|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|test|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|opener|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|opener|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|guided|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|guided|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|review|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|review|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|mixed-practice|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|mixed-practice|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|true-false|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|true-false|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|stretch|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|stretch|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:4d307af4",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:4d307af4|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:7004f595",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:7004f595|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:a1af228f",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:a1af228f|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:130784a1",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:130784a1|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|test|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|test|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|opener|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|opener|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|review|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|review|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|mixed-practice|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|mixed-practice|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|true-false|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|true-false|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|stretch|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|stretch|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:df741855",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:df741855|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:3ca8f434",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:3ca8f434|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:fa9696cb",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:fa9696cb|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:fffb69d4",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:fffb69d4|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:efc609e9",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:efc609e9|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:6785324b",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:6785324b|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:1bb3f4c2",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:1bb3f4c2|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:ffc6d4d3",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:ffc6d4d3|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:651879bf",
+   "card": true
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:651879bf|screen|card|1280",
+   "card": true
+  }
+ ],
+ "pages": [
+  {
+   "id": "fractions:mixed_numbers_intro|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86618,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep14/error-analysis-L-key-p1.png",
+   "pixelHash": "0670f0ad5bf5550b",
+   "contentHash": "7cb0d09b39d5aba0",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2",
+      "36x49 mm ×1",
+      "36x51 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 10.7,
+     "cell": 2
+    },
+    "footPct": 22.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86618,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep14/error-analysis-L-p1.png",
+   "pixelHash": "f7fe4915a7014197",
+   "contentHash": "c3ae766a987d430c",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2",
+      "36x51 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 10.7,
+     "cell": 2
+    },
+    "footPct": 22.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86617,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep13/error-analysis-M-key-p1.png",
+   "pixelHash": "1e8b2bc514d2dc6e",
+   "contentHash": "97ef29517b582a9f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "18x22 mm ×3",
+      "36x43 mm ×2",
+      "36x45 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 7.6,
+     "wPct": 10.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86617,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep13/error-analysis-M-p1.png",
+   "pixelHash": "3e7888cbe8b912b5",
+   "contentHash": "7cfe9c3751d13e5d",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "18x22 mm ×3",
+      "36x45 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 7.6,
+     "wPct": 10.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86616,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep12/guided-L-key-p1.png",
+   "pixelHash": "30ca80dc7d0c24ab",
+   "contentHash": "6ad31c2266982ca9",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 4.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86616,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep12/guided-L-key-p2.png",
+   "pixelHash": "dfe82202d1eb389a",
+   "contentHash": "4d9297681359a28e",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 12.2,
+     "cell": 1
+    },
+    "footPct": 13.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86616,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep12/guided-L-p1.png",
+   "pixelHash": "16b76877cbf75cb9",
+   "contentHash": "d581ab1560bb96aa",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 4.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86616,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep12/guided-L-p2.png",
+   "pixelHash": "eb225ab6bf08bd7e",
+   "contentHash": "54cce132d00dde74",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 12.2,
+     "cell": 1
+    },
+    "footPct": 13.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86615,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep11/guided-M-key-p1.png",
+   "pixelHash": "634adf12221efa28",
+   "contentHash": "72a7b5c48dd03a0d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 10.4,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86615,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep11/guided-M-key-p2.png",
+   "pixelHash": "a08560089b5fc636",
+   "contentHash": "bae1476f719ddd42",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5,
+     "wPct": 12.2,
+     "cell": 1
+    },
+    "footPct": 18.7,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86615,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep11/guided-M-p1.png",
+   "pixelHash": "32ada8cfcca45119",
+   "contentHash": "c45d6552e0ab0257",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 10.4,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|guided|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86615,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep11/guided-M-p2.png",
+   "pixelHash": "c51c41aae6aad8cc",
+   "contentHash": "d0a2bb740d0ac90b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5,
+     "wPct": 12.2,
+     "cell": 1
+    },
+    "footPct": 18.7,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86606,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep2/independent-L-key-p1.png",
+   "pixelHash": "bba4c3cd6b649dd1",
+   "contentHash": "4038154d6fb6d72b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86606,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep2/independent-L-p1.png",
+   "pixelHash": "76a35a61b3271f3c",
+   "contentHash": "47ec2da358ef680d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86605,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep1/independent-M-key-p1.png",
+   "pixelHash": "a6477faf7064c007",
+   "contentHash": "806f3bd93cff7491",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:1bb3f4c2|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 86651,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep47-o1bb3f4c2/independent-M-key-p1.png",
+   "pixelHash": "9000dfaca3c9cbcc",
+   "contentHash": "49bc99f3af6e9a94",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 15,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10",
+      "18x22 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:1bb3f4c2|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 86651,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep47-o1bb3f4c2/independent-M-p1.png",
+   "pixelHash": "7f5201526b0a8ad1",
+   "contentHash": "2346bcb9046c02d2",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 15,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10",
+      "18x22 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:3ca8f434|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnTask": "compose"
+   },
+   "optsKey": "3ca8f434",
+   "seed": 86641,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep37-o3ca8f434/independent-M-key-p1.png",
+   "pixelHash": "59d94c800afeeafd",
+   "contentHash": "84f9e8fca28494bb",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:3ca8f434|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnTask": "compose"
+   },
+   "optsKey": "3ca8f434",
+   "seed": 86641,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep37-o3ca8f434/independent-M-p1.png",
+   "pixelHash": "ba11d92b0136a76a",
+   "contentHash": "4ba6c779aa4ed4ad",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:651879bf|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 86655,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep51-o651879bf/independent-M-key-p1.png",
+   "pixelHash": "c8208b81b8b7ba67",
+   "contentHash": "1bcdfec4def4703d",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 36,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×24",
+      "14x21 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 20.5,
+     "wPct": 17.8,
+     "cell": 12
+    },
+    "footPct": 6.5,
+    "fits": "2x7",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:651879bf|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 86655,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep51-o651879bf/independent-M-p1.png",
+   "pixelHash": "cb4100524035efc2",
+   "contentHash": "58e021b02ffe35f6",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 36,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×24",
+      "14x21 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 20.5,
+     "wPct": 17.8,
+     "cell": 12
+    },
+    "footPct": 6.5,
+    "fits": "2x7",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:6785324b|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 86649,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep45-o6785324b/independent-M-key-p1.png",
+   "pixelHash": "bfe02da0bc5cc204",
+   "contentHash": "47bd7d79f3197a7c",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:6785324b|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 86649,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep45-o6785324b/independent-M-p1.png",
+   "pixelHash": "ef55265a5c71b093",
+   "contentHash": "b7381b7f26bc5a06",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:df741855|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnTask": "ones"
+   },
+   "optsKey": "df741855",
+   "seed": 86639,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep35-odf741855/independent-M-key-p1.png",
+   "pixelHash": "c97978b1676e3d28",
+   "contentHash": "fe40d0d410e70033",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "18x22 mm ×6",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.6,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 26.6,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:df741855|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnTask": "ones"
+   },
+   "optsKey": "df741855",
+   "seed": 86639,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep35-odf741855/independent-M-p1.png",
+   "pixelHash": "9b26af6b52ead81a",
+   "contentHash": "4b255ba559f794e7",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "18x22 mm ×6",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.6,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 26.6,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:efc609e9|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 86647,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep43-oefc609e9/independent-M-key-p1.png",
+   "pixelHash": "b75bc00347dac565",
+   "contentHash": "b67c7dc0f33313f8",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:efc609e9|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 86647,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep43-oefc609e9/independent-M-p1.png",
+   "pixelHash": "5094c721aae68fe4",
+   "contentHash": "77b091fab5337416",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:fa9696cb|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnTask": "name"
+   },
+   "optsKey": "fa9696cb",
+   "seed": 86643,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep39-ofa9696cb/independent-M-key-p1.png",
+   "pixelHash": "f8f0c2e235e6e345",
+   "contentHash": "f7d68e4ab00f3fae",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:fa9696cb|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnTask": "name"
+   },
+   "optsKey": "fa9696cb",
+   "seed": 86643,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep39-ofa9696cb/independent-M-p1.png",
+   "pixelHash": "2c78a6908778afb1",
+   "contentHash": "7d7346daf23cf963",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:ffc6d4d3|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 86653,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep49-offc6d4d3/independent-M-key-p1.png",
+   "pixelHash": "ef056ebaa33ab6a9",
+   "contentHash": "7d758823e7d20c8e",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "18x22 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 6
+    },
+    "footPct": 3.7,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:ffc6d4d3|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 86653,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep49-offc6d4d3/independent-M-p1.png",
+   "pixelHash": "a408ccf7b273fbe4",
+   "contentHash": "ade282ef4924492d",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "18x22 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 6
+    },
+    "footPct": 3.7,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:fffb69d4|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 86645,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep41-offfb69d4/independent-M-key-p1.png",
+   "pixelHash": "75920c468e3b2c93",
+   "contentHash": "f400afb42c7b3870",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|o:fffb69d4|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 86645,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep41-offfb69d4/independent-M-p1.png",
+   "pixelHash": "d89a8b2f59c1397c",
+   "contentHash": "70e376670d1cb0ec",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86605,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep1/independent-M-p1.png",
+   "pixelHash": "fb1b8e7e0290356f",
+   "contentHash": "79239c4cbfa5509a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86632,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep28/lesson-L-key-p1.png",
+   "pixelHash": "ffdea62f6958255e",
+   "contentHash": "cbe643344694f21a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 16.9,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86632,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep28/lesson-L-key-p2.png",
+   "pixelHash": "df910fd8f561123e",
+   "contentHash": "60430a1b655d02cb",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x14 mm ×4",
+      "17x10 mm ×2",
+      "179x11 mm ×1",
+      "18x26 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.5,
+     "wPct": 10.2,
+     "cell": 3
+    },
+    "footPct": 15.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86632,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep28/lesson-L-key-p3.png",
+   "pixelHash": "06028c53accac503",
+   "contentHash": "38233ba148f2d23a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 5.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86632,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep28/lesson-L-p1.png",
+   "pixelHash": "f3a737fe3ad6a5dd",
+   "contentHash": "8abd658212e4dc04",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 16.9,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86632,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep28/lesson-L-p2.png",
+   "pixelHash": "3b3f8116e3d82002",
+   "contentHash": "f7301a3f5925a04c",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x14 mm ×4",
+      "17x10 mm ×2",
+      "179x11 mm ×1",
+      "18x26 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.5,
+     "wPct": 10.2,
+     "cell": 3
+    },
+    "footPct": 15.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86632,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep28/lesson-L-p3.png",
+   "pixelHash": "c7aa042052ecb65b",
+   "contentHash": "2cfa21c0168eb477",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 5.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86631,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep27/lesson-M-key-p1.png",
+   "pixelHash": "97eeecb7ddd1ff01",
+   "contentHash": "4d9e7480e87db995",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 4.6,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86631,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep27/lesson-M-key-p2.png",
+   "pixelHash": "ca9baca4fba171bf",
+   "contentHash": "07a7f7b0604f066a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x12 mm ×4",
+      "14x8 mm ×2",
+      "179x8 mm ×1",
+      "18x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 13,
+     "wPct": 16.2,
+     "cell": 1
+    },
+    "footPct": 20.4,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86631,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep27/lesson-M-key-p3.png",
+   "pixelHash": "ec799c9a0e33bb80",
+   "contentHash": "dde14eb3fc46cc7c",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.9,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 2.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86631,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep27/lesson-M-p1.png",
+   "pixelHash": "2a66ad65eab5be1b",
+   "contentHash": "fc6fd6b430ed2dc3",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 4.6,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86631,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep27/lesson-M-p2.png",
+   "pixelHash": "5771c76492689add",
+   "contentHash": "c550f0a5d55de495",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x12 mm ×4",
+      "14x8 mm ×2",
+      "179x8 mm ×1",
+      "18x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 13,
+     "wPct": 16.2,
+     "cell": 1
+    },
+    "footPct": 20.4,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86631,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep27/lesson-M-p3.png",
+   "pixelHash": "5b978ad42d84f6f2",
+   "contentHash": "bbd52bfc443ed164",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.9,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 2.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|mixed-practice|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86624,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep20/mixed-practice-L-key-p1.png",
+   "pixelHash": "241e526d3a683421",
+   "contentHash": "83f67974ea64e64b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 12.9,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|mixed-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86624,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep20/mixed-practice-L-p1.png",
+   "pixelHash": "0018ad5cbf140729",
+   "contentHash": "23cbaf5e08b1e594",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 12.9,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|mixed-practice|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86623,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep19/mixed-practice-M-key-p1.png",
+   "pixelHash": "f7a749c64bf84726",
+   "contentHash": "f5a7197d3f50d650",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 3.5,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|mixed-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86623,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep19/mixed-practice-M-p1.png",
+   "pixelHash": "d6fe9721d3719cba",
+   "contentHash": "77c69a78bbdff903",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 3.5,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86608,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "de91e831225a6c65",
+   "contentHash": "b4dbed7578f208cf",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86608,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep4/more-practice-L-p1.png",
+   "pixelHash": "00d012722e153ac7",
+   "contentHash": "9cef530ae5de5ec9",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86607,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "a1ac069c179fa245",
+   "contentHash": "f0095a8493b0b82c",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86607,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep3/more-practice-M-p1.png",
+   "pixelHash": "a88b5c814c2f96a0",
+   "contentHash": "e1478effcb0c6dca",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 3.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:1bb3f4c2|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 86652,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep48-o1bb3f4c2/card-1280.png",
+   "pixelHash": "58ba6cfd6a247f3e",
+   "contentHash": "763d740cf73e0d47",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:3ca8f434|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnTask": "compose"
+   },
+   "optsKey": "3ca8f434",
+   "seed": 86642,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep38-o3ca8f434/card-1280.png",
+   "pixelHash": "dac316502b5efeeb",
+   "contentHash": "2f820131cd079b31",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:651879bf|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 86656,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep52-o651879bf/card-1280.png",
+   "pixelHash": "1c25ef5a34385c97",
+   "contentHash": "70023d757a85ffd3",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:6785324b|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 86650,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep46-o6785324b/card-1280.png",
+   "pixelHash": "200fd45644335119",
+   "contentHash": "aa9e9543a3e74312",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:df741855|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnTask": "ones"
+   },
+   "optsKey": "df741855",
+   "seed": 86640,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep36-odf741855/card-1280.png",
+   "pixelHash": "a6053907603d4ce0",
+   "contentHash": "88f63f83a9765a81",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:efc609e9|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 86648,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep44-oefc609e9/card-1280.png",
+   "pixelHash": "a77dea1556fbf1e2",
+   "contentHash": "30b7e6d7328916a7",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:fa9696cb|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnTask": "name"
+   },
+   "optsKey": "fa9696cb",
+   "seed": 86644,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep40-ofa9696cb/card-1280.png",
+   "pixelHash": "f25bd9e7f39adec4",
+   "contentHash": "324fcfd60e928873",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:ffc6d4d3|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 86654,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep50-offc6d4d3/card-1280.png",
+   "pixelHash": "0d9136d1e356063e",
+   "contentHash": "71859c29feccc981",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|o:fffb69d4|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 86646,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep42-offfb69d4/card-1280.png",
+   "pixelHash": "76b0f948b48d3e55",
+   "contentHash": "6b72644584861b37",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|opener|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86612,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep8/opener-L-key-p1.png",
+   "pixelHash": "820384ae4147f97a",
+   "contentHash": "592eaac2ee5cb0f3",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 12.2,
+     "cell": 2
+    },
+    "footPct": 18.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86612,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep8/opener-L-p1.png",
+   "pixelHash": "673d857d4a92ee89",
+   "contentHash": "db7a96904aaa4df6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 12.2,
+     "cell": 2
+    },
+    "footPct": 18.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|opener|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86611,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep7/opener-M-key-p1.png",
+   "pixelHash": "9e7046f78f692b17",
+   "contentHash": "05635fc47af4f5b8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.9,
+     "wPct": 12.2,
+     "cell": 2
+    },
+    "footPct": 23.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86611,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep7/opener-M-p1.png",
+   "pixelHash": "b5f9d8e70f39e508",
+   "contentHash": "14b89760d7f9685a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.9,
+     "wPct": 12.2,
+     "cell": 2
+    },
+    "footPct": 23.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86622,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "2935eaab9c23e9b7",
+   "contentHash": "2a8d046835635468",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      14
+     ],
+     "sizes": [
+      "17x14 mm ×8",
+      "57x46 mm ×1",
+      "61x46 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 25.1,
+     "cell": 1
+    },
+    "footPct": 17.6,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86622,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "05de04062fca470c",
+   "contentHash": "3147e74a1ba8cb84",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 12,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      14
+     ],
+     "sizes": [
+      "17x14 mm ×8",
+      "57x46 mm ×1",
+      "61x46 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 25.1,
+     "cell": 1
+    },
+    "footPct": 17.6,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86621,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "92c38d8169148558",
+   "contentHash": "9495e53ab3ba47d3",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      12
+     ],
+     "sizes": [
+      "14x12 mm ×16",
+      "53x39 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 10.2,
+     "wPct": 21.3,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86621,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "f7ed28b3f20963fd",
+   "contentHash": "0c6b846aa21df966",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      12
+     ],
+     "sizes": [
+      "14x12 mm ×16",
+      "53x39 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 10.2,
+     "wPct": 21.3,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86628,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep24/reason-it-L-key-p1.png",
+   "pixelHash": "200c85fc07e7e11b",
+   "contentHash": "3605b8b9e3e41c49",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 10.5
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4",
+      "12x12 mm ×4",
+      "25x10 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 4.6,
+     "wPct": 13.5,
+     "cell": 2
+    },
+    "footPct": 10.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86628,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep24/reason-it-L-p1.png",
+   "pixelHash": "81ad0c21518b5bbb",
+   "contentHash": "5361719e996b3486",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4",
+      "12x12 mm ×4",
+      "25x10 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 4.6,
+     "wPct": 13.5,
+     "cell": 2
+    },
+    "footPct": 10.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86627,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep23/reason-it-M-key-p1.png",
+   "pixelHash": "dafb018c71017935",
+   "contentHash": "88c0995f489d0381",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 9.1
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4",
+      "12x12 mm ×4",
+      "20x8 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.9,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86627,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep23/reason-it-M-p1.png",
+   "pixelHash": "da53047f8c1830ac",
+   "contentHash": "52a24e20d941243c",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4",
+      "12x12 mm ×4",
+      "20x8 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.9,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|review|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86620,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep16/review-L-key-p1.png",
+   "pixelHash": "558ec4442547630c",
+   "contentHash": "51f95f170dc5e5f0",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 13,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4",
+      "14x14 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 7.6,
+     "wPct": 17,
+     "cell": 5
+    },
+    "footPct": 2.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86620,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep16/review-L-p1.png",
+   "pixelHash": "b8c24fdc6709eb3d",
+   "contentHash": "9ebbd5f544320ff7",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 13,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4",
+      "14x14 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 7.6,
+     "wPct": 17,
+     "cell": 5
+    },
+    "footPct": 2.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|review|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86619,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep15/review-M-key-p1.png",
+   "pixelHash": "0a42b79cbf1ec4c3",
+   "contentHash": "fc1573bd0415a15d",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 13,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4",
+      "12x12 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.7,
+     "wPct": 21,
+     "cell": 5
+    },
+    "footPct": 12.9,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86619,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep15/review-M-p1.png",
+   "pixelHash": "183b512777b01013",
+   "contentHash": "90eb91fee1cb52ae",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 13,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4",
+      "12x12 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.7,
+     "wPct": 21,
+     "cell": 5
+    },
+    "footPct": 12.9,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|1024",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86636,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep32/card-1024.png",
+   "pixelHash": "31c8e33a9c5e0c09",
+   "contentHash": "6c563d8c50a5f188",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86633,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep29/card-1280.png",
+   "pixelHash": "e284ce35e0898e1a",
+   "contentHash": "fa943104b5eb5f5b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86634,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep30/card-1366x768.png",
+   "pixelHash": "b569d0e518a7e184",
+   "contentHash": "b7c8571d5107d545",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|card|820",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86635,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep31/card-820.png",
+   "pixelHash": "47db9c449a4722b5",
+   "contentHash": "ba52c23c8096aa93",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86638,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep34/quiz-1280.png",
+   "pixelHash": "84b509a96a8fc8a5",
+   "contentHash": "207887a9c345e8f6",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86637,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep33/worksheet-1280.png",
+   "pixelHash": "d2f0d3dcd5a5b98f",
+   "contentHash": "883c790ed1f9ae7a",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 18,
+    "colours": 9,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86614,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep10/scripted-model-L-key-p1.png",
+   "pixelHash": "41b67e3c6a35e850",
+   "contentHash": "49f57762b78e2879",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.5,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 8.9,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86614,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep10/scripted-model-L-key-p2.png",
+   "pixelHash": "f26bf73b92ffc991",
+   "contentHash": "1786400f7f502710",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.5,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 12.9,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86614,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep10/scripted-model-L-p1.png",
+   "pixelHash": "41b67e3c6a35e850",
+   "contentHash": "d5634712ac42516b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.5,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 8.9,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86614,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep10/scripted-model-L-p2.png",
+   "pixelHash": "f26bf73b92ffc991",
+   "contentHash": "634b35565fb243cd",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.5,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 12.9,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86613,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep9/scripted-model-M-key-p1.png",
+   "pixelHash": "b24bb3d7731936b1",
+   "contentHash": "6dfcf2003d11f549",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 15.5,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86613,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep9/scripted-model-M-key-p2.png",
+   "pixelHash": "7a4ab2d398adf014",
+   "contentHash": "3a178755177beed6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 19.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86613,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep9/scripted-model-M-p1.png",
+   "pixelHash": "b24bb3d7731936b1",
+   "contentHash": "acbee0ff06fef476",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 15.5,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|scripted-model|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86613,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep9/scripted-model-M-p2.png",
+   "pixelHash": "7a4ab2d398adf014",
+   "contentHash": "c1c5c9506ef7c527",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 19.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|stretch|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "stretch",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86630,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep26/stretch-L-key-p1.png",
+   "pixelHash": "90f59b7b8d5bd89e",
+   "contentHash": "8ad77d1cbc74cbee",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "60x13 mm ×6",
+      "47x13 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 2.4,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|stretch|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "stretch",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86630,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep26/stretch-L-p1.png",
+   "pixelHash": "b901aec659949e4b",
+   "contentHash": "8b353a27682f1bff",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "60x13 mm ×6",
+      "30x13 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 2.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|stretch|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "stretch",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86629,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep25/stretch-M-key-p1.png",
+   "pixelHash": "5afbc71d34189927",
+   "contentHash": "9466338740a3b04e",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 22,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "60x11 mm ×3",
+      "28x11 mm ×3",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|stretch|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "stretch",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86629,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep25/stretch-M-p1.png",
+   "pixelHash": "8ba7eca80662f132",
+   "contentHash": "210341b9e4cffc73",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "60x11 mm ×3",
+      "28x11 mm ×3",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|test|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86610,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep6/test-L-key-p1.png",
+   "pixelHash": "cda81e0ed119eaa7",
+   "contentHash": "6e6d34e0afa5be90",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 13.5,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86610,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep6/test-L-p1.png",
+   "pixelHash": "90a9d46d5724331f",
+   "contentHash": "bad21ee3756e75ac",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 13.5,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|test|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86609,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep5/test-M-key-p1.png",
+   "pixelHash": "b2af544a5ca2e046",
+   "contentHash": "5eed27346f73e962",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "18x22 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 6
+    },
+    "footPct": 3.7,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86609,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep5/test-M-p1.png",
+   "pixelHash": "bd7bc434e6ea383b",
+   "contentHash": "33cbb701324be78a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "18x22 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 6
+    },
+    "footPct": 3.7,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86626,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep22/true-false-L-key-p1.png",
+   "pixelHash": "5afe1d95af78afc2",
+   "contentHash": "042364a18f2a516c",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 10.5
+    },
+    "slots": {
+     "n": 20,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4",
+      "86x7 mm ×4",
+      "25x10 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 5.9,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 1.8,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86626,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep22/true-false-L-p1.png",
+   "pixelHash": "4ad78befc41c7cb6",
+   "contentHash": "71dc403797f1400a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 20,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "18x26 mm ×4",
+      "86x7 mm ×4",
+      "25x10 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 5.9,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 1.8,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86625,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep21/true-false-M-key-p1.png",
+   "pixelHash": "08fb10311972cf5b",
+   "contentHash": "e4fe529157fdbcd1",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 9.1
+    },
+    "slots": {
+     "n": 20,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4",
+      "86x6 mm ×4",
+      "20x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 7,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 16.4,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:mixed_numbers_intro|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:mixed_numbers_intro",
+   "label": "Partition a Mixed Number",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 86625,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/fractions__mixed_numbers_intro__ep21/true-false-M-p1.png",
+   "pixelHash": "b1c298b089a6af5a",
+   "contentHash": "646c656bbbee12f7",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 20,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "18x22 mm ×4",
+      "86x6 mm ×4",
+      "20x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 7,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 16.4,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85106,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep14/error-analysis-L-key-p1.png",
+   "pixelHash": "d08a905531db2425",
+   "contentHash": "4851d82542283444",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "44x38 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 14.7,
+     "cell": 4
+    },
+    "footPct": 9.4,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85106,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep14/error-analysis-L-p1.png",
+   "pixelHash": "2c5adb9f1265527f",
+   "contentHash": "e3046d451a919882",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "44x38 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 14.7,
+     "cell": 4
+    },
+    "footPct": 9.4,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85105,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep13/error-analysis-M-key-p1.png",
+   "pixelHash": "f35701d6797d75e4",
+   "contentHash": "82cd056d4d7e212f",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×4",
+      "40x34 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 19.3,
+     "cell": 1
+    },
+    "footPct": 18.7,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85105,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep13/error-analysis-M-p1.png",
+   "pixelHash": "dcd9fb16a407c22a",
+   "contentHash": "5b5fdd846ef6498f",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×4",
+      "40x34 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 19.3,
+     "cell": 1
+    },
+    "footPct": 18.7,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|guided|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85104,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep12/guided-L-key-p1.png",
+   "pixelHash": "7afd084ca410bdec",
+   "contentHash": "e54e6df84b102ea7",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 25.8,
+     "wPct": 10.6,
+     "cell": 6
+    },
+    "footPct": 28.3,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85104,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep12/guided-L-p1.png",
+   "pixelHash": "cd095b409353b904",
+   "contentHash": "0a0051dd1ede273c",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 25.8,
+     "wPct": 10.6,
+     "cell": 6
+    },
+    "footPct": 28.3,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|guided|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85103,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep11/guided-M-key-p1.png",
+   "pixelHash": "f8a889f4ea72d705",
+   "contentHash": "0edbca5f0877468e",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 15.8
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 27.4,
+     "wPct": 17.7,
+     "cell": 1
+    },
+    "footPct": 24.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85103,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep11/guided-M-p1.png",
+   "pixelHash": "3a80edcd8dc142b3",
+   "contentHash": "9bebbb6bd3903388",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 15.8
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 27.4,
+     "wPct": 17.7,
+     "cell": 1
+    },
+    "footPct": 24.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85094,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep2/independent-L-key-p1.png",
+   "pixelHash": "132a4f719c725d37",
+   "contentHash": "fac1dd6ba695400c",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 12.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85094,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep2/independent-L-p1.png",
+   "pixelHash": "3a69a9de9bee49ed",
+   "contentHash": "ce12478229ad8a21",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 12.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85093,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep1/independent-M-key-p1.png",
+   "pixelHash": "5144a63d8303094e",
+   "contentHash": "51e9b658acf19932",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:130784a1|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 85133,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep41-o130784a1/independent-M-key-p1.png",
+   "pixelHash": "0ec7ec5dc39f38d6",
+   "contentHash": "cff11c81ccfbdbd2",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 18.5,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:130784a1|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 85133,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep41-o130784a1/independent-M-p1.png",
+   "pixelHash": "24431ae4435e104c",
+   "contentHash": "7b3134350b663bb1",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 18.5,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:4d307af4|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 85127,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep35-o4d307af4/independent-M-key-p1.png",
+   "pixelHash": "5e13e7d633f1423b",
+   "contentHash": "6f0a7a7078a38c09",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:4d307af4|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 85127,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep35-o4d307af4/independent-M-p1.png",
+   "pixelHash": "41d7d14a84bf0123",
+   "contentHash": "62219d6b65acb43c",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:7004f595|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 85129,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep37-o7004f595/independent-M-key-p1.png",
+   "pixelHash": "a4761f058de6ae25",
+   "contentHash": "e6fec4f4da8c5acf",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:7004f595|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 85129,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep37-o7004f595/independent-M-p1.png",
+   "pixelHash": "77f0aa6ad2df1123",
+   "contentHash": "02f209475bf09ca3",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:a1af228f|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 85131,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep39-oa1af228f/independent-M-key-p1.png",
+   "pixelHash": "c00206b19e3a16e5",
+   "contentHash": "fb4c20ff35f0f3bc",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|o:a1af228f|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 85131,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep39-oa1af228f/independent-M-p1.png",
+   "pixelHash": "350e1c162a3b89e7",
+   "contentHash": "fbbfd69f9af01a1c",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85093,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep1/independent-M-p1.png",
+   "pixelHash": "2dff7bd5bd659c06",
+   "contentHash": "d4bda88b0fb8e836",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85120,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep28/lesson-L-key-p1.png",
+   "pixelHash": "5bc49bfb040fbd41",
+   "contentHash": "972ac93d8f3354ae",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 19.7,
+     "wPct": 9.3,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85120,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep28/lesson-L-key-p2.png",
+   "pixelHash": "efb910a0dc40e923",
+   "contentHash": "03a8ee7890f531ba",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x11 mm ×2",
+      "179x11 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 18.9,
+     "cell": 6
+    },
+    "footPct": 18.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85120,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep28/lesson-L-key-p3.png",
+   "pixelHash": "f8ada3f76f199ca5",
+   "contentHash": "d1f19e002cb6b0a2",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 4.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85120,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep28/lesson-L-p1.png",
+   "pixelHash": "cce5c7e35f697c36",
+   "contentHash": "4bd2cd2968b6579b",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 19.7,
+     "wPct": 9.3,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85120,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep28/lesson-L-p2.png",
+   "pixelHash": "63941332cd981f29",
+   "contentHash": "86f4d3b4645f4a59",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x11 mm ×2",
+      "179x11 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 18.9,
+     "cell": 6
+    },
+    "footPct": 18.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85120,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep28/lesson-L-p3.png",
+   "pixelHash": "e6caab6cfbaac500",
+   "contentHash": "a97c73adc8c904f9",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 4.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85119,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep27/lesson-M-key-p1.png",
+   "pixelHash": "397d53466f2ad190",
+   "contentHash": "08962a09cfddf8d7",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 19.7,
+     "wPct": 9.3,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85119,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep27/lesson-M-key-p2.png",
+   "pixelHash": "5c69060556428de2",
+   "contentHash": "bfbac39a6f6067ae",
+   "measured": {
+    "cells": 9,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8.4
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x9 mm ×4",
+      "179x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 25.4,
+     "wPct": 18.9,
+     "cell": 7
+    },
+    "footPct": 9.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85119,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep27/lesson-M-key-p3.png",
+   "pixelHash": "6c19163fc1ac112b",
+   "contentHash": "c26897b1d1fa2dce",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85119,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep27/lesson-M-p1.png",
+   "pixelHash": "1c679b9872f427c2",
+   "contentHash": "a84d73ce7fdfea3b",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 19.7,
+     "wPct": 9.3,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85119,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep27/lesson-M-p2.png",
+   "pixelHash": "92dfc8d334e9c5d4",
+   "contentHash": "e8c5bd81e42faec4",
+   "measured": {
+    "cells": 9,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8.4
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x9 mm ×4",
+      "179x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 25.4,
+     "wPct": 18.9,
+     "cell": 7
+    },
+    "footPct": 9.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85119,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep27/lesson-M-p3.png",
+   "pixelHash": "07e55647b639ca27",
+   "contentHash": "51574bf964b009cf",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|mixed-practice|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85112,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep20/mixed-practice-L-key-p1.png",
+   "pixelHash": "0d99b2836b0e9500",
+   "contentHash": "4fa7f44059fa99ac",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.4,
+     "cell": 8
+    },
+    "footPct": 12,
+    "fits": "4x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|mixed-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85112,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep20/mixed-practice-L-p1.png",
+   "pixelHash": "2e4c787cb0190293",
+   "contentHash": "6215a35754d296ec",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.4,
+     "cell": 8
+    },
+    "footPct": 12,
+    "fits": "4x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|mixed-practice|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85111,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep19/mixed-practice-M-key-p1.png",
+   "pixelHash": "82d2271ffc497eff",
+   "contentHash": "b25b22cc75ca8b02",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 26.9,
+     "wPct": 15.5,
+     "cell": 12
+    },
+    "footPct": 2.7,
+    "fits": "6x6",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|mixed-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85111,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep19/mixed-practice-M-p1.png",
+   "pixelHash": "1ad4fcb0536a4420",
+   "contentHash": "4ff57b7dc2e299dd",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 26.9,
+     "wPct": 15.5,
+     "cell": 12
+    },
+    "footPct": 2.7,
+    "fits": "6x6",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85096,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "a13e5b53c5da5935",
+   "contentHash": "f78d75d179e7e9e1",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 12.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85096,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep4/more-practice-L-p1.png",
+   "pixelHash": "015c61fb1887f051",
+   "contentHash": "9a867c7ed3943d39",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 12.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85095,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "1903ef35ec236352",
+   "contentHash": "821842c4270f0bf8",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85095,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep3/more-practice-M-p1.png",
+   "pixelHash": "426aafff612c4b6c",
+   "contentHash": "9c7dcc404d5cf718",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:130784a1|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 85134,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep42-o130784a1/card-1280.png",
+   "pixelHash": "e15ef4f35d68160e",
+   "contentHash": "6f0dadb705ba5efe",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:4d307af4|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 85128,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep36-o4d307af4/card-1280.png",
+   "pixelHash": "bee6302304c4d8e2",
+   "contentHash": "83c61b0a80be7671",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:7004f595|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 85130,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep38-o7004f595/card-1280.png",
+   "pixelHash": "d0a97b37455b2808",
+   "contentHash": "3e31ebdf20f54736",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|o:a1af228f|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 85132,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep40-oa1af228f/card-1280.png",
+   "pixelHash": "925cc05f8b9712c0",
+   "contentHash": "d6742aeebb463552",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|opener|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85100,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep8/opener-L-key-p1.png",
+   "pixelHash": "37e3f86b832d7789",
+   "contentHash": "474e5415b7cd4a2e",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×7"
+     ]
+    },
+    "band": {
+     "hPct": 26.3,
+     "wPct": 10.6,
+     "cell": 1
+    },
+    "footPct": 4.3,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85100,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep8/opener-L-p1.png",
+   "pixelHash": "56e5b2f2fcd37703",
+   "contentHash": "da023c79d7511453",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×7"
+     ]
+    },
+    "band": {
+     "hPct": 26.3,
+     "wPct": 10.6,
+     "cell": 1
+    },
+    "footPct": 4.3,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|opener|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85099,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep7/opener-M-key-p1.png",
+   "pixelHash": "b0a2d591ab003c1b",
+   "contentHash": "b20ca5fd63e592c5",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×7"
+     ]
+    },
+    "band": {
+     "hPct": 27.2,
+     "wPct": 17.7,
+     "cell": 1
+    },
+    "footPct": 20.9,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85099,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep7/opener-M-p1.png",
+   "pixelHash": "349b144ba79d20ce",
+   "contentHash": "f01d17f84f1c4144",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×7"
+     ]
+    },
+    "band": {
+     "hPct": 27.2,
+     "wPct": 17.7,
+     "cell": 1
+    },
+    "footPct": 20.9,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85110,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "8c4571980b98be12",
+   "contentHash": "45a70416acdd8c28",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.6,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 27.2,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85110,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "0d392e8b664badbf",
+   "contentHash": "41dcefb425c423da",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.6,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 27.2,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85109,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "ce5c38551910b35f",
+   "contentHash": "beeae38e6c33c045",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 17.4,
+     "wPct": 19.4,
+     "cell": 5
+    },
+    "footPct": 12.3,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85109,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "7c8237444e96f90a",
+   "contentHash": "3e402abbe34168ea",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 17.4,
+     "wPct": 19.4,
+     "cell": 5
+    },
+    "footPct": 12.3,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85116,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep24/reason-it-L-key-p1.png",
+   "pixelHash": "6863c88850cddd00",
+   "contentHash": "260507427208ac56",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "12x12 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 2.7,
+     "cell": 2
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85116,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep24/reason-it-L-p1.png",
+   "pixelHash": "76c75f0a0f96c82e",
+   "contentHash": "564006e5ec807cf3",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "12x12 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 2.7,
+     "cell": 2
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85115,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep23/reason-it-M-key-p1.png",
+   "pixelHash": "a38b92841c4e4081",
+   "contentHash": "44712a4a5642cb9f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 15,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x9 mm ×6",
+      "12x12 mm ×6",
+      "14x8 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 8,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 5.5,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85115,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep23/reason-it-M-p1.png",
+   "pixelHash": "e479213d3b3af7d4",
+   "contentHash": "0bb69cb04169fd0d",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 15,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x9 mm ×6",
+      "12x12 mm ×6",
+      "14x8 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 8,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 5.5,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|review|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85108,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep16/review-L-key-p1.png",
+   "pixelHash": "81d851c7cc06a4cb",
+   "contentHash": "c0242271a724a17a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 24.6,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 8.5,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85108,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep16/review-L-p1.png",
+   "pixelHash": "3cd24d416671b767",
+   "contentHash": "1f3036cfbf4405a1",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 24.6,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 8.5,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|review|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85107,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep15/review-M-key-p1.png",
+   "pixelHash": "08a5ec2dd3d42cf7",
+   "contentHash": "b11535c04d15b77e",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x9 mm ×8",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 26.9,
+     "wPct": 19.4,
+     "cell": 1
+    },
+    "footPct": 2.2,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85107,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep15/review-M-p1.png",
+   "pixelHash": "32824779ad549abf",
+   "contentHash": "c63ce1d593ce14aa",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x9 mm ×8",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 26.9,
+     "wPct": 19.4,
+     "cell": 1
+    },
+    "footPct": 2.2,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|1024",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85124,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep32/card-1024.png",
+   "pixelHash": "3b9c6c3e7c71368e",
+   "contentHash": "0b673a09ba6db2bf",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85121,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep29/card-1280.png",
+   "pixelHash": "6b98980ea6765acc",
+   "contentHash": "787adb36f40907ae",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85122,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep30/card-1366x768.png",
+   "pixelHash": "4e43b7231c270c67",
+   "contentHash": "b403e7c020cb6183",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|card|820",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85123,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep31/card-820.png",
+   "pixelHash": "30500df402c66cf2",
+   "contentHash": "d077650650e14516",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85126,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep34/quiz-1280.png",
+   "pixelHash": "d4bf2b5795037162",
+   "contentHash": "33c9851c7743d4b0",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85125,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep33/worksheet-1280.png",
+   "pixelHash": "a4cf7757eb372329",
+   "contentHash": "720e13c29835c4cb",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 12,
+    "colours": 9,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85102,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep10/scripted-model-L-key-p1.png",
+   "pixelHash": "857198293be1036f",
+   "contentHash": "255106b0ddc76805",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 12
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 21.3,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 47.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85102,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep10/scripted-model-L-p1.png",
+   "pixelHash": "857198293be1036f",
+   "contentHash": "e3bca72ad3f100b1",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 12
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 21.3,
+     "wPct": 8.5,
+     "cell": 1
+    },
+    "footPct": 47.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85101,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep9/scripted-model-M-key-p1.png",
+   "pixelHash": "0af0755d6c2698e6",
+   "contentHash": "8ad723e2083ecfdd",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 21.3,
+     "wPct": 15.5,
+     "cell": 1
+    },
+    "footPct": 57.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85101,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep9/scripted-model-M-p1.png",
+   "pixelHash": "0af0755d6c2698e6",
+   "contentHash": "19699fb2921bc0a5",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 21.3,
+     "wPct": 15.5,
+     "cell": 1
+    },
+    "footPct": 57.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|stretch|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "stretch",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85118,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep26/stretch-L-key-p1.png",
+   "pixelHash": "a9e882dbaa752ba1",
+   "contentHash": "33c79272f6a16294",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 15,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x15 mm ×24",
+      "35x15 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 18.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|stretch|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "stretch",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85118,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep26/stretch-L-p1.png",
+   "pixelHash": "03e7a08cef1ffc0b",
+   "contentHash": "5af869ff33a5ce1e",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 15,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x15 mm ×24",
+      "35x15 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 18.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|stretch|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "stretch",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85117,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep25/stretch-M-key-p1.png",
+   "pixelHash": "039d0cec6f87ca0d",
+   "contentHash": "3068e211c3377627",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 13,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "20x13 mm ×24",
+      "30x13 mm ×6",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 27.5,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|stretch|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "stretch",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85117,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep25/stretch-M-p1.png",
+   "pixelHash": "2df749d7486f90b4",
+   "contentHash": "4ca859653835662b",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 13,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "20x13 mm ×24",
+      "30x13 mm ×6",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 27.5,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|test|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85098,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep6/test-L-key-p1.png",
+   "pixelHash": "ac4234f546c0c1a1",
+   "contentHash": "2afab156a47187e4",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 12.8,
+     "cell": 1
+    },
+    "footPct": 12.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85098,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep6/test-L-p1.png",
+   "pixelHash": "47b9369d982aa224",
+   "contentHash": "07d8cc1994c1775b",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "14x11 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 24.7,
+     "wPct": 12.8,
+     "cell": 1
+    },
+    "footPct": 12.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|test|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85097,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep5/test-M-key-p1.png",
+   "pixelHash": "ec8d2cf5c004d790",
+   "contentHash": "6a47d445572ea520",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 18.5,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85097,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep5/test-M-p1.png",
+   "pixelHash": "1bd4b7bd019c67c6",
+   "contentHash": "1b5efd6e63f43cdf",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 18.5,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85114,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep22/true-false-L-key-p1.png",
+   "pixelHash": "c8fefc8d34e6c5b9",
+   "contentHash": "517e30e26adbaf72",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      7
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "86x7 mm ×4",
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 15.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 34.5,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85114,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep22/true-false-L-p1.png",
+   "pixelHash": "c7396fc255cc1725",
+   "contentHash": "7255c69150fd93bf",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      7
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "86x7 mm ×4",
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 15.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 34.5,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85113,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep21/true-false-M-key-p1.png",
+   "pixelHash": "6dcb0ca393d198d7",
+   "contentHash": "c2bb07d496b8c30a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x9 mm ×6",
+      "86x6 mm ×6",
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 14.1,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 17.4,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_missing_factor|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_missing_factor",
+   "label": "Missing Factor with Three Numbers",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 85113,
+   "render": "design/audit/golden/lf-algebra-r1-c2/renders/multiplication__mult_three_missing_factor__ep21/true-false-M-p1.png",
+   "pixelHash": "ba406c0a5e7ef742",
+   "contentHash": "1bb73944fd24b52a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x9 mm ×6",
+      "86x6 mm ×6",
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 14.1,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 17.4,
+    "fits": "2x3",
+    "problems": 0
+   }
+  }
+ ]
+}

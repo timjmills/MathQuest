@@ -1,0 +1,7308 @@
+{
+ "tool": "tests/scripts/ws-grade-render.cjs",
+ "version": 1,
+ "name": "lf-algebra-r1-c1",
+ "template": null,
+ "envelope": null,
+ "args": "--sample /tmp/rev1/critic-1.sample.json --golden write --golden-name lf-algebra-r1-c1 --round 1",
+ "ruleSet": "87bd7550687a9ddb",
+ "ruleSetFiles": {
+  "design/audit/RUBRIC.md": "4e96cfffaedcecae",
+  "design/audit/LESSONS_LEARNED.md": "dbd7efc82b745fc3",
+  "WORKSHEET_DESIGN_STANDARD.md": "a0701ff08f2e9258",
+  "PEDAGOGY_STANDARD.md": "428a74fd164ee107",
+  "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
+  "design/PROBLEM_TYPES.md": "5eb4215072665045"
+ },
+ "round": 1,
+ "written": "2026-12-31",
+ "renders": "design/audit/golden/lf-algebra-r1-c1/renders",
+ "skills": [
+  "multiplication:multiply_three_numbers",
+  "multiplication:mult_three_two_ways"
+ ],
+ "review": "review-plan full",
+ "missing": [],
+ "asked": [
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|test|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|test|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|opener|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|opener|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|guided|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|guided|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|review|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|review|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|mixed-practice|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|mixed-practice|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|true-false|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|true-false|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|stretch|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|stretch|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:4d307af4",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:4d307af4|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:7004f595",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:7004f595|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:a1af228f",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:a1af228f|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:130784a1",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:130784a1|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:aad1a96a",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:aad1a96a|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:25d5024d",
+   "card": true
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:25d5024d|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|test|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|test|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|opener|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|opener|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|review|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|review|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|mixed-practice|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|mixed-practice|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|true-false|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|true-false|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|stretch|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|stretch|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:4d307af4",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:4d307af4|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:7004f595",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:7004f595|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:a1af228f",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:a1af228f|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:130784a1",
+   "card": true
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:130784a1|screen|card|1280",
+   "card": true
+  }
+ ],
+ "pages": [
+  {
+   "id": "multiplication:mult_three_two_ways|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31165,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep14/error-analysis-L-key-p1.png",
+   "pixelHash": "054c98cffca0107a",
+   "contentHash": "206f44b0925d00bc",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "37x38 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 2.2,
+     "wPct": 19.5,
+     "cell": 2
+    },
+    "footPct": 18.6,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31165,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep14/error-analysis-L-p1.png",
+   "pixelHash": "144cb15078cf7e09",
+   "contentHash": "df3256f28d7b092a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "37x38 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 2.2,
+     "wPct": 19.5,
+     "cell": 2
+    },
+    "footPct": 18.6,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31164,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep13/error-analysis-M-key-p1.png",
+   "pixelHash": "77b43f267a3d9b03",
+   "contentHash": "d0ce97d1b3107ac7",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "86x26 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.1,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 10,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31164,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep13/error-analysis-M-p1.png",
+   "pixelHash": "185545cf2a0fce06",
+   "contentHash": "7ac8ca55b451a847",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "86x26 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.1,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 10,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31163,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep12/guided-L-key-p1.png",
+   "pixelHash": "bf4bf4d9858038a8",
+   "contentHash": "c6c6aff66f9f4e8c",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 8.7,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 35.8,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|L|key|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31163,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep12/guided-L-key-p2.png",
+   "pixelHash": "0288ed75a1109fd5",
+   "contentHash": "feb12dbb1f5e4e1d",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 3.1,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 4.3,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31163,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep12/guided-L-p1.png",
+   "pixelHash": "a243898a6010c6b0",
+   "contentHash": "ad451bba1b6aa94a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 8.7,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 35.8,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|L|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31163,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep12/guided-L-p2.png",
+   "pixelHash": "35c150cbdc8af18b",
+   "contentHash": "1bef0c4b69957e8e",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 28
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 3.1,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 4.3,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31162,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep11/guided-M-key-p1.png",
+   "pixelHash": "226fe1372b9dbba8",
+   "contentHash": "9cd323453e4dd009",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 13
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 12.9,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 20.8,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31162,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep11/guided-M-p1.png",
+   "pixelHash": "3b1c88d7cc0fa04f",
+   "contentHash": "73f6a7b925063a39",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 13
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 12.9,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 20.8,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31153,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep2/independent-L-key-p1.png",
+   "pixelHash": "ddbcaadb5d907120",
+   "contentHash": "d1c50f24625a2340",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.3,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31153,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep2/independent-L-p1.png",
+   "pixelHash": "58e66d50e891dacb",
+   "contentHash": "852d4db2636219cf",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.3,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31152,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep1/independent-M-key-p1.png",
+   "pixelHash": "50ce171ab41ba79c",
+   "contentHash": "f8e90a6c802f903f",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:130784a1|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 31192,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep41-o130784a1/independent-M-key-p1.png",
+   "pixelHash": "7b0b7906e8b1d3cf",
+   "contentHash": "925cff87b96369b7",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 26.5,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:130784a1|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 31192,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep41-o130784a1/independent-M-p1.png",
+   "pixelHash": "fc5d846b7e2371c8",
+   "contentHash": "7ba4782788e311e0",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 26.5,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:4d307af4|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 31186,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep35-o4d307af4/independent-M-key-p1.png",
+   "pixelHash": "f11b47e16bb1e2ec",
+   "contentHash": "40d836a06791950a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:4d307af4|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 31186,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep35-o4d307af4/independent-M-p1.png",
+   "pixelHash": "b277bcb34d2e884a",
+   "contentHash": "9e6ed6971f97eb52",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:7004f595|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 31188,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep37-o7004f595/independent-M-key-p1.png",
+   "pixelHash": "fdac2ed626f2b66d",
+   "contentHash": "51025d28f9963e3a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:7004f595|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 31188,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep37-o7004f595/independent-M-p1.png",
+   "pixelHash": "ad8cf62c88267fbd",
+   "contentHash": "dac1da7107df14a0",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:a1af228f|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 31190,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep39-oa1af228f/independent-M-key-p1.png",
+   "pixelHash": "633c95eedf7be064",
+   "contentHash": "a7e6cfd317d3c66a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|o:a1af228f|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 31190,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep39-oa1af228f/independent-M-p1.png",
+   "pixelHash": "2306953871c9777b",
+   "contentHash": "5deb686b633c7ba5",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31152,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep1/independent-M-p1.png",
+   "pixelHash": "c88d4e3c579284e5",
+   "contentHash": "204a9290ccd7ca1d",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31179,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep28/lesson-L-key-p1.png",
+   "pixelHash": "b843201fbb8ce7a6",
+   "contentHash": "28402cd2540eeb66",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 21.9,
+     "wPct": 4.3,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31179,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep28/lesson-L-key-p2.png",
+   "pixelHash": "e65786be20b2e74a",
+   "contentHash": "a5896fc8a55a1043",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x10 mm ×2",
+      "179x11 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.4,
+     "wPct": 23.2,
+     "cell": 1
+    },
+    "footPct": 3.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31179,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep28/lesson-L-key-p3.png",
+   "pixelHash": "8bde69ef488c795f",
+   "contentHash": "bd1fd87281eada0d",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 2.9,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 4.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31179,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep28/lesson-L-p1.png",
+   "pixelHash": "27170585c69380b9",
+   "contentHash": "1c92c70eaceb71d2",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 21.9,
+     "wPct": 4.3,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31179,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep28/lesson-L-p2.png",
+   "pixelHash": "f2544754f04aa785",
+   "contentHash": "98153145719d50ca",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x10 mm ×2",
+      "179x11 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 15.5,
+     "wPct": 23.2,
+     "cell": 5
+    },
+    "footPct": 3.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31179,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep28/lesson-L-p3.png",
+   "pixelHash": "3167e530169bfddf",
+   "contentHash": "435ff772cb6b4667",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 2.9,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 4.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep27/lesson-M-key-p1.png",
+   "pixelHash": "6a240f65fb2ff6c7",
+   "contentHash": "8dd2c6dd4c8782ff",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 21.9,
+     "wPct": 4.3,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep27/lesson-M-key-p2.png",
+   "pixelHash": "19de16a7f0f22e1c",
+   "contentHash": "e803098f4a7a54d3",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4",
+      "179x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 12.3,
+     "wPct": 18.9,
+     "cell": 1
+    },
+    "footPct": 19,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep27/lesson-M-key-p3.png",
+   "pixelHash": "4b8dbae4f2e09422",
+   "contentHash": "958afbe495c7c6c7",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep27/lesson-M-p1.png",
+   "pixelHash": "61bc1dfed1818493",
+   "contentHash": "427851a24f9e1707",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 21.9,
+     "wPct": 4.3,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep27/lesson-M-p2.png",
+   "pixelHash": "3610bbd169526e50",
+   "contentHash": "82825438df69ae9f",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4",
+      "179x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 15.5,
+     "wPct": 18.9,
+     "cell": 5
+    },
+    "footPct": 19,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep27/lesson-M-p3.png",
+   "pixelHash": "3eb87dc909934628",
+   "contentHash": "cf48d69866514308",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|mixed-practice|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31171,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep20/mixed-practice-L-key-p1.png",
+   "pixelHash": "ced6e39d44e4b897",
+   "contentHash": "0ae59ade5472bd53",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 14.2,
+     "cell": 4
+    },
+    "footPct": 12.3,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|mixed-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31171,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep20/mixed-practice-L-p1.png",
+   "pixelHash": "82f99917b31df11b",
+   "contentHash": "26a2895067fb29b5",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 14.2,
+     "cell": 4
+    },
+    "footPct": 12.3,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|mixed-practice|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31170,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep19/mixed-practice-M-key-p1.png",
+   "pixelHash": "4dda3568893f3864",
+   "contentHash": "4f84c6e20db33571",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 21.9,
+     "cell": 6
+    },
+    "footPct": 5.5,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|mixed-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31170,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep19/mixed-practice-M-p1.png",
+   "pixelHash": "93e6fa4e10e3ba96",
+   "contentHash": "cfd891826c4536c2",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 21.9,
+     "cell": 6
+    },
+    "footPct": 5.5,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31155,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "cb4de59a5478bbb3",
+   "contentHash": "9ec4d4ea6b2b89cc",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.3,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31155,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep4/more-practice-L-p1.png",
+   "pixelHash": "718c9368aab833f5",
+   "contentHash": "88135a14de014306",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.3,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31154,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "c892f4742be229b0",
+   "contentHash": "4843b8703520a542",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31154,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep3/more-practice-M-p1.png",
+   "pixelHash": "e1cce922c40ffb95",
+   "contentHash": "6a43aaba1a86214d",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:130784a1|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 31193,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep42-o130784a1/card-1280.png",
+   "pixelHash": "fb9d99b0d8d18ad9",
+   "contentHash": "4edbdc0b25cc2b75",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:4d307af4|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 31187,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep36-o4d307af4/card-1280.png",
+   "pixelHash": "42fd8328072ee673",
+   "contentHash": "dc5dc2fa71dc8bb8",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:7004f595|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 31189,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep38-o7004f595/card-1280.png",
+   "pixelHash": "4f1cbe909088a740",
+   "contentHash": "7945f78f0b0894a1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|o:a1af228f|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 31191,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep40-oa1af228f/card-1280.png",
+   "pixelHash": "69e7267cc1239cef",
+   "contentHash": "bf6dcdba13a5382e",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|opener|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep8/opener-L-key-p1.png",
+   "pixelHash": "5969bb1462fde7b2",
+   "contentHash": "71b1e61aa00772ef",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 14.3,
+     "cell": 3
+    },
+    "footPct": 4.8,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep8/opener-L-p1.png",
+   "pixelHash": "730894daf6f16b70",
+   "contentHash": "d12fac6e2d6920e2",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 14.3,
+     "cell": 3
+    },
+    "footPct": 4.8,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|opener|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31158,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep7/opener-M-key-p1.png",
+   "pixelHash": "2b209053634925a8",
+   "contentHash": "3b97489d6b4282e1",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 15.8
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 3
+    },
+    "footPct": 30.1,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31158,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep7/opener-M-p1.png",
+   "pixelHash": "a6e5f20192c882b0",
+   "contentHash": "a098951b67524964",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 15.8
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 3
+    },
+    "footPct": 30.1,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31169,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "5a011ca65aa91172",
+   "contentHash": "e60dbc396229b39d",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.6,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 27.2,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31169,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "1de42709fc6d8e3a",
+   "contentHash": "21b826712be29216",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.6,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 27.2,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31168,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "bde4d5dbc7ae1d4f",
+   "contentHash": "b3a1e2308e12af21",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 17.4,
+     "wPct": 19.4,
+     "cell": 5
+    },
+    "footPct": 12.3,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31168,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "1f44da8e13124ab9",
+   "contentHash": "f95d41d089da702d",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 17.4,
+     "wPct": 19.4,
+     "cell": 5
+    },
+    "footPct": 12.3,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31175,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep24/reason-it-L-key-p1.png",
+   "pixelHash": "91a8a1498b9242ac",
+   "contentHash": "1a4b045e5acc7adf",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 4.3,
+     "cell": 2
+    },
+    "footPct": 6.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31175,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep24/reason-it-L-p1.png",
+   "pixelHash": "ba9531fb8f5866d4",
+   "contentHash": "e7ac16998484e0c6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 4.3,
+     "cell": 2
+    },
+    "footPct": 6.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31174,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep23/reason-it-M-key-p1.png",
+   "pixelHash": "d417f744331ed51f",
+   "contentHash": "229735043a37cb6c",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.3,
+     "wPct": 10.3,
+     "cell": 1
+    },
+    "footPct": 22.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31174,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep23/reason-it-M-p1.png",
+   "pixelHash": "828abea0d107ce26",
+   "contentHash": "afec9a5e52d75d4e",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.3,
+     "wPct": 10.3,
+     "cell": 1
+    },
+    "footPct": 22.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|review|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31167,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep16/review-L-key-p1.png",
+   "pixelHash": "2cd9828db7678e2b",
+   "contentHash": "8dbbf02168d8fab4",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.5,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 12.3,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31167,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep16/review-L-p1.png",
+   "pixelHash": "965bc5086315cf32",
+   "contentHash": "66785d23ebd67519",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.5,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 12.3,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|review|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31166,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep15/review-M-key-p1.png",
+   "pixelHash": "0adda4df74d72d55",
+   "contentHash": "32514bc7e1743f3e",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 8.6,
+     "wPct": 22,
+     "cell": 5
+    },
+    "footPct": 9,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31166,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep15/review-M-p1.png",
+   "pixelHash": "d642a2944e363447",
+   "contentHash": "cdc3169f21b75c62",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 8.6,
+     "wPct": 22,
+     "cell": 5
+    },
+    "footPct": 9,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|1024",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31183,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep32/card-1024.png",
+   "pixelHash": "6f31febf77df4c3d",
+   "contentHash": "7945f78f0b0894a1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31180,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep29/card-1280.png",
+   "pixelHash": "df406a4c20702269",
+   "contentHash": "66ad7b4798907f8b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31181,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep30/card-1366x768.png",
+   "pixelHash": "ab74b016447499f4",
+   "contentHash": "10f92cf17c465658",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|card|820",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31182,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep31/card-820.png",
+   "pixelHash": "61ccabd54a82b6f3",
+   "contentHash": "69ec84f4df1df3bf",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31185,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep34/quiz-1280.png",
+   "pixelHash": "decda35d678ce16a",
+   "contentHash": "2ef55afb7a7e626c",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31184,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep33/worksheet-1280.png",
+   "pixelHash": "b3292eb6d62592f7",
+   "contentHash": "aa31bb9d5760dcff",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 12,
+    "colours": 9,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31161,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep10/scripted-model-L-key-p1.png",
+   "pixelHash": "e77a68e930eceb3e",
+   "contentHash": "c1ec3ef99ac9b0b2",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 12
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 5.1,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 14.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31161,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep10/scripted-model-L-p1.png",
+   "pixelHash": "e77a68e930eceb3e",
+   "contentHash": "a98fd100af044835",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 12
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 5.1,
+     "wPct": 14.3,
+     "cell": 4
+    },
+    "footPct": 14.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep9/scripted-model-M-key-p1.png",
+   "pixelHash": "f365287338ffae08",
+   "contentHash": "8ac479d7631f0455",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 22,
+     "cell": 4
+    },
+    "footPct": 30.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep9/scripted-model-M-p1.png",
+   "pixelHash": "f365287338ffae08",
+   "contentHash": "c377f58ef89e3214",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 22,
+     "cell": 4
+    },
+    "footPct": 30.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|stretch|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "stretch",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31177,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep26/stretch-L-key-p1.png",
+   "pixelHash": "68af5cc2c629dbc8",
+   "contentHash": "50282c392505d724",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 15,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x15 mm ×24",
+      "35x15 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 18.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|stretch|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "stretch",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31177,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep26/stretch-L-p1.png",
+   "pixelHash": "b2a1651e489348e1",
+   "contentHash": "5fce5a246f77f082",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 15,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x15 mm ×24",
+      "35x15 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 18.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|stretch|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "stretch",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31176,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep25/stretch-M-key-p1.png",
+   "pixelHash": "fee218529cf64a7f",
+   "contentHash": "30dfba77cf18cdfe",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 13,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 22,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "20x13 mm ×16",
+      "30x13 mm ×4",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 38.8,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|stretch|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "stretch",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31176,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep25/stretch-M-p1.png",
+   "pixelHash": "c8bf0fe6a9dc8943",
+   "contentHash": "461ccbf4c0d63cde",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 13,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 22,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "20x13 mm ×16",
+      "30x13 mm ×4",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 38.8,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|test|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31157,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep6/test-L-key-p1.png",
+   "pixelHash": "34030efe0d78d783",
+   "contentHash": "2c19ab4f12b37c1e",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.3,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31157,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep6/test-L-p1.png",
+   "pixelHash": "fb339dd48cdd48db",
+   "contentHash": "882302a36a0388f4",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 4.3,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|test|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31156,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep5/test-M-key-p1.png",
+   "pixelHash": "c86bc894b7c2c633",
+   "contentHash": "790d35b169d5b73a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31156,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep5/test-M-p1.png",
+   "pixelHash": "c302ca899bb688cf",
+   "contentHash": "846dcf0bc190ac56",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31173,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep22/true-false-L-key-p1.png",
+   "pixelHash": "a6eccf23bddce2fa",
+   "contentHash": "871833025a939078",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "86x7 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.6,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 47.3,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31173,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep22/true-false-L-p1.png",
+   "pixelHash": "6bee5964f9db0b82",
+   "contentHash": "6eeec36cae265349",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "86x7 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.6,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 47.3,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31172,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep21/true-false-M-key-p1.png",
+   "pixelHash": "8e472461911c5a83",
+   "contentHash": "623f12573332d99a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 20,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×16",
+      "86x6 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 15.2,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:mult_three_two_ways|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:mult_three_two_ways",
+   "label": "Multiply Three Numbers Two Ways (Associative Property)",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 31172,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__mult_three_two_ways__ep21/true-false-M-p1.png",
+   "pixelHash": "1830b5bfcf39bfe1",
+   "contentHash": "6809de75e10ed784",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 20,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×16",
+      "86x6 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 15.2,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42146,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep14/error-analysis-L-key-p1.png",
+   "pixelHash": "7f283b525bc1cc0c",
+   "contentHash": "86a77b945a046657",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "86x26 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 16.3,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42146,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep14/error-analysis-L-p1.png",
+   "pixelHash": "6ef9e5863df83da8",
+   "contentHash": "ae0a505995319a4b",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "86x26 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 4.4,
+     "wPct": 3.2,
+     "cell": 4
+    },
+    "footPct": 16.3,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42145,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep13/error-analysis-M-key-p1.png",
+   "pixelHash": "50f77cebd4cc3551",
+   "contentHash": "04c30f0418a6b7e6",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "86x14 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.9,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 36.7,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42145,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep13/error-analysis-M-p1.png",
+   "pixelHash": "5631e4bdaebec9bd",
+   "contentHash": "b7307c291e6df891",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "86x14 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.9,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 36.7,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|guided|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42144,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep12/guided-L-key-p1.png",
+   "pixelHash": "dee2cd4a9738526f",
+   "contentHash": "54d06c6174950a67",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 12.1,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 22.8,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42144,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep12/guided-L-p1.png",
+   "pixelHash": "e14d278939ef0041",
+   "contentHash": "389a67fa412257fc",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 12.1,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 22.8,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|guided|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42143,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep11/guided-M-key-p1.png",
+   "pixelHash": "ad385cf7fe652f4e",
+   "contentHash": "18d4463290f52916",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 13
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 15.9,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 12.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42143,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep11/guided-M-p1.png",
+   "pixelHash": "eda49c7ceffe5855",
+   "contentHash": "2540f8c21b88574b",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 13
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 15.9,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 12.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42134,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep2/independent-L-key-p1.png",
+   "pixelHash": "6c8f2ae18e1dada9",
+   "contentHash": "21ee4c40f9b27330",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.3,
+     "cell": 6
+    },
+    "footPct": 8.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42134,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep2/independent-L-p1.png",
+   "pixelHash": "57ead4386d6c647c",
+   "contentHash": "0b4c904aa502ef26",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.3,
+     "cell": 6
+    },
+    "footPct": 8.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42133,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep1/independent-M-key-p1.png",
+   "pixelHash": "87ad04b984e14338",
+   "contentHash": "04266d1926a0427b",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:130784a1|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 42173,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep41-o130784a1/independent-M-key-p1.png",
+   "pixelHash": "5bf6495ce5c041c7",
+   "contentHash": "0a7bec8d3ea2c1db",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 10.4,
+     "wPct": 21.5,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:130784a1|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 42173,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep41-o130784a1/independent-M-p1.png",
+   "pixelHash": "3b4550b87726a1b8",
+   "contentHash": "171045cf1582b15b",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 10.4,
+     "wPct": 21.5,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:25d5024d|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtForm": "missing"
+   },
+   "optsKey": "25d5024d",
+   "seed": 42177,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep45-o25d5024d/independent-M-key-p1.png",
+   "pixelHash": "d7c857f445a44235",
+   "contentHash": "187912c5dee0f9ea",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:25d5024d|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtForm": "missing"
+   },
+   "optsKey": "25d5024d",
+   "seed": 42177,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep45-o25d5024d/independent-M-p1.png",
+   "pixelHash": "c060ce431608cee2",
+   "contentHash": "102d2687cd57997e",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "14x9 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 25,
+     "wPct": 15.1,
+     "cell": 10
+    },
+    "footPct": 13,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:4d307af4|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 42167,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep35-o4d307af4/independent-M-key-p1.png",
+   "pixelHash": "145c3033c4e82b89",
+   "contentHash": "57e7782f8c8fc6be",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:4d307af4|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 42167,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep35-o4d307af4/independent-M-p1.png",
+   "pixelHash": "a8d3896ecbe06c2e",
+   "contentHash": "3e7bbaecc3263b3b",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:7004f595|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 42169,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep37-o7004f595/independent-M-key-p1.png",
+   "pixelHash": "976ad342ce843f27",
+   "contentHash": "51283b269d246bbb",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:7004f595|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 42169,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep37-o7004f595/independent-M-p1.png",
+   "pixelHash": "d484f681869a207d",
+   "contentHash": "34d88f2e0f42abbf",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:a1af228f|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 42171,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep39-oa1af228f/independent-M-key-p1.png",
+   "pixelHash": "0ca6b845b872873b",
+   "contentHash": "8977eb992c20559c",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:a1af228f|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 42171,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep39-oa1af228f/independent-M-p1.png",
+   "pixelHash": "9febcd2af6b8452a",
+   "contentHash": "a492db7168401366",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:aad1a96a|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mtForm": "both"
+   },
+   "optsKey": "aad1a96a",
+   "seed": 42175,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep43-oaad1a96a/independent-M-key-p1.png",
+   "pixelHash": "a86e1a6c990c8f39",
+   "contentHash": "4f371fd63cf770af",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|o:aad1a96a|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mtForm": "both"
+   },
+   "optsKey": "aad1a96a",
+   "seed": 42175,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep43-oaad1a96a/independent-M-p1.png",
+   "pixelHash": "5c5d6eda7a48270b",
+   "contentHash": "3e9bfcf50eade989",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 22,
+     "cell": 6
+    },
+    "footPct": 5.8,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42133,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep1/independent-M-p1.png",
+   "pixelHash": "7e7d64c1e7d7beda",
+   "contentHash": "3525a29d2f19d628",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep28/lesson-L-key-p1.png",
+   "pixelHash": "c64b110eba6ece29",
+   "contentHash": "fcc27f8c171795c6",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 26.6,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep28/lesson-L-key-p2.png",
+   "pixelHash": "954562c2e7359cf5",
+   "contentHash": "6bfeeac5c9b6269a",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "179x11 mm ×1",
+      "17x10 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.4,
+     "wPct": 23.2,
+     "cell": 1
+    },
+    "footPct": 15.4,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep28/lesson-L-key-p3.png",
+   "pixelHash": "f0ea0d77610d8dfd",
+   "contentHash": "04f4a08bafc78b06",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep28/lesson-L-p1.png",
+   "pixelHash": "275cd3b5fcd223bd",
+   "contentHash": "07a04d3e94b25e5e",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 26.6,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep28/lesson-L-p2.png",
+   "pixelHash": "e7ba1da60658a68b",
+   "contentHash": "8c7a6a94693225ed",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "179x11 mm ×1",
+      "17x10 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 15.5,
+     "wPct": 23.2,
+     "cell": 5
+    },
+    "footPct": 15.4,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42160,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep28/lesson-L-p3.png",
+   "pixelHash": "599545090176dad5",
+   "contentHash": "d940fb3b513daab2",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep27/lesson-M-key-p1.png",
+   "pixelHash": "0fa0e1c68d22aef6",
+   "contentHash": "0f9b5268f6397add",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 26.6,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep27/lesson-M-key-p2.png",
+   "pixelHash": "bf5abad754a936a2",
+   "contentHash": "616d19bb938e4002",
+   "measured": {
+    "cells": 9,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4",
+      "179x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.9,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 4.3,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep27/lesson-M-key-p3.png",
+   "pixelHash": "32a6cd05c2b1a349",
+   "contentHash": "e5cc3770309b52be",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 5.5,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 16.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep27/lesson-M-p1.png",
+   "pixelHash": "fef6b5f4617b0632",
+   "contentHash": "0b373da0b61f063f",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 26.6,
+     "cell": 4
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep27/lesson-M-p2.png",
+   "pixelHash": "2f75d4a1bf73b0c7",
+   "contentHash": "d86d204fd85b9c91",
+   "measured": {
+    "cells": 9,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "14x8 mm ×4",
+      "179x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.9,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 4.3,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42159,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep27/lesson-M-p3.png",
+   "pixelHash": "b7311a6d3d6ac4b6",
+   "contentHash": "cb7457e591fdade5",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 5.5,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 16.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|mixed-practice|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42152,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep20/mixed-practice-L-key-p1.png",
+   "pixelHash": "c04d41e4aed4862a",
+   "contentHash": "31c11dd25dc4196e",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.2,
+     "cell": 6
+    },
+    "footPct": 7.6,
+    "fits": "4x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|mixed-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42152,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep20/mixed-practice-L-p1.png",
+   "pixelHash": "24272de7a17792bf",
+   "contentHash": "6387c423fe93e302",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.2,
+     "cell": 6
+    },
+    "footPct": 7.6,
+    "fits": "4x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|mixed-practice|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42151,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep19/mixed-practice-M-key-p1.png",
+   "pixelHash": "93c609300514ed33",
+   "contentHash": "5589f4823064c19f",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 6.5,
+     "wPct": 21.9,
+     "cell": 8
+    },
+    "footPct": 2.7,
+    "fits": "6x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|mixed-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42151,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep19/mixed-practice-M-p1.png",
+   "pixelHash": "906d0af48bbdc995",
+   "contentHash": "f01e59b3ff5c422d",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 6.5,
+     "wPct": 21.9,
+     "cell": 8
+    },
+    "footPct": 2.7,
+    "fits": "6x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42136,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "a770af79431f3db3",
+   "contentHash": "69ac9486b5979587",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.3,
+     "cell": 6
+    },
+    "footPct": 8.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42136,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep4/more-practice-L-p1.png",
+   "pixelHash": "af4aa53b0a7e7cf9",
+   "contentHash": "8af3dbbf3a4a9b0d",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.3,
+     "cell": 6
+    },
+    "footPct": 8.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42135,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "c8b0a2f490e0e65d",
+   "contentHash": "cb3a5a2db1a73d99",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42135,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep3/more-practice-M-p1.png",
+   "pixelHash": "a9e61231d38beea0",
+   "contentHash": "7d41ea7f9566cb0d",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:130784a1|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBracket": false
+   },
+   "optsKey": "130784a1",
+   "seed": 42174,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep42-o130784a1/card-1280.png",
+   "pixelHash": "0ed2f4166202aa50",
+   "contentHash": "a8ebdba5db5fac58",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:25d5024d|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtForm": "missing"
+   },
+   "optsKey": "25d5024d",
+   "seed": 42178,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep46-o25d5024d/card-1280.png",
+   "pixelHash": "a4cc072b1b275558",
+   "contentHash": "a703a1c387bc62f3",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:4d307af4|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBand": 30
+   },
+   "optsKey": "4d307af4",
+   "seed": 42168,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep36-o4d307af4/card-1280.png",
+   "pixelHash": "d33a3df2e3aeb111",
+   "contentHash": "dbc546688e0e8eb8",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:7004f595|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtBand": 60
+   },
+   "optsKey": "7004f595",
+   "seed": 42170,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep38-o7004f595/card-1280.png",
+   "pixelHash": "f2acc39d04c92cdb",
+   "contentHash": "6cff3910aae29bf6",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:a1af228f|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtPair": "any"
+   },
+   "optsKey": "a1af228f",
+   "seed": 42172,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep40-oa1af228f/card-1280.png",
+   "pixelHash": "93c6a840cb397c34",
+   "contentHash": "aabb5b65f43e81b1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|o:aad1a96a|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mtForm": "both"
+   },
+   "optsKey": "aad1a96a",
+   "seed": 42176,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep44-oaad1a96a/card-1280.png",
+   "pixelHash": "4996611453d690ec",
+   "contentHash": "f3d06242c985c38a",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|opener|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42140,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep8/opener-L-key-p1.png",
+   "pixelHash": "423b6b255d5bb664",
+   "contentHash": "f3b86c5e07e7201e",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.3,
+     "cell": 3
+    },
+    "footPct": 29.5,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42140,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep8/opener-L-p1.png",
+   "pixelHash": "12a2df491497838f",
+   "contentHash": "c43da318f158287f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 20.2
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 14.3,
+     "cell": 3
+    },
+    "footPct": 29.5,
+    "fits": "2x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|opener|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42139,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep7/opener-M-key-p1.png",
+   "pixelHash": "72c3b4716e59621c",
+   "contentHash": "0d1868d98ede883c",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 8.6,
+     "wPct": 22,
+     "cell": 2
+    },
+    "footPct": 16,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42139,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep7/opener-M-p1.png",
+   "pixelHash": "7749d63e9e903244",
+   "contentHash": "dacb9da2b924a70f",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 8.6,
+     "wPct": 22,
+     "cell": 2
+    },
+    "footPct": 16,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42150,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "ecc782abeee93af2",
+   "contentHash": "78fa935c9e961d11",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17.2,
+      11.4
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x12 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.6,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 28.8,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42150,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "09370fe49f5f341d",
+   "contentHash": "ea92d74caa08d13f",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      17.2,
+      11.4
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "17x12 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.6,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 28.8,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42149,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "e0fee89ffc4c09d5",
+   "contentHash": "3bce1e0ef51c9fe7",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14.6,
+      9.6
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "15x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 17.4,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 10.5,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42149,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "4a968a049385c67d",
+   "contentHash": "2cf495b1526e08d7",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14.6,
+      9.6
+     ],
+     "sizes": [
+      "21x11 mm ×4",
+      "15x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 17.4,
+     "wPct": 19.1,
+     "cell": 5
+    },
+    "footPct": 10.5,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42156,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep24/reason-it-L-key-p1.png",
+   "pixelHash": "f06508b491b0a1ed",
+   "contentHash": "a4573472929cd44d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.8,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 12.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42156,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep24/reason-it-L-p1.png",
+   "pixelHash": "4e13eb2b8ecf3358",
+   "contentHash": "8c2bfef3314faac2",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×6",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 5.8,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 12.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42155,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep23/reason-it-M-key-p1.png",
+   "pixelHash": "66d3e6afa71e39f9",
+   "contentHash": "035cf13bb1a57be6",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 15,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×9",
+      "12x12 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 4,
+     "cell": 2
+    },
+    "footPct": 10,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42155,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep23/reason-it-M-p1.png",
+   "pixelHash": "ca82b57f6ce26fb1",
+   "contentHash": "33bdf7127696937b",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 15,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×9",
+      "12x12 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 4,
+     "cell": 2
+    },
+    "footPct": 10,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|review|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42148,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep16/review-L-key-p1.png",
+   "pixelHash": "0e73f13deb64c72f",
+   "contentHash": "8365179ede3cb4d0",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 20.2,
+     "min": 11
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "18x13 mm ×10",
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 14.9,
+     "wPct": 14.3,
+     "cell": 6
+    },
+    "footPct": 2.5,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42148,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep16/review-L-p1.png",
+   "pixelHash": "a487e6dda811dbf2",
+   "contentHash": "2794f7e8eaff658e",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "18x13 mm ×10",
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 14.9,
+     "wPct": 14.3,
+     "cell": 6
+    },
+    "footPct": 2.5,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|review|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42147,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep15/review-M-key-p1.png",
+   "pixelHash": "527224dd7c162e8e",
+   "contentHash": "c274fd780c2dc237",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 22,
+     "median": 14.1,
+     "min": 10
+    },
+    "slots": {
+     "n": 19,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "16x11 mm ×15",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 21.4,
+     "wPct": 22,
+     "cell": 5
+    },
+    "footPct": 3,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42147,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep15/review-M-p1.png",
+   "pixelHash": "48f086cf163b1e82",
+   "contentHash": "861caae9d4a6ad2e",
+   "measured": {
+    "cells": 7,
+    "digitPt": {
+     "max": 22,
+     "median": 14.8,
+     "min": 10
+    },
+    "slots": {
+     "n": 19,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "16x11 mm ×15",
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 21.4,
+     "wPct": 22,
+     "cell": 5
+    },
+    "footPct": 3,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|1024",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42164,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep32/card-1024.png",
+   "pixelHash": "33eae026d72f2247",
+   "contentHash": "36f128fecfc50ffb",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42161,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep29/card-1280.png",
+   "pixelHash": "46d3dd60122d772c",
+   "contentHash": "9fc45363fe23482b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42162,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep30/card-1366x768.png",
+   "pixelHash": "0a585dcdf96ed329",
+   "contentHash": "4e24ef1328c11cd0",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|card|820",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42163,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep31/card-820.png",
+   "pixelHash": "109c8e395aa4502e",
+   "contentHash": "de4bb03408a53e94",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42166,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep34/quiz-1280.png",
+   "pixelHash": "c40e8a35a89ee6ff",
+   "contentHash": "449c988d10f64dd1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42165,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep33/worksheet-1280.png",
+   "pixelHash": "3f02f6e0e5abded2",
+   "contentHash": "81149bed2d42578e",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 12,
+    "colours": 9,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42142,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep10/scripted-model-L-key-p1.png",
+   "pixelHash": "8667912a3994b109",
+   "contentHash": "c59030549c45e7a0",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 12
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 11.2,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 29.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42142,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep10/scripted-model-L-p1.png",
+   "pixelHash": "8667912a3994b109",
+   "contentHash": "39f8771b92312664",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 12
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 11.2,
+     "wPct": 14.3,
+     "cell": 1
+    },
+    "footPct": 29.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42141,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep9/scripted-model-M-key-p1.png",
+   "pixelHash": "1447a32de8c2f9b7",
+   "contentHash": "ec9034ec677d7ba0",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 10.6,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 41.7,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42141,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep9/scripted-model-M-p1.png",
+   "pixelHash": "1447a32de8c2f9b7",
+   "contentHash": "251a2f26b773e254",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 10.6,
+     "wPct": 22,
+     "cell": 1
+    },
+    "footPct": 41.7,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|stretch|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "stretch",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42158,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep26/stretch-L-key-p1.png",
+   "pixelHash": "5416f6dfab1bfdf5",
+   "contentHash": "1cdd056fd573d16d",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 15,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x15 mm ×24",
+      "35x15 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 18.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|stretch|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "stretch",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42158,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep26/stretch-L-p1.png",
+   "pixelHash": "09455f328e3c80c1",
+   "contentHash": "2e2e2bcb49c97648",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 15,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "21x15 mm ×24",
+      "35x15 mm ×6",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 18.4,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|stretch|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "stretch",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42157,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep25/stretch-M-key-p1.png",
+   "pixelHash": "9c915b55c9bcca52",
+   "contentHash": "d08d55fa75ea1b36",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 13,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "20x13 mm ×24",
+      "30x13 mm ×6",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 27.5,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|stretch|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "stretch",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42157,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep25/stretch-M-p1.png",
+   "pixelHash": "91f97ccaae67ae68",
+   "contentHash": "a56737607fcd60dd",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 13,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 32,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "20x13 mm ×24",
+      "30x13 mm ×6",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 27.5,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|test|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42138,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep6/test-L-key-p1.png",
+   "pixelHash": "f1d513b23a97a5cd",
+   "contentHash": "83da027eb12cb146",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 19.5,
+     "cell": 8
+    },
+    "footPct": 6.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42138,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep6/test-L-p1.png",
+   "pixelHash": "5c7b3034eda3e210",
+   "contentHash": "449fbacc667a282f",
+   "measured": {
+    "cells": 8,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 19.5,
+     "cell": 8
+    },
+    "footPct": 6.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|test|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42137,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep5/test-M-key-p1.png",
+   "pixelHash": "3a74993738344ad3",
+   "contentHash": "efdb3af40cc7564c",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 10.4,
+     "wPct": 21.5,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42137,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep5/test-M-p1.png",
+   "pixelHash": "a69d23f061bdd0e0",
+   "contentHash": "e79fd0c0fd6eede8",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×10"
+     ]
+    },
+    "band": {
+     "hPct": 10.4,
+     "wPct": 21.5,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42154,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep22/true-false-L-key-p1.png",
+   "pixelHash": "2c8dc0213387a6e8",
+   "contentHash": "46836bfff82b5f3f",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "86x7 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 7.3,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 19.2,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42154,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep22/true-false-L-p1.png",
+   "pixelHash": "3ae4c3eb7037ae43",
+   "contentHash": "f1198a6bdd698cdf",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "86x7 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 7.3,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 19.2,
+    "fits": "2x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42153,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep21/true-false-M-key-p1.png",
+   "pixelHash": "f97dfcd1bcfd9e2a",
+   "contentHash": "2a1bf221d7e48900",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "86x6 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 8.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "multiplication:multiply_three_numbers|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "multiplication:multiply_three_numbers",
+   "label": "Multiply Three Numbers",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 42153,
+   "render": "design/audit/golden/lf-algebra-r1-c1/renders/multiplication__multiply_three_numbers__ep21/true-false-M-p1.png",
+   "pixelHash": "1fd6a679de5d4532",
+   "contentHash": "115b60ef95d5d02e",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "86x6 mm ×6"
+     ]
+    },
+    "band": {
+     "hPct": 8.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "2x3",
+    "problems": 0
+   }
+  }
+ ]
+}

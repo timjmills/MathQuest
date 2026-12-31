@@ -1,0 +1,8356 @@
+{
+ "tool": "tests/scripts/ws-grade-render.cjs",
+ "version": 1,
+ "name": "lf-algebra-r1-c3",
+ "template": null,
+ "envelope": null,
+ "args": "--sample /tmp/rev1/critic-3.sample.json --golden write --golden-name lf-algebra-r1-c3 --round 1",
+ "ruleSet": "87bd7550687a9ddb",
+ "ruleSetFiles": {
+  "design/audit/RUBRIC.md": "4e96cfffaedcecae",
+  "design/audit/LESSONS_LEARNED.md": "dbd7efc82b745fc3",
+  "WORKSHEET_DESIGN_STANDARD.md": "a0701ff08f2e9258",
+  "PEDAGOGY_STANDARD.md": "428a74fd164ee107",
+  "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
+  "design/PROBLEM_TYPES.md": "5eb4215072665045"
+ },
+ "round": 1,
+ "written": "2026-12-31",
+ "renders": "design/audit/golden/lf-algebra-r1-c3/renders",
+ "skills": [
+  "fractions:write_mixed_from_parts",
+  "fractions:name_mixed_from_model"
+ ],
+ "review": "review-plan full",
+ "missing": [],
+ "asked": [
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|test|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|test|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|opener|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|opener|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|review|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|review|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|mixed-practice|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|mixed-practice|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|true-false|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|true-false|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|stretch|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|stretch|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:fffb69d4",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:fffb69d4|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:efc609e9",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:efc609e9|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:6785324b",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:6785324b|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:1bb3f4c2",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:1bb3f4c2|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:ffc6d4d3",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:ffc6d4d3|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:651879bf",
+   "card": true
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:651879bf|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|test|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|test|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|opener|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|opener|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|review|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|review|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|mixed-practice|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|mixed-practice|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|true-false|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|true-false|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|stretch|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|stretch|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:fffb69d4",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:fffb69d4|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:efc609e9",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:efc609e9|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:6785324b",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:6785324b|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:1bb3f4c2",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:1bb3f4c2|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:ffc6d4d3",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:ffc6d4d3|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:651879bf",
+   "card": true
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:651879bf|screen|card|1280",
+   "card": true
+  }
+ ],
+ "pages": [
+  {
+   "id": "fractions:name_mixed_from_model|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87485,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep14/error-analysis-L-key-p1.png",
+   "pixelHash": "9ada9567fdea6c9c",
+   "contentHash": "a1943aadfb3ee62b",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×1",
+      "18x26 mm ×1",
+      "179x32 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 3.5,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 41.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87485,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep14/error-analysis-L-p1.png",
+   "pixelHash": "1abe3cb40c61b592",
+   "contentHash": "8f77d3706578935b",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×1",
+      "18x26 mm ×1",
+      "179x33 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 3.1,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 41.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87484,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep13/error-analysis-M-key-p1.png",
+   "pixelHash": "bb99bfaa0fca7009",
+   "contentHash": "22c8a9f6b2b8a0a5",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2",
+      "179x29 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 4.5,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 7.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87484,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep13/error-analysis-M-p1.png",
+   "pixelHash": "f82ecb9e075cf45e",
+   "contentHash": "888c7e4825982aa6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2",
+      "179x29 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.9,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 7.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87483,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep12/guided-L-key-p1.png",
+   "pixelHash": "3a247ba98eeca7ed",
+   "contentHash": "d650760de03dcb18",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 3.8,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87483,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep12/guided-L-key-p2.png",
+   "pixelHash": "76050b36baff5337",
+   "contentHash": "fc8930eac0c5228d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 6.5,
+     "cell": 1
+    },
+    "footPct": 8.6,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87483,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep12/guided-L-p1.png",
+   "pixelHash": "e348a23fc5b3f2f0",
+   "contentHash": "1ac23f8d92f7f1cc",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 3.8,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87483,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep12/guided-L-p2.png",
+   "pixelHash": "a562307b74e3e560",
+   "contentHash": "37ee91beed201656",
+   "measured": {
+    "cells": 2,
+    "digitPt": null,
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 6.5,
+     "cell": 1
+    },
+    "footPct": 8.6,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87482,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep11/guided-M-key-p1.png",
+   "pixelHash": "7980156b7017ec69",
+   "contentHash": "edc49b3ea707bb74",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87482,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep11/guided-M-key-p2.png",
+   "pixelHash": "fa97a97a7cdffe07",
+   "contentHash": "70bb2b7e1b279eef",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 20.8,
+     "cell": 2
+    },
+    "footPct": 21,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87482,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep11/guided-M-p1.png",
+   "pixelHash": "2aa94064d8a982ad",
+   "contentHash": "f55851ef5813e5ca",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|guided|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87482,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep11/guided-M-p2.png",
+   "pixelHash": "b5ebac72e0da8598",
+   "contentHash": "314b026cc25e8ea0",
+   "measured": {
+    "cells": 2,
+    "digitPt": null,
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 20.8,
+     "cell": 2
+    },
+    "footPct": 21,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87473,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep2/independent-L-key-p1.png",
+   "pixelHash": "ddae903399e7ab79",
+   "contentHash": "8c6549ad96d18f04",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87473,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep2/independent-L-p1.png",
+   "pixelHash": "e6d64d62f1a9f1ca",
+   "contentHash": "f23ef3ffbae81732",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 11,
+     "median": 11,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87472,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep1/independent-M-key-p1.png",
+   "pixelHash": "7bf9470d744d7cc3",
+   "contentHash": "771f08726b72d1cc",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:1bb3f4c2|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 87512,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep41-o1bb3f4c2/independent-M-key-p1.png",
+   "pixelHash": "7daa58cbf53cd2af",
+   "contentHash": "f644ce1153de0dd4",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:1bb3f4c2|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 87512,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep41-o1bb3f4c2/independent-M-p1.png",
+   "pixelHash": "2990d061d91594e0",
+   "contentHash": "c89f1fae2e5dcdae",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:651879bf|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 87516,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep45-o651879bf/independent-M-key-p1.png",
+   "pixelHash": "b06e0c4109cee5ca",
+   "contentHash": "0defd079115b68d3",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:651879bf|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 87516,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep45-o651879bf/independent-M-p1.png",
+   "pixelHash": "de2e264a5a9bf782",
+   "contentHash": "426288be5aa9cc2a",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:6785324b|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 87510,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep39-o6785324b/independent-M-key-p1.png",
+   "pixelHash": "cc8f6e263bdf73e2",
+   "contentHash": "efa212da3e3cb9a8",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:6785324b|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 87510,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep39-o6785324b/independent-M-p1.png",
+   "pixelHash": "602a1a4fb9b4cecf",
+   "contentHash": "e2431a3c3a8495b1",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:efc609e9|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 87508,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep37-oefc609e9/independent-M-key-p1.png",
+   "pixelHash": "1befada3419dfaad",
+   "contentHash": "27df89d105a2f6b0",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:efc609e9|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 87508,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep37-oefc609e9/independent-M-p1.png",
+   "pixelHash": "2ef949e60fe6375e",
+   "contentHash": "c9d955d6422ac1cf",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:ffc6d4d3|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 87514,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep43-offc6d4d3/independent-M-key-p1.png",
+   "pixelHash": "222751c6ab1fb312",
+   "contentHash": "849bc85518157a2f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:ffc6d4d3|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 87514,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep43-offc6d4d3/independent-M-p1.png",
+   "pixelHash": "bef7cde057234956",
+   "contentHash": "1eb7e8b669c5a2f3",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:fffb69d4|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 87506,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep35-offfb69d4/independent-M-key-p1.png",
+   "pixelHash": "62c17857ea7cf73e",
+   "contentHash": "d33fa8dc557bbda8",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|o:fffb69d4|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 87506,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep35-offfb69d4/independent-M-p1.png",
+   "pixelHash": "2de55bd217d4a5ba",
+   "contentHash": "79b1d4aa28d6f31f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87472,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep1/independent-M-p1.png",
+   "pixelHash": "bc197ee14af6283e",
+   "contentHash": "1359ca24805b62d8",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87499,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep28/lesson-L-key-p1.png",
+   "pixelHash": "b321754b99f62393",
+   "contentHash": "323be2349938978d",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 7,
+     "cell": 4
+    },
+    "footPct": 13.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87499,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep28/lesson-L-key-p2.png",
+   "pixelHash": "9e6a8d269161c98d",
+   "contentHash": "efbc297289bff402",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 11,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x14 mm ×4",
+      "17x10 mm ×4",
+      "179x11 mm ×1",
+      "14x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.5,
+     "wPct": 19.3,
+     "cell": 3
+    },
+    "footPct": 7.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87499,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep28/lesson-L-key-p3.png",
+   "pixelHash": "9c67e32c6a4eaba8",
+   "contentHash": "1c6dbeb8c5114e97",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87499,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep28/lesson-L-p1.png",
+   "pixelHash": "b3e5f51a608b0610",
+   "contentHash": "557b0dd063d8f4c6",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 7,
+     "cell": 4
+    },
+    "footPct": 13.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87499,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep28/lesson-L-p2.png",
+   "pixelHash": "e9597414ed486104",
+   "contentHash": "4994968cc8698744",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 11,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x14 mm ×4",
+      "17x10 mm ×4",
+      "179x11 mm ×1",
+      "14x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.5,
+     "wPct": 19.3,
+     "cell": 3
+    },
+    "footPct": 7.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87499,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep28/lesson-L-p3.png",
+   "pixelHash": "a1eaa326ffb0adca",
+   "contentHash": "a7f659cf3f0df261",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 11,
+     "median": 11,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87498,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep27/lesson-M-key-p1.png",
+   "pixelHash": "333e8cdbf4afd3e2",
+   "contentHash": "62c5d63a50653836",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 4.6,
+     "cell": 4
+    },
+    "footPct": 13.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87498,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep27/lesson-M-key-p2.png",
+   "pixelHash": "550689776ad54d37",
+   "contentHash": "35be3fcb49419ab6",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 11,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x12 mm ×4",
+      "14x8 mm ×4",
+      "179x8 mm ×1",
+      "14x18 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 13,
+     "wPct": 16.2,
+     "cell": 1
+    },
+    "footPct": 14.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87498,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep27/lesson-M-key-p3.png",
+   "pixelHash": "8c1080fa94a6fd54",
+   "contentHash": "6daab5780d88f7e0",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87498,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep27/lesson-M-p1.png",
+   "pixelHash": "17422f024383a5ef",
+   "contentHash": "543bd3961ef52067",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 17.1,
+     "wPct": 4.6,
+     "cell": 4
+    },
+    "footPct": 13.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87498,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep27/lesson-M-p2.png",
+   "pixelHash": "0d6e93d66f6b87f7",
+   "contentHash": "7fbc9b28448db30f",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 18,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 11,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x12 mm ×4",
+      "14x8 mm ×4",
+      "179x8 mm ×1",
+      "14x18 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 13,
+     "wPct": 16.2,
+     "cell": 1
+    },
+    "footPct": 14.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87498,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep27/lesson-M-p3.png",
+   "pixelHash": "38c9b845679ea1bb",
+   "contentHash": "a4d54734785cf2f2",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|mixed-practice|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87491,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep20/mixed-practice-L-key-p1.png",
+   "pixelHash": "a5fb2d00d2c87216",
+   "contentHash": "e45be7701f3e2cb6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 8.8,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|mixed-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87491,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep20/mixed-practice-L-p1.png",
+   "pixelHash": "162a8ca5003b742f",
+   "contentHash": "941fc28d67967a83",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 11,
+     "median": 11,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 8.8,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|mixed-practice|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87490,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep19/mixed-practice-M-key-p1.png",
+   "pixelHash": "ee99d80a91198d04",
+   "contentHash": "0792132daf3c8c2d",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 5.5,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 2.7,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|mixed-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87490,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep19/mixed-practice-M-p1.png",
+   "pixelHash": "0b8cc64e5fcc1511",
+   "contentHash": "777aa63c8dc4816a",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 5.5,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 2.7,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87475,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "b06f8a9afb6df4d7",
+   "contentHash": "dfa33e0faed6c9e5",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87475,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep4/more-practice-L-p1.png",
+   "pixelHash": "d2fad14ebd18ca45",
+   "contentHash": "60e3008ef1b48cb6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 11,
+     "median": 11,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87474,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "095a1f99070d5cf6",
+   "contentHash": "bb85a5e3754cee3f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87474,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep3/more-practice-M-p1.png",
+   "pixelHash": "5e667fc75777635e",
+   "contentHash": "d6dcd19377f1085c",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:1bb3f4c2|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 87513,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep42-o1bb3f4c2/card-1280.png",
+   "pixelHash": "4ff6512e1d322973",
+   "contentHash": "a8d238dd3875815b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:651879bf|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 87517,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep46-o651879bf/card-1280.png",
+   "pixelHash": "4ff6512e1d322973",
+   "contentHash": "a8d238dd3875815b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:6785324b|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 87511,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep40-o6785324b/card-1280.png",
+   "pixelHash": "975a9951f2e0e724",
+   "contentHash": "c8df73326895723c",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:efc609e9|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 87509,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep38-oefc609e9/card-1280.png",
+   "pixelHash": "b8a7ca84115a79e0",
+   "contentHash": "1927a4ddd02ed9e2",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:ffc6d4d3|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 87515,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep44-offc6d4d3/card-1280.png",
+   "pixelHash": "ee4bf69e6d5a749f",
+   "contentHash": "d66d7154407d9db1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|o:fffb69d4|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 87507,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep36-offfb69d4/card-1280.png",
+   "pixelHash": "4ff6512e1d322973",
+   "contentHash": "a8d238dd3875815b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|opener|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87479,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep8/opener-L-key-p1.png",
+   "pixelHash": "fea047ffa8dac583",
+   "contentHash": "488e28979bfc17c6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.7,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 5.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87479,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep8/opener-L-p1.png",
+   "pixelHash": "22bca125298277af",
+   "contentHash": "42b71c22d567ddb7",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.7,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 5.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|opener|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87478,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep7/opener-M-key-p1.png",
+   "pixelHash": "ae723fafd961ec45",
+   "contentHash": "04f7f078bc88f4be",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 5.9,
+     "cell": 2
+    },
+    "footPct": 16.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87478,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep7/opener-M-p1.png",
+   "pixelHash": "35d9dc945ccce40f",
+   "contentHash": "fb066068c764bd73",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 5.9,
+     "cell": 2
+    },
+    "footPct": 16.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87489,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "a2299f3eb479b590",
+   "contentHash": "f7cf57f1c9ade0e0",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      14
+     ],
+     "sizes": [
+      "17x14 mm ×8",
+      "57x46 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 25.1,
+     "cell": 1
+    },
+    "footPct": 17.6,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87489,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "d4d119f5861e4f21",
+   "contentHash": "43a73dcea4b2fcb9",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 12,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      14
+     ],
+     "sizes": [
+      "17x14 mm ×8",
+      "57x46 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 25.1,
+     "cell": 1
+    },
+    "footPct": 17.6,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87488,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "49eef75cb223a86f",
+   "contentHash": "1a2bfaa9e421ae03",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      12
+     ],
+     "sizes": [
+      "14x12 mm ×16",
+      "53x39 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 10.2,
+     "wPct": 21.3,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87488,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "70bcc23a1c61fd92",
+   "contentHash": "0b9491dfdd340bce",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      12
+     ],
+     "sizes": [
+      "14x12 mm ×16",
+      "53x39 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 10.2,
+     "wPct": 21.3,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87495,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep24/reason-it-L-key-p1.png",
+   "pixelHash": "1b5e940587ff5df6",
+   "contentHash": "5ca36a16d2a933e5",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 10.5
+    },
+    "slots": {
+     "n": 30,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×16",
+      "14x22 mm ×4",
+      "18x26 mm ×4",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6,
+     "wPct": 6.7,
+     "cell": 2
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87495,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep24/reason-it-L-p1.png",
+   "pixelHash": "dd8d0c7e7bae9158",
+   "contentHash": "6b060ce276ce6795",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 30,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×16",
+      "14x22 mm ×4",
+      "18x26 mm ×4",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6,
+     "wPct": 6.7,
+     "cell": 2
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87494,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep23/reason-it-M-key-p1.png",
+   "pixelHash": "6e3b94f6af9c8335",
+   "contentHash": "d7fa7796b89e4f2e",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 9.1
+    },
+    "slots": {
+     "n": 30,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×16",
+      "14x18 mm ×4",
+      "18x22 mm ×4",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.2,
+     "wPct": 11.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87494,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep23/reason-it-M-p1.png",
+   "pixelHash": "2d1c7140f47105bc",
+   "contentHash": "7ad64bfbfde1f454",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 30,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×16",
+      "14x18 mm ×4",
+      "18x22 mm ×4",
+      "12x12 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 6.2,
+     "wPct": 11.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|review|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87487,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep16/review-L-key-p1.png",
+   "pixelHash": "7e544576f68b5d56",
+   "contentHash": "a32bd56a593067cd",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87487,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep16/review-L-p1.png",
+   "pixelHash": "2b69c828c5d00cde",
+   "contentHash": "4f6975184a5d52e8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 11,
+     "median": 11,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|review|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87486,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep15/review-M-key-p1.png",
+   "pixelHash": "45c2c265f9f039df",
+   "contentHash": "d06be16d1027be5e",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 1.9,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87486,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep15/review-M-p1.png",
+   "pixelHash": "bc456b356433d7c6",
+   "contentHash": "8722799cfb665f26",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 1.9,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|1024",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87503,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep32/card-1024.png",
+   "pixelHash": "8b5f8c56c8c3ecf5",
+   "contentHash": "111205df4cb9e74e",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87500,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep29/card-1280.png",
+   "pixelHash": "975a9951f2e0e724",
+   "contentHash": "c8df73326895723c",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87501,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep30/card-1366x768.png",
+   "pixelHash": "9006ea54804265bf",
+   "contentHash": "ad21d2a0ac677dc1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|card|820",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87502,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep31/card-820.png",
+   "pixelHash": "e55f5fdda2500b09",
+   "contentHash": "8237592cc1be5095",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87505,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep34/quiz-1280.png",
+   "pixelHash": "bf58a7b32ffdec9f",
+   "contentHash": "c97209f0ecdc8844",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87504,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep33/worksheet-1280.png",
+   "pixelHash": "316b6ee82f7cace7",
+   "contentHash": "ba01675e87548032",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 18,
+    "colours": 9,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87481,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep10/scripted-model-L-key-p1.png",
+   "pixelHash": "8bc5b7fa567081db",
+   "contentHash": "1ba1ba92797b74ce",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 15,
+     "min": 12
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 7.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87481,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep10/scripted-model-L-key-p2.png",
+   "pixelHash": "08aff3b570e0f528",
+   "contentHash": "71dfb11291feedb6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 11.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87481,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep10/scripted-model-L-p1.png",
+   "pixelHash": "8bc5b7fa567081db",
+   "contentHash": "e270b14d589fb6e9",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 15,
+     "min": 12
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 7.2,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87481,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep10/scripted-model-L-p2.png",
+   "pixelHash": "08aff3b570e0f528",
+   "contentHash": "5c217043579dcb4a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.3,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 11.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87480,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep9/scripted-model-M-key-p1.png",
+   "pixelHash": "54df54f35dd614ec",
+   "contentHash": "f81aa4697123a300",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 15.4,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87480,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep9/scripted-model-M-key-p2.png",
+   "pixelHash": "c202678458bb4e0a",
+   "contentHash": "9d0eb670d4b461c8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 19.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87480,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep9/scripted-model-M-p1.png",
+   "pixelHash": "54df54f35dd614ec",
+   "contentHash": "1d4dacf2e46652d0",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 15.4,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|scripted-model|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87480,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep9/scripted-model-M-p2.png",
+   "pixelHash": "c202678458bb4e0a",
+   "contentHash": "fb3682d3d41bf715",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 19.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|stretch|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "stretch",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87497,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep26/stretch-L-key-p1.png",
+   "pixelHash": "ad2769489503d5a1",
+   "contentHash": "a7278cce094171be",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "60x13 mm ×3",
+      "32x13 mm ×3",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.9,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|stretch|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "stretch",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87497,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep26/stretch-L-p1.png",
+   "pixelHash": "bd9d78026ea6f94d",
+   "contentHash": "c2a86557b4836c72",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "60x13 mm ×3",
+      "30x13 mm ×3",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.9,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|stretch|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "stretch",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87496,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep25/stretch-M-key-p1.png",
+   "pixelHash": "c52c725d8fa4798c",
+   "contentHash": "a9bbaba7d073a4cc",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 22,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "60x11 mm ×3",
+      "28x11 mm ×3",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|stretch|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "stretch",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87496,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep25/stretch-M-p1.png",
+   "pixelHash": "9b94e0e3c23dc3ed",
+   "contentHash": "01f292950e0a1f7a",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "60x11 mm ×3",
+      "28x11 mm ×3",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|test|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87477,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep6/test-L-key-p1.png",
+   "pixelHash": "5e8507a52261233d",
+   "contentHash": "7636392d0ce72ce6",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87477,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep6/test-L-p1.png",
+   "pixelHash": "79fcda044a13ad68",
+   "contentHash": "db7313e58b4e202a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 11,
+     "median": 11,
+     "min": 11
+    },
+    "slots": {
+     "n": 12,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|test|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87476,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep5/test-M-key-p1.png",
+   "pixelHash": "eb22acbd6da8faf4",
+   "contentHash": "4972b7bc62fdbedb",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87476,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep5/test-M-p1.png",
+   "pixelHash": "047e3cebba1aae70",
+   "contentHash": "f5c1347d9b5d2fbd",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 10,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×12",
+      "14x18 mm ×3",
+      "18x22 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87493,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep22/true-false-L-key-p1.png",
+   "pixelHash": "e73205351aa41f0b",
+   "contentHash": "221eb67fde2d425b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 10.5
+    },
+    "slots": {
+     "n": 16,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2",
+      "61x19 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 12.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87493,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep22/true-false-L-p1.png",
+   "pixelHash": "555a73d6145ed765",
+   "contentHash": "076454ff6b62eb3d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 16,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×2",
+      "18x26 mm ×2",
+      "61x19 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 12.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87492,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep21/true-false-M-key-p1.png",
+   "pixelHash": "628db7a2f5079dd0",
+   "contentHash": "ae6523359e138c7b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 9.1
+    },
+    "slots": {
+     "n": 16,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2",
+      "179x6 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 14.7,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:name_mixed_from_model|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:name_mixed_from_model",
+   "label": "Name a Mixed Number from a Model",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 87492,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__name_mixed_from_model__ep21/true-false-M-p1.png",
+   "pixelHash": "022a9785a37735e7",
+   "contentHash": "d5d3ccd0f9ef0013",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 16,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×2",
+      "18x22 mm ×2",
+      "179x6 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 14.7,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32888,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep14/error-analysis-L-key-p1.png",
+   "pixelHash": "92731f25c070c931",
+   "contentHash": "06d592e45ae388dd",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2",
+      "36x51 mm ×1",
+      "36x49 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 9.6,
+     "cell": 2
+    },
+    "footPct": 9.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32888,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep14/error-analysis-L-p1.png",
+   "pixelHash": "f85dd4d80c4b3161",
+   "contentHash": "ff647a65ae4cc2e5",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2",
+      "36x51 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 9.6,
+     "cell": 2
+    },
+    "footPct": 9.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32887,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep13/error-analysis-M-key-p1.png",
+   "pixelHash": "ddcb77a4394b492f",
+   "contentHash": "81a9a77d499f0e57",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2",
+      "179x29 mm ×1",
+      "179x28 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 4.5,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 7.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32887,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep13/error-analysis-M-p1.png",
+   "pixelHash": "3b18d090bf10a6ac",
+   "contentHash": "49c8b87f82411d1e",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2",
+      "179x29 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.9,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 7.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32886,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep12/guided-L-key-p1.png",
+   "pixelHash": "213b9d4132543d3a",
+   "contentHash": "2f53f9ca47208115",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 3.8,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32886,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep12/guided-L-key-p2.png",
+   "pixelHash": "fd1bd10171476d38",
+   "contentHash": "2f130f28a9b5a482",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 8.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32886,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep12/guided-L-p1.png",
+   "pixelHash": "7ff41907e59672a5",
+   "contentHash": "aa9d4680c36dc2c8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 3.8,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 3.8,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32886,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep12/guided-L-p2.png",
+   "pixelHash": "d0b5078a94ae509e",
+   "contentHash": "65aa72553721e909",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 8.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32885,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep11/guided-M-key-p1.png",
+   "pixelHash": "6f894e4ba235389e",
+   "contentHash": "f5cbfe9a726157d1",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32885,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep11/guided-M-key-p2.png",
+   "pixelHash": "a91f3e92517ff50f",
+   "contentHash": "7aef82bf654514ab",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 20.8,
+     "cell": 2
+    },
+    "footPct": 21,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32885,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep11/guided-M-p1.png",
+   "pixelHash": "ebb5581d139f4320",
+   "contentHash": "d473405015a8eea8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 13.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|guided|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32885,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep11/guided-M-p2.png",
+   "pixelHash": "f95b4d64b09ef75b",
+   "contentHash": "50b8a9eba8084466",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 20.8,
+     "cell": 2
+    },
+    "footPct": 21,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32876,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep2/independent-L-key-p1.png",
+   "pixelHash": "0ba63ab47268a1ea",
+   "contentHash": "adaee868a80693e5",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32876,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep2/independent-L-p1.png",
+   "pixelHash": "eb7e95608d4168bd",
+   "contentHash": "34e4adc3751b95ef",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32875,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep1/independent-M-key-p1.png",
+   "pixelHash": "bbabb14256bec9b6",
+   "contentHash": "5c68fbd5ca9de90f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:1bb3f4c2|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 32915,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep41-o1bb3f4c2/independent-M-key-p1.png",
+   "pixelHash": "ac33e312c2311c1b",
+   "contentHash": "16949c4c6fb9fd9f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:1bb3f4c2|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 32915,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep41-o1bb3f4c2/independent-M-p1.png",
+   "pixelHash": "a4447549399ac174",
+   "contentHash": "20a2005083b7741c",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:651879bf|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 32919,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep45-o651879bf/independent-M-key-p1.png",
+   "pixelHash": "95a9e63243aa21fe",
+   "contentHash": "e030ddcdf489702e",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:651879bf|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 32919,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep45-o651879bf/independent-M-p1.png",
+   "pixelHash": "d73732f710714e23",
+   "contentHash": "e4e1d360b20e4f36",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:6785324b|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 32913,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep39-o6785324b/independent-M-key-p1.png",
+   "pixelHash": "ec4771488fdec55b",
+   "contentHash": "d7ffd27da96d2480",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:6785324b|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 32913,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep39-o6785324b/independent-M-p1.png",
+   "pixelHash": "466a93c1e13e65b7",
+   "contentHash": "213a6f676ea1615d",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:efc609e9|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 32911,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep37-oefc609e9/independent-M-key-p1.png",
+   "pixelHash": "47685bc7e41d92ef",
+   "contentHash": "d52202e1271a3b75",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:efc609e9|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 32911,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep37-oefc609e9/independent-M-p1.png",
+   "pixelHash": "382d4cb4c6fade44",
+   "contentHash": "d03b8d9763803641",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 3.2,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:ffc6d4d3|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 32917,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep43-offc6d4d3/independent-M-key-p1.png",
+   "pixelHash": "6ab505fa8e18cc1b",
+   "contentHash": "2edaf9ca3ff0ac8d",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:ffc6d4d3|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 32917,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep43-offc6d4d3/independent-M-p1.png",
+   "pixelHash": "da3e39b859abdcfd",
+   "contentHash": "188a7971a780a345",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:fffb69d4|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 32909,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep35-offfb69d4/independent-M-key-p1.png",
+   "pixelHash": "3aa1b19bf1d8891d",
+   "contentHash": "303861b7864c4546",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|o:fffb69d4|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 32909,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep35-offfb69d4/independent-M-p1.png",
+   "pixelHash": "299e18cc8ad2cb92",
+   "contentHash": "8c2a14ad6982e7ac",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32875,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep1/independent-M-p1.png",
+   "pixelHash": "532d1443d9454160",
+   "contentHash": "3bec329f408d170b",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32902,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep28/lesson-L-key-p1.png",
+   "pixelHash": "47699846a8858c59",
+   "contentHash": "3908ed6ba29067a2",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 18.6,
+     "wPct": 13.4,
+     "cell": 1
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32902,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep28/lesson-L-key-p2.png",
+   "pixelHash": "e957b22f871d7a96",
+   "contentHash": "11efb320414e0a98",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x14 mm ×4",
+      "17x10 mm ×2",
+      "179x11 mm ×1",
+      "14x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.5,
+     "wPct": 19.3,
+     "cell": 3
+    },
+    "footPct": 9.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32902,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep28/lesson-L-key-p3.png",
+   "pixelHash": "c345c3e28316645a",
+   "contentHash": "6485cace0eb38f77",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32902,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep28/lesson-L-p1.png",
+   "pixelHash": "4ed0e70d376b0cd9",
+   "contentHash": "0e72833909e3a952",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 18.6,
+     "wPct": 13.4,
+     "cell": 1
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32902,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep28/lesson-L-p2.png",
+   "pixelHash": "da132cf2d02dea90",
+   "contentHash": "e53d593ffbfdc878",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x14 mm ×4",
+      "17x10 mm ×2",
+      "179x11 mm ×1",
+      "14x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.5,
+     "wPct": 19.3,
+     "cell": 3
+    },
+    "footPct": 9.6,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32902,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep28/lesson-L-p3.png",
+   "pixelHash": "0e8f72f0eedb253a",
+   "contentHash": "7a63a89c54e83dfb",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 3.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32901,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep27/lesson-M-key-p1.png",
+   "pixelHash": "dc2254cb162a3d06",
+   "contentHash": "be74a7bf9e5ad273",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 14,
+     "wPct": 4.6,
+     "cell": 1
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32901,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep27/lesson-M-key-p2.png",
+   "pixelHash": "2f8408f7cc49265b",
+   "contentHash": "5f03a1800dbfe6fa",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x12 mm ×4",
+      "14x8 mm ×2",
+      "179x8 mm ×1",
+      "14x18 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 13,
+     "wPct": 16.2,
+     "cell": 1
+    },
+    "footPct": 14.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32901,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep27/lesson-M-key-p3.png",
+   "pixelHash": "e59dca2aab116cc6",
+   "contentHash": "4c5d709919eef1c6",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32901,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep27/lesson-M-p1.png",
+   "pixelHash": "0cd34f9930054369",
+   "contentHash": "e82d00827228d889",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 15
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 14,
+     "wPct": 4.6,
+     "cell": 1
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32901,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep27/lesson-M-p2.png",
+   "pixelHash": "4363af6077d11a65",
+   "contentHash": "05154a11850df52a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x12 mm ×4",
+      "14x8 mm ×2",
+      "179x8 mm ×1",
+      "14x18 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 13,
+     "wPct": 16.2,
+     "cell": 1
+    },
+    "footPct": 14.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32901,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep27/lesson-M-p3.png",
+   "pixelHash": "79918824ed620e71",
+   "contentHash": "744494de152fa778",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|mixed-practice|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32894,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep20/mixed-practice-L-key-p1.png",
+   "pixelHash": "8ddbce6cad9ee7d5",
+   "contentHash": "41311c44acee5282",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 11.2,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|mixed-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "mixed-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32894,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep20/mixed-practice-L-p1.png",
+   "pixelHash": "161d6e783708e1f3",
+   "contentHash": "0dca57caa4a490f0",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 11.2,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|mixed-practice|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32893,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep19/mixed-practice-M-key-p1.png",
+   "pixelHash": "d410a6649cd042a1",
+   "contentHash": "98ec8b59a0a8c17b",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 5.5,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 2.7,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|mixed-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "mixed-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32893,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep19/mixed-practice-M-p1.png",
+   "pixelHash": "f13a77ae7aff9319",
+   "contentHash": "cf161e3fc8e17272",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 5.5,
+     "wPct": 18.1,
+     "cell": 1
+    },
+    "footPct": 2.7,
+    "fits": "6x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32878,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "1257bd879ca61012",
+   "contentHash": "d484c9909edda702",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32878,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep4/more-practice-L-p1.png",
+   "pixelHash": "c2e4c3282b6682fd",
+   "contentHash": "41f5fb3ce4791899",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32877,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "5ab3429529f67d9c",
+   "contentHash": "e824919ef3149b39",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32877,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep3/more-practice-M-p1.png",
+   "pixelHash": "7521b4055603cc71",
+   "contentHash": "4e833942931bbe80",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:1bb3f4c2|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 5
+   },
+   "optsKey": "1bb3f4c2",
+   "seed": 32916,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep42-o1bb3f4c2/card-1280.png",
+   "pixelHash": "b6718e2e5623528a",
+   "contentHash": "6dd1511689ee05e5",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:651879bf|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnForm": "eq"
+   },
+   "optsKey": "651879bf",
+   "seed": 32920,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep46-o651879bf/card-1280.png",
+   "pixelHash": "a27d8af374188290",
+   "contentHash": "946cd27b3908068c",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:6785324b|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 2
+   },
+   "optsKey": "6785324b",
+   "seed": 32914,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep40-o6785324b/card-1280.png",
+   "pixelHash": "2187105dc0289879",
+   "contentHash": "dc6ed19314fd807b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:efc609e9|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnWholes": 1
+   },
+   "optsKey": "efc609e9",
+   "seed": 32912,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep38-oefc609e9/card-1280.png",
+   "pixelHash": "88853d9c344935f2",
+   "contentHash": "04bb076f218b872a",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:ffc6d4d3|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "model": "none"
+   },
+   "optsKey": "ffc6d4d3",
+   "seed": 32918,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep44-offc6d4d3/card-1280.png",
+   "pixelHash": "c670f74b48a7f85e",
+   "contentHash": "81ad5d20385262f8",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|o:fffb69d4|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "mnDenoms": "to-8"
+   },
+   "optsKey": "fffb69d4",
+   "seed": 32910,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep36-offfb69d4/card-1280.png",
+   "pixelHash": "6f7a13724d83d42f",
+   "contentHash": "5f166149a416cc1c",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|opener|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32882,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep8/opener-L-key-p1.png",
+   "pixelHash": "df97a0164a8ff5af",
+   "contentHash": "91904939d4dfc15b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 7.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32882,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep8/opener-L-p1.png",
+   "pixelHash": "8ef34abd5211ea9b",
+   "contentHash": "1b1789ec9ac405b0",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 20
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.2,
+     "wPct": 6.5,
+     "cell": 2
+    },
+    "footPct": 7.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|opener|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32881,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep7/opener-M-key-p1.png",
+   "pixelHash": "577fdd3793243980",
+   "contentHash": "ae720cd1b7b26d36",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 5.9,
+     "cell": 2
+    },
+    "footPct": 16.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32881,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep7/opener-M-p1.png",
+   "pixelHash": "ab620f4d1cb39a80",
+   "contentHash": "ce63beceb497c2e5",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 16
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4,
+     "wPct": 5.9,
+     "cell": 2
+    },
+    "footPct": 16.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32892,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "7a41d2997858862e",
+   "contentHash": "cd9fe02c273a282f",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 28,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      14
+     ],
+     "sizes": [
+      "17x14 mm ×8",
+      "61x46 mm ×1",
+      "57x46 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 25.1,
+     "cell": 1
+    },
+    "footPct": 17.6,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32892,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "a40fc09c397336c7",
+   "contentHash": "65fd53f65e26da10",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 12,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      17,
+      14
+     ],
+     "sizes": [
+      "17x14 mm ×8",
+      "61x46 mm ×1",
+      "57x46 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 25.1,
+     "cell": 1
+    },
+    "footPct": 17.6,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32891,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "cd33a52f22de9611",
+   "contentHash": "f5c9166b40a1652c",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      12
+     ],
+     "sizes": [
+      "14x12 mm ×16",
+      "53x39 mm ×1",
+      "61x39 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.2,
+     "wPct": 21.3,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32891,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "b0ff9c2bca9aa65f",
+   "contentHash": "ccf999c3e4b322e1",
+   "measured": {
+    "cells": 10,
+    "digitPt": {
+     "max": 22,
+     "median": 10,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      12
+     ],
+     "sizes": [
+      "14x12 mm ×16",
+      "53x39 mm ×1",
+      "61x39 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.2,
+     "wPct": 21.3,
+     "cell": 1
+    },
+    "footPct": 16,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32898,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep24/reason-it-L-key-p1.png",
+   "pixelHash": "ce7ff7f164504700",
+   "contentHash": "68dcd389acd10b4c",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 10.5
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×4",
+      "12x12 mm ×4",
+      "32x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6,
+     "wPct": 4,
+     "cell": 2
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32898,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep24/reason-it-L-p1.png",
+   "pixelHash": "12b7ca6ed29f88cf",
+   "contentHash": "412afafa16956333",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×8",
+      "14x22 mm ×4",
+      "12x12 mm ×4",
+      "32x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6,
+     "wPct": 4,
+     "cell": 2
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32897,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep23/reason-it-M-key-p1.png",
+   "pixelHash": "1885dcefd1c15d8d",
+   "contentHash": "f7ae5eae195332bc",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 9.1
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×4",
+      "12x12 mm ×4",
+      "20x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 6.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32897,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep23/reason-it-M-p1.png",
+   "pixelHash": "a50652f67107a7ec",
+   "contentHash": "8eaa72c9d8fb13d2",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×8",
+      "14x18 mm ×4",
+      "12x12 mm ×4",
+      "20x8 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 6.2,
+     "wPct": 5.9,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|review|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32890,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep16/review-L-key-p1.png",
+   "pixelHash": "8603e00b24b72dfb",
+   "contentHash": "51eb81469cfa4f8e",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32890,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep16/review-L-p1.png",
+   "pixelHash": "0d75c0c59252a9ea",
+   "contentHash": "40ee9d5a4e86ccd3",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.8,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.2,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|review|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32889,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep15/review-M-key-p1.png",
+   "pixelHash": "0c9033a75b020732",
+   "contentHash": "1abe0bc539c82517",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2",
+      "12x12 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.7,
+     "wPct": 21,
+     "cell": 3
+    },
+    "footPct": 11.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32889,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep15/review-M-p1.png",
+   "pixelHash": "24f8a7159d3623ab",
+   "contentHash": "fec132961d0099eb",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2",
+      "12x12 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.7,
+     "wPct": 21,
+     "cell": 3
+    },
+    "footPct": 11.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|1024",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32906,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep32/card-1024.png",
+   "pixelHash": "75ba3b04a2232218",
+   "contentHash": "f83e749aabfc68b5",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32903,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep29/card-1280.png",
+   "pixelHash": "88853d9c344935f2",
+   "contentHash": "04bb076f218b872a",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32904,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep30/card-1366x768.png",
+   "pixelHash": "a39b916c4966a94d",
+   "contentHash": "6dd1511689ee05e5",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|card|820",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32905,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep31/card-820.png",
+   "pixelHash": "3bdc31cecacffb33",
+   "contentHash": "519209b94e157c0b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32908,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep34/quiz-1280.png",
+   "pixelHash": "d637f5c5d16ccd48",
+   "contentHash": "7b4dae1f8a63a0ec",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32907,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep33/worksheet-1280.png",
+   "pixelHash": "b09d63c36be3df5b",
+   "contentHash": "3cdd9f873642a285",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 18,
+    "colours": 9,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32884,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep10/scripted-model-L-key-p1.png",
+   "pixelHash": "28c176a4050052ee",
+   "contentHash": "b02ce9d045fbe84b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.2,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 6.4,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|L|key|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32884,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep10/scripted-model-L-key-p2.png",
+   "pixelHash": "efd7f1f79586d5af",
+   "contentHash": "1979ca23632c2b93",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.2,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 10.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32884,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep10/scripted-model-L-p1.png",
+   "pixelHash": "28c176a4050052ee",
+   "contentHash": "80e73d09386008d2",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.2,
+     "wPct": 3.2,
+     "cell": 2
+    },
+    "footPct": 6.4,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|L|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32884,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep10/scripted-model-L-p2.png",
+   "pixelHash": "efd7f1f79586d5af",
+   "contentHash": "4572dd5edd9a1aa8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 12
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 8.2,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 10.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32883,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep9/scripted-model-M-key-p1.png",
+   "pixelHash": "2532895a53312bca",
+   "contentHash": "448c7eaf8e76b6e8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 15.4,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|M|key|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32883,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep9/scripted-model-M-key-p2.png",
+   "pixelHash": "37e87cf3b0edd407",
+   "contentHash": "a51e506ec732b3da",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 19.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32883,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep9/scripted-model-M-p1.png",
+   "pixelHash": "2532895a53312bca",
+   "contentHash": "f732579f43295ebc",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 15.4,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|scripted-model|M|pupil|p2",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32883,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep9/scripted-model-M-p2.png",
+   "pixelHash": "37e87cf3b0edd407",
+   "contentHash": "962a6bf6aba2a57b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 7.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 19.1,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|stretch|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "stretch",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32900,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep26/stretch-L-key-p1.png",
+   "pixelHash": "15a656f6a2a34d0d",
+   "contentHash": "774fbedee6d8920a",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 15,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "60x13 mm ×3",
+      "32x13 mm ×3",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.9,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|stretch|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "stretch",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32900,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep26/stretch-L-p1.png",
+   "pixelHash": "c0274743380863bb",
+   "contentHash": "abec631dcf36e910",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 8,
+     "minMm": [
+      17,
+      10
+     ],
+     "sizes": [
+      "60x13 mm ×3",
+      "30x13 mm ×3",
+      "17x10 mm ×1",
+      "50x19 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 10.9,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|stretch|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "stretch",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32899,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep25/stretch-M-key-p1.png",
+   "pixelHash": "5aeae55efa45e8b7",
+   "contentHash": "87cf801b7a181be1",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 22,
+     "median": 13,
+     "min": 10
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "60x11 mm ×6",
+      "42x11 mm ×6",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 8.5,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|stretch|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "stretch",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32899,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep25/stretch-M-p1.png",
+   "pixelHash": "e7e4990b7d37dfc3",
+   "contentHash": "010ceb584265484b",
+   "measured": {
+    "cells": 1,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 14,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "60x11 mm ×6",
+      "28x11 mm ×6",
+      "14x8 mm ×1",
+      "44x17 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 8.5,
+     "wPct": 2.7,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|test|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32880,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep6/test-L-key-p1.png",
+   "pixelHash": "04b743179aa8c8bc",
+   "contentHash": "d2294fc98f9ce67a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32880,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep6/test-L-p1.png",
+   "pixelHash": "97703352a52c8d4e",
+   "contentHash": "9f7ab00db5fdd63d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 4.7,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 11.9,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|test|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32879,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep5/test-M-key-p1.png",
+   "pixelHash": "e046d48b459a8b79",
+   "contentHash": "49491318c46cab7e",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32879,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep5/test-M-p1.png",
+   "pixelHash": "0ed6217a84f8ba4e",
+   "contentHash": "de023b2094da26ea",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      8
+     ],
+     "sizes": [
+      "14x8 mm ×6",
+      "14x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.7,
+     "wPct": 18.1,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32896,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep22/true-false-L-key-p1.png",
+   "pixelHash": "21d70af4566fdd72",
+   "contentHash": "53920d036abfddac",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 10.5
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2",
+      "61x19 mm ×2",
+      "23x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 12.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32896,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep22/true-false-L-p1.png",
+   "pixelHash": "8668a00d0afdae1e",
+   "contentHash": "59d13cdd559430ff",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      10
+     ],
+     "sizes": [
+      "17x10 mm ×4",
+      "14x22 mm ×2",
+      "61x19 mm ×2",
+      "23x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.4,
+     "wPct": 3.2,
+     "cell": 1
+    },
+    "footPct": 12.3,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32895,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep21/true-false-M-key-p1.png",
+   "pixelHash": "d7d2845ab1d4f400",
+   "contentHash": "0215d3ebbe02afa2",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 9.1
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2",
+      "179x6 mm ×2",
+      "20x8 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 14.7,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "fractions:write_mixed_from_parts|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "fractions:write_mixed_from_parts",
+   "label": "Write a Mixed Number from Wholes and a Fraction",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 32895,
+   "render": "design/audit/golden/lf-algebra-r1-c3/renders/fractions__write_mixed_from_parts__ep21/true-false-M-p1.png",
+   "pixelHash": "b88120d4e7858daf",
+   "contentHash": "7a625223daf7935f",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 16,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x8 mm ×4",
+      "14x18 mm ×2",
+      "179x6 mm ×2",
+      "20x8 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 6.9,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 14.7,
+    "fits": "1x2",
+    "problems": 0
+   }
+  }
+ ]
+}
