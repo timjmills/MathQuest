@@ -16398,6 +16398,26 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "lf-engine-nosteps-guided-stretch",
+   "check": "ws-empty-band EB-STRETCH on a lesson with no Steps band: the Guided row is held to its problems' drawn height + writing room (with no Steps beside it the row is judged like any grid row)",
+   "kind": "commit-pair",
+   "rule": "ws-empty-band EB-STRETCH (lead ruling 2026-11-14, ROW-STRETCH CAP)",
+   "browser": true,
+   "fail": {
+    "commit": "149c41ce6",
+    "state": "add_sub_10s lesson M p1 Guided cells: a 21.5 mm row for a 16 mm fact, 2.5 mm over the 19 mm cap (the 20 mm floor grew by the band's 3 mm room again)"
+   },
+   "pass": {
+    "commit": "be6a32a4c",
+    "state": "0 findings: the band's growth is counted from the drawn height"
+   },
+   "command": "node tests/scripts/ws-empty-band.cjs --skill addition:add_sub_10s --sizes M --roles lesson --hosts none --no-baseline --only EB-STRETCH",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }

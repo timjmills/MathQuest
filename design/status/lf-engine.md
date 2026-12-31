@@ -136,6 +136,13 @@ Speed-ups: lf-checks `--lp` / `--sweep` with MQ_ROOT on any tree gives a 1-5 min
 - SHEET_FILL_MIN 0.76 -> 0.74 from `ws-partopts-unit --fill-sweep` (810 sheets); FILL-PRINT new; FILL-BT / ROWFIT-BT
   re-anchored; DESIGN §8d has the numbers. Backtests fillfix-* and the partopts BT rows.
 
+## nosteps (A28): finished 2026-12-31 on claude/project-thread-q49chr (supersedes the budget-stop note below)
+- STEPS-PANEL-EMPTY: 0 of 843 WRM lessons (6,914 pages). Lesson baseline: 2,700 hashes identical to the pin - no re-pin: the 45 pinned lessons all have worked steps, so none changes.
+- EB-STRETCH +2 on add_sub_10s M: the Guided row's 20 mm floor already spends the 3 mm writing room, and the row grew by it again; with no Steps beside it the row is judged. Fixed: growth counts from the drawn height (backtest lf-engine-nosteps-guided-stretch).
+- ws-print-lint, lesson role, the 145 distinct first skills that printed an empty panel, master -> fix: M 4,668 -> 4,696, L 4,661 -> 4,699. No new kind. The rise is old-layout items' own known defects (slash fractions TY-7, small print TY-11, underscore blanks SL-6): a second Guided cell now fits, so more and different items are dealt. The layout kinds fall: PG-12 (sticks out of its cell) M 54 -> 40, L 69 -> 55; SECTION M 6 -> 0, L 4 -> 0.
+- H13 L 290 -> 304 (M 332 -> 328): short old-layout items dealt into the Independent row (pattern_relationship, order_fdp, name_2d_shapes, perimeter); goes with each skill's migration.
+- Pictures before / after: design/audit/runs/lf-engine-nosteps/.
+
 ## Resume here: nosteps (A28), BUDGET STOP 2026-11-21
 
 Branch claude/sweet-newton-c8wrv1-lf-engine-nosteps. The fix commits (e4bfb7a93, 8c222ffeb, plus the backtest and ledger commit) passed the unit gates below. The branch as a whole is **ungated, do not deploy**: the baseline has not been re-pinned and master has not been merged.
