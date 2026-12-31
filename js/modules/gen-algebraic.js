@@ -1246,6 +1246,8 @@ export function generatePatternsQuestion(q, mappedSkill, helpers) {
                 const presentation = shuffle(terms.map((t, i) => ({ id: 't' + i, label: String(t), val: t })));
                 const ans = sortedTerms.map(v => presentation.find(t => t.val === v).id);
                 q.text = `Drag the numbers in ${direction === "asc" ? "counting" : "reverse counting"} order.`;
+                // (lf-algebra critic r3 R3-6: paper never says "Drag" - the pre-skill check prints this item; H7)
+                q.printText = `Write the numbers in ${direction === "asc" ? "counting" : "reverse counting"} order.`;
                 q.ans = ans;
                 q.answerType = 'dnd-generic';
                 q.dndMode = 'order';
@@ -1756,7 +1758,7 @@ export function generatePatternsQuestion(q, mappedSkill, helpers) {
                     const base = rng(2, maxForDouble);
                     q.text = `Double ${base.toLocaleString()}`;
                     q.ans = base * 2;
-                    q.hint = `Double means \u00d72. Think: ${base.toLocaleString()} + ${base.toLocaleString()} = ?`;
+                    q.hint = `Double means \u00d72. Think: add ${base.toLocaleString()} + ${base.toLocaleString()}.`;
                     q.visual = createDoubleBarGraph(base);
                 } else {
                     // If decimals are enabled, allow odd numbers (result will be .5)
@@ -2168,7 +2170,7 @@ export function generatePatternsQuestion(q, mappedSkill, helpers) {
                         <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:4px;">Shape names:</div>
                         <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">${legend}</div>
                     </div>
-                    <div style="font-size:0.85rem;color:var(--text-dim);">Type missing shapes separated by commas (e.g. circle, star)</div>
+                    <div style="font-size:0.85rem;color:var(--text-dim);">Write the missing shapes, separated by commas (e.g. circle, star)</div>
                 </div>`;
 
                 q.patternData = {
@@ -2524,7 +2526,7 @@ export function generatePlaceValueQuestion(q, mappedSkill, helpers) {
                     q.text = `Write the numeral: ${wordForm}`;
                     q.ans = num;
                     q.answerType = "number";
-                    q.hint = `Read each part of the word form and combine: "${wordForm}" = ?`;
+                    q.hint = `Read each part of the word form "${wordForm}" and put the parts together.`;
                     q.options = buildNumericOptions(num);
                 }
                 q.skillLabel = 'Word Form';

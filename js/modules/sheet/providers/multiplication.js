@@ -7,9 +7,10 @@
 // groups and rows on arrays, partial products on the area model, row-meets-column on the chart.
 
 import { registerSkill } from '../contract.js';
-import { num, arr, obj, operands, countList, chooseWrong, strings, step, drawStep, clampSteps } from './util.js';
+import { num, arr, obj, fmt, operands, countList, chooseWrong, strings, step, drawStep, clampSteps } from './util.js';
 import { storiesFor } from './stories.js';
 import { optionICan } from '../../skill-options.js';
+import { defaultStrings } from '../adapters.js';
 
 /** A strings() function whose I Can line follows the options a page is built with (ref.opts), as division.js does
  *  (critic t15 D1: the 15 x 15 page read "I Can multiply facts to 12"). */
@@ -116,8 +117,8 @@ registerSkill('multiplication:arrays_groups', {
         }
         const many = p.kind === 'row' ? 'rows' : 'groups';
         return [
-            step(`Count the ${many}: ${p.groups}.`, [{ slot: 'groups', value: String(p.groups) }]),
-            step(`Count one ${p.kind}: ${p.size} in each.`, [{ slot: 'size', value: String(p.size) }]),
+            step(`Count the ${many}: ${p.groups}.`, [{ slot: 'first', value: String(p.groups) }]),
+            step(`Count one ${p.kind}: ${p.size} in each.`, [{ slot: 'second', value: String(p.size) }]),
             step(`Count by ${p.size}, ${p.groups} times: ${countList(p.size, p.total, p.size)}.`),
             step(`${p.groups} ${many} of ${p.size} is ${p.total}. Write ${p.total}.`, [{ slot: 'total', value: String(p.total) }]),
         ];
@@ -134,10 +135,10 @@ registerSkill('multiplication:arrays_groups', {
         }
         return chooseWrong(q, [
             { value: p.groups + p.size, misconception: 'added', slot: 'total',
-                slots: { groups: String(p.groups), size: String(p.size), total: String(p.groups + p.size) },
+                slots: { first: String(p.groups), second: String(p.size), total: String(p.groups + p.size) },
                 explain: `Added ${p.groups} and ${p.size} instead of counting ${p.groups} groups of ${p.size}.` },
             { value: p.total - p.size, misconception: 'one-group-short', slot: 'total',
-                slots: { groups: String(p.groups), size: String(p.size), total: String(p.total - p.size) },
+                slots: { first: String(p.groups), second: String(p.size), total: String(p.total - p.size) },
                 explain: `Skip counted ${p.groups - 1} times, not ${p.groups}.` },
         ].map((c) => Object.assign(c, { value: typeof q.ans === 'string' ? String(c.value) : c.value })));
     },
@@ -295,8 +296,9 @@ registerSkill('multiplication:area_model_mult_hard', {
 
 
 /* ===================================================================== mult_properties */
-// Form 0 (the order property, lesson 3a) draws the `arrays-turn` cell; forms 1-3 are still legacy
-// items, so every hook below answers for a turn item and stays out of the way of the others.
+// Form 0 (the order property, lesson 3a) and form 1 (the distributive split, lf-ops 2026-11-07) draw the
+// `arrays-turn` cell; forms 2-3 (times 1, times 0) draw the `equation` cell. Each hook answers for its kind
+// (ops-tables card §6: MU-M3 turn-recount, MU-M4 times-zero, MU-M5 times-one, MU-M7 split-drop-part).
 
 const turnOf = (q) => {
     const c = q && q.cell;
@@ -306,6 +308,28 @@ const turnOf = (q) => {
     const rows = num(p.rows), cols = num(p.cols);
     if (!Number.isFinite(rows) || !Number.isFinite(cols)) return null;
     return { rows, cols, product: rows * cols, type: p.type || 'known', ask: p.ask || 'product' };
+};
+
+/** A distributive split item (arrays-turn type 'split'), or null. */
+const splitOf = (q) => {
+    const t = turnOf(q);
+    if (!t || t.type !== 'split') return null;
+    const p = q.cell.payload;
+    const top = Math.round(num(p.top));
+    if (!(top >= 1 && top < t.rows)) return null;
+    return { rows: t.rows, cols: t.cols, top, rest: t.rows - top, p1: top * t.cols, p2: (t.rows - top) * t.cols, product: t.product, bare: p.draw === 'none' };
+};
+/** A times-1 / times-0 fact (equation cell, forms 2-3), or null. */
+const unitOf = (q) => {
+    const c = q && q.cell;
+    if (!c || c.template !== 'equation') return null;
+    const p = obj(c.payload);
+    const a = num(p && p.a), b = num(p && p.b);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+    const k = a === 0 || b === 0 ? 0 : a === 1 || b === 1 ? 1 : null;
+    if (k === null) return null;
+    const n = (a === k ? b : a);
+    return { a, b, k, n, first: a === k, product: a * b };
 };
 
 const TURN_STRINGS = {
@@ -330,6 +354,22 @@ const TURN_STRINGS = {
         say: '__ times __ equals __ times __.',
         sayValues: (q) => { const t = turnOf(q); return t ? [t.rows, t.cols, t.cols, t.rows] : ''; },
     }),
+    split: strings({
+        iCan: 'I Can break apart an array to multiply',
+        instructionKey: 'missing-many',
+        steps: ['Look at the two parts of the array.', 'Multiply the top part.', 'Multiply the bottom part.', 'Add the two parts. Write the whole.'],
+        say: '__ times __ is __ plus __.',
+        sayValues: (q) => { const t = splitOf(q); return t ? [t.rows, t.cols, t.p1, t.p2] : ''; },
+        vocabulary: ['array', 'row', 'part'],
+    }),
+    unit: strings({
+        iCan: 'I Can multiply by 1 and by 0',
+        instructionKey: 'multiply',
+        steps: ['Read the fact.', 'Find the 1 or the 0.', 'Times 1: the other number. Times 0: zero.', 'Write the product.'],
+        say: '__ times __ equals __.',
+        sayValues: (q) => { const u = unitOf(q); return u ? [u.a, u.b, u.product] : ''; },
+        vocabulary: ['times', 'zero', 'product'],
+    }),
     other: strings({
         iCan: 'I Can use the properties of multiplication',
         instructionKey: 'missing',
@@ -339,16 +379,50 @@ const TURN_STRINGS = {
     }),
 };
 
+/** A fact never breaks after its sign: "3 × 4 = 12" joined with no-break spaces (print-lint WRAP-OP, lane lf-ops). */
+const nbFacts = (steps) => (Array.isArray(steps) ? steps.map((s) => (s && typeof s.text === 'string'
+    ? Object.assign({}, s, { text: s.text.replace(/(\d) ([×=+]) (?=\d)/g, '$1\u00a0$2\u00a0') }) : s)) : steps);
+
 registerSkill('multiplication:mult_properties', {
     strings: (ref = {}) => {
         const t = turnOf(ref && ref.q);
         const q = ref && ref.q;
         if (t) return TURN_STRINGS[t.type] ? TURN_STRINGS[t.type](ref) : TURN_STRINGS.known(ref);
-        // A page with no item yet (the dialog, the anchor chart before dealing): the order property.
-        return q ? TURN_STRINGS.other(ref) : TURN_STRINGS.both(ref);
+        if (unitOf(q)) return TURN_STRINGS.unit(ref);
+        if (q) return TURN_STRINGS.other(ref);
+        // A page with no item yet (the dialog, the title from the options): the ticked property; the order
+        // property by default; several ticked, the family's own line.
+        let f = ref && ref.opts && ref.opts.forms;
+        if (typeof f === 'number') f = [f];
+        f = Array.isArray(f) ? [...new Set(f.map(Number))] : [0];
+        if (f.length === 1 && f[0] === 1) return TURN_STRINGS.split(ref);
+        if (f.length && f.every((v) => v === 2 || v === 3)) return TURN_STRINGS.unit(ref);
+        if (f.length === 1 && f[0] === 0) return TURN_STRINGS.both(ref);
+        return TURN_STRINGS.other(ref);
     },
-    misconceptions: ['turn-recount', 'turn-no-swap', 'turn-product-factor'],
-    workedSteps: (q) => {
+    misconceptions: ['turn-recount', 'turn-no-swap', 'turn-product-factor', 'split-drop-part', 'split-one-part', 'times-one', 'times-zero'],
+    workedSteps: (q) => nbFacts(mpSteps(q)),
+    wrongAnswer: (q) => mpWrong(q),
+    footprint: { kind: 'arrays-turn', factLike: false, maxCols: 2, measure: true },
+});
+
+function mpSteps(q) {
+        const sp = splitOf(q);
+        if (sp) {
+            return [
+                sp.bare ? step(`Break ${sp.rows} × ${sp.cols} into ${sp.top} × ${sp.cols} and ${sp.rest} × ${sp.cols}.`)
+                    : step(`Look at the parts: ${sp.top} rows of ${sp.cols} and ${sp.rest} rows of ${sp.cols}.`, [{ slot: 'array', value: 'shown' }]),
+                step(`${sp.top} × ${sp.cols} = ${sp.p1}. Write ${sp.p1}.`, [{ slot: 'p1', value: String(sp.p1) }]),
+                step(`${sp.rest} × ${sp.cols} = ${sp.p2}. Write ${sp.p2}.`, [{ slot: 'p2', value: String(sp.p2) }]),
+                step(`Add the parts: ${sp.p1} + ${sp.p2} = ${sp.product}. So ${sp.rows} × ${sp.cols} = ${sp.product}.`, [{ slot: 't', value: String(sp.product) }]),
+            ];
+        }
+        const u = unitOf(q);
+        if (u) {
+            const done = step(`Write ${u.product}.`, [{ slot: 'answer', value: String(u.product) }]);
+            if (u.k === 1) return [step(`Read the fact: ${u.a} × ${u.b}.`), step(u.first ? `1 group of ${u.n} is ${u.n}.` : `${u.n} groups of 1 is ${u.n}.`), step(`Times 1 keeps the number: ${u.n}.`), done];
+            return [step(`Read the fact: ${u.a} × ${u.b}.`), step(u.first ? `0 groups of ${u.n} is nothing.` : `${u.n} groups of 0 is nothing.`), step('Times 0 makes 0.'), done];
+        }
         const t = turnOf(q);
         if (!t) return [];
         const { rows: r, cols: c, product: P } = t;
@@ -376,8 +450,29 @@ registerSkill('multiplication:mult_properties', {
             // prints it as the line under its panels and the Steps list carries it)
             step(`Check: same product, ${P}. No recount.`),
         ];
-    },
-    wrongAnswer: (q) => {
+}
+
+function mpWrong(q) {
+        const sp = splitOf(q);
+        if (sp) {
+            // MU-M7: the second part written as its rows alone (6 × 7 = (6 × 5) + 2), or the whole read as one part.
+            const dropped = sp.p1 + sp.rest;
+            return chooseWrong(q, [
+                { value: `${sp.p1}, ${sp.rest}, ${dropped}`, misconception: 'split-drop-part', slot: 'p2', frame: { stem: `${sp.rest} × ${sp.cols} = `, value: String(sp.p2) },
+                    slots: { p1: String(sp.p1), p2: String(sp.rest), t: String(dropped) },
+                    explain: `Wrote ${sp.rest} for ${sp.rest} × ${sp.cols}: the bottom part is ${sp.rest} rows of ${sp.cols}, ${sp.p2}.` },
+                { value: `${sp.p1}, ${sp.p2}, ${sp.p1}`, misconception: 'split-one-part', slot: 't', frame: { stem: `${sp.rows} × ${sp.cols} = `, value: String(sp.product) },
+                    slots: { p1: String(sp.p1), p2: String(sp.p2), t: String(sp.p1) },
+                    explain: `Wrote one part as the whole. The whole is both parts: ${sp.p1} + ${sp.p2} = ${sp.product}.` },
+            ]);
+        }
+        const u = unitOf(q);
+        if (u) {
+            // MU-M5: times 1 adds one; MU-M4: times 0 gives the other number.
+            return u.k === 1
+                ? chooseWrong(q, [{ value: u.n + 1, misconception: 'times-one', slot: 'answer', explain: `Added 1. ${u.a} × ${u.b} is ${u.first ? `1 group of ${u.n}` : `${u.n} groups of 1`}: ${u.n}.` }], { rotate: false })
+                : chooseWrong(q, [{ value: u.n, misconception: 'times-zero', slot: 'answer', explain: `Wrote ${u.n}. ${u.first ? `0 groups of ${u.n}` : `${u.n} groups of 0`} is 0.` }], { rotate: false });
+        }
         const t = turnOf(q);
         if (!t) return null;
         const { rows: r, cols: c, product: P } = t;
@@ -385,19 +480,19 @@ registerSkill('multiplication:mult_properties', {
         const recount = P - r;
         if (t.type === 'both') {
             return chooseWrong(q, [
-                { value: `${P}, ${recount}`, misconception: 'turn-recount', slot: 'b', slots: { a: String(P), b: String(recount) },
+                { value: `${P}, ${recount}`, misconception: 'turn-recount', slot: 'b', slots: { a: String(P), b: String(recount) }, frame: { stem: `${c} × ${r} = `, value: String(P) },
                     explain: `Counted the turned array again and missed a row: ${recount}. Turning it does not change the total.` },
             ]);
         }
         if (t.type === 'known') {
             const cands = [
-                { value: `${c}, ${r}, ${recount}`, misconception: 'turn-recount', slot: 'b3', slots: { b1: String(c), b2: String(r), b3: String(recount) },
+                { value: `${c}, ${r}, ${recount}`, misconception: 'turn-recount', slot: 'b3', slots: { b1: String(c), b2: String(r), b3: String(recount) }, frame: { stem: `${c} × ${r} = `, value: String(P) },
                     explain: `Counted the turned array again and got ${recount}. It is the same ${P} dots.` },
-                { value: `${c}, ${P}, ${P}`, misconception: 'turn-product-factor', slot: 'b2', slots: { b1: String(c), b2: String(P), b3: String(P) },
+                { value: `${c}, ${P}, ${P}`, misconception: 'turn-product-factor', slot: 'b2', slots: { b1: String(c), b2: String(P), b3: String(P) }, frame: { stem: `The turned array has ${c} rows of `, value: String(r) },
                     explain: `Wrote the product ${P} as a factor. The new fact is ${c} × ${r}.` },
             ];
             // Wrote the same order: only a different answer when the array is not a square.
-            if (r !== c) cands.unshift({ value: `${r}, ${c}, ${P}`, misconception: 'turn-no-swap', slot: 'b1', slots: { b1: String(r), b2: String(c), b3: String(P) },
+            if (r !== c) cands.unshift({ value: `${r}, ${c}, ${P}`, misconception: 'turn-no-swap', slot: 'b1', slots: { b1: String(r), b2: String(c), b3: String(P) }, frame: { stem: 'The turned array has this many rows: ', value: String(c) },
                 explain: `Wrote ${r} × ${c} again. The turned array has ${c} rows of ${r}.` });
             return chooseWrong(q, cands);
         }
@@ -411,6 +506,78 @@ registerSkill('multiplication:mult_properties', {
             { value: recount, misconception: 'turn-recount', slot: 'answer', explain: `Worked it out again and got ${recount}. Turning a fact keeps the product: ${P}.` },
             { value: r + c, misconception: 'turn-product-factor', slot: 'answer', explain: `Added ${r} and ${c}. The product is ${P}.` },
         ]);
+}
+
+/* ============================================== multiply: the column (stack) algorithm, n-digit x 1-digit */
+// lf-ops-steps (lead 2026-11-21): `multiplication:multiply` and its presets mult_2by1_column / mult_3by1_column had no
+// provider, so a column-multiplication lesson had no worked steps: roles/lesson.js built no Steps zone and the band beside
+// Guided Practice printed EMPTY (ws-lesson-pages STEPS-PANEL-EMPTY). This provider supplies the column algorithm's steps
+// for a STACK item (a multi-digit number x a 1-digit number) only; every other multiply item - a fact, a 2-digit
+// multiplier - answers as the default adapter did (no worked steps, the default strings), so those pages are unchanged.
+const MPLACE = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands'];
+const MPLACE_ONE = ['one', 'ten', 'hundred', 'thousand', 'ten thousand'];
+const mPlaceWord = (i, n) => (n === 1 ? MPLACE_ONE[i] : MPLACE[i]);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+
+/** The column item's [top, multiplier] when `q` is a stack x item of a whole number by ONE digit, else null. */
+function columnMultOps(q) {
+    const c = q && q.cell;
+    const p = (c && c.payload) || {};
+    if (!c || c.template !== 'stack' || p.op !== '*') return null;
+    const ops = Array.isArray(p.operands) ? p.operands.map(Number) : operands(q);
+    if (ops.length !== 2 || !ops.every((n) => Number.isInteger(n) && n >= 0)) return null;
+    const [a, b] = ops;
+    if (b > 9 || a < 10 || String(a).length > MPLACE.length) return null;
+    return [a, b];
+}
+
+/** The column algorithm worked place by place: "Ones: 6 × 4 = 24. Write 4. Regroup 2 tens." (marks: the stack's slots). */
+export function columnMultiply(a, b) {
+    const ds = String(a).split('').reverse().map(Number);
+    const steps = [];
+    let carry = 0;
+    ds.forEach((d, i) => {
+        const raw = d * b, total = raw + carry, last = i === ds.length - 1;
+        // (no-break spaces: an expression never wraps after its operator - ws-print-lint WRAP-OP on the Model's narrow states)
+        const sum = `${cap(MPLACE[i])}: ${d}\u00a0×\u00a0${b}\u00a0=\u00a0${raw}${carry ? `. ${raw}\u00a0+\u00a0${carry}\u00a0regrouped\u00a0=\u00a0${total}` : ''}`;
+        if (last || total < 10) {
+            steps.push(step(`${sum}. Write ${total}.`, [{ slot: MPLACE[i], value: String(total) }]));
+            carry = 0;
+        } else {
+            const up = Math.floor(total / 10);
+            steps.push(step(`${sum}. Write ${total % 10}. Regroup ${up} ${mPlaceWord(i + 1, up)}.`,
+                [{ slot: MPLACE[i], value: String(total % 10) }, { slot: `regroup:${MPLACE[i + 1]}`, value: String(up) }]));
+            carry = up;
+        }
+    });
+    return { steps, product: a * b };
+}
+
+/** The Steps a column item's page names (no example numbers: they stand beside every item of the page). */
+function columnMultSteps(a) {
+    // (3 digits: one regroup step for every place, so the list stays 4 steps - five wrapped steps stood the Guided cells
+    // beside them 32 % empty, ws-empty-band EB-BAND)
+    if (String(a).length >= 3) return ['Multiply the ones.', '10 or more? Regroup to the next place.', 'Multiply the tens. Add any regrouped tens.', 'Multiply the hundreds. Add any regrouped hundreds.'];
+    return ['Multiply the ones.', '10 or more? Write the ones. Regroup the tens.', 'Multiply the tens. Add the regrouped tens.', 'Write the product.'];
+}
+
+registerSkill('multiplication:multiply', {
+    // (lead A28, 2026-11-21: the worked steps fill the lesson's Steps zone, the Guided band and the Practice strip only - the
+    // column presets' lessons print no anchor chart / Model page, a page type they never printed and no critic has graded;
+    // ws-lesson-pages LESSON-ROLE-SET pins their lessons' page roles to master's)
+    lessonChart: false,
+    // (the default adapter's strings, with the column steps added for a column item; `keyIsDefault`: its instruction key
+    // is still the default adapter's placeholder, so the page keeps the host's key - practice.js itemInstructionKey)
+    strings: (ref = {}) => {
+        const out = Object.assign(defaultStrings(ref), { keyIsDefault: true });
+        const ops = columnMultOps(ref && ref.q);
+        if (ops) out.steps = columnMultSteps(ops[0]);
+        return out;
     },
-    footprint: { kind: 'arrays-turn', factLike: false, maxCols: 2, measure: true },
+    workedSteps: (q) => {
+        const ops = columnMultOps(q);
+        if (!ops) return [];
+        const col = columnMultiply(ops[0], ops[1]);
+        return clampSteps(col.steps.concat(step(`The product is ${fmt(col.product)}.`, [{ slot: 'answer', value: String(col.product) }])));
+    },
 });

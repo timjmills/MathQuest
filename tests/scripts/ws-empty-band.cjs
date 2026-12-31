@@ -60,7 +60,16 @@
 //   EB-ITEMPARITY on the grid roles: the pupil page and key, with data-eb-item / data-eb-partial removed, are byte-identical to the
 //             same sheet built with no tags (buildSheet `ebItem: false`): the tags change nothing a pupil sees (critic ebitem-r1
 //             m3, its parity probe). With --html: the fixture's <template id="eb-key"> / <template id="eb-plain">.
+//   EB-STRETCH (lead ruling 2026-11-14, lf-engine row cap) a print cell of a template that declares its writing room
+//             (js/modules/sheet/layout.js ROW_ROOM_MM) in a row taller than its NATURAL height (the cell laid out of the grid with
+//             no row stretch; the tallest of its row) + that room by more than 1.5 mm. A cell beside non-cell content (the Opener
+//             Model beside its Steps) is not judged. --self-test checks it. EB_DUMP=1 prints every cell's height / natural height.
 //   EB-PAGE   (opt-in --page-fill) a page before the role's last with 30 % or more of its body empty under its last block.
+//   EB-LASTPAGE (with --page-fill; lf-ops critic cbt r3 F1) the LAST (or only) page of a fixed-capacity role (pre-skill-check,
+//             true-false, reason-it, error-analysis, test) with 30 % or more of its body empty when its next row fits; every other
+//             role's last page is measured and noted. --self-test checks it.
+//   CAP-PARITY (with --page-fill; same root cause) items a page at L < ceil(0.7 x items a page at M) for the same skill, role and
+//             seed while the L page is not full (another row fits). The counts are noted. --self-test checks it.
 //   --margin N judges EB-BAND / EB-SIDE at 30 - N % (a fix must clear the limit, not graze it).
 //   EB-GDPCAP a Guided page (all its pages) holding more scored tries than the PAGE_TYPES §12.1 / design-standard 12.1 ceiling for
 //             its size: 10 / 8 / 6 at S / M / L, plus the Model(s) (lead ruling 2026-11-12, lf-ops facts-roles option b: the fact
@@ -125,6 +134,139 @@ const argv = process.argv.slice(2);
 const GDP_CAP = { S: 10, M: 8, L: 6 };
 const gdpCap = (role, size, tries) => (role === 'guided' && GDP_CAP[size] != null && Number.isFinite(tries) && tries > GDP_CAP[size]
     ? `${tries} scored tries on the Guided page(s) at ${size}; the §12.1 ceiling is ${GDP_CAP[size]} plus the Model` : null);
+// EB-LASTPAGE (lf-ops critic cbt r3 F1, 2026-11-14): EB-PAGE judged only pages BEFORE a role's last, so a ONE-page fixed-capacity
+// role was never measured (count_by_tables Pre-skill check L: an 84 mm foot, ~35 % of the body, 10 items against 16 at M). The last
+// (or only) page of a role whose count the ROLE fixes is judged: FAIL at >= 30 % empty when its next row fits.
+// r2 (critic eblast r1): "another row fits" is white >= row + the ROW GAP as rendered (F1: placevalue:value mixed-practice L, 39.8 mm
+// white against a 37.2 mm row, failed with no room for the gap); a MULTI-page role's last page is judged by PG-23 (a last page of at
+// least one third of a full page's rows is legal; fewer is a missed rebalance), not by a flat 30 % (F3) - except a role whose
+// contract is ONE page (pre-skill-check, PT-PRE-1: four quadrants on one body), whose spilled last page is still held to 30 %.
+// pg: {pct, whiteMm, rowMm, gapMm, rows} of the page (rowMm: its tallest ROW, a row as tall as its tallest cell; gapMm: the median gap between rows
+// as drawn, else the grid's computed row-gap; rows: distinct row tops).
+const FIXED_CAP_ROLES = new Set(['pre-skill-check', 'true-false', 'reason-it', 'error-analysis', 'test']);
+const ONE_PAGE_ROLES = new Set(['pre-skill-check']);
+// r3 (critic eblast r2 G1 / G2, round cap; EBLAST-ADVISORY root cause): the rules INFERRED capacity from white space, so a page
+// full BY DESIGN read as "another row fits" (Mixed practice L at its 5-row §12.1 ceiling: 10 vs 21; Scripted Model frames: 6 vs
+// 10). Each role's DESIGNED ceiling is declared once in the kit (js/modules/sheet/role-capacity.js, WDS §12.1); the rules read it.
+// EBLAST-BLOCKING (lead 2026-11-20, after critic eblast r3): the rules stay ADVISORY globally, but are FINDINGS on these roles.
+// The list is PINNED: it may only GROW (`--pin-check` fails when an entry of the merge-base copy is gone, as no-dropped-row does for
+// backtests). Seeded with every role green on all passed skills (sweep 2026-11-20); pre-skill-check joined 2026-11-20 (lf-roles PSC fill,
+// lead request: its owner's fill commit follows this check commit).
+// Which listed roles each rule can actually judge (critic eblast r4 P3): EB-LASTPAGE judges only FIXED_CAP_ROLES (pre-skill-check,
+// true-false, reason-it, error-analysis, test); CAP-PARITY only roles whose count the role sets (guided, error-analysis, review, test,
+// pre-skill-check, mixed-practice, true-false, reason-it, word-problems). independent, more-practice, stretch, scripted-model,
+// opener, lesson, fact-probe and fact-rows are listed so a future rule on them blocks at once, but today neither rule judges them.
+// EBLAST-BLOCKING-BEGIN
+const EBLAST_BLOCKING_ROLES = [
+    'independent', 'more-practice', 'guided', 'error-analysis', 'review', 'test', 'mixed-practice', 'true-false', 'reason-it',
+    'word-problems', 'stretch', 'scripted-model', 'opener', 'lesson', 'fact-probe', 'fact-rows', 'pre-skill-check',
+];
+// EBLAST-BLOCKING-END
+const BLOCKING = new Set(EBLAST_BLOCKING_ROLES);
+/** 'finding' or 'advisory': an EB-LASTPAGE / CAP-PARITY red on `role` (blockAll: --eblast-block). Pure. */
+const eblastMode = (role, blockAll, list = BLOCKING) => (blockAll || list.has(String(role || '').split(' ')[0]) ? 'finding' : 'advisory');
+/** The allow-list read from a source text (between the markers), or null. Pure. */
+const blockingOf = (src) => { const m = /EBLAST-BLOCKING-BEGIN([\s\S]*?)EBLAST-BLOCKING-END/.exec(String(src || '')); return m ? [...m[1].matchAll(/'([a-z-]+)'/g)].map((x) => x[1]) : null; };
+/** The entries of `base` missing from `cur` (the pin: the list may only grow). Pure. */
+const pinLost = (base, cur) => (base || []).filter((r) => !(cur || []).includes(r));
+let CAPK = null; try { CAPK = require(path.join(__dirname, '..', '..', 'js', 'modules', 'sheet', 'role-capacity.js')); } catch (e) { CAPK = null; }
+const declOf = (role) => (CAPK && role ? CAPK.roleCapacity(String(role).split(' ')[0]) : null);
+const atCap = (role, size, pg) => !!(CAPK && role && size && CAPK.atCeiling(String(role).split(' ')[0], size, pg));
+const rowFits = (pg) => !!pg && Number.isFinite(pg.rowMm) && pg.rowMm > 0 && pg.whiteMm >= pg.rowMm + (Number.isFinite(pg.gapMm) && pg.gapMm > 0 ? pg.gapMm : 0);
+const lastPageBad = (role, pg, pages = 1, fullRows = NaN, size = null) => {
+    if (!FIXED_CAP_ROLES.has(role) || !pg) return null;
+    // r3: "another row fits" counts only while the page is BELOW its declared ceiling (rows or items at this size)
+    if (atCap(role, size, pg)) return null;
+    if (pages > 1 && !ONE_PAGE_ROLES.has(role)) return Number.isFinite(fullRows) && fullRows > 0 && Number.isFinite(pg.rows) && pg.rows * 3 < fullRows
+        ? `the last of ${pages} pages holds ${pg.rows} row(s) against ${fullRows} on a full page (fewer than one third: PG-23 rebalances the rows across the pages)` : null;
+    const gap = Number.isFinite(pg.gapMm) && pg.gapMm > 0 ? ` + ${pg.gapMm.toFixed(1)} mm gap` : '';
+    return pg.pct >= 30 && rowFits(pg) ? `${pg.pct} % of the last page body is empty under its last block (${pg.whiteMm.toFixed(1)} mm; its next ${pg.rowMm.toFixed(1)} mm row${gap} fits; limit 30 %): the role fixes its count, so the page must fill${declOf(role) && Number.isFinite(declOf(role)[size]) ? ` (below its declared ${size} ceiling of ${declOf(role)[size]} ${declOf(role).unit})` : ''}${pages > 1 ? ` (and it spills to ${pages} pages: PT-PRE-1 is one page)` : ''}` : null;
+};
+// Who sets a role's item count (critic eblast r1 F2): a role module with no counts() export deals the TEACHER's count (independent,
+// more-practice); a teacher column count (--columns) sets it too. Only a role that fills its own page by counts() is judged by
+// CAP-PARITY. src: the role module's text (js/modules/sheet/roles/<role>.js), or null when there is none.
+const countSetBy = (src, job) => (!src || !/export\s+(const|function)\s+counts\b/.test(src) ? 'teacher' : job && (job.count || job.cols) ? 'teacher' : 'role');
+const roleSrc = (role) => { try { return fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'modules', 'sheet', 'roles', `${role}.js`), 'utf8'); } catch (e) { return null; } };
+// the note on a last page that is measured but not judged (F7: banded / fixed-layout roles are not teacher-count roles)
+const lastPageNote = (role, src, job) => (FIXED_CAP_ROLES.has(role) ? '' : countSetBy(src, job) === 'teacher'
+    ? ' - teacher-count role (PG-23: may end short), measured not judged' : ' - not a fixed-capacity role (PT-ENG-3 banded / fixed layout: the remainder stays blank at the foot), measured not judged');
+// CAP-PARITY (same root cause): items a page at L >= ceil(0.7 x items a page at M), for the same skill, role and seed, unless the
+// L page is full (its fill measure: no room for another row and its gap). m / l: {items, full} of page 1 at M and at L.
+// r3 (critic eblast r2 G1 / G2): with a role, it reads the role's DECLARED capacity - only a role that sets its own count ('role')
+// is judged (teacher-count and fixed-layout roles such as scripted-model are not: their L count is not a capacity); an L page AT
+// its declared L ceiling passes; the need is capped at the L ceiling (in items). capNotJudged says why a role is not judged.
+const capNotJudged = (role) => { const d = declOf(role); if (!d) return 'declares no capacity ceiling (js/modules/sheet/role-capacity.js)';
+    return d.by === 'role' ? null : d.by === 'teacher' ? 'the teacher sets the count (PG-23)' : d.by === 'fixed' ? `a fixed layout, not a capacity (${d.cite})` : `capacity by table, not one ceiling (${d.cite})`; };
+const capParityBad = (m, l, role = null) => {
+    if (!m || !l || !(m.items > 0) || !(l.items >= 0)) return null;
+    let need = Math.ceil(0.7 * m.items); let cap = '';
+    if (role) {
+        if (capNotJudged(role)) return null;
+        if (atCap(role, 'L', l)) return null;
+        const d = declOf(role);
+        if (d.unit === 'items' && d.L < need) { need = d.L; cap = `, capped at the declared L ceiling ${d.L}`; }
+    }
+    return l.items < need && !l.full ? `${l.items} items a page at L against ${m.items} at M (needs >= ${need} = ceil(0.7 x ${m.items})${cap}), and the L page is not full (another row and its gap fit)${role ? ` and is below its declared L ceiling (${declOf(role).L} ${declOf(role).unit})` : ''}` : null;
+};
+// The capacity-declaration check (r3 machine check first): every page role a skill in js/modules/redesign-passed.js renders (its
+// signed card's offered roles, else DEFAULT_ROLES) declares its ceiling. Returns {roles, gaps}.
+// r4 (critic eblast r3 G1, drift): the table restates 8 ceilings the role modules hold as their own constants; the check reads
+// each role's OWN constant from its source and fails when the two differ (role, size, both values, file). The role modules are
+// not refactored (other lanes own them). ROLE_CONST: role -> the constant's name in js/modules/sheet/roles/<role>.js.
+const ROLE_CONST = { 'guided': 'CEILING', 'error-analysis': 'CEILING', 'review': 'CEILING', 'test': 'CEILING', 'true-false': 'CEILING',
+    'reason-it': 'ROWS', 'word-problems': 'PER_PAGE', 'mixed-practice': 'MAX_SHELVES' };
+/** The {S, M, L} a role source declares as `const NAME = { S: n, M: n, L: n }` (or Object.freeze({...})), or null. Pure. */
+const roleConstOf = (src, name) => { const m = new RegExp(`(?:^|\\n)\\s*(?:export\\s+)?const\\s+${name}\\s*=\\s*(?:Object\\.freeze\\(\\s*)?\\{\\s*S:\\s*(\\d+),\\s*M:\\s*(\\d+),\\s*L:\\s*(\\d+)\\s*\\}`).exec(String(src || ''));
+    return m ? { S: +m[1], M: +m[2], L: +m[3] } : null; };
+/** The drift defects between the table and the role constants. table: {role: {M, L}}; srcOf(role) -> [file, text]. */
+function capacityDrift(table, srcOf) {
+    const out = [];
+    for (const [role, name] of Object.entries(ROLE_CONST)) {
+        const [file, src] = srcOf(role); const c = roleConstOf(src, name); const d = table[role];
+        if (!c) { out.push(`${role}: ${file} declares no ${name} = { S, M, L } to compare (role-capacity.js copies it)`); continue; }
+        if (!d) continue;
+        for (const z of ['M', 'L']) if (c[z] !== d[z]) out.push(`${role} ${z}: role-capacity.js says ${d[z]}, ${file} ${name} says ${c[z]}`);
+    }
+    return out;
+}
+// `--role-src role=path[,role=path]`: read that role's constant from another file (the backtest's drift fixture)
+const ROLE_SRC = Object.fromEntries(((process.argv.includes('--role-src') && process.argv[process.argv.indexOf('--role-src') + 1]) || '').split(',').filter(Boolean).map((x) => x.split('=')));
+const roleSrcFile = (role) => { const f = ROLE_SRC[role] ? path.resolve(ROLE_SRC[role]) : path.join(__dirname, '..', '..', 'js', 'modules', 'sheet', 'roles', `${role}.js`);
+    let t = null; try { t = fs.readFileSync(f, 'utf8'); } catch (e) { t = null; } return [path.relative(ROOT, f), t]; };
+function capacityCheck() {
+    const src = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'modules', 'redesign-passed.js'), 'utf8');
+    const ids = [...new Set([...src.matchAll(/^\s*'([a-z0-9_]+:[a-z0-9_]+)',?\s*$/gm)].map((m) => m[1]))];
+    const roles = new Set();
+    for (const key of ids) {
+        let r = null;
+        try { const p = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, '..', 'lib', 'ws-card-plan.mjs'), '--skill', key, '--root', ROOT], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))[0]; if (p && p.cards && p.cards.length && p.roles.length) r = p.roles; } catch (e) { r = null; }
+        for (const x of (r || ['independent', 'more-practice', 'guided', 'error-analysis', 'review', 'test', 'true-false', 'reason-it', 'lesson'])) roles.add(x);
+    }
+    return { ids, roles: [...roles], gaps: CAPK ? [...CAPK.capacityGaps([...roles]), ...capacityDrift(CAPK.ROLE_CAPACITY, roleSrcFile)] : ['js/modules/sheet/role-capacity.js: no declared capacity table'] };
+}
+// the page-fill measure of every page in scope (browser side): {pct, whiteMm, rowMm, gapMm, rows, items, size}
+const measurePageFill = (scope) => [...document.querySelectorAll(scope)].map((pg) => {
+    const MM = 96 / 25.4; const size = pg.getAttribute('data-eb-size') || null;
+    const gapOf = (el) => { const g = el ? parseFloat(getComputedStyle(el).rowGap) : NaN; return Number.isFinite(g) ? g / MM : 0; };
+    // (ONE-ROW, lead ruling R1 / R4a: a page of one row held to its work - layout.oneRowMm, mq-onerow - keeps the ruled strip)
+    // (tightened after critic r9: only while the white under it is shorter than its one row - else another row fits)
+    const og = pg.querySelector('.ws-grid.mq-onerow');
+    if (og) { const b0 = (pg.querySelector('.ws-body') || pg).getBoundingClientRect(); const gr = og.getBoundingClientRect(); if (b0.bottom - gr.bottom < gr.height) return { pct: 0, whiteMm: (b0.bottom - gr.bottom) / MM, rowMm: gr.height / MM, gapMm: gapOf(og), rows: 1, items: pg.querySelectorAll('.ws-grid.mq-onerow > [data-ws-cell]').length || 1, size }; }
+    const body = pg.querySelector('.ws-body') || pg; const br = body.getBoundingClientRect();
+    const kids = [...body.children].filter((x) => x.getBoundingClientRect().height > 0 && !/ws-foot|ws-footer/.test(x.className));
+    const last = kids.length ? Math.max(...kids.map((x) => x.getBoundingClientRect().bottom)) : br.top;
+    const tops = [...pg.querySelectorAll('[data-ws-cell]')].filter((c) => !c.parentElement.closest('[data-ws-cell]') && c.getBoundingClientRect().height > 0);
+    const hs = tops.map((c) => c.getBoundingClientRect().height).sort((a, b) => a - b);
+    // rows: cells grouped by their top; the gap: next row's top less the row's lowest bottom (median), else the grid's row-gap
+    const rows = []; for (const c of tops) { const r = c.getBoundingClientRect(); const row = rows.find((x) => Math.abs(x.top - r.top) < 0.5); if (row) row.bottom = Math.max(row.bottom, r.bottom); else rows.push({ top: r.top, bottom: r.bottom }); }
+    rows.sort((a, b) => a.top - b.top);
+    const gaps = rows.slice(1).map((r, i) => r.top - rows[i].bottom).filter((g) => g >= 0).sort((a, b) => a - b);
+    const gapMm = gaps.length ? gaps[Math.floor(gaps.length / 2)] / MM : gapOf(tops[0] && tops[0].parentElement);
+    // (the next row is a ROW - as tall as its tallest cell - not the median cell: on a mixed page the two differ, critic eblast r1 F1;
+    // the TALLEST row drawn, so "another row fits" is claimed only when any row of the page would fit again - no false red)
+    const rh = rows.map((r) => r.bottom - r.top).sort((a, b) => a - b);
+    return { pct: Math.round(Math.max(0, br.bottom - last) / br.height * 100), whiteMm: Math.max(0, br.bottom - last) / MM, rowMm: rh.length ? rh[rh.length - 1] / MM : hs.length ? hs[Math.floor(hs.length / 2)] / MM : NaN, gapMm, rows: rows.length, items: tops.length, size };
+});
 // EB-GRIDFOOT (opt-in --grid-foot): the verdict on one Test / Review render (null = fine). pages: its page count; whiteMm: the white
 // under the grid on its page; rowMm: one row's height (the median cell); cols / indCols: its columns and the Independent page's.
 // teacherFootBad: the --columns tolerance (CL-2c): white under the grid over 25 % of the body on a one-page practice / Test / Review.
@@ -162,7 +304,7 @@ function gapBad(role, cells, i, lim) {
     return true;
 }
 // every rule this script judges (printed in this order); --self-test asserts each has a live backtest row (critic eb-r3 D5)
-const RULES = ['EB-BAND', 'EB-SIDE', 'EB-EDGE', 'EB-SUPBAND', 'MOD-MARKS', 'MOD-LINES', 'MOD-GRID', 'EB-GAP', 'EB-FOOT', 'EB-ROLE', 'EB-READ', 'EB-VOCAB', 'EB-PAGE', 'EB-GDPCAP', 'EB-REFILL', 'EB-PARITY', 'EB-ITEMKEY', 'EB-ITEMPARITY', 'EB-GRIDFOOT'];
+const RULES = ['EB-BAND', 'EB-SIDE', 'EB-EDGE', 'EB-SUPBAND', 'MOD-MARKS', 'MOD-LINES', 'MOD-GRID', 'EB-GAP', 'EB-FOOT', 'EB-ROLE', 'EB-READ', 'EB-VOCAB', 'EB-PAGE', 'EB-GDPCAP', 'EB-REFILL', 'EB-PARITY', 'EB-ITEMKEY', 'EB-ITEMPARITY', 'EB-GRIDFOOT', 'EB-LASTPAGE', 'CAP-PARITY', 'EB-STRETCH', 'EB-CLIP', 'TAB-CLEAR'];
 // the measured cases inside a rule that need a row of their own (named in the row's `rule` field)
 // --slot-ink off (opt-in, lf-vocab r6, critic r4 #1; carried into the pixel tool by lf-checks 2026-11-13): an empty PRINT answer
 // slot counts only for the pixels it draws (its line or box), never as one block over its whole box - the band reads as the
@@ -269,6 +411,39 @@ function itemParityFinding(tagged, plain, what) {
 // (the limits are defined before --self-test: its centred EB-BAND cases call judge())
 const MARGIN = Math.max(0, Number((process.argv.includes('--margin') && process.argv[process.argv.indexOf('--margin') + 1]) || 0)) / 100;
 const BAND = 0.30 - MARGIN, SIDE = 0.30 - MARGIN, FOOT = 0.10, MIN_MM = 10, EDGE_MM = 1.5;
+// EB-STRETCH's tolerance (mm) and its room table, read once from layout.js (rowRoom, below)
+const STRETCH_TOL_MM = 1.5;
+const STATIC_TOL_MM = 3;
+let ROW_ROOM = null;
+const STRETCH_ROLES = new Set(['independent', 'more-practice', 'mixed-practice', 'test', 'review', 'lesson', 'opener', 'guided', 'scripted-model', 'error-analysis', 'pre-skill-check']);
+const STRETCH_NOTES = [];
+// EB-STRETCH's named exemptions (each a lead ruling, its reason here and at the composer)
+// EB-PAGE's named exemptions (lead rulings 2026-11-20): one Scripted Model page shape each, marked on its grid by the composer
+const EB_PAGE_EXEMPT = Object.freeze({
+    'NO-LONE-STATE': 'lead 2026-11-20: the states are split evenly (e.g. 4 states, 3 fit -> 2 + 2) so no page holds a lone state; the row cap keeps the rows from filling the page (add_wp_10_plain M / L p1)',
+    FACT_MODEL_FILL: 'lead 2026-11-20 ruling B: the one-example-a-page fact Model keeps its fill rows (mult_facts L p1)',
+});
+const STRETCH_EXEMPT = Object.freeze({ FACT_MODEL_FILL: 'lead 2026-11-20: the one-example-a-page fact Scripted Model fills its page (EB-PAGE wins); roles/scripted-model.js factModel' });
+if (argv.includes('--pin-check')) {
+    // the merge-base with the main branch (or --base <rev>); a base with no list yet has nothing to lose
+    const i = argv.indexOf('--base'); let base = i > -1 ? argv[i + 1] : null; let src = null;
+    // fail CLOSED (critic eblast r4 P2): a base that cannot be resolved, or whose copy of this file cannot be read, is a FAIL;
+    // only a base that resolves to a copy with no EBLAST-BLOCKING markers yet has nothing to lose
+    try { if (!base) base = execFileSync('git', ['merge-base', 'HEAD', 'origin/master'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+        src = execFileSync('git', ['show', `${base}:tests/scripts/ws-empty-band.cjs`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch (e) {
+        console.log(`ws-empty-band --pin-check: FAIL (the base ${base || '(merge-base with origin/master)'} cannot be resolved or read: ${String(e.message || e).split('\n')[0].slice(0, 120)})`); process.exit(1); }
+    const fi = argv.indexOf('--file'); const cur = fi > -1 ? blockingOf(fs.readFileSync(path.resolve(argv[fi + 1]), 'utf8')) : EBLAST_BLOCKING_ROLES;
+    const lost = pinLost(blockingOf(src), cur);
+    for (const r of lost) console.log(`  FAIL EBLAST_BLOCKING_ROLES lost '${r}' (in ${base}; the list may only grow)`);
+    console.log(`ws-empty-band --pin-check: ${lost.length ? `FAIL (${lost.length})` : 'OK'} (${(cur || []).length} blocking roles; base ${base || '-'} ${blockingOf(src) ? `has ${blockingOf(src).length}` : 'has no list'})`);
+    process.exit(lost.length ? 1 : 0);
+}
+if (argv.includes('--capacity-check')) {
+    const r = capacityCheck();
+    for (const g of r.gaps) console.log(`  FAIL ${g}`);
+    console.log(`ws-empty-band --capacity-check: ${r.gaps.length ? `FAIL (${r.gaps.length})` : 'OK'} (${r.roles.length} roles used by ${r.ids.length} passed skills)`);
+    process.exit(r.gaps.length ? 1 : 0);
+}
 if (argv.includes('--self-test')) {
     {   // rule coverage (critic eb-r3 D5): every rule of RULES and every case of RULE_CASES names a live backtest row, or is exempt
         const t = [['all named', uncovered([{ command: 'node tests/scripts/ws-empty-band.cjs --html x', rule: `${RULES.join(' ')} ${RULE_CASES.join(' ')}` }]).length, 0],
@@ -384,6 +559,75 @@ if (argv.includes('--self-test')) {
         for (const [n, got, want] of xbad) console.log(`self-test FAIL: ${n}: ${got}, want ${want}`);
         if (xbad.length) { console.log(`ws-empty-band self-test: FAIL (ebitem / slot-ink notes)`); process.exit(1); }
     }
+    {   // EB-LASTPAGE / CAP-PARITY (lf-ops critic cbt r3 F1): the count_by_tables Pre-skill check L (one page, 35 % / 84 mm empty,
+        // rows 42 mm; 10 items vs 16 at M) FAILS both; a full page, a teacher-count role, or a foot shorter than its row PASS
+        const cbtL = { pct: 35, whiteMm: 84, rowMm: 42 };
+        const lc = [['cbt pre-skill-check L one page', !!lastPageBad('pre-skill-check', cbtL), true],
+            ['true-false last page 31 %, row fits', !!lastPageBad('true-false', { pct: 31, whiteMm: 70, rowMm: 50 }), true],
+            ['test last page 29 %', !!lastPageBad('test', { pct: 29, whiteMm: 70, rowMm: 30 }), false],
+            ['reason-it 40 % but the row does not fit', !!lastPageBad('reason-it', { pct: 40, whiteMm: 60, rowMm: 61 }), false],
+            ['independent last page ends short (teacher count)', !!lastPageBad('independent', cbtL), false],
+            ['no measure', !!lastPageBad('test', null), false],
+            ['CAP-PARITY cbt 10 vs 16, L not full', !!capParityBad({ items: 16, full: true }, { items: 10, full: false }), true],
+            ['CAP-PARITY 12 vs 16 (= ceil 11.2)', !!capParityBad({ items: 16 }, { items: 12, full: false }), false],
+            ['CAP-PARITY 11 vs 16 (< 12)', !!capParityBad({ items: 16 }, { items: 11, full: false }), true],
+            ['CAP-PARITY 6 vs 16 but the L page is full', !!capParityBad({ items: 16 }, { items: 6, full: true }), false],
+            ['CAP-PARITY no M count', !!capParityBad({ items: 0 }, { items: 3, full: false }), false],
+            // r2 (critic eblast r1 F1): the row GAP counts - placevalue:value mixed-practice L, 39.8 mm white, 37.2 mm row, 4 mm gap
+            ['F1 white between row and row + gap: no row fits', rowFits({ whiteMm: 39.8, rowMm: 37.2, gapMm: 4 }), false],
+            ['F1 white = row + gap/2 (the critic case) is full', rowFits({ whiteMm: 37.2 + 2, rowMm: 37.2, gapMm: 4 }), false],
+            ['F1 white = row + gap + 0.1: a row fits', rowFits({ whiteMm: 41.3, rowMm: 37.2, gapMm: 4 }), true],
+            ['F1 no gap measured: row alone', rowFits({ whiteMm: 37.3, rowMm: 37.2, gapMm: NaN }), true],
+            ['F1 CAP-PARITY pv mixed 10 vs 21, L full with its gap', !!capParityBad({ items: 21 }, { items: 10, full: !rowFits({ whiteMm: 39.8, rowMm: 37.2, gapMm: 4 }) }), false],
+            ['F1 EB-LASTPAGE 35 % but white < row + gap', !!lastPageBad('test', { pct: 35, whiteMm: 44, rowMm: 42, gapMm: 4 }), false],
+            // r2 F2: who sets the count
+            ['F2 no counts() export: teacher count', countSetBy('export function plan() {}', null), 'teacher'],
+            ['F2 counts() export: the role fills its page', countSetBy('export const counts = () => ({ main: 20 });', null), 'role'],
+            ['F2 teacher columns set the count', countSetBy('export function counts(p, i) {}', { cols: 3 }), 'teacher'],
+            ['F2 no role module', countSetBy(null, null), 'teacher'],
+            ['F2 independent reads as teacher count (live module)', countSetBy(roleSrc('independent'), {}), 'teacher'],
+            ['F2 pre-skill-check reads as role count (live module)', countSetBy(roleSrc('pre-skill-check'), {}), 'role'],
+            // r2 F3: PG-23 on a multi-page fixed role; PT-PRE-1 keeps pre-skill-check to one page
+            ['F3 test 2 pages, last 2 of 4 rows at 45 %: legal (PG-23)', !!lastPageBad('test', { pct: 45, whiteMm: 107, rowMm: 44, gapMm: 3, rows: 2 }, 2, 4), false],
+            ['F3 test 2 pages, last 1 of 4 rows: missed rebalance', !!lastPageBad('test', { pct: 70, whiteMm: 160, rowMm: 44, gapMm: 3, rows: 1 }, 2, 4), true],
+            ['F3 test 2 pages, last 1 of 3 rows: exactly one third, legal', !!lastPageBad('test', { pct: 66, whiteMm: 150, rowMm: 44, gapMm: 3, rows: 1 }, 2, 3), false],
+            ['F3 pre-skill-check spills, p2 45 %, row fits: FAIL (PT-PRE-1)', !!lastPageBad('pre-skill-check', { pct: 45, whiteMm: 107.2, rowMm: 44.1, gapMm: 3, rows: 2 }, 2, 2), true],
+            // r2 F7: the note names the role's kind
+            ['F7 review note: banded, not teacher-count', /PT-ENG-3 banded/.test(lastPageNote('review', roleSrc('review'), {})), true],
+            ['F7 independent note: teacher count', /teacher-count role \(PG-23/.test(lastPageNote('independent', roleSrc('independent'), {})), true],
+            // r3 (critic eblast r2 G1 / G2): the DECLARED ceiling (js/modules/sheet/role-capacity.js, WDS §12.1)
+            ['r3 the capacity table loads', !!CAPK, true],
+            ['r3 every role used by a passed skill declares its ceiling', capacityCheck().gaps.length, 0],
+            ['r3 a role with no declaration is a gap', CAPK ? CAPK.capacityGaps(['no-such-role']).length : 1, 1],
+            ['r3 mixed-practice L at 5 rows (its ceiling), a row fits: CAP-PARITY OK', !!capParityBad({ items: 21 }, { items: 10, rows: 5, full: false }, 'mixed-practice'), false],
+            ['r3 mixed-practice L at 5 rows: EB-LASTPAGE OK', !!lastPageBad('mixed-practice', { pct: 17, whiteMm: 39.8, rowMm: 37.2, gapMm: 0.5, rows: 5, items: 10 }, 1, 5, 'L'), false],
+            ['r3 mixed-practice L at 4 rows (below 5), 10 vs 21: CAP-PARITY FAIL', !!capParityBad({ items: 21 }, { items: 8, rows: 4, full: false }, 'mixed-practice'), true],
+            ['r3 pre-skill-check M, 1 of its declared rows used (4 of 20 items), row fits: FAIL', !!lastPageBad('pre-skill-check', { pct: 78, whiteMm: 186, rowMm: 44, gapMm: 3, rows: 1, items: 4 }, 1, 1, 'M'), true],
+            ['r3 pre-skill-check L at its 16-item ceiling: EB-LASTPAGE OK', !!lastPageBad('pre-skill-check', { pct: 35, whiteMm: 84, rowMm: 42, gapMm: 3, rows: 4, items: 16 }, 1, 4, 'L'), false],
+            ['r3 scripted-model: CAP-PARITY not judged', capNotJudged('scripted-model') !== null && !capParityBad({ items: 10 }, { items: 6, rows: 3, full: false }, 'scripted-model'), true],
+            ['r3 independent: CAP-PARITY not judged (teacher count)', /teacher/.test(capNotJudged('independent') || ''), true],
+            ['r3 pre-skill-check is judged', capNotJudged('pre-skill-check'), null],
+            ['r3 true-false 4 vs 6 at its L ceiling 4: OK', !!capParityBad({ items: 6 }, { items: 4, rows: 2, full: false }, 'true-false'), false],
+            ['r3 value pre-skill-check 3 vs 6 (L ceiling 16): FAIL', !!capParityBad({ items: 6 }, { items: 3, rows: 1, full: false }, 'pre-skill-check'), true],
+            // r4 (critic eblast r3 G1): the table is compared with each role's own constant
+            ['r4 the real tree: no drift', CAPK ? capacityDrift(CAPK.ROLE_CAPACITY, roleSrcFile).length : 1, 0],
+            ['r4 planted guided CEILING M 9 vs 8: FAIL naming role, size, values, file', CAPK ? capacityDrift(CAPK.ROLE_CAPACITY, (r) => (r === 'guided' ? ['x/guided.js', 'const CEILING = { S: 10, M: 9, L: 6 };'] : roleSrcFile(r))).join('|') : '', 'guided M: role-capacity.js says 8, x/guided.js CEILING says 9'],
+            ['r4 Object.freeze constant read', JSON.stringify(roleConstOf('const MAX_SHELVES = Object.freeze({ S: 9, M: 7, L: 5 });', 'MAX_SHELVES')), '{"S":9,"M":7,"L":5}'],
+            // EBLAST-BLOCKING: per-role findings, pinned list
+            ['blocking: an allow-listed role red is a finding', eblastMode('test', false), 'finding'],
+            ['blocking: an unlisted role red is advisory', eblastMode('not-a-role', false), 'advisory'],
+            ['blocking: --eblast-block makes every red a finding', eblastMode('not-a-role', true), 'finding'],
+            ['blocking: a role key with columns reads its role', eblastMode('review cols 3', false), 'finding'],
+            ['blocking: pre-skill-check is listed (lf-roles PSC fill)', BLOCKING.has('pre-skill-check'), true],
+            ['pin: the list reads from its markers', JSON.stringify(blockingOf("// EBLAST-BLOCKING-BEGIN\nconst X = ['test', 'review'];\n// EBLAST-BLOCKING-END")), '["test","review"]'],
+            ['pin: removing an entry FAILs', pinLost(['test', 'review'], ['test']).join(), 'review'],
+            ['pin: growing is OK', pinLost(['test'], ['test', 'pre-skill-check']).length, 0],
+            ['pin: the live source parses to the live list', JSON.stringify(blockingOf(fs.readFileSync(__filename, 'utf8'))), JSON.stringify(EBLAST_BLOCKING_ROLES)],
+            ['r4 constant missing: FAIL', CAPK ? capacityDrift(CAPK.ROLE_CAPACITY, (r) => (r === 'test' ? ['x/test.js', 'const OTHER = 1;'] : roleSrcFile(r))).length : 0, 1]];
+        const lbad = lc.filter(([, v, w]) => v !== w);
+        for (const [n, got, want] of lbad) console.log(`self-test FAIL: ${n}: ${got}, want ${want}`);
+        if (lbad.length) { console.log(`ws-empty-band self-test: FAIL (EB-LASTPAGE / CAP-PARITY)`); process.exit(1); }
+    }
     const cases = [['guided', 'S', 10, false], ['guided', 'S', 11, true], ['guided', 'M', 8, false], ['guided', 'M', 23, true], ['guided', 'L', 6, false],
         ['guided', 'L', 7, true], ['guided', 'L', 19, true], ['independent', 'L', 30, false], ['guided', 'M', undefined, false]];
     const bad = cases.filter(([r, z, n, want]) => !!gdpCap(r, z, n) !== want);
@@ -407,8 +651,40 @@ if (argv.includes('--self-test')) {
             ['top-aligned 25 mm under of 76.5 (33 %)', crun(ccell(0, 25)), true]];
         const cbad = cc.filter(([, got, want]) => got !== want);
         for (const [nm, , want] of cbad) console.log(`self-test FAIL: EB-BAND centred ${nm} should ${want ? 'fail' : 'pass'}`);
-        const n = bad.length + kbad.length + cbad.length;
-        console.log(`ws-empty-band self-test: ${n ? "FAIL" : "OK"} (${cases.length} EB-GDPCAP + 6 PT-MOD-3 + 6 EB-GAP + 6 EB-GRIDFOOT + 4 teacher-columns cases; EB-FOOT pairing 21 + columns 3; ebitem / slot-ink notes 13; ebItemOf ${kc.length}; EB-BAND centred ${cc.length})`);
+        // EB-STRETCH (lf-engine row cap): a declared template's row over its natural height + room by more than the tolerance fails;
+        // at the cap it passes; an undeclared template, a cell beside its Steps, and a short cell beside a taller one in its row pass
+        const sc = (h, nat, x) => Object.assign({ page: 1, cell: 1, topPx: 10, hMm: h, natMm: nat, tmpl: 'vocab-match3' }, x || {});
+        const R = { 'vocab-match3': 2 };
+        const st = [['57 mm row, 50 mm drawn (master Match 3 L)', stretchFindings([sc(57, 50)], R).length, 1], ['52.5 mm row, 50 mm drawn (capped)', stretchFindings([sc(52.5, 50)], R).length, 0],
+            ['undeclared template', stretchFindings([sc(57, 50, { tmpl: 'fact' })], R).length, 0], ['beside its Steps', stretchFindings([sc(70, 55, { beside: true })], R).length, 0],
+            ['short beside a tall one', stretchFindings([sc(57, 50), sc(57, 56, { cell: 2 })], R).length, 0]];
+        // stage 2 (critic rowcap r1 F4): the full table - an UNLISTED template is judged at the default room, an exempt one and a
+        // working-space cell are not, and a Guided page is a FAIL, not a note
+        const RT = { rooms: { 'vocab-match3': 2 }, exempt: { division: 'LDIV-ROOM' }, def: 3, work: ['word', 'long'] };
+        st.push(['unlisted template, default room (57 mm row, 50 drawn)', stretchFindings([sc(57, 50, { tmpl: 'fact' })], RT).length, 1],
+            ['unlisted template within the default room (53 mm, 50 drawn)', stretchFindings([sc(53, 50, { tmpl: 'stack' })], RT).length, 0],
+            ['exempt template (LDIV-ROOM)', stretchFindings([sc(80, 50, { tmpl: 'division' })], RT).length, 0],
+            ['working-space cell (word / long)', stretchFindings([sc(80, 50, { tmpl: 'legacy', workSpace: true })], RT).length, 0],
+            ['a row holding an exempt cell', stretchFindings([sc(80, 50, { tmpl: 'fact' }), sc(80, 78, { tmpl: 'division', cell: 2 })], RT).length, 0]);
+        { const got = []; const n0 = STRETCH_NOTES.length; ROW_ROOM = RT; judge([sc(70, 50, { tmpl: 'fact' })], 't', (rule) => got.push(rule), 'guided'); ROW_ROOM = null;
+            st.push(['Guided over the cap: FAIL, not a note', got.filter((r) => r === 'EB-STRETCH').length + (STRETCH_NOTES.length - n0), 1]); }
+        // EB-CLIP / TAB-CLEAR (critic rowcap-s2 F1-F3): ink past or on the row's rule fails, 0.5 mm clear passes; a legacy cell is
+        // judged too; a tab 0.4 mm from its text fails, 2.5 mm passes, an across fact needs 1 mm
+        const ct = (x) => { const got = []; clipTabFindings([Object.assign({ page: 1, cell: 1, hMm: 40, tmpl: 'word-work' }, x)], 't', (r) => got.push(r)); return got.join(','); };
+        st.push(['EB-CLIP ink 2 mm past the rule', ct({ inkFootMm: -2 }) === 'EB-CLIP' ? 1 : 0, 1], ['EB-CLIP ink 0.2 mm above', ct({ inkFootMm: 0.2 }) === 'EB-CLIP' ? 1 : 0, 1],
+            ['EB-CLIP 0.6 mm clear', ct({ inkFootMm: 0.6 }) ? 1 : 0, 0], ['EB-CLIP a legacy cell is judged', ct({ inkFootMm: -1, tmpl: 'legacy' }) === 'EB-CLIP' ? 1 : 0, 1],
+            ['TAB-CLEAR text 0.4 mm', ct({ inkFootMm: 3, tabGapMm: 0.4, tabNeed: 2, tabOnText: true }) === 'TAB-CLEAR' ? 1 : 0, 1], ['TAB-CLEAR text 1.6 mm', ct({ inkFootMm: 3, tabGapMm: 1.6, tabNeed: 2, tabOnText: true }) === 'TAB-CLEAR' ? 1 : 0, 1],
+            ['TAB-CLEAR text 2.5 mm', ct({ inkFootMm: 3, tabGapMm: 2.5, tabNeed: 2, tabOnText: true }) ? 1 : 0, 0], ['TAB-CLEAR across fact 1.2 mm', ct({ inkFootMm: 3, tabGapMm: 1.2, tabNeed: 1, tabOnText: true }) ? 1 : 0, 0],
+            ['TAB-CLEAR a box 1.3 mm (CL-40)', ct({ inkFootMm: 3, tabGapMm: 1.3, tabNeed: 2 }) ? 1 : 0, 0], ['TAB-CLEAR a box touching', ct({ inkFootMm: 3, tabGapMm: 0, tabNeed: 2 }) === 'TAB-CLEAR' ? 1 : 0, 1]);
+        // FACT_MODEL_FILL is named and narrow: the one-example fact Model's cells pass, any other Scripted Model state over the cap fails
+        { const fm = (x) => Object.assign(sc(73.4, 56, { tmpl: 'fact', oneHeight: true }), x || {});
+            st.push(['fact Model, one example a page (FACT_MODEL_FILL)', stretchFindings([fm({ factModelFill: true }), fm({ factModelFill: true, cell: 2 })], RT).length, 0],
+                ['fact Model state NOT in the fill grid, 73.4 mm row, 56 drawn', stretchFindings([fm(), fm({ cell: 2 })], RT).length, 2],
+                ['full-width Scripted Model state over the cap (count-row, 70 mm row, 50 drawn)', stretchFindings([sc(70, 50, { tmpl: 'count-row', oneHeight: true })], RT).length, 1]); }
+        const sbad = st.filter(([, got, want]) => got !== want);
+        for (const [nm, got, want] of sbad) console.log(`self-test FAIL: EB-STRETCH ${nm}: ${got} finding(s), want ${want}`);
+        const n = bad.length + kbad.length + cbad.length + sbad.length;
+        console.log(`ws-empty-band self-test: ${n ? "FAIL" : "OK"} (EB-STRETCH ${st.length}; ${cases.length} EB-GDPCAP + 6 PT-MOD-3 + 6 EB-GAP + 6 EB-GRIDFOOT + 4 teacher-columns cases; EB-FOOT pairing 21 + columns 3; ebitem / slot-ink notes 13; ebItemOf ${kc.length}; EB-BAND centred ${cc.length}; EB-LASTPAGE 6 + CAP-PARITY 5; r2 gap 6 + count 6 + PG-23 4 + notes 2; r3 declared ceilings 13; r4 drift 4; blocking 5 + pin 4)`);
         process.exit(n ? 1 : 0);
     }).catch((e) => { console.log(`self-test FAIL: cannot import the sheet kit (${e.message})`); console.log('ws-empty-band self-test: FAIL'); process.exit(1); });
     return;
@@ -543,7 +819,60 @@ function measureCells(scope) {
                 const top = ft - inner.t, bot = inner.b - fb;
                 if (Number.isFinite(top) && top > 0 && bot > 0 && Math.abs(top - bot) < MM) centreMm = top / MM;
             }
-            out.push({ page: pi + 1, cell: ci + 1, label, padMm, centreMm, hMm: +(cr.height / MM).toFixed(1), wMm: +(cr.width / MM).toFixed(1),
+            // EB-STRETCH: the cell's NATURAL height - what it draws with no row stretch: a copy laid out of the grid's flow (the grid's
+            // own classes kept, so the kit's selectors still match) at the cell's width, its height and its grid row released
+            let natMm = null;
+            try {
+                const g = c.parentElement; const host = g.cloneNode(false);
+                host.removeAttribute('style'); host.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;display:block;height:auto;width:${cr.width}px`;
+                const k = c.cloneNode(true); k.removeAttribute('data-eb-i');
+                k.style.height = 'auto'; k.style.minHeight = '0'; k.style.maxHeight = 'none'; k.style.width = `${cr.width}px`; k.style.flex = 'none';
+                host.appendChild(k); g.parentElement.appendChild(host);
+                natMm = +(k.getBoundingClientRect().height / MM).toFixed(1); host.remove();
+            } catch (e) { natMm = null; }
+            // (a cell whose grid shares its row with content that is not a kit cell - the Opener's Model beside its Steps - is sized
+            // by that content: EB-STRETCH does not judge it, `beside`)
+            let beside = false;
+            try {
+                // (any ancestor under the page body that lays its children ACROSS, with a branch beside the cell's that holds no kit cell)
+                for (let br = c.parentElement, up = br && br.parentElement; up && !beside && !up.matches('.ws-body, .ws-page, body'); br = up, up = up.parentElement) {
+                    const rs = getComputedStyle(up);
+                    const across = (/grid/.test(rs.display) && (rs.gridTemplateColumns || '').trim().split(/\s+/).length > 1) || (/flex/.test(rs.display) && !/column/.test(rs.flexDirection));
+                    beside = across && [...up.children].some((k) => k !== br && !k.querySelector('[data-ws-cell]') && k.getBoundingClientRect().height > 0 && (k.textContent || '').trim().length > 0);
+                }
+            } catch (e) { beside = false; }
+            // EB-CLIP (critic rowcap-s2 F1 / F2): how far the cell's lowest ink ends ABOVE its row's rule (the cell's outer foot), in mm -
+            // negative when the ink runs past it (clipped by the cell, or onto the next band); the ink box is the DOM's, so a clipped frame
+            // still reports its full rect
+            const inkFootMm = +((cr.bottom - box.b) / MM).toFixed(2);
+            // TAB-CLEAR (critic rowcap-s2 F3; the ws-lesson-samples rule on every role): the item-number tab's gap to the nearest ink of
+            // its cell (text from its glyphs' ink top, a slot, a bordered box, an SVG shape), mm; an across fact keeps CL-40's 1 mm
+            let tabGapMm = null, tabWhat = '', tabNeed = 2, tabText2 = false;
+            const tabEl = c.querySelector(':scope > [data-ws-label]');
+            if (tabEl && tabEl.getBoundingClientRect().width) {
+                const t = tabEl.getBoundingClientRect(); let best = Infinity;
+                for (const d of c.querySelectorAll('*')) {
+                    if (d.closest('[data-ws-label]') || !visible(d)) continue;
+                    const st = getComputedStyle(d);
+                    let r = d.getBoundingClientRect(); if (!r.width || !r.height) continue;
+                    const inSvg = d instanceof SVGElement;
+                    if (inSvg && !/^(rect|line|path|circle|ellipse|polygon|polyline|text)$/i.test(d.tagName)) continue;
+                    const text = !inSvg && [...d.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim());
+                    const leaf = inSvg || /^(img)$/i.test(d.tagName) || d.hasAttribute('data-ws-slot');
+                    const bordered = !inSvg && (parseFloat(st.borderTopWidth) || parseFloat(st.borderBottomWidth) || parseFloat(st.borderLeftWidth));
+                    if (!text && !leaf && !bordered) continue;
+                    if (text && !bordered) { const rg = document.createRange(); rg.selectNodeContents(d); const q = [...rg.getClientRects()].filter((x) => x.width && x.height);
+                        if (q.length) r = { left: Math.min(...q.map((x) => x.left)), right: Math.max(...q.map((x) => x.right)), top: Math.min(...q.map((x) => x.top)), bottom: Math.max(...q.map((x) => x.bottom)) }; }
+                    let top = r.top;
+                    if (text && !bordered) { const cv = (measureCells.cv = measureCells.cv || document.createElement('canvas').getContext('2d')); cv.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+                        const mt = cv.measureText(d.textContent.trim()); top = r.top + Math.max(0, (mt.fontBoundingBoxAscent || 0) - (mt.actualBoundingBoxAscent || 0)); }
+                    const dx = Math.max(0, r.left - t.right, t.left - r.right), dy = Math.max(0, top - t.bottom, t.top - r.bottom);
+                    const gap = Math.hypot(dx, dy) / MM;
+                    if (gap < best) { best = gap; tabWhat = text ? `"${d.textContent.trim().slice(0, 16)}"` : d.tagName.toLowerCase(); tabText2 = !!text && !bordered; }
+                }
+                if (Number.isFinite(best)) { tabGapMm = +best.toFixed(2); tabNeed = c.querySelector(':scope > .ws-eq[data-ws-across]') ? 1 : 2; }
+            }
+            out.push({ page: pi + 1, cell: ci + 1, label, padMm, centreMm, natMm, beside, factGrid: !!c.closest('.ws-grid.facts'), factModelFill: !!c.closest('.ws-grid.mq-factmodel-fill'), inkFootMm, tabGapMm, tabWhat, tabNeed, tabOnText: tabText2, tabText: tabEl ? tabEl.textContent.trim() : '', hMm: +(cr.height / MM).toFixed(1), wMm: +(cr.width / MM).toFixed(1),
                 innerMm: H / MM, belowMm: below / MM, aboveMm: above / MM, betweenMm: between / MM, sideMm: side / MM, innerW: W / MM, hRaw: cr.height / MM, edgeMm: +(edge / MM).toFixed(1),
                 // EB-FOOT without the centring offset (lf-ops-props 2026-11-13, accepted by lf-checks): a cell whose content is CENTRED
                 // in a taller row shares that free space out above its first block; it is not drawn height (EB-BAND still judges it)
@@ -805,7 +1134,99 @@ function measureVocab(scope) {
     return out;
 }
 
+// EB-STRETCH (lead ruling 2026-11-14, lf-placevalue vocab deploy item (d); lf-engine row-stretch cap): a print row stretches
+// only to its DRAWN height plus the template's declared writing room (js/modules/sheet/layout.js ROW_ROOM_MM). A cell of a
+// declared template whose height passes the tallest drawn height of its row (its natural height, the cell
+// laid out with no row stretch, natMm) plus that room by more than STRETCH_TOL_MM FAILS: the page's spare height was shared into the row (the
+// lesson Vocabulary match asked 39.4 mm and got 50.7, the Opener count row 31.7 and got 39.2 / 43.4, the Match 3 practice row
+// 46 and got 57.5). The table is read from THIS script's tree, so a commit-pair backtest judges an old render by today's rule.
+// Screen hosts are not judged (their card is the app's). Pure: stretchFindings(cells, room, tol).
+function rowRoom() {
+    if (ROW_ROOM) return ROW_ROOM;
+    // (read from the ESM source's frozen literals - stage 2, critic rowcap r1 F4: EVERY template is capped at drawn +
+    // ROW_ROOM_DEFAULT_MM unless ROW_ROOM_MM names its own room or ROW_STRETCH_EXEMPT exempts it)
+    ROW_ROOM = { rooms: {}, exempt: {}, def: null, work: [] };
+    try {
+        const src = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'modules', 'sheet', 'layout.js'), 'utf8');
+        const m = /export const ROW_ROOM_MM = Object\.freeze\(\{([^}]*)\}\)/.exec(src);
+        if (m) for (const [, k, v] of m[1].matchAll(/'([\w-]+)'\s*:\s*([\d.]+)/g)) ROW_ROOM.rooms[k] = Number(v);
+        const d = /export const ROW_ROOM_DEFAULT_MM = ([\d.]+)/.exec(src);
+        if (d) ROW_ROOM.def = Number(d[1]);
+        const x = /export const ROW_STRETCH_EXEMPT = Object\.freeze\(\{([^\n]*)\}\);/.exec(src);
+        if (x) for (const [, k, why] of x[1].matchAll(/'([\w-]+)'\s*:\s*'([^']*)'/g)) ROW_ROOM.exempt[k] = why;
+        const w = /export const WORK_SPACE_CLASSES = Object\.freeze\(\[([^\]]*)\]\)/.exec(src);
+        if (w) ROW_ROOM.work = [...w[1].matchAll(/'([\w-]+)'/g)].map((k) => k[1]);
+    } catch (e) { /* no table: nothing is judged */ }
+    return ROW_ROOM;
+}
+// the room a template gets under table R (mm), or null when it is not judged: R is the layout table ({rooms, exempt, def}) or a
+// plain {template: mm} list (the self-test's stage-1 form: only the listed templates)
+function roomOf(R, t) {
+    const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+    if (!R || !R.rooms) return own(R, t) ? R[t] : null;
+    if (own(R.exempt, t)) return null;
+    return own(R.rooms, t) ? R.rooms[t] : (Number.isFinite(R.def) ? R.def : null);
+}
+// EB-CLIP (critic lf-engine-rowcap-s2 F1 / F2, the second side of EB-STRETCH): every print cell's ink - legacy and template-less cells
+// included (critic ruling b) - ends at least CLIP_MM above its row's rule; ink past it is clipped by the cell or lies on the next band.
+// TAB-CLEAR (F3): a cell's item-number tab stands at least 2 mm (an across fact 1 mm, CL-40) from its ink. Pure: clipTabFindings.
+function clipTabFindings(cells, where, F) {
+    const CLIP_MM = 0.5;   // (the ink's least clearance over the row's rule, mm; local: the self-test runs before module-level consts)
+    for (const c of cells || []) {
+        if (!c || c.noInk) continue;
+        const at = `${where} p${c.page} cell ${c.label || c.cell}`;
+        if (Number.isFinite(c.inkFootMm) && c.inkFootMm < CLIP_MM) F('EB-CLIP', at, `the cell's ink ends ${c.inkFootMm < 0 ? `${(-c.inkFootMm).toFixed(1)} mm PAST` : `${c.inkFootMm.toFixed(1)} mm above`} its row's rule (a ${c.hMm} mm row; at least ${CLIP_MM} mm above): clipped or on the next band [${c.tmpl || 'no template'}]`);
+        // (TEXT the pupil reads - a "Sam chose:" tag, a story line - keeps 2 mm (F3); a one-line fact or equation keeps CL-40's 1 mm; a box,
+        // frame or drawing may sit in CL-40's 1 mm but never touch the tab)
+        const need = c.tabOnText ? ((c.tabNeed === 1 || /^(equation|fact)$/.test(c.tmpl || '')) ? 1 : 2) : 1;
+        if (Number.isFinite(c.tabGapMm) && c.tabGapMm < need) F('TAB-CLEAR', at, `the number tab "${c.tabText}" is ${c.tabGapMm.toFixed(1)} mm from ${c.tabWhat} (at least ${need} mm) [${c.tmpl || 'no template'}]`);
+    }
+}
+function stretchFindings(cells, room = rowRoom(), tol = STRETCH_TOL_MM) {
+    const out = [];
+    // (drawn = the cell's NATURAL height, natMm: the cell laid out with no row stretch - a template that flexes into its row
+    // (the Match 3 work, the vocabulary match lines) inks a stretched row, so its ink is not what it asks)
+    const live = (cells || []).filter((c) => c && !c.noInk && Number.isFinite(c.natMm) && c.natMm > 0 && Number.isFinite(c.hMm));
+    for (const c of live) {
+        const rm = roomOf(room, c.tmpl);
+        // (a cell whose item is of a working-space class - word / long, WORK_SPACE_CLASSES - keeps its row: c.workSpace)
+        // (a `legacy` cell - a skill's old print HTML the kit wraps - is MEASURED taller than it draws (its own text and answer line,
+        // pre-skill-check routedLayout), so its natural height is not what the composer sized: noted by judge(), not judged)
+        // (a cell of the fact-row engine's grid - .ws-grid.facts, layout.js ROW_STRETCH_EXEMPT_LAYOUTS - is sized by its own FULLPAGE rule)
+        // (and a cell with no template - a lesson panel, the I-do box - is no template's row)
+        // (STRETCH_EXEMPT.FACT_MODEL_FILL, lead ruling 2026-11-20: a Scripted Model fact page of ONE example a page - its grid
+        // .mq-factmodel-fill, roles/scripted-model.js factModel - fills the page to FACT_FILL; EB-PAGE wins over EB-STRETCH there.
+        // Named and narrow: every other Scripted Model row is still judged)
+        if (c.factModelFill && STRETCH_EXEMPT.FACT_MODEL_FILL) continue;
+        if (rm === null || !c.tmpl || c.beside || c.workSpace || c.tmpl === 'legacy' || c.factGrid) continue;
+        // (a Scripted Model's states are ONE drawing at successive steps, laid at one height (MOD-GRID; PT-MOD-3 keeps the room a
+        // later mark needs): its "row" is every state cell of the page, the tallest state the drawn height - c.oneHeight)
+        const row = live.filter((d) => d.page === c.page && (c.oneHeight || Math.abs((d.topPx || 0) - (c.topPx || 0)) < 2));
+        // (a row that also holds an exempt cell is sized by it)
+        if (row.some((d) => roomOf(room, d.tmpl) === null || d.workSpace)) continue;
+        // (drawn: the larger of what the cell lays out to with no stretch and the bridge's measure + 1 mm, measMm - the height the
+        // engine reckons drawn; EB-FOOT keeps that measure honest)
+        const need = Math.max(...row.map((d) => Math.max(d.natMm, Number(d.measMm) || 0)));
+        const cap = need + Math.max(...row.map((d) => roomOf(room, d.tmpl)));
+        // (a row whose cells carry no bridge measure is drawn at its STATIC footprint - the engine's only drawn height for it, held
+        // to the drawing within 10 % by EB-FOOT - so it is judged with STATIC_TOL_MM; a measured row with `tol`)
+        const t = row.every((d) => Number(d.measMm) > 0) ? tol : Math.max(tol, STATIC_TOL_MM);
+        if (c.hMm - cap > t) out.push({ c, need, cap, room: +(cap - need).toFixed(1), over: +(c.hMm - cap).toFixed(1) });
+    }
+    return out;
+}
+// EB-STRETCH judges every role whose composer holds its rows to the cap: the grid roles (layout.resolveSectionLayout + the
+// practice spread), roles/lesson.js and lesson-pages, roles/opener.js, and (stage 2, critic rowcap r1 F4) the self-built rows of
+// Guided, Scripted Model, Error Analysis and Pre-skill check - a FAIL there now, not a note. The roles not yet capped (Reason It,
+// True or False, Stretch, Word problems ...) are NOTED with their over-cap cell count.
 function judge(cells, where, F, role) {
+    if (role === 'scripted-model') for (const c of cells) c.oneHeight = true;
+    if (!String(role || '').startsWith('host:')) clipTabFindings(cells, where, F);
+    if (process.env.EB_DUMP) for (const c of cells) console.log("DUMP", where, c.page, c.cell, c.tmpl, c.hMm, c.neededMm, c.natMm, c.topPx, c.beside ? 'beside' : '');
+    if (!String(role || '').startsWith('host:') && role && !STRETCH_ROLES.has(role)) { const n = stretchFindings(cells).length; if (n) STRETCH_NOTES.push(`${where}: EB-STRETCH not judged on this role yet (its composer sizes its own rows): ${n} cell(s) over the cap`); }
+    if (!String(role || '').startsWith('host:')) { const lg = cells.filter((c) => c.tmpl === 'legacy' && Number.isFinite(c.natMm) && c.hMm - c.natMm - 3 > STRETCH_TOL_MM).length; if (lg) STRETCH_NOTES.push(`${where}: EB-STRETCH not judged on ${lg} legacy cell(s) over natural + 3 mm (old print HTML, measured taller than it draws)`); }
+    if (!String(role || '').startsWith('host:') && role && !STRETCH_ROLES.has(role)) { /* noted above */ }
+    else if (!String(role || '').startsWith('host:')) for (const x of stretchFindings(cells)) F('EB-STRETCH', `${where} p${x.c.page} cell ${x.c.label || x.c.cell}`, `a ${x.c.hMm} mm row holds a cell drawn ${x.need.toFixed(1)} mm: its cap is drawn + ${x.room} mm writing room = ${x.cap.toFixed(1)} mm, ${x.over} mm over (tolerance ${STRETCH_TOL_MM} mm; layout.js ROW_ROOM_MM / ROW_ROOM_DEFAULT_MM) [${x.c.tmpl}]`);
     cells.forEach((c, i) => {
         // --slot-ink off judges the lane's KIT cells: a `legacy` cell (another skill's old print HTML) is a note (lf-vocab r6)
         if (!SLOT_INK && c.tmpl === 'legacy') { LEGACY_NOTES.push(legacyNote(where, c)); return; }
@@ -840,6 +1261,9 @@ function judge(cells, where, F, role) {
 async function htmlMain() {
     // --html honours --only, --json and --report-only as a --skill run does (critic eb-r3 m3)
     const findings = []; const F = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) findings.push({ rule, where, msg }); };
+    // EBLAST-ADVISORY (lead 2026-11-20, critic eblast r2: false reds on passed skills): EB-LASTPAGE and CAP-PARITY REPORT only
+    // (printed, never blocking) until critic r3 passes the rebuilt rules; --eblast-block makes them findings (backtest rows)
+    const FA = (rule, where, msg, role) => { if (eblastMode(role, has('eblast-block')) === 'finding') return F(rule, where, msg); if (!ONLY || ONLY.includes(rule)) console.log(`  ADVISORY (not critic-passed) ${rule} ${where}: ${msg}`); };
     const app = await open({ seed: 1 });
     try {
         const sh = await app.browser.newPage();
@@ -860,6 +1284,19 @@ async function htmlMain() {
             if (tpl('eb-key') != null) for (const msg of itemKeyFindings(tpl('eb-pupil'), tpl('eb-key'))) F('EB-ITEMKEY', path.basename(HTML), msg);
             for (const [what, t, pl] of [['pupil page', tpl('eb-pupil'), tpl('eb-plain')], ['key', tpl('eb-key'), tpl('eb-plain-key')]]) { if (t == null || pl == null) continue; const msg = itemParityFinding(t, pl, what); if (msg) F('EB-ITEMPARITY', path.basename(HTML), msg); }
         }
+        // EB-LASTPAGE / CAP-PARITY on a fixture (critic eblast r1 F4): <meta name="eb-role" content="..."> names the role; pages
+        // carry data-eb-size="M" / "L" (one group when none); each group's last page is judged, M against L for parity
+        if (has('page-fill') && !screen) {
+            const role = (/<meta name="eb-role" content="([^"]+)"/.exec(src) || [])[1] || arg('role', null);
+            const groups = {}; for (const p of await sh.evaluate(measurePageFill, scope)) (groups[p.size || '-'] = groups[p.size || '-'] || []).push(p);
+            for (const [z, pf] of Object.entries(groups)) {
+                const why = lastPageBad(role, pf[pf.length - 1], pf.length, pf[0].rows, z === '-' ? null : z);
+                if (why) FA('EB-LASTPAGE', `${path.basename(HTML)} ${role} ${z} p${pf.length}`, why, role);
+            }
+            if (groups.M && groups.L) { const by = countSetBy(roleSrc(role), null);
+                const why = by === 'role' ? capParityBad({ items: groups.M[0].items, rows: groups.M[0].rows, full: !rowFits(groups.M[0]) }, { items: groups.L[0].items, rows: groups.L[0].rows, full: !rowFits(groups.L[0]) }, role) : null;
+                if (why) FA('CAP-PARITY', `${path.basename(HTML)} ${role} M/L`, why, role); }
+        }
         console.log(`note: ${slotInkNote(SLOT_INK)}`);
         for (const n of LEGACY_NOTES) console.log(`note: ${n}`);
         for (const x of findings) console.log(`${x.rule} ${x.where}: ${x.msg}`);
@@ -873,6 +1310,9 @@ async function htmlMain() {
 async function main() {
     const findings = []; const notes = []; let renders = 0, cellsRead = 0;
     const F = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) findings.push({ rule, where, msg }); };
+    // EBLAST-ADVISORY (lead 2026-11-20, critic eblast r2: false reds on passed skills): EB-LASTPAGE and CAP-PARITY REPORT only
+    // (printed, never blocking) until critic r3 passes the rebuilt rules; --eblast-block makes them findings (backtest rows)
+    const FA = (rule, where, msg, role) => { if (eblastMode(role, has('eblast-block')) === 'finding') return F(rule, where, msg); if (!ONLY || ONLY.includes(rule)) console.log(`  ADVISORY (not critic-passed) ${rule} ${where}: ${msg}`); };
     const app = await open({ seed: 1 });
     const { page } = app;
     const T0 = Date.now();
@@ -883,7 +1323,7 @@ async function main() {
             const vlist = plan.variants || [];
             const step = vlist.length > NVAR ? vlist.length / NVAR : 1;
             const variants = Array.from({ length: Math.min(NVAR, vlist.length) }, (_, i) => vlist[Math.floor(i * step)]);
-            const jobs = [];
+            const jobs = []; const capRec = {};
             for (const role of plan.roles) for (const size of SIZES) jobs.push({ role, size, opts: OPTS, cols: TCOLS, tag: `${role} ${size}${TCOLS ? ` cols ${TCOLS}` : ''}` });
             const vSize = ['L', 'M'].find((z) => SIZES.includes(z)) || SIZES[0];
             if (arg('roles', null) !== 'none') for (const v of variants) jobs.push({ role: 'independent', size: vSize, opts: Object.assign({}, OPTS || {}, v.opts), tag: `independent ${vSize} {${v.option}: ${v.value}}` });
@@ -900,7 +1340,7 @@ async function main() {
                         const cols = r.plan && r.plan.meta && r.plan.meta.fits && r.plan.meta.fits[0] ? r.plan.meta.fits[0].cols : null;
                         const sections = new Set((r.items || []).map((it) => it.section)).size;
                         const tries = r.plan && r.plan.meta ? Number(r.plan.meta.scoreOutOf) : NaN;
-                        return { html: window.sheetDocument(r.pupilHtml, r.title || 'x', { paper: 'A4' }), pupilHtml: grid ? r.pupilHtml : null, keyHtml: grid ? r.keyHtml : null, plainPupil: plain ? plain.pupilHtml : null, plainKey: plain ? plain.keyHtml : null, cols, sections, tries, measured: (r.items || []).map((it) => (it.measured ? Object.fromEntries(Object.entries(it.measured).map(([k, v]) => [k, v && v.hMm])) : null)) };
+                        return { html: window.sheetDocument(r.pupilHtml, r.title || 'x', { paper: 'A4' }), keyDoc: r.keyHtml ? window.sheetDocument(r.keyHtml, (r.title || 'x') + ' key', { paper: 'A4' }) : null, pupilHtml: grid ? r.pupilHtml : null, keyHtml: grid ? r.keyHtml : null, plainPupil: plain ? plain.pupilHtml : null, plainKey: plain ? plain.keyHtml : null, cols, sections, tries, fclass: (r.items || []).map((it) => (it && it.fclass) || ''), measured: (r.items || []).map((it) => (it.measured ? Object.fromEntries(Object.entries(it.measured).map(([k, v]) => [k, v && v.hMm])) : null)) };
                     } catch (e) { return { error: String((e && e.message) || e).slice(0, 200) }; }
                 }, { categoryId, skillId, j, SEED, grid });
                 // a role the signed card OFFERS that the app cannot compose is a failure, not a note (critic eb-r1 D3); with no
@@ -921,7 +1361,24 @@ async function main() {
                     const cells = await pixRead(sh, await sh.evaluate(measureCells, 'body > section.ws-page, body > .ws-page'), false);
                     renders++; cellsRead += cells.length;
                     if (!cells.length) { F('EB-READ', `${key} ${j.tag}`, 'no kit cell read on the page (markup changed?)'); continue; }
+                    // (EB-STRETCH: a cell whose item is of a working-space class - layout WORK_SPACE_CLASSES - keeps its row)
+                    for (const c of cells) if ((c.items && c.items.length ? c.items : [c.item]).some((i) => i >= 0 && rowRoom().work.includes((b.fclass || [])[i]))) c.workSpace = true;
+                    // (EB-STRETCH: the bridge's MEASURE of the cell's item at its grid's columns - the height the engine reckons drawn
+                    // (layout.drawnRowMm: the measure + 1 mm); EB-FOOT holds that measure to the drawn height within 10 %)
+                    for (const c of cells) { const ids = c.items && c.items.length ? c.items : [c.item]; const k = footCols(c, cells); const ms = ids.map((i) => (i >= 0 && b.measured && b.measured[i] ? Number(b.measured[i][k]) : NaN)); if (ms.length && ms.every((x) => x > 0)) c.measMm = Math.max(...ms) + 1; }
                     judge(cells, `${key} ${j.tag}`, F, j.role);
+                    // EB-CLIP / TAB-CLEAR on the KEY too (critic rowcap-s2 F3: the tab covered the text on the pupil page AND the key)
+                    if (b.keyDoc && !has('no-key-clip')) {
+                        const kp = await app.browser.newPage();
+                        try {
+                            await kp.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
+                            await kp.goto(page.url(), { waitUntil: 'domcontentloaded' });
+                            await kp.setContent(b.keyDoc, { waitUntil: 'networkidle0', timeout: 60000 });
+                            await kp.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
+                            await kp.emulateMediaType('print');
+                            clipTabFindings(await kp.evaluate(measureCells, 'body > section.ws-page, body > .ws-page'), `${key} ${j.tag} key`, F);
+                        } finally { await kp.close(); }
+                    }
                     // EB-PAGE (opt-in --page-fill; lf-placevalue critic r4 E-r4-1): a page that is not the role's last leaves 30 % or more
                     // of its body empty under its last block (identify lesson L p2: 43 %, page 3 never moved up). The last page may end short.
                     if (has('model-states') && j.role === 'scripted-model' && (!arg('rule-skills', null) || arg('rule-skills').split(',').includes(key))) {
@@ -959,17 +1416,21 @@ async function main() {
                     }
                     // (Guided is exempt from EB-PAGE: lead ruling 2026-11-12, PT-GDP / PAGE_TYPES §12.1 - white under its grid is accepted)
                     if (has('page-fill') && j.role !== 'guided') {
-                        const pf = await sh.evaluate((scope) => [...document.querySelectorAll(scope)].map((pg) => {
-                            // (ONE-ROW, lead ruling R1 / R4a: a page of one row held to its work - layout.oneRowMm, mq-onerow - keeps the ruled strip)
-                            // (tightened after critic r9: only while the white under it is shorter than its one row - else another row fits)
-                            const og = pg.querySelector('.ws-grid.mq-onerow');
-                            if (og) { const b0 = (pg.querySelector('.ws-body') || pg).getBoundingClientRect(); const gr = og.getBoundingClientRect(); if (b0.bottom - gr.bottom < gr.height) return 0; }
-                            const body = pg.querySelector('.ws-body') || pg; const br = body.getBoundingClientRect();
-                            const kids = [...body.children].filter((x) => x.getBoundingClientRect().height > 0 && !/ws-foot|ws-footer/.test(x.className));
-                            const last = kids.length ? Math.max(...kids.map((x) => x.getBoundingClientRect().bottom)) : br.top;
-                            return Math.round(Math.max(0, br.bottom - last) / br.height * 100);
-                        }), 'body > section.ws-page, body > .ws-page');
-                        pf.slice(0, -1).forEach((v, i) => { if (v >= 30) F('EB-PAGE', `${key} ${j.tag} p${i + 1}`, `${v} % of the page body is empty under its last block (not the last page; limit 30 %)`); });
+                        const pf = await sh.evaluate(measurePageFill, 'body > section.ws-page, body > .ws-page');
+                        // EB-PAGE named exemptions (lead rulings 2026-11-20), each ONE page shape, read off the page's own grid and printed:
+                        //   NO-LONE-STATE    a Scripted Model page dealt fewer states than fit so no page holds a lone one (.mq-model-nolone)
+                        //   FACT_MODEL_FILL  the one-example-a-page fact Scripted Model under ruling B's fill rows (.mq-factmodel-fill)
+                        const shapes = await sh.evaluate((sel) => [...document.querySelectorAll(sel)].map((pg) => (pg.querySelector('.ws-grid.mq-model-nolone') ? 'NO-LONE-STATE' : pg.querySelector('.ws-grid.mq-factmodel-fill') ? 'FACT_MODEL_FILL' : '')), 'body > section.ws-page, body > .ws-page');
+                        pf.slice(0, -1).forEach((v, i) => { if (v.pct >= 30 && j.role === 'scripted-model' && EB_PAGE_EXEMPT[shapes[i]]) console.log(`  note: EB-PAGE ${shapes[i]} (not a finding) ${key} ${j.tag} p${i + 1}: ${v.pct} % empty - ${EB_PAGE_EXEMPT[shapes[i]]}`); });
+                        pf.slice(0, -1).forEach((v, i) => { if (v.pct >= 30 && !(j.role === 'scripted-model' && EB_PAGE_EXEMPT[shapes[i]])) F('EB-PAGE', `${key} ${j.tag} p${i + 1}`, `${v.pct} % of the page body is empty under its last block (not the last page; limit 30 %)`); });
+                        // EB-LASTPAGE (critic cbt r3 F1): the last (or only) page is measured too - judged on a fixed-capacity role
+                        if (pf.length) {
+                            const lp = pf[pf.length - 1]; const why = lastPageBad(j.role, lp, pf.length, pf[0].rows, j.size);
+                            if (why) FA('EB-LASTPAGE', `${key} ${j.tag} p${pf.length}`, why, j.role);
+                            else notes.push(`${key} ${j.tag} EB-LASTPAGE p${pf.length}/${pf.length}: ${lp.pct} % empty (${lp.whiteMm.toFixed(1)} mm, row ${Number.isFinite(lp.rowMm) ? lp.rowMm.toFixed(1) : '-'} mm, gap ${Number.isFinite(lp.gapMm) ? lp.gapMm.toFixed(1) : '-'} mm, ${lp.rows} row(s) of ${pf[0].rows} on p1)${lastPageNote(j.role, roleSrc(j.role), j)}`);
+                        }
+                        // CAP-PARITY: page 1's items and fill, per role and size (judged after the skill's jobs)
+                        if (pf.length && !j.tag.includes('{')) capRec[`${j.role}${j.cols ? ` cols ${j.cols}` : ''}`] = Object.assign(capRec[`${j.role}${j.cols ? ` cols ${j.cols}` : ''}`] || {}, { [j.size]: { items: pf[0].items, rows: pf[0].rows, full: !rowFits(pf[0]), pages: pf.length, by: countSetBy(roleSrc(j.role), j) } });
                     }
                     if (has('grid-foot') && (j.cols ? /^(independent|more-practice|test|review)$/.test(j.role) : (j.role === 'test' || j.role === 'review')) && (!arg('rule-skills', null) || arg('rule-skills').split(',').includes(key))) {
                         const gf = await sh.evaluate((scope) => {
@@ -1009,6 +1470,15 @@ async function main() {
                         for (const n of fr.notes) notes.push(`${key} ${j.tag} EB-FOOT ${n}`);
                         for (const x of fr.out) F('EB-FOOT', `${key} ${j.tag} p${x.c.page} cell ${x.c.label || x.c.cell}`, `drawn ${x.c.neededMm} mm, footprint hMm ${x.fp} mm at ${x.k} across${fr.mode === 'index' ? `, item ${x.ids.map((i) => i + 1).join('+')}` : ''} (${Math.round((x.c.neededMm - x.fp) / x.fp * 100)} %; limit ${FOOT * 100} %)`); }
                 } finally { await sh.close(); }
+            }
+            // CAP-PARITY (lf-ops critic cbt r3 F1): items a page at L >= ceil(0.7 x M) unless the L page is full; the counts are reported
+            for (const [rk, z] of Object.entries(capRec)) if (z.M && z.L) {
+                if (z.M.by === 'teacher' || z.L.by === 'teacher') { notes.push(`${key} ${rk} CAP-PARITY not judged: the teacher sets the count (M ${z.M.items}/page, L ${z.L.items}/page)`); continue; }
+                { const nj = capNotJudged(rk); if (nj) { notes.push(`${key} ${rk} CAP-PARITY not judged: ${nj} (M ${z.M.items}/page, L ${z.L.items}/page)`); continue; } }
+                if (atCap(rk, 'L', z.L)) { notes.push(`${key} ${rk} CAP-PARITY: L at its declared ceiling (${declOf(rk).L} ${declOf(rk).unit}; M ${z.M.items}/page, L ${z.L.items}/page) - OK`); continue; }
+                const why = capParityBad(z.M, z.L, rk);
+                if (why) FA('CAP-PARITY', `${key} ${rk} M/L`, why, rk);
+                else notes.push(`${key} ${rk} CAP-PARITY: M ${z.M.items}/page, L ${z.L.items}/page${z.L.full ? ' (L page full)' : ''} - OK`);
             }
             // screen hosts
             // owner 2026-11-13: no phone width; the card at the computer / Chromebook and tablet widths (--widths overrides)
@@ -1091,7 +1561,8 @@ async function main() {
     console.log(`note: ${slotInkNote(SLOT_INK)}`);
     for (const n of notes) console.log(`note: ${n}`);
     for (const n of LEGACY_NOTES) console.log(`note: ${n}`);
-    for (const r of rules) { const f = findings.filter((x) => x.rule === r); console.log(`${r.padEnd(8)} ${f.length ? `FAIL ${f.length}` : 'PASS'}`); for (const x of f.slice(0, 15)) console.log(`   ${x.where}: ${x.msg}`); if (f.length > 15) console.log(`   ... ${f.length - 15} more`); }
+    for (const n of STRETCH_NOTES) console.log(`note: ${n}`);
+    for (const r of rules) { const f = findings.filter((x) => x.rule === r); console.log(`${r.padEnd(8)} ${f.length ? `FAIL ${f.length}` : 'PASS'}`); for (const x of f.slice(0, process.env.EB_ALL ? 1e9 : 15)) console.log(`   ${x.where}: ${x.msg}`); if (f.length > 15) console.log(`   ... ${f.length - 15} more`); }
     console.log(`(${SKILLS.length} skill(s), ${renders} renders, ${cellsRead} cells, ${((Date.now() - T0) / 1000).toFixed(0)} s${pinned != null ? `; ${pinned} finding(s) within the pin ${path.relative(ROOT, BASE)}` : ''})`);
     if (arg('json', null)) fs.writeFileSync(path.resolve(process.cwd(), arg('json')), JSON.stringify({ skills: SKILLS, findings, notes, renders, cells: cellsRead }, null, 1));
     const bad = findings.length || !renders ? (findings.length || 1) : 0;
@@ -1110,4 +1581,4 @@ if (require.main === module && arg('judge-fixture', null)) {
     process.exit(got.length ? 1 : 0);
 }
 if (require.main === module && !arg('judge-fixture', null)) (HTML ? htmlMain() : main()).catch((e) => { console.error(e); console.log('ws-empty-band: FAIL'); process.exit(1); });
-module.exports = { measureCells, judge };
+module.exports = { measureCells, judge, stretchFindings };

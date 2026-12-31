@@ -108,6 +108,9 @@
 //   --unit <unit-id>  every lesson of design/lessons-first/queue.json's unit whose long lesson is built (its `long`
 //             field names the detailed lesson id); a lesson with no long lesson yet is named in an N/A row (its short lesson's
 //             checks, ws-lesson-check --unit, join when lf-engine merges phase 0).
+//   --student         the pupil home (lane lf-studentopts, 2026-11-19): ws-student-opts --unit, ws-student-opts (the options
+//             sheet: CARRY / COUNT / PUPIL at 1280, 1366, 1024, 820), ws-student-explorer, ws-share-options, ws-lesson-link-uses,
+//             ws-simple-print
 //   --teacher         ws-teacher-shell, -library, -preview, -quiz, -wrm (--grade / --lesson passed on), ws-teacher-flows,
 //             ws-teacher-tokens (SKIPPED-NOT-BUILT until they land), ws-pdf-preview (print preview parity + timing),
 //             ws-plain-words --check, and the four lesson-parts rows above (ws-partopts-unit x 3, ws-partopts-shots)
@@ -346,6 +349,11 @@ const scriptPath = (name) => ['.cjs', '.mjs', '.js', '.sh'].map((e) => path.join
 const srcHas = (file, flag) => { try { const s = fs.readFileSync(file, 'utf8'); return s.includes(`arg('${flag}'`) || s.includes(`'--${flag}'`) || s.includes(`"--${flag}"`) || new RegExp(`--${flag}\\b`).test(s.split('\n').slice(0, 80).join('\n')); } catch (e) { return false; } };
 
 /** A gate: {id, name, scope, kind 'node'|'browser', script, args, needFlags, parse, missing, expect, synthetic} */
+/** ws-lesson-pages' scopes: [[grade, block|'']] from the --unit ids (G3-Y4.B4 -> ['3', 'Y4.B4']), else --grade, else grade 3. */
+function lessonPagesScopes(ctx) {
+    const u = (ctx.unitInfo || []).map((x) => /^G(\d|K)-(Y\d\.B\d+)$/.exec(String(x.unit || ''))).filter(Boolean).map((m) => [m[1], m[2]]);
+    return u.length ? u : [[String(ctx.grade || '3'), '']];
+}
 function gate(id, name, scope, kind, script, args, extra = {}) {
     const file = scriptPath(script);
     let missing = null;
@@ -449,6 +457,35 @@ function judge(g, run, p) {
 }
 
 const PARSE = {
+    // ws-student-opts (lane lf-studentopts, 2026-11-19): its own verdict line, and a browser run must say it checked every width
+    // it was asked for (`  @<w>: checked`), a --unit run its `  unit:` line - else it checked something else
+    // ws-my-worksheets (lane lf-partopts, My Worksheets 2026-11-20): PASS only when every check it was asked for printed
+    // "<ID>: OK" and TOUCH-WIDTH measured every asked width ("@<w>: checked"); a check line missing judged nothing.
+    myWorksheets(g, out, code) {
+        const m = [...out.matchAll(/^ws-my-worksheets: (OK|FAIL)\b(.*)$/gm)];
+        if (!m.length) return unparsed('no "ws-my-worksheets: OK|FAIL" line', out);
+        const bad = [...out.matchAll(/^([A-Z][A-Z-]+): FAIL (\d+)/gm)].map((x) => `${x[1]} (${x[2]})`);
+        const fl = out.split('\n').filter((l) => /^\s+- /.test(l)).map((l) => l.trim().replace(/^- /, ''));
+        if (m[m.length - 1][1] === 'FAIL') return { result: 'FAIL', findings: `${bad.join(', ') || 'FAIL'}: ${fl.slice(0, 2).join(' | ')}`, detail: fl.slice(0, 12), explainsExit: code !== 0 };
+        const checks = (g.expect && g.expect.checks) || [];
+        const missing = checks.filter((c) => !new RegExp(`^${c}: OK\\b`, 'm').test(out));
+        if (missing.length) return { result: 'FAIL', findings: `no "OK" line for ${missing.join(', ')} (judged nothing for it)`, detail: tailLines(out), explainsExit: false };
+        const want = (g.expect && g.expect.widths) || [];
+        const miss = want.filter((w) => !new RegExp(`^\\s+@${w}: checked`, 'm').test(out));
+        if (miss.length) return { result: 'FAIL', findings: `TOUCH-WIDTH measured nothing at ${miss.join(', ')} px`, detail: tailLines(out), explainsExit: false };
+        return { result: 'PASS', findings: `${checks.join(' / ')} at ${want.join(', ')} px`, detail: [], explainsExit: code === 0 };
+    },
+    studentOpts(g, out, code) {
+        const m = [...out.matchAll(/^ws-student-opts: (OK|FAIL)\b(.*)$/gm)];
+        if (!m.length) return unparsed('no "ws-student-opts: OK|FAIL" line', out);
+        const fl = out.split('\n').filter((l) => /^\s+FAIL /.test(l)).map((l) => l.trim().replace(/^FAIL /, ''));
+        if (m[m.length - 1][1] === 'FAIL') return { result: 'FAIL', findings: `${fl.length} finding(s): ${fl.slice(0, 3).join(' | ')}`, detail: fl.slice(0, 12), explainsExit: code !== 0 };
+        if (!/^\s+unit: /m.test(out)) return { result: 'FAIL', findings: 'no "unit:" line: the pupil subset was not checked', detail: tailLines(out), explainsExit: false };
+        const want = (g.expect && g.expect.widths) || [];
+        const miss = want.filter((w) => !new RegExp(`^\\s+@${w}: checked`, 'm').test(out));
+        if (miss.length) return { result: 'FAIL', findings: `checked nothing at ${miss.join(', ')} px (the scope asks for ${want.join(', ')})`, detail: tailLines(out), explainsExit: false };
+        return { result: 'PASS', findings: want.length ? `CARRY / COUNT / PUPIL / UNIT at ${want.join(', ')} px` : 'UNIT (pupilOptionsFor on every live skill)', detail: [], explainsExit: code === 0 };
+    },
     // ws-screen-support-eq (lf-hosts 2026-11-13): its verdict comes from ONE place, the tool's own verdict() line, which
     // accounts for every skill in scope (checked / no supports / not run). The row maps it 1:1 - OK PASS, N/A N/A, FAIL FAIL -
     // and applies no rule of its own (the generic skill-mention rule read "algebra:x: no supports" as an absent skill, so the
@@ -855,7 +892,7 @@ function roleCoverPlan(keys) {
 }
 
 /* ============================================================== plan */
-function usage(msg) { if (msg) say(`${TOOL}: ${msg}`); say(`usage: node tests/scripts/${TOOL}.cjs --skill cat:skill [--skill ...] | --template <id> | --role <role> | --lesson <detailed id> | --unit <unit id> | --teacher [--grade G] [--lesson L]  [--json out] [--logs dir] [--timeout min] [--node-jobs N] [--browser-jobs N] [--strict] [--report-only] [--dry-run] [--copy-light | --batch k1,k2,k3] [--sample-cap N] [--only gate-id,...]  (--help for all)`); say(`${TOOL}: FAIL (usage)`); process.exit(2); }
+function usage(msg) { if (msg) say(`${TOOL}: ${msg}`); say(`usage: node tests/scripts/${TOOL}.cjs --skill cat:skill [--skill ...] | --template <id> | --role <role> | --lesson <detailed id> | --unit <unit id> | --teacher [--grade G] [--lesson L] | --student  [--json out] [--logs dir] [--timeout min] [--node-jobs N] [--browser-jobs N] [--strict] [--report-only] [--dry-run] [--copy-light | --batch k1,k2,k3] [--sample-cap N] [--only gate-id,...]  (--help for all)`); say(`${TOOL}: FAIL (usage)`); process.exit(2); }
 
 const OPT_IN_FILE = path.join(ROOT, 'tests', 'fixtures', 'precritic', 'opt-in-rules.json');
 /** Add each opted-in lane's args to its gate rows (opt-in-rules.json), judged only on the scope's skills of that lane. */
@@ -902,14 +939,30 @@ function applyOptIn(rows, keys) {
  * Every finding of critic rounds A r1-r3 is backtested on these commands (tests/fixtures/precritic/backtests.json,
  * rows partopts-*); design/lessons-first/CHECKS_FROM_CRITICS.md names each row's check, backtest id and precritic row.
  */
+const MY_WORKSHEETS_CHECKS = ['SAVE-REPRODUCE', 'LIBRARY-ROUNDTRIP', 'SHEET-CODE', 'INTERACTIVE-SAME', 'ORGANISE', 'NO-LOSS', 'TOUCH-WIDTH', 'THEME'];
 const PARTOPTS_LESSONS = 'number_sense:nearest_10,addition:add_wp_10,placevalue:identify,division:div_facts,addition:fact_family_sort';
+/**
+ * --student (lane lf-studentopts, 2026-11-19): the pupil home. The options sheet (ws-student-opts: CARRY, COUNT, PUPIL at the
+ * four screen widths, and its node UNIT), with the pupil gates it must keep green: the explorer, options through share links,
+ * a detailed lesson link's uses, and the simple print.
+ */
+const STUDENT_WIDTHS = [1280, 1366, 1024, 820];
+function addStudent(add) {
+    add(gate('student-opts-unit', 'ws-student-opts --unit (pupilOptionsFor on every live skill: no teacher option, counts pinned)', 'every live skill', 'node', 'ws-student-opts', ['--unit'], { parse: PARSE.studentOpts, needFlags: ['unit'], missingMsg: 'no tests/scripts/ws-student-opts.cjs' }));
+    add(gate('student-opts', 'ws-student-opts (the pupil options sheet: CARRY / COUNT / PUPIL)', 'pupil home at 1280, 1366, 1024, 820', 'browser', 'ws-student-opts', [], { parse: PARSE.studentOpts, expect: { widths: STUDENT_WIDTHS }, missingMsg: 'no tests/scripts/ws-student-opts.cjs' }));
+    add(gate('student-explorer', 'ws-student-explorer', 'pupil skill explorer', 'browser', 'ws-student-explorer', []));
+    add(gate('share-options', 'ws-share-options', 'options through share links (teacher and pupil)', 'browser', 'ws-share-options', []));
+    add(gate('lesson-link-uses', 'ws-lesson-link-uses', 'every detailed lesson that uses a skill twice', 'browser', 'ws-lesson-link-uses', []));
+    add(gate('simple-print', 'ws-simple-print', 'the simple print (pupil and teacher)', 'browser', 'ws-simple-print', []));
+}
+
 function addPartOpts(add, ctx) {
     const sub = '5 graded lessons × M / L';
     add(gate('partopts-unit', 'ws-partopts-unit (lesson parts: PO-2a-e, EB-ROWFIT, PO-NOROOM, PO-REM, PO-CAP, PO-VOC + the PO-2w step walk)', sub, 'browser', 'ws-partopts-unit',
         ['--lessons', PARTOPTS_LESSONS, '--sizes', 'M,L', '--walk-depth', '1'],
         { parse: PARSE.partOpts, needFlags: ['lessons', 'walk-depth'], expect: { must: ['PO-2d', 'PO-CAP', 'PO-2w walk'] } }));
-    add(gate('partopts-bt', 'ws-partopts-unit --bt-only (the §8d thresholds two-sided: FILL-BT, ROWFIT-BT, BAND-BT)', 'fixed sheets either side of each threshold', 'browser', 'ws-partopts-unit',
-        ['--bt-only'], { parse: PARSE.partOpts, needFlags: ['bt-only'], expect: { must: ['FILL-BT', 'ROWFIT-BT', 'BAND-BT'] } }));
+    add(gate('partopts-bt', 'ws-partopts-unit --bt-only (the §8d thresholds two-sided: FILL-PRINT, FILL-BT, ROWFIT-BT, BAND-BT)', 'fixed sheets either side of each threshold', 'browser', 'ws-partopts-unit',
+        ['--bt-only'], { parse: PARSE.partOpts, needFlags: ['bt-only'], expect: { must: ['FILL-PRINT', 'FILL-BT', 'ROWFIT-BT', 'BAND-BT'] } }));
     add(gate('partopts-coverage', 'ws-partopts-unit --coverage-only (PO-2e: the We Do / Practice ranges vs their floors, the We Do floor a ratchet)', 'every library lesson × M / L', 'browser', 'ws-partopts-unit',
         ['--coverage-only'], { parse: PARSE.partOpts, needFlags: ['coverage-only'], expect: { must: ['PO-2e'] } }));
     add(gate('partopts-shots', 'ws-partopts-shots (the Print screen: F3-F10, N3 captions, N5 / R1 lock text, N6 range text, R2 clamp note, R4 no sideways scroll, 44 px)', 'Print screen at 1280 and 390', 'browser', 'ws-partopts-shots',
@@ -961,6 +1014,14 @@ function buildPlan(ctx) {
         add(gate('providers', 'ws-providers-unit --skill', scope, 'node', 'ws-providers-unit', ['--skill', keys.join(',')], { parse: PARSE.providers, needFlags: ['skill'], expect: { skills: keys.length } }));
         // (lf-roles 2026-11-13, lead: the shared roles' node unit - KEYJOIN-ROLE, REVIEW-TITLE, MOD-ACROSS - on every skill run)
         add(gate('roles-unit', 'ws-roles-unit (shared page roles)', 'shared roles', 'node', 'ws-roles-unit', [], { missingMsg: 'no tests/scripts/ws-roles-unit.mjs' }));
+        // (lf-engine row cap, critic r1 F3: a capped template's rows are counted at the height they are drawn - ROWCAP-FILL)
+        add(gate('rowcap-fill', 'ws-rowcap-fill (ROWCAP-FILL: capped rows counted at drawn + room)', 'the page engine', 'node', 'ws-rowcap-fill', [], { missingMsg: 'ws-rowcap-fill is not in this tree' }));
+        // (lf-placevalue vocab deploy, lf-engine review of fbca1a582: a Mixed page's packing counts a page-opening shelf with its strip - MIX-PAGES)
+        add(gate('mix-pages', 'ws-mix-pages (MIX-PAGES: a lead shelf the Mixed packing adds never prints a page of its own; MIX-DROP: a shelf that fits is never dropped)', 'the Mixed page engine', 'node', 'ws-mix-pages', [], { missingMsg: 'ws-mix-pages is not in this tree' }));
+        // (lf-engine vocabfix item 2: a lesson part over two pages never leaves a page more white than the next page's first item needs)
+        add(gate('lesson-fill', "ws-lesson-fill (LESSON-FILL: the lesson's Practice page never leaves room for the next page's item)", `${scope} lesson × M/L`, 'browser', 'ws-lesson-fill', ['--lessons', keys.join(',')], { missingMsg: 'ws-lesson-fill is not in this tree' }));
+        // (lf-roles r16 F3, lead: a Guided continuation page's cells hold their content - CELL-FITS, two-step stories M / L)
+        add(gate('guided-cellfit', 'ws-guided-cellfit (CELL-FITS: Guided pages 2+ hold their cells; GUIDED-HINT-LEAK box numbers; HINT-OVERMASK given numbers stay - HINT-UNIFORM waits on lf-algebra)', 'the Guided role', 'browser', 'ws-guided-cellfit', ['--only', 'CELL-FITS,HINT-LEAK,HINT-OVERMASK'], { missingMsg: 'ws-guided-cellfit is not in this tree' }));
         // (lf-roles 2026-11-13, owner request: the teacher's page title - TITLE-IDENT no-option pages unchanged, TITLE-PLACE above /
         // below with no overlap, TITLE-LONG never shrinks / at most two lines / cut with a warning - on every role, M and L)
         add(gate('frame-title', 'ws-frame-title (the page-title option on every role and key: TITLE-IDENT, TITLE-PLACE, TITLE-LONG)', `${scope} × every role × M/L`, 'browser', 'ws-frame-title', ['--skills', keys.join(',')], { missingMsg: 'no tests/scripts/ws-frame-title.cjs' }));
@@ -973,16 +1034,25 @@ function buildPlan(ctx) {
         if (presetTouch.length) add(gate('presets', 'ws-presets-unit', `${presetTouch.length} preset / host skill(s)`, 'browser', 'ws-presets-unit', []));
         // critic 2026-10-30 (WRM Y4 lessons F1, GATE-DRIFT): a skill, option or preset change can turn a site-lesson claim false;
         // every year's lessonfit runs on any skill scope (node, about a minute)
+        // PSC-TITLE / PSC-INSTR / PSC-DEAL (lf-roles critic D2-D4): the run's skills' Pre-skill Check pages
+        if (scriptPath('ws-psc-lint')) add(gate('psc-lint-skills', 'ws-psc-lint (PSC-TITLE, PSC-INSTR, PSC-STRIP1, PSC-TWIN(-MIX), PSC-DEAL on the run\'s skills, M / L, Forms A and B; PSC-LESSON on g3-oa8-two-step-wp)', scope, 'browser', 'ws-psc-lint', ['--skills', keys.join(',')], { missingMsg: 'ws-psc-lint is not in this tree' }));
         // the ONE shared empty-band check (lead 2026-11-08, LESSONS_LEARNED L25): every role the skill's signed card offers
         // at S / M / L, its option variants, and the screen hosts (card 1280 / 1366 / 820 / 1024, worksheet, quiz; owner 2026-11-13: no phone width), measured for
         // empty bands under / beside the ink and drawn height vs footprint; pinned counts in design/audit/baselines/empty-band.json
         add(gate('empty-band', 'ws-empty-band (every offered role x M/L + hosts: EB-BAND, EB-SIDE, EB-FOOT)', `${scope} × card roles × M/L + hosts`, 'browser', 'ws-empty-band', ['--skill', keys.join(','), ...emptyBandDefaults(keys)], { missingMsg: 'ws-empty-band is not in this tree' }));
+        // STEPS-PANEL-EMPTY (lf-ops-steps, lead 2026-11-21: mult_2by1_column's lesson printed its "Steps:" band beside Guided
+        // Practice EMPTY - the skill had no provider workedSteps): the run's skills' lessons, pupil + key, M / L
+        // LESSON-ROLE-SET (lead A28, 2026-11-21): a lesson with pinned page roles prints exactly master's set (no new Model page)
+        add(gate('lesson-pages-skills', 'ws-lesson-pages --skills (STEPS-PANEL-EMPTY: no lesson page prints a Steps panel with no step text; LESSON-ROLE-SET: pinned lessons print master\'s page roles)', `${scope} × lesson × M/L`, 'browser', 'ws-lesson-pages', ['--skills', keys.join(','), '--sizes', 'M,L', '--rules', 'STEPS-PANEL-EMPTY,LESSON-ROLE-SET'], { missingMsg: 'ws-lesson-pages is not in this tree', needFlags: ['skills'] }));
         // FIX-WORDS on every skill (folded from lf-placevalue's opt-in, lf-checks 2026-11-12): the error-analysis Fix-it frame
         // prints the frame's own words, never the answer's singular
         add(gate('fixit-words', 'ws-fixit-words (FIX-WORDS: the error-analysis Fix-it frame prints its own words)', scope, 'browser', 'ws-fixit-words', ['--skills', keys.join(',')], { missingMsg: 'ws-fixit-words is not in this tree' }));
         // ws-cell-checks on every --skill run (lf-checks 2026-11-13, critic eb-r3 D4: the cc-* rows were backtested but off the
         // path): the signed card's roles and option values at S/M/L; a skill no signed card lists is a no-op
         add(gate('cell-checks', 'ws-cell-checks --card --card-opts (OVERFLOW, TAGINK, KEYJOIN, SIZE-S, TITLE, LESSON-OPT)', scope, 'browser', 'ws-cell-checks', ['--skills', keys.join(','), '--card', '--card-opts'], { missingMsg: 'ws-cell-checks is not in this tree' }));
+        // (lf-algebra after patterns critic r3: the lesson's chart panels and We Do rows are not a card role, so --card never drew them;
+        // the A1 count-row overflow - backtest npr-lesson-train-oneline - is judged on the lesson pages too)
+        add(gate('cell-checks-lesson', 'ws-cell-checks --roles lesson (OVERFLOW on the lesson chart panels and We Do rows)', scope, 'browser', 'ws-cell-checks', ['--skills', keys.join(','), '--roles', 'lesson', '--rules', 'OVERFLOW'], { missingMsg: 'ws-cell-checks is not in this tree' }));
         // (lf-roles 2026-11-14, lf-engine -roles critic r2 F5: no key prints the generator's raw JSON as an answer, any role)
         add(gate('key-json', 'ws-key-json (L-KEY: no raw JSON answer on any key or page, every role)', scope, 'browser', 'ws-key-json', ['--skills', keys.join(',')], { missingMsg: 'ws-key-json is not in this tree' }));
         // (lf-roles 2026-11-14, lf-ops critic-cbt-r2 E1: a True or False? equation stem must be true of the answer)
@@ -1007,7 +1077,10 @@ function buildPlan(ctx) {
         add(gate('precritic-clean', 'ws-precritic-clean (the lane status clean list: no open critic finding, every claimed role page-fill linted)', scope, 'node', 'ws-precritic-clean', ['--skill', keys.join(',')], { missingMsg: 'ws-precritic-clean is not in this tree' }));
         // (lf-algebra r10, critic r2 G5 / G6 / G8: the patterns cells against the page - Fix-it letters printed in the item, the card's
         // feature tile size, the growing row two across at S; OK (n/a) for a skill outside the patterns card)
-        add(gate('patterns-cells', 'ws-patterns-cells (LABEL-REF, TILE-CARD, ROW2-S, HINT-ON-TEST, STATE-PROGRESS)', scope, 'node', 'ws-patterns-cells', ['--skill', keys.join(',')], { missingMsg: 'ws-patterns-cells is not in this tree' }));
+        add(gate('patterns-cells', 'ws-patterns-cells (LABEL-REF, TILE-CARD, ROW2-S, HINT-ON-TEST, STATE-PROGRESS, TRAIN-PARITY)', scope, 'node', 'ws-patterns-cells', ['--skill', keys.join(',')], { missingMsg: 'ws-patterns-cells is not in this tree' }));
+        // (lf-algebra after patterns critic r3 R3-1/2/3/6/7, lead ruling 2026-11-20: INSTR-SLOTS is general - a page's instruction
+        // and Steps match its slots: KIND-UNNAMED, VERB-ABSENT, SCREEN-VERB, ONE-PLACE, SLOT-NAME; browser, --strict on the run's skills)
+        add(gate('instr-slots', 'ws-instr-slots (INSTR-SLOTS: KIND-UNNAMED, VERB-ABSENT, SCREEN-VERB, ONE-PLACE, SLOT-NAME on 7 roles x M / L)', scope, 'browser', 'ws-instr-slots', ['--skills', keys.join(','), '--roles', 'independent,more-practice,guided,test,opener,pre-skill-check,lesson', '--strict'], { missingMsg: 'ws-instr-slots is not in this tree' }));
         // (lf-algebra two-step build 2026-11-13, owner rule "each finding a check before its fix": the two-step card's decisions
         // 2 / 4 / 5 / 6 - within N on every computed number, the answer no story number, both bars drawn and Step 2 carrying
         // the Step 1 answer, (Visual) differs from _plain, the middle question only on teaching cells; OK (n/a) off the card)
@@ -1166,8 +1239,14 @@ function buildPlan(ctx) {
         // - Scripted Model and Guided, the pages that run nearest full - printed to a real PDF at S, M and L and rasterised
         // (RR-PAGES the plan's page count, RR-EDGE no ink at the paper's edge, RR-CLIP no clipped or covered text). Only
         // these two roles, to stay affordable (about 10 s a role and size a skill); --role R runs R on its sample at L.
-        add(gate('raster-fit', 'ws-grade-render --raster-fit (scripted-model / guided printed to PDF at M, L: RR-PAGES, RR-EDGE, RR-CLIP)', `${scope} × scripted-model, guided × M/L`, 'browser', 'ws-grade-render',
-            ['--skills', keys.join(','), '--roles', 'scripted-model,guided', '--size', 'M,L', '--no-screen', '--raster-fit', '--out', path.join(ctx.logs, 'raster-fit')], { needFlags: ['raster-fit'], parse: PARSE.gradeRender, expectUnits: keys.length }));
+        // (critic lf-engine-rowcap-s2 F1-F3: RR-BOX - every frame edge inked in print - on EVERY role whose rows the row cap holds)
+        const RASTER_ROLES = 'scripted-model,guided,error-analysis,pre-skill-check,review,test,independent,mixed-practice,opener';
+        add(gate('raster-fit', `ws-grade-render --raster-fit (${RASTER_ROLES} printed to PDF at M, L: RR-PAGES, RR-EDGE, RR-CLIP, RR-BOX)`, `${scope} × ${RASTER_ROLES} × M/L`, 'browser', 'ws-grade-render',
+            ['--skills', keys.join(','), '--roles', RASTER_ROLES, '--size', 'M,L', '--no-screen', '--raster-fit', '--out', path.join(ctx.logs, 'raster-fit')], { needFlags: ['raster-fit'], parse: PARSE.gradeRender, expectUnits: keys.length }));
+        // PAGEFILL on the roles whose rows the cap holds (critic lf-engine-rowcap-s2 F4 / F5): an empty strip over 20 % of the problem
+        // area under the grid on Review, Test, Error Analysis or Opener, at M and L
+        for (const sz of ['M', 'L']) add(gate(`print-lint-fill-${sz}`, `ws-print-lint --source kit --roles review,test,error-analysis,opener --fill-roles (same) --size ${sz} --lints L-DENSITY (PAGEFILL on the capped roles)`, `${scope} × review, test, error-analysis, opener × ${sz}`, 'browser', 'ws-print-lint',
+            ['--source', 'kit', '--roles', 'review,test,error-analysis,opener', '--fill-roles', 'review,test,error-analysis,opener', '--size', sz, '--lints', 'L-DENSITY', '--skills', keys.join(',')], { parse: PARSE.printLint }));
         // ROLE COVER (lf-ops critic cbt r2 root cause, lead 2026-11-14): print-lint, empty-band and raster-fit on EVERY role the
         // signed card offers (no card: every buildSheet role) at M and L, AND under every option value that changes the drawing
         // (tests/lib/ws-drawing-variants.mjs: another drawing vocabulary or size class, or a page option; one value a drawing).
@@ -1247,6 +1326,18 @@ function buildPlan(ctx) {
         // lf-hosts critic r1 F1: the online worksheet's layout ratchet against master (columns, card heights, answer places,
         // numerals); a fixed 5-skill sample, so it is planned once per --skill run whatever the lane's skills
         add(gate('worksheet-reflow', 'ws-worksheet-reflow (WS-REFLOW / WS-DIGIT: the online worksheet holds master\'s columns, card heights and numerals)', 'worksheet sample × 820 / 1024 / 1280 / 1366', 'browser', 'ws-worksheet-reflow', [], { missingMsg: 'ws-worksheet-reflow is not in this tree' }));
+        // (TWIN-FIT-RESET, lf-algebra for lf-hosts 2026-11-20: a twin fitted narrow and then wide returns to its own --mq-k2)
+        add(gate('twin-fit-reset', 'ws-twin-fit-reset (TWIN-FIT-RESET: a worksheet twin narrowed and widened again is not left shrunk)', 'number_patterns_rule worksheet @1024', 'browser', 'ws-twin-fit-reset', [], { missingMsg: 'ws-twin-fit-reset is not in this tree' }));
+        // (FIT-FLOOR / FIT-RESET, lf-hosts 2026-11-20: the host twin fit never crosses the 29 px digit floor, no sideways scroll, a resize
+        // refits from the drawing's own size; a fixed twin-drawn sample on card / worksheet / quiz)
+        add(gate('fit-floor', 'ws-fit-floor (FIT-FLOOR / FIT-RESET: the host twin fit keeps digits >= 29 px and refits on a new width)', 'twin sample x card / worksheet / quiz x 820 / 1024 / 1280 / 1366', 'browser', 'ws-fit-floor', [], { missingMsg: 'ws-fit-floor is not in this tree' }));
+        // lf-hosts skip (owner request 2026-11-19): Skip on the practice card, online worksheet, quiz and MAP test - the button,
+        // the count, never wrong, the end-of-run return pass (same item, scored once), "skipped" in the teacher's results, the
+        // teacher's off; a fixed mult_facts run, planned once per --skill run, at the widths of tests/lib/ws-screen-widths.cjs
+        add(gate('skip', 'ws-skip (SKIP-RETURN / SKIP-NOT-WRONG / SKIP-BTN / SKIP-COUNT / SKIP-RESULTS / SKIP-OFF: card, worksheet, quiz, MAP)', 'card, worksheet, quiz, MAP × 820 / 1024 / 1280 / 1366', 'browser', 'ws-skip', [], { missingMsg: 'ws-skip is not in this tree' }));
+        // lf-hosts skip critic r2 F3/F4 (lead-routed): a keyboard-finished practice run ends ONCE (one end screen, one session
+        // row, score = correct / total) and infinite-practice Finish counts only answered items; a fixed run at 1280
+        add(gate('end-run', 'ws-end-run (END-ONCE / END-INF: typed + Enter practice run of mult_facts and sub_word_problems ends once; Finish counts answered items)', 'practice card × 1280', 'browser', 'ws-end-run', [], { missingMsg: 'ws-end-run is not in this tree' }));
         add(gate('phone-card', 'ws-phone-card (the screen card check: practice card, worksheet and quiz at 820 / 1024 / 1280 / 1366 px: clip, first-box focus, 48 px answer boxes, real taps, focus ring, cell read)', `${scope} × 820x1180, 1024x768, 1280x900, 1366x768`, 'browser', 'ws-phone-card', ['--skills', keys.join(',')], { expect: { mention: keys } }));
         // lf-partopts (lf-algebra F8/G11, 2026-11-13): the Options panel's live sample at 1280, 1366, 1024 and 820 px, the lane's skills
         // only (≈ 2 s a skill a width; one browser, inside this row's slot). A skill with no options panel is skipped by
@@ -1282,6 +1373,12 @@ function buildPlan(ctx) {
         // VQ-ONEANSWER, VQ-LIVE, VQ-TITLE, VQ-NOLEGACY (node, seeded); pins in tests/fixtures/precritic/vq-baseline.json
         // (shrink-only). A pinned finding is PASS (baseline); any other finding, or a skill missing from the output, is FAIL.
         add(gate('visual-quality', 'ws-visual-quality (VQ-REP relation drawn, VQ-ONEANSWER one answer place, VQ-LIVE no dead part, VQ-TITLE a sentence, VQ-NOLEGACY kit cell)', scope, 'node', 'ws-visual-quality', ['--skill', keys.join(',')], { parse: PARSE.visualQuality, keys, expect: { mention: keys } }));
+        // ---- HINT-NO-BLANK (lf-placevalue 2026-11-20; first found on placevalue:digit_value_unit_form, ws-unit-form-bank check 5):
+        // the screen help - "Here is how" steps, the Say line, the hint, the Show Solution steps - never shows an unfilled blank
+        add(gate('hint-no-blank', 'ws-hint-no-blank (HINT-NO-BLANK: no "___" / {n} / gap "?" in the screen help: worked steps, Say line, hint, solution; HELP-EMPTY pinned)', `${scope} × 4 seeds`, 'browser', 'ws-hint-no-blank', ['--skill', keys.join(',')], { missingMsg: 'ws-hint-no-blank is not in this tree' }));
+        // ---- SOL-TEXT (lf-placevalue 2026-11-20; HINT-NO-BLANK r3 R3-3 / R3-4): the Show Solution popup prints readable text:
+        // no "[object" / undefined / NaN (SOL-OBJECT), and its "Problem:" line restates the question (SOL-PROBLEM)
+        add(gate('solution-text', 'ws-solution-text (SOL-OBJECT: no [object / undefined / NaN in Show Solution; SOL-PROBLEM: the Problem line restates the question, no "? + ___")', `${scope} × 4 seeds`, 'browser', 'ws-solution-text', ['--skill', keys.join(',')], { missingMsg: 'ws-solution-text is not in this tree' }));
         // ---- lane lf-vocab (2026-11-07; design/cards/vocabulary): the picture vocabulary rules V1-V7 (every word drawn, one
         // right answer an item, no word twice on a page, every lesson set splits into two clash-free trios) whenever a picture
         // vocabulary skill is in scope. Default parse: its last "ws-vocab-unit: OK|FAIL" line and its exit code.
@@ -1306,7 +1403,7 @@ function buildPlan(ctx) {
                 ['--skills', vk.join(','), '--roles', 'guided,more-practice,error-analysis', '--size', 'M,L', '--gate', '--no-screen', '--out', path.join(ctx.logs, 'vocab-roles-render')]));
         }
         const s1Json = path.join(ctx.logs, 'node-lint-s1.json');
-        add(gate('node-lint-s1', 'ws-node-lint --rules LESSON-DATA,OPTION-HELP,WRONG-FITS (lesson data, option help names only offered values, wrongAnswer fits its slot)', scope, 'node', 'ws-node-lint', ['--skill', keys.join(','), '--rules', 'LESSON-DATA,OPTION-HELP,WRONG-FITS', '--baseline', 'tests/fixtures/precritic/node-lint-s1.baseline.json', '--json', s1Json], { parse: PARSE.nodeLint, jsonOut: s1Json, expect: { skills: keys.length }, needFlags: ['rules'], missingMsg: 'ws-node-lint is not in this tree' }));
+        add(gate('node-lint-s1', 'ws-node-lint --rules LESSON-DATA,OPTION-HELP,WRONG-FITS,PRE-QUADRANTS,ROLE-SCOPE,CHART-PANELS (lesson data, option help names only offered values, wrongAnswer fits its slot, a hand-named Pre-skill check fills >= 3 quadrants, a page-typed option stays off on other roles, one chart panel a worked step)', scope, 'node', 'ws-node-lint', ['--skill', keys.join(','), '--rules', 'LESSON-DATA,OPTION-HELP,WRONG-FITS,PRE-QUADRANTS,ROLE-SCOPE,CHART-PANELS', '--baseline', 'tests/fixtures/precritic/node-lint-s1.baseline.json', '--json', s1Json], { parse: PARSE.nodeLint, jsonOut: s1Json, expect: { skills: keys.length }, needFlags: ['rules'], missingMsg: 'ws-node-lint is not in this tree' }));
         // W0-B2 (lane S1): the spec card that covers these skills is signed, its rulings / notOffered / decisions are as
         // signed, and it decides every option value, role and screen host the repo offers today (ws-spec-card
         // --check-signed --skill). No card covers them (exit 4): N/A. An UNSIGNED card (exit 5, "needs owner signature";
@@ -1389,6 +1486,9 @@ function buildPlan(ctx) {
             const rk = ctx.skills.length ? ctx.skills.map((s) => s.key) : sample;
             add(gate(`cell-checks-role-${ctx.role}`, `ws-cell-checks --roles ${ctx.role}`, `role ${ctx.role} × ${rk.length} skill(s)`, 'browser', 'ws-cell-checks', ['--skills', rk.join(','), '--roles', ctx.role], { missingMsg: 'ws-cell-checks is not in this tree' }));
             if (ctx.role === 'error-analysis') add(gate('ea-stem-fixture', 'ws-ea-stem --fixture (EA-STEM guard: a correct story sentence is true of its numbers)', 'planted key', 'node', 'ws-ea-stem', ['--fixture', 'tests/fixtures/precritic/ea-stem.pass.html'], { missingMsg: 'ws-ea-stem is not in this tree' }));
+            // PSC-TITLE / PSC-INSTR / PSC-DEAL (lf-roles critic D2-D4, 2026-11-20): the Pre-skill Check's title, instructions and deal
+            if (ctx.role === 'pre-skill-check' && scriptPath('ws-psc-lint')) { add(gate('psc-lint-self', 'ws-psc-lint --self-test (PSC-TITLE / PSC-INSTR / PSC-TWIN-MIX / PSC-DEAL judges)', 'planted cases', 'node', 'ws-psc-lint', ['--self-test'], { missingMsg: 'ws-psc-lint is not in this tree' }));
+                add(gate('psc-lint', 'ws-psc-lint (PSC-TITLE, PSC-INSTR, PSC-STRIP1, PSC-TWIN(-MIX), PSC-DEAL on every passed PSC skill, M / L, Forms A and B; PSC-LESSON on g3-oa8-two-step-wp)', 'passed PSC skills', 'browser', 'ws-psc-lint', [], { missingMsg: 'ws-psc-lint is not in this tree' })); }
             if (ctx.role === 'true-false') add(gate('tof-stem-role', 'ws-tof-stem (TOF-STEM) on the role sample', `role true-false × ${rk.length} skill(s)`, 'browser', 'ws-tof-stem', ['--skills', rk.join(',')], { missingMsg: 'ws-tof-stem is not in this tree' }));
             add(gate(`capacity-pin-role-${ctx.role}`, `ws-capacity-pin --check --roles ${ctx.role}`, `role ${ctx.role} × ${rk.length} skill(s)`, 'browser', 'ws-capacity-pin', ['--check', '--skills', rk.join(','), '--roles', ctx.role], { missingMsg: 'ws-capacity-pin is not in this tree' }));
         }
@@ -1423,6 +1523,14 @@ function buildPlan(ctx) {
             // the lesson library's own node gates (lf-engine's, phase 0; SKIPPED-NOT-BUILT in a tree without them)
             add(gate('lesson-unit', 'ws-lesson-unit (lesson engine and library unit checks)', 'lesson library', 'node', 'ws-lesson-unit', [], { missingMsg: 'ws-lesson-unit is not in this tree (lf-engine, phase 0)' }));
             add(gate('lesson-coverage', 'ws-lesson-coverage (lesson library coverage, structural problems)', 'lesson library', 'node', 'ws-lesson-coverage', [], { missingMsg: 'ws-lesson-coverage is not in this tree (lf-engine, phase 0)' }));
+            // (owner via the lead, 2026-11-19: 16 grade-3 WRM lessons printed a first page with only its title, and Y4.B4.S2-S10
+            // all modelled "11 × n") LESSON-EMPTY-FIRST + LESSON-OPENER-SAME on every built lesson the White Rose screen prints
+            // for the grade (a --unit G<g>-<block> run: that grade, that block); blocking like the other lesson gates. Fix: lf-engine.
+            for (const [g, b] of lessonPagesScopes(ctx)) add(gate(`lesson-pages-g${g}${b ? `-${b}` : ''}`, 'ws-lesson-pages (LESSON-EMPTY-FIRST: no lesson page prints only its title; LESSON-OPENER-SAME: consecutive lessons of a block never open on the same model item)', `grade ${g} WRM lessons${b ? ` of ${b}` : ''} × M`, 'browser', 'ws-lesson-pages', ['--grade', g, ...(b ? ['--blocks', b] : [])], { missingMsg: 'ws-lesson-pages is not in this tree' }));
+            // (lead via lf-engine, 2026-11-20: two_step_letter_equation's anchor chart drew its full-width story / bars / "= n" in
+            // half-width 2 x 2 panels, past the page edge into the Say band and the footer) CELL-FITS: no cell ink outside its
+            // panel or its page, on the render, on every library lesson at M and L; blocking.
+            add(gate('lesson-cellfits', 'ws-lesson-cellfits (CELL-FITS: no cell ink outside its panel or its page, judged on the render)', 'every lessons/library.js lesson × M/L', 'browser', 'ws-lesson-cellfits', ['--sizes', 'M,L'], { missingMsg: 'ws-lesson-cellfits is not in this tree' }));
             const SAMPLES = 'addition:add_facts,subtraction:sub_100_regroup,number_sense:nearest_10';
             for (const sz of ['L', 'M']) add(gate(`lesson-samples-key-${sz}`, `ws-print-lint --roles lesson --lints L-KEY,L-OVERLAP --size ${sz} (the three lesson samples, no baseline: AK-4 and SECTION blocking)`, `3 sample lessons at ${sz}`, 'browser', 'ws-print-lint', ['--source', 'kit', '--roles', 'lesson', '--size', sz, '--lints', 'L-KEY,L-OVERLAP', '--skills', SAMPLES], { parse: PARSE.printLint, expect: { ids: SAMPLES.split(',').map((k) => `${k}#lesson`) } }));
         }
@@ -1446,6 +1554,11 @@ function buildPlan(ctx) {
         if (ctx.lesson) w.push('--lesson', ctx.lesson);
         add(gate('teacher-wrm', `ws-teacher-wrm${w.length ? ' ' + w.join(' ') : ''}`, ctx.grade || ctx.lesson ? `White Rose ${[ctx.grade && `grade ${ctx.grade}`, ctx.lesson && `lesson ${ctx.lesson}`].filter(Boolean).join(', ')}` : 'White Rose, every lesson', 'browser', 'ws-teacher-wrm', w, { needFlags: [ctx.grade && 'grade', ctx.lesson && 'lesson'].filter(Boolean) }));
         add(gate('lesson-link-uses', 'ws-lesson-link-uses', 'every detailed lesson that uses a skill twice', 'browser', 'ws-lesson-link-uses', []));
+        // the lessons browser (lf-checks, signed card design/cards/lessons-browser 2026-11-20): LESSON-DOMAIN, AREA-LABELS,
+        // FILTER-PASSED, LESSON-BROWSE; the lessons-passed registry (stamps bound to the render); the school-year unit dates
+        add(gate('lessons-browse', 'ws-lessons-browse (LESSON-DOMAIN, AREA-LABELS, FILTER-PASSED, LESSON-BROWSE)', 'Lessons + Skills screens', 'browser', 'ws-lessons-browse', [], { missingMsg: 'no tests/scripts/ws-lessons-browse.mjs' }));
+        add(gate('lessons-passed', 'ws-lessons-passed (LP-LIVE, LP-EVIDENCE, LP-STAMP, LP-STATUS)', 'js/modules/lessons-passed.js', 'node', 'ws-lessons-passed', [], { missingMsg: 'no tests/scripts/ws-lessons-passed.mjs' }));
+        add(gate('pacing', 'ws-pacing (PACING-FILE)', 'data/curriculum/pacing', 'node', 'ws-pacing', [], { missingMsg: 'no tests/scripts/ws-pacing.mjs' }));
         add(gate('teacher-flows', 'ws-teacher-flows', 'teacher flows (§2.9)', 'browser', 'ws-teacher-flows', []));
         add(gate('teacher-tokens', 'ws-teacher-tokens', 'teacher tokens (§2.8)', 'node', 'ws-teacher-tokens', []));
         // pdf-preview lane 2026-10-31: the full print preview's pages === Chrome's PDF pages, and its timing
@@ -1456,8 +1569,17 @@ function buildPlan(ctx) {
         // (critic title r1 T1 / T4 / T5: the title boxes driven by real keystrokes - the cursor survives the redraw; Title off
         // disables its controls; the simple print box is wide enough)
         add(gate('title-ui', 'ws-frame-title-ui (UI-CARET / UI-TITLE-OFF / UI-WIDTH, both print dialogs, 1280 px)', 'teacher Print screen + simple print', 'browser', 'ws-frame-title-ui', ['--only', 'caret,off,width'], { missingMsg: 'no tests/scripts/ws-frame-title-ui.cjs' }));
+        // (lane lf-hosts, lesson player slice 1, design/cards/lesson-player D10: seed parity with the anchor chart, the I do
+        // render at 820 / 1024 / 1280 / 1366 + 1920 board, the step reveal and keys, PLAYER-ANY-PART; browser, ~2 min)
+        add(gate('lesson-player', 'ws-lesson-player --unit --render --reveal --any-part (I do on the board, the part bar)', 'lesson player', 'browser', 'ws-lesson-player', ['--unit', '--render', '--reveal', '--any-part'], { missingMsg: 'no tests/scripts/ws-lesson-player.mjs' }));
         addPartOpts(add, ctx);
+        // (lane lf-partopts, My Worksheets 2026-11-20, card design/my-worksheets/CARD.md §8: save → reprint byte-identical, the
+        // library round trip, ?sheet= codes, Open interactive = page 1, organise, no loss of quizzes / My sets, 48 px at the four
+        // widths; ~5 min)
+        add(gate('my-worksheets', 'ws-my-worksheets (SAVE-REPRODUCE, LIBRARY-ROUNDTRIP, SHEET-CODE, INTERACTIVE-SAME, ORGANISE, NO-LOSS, THEME, TOUCH-WIDTH at 1280 / 1366 / 1024 / 820)', 'My Worksheets + the three Save hosts', 'browser', 'ws-my-worksheets', [],
+            { parse: PARSE.myWorksheets, expect: { checks: MY_WORKSHEETS_CHECKS, widths: [1280, 1366, 1024, 820] }, missingMsg: 'no tests/scripts/ws-my-worksheets.cjs' }));
     }
+    if (ctx.student) addStudent(add);
     // lf-hosts critic r1 F2: a merge committed conflict markers into the ledger and backtests.json; every precritic run fails
     // a tracked file holding one (node, < 1 s)
     add(gate('conflict-markers', 'ws-conflict-markers (no merge conflict markers in tracked files)', 'tracked files', 'node', 'ws-conflict-markers', []));
@@ -1471,6 +1593,10 @@ function buildPlan(ctx) {
     // restore path (stored defaults, sheet, simple print, saved set, &set= link, tray snapshot, quick print), opens every Size
     // control and asserts M, and checks the one compact layout's single label (browser, ~15 s)
     add(gate('no-size-s-browser', 'ws-no-size-s --browser (S seeded in every restore path reads M; every Size control M / L with M checked)', 'teacher Print, worksheet sheet, simple print, Settings, Library, &set= links', 'browser', 'ws-no-size-s', ['--browser'], { needFlags: ['browser'] }));
+    // EBLAST-BLOCKING pin + capacity declarations (critic eblast r4 P1): the blocking-role list may only grow (merge-base pin,
+    // fails closed) and every role a passed skill uses declares its ceiling, matching the role's own constant (node, < 2 s)
+    add(gate('eblast-pin', 'ws-empty-band --pin-check (EBLAST_BLOCKING_ROLES may only grow; merge-base pin)', 'tests/scripts/ws-empty-band.cjs', 'node', 'ws-empty-band', ['--pin-check'], { needFlags: ['pin-check'] }));
+    add(gate('eblast-capacity', 'ws-empty-band --capacity-check (every role used by a passed skill declares its ceiling; no drift from the role constant)', 'js/modules/sheet/role-capacity.js', 'node', 'ws-empty-band', ['--capacity-check'], { needFlags: ['capacity-check'] }));
     // (owner rule 2026-11-13, CLAUDE.md "Fastest-implementation plan" 7) no screen gate default, critic brief or RUBRIC host
     // holds the phone width 390 px: the screens are 1280 / 1366 and the tablets 820 / 1024 - on EVERY precritic run (node, < 1 s)
     add(gate('no-phone-width', 'ws-no-phone-width (no 390 px default in a screen gate, brief or RUBRIC host; owner 2026-11-13)', 'screen gates + RUBRIC + brief template', 'node', 'ws-no-phone-width', [], { missingMsg: 'ws-no-phone-width is not in this tree' }));
@@ -1601,7 +1727,7 @@ async function pool(items, n, fn) {
 /* ============================================================== flags */
 const VALUE_FLAGS = new Set(['only', 'skill', 'batch', 'sample-cap', 'template', 'role', 'grade', 'lesson', 'unit', 'json', 'logs', 'browser-jobs', 'node-jobs', 'timeout', 'print-lint-baseline', 'screen-slots-baseline', 'options-verify-baseline', 'matrix-baseline', 'chromebook-fit-baseline', 'out']);
 const REPEATABLE = new Set(['skill', 'lesson', 'unit', 'only']);
-const BOOL_FLAGS = new Set(['teacher', 'copy-light', 'dry-run', 'write-role-sample', 'list-live', 'strict', 'allow-not-built', 'report-only', 'help', 'h']);
+const BOOL_FLAGS = new Set(['teacher', 'student', 'copy-light', 'dry-run', 'write-role-sample', 'list-live', 'strict', 'allow-not-built', 'report-only', 'help', 'h']);
 /** Every problem with the command line, as messages (empty when it is good). */
 function checkArgs(argv) {
     const errs = [];
@@ -1691,7 +1817,8 @@ async function main() {
     }
     const lessons = [...new Set([...lessonScope, ...unitInfo.flatMap((u) => u.built.map((b) => b.id))])].filter((l) => detailedIds.includes(l));
     if (lessons.length && !role) role = 'lesson';
-    if (!wantSkills.length && !template && !role && !teacher && !unitIds.length) usage('give a scope: --skill, --template, --role, --lesson, --unit or --teacher');
+    const student = has('student');
+    if (!wantSkills.length && !template && !role && !teacher && !student && !unitIds.length) usage('give a scope: --skill, --template, --role, --lesson, --unit, --teacher or --student');
     if (role) {
         const R = sheetRoles();
         const ok = new Set([...R.roles, ...Object.keys(R.aliases)]);
@@ -1702,7 +1829,7 @@ async function main() {
     const dry = has('dry-run');
     const logs = path.resolve(arg('logs', `/tmp/mq-precritic/${stamp}-${process.pid}`));
     if (!dry) fs.mkdirSync(logs, { recursive: true });
-    const ctx = { batch: batchKeys, copyLight, samplePath: path.join(logs, batchKeys.length ? 'copy-light-batch-sample.json' : 'copy-light-sample.json'), sampleCap: arg('sample-cap', null), logs, template, role, teacher, grade: arg('grade', null), lesson: teacher ? arg('lesson', null) : null, lessons, unitInfo, timeoutMin: +arg('timeout', '90'), skills: [], roleSample: [], live: [], templateScan: null };
+    const ctx = { batch: batchKeys, copyLight, samplePath: path.join(logs, batchKeys.length ? 'copy-light-batch-sample.json' : 'copy-light-sample.json'), sampleCap: arg('sample-cap', null), logs, template, role, teacher, grade: arg('grade', null), lesson: teacher ? arg('lesson', null) : null, lessons, unitInfo, timeoutMin: +arg('timeout', '90'), skills: [], roleSample: [], live: [], templateScan: null, student };
 
     // ---- scope: skills (validated against the live list), the template's skills, the role sample
     let scanNote = '';
@@ -1758,7 +1885,7 @@ async function main() {
     const dirtyFiles = git(['status', '--porcelain', '--untracked-files=all']).split('\n').filter(Boolean)
         .filter((l) => !l.startsWith('??') || /^\?\? "?(js|css|tests|design)\//.test(l));
     const dirty = dirtyFiles.length > 0;
-    const scopeLine = [ctx.skills.length && !template ? `--skill ${ctx.skills.map((s) => s.key).join(',')}` : '', template ? `--template ${template} (${ctx.skills.length} skills${scanNote})` : '', template && wantSkills.length ? `--skill ${wantSkills.join(',')}` : '', lessons.length || unitIds.length ? `${unitIds.map((u) => `--unit ${u}`).join(' ')}${lessonScope.length ? ` --lesson ${lessonScope.join(',')}` : ''} (${lessons.length} long lesson(s))` : '', role ? `--role ${role}` : '', teacher ? `--teacher${ctx.grade ? ` --grade ${ctx.grade}` : ''}${ctx.lesson ? ` --lesson ${ctx.lesson}` : ''}` : ''].filter(Boolean).join(' ');
+    const scopeLine = [ctx.skills.length && !template ? `--skill ${ctx.skills.map((s) => s.key).join(',')}` : '', template ? `--template ${template} (${ctx.skills.length} skills${scanNote})` : '', template && wantSkills.length ? `--skill ${wantSkills.join(',')}` : '', lessons.length || unitIds.length ? `${unitIds.map((u) => `--unit ${u}`).join(' ')}${lessonScope.length ? ` --lesson ${lessonScope.join(',')}` : ''} (${lessons.length} long lesson(s))` : '', role ? `--role ${role}` : '', teacher ? `--teacher${ctx.grade ? ` --grade ${ctx.grade}` : ''}${ctx.lesson ? ` --lesson ${ctx.lesson}` : ''}` : '', student ? '--student' : ''].filter(Boolean).join(' ');
 
     if (dry) {
         say(`${TOOL} plan: ${scopeLine}${onlyNote} on ${commit}${dirty ? `+dirty (${dirtyFiles.length} file(s))` : ''}; logs would go to ${logs} (${copyLight ? 'created for the copy-light sample only' : 'not created'})`);

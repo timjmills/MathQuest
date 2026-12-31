@@ -98,12 +98,14 @@ export const ALLOW = [
     { file: 'tests/scripts/wave1-c2-onepage.cjs', has: '*', rule: 'GATE-TOKEN', why: 'measures the compact one-page count-by layout, the ruled exception that still prints at the kit S token' },
     { file: 'tests/scripts/ws-cell-checks.cjs', has: 'sizeSFindings([{', rule: 'GATE-TOKEN', why: 'self-test fixture of the size rule (planted rows), no page is printed' },
     { file: 'tests/scripts/ws-empty-band.cjs', has: "const cases = [['guided', 'S', 10, false]", rule: 'GATE-TOKEN', why: 'self-test fixture rows of the band limits per token' },
+    { file: 'tests/scripts/ws-empty-band.cjs', has: "r4 Object.freeze constant read", rule: 'GATE-TOKEN', why: 'self-test fixture string of roleConstOf (a role constant read back from source text), no page is printed' },
     { file: 'tests/scripts/ws-envelope.mjs', has: 'const capped = capCritic(', rule: 'GATE-TOKEN', why: 'self-test fixture of the critic sampler cap, no page is printed' },
     { file: 'tests/scripts/ws-print-lint.cjs', has: 'narrow Lines write-on line at size S (SL-3a exception)', rule: 'GATE-TOKEN', why: 'self-test probe of the SL-3a rule on a page tagged S (the compact token)' },
     { file: 'tests/scripts/ws-node-lint.mjs', has: "pupilHtml(q, 'S')", rule: 'GATE-TOKEN', why: 'L1 legacy rule: compares the kit S token with L in node (S still renders for an explicit request)' },
     { file: 'tests/scripts/ws-node-lint.mjs', has: "S: fpAt(q, 'S')", rule: 'GATE-TOKEN', why: 'L1 footprint rule: the kit S token against L, in node' },
     { file: 'tests/scripts/ws-node-lint.mjs', has: "const S = lay('S'), L = lay('L');", rule: 'GATE-TOKEN', why: 'L1 layout rule: the kit S token against L, in node' },
     { file: 'tests/scripts/ws-student-explorer.cjs', has: "for (const size of ['L', 'W', 'B', 'M', 'S'])", rule: 'GATE-TOKEN', why: 'the explorer card plate sizes (a screen layout), not a print size' },
+    { file: 'tests/scripts/ws-my-worksheets.cjs', has: "old.req.parts[0].size = 'S'", rule: 'GATE-TOKEN', why: 'LIBRARY-ROUNDTRIP fixture: an old saved worksheet record at S must load as M (My Worksheets card §2); no page is printed at S' },
     // DOC (round-cap r3): CLAUDE.md is the owner's file - lanes do not edit it. Its two S lines are reported to the lead for the
     // owner; when the owner rewrites them these entries go stale and FAIL (ALLOW-STALE), so they cannot outlive the fix
     { file: 'CLAUDE.md', has: '(Size S ignored, wasted space,', rule: 'DOC', why: 'owner file, reported to the lead 2026-11-13: names failure class L1 by its old title' },

@@ -554,17 +554,17 @@ else {
 }
 
 // ---- round 5 (rule 5, critic r3): the checks of critic r3's findings, written before the fixes -----------------------
-// V14 (hint uniqueness, critic r3 #5): the Guided page's grey hint (worked step 1) picks out exactly ONE bank word. A
-// first-letter cue counts only when one bank word starts with that letter; otherwise the hint must give the word's meaning.
+// V14 GUIDED-HINT-LEAK (bank) (lf-roles critic r14 z1, lead 2026-11-20; replaces critic r3 #5's "exactly one"): the Guided page's
+// grey hint (worked step 1) applied to the item's word bank leaves at least TWO words, the answer among them - a hint that leaves
+// one gives the answer away (PT 2.3: the hint holds none of its answer). 'Its word starts with "f".' left only factor of
+// factor / product / rule. A hint that names a meaning picks one word: it fails too.
 {
     const prov = K.getProvider('vocabulary', 'vocab_grade_pictures');
     for (const r of runs) for (const q of deal('vocab_pick3_words', r.opts, 8, 7900)) {
         const p = q.cell.payload, t = String(((prov.workedSteps(q) || [])[0] || {}).text || '');
-        const m = /starts with "(.)"/.exec(t);
-        if (m) {
-            const hits = p.bank.filter((w) => String(w).charAt(0).toLowerCase() === m[1].toLowerCase());
-            if (hits.length !== 1) fail(`V14 ${JSON.stringify(r.opts)} "${p.word}": the hint "${t}" fits ${hits.length} bank words (${p.bank.join(', ')})`);
-        } else if (!t.toLowerCase().includes(String((W.VOCAB_WORDS[p.word] || {}).meaning || '@@').toLowerCase())) fail(`V14 ${JSON.stringify(r.opts)} "${p.word}": the hint "${t}" names no cue that picks one bank word`);
+        const letters = [...t.matchAll(/"(.)"/g)].map((m) => m[1].toLowerCase());
+        const hits = letters.length && /starts with/.test(t) ? p.bank.filter((w) => letters.includes(String(w).charAt(0).toLowerCase())) : [p.word];
+        if (hits.length < 2 || !hits.includes(p.word)) fail(`V14 GUIDED-HINT-LEAK ${JSON.stringify(r.opts)} "${p.word}": the hint "${t}" leaves ${hits.length} of the bank (${p.bank.join(', ')}): ${hits.join(', ')}`);
     }
 }
 // V15 (write-line length, critic r3 #7): the 1 picture, 3 words answer line is >= 1.2 x the widest bank word at the answer
@@ -795,7 +795,9 @@ async function browserChecks() {
     };
     try {
         // (--only V23,V25: only the r7 screen checks, so a backtest row runs in a minute)
+        if (ONLY && ONLY.every((k) => ['V-PACK'].includes(k))) { await packChecks(page, fail); return; }
         if (ONLY && ONLY.every((k) => ['V23', 'V25', 'V26', 'V27'].includes(k))) { await r7Checks(page, fail, sheet); return; }
+        await packChecks(page, fail);
         // V11R (critic r3 #2, Q-C): the Score is per word on EVERY role the card offers: each page's /N = the scored cells'
         // points (Match 3 3 a cell, 1 picture 3 words 1), the Model unscored.
         for (const [skillId, pts] of [['vocab_grade_pictures', 3], ['vocab_pick3_words', 1]]) for (const role of ['independent', 'guided', 'more-practice', 'test', 'error-analysis']) for (const size of ['S', 'M', 'L']) {
@@ -887,6 +889,30 @@ async function browserChecks() {
         // V23 (owner R-1) + V25 (owner R-2), lf-vocab r7: the screen feedback, and the print pupil pages unchanged
         await r7Checks(page, fail, sheet);
     } finally { await app2.close(); }
+}
+
+// V-PACK (lf-placevalue vocab deploy, 2026-11-14; rowcap critic r2 F1, vocab_grade_pictures L lesson pages 9-10): the lesson packet
+// of each vocabulary lesson (practicePages 1, mixed; M / L; seeds 4242 and 1) prints its Practice on the ONE page it was asked for
+// (the default [6, 2] dealt 6 one-across Match 3 rows: 4 + 2, page 2 a third used) and its Mixed page on the pages its packing
+// counted (a 4th Match 3 shelf spilled the anchor chart: Mixed 3 -> 4 pages, page 2 one Match 3 cell alone - L-LONE / PAGEFILL).
+async function packChecks(page, fail) {
+    for (const skillId of ['vocab_grade_pictures', 'vocab_pick3_words']) for (const size of ['M', 'L']) for (const seed of [4242, 1]) {
+        const tag = `V-PACK ${skillId} ${size} seed ${seed}`;
+        const g = await page.evaluate(async (a) => {
+            try {
+                const r = await window.buildSheet({ role: 'lesson', sections: [{ skills: [{ categoryId: 'vocabulary', skillId: a.skillId }] }], size: a.size, paper: 'A4', seed: a.seed, key: true, practicePages: 1, mixed: true });
+                const pp = (r.partPlans || []).map((p) => ({ part: p.part, plans: (p.plans || []).map((pl) => ({ pages: (pl.pages || []).length, packed: pl.meta && pl.meta.packedPages })) }));
+                return { pp, note: (r.fits && r.fits.note) || '' };
+            } catch (e) { return { error: String(e && e.message || e) }; }
+        }, { skillId, size, seed });
+        if (g.error) { fail(`${tag}: not composed (${g.error})`); continue; }
+        const part = (id) => g.pp.find((p) => p.part === id);
+        const pr = part('practice');
+        const prPages = pr ? pr.plans.reduce((a, pl) => a + pl.pages, 0) : 0;
+        if (prPages !== 1) fail(`${tag}: the Practice part prints ${prPages} page(s), asked for 1 (${g.note})`);
+        const mx = part('mixed');
+        for (const pl of (mx && mx.plans) || []) if (Number.isFinite(pl.packed) && pl.pages !== pl.packed) fail(`${tag}: the Mixed page prints ${pl.pages} page(s), its packing counted ${pl.packed} (a shelf spilled: ${g.note})`);
+    }
 }
 
 async function r7Checks(page, fail, sheet) {

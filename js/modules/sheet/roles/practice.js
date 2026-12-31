@@ -27,7 +27,7 @@ import {
 } from '../index.js';
 import {
     resolveSectionLayout, resolveBandedLayout, paperOf, bodyHeightMm, instructionMm, fitsLine, LIVE_W_MM, itemInfo, itemCap, groupByHeight, rowShape, packByHeight, rowGapFor, DENSE_ROOM, measuredH, evenRows,
-    tightRows, rowStretches, capRowsToInk, isStoryWork,
+    tightRows, rowStretches, NO_STRETCH_ROOM, GDP_ROW_ROOM, capRowsToInk, isStoryWork, rowCapMm,
 } from '../layout.js';
 import { paginate, labelStarts, lettersFit, scoreDenominator, scorePoints, placeSections } from '../paginate.js';
 import { renderSource, renderAnswerKey } from './answer-key.js';
@@ -252,6 +252,8 @@ export const SHEET_ENGINE_CSS = `
 :is(.ws-page,.ws-sheet) .mq-frac{display:inline-flex;flex-direction:column;align-items:center;font-size:.55em;line-height:1.05}
 :is(.ws-page,.ws-sheet) .mq-frac>span+span{border-top:1.5pt solid currentColor;padding-top:.3mm}
 :is(.ws-page,.ws-sheet) .mq-slottag,:is(.ws-page,.ws-sheet) .mq-pupil .mq-slottag{position:absolute;top:.4mm;left:.8mm;font-size:var(--ws-zone);font-style:normal;font-weight:700;line-height:1;color:#000!important}
+:is(.ws-page,.ws-sheet) [data-ws-tagged]:has(>.mq-tagout){margin-left:4.2mm;overflow:visible}
+:is(.ws-page,.ws-sheet) .mq-slottag.mq-tagout,:is(.ws-page,.ws-sheet) .mq-pupil .mq-slottag.mq-tagout{left:auto;right:100%;top:50%;transform:translateY(-50%);margin-right:.9mm}
 :is(.ws-page,.ws-sheet) .mq-fixsign .ws-circle{display:inline-flex;align-items:center;justify-content:center;font-size:var(--ws-digit);font-weight:700;line-height:1;vertical-align:middle}
 :is(.ws-page,.ws-sheet) .mq-eatask{font-size:var(--ws-text);line-height:1.2;margin:0 0 1mm;align-self:flex-start}
 :is(.ws-page,.ws-sheet) .mq-fixcols>.ws-box+.ws-box{margin-left:-.75pt}
@@ -677,20 +679,58 @@ export const SPREAD_CAP = 1.7;
  */
 export function spreadRows(items, cols, rows, baseMm, availMm, hMin = 0, cap = SPREAD_CAP) {
     if (!(rows >= 1) || !(availMm > 0) || baseMm >= 0.9 * availMm) return null;
-    const w = [], mins = [];
+    const w = [], mins = [], capR = [];
     for (let r = 0; r < rows; r++) {
-        const hs = items.slice(r * cols, (r + 1) * cols).map((it) => measuredH(it, cols)).filter((h) => h > 0);
+        const row = items.slice(r * cols, (r + 1) * cols);
+        const hs = row.map((it) => measuredH(it, cols)).filter((h) => h > 0);
         w.push(hs.length ? Math.max(...hs) : hMin || baseMm / rows);
         mins.push(hs.length ? Math.min(...hs) : w[r]);
+        // (lf-ops-props r4b, lead ruling 2026-11-12 (b): a row of templates answered in place - footprint `noStretch`:
+        // arrays, arrays-turn, count-row, top-started with no writing room - is held to NO_STRETCH_ROOM x its shortest
+        // problem, as layout.js rowShape holds it; the spread checked only the SECTION's noStretch, so a lone page's rows
+        // were stretched to 1.45 x their content, a foot band of a third of the cell. ws-print-lint ROW-STRETCH)
+        capR.push(row.length && row.every((it) => it && it.footprint && it.footprint.noStretch) ? Math.min(NO_STRETCH_ROOM, cap) : cap);
     }
     const S = w.reduce((a, b) => a + b, 0);
     if (!(S > 0)) return null;
     // one stretch k for every row, but no row past SPREAD_CAP x its SHORTEST problem (a short
     // problem beside a tall one would otherwise sit in a band of a third of its cell)
     const k = Math.min(cap, (availMm - 1) / S);
-    const H = evenRows(w, w.map((x, r) => Math.max(x, Math.min(k * x, cap * mins[r]))));
+    // (ROW-STRETCH CAP, layout.rowCapMm: a row of declared templates is spread at most to its drawn height + their writing room)
+    const rcap = w.map((x, r) => rowCapMm(x, items.slice(r * cols, (r + 1) * cols)));
+    const H = evenRows(w, w.map((x, r) => Math.max(x, Math.min(k * x, capR[r] * mins[r], rcap[r]))));
     const total = H.reduce((a, b) => a + b, 0);
     if (total <= baseMm + 0.5) return null;
+    return { heightMm: Math.round(total * 100) / 100, rowsTpl: H.map((x) => `${Math.round(x * 10) / 10}fr`).join(' ') };
+}
+
+/**
+ * A capFill grid (a lesson's Practice sheet, `pageCap`: its rows share the whole grid, E9b): the chunk's rows scaled to
+ * `heightMm`. A row of `noStretch` templates (lf-ops-props r4b, lead ruling 2026-11-12 (b)) grows to PT-GDP's
+ * GDP_ROW_ROOM x its shortest problem at most, never below its tallest; the spare height stays under the grid.
+ */
+
+export function capFillShape(items, cols, chunk, heightMm) {
+    const tpl = String(chunk.rowsTpl || '');
+    const rows = chunk.rows || Math.ceil(items.length / cols);
+    const plain = { heightMm, rowsTpl: tpl };
+    if (!items.length || !items.every((it) => it && it.footprint && it.footprint.noStretch)) return plain;
+    const w = [], mins = [];
+    for (let r = 0; r < rows; r++) {
+        const hs = items.slice(r * cols, (r + 1) * cols).map((it) => measuredH(it, cols));
+        if (!hs.length || hs.some((h) => !(h > 0))) return plain;
+        w.push(Math.max(...hs)); mins.push(Math.min(...hs));
+    }
+    const fr = tpl ? tpl.split(/\s+/).map((x) => parseFloat(x)) : w.map(() => 1);
+    const frS = fr.length === rows && fr.every((x) => x > 0) ? fr : w;
+    const sum = frS.reduce((a, b) => a + b, 0);
+    const H = evenRows(w, frS.map((f, r) => Math.max(w[r], Math.min(heightMm * f / sum, GDP_ROW_ROOM * mins[r]))));
+    const total = H.reduce((a, b) => a + b, 0);
+    if (total >= heightMm - 0.5) return plain;
+    // (a capFill page is meant to FILL - E9b: a detailed lesson's body is at most 8 % blank below its last band. Capping the
+    // rows to GDP_ROW_ROOM leaves the rest under the grid; take it only when the page still fills to 92 %, else the cap would
+    // trade a cell band for a page band. A page that cannot both fill and keep its rows under 1.42 x content needs a lead ruling.)
+    if (total < 0.92 * heightMm) return plain;
     return { heightMm: Math.round(total * 100) / 100, rowsTpl: H.map((x) => `${Math.round(x * 10) / 10}fr`).join(' ') };
 }
 
@@ -723,7 +763,7 @@ function layoutSheet(role, sectionsIn, itemsBySection, { size, look, paper, head
         // takes the band off the page; s3 precritic-2 ex-group H13).
         const aMm0 = anchorBandOf(anchors, si);
         const L0 = resolveBandedLayout(
-            { role, columns: sec.columns, count: itemsBySection[si].length, floor: sec.floor, gridH: sec.gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows: sec.freeRows, sharedPage: sec.sharedPage, ...(sec.noStretch ? { noStretch: sec.noStretch } : {}) }, aMm0,
+            { role, columns: sec.columns, count: itemsBySection[si].length, floor: sec.floor, gridH: sec.gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows: sec.freeRows, sharedPage: sec.sharedPage, ...(sec.noStretch ? { noStretch: sec.noStretch } : {}), ...(sec.fillClamped ? { fillClamped: true } : {}) }, aMm0,
             itemsBySection[si], paper, availableWidthMm, { size, look, header: headerFirst },
         );
         // A split section's two parts share the page: their rows are sized to what they hold.
@@ -936,7 +976,7 @@ export function splitWide(role, norm, sheetItems, { availableWidthMm = LIVE_W_MM
         const its = sheetItems[si] || [];
         const keep = () => { sections.push(Object.assign({}, sec, { srcIndex: si })); items.push(its); };
         if (its.length < 2 || its.some((it) => it.anchor)) return keep();
-        const base = { role, columns: sec.columns, count: its.length, gridH: sec.gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows: sec.freeRows, sharedPage: sec.sharedPage, ...(sec.noStretch ? { noStretch: sec.noStretch } : {}) };
+        const base = { role, columns: sec.columns, count: its.length, gridH: sec.gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows: sec.freeRows, sharedPage: sec.sharedPage, ...(sec.noStretch ? { noStretch: sec.noStretch } : {}), ...(sec.fillClamped ? { fillClamped: true } : {}) };
         const whole = resolveSectionLayout(Object.assign({ floor: sec.floor }, base), its, paper, availableWidthMm, { size, look });
         const one = (it) => it.fclass === 'word' || it.fclass === 'wide'
             || itemCap(itemInfo(it, { size, look, paper, mode: 'print' })) < 2;
@@ -1014,7 +1054,9 @@ export function itemInstructionKey(it) {
         // Only a skill's own strings (the default adapter's key is a placeholder).
         const real = p && Array.isArray(p.real) && p.real.includes('strings');
         const raw = real && (typeof p.strings === 'function' ? p.strings({ categoryId: q.categoryId, skillId: q.skillId, label: q.skillLabel, q }) : p.strings);
-        if (raw && raw.instructionKey) return raw.instructionKey;
+        // (a provider whose strings keep the default adapter's placeholder key says so - `keyIsDefault`, lf-ops-steps: the
+        // column multiply provider - and the host's key stands)
+        if (raw && raw.instructionKey && !raw.keyIsDefault) return raw.instructionKey;
     } catch (e) { /* the host's key */ }
     return it.instructionKey || '';
 }
@@ -1057,7 +1099,7 @@ function composeSheet(role, input, norm0, sheetItems0, { tabId, seed, form }) {
     if (!input.anchors) {
         sheetItems = sheetItems.map((its, si) => {
             const sec = norm.sections[si] || {};
-            const Lp = resolveSectionLayout({ role, columns: sec.columns, count: its.length, floor: sec.floor, gridH: sec.gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows: sec.freeRows, sharedPage: sec.sharedPage, ...(sec.noStretch ? { noStretch: sec.noStretch } : {}) },
+            const Lp = resolveSectionLayout({ role, columns: sec.columns, count: its.length, floor: sec.floor, gridH: sec.gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows: sec.freeRows, sharedPage: sec.sharedPage, ...(sec.noStretch ? { noStretch: sec.noStretch } : {}), ...(sec.fillClamped ? { fillClamped: true } : {}) },
                 its, norm.paper, Number(norm.ctxIn.availableWidthMm) || LIVE_W_MM, { size, look });
             return groupByHeight(its, Lp.cols);
         });
@@ -1186,7 +1228,7 @@ function composeSheet(role, input, norm0, sheetItems0, { tabId, seed, form }) {
             // critic r8 D8-2 - fills its page by size: its rows keep their proportions, scaled to the grid)
             // (`capFillCont`, lesson 3a P1d - E12: every page of the sheet, the continuation page too, takes the first page's grid height)
             const capFill = noCapSec && Number(sec.pageCap) > 0 && lone && (sec.capFillCont || (!pg.cont && part.chunk.gridMm && part.chunk.rowsTpl));
-            const shape0 = capFill ? { heightMm: Math.max(Number(part.chunk.gridMm) || 0, L.gridH - 1), rowsTpl: part.chunk.rowsTpl || '' }
+            const shape0 = capFill ? capFillShape(its, L.cols, part.chunk, Math.max(Number(part.chunk.gridMm) || 0, L.gridH - 1))
                 : part.chunk.gridMm ? { heightMm: part.chunk.gridMm, rowsTpl: part.chunk.rowsTpl || '' }
                 : its.some((it) => it.anchor) || noCapSec ? null : rowShape(its, L.cols, part.chunk.rows, pcH, L.fillRefH);
             // a split part's uniform rows take what the part holds, never the section's tallest cell
@@ -1238,6 +1280,8 @@ function composeSheet(role, input, norm0, sheetItems0, { tabId, seed, form }) {
             if (lone && !noCapSec && !capFill && !its.some((it) => it.anchor) && !L.blocks && !(L.cols === 2 && L.pairs) && (rowsN === 1 || (!gap.gap && its.every(isStoryWork)))) {
                 const drawn = spread ? spread.heightMm : gap.gap ? gap.heightMm : shape ? shape.heightMm : fillByFlex ? avail : rowsN * L.cellH;
                 oneRow = capRowsToInk(its, L.cols, rowsN, drawn, rowsN === 1 ? '' : spread ? spread.rowsTpl : shape ? shape.rowsTpl : '');
+                // (ROW-STRETCH CAP stage 2: a one-row grid the row cap already holds under its page is the same ruled one-row grid)
+                if (!oneRow && rowsN === 1 && drawn > 0 && drawn < avail - 1) oneRow = { heightMm: Math.round(drawn * 100) / 100, rowsTpl: '' };
             }
             if (oneRow) sections.push({
                 kind: 'grid', cols: L.cols, rows: rowsN, labels: labelStyle, start, cls: `fixed mq-spread ${rowsN === 1 ? 'mq-onerow' : 'mq-inkrows'}`, height: `${oneRow.heightMm}mm`, rowsTpl: oneRow.rowsTpl,
@@ -1253,7 +1297,8 @@ function composeSheet(role, input, norm0, sheetItems0, { tabId, seed, form }) {
                 start,
                 // (mq-spread: the lane marks a practice grid whose rows share the page; CL-4b still starts each cell at its top,
                 // the lane's "centre every cell" CSS was not taken in the 2026-10-30 port)
-                cls: spread ? 'fixed mq-spread' : fillByFlex && !shape ? 'mq-spread' : 'fixed mq-spread',
+                // (mq-pagecap: a page whose shape is its count - PT-GDP's 1.42 x row room; ws-print-lint ROW-STRETCH reads it)
+                cls: (spread ? 'fixed mq-spread' : fillByFlex && !shape ? 'mq-spread' : 'fixed mq-spread') + (Number(sec.pageCap) > 0 ? ' mq-pagecap' : ''),
                 height: spread ? `${spread.heightMm}mm` : gap.gap ? `${gap.heightMm}mm` : shape ? `${shape.heightMm}mm` : fillByFlex ? '' : `${Math.round(part.chunk.rows * L.cellH * 1000) / 1000}mm`,
                 // SIDE BY SIDE in one column: each pair's twin row and problem row as tall as each
                 // needs (anchors.js sideFit), so a tall twin never runs out of its row.
@@ -1379,7 +1424,7 @@ function composeSheet(role, input, norm0, sheetItems0, { tabId, seed, form }) {
         return Object.assign({}, L0, { rows, perPage: per, pages: parts.length, note });
     }).map((L, si) => ({
         cols: L.cols, rows: L.rows, perPage: L.perPage, pages: L.pages, cellW: L.cellW, cellH: L.cellH,
-        requested: L.requested, clamped: L.clamped,
+        requested: L.requested, clamped: L.clamped, overflow: !!L.overflow,
         // The dialog's line tells the truth about a split-off group (splitWide).
         note: norm.sections[si].fineSplit ? [`${sheetItems[si].length} column problems in ${L.cols} columns.`, L.note].filter(Boolean).join(' ')
             : norm.sections[si].splitOf !== undefined
