@@ -317,8 +317,10 @@ export function equationColumns(sampleWMm, availableWMm = 186, maxCols = 4) {
 // the ONE graded answer ('both': one per chain, 'answer' and 'answer2'). TY-25: 1 em tracks for × and =; SL-3: the product
 // after '=' is a line, a number inside an expression is a box.
 
-/** The gap between a 'missing' chain's two lines (em): generous, so the card's 10 at M and 8 at L (Q8) fill their page. */
-const MISSING_GAP_EM = 1.6, MISSING_FOOT_EM = 0.2;
+/** The white of a 'missing' cell (em): between its two lines, and under them. Generous, so the card's 10 at M and 8 at L (Q8) fill
+ *  their page; no single band passes 28 % of the cell (ws-empty-band EB-BAND). A panel that already fills its frame stays close. */
+const MISSING_WHITE = { M: { gap: 1.28, foot: 0.3 }, L: { gap: 1.24, foot: 0.52 }, guided: { gap: 1.13, foot: 0.04 }, close: { gap: 1.14, foot: 0.2 } };
+const missingWhite = (ctx) => (ctx.wrong ? MISSING_WHITE.close : ctx.guided ? MISSING_WHITE.guided : MISSING_WHITE[ctx.size] || MISSING_WHITE.M);
 const chainProduct = (p) => p.f.reduce((x, y) => x * y, 1);
 /** The pair the chain multiplies first and the factor left: from the group, or the turned pair (a and c). */
 function chainPair(p, group = p.group) {
@@ -407,7 +409,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
     // chains (L), fill the page a sheet's later pages open - no title there, 22-25 % stood white (ws-sibling-compare PAGEFILL).
     // Where a panel or a step already fills its frame (a worked wrong answer, a step mark) the lines keep the close gap.
     const roomy = !marks && !ctx.wrong && !p.half;
-    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.23) : roomy ? 0.57 : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
+    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.23) : roomy ? 0.5 : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
     const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${gapEm}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
         ? [...(bracket ? [op('(')] : []), n(a), X, n(b), ...(bracket ? [op(')')] : []), X, n(c)]
@@ -425,7 +427,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
         const k = chainKnown(p);
         const line = (bits) => `<span class="ws-mt-expr" style="display:inline-flex;align-items:flex-end;white-space:nowrap">${bits.join('')}</span>`;
         const eq = '<span class="o">=</span>';
-        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="flex-direction:column;align-items:center;gap:${MISSING_GAP_EM}em;padding-bottom:${MISSING_FOOT_EM}em">`
+        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="flex-direction:column;align-items:center;gap:${missingWhite(ctx).gap}em;padding:0 0 ${missingWhite(ctx).foot}em 2mm">`
             + `${line([...bits, eq, n(chainProduct(p))])}${line([n(k[0]), X, n(k[1]), eq, S.inner])}</div>`;
     }
     if (p.form === 'both') {
@@ -470,7 +472,7 @@ function chainFootprint(p, ctx) {
     if (p.form === 'missing') {
         // (the sentence: 2 factors and the product, 3 operator slots, 2 brackets, the box; two box-high lines and their gap)
         const w = em * (0.58 * (2 + String(chainProduct(p)).length) + 3 + 0.8) + blankWidth(1, ctx.size) + 12;
-        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (MISSING_GAP_EM + MISSING_FOOT_EM) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
+        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (missingWhite(ctx).gap + missingWhite(ctx).foot) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
     }
     const lines = p.form === 'both' ? 6 : (p.form === 'choose' || p.bracket === false) ? 3 : 4;
     // the widest line: '(a × b) × c' (3 digits, two × tracks, two brackets), or '= [ ] × [ ]' (two boxes)

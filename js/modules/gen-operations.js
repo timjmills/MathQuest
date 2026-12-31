@@ -2980,8 +2980,7 @@ function _genMultiplyThree(q, helpers) {
         q.answerType = 'number';
         q.screenInstr = 'Type the missing factor.';
         q.printText = 'Write the missing factor.';
-        const rest = f.filter((_, i) => i !== at).reduce((x, y) => x * y, 1);
-        q.hint = `Multiply the two numbers you know: ${rest}. What times ${rest} makes ${P}?`;
+        q.hint = `Multiply the two numbers you know: ${f.filter((_, i) => i !== at).join(' × ')}. What times that makes ${P}?`;
         q.options = buildNumericOptions(f[at]);
     } else if (form === 'both') {
         q.text = `${fx}: multiply both ways.`;
@@ -2989,7 +2988,7 @@ function _genMultiplyThree(q, helpers) {
         q.answerType = 'text';
         q.screenInstr = 'Multiply both ways. Type each product.';
         q.printText = 'Multiply both ways. Write each product.';
-        q.hint = `(${f[0]} × ${f[1]}) × ${f[2]} = ${f[0] * f[1]} × ${f[2]}, and ${f[0]} × (${f[1]} × ${f[2]}) = ${f[0]} × ${f[1] * f[2]}.`;
+        q.hint = `Multiply the pair in brackets first: ${f[0]} × ${f[1]}, then × ${f[2]}. Next ${f[1]} × ${f[2]}, then × ${f[0]}. The products match.`;
     } else {
         const pr = turn ? [f[0], f[2], f[1]] : group === 'R' ? [f[1], f[2], f[0]] : [f[0], f[1], f[2]];
         q.text = `${fx} = ?`;
@@ -2997,7 +2996,10 @@ function _genMultiplyThree(q, helpers) {
         q.answerType = 'number';
         q.screenInstr = bracket ? 'Multiply the pair in brackets first. Type the product.' : 'Pick an easy pair. Multiply it first. Type the product.';
         q.printText = bracket ? 'Multiply the pair in brackets first.' : 'Pick an easy pair. Multiply it first.';
-        q.hint = `${pr[0]} × ${pr[1]} = ${pr[0] * pr[1]}. Then ${pr[0] * pr[1]} × ${pr[2]} = ${P}.`;
+        // (help on screen names the moves and never states a product: the pair's product and the answer are the pupil's to write -
+        // ws-hint-no-blank HINT-LEAK, SAYLESS)
+        q.hint = `Multiply the easy pair first: ${pr[0]} × ${pr[1]}. Then multiply by ${pr[2]}.`;
+        q.sayText = `${pr[0]} times ${pr[1]}, then times ${pr[2]}, is ___.`;
         q.options = buildNumericOptions(P);
     }
     q.mtBand = band;
