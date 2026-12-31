@@ -131,7 +131,11 @@
     "mtForm": "4X",
     "mtPair": "4Y",
     "mtBracket": "4Z",
-    "mtBand": "5X"
+    "mtBand": "5X",
+    "mnTask": "6F",
+    "mnDenoms": "6G",
+    "mnWholes": "6H",
+    "mnForm": "6J"
   },
   "blocks": {
     "0": {
@@ -820,7 +824,22 @@
       "any": "A"
     },
     "mtBracket": {},
-    "mtBand": {}
+    "mtBand": {},
+    "mnTask": {
+      "partition": "P",
+      "ones": "O",
+      "compose": "C",
+      "name": "N"
+    },
+    "mnDenoms": {
+      "halves-quarters": "H",
+      "to-8": "E"
+    },
+    "mnWholes": {},
+    "mnForm": {
+      "diagram": "D",
+      "eq": "E"
+    }
   },
   "scalarOnly": {
     "range": "decimal",
@@ -872,7 +891,8 @@
     "patShow": "bool",
     "msChoose": "bool",
     "mtBracket": "bool",
-    "mtBand": "decimal"
+    "mtBand": "decimal",
+    "mnWholes": "decimal"
   },
   "subranges": {
     "3B-3M": "build lane k2 (BUILD_LIST.md)",

@@ -391,6 +391,9 @@ export const FROZEN_SKILL_CODES = {
     // ---- 2026-11-20 lane lf-algebra multiply-three card: the skill and its two presets. ZQ, ZR, ZS, the next free codes after ZP
     // (re-taken at the 2026-12-31 merge, process rule 14). APPEND ONLY. ----
     "multiplication:multiply_three_numbers": "ZQ", "multiplication:mult_three_two_ways": "ZR", "multiplication:mult_three_missing_factor": "ZS",
+    // ---- 2026-11-20 lane lf-algebra, mixed-partition card: the skill and its two presets (mnTask compose / name). ZT, ZU, ZV, the
+    // next free codes after ZS (re-taken at the 2026-12-31 merge, process rule 14). APPEND ONLY. ----
+    "fractions:mixed_numbers_intro": "ZT", "fractions:write_mixed_from_parts": "ZU", "fractions:name_mixed_from_model": "ZV",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

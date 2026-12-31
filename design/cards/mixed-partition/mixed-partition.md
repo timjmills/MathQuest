@@ -1,6 +1,6 @@
 <!-- spec-card
-{"card":"mixed-partition","kind":"template","template":"frac-model","families":["fractions"],"match":{"templates":["frac-model"]},"config":"design/cards/mixed-partition/card.json","indexSha":"5eb60f823a61d7bfbe0dd3dace6970f20a184b09","bodySha":"d3b790ef36c2bec2","format":2,"configSha":"ac0007d55cd6"}
-{"cited":"AX-4 H1 H2 H4 H5 H7 H8 H10 H11 H12 H13 INK-5 L1 L6 L10 OC1 OC4 OC14 PT-RSN-1 RP-90 RP-91 SC-3 SP-2 SP-3 TY-7","rules":"AK-1 a0cc12 2 d4709f H13 36f579 RP-60 89c323 92 114d99 93 1c0c0e TY-7 e3e1e1 VQ-1 dea36a 2 f15b47 3 db17cc 4 b89965 9 0b5532 10 2ed85c RP-90 45cbc9 91 6e8da5 71 55103e 72 b10450 LS-3 62bf3d INK-1 0e2b59 3 b9f1f1 10 7755c0 SL-2 f404d5 3 f5cbcc 4 911174 7 1c59c4 11 fc569a CL-4 1a96ce 5 75480a 6 102a92 P-1 5a3076 7 aa3040 10 256ad3 SCC-01 8aa70b SCC-T15 fc9373 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H6 e90105 8 44c23b 14 395d48 15 cfa87a 16 ad15de 17 eabdac L1 4f7d0c 2 885b43 3 901e56 6 6e19d8 10 d2ca35 C1 a670d9 2 a51365 3 075ae0 4 e59efd AX-4 2eb6c1 H4 464c24 H5@RUBRIC b3892d H7 3d3d38 10 fbd802 11 bef034 12 2de4f7 INK-5 631a6d OC1 01f283 4 00a5e1 14 719519 PT-RSN-1 a3e2c1 SC-3 8e1ff4 SP-2 1f2df0 3 7b7bfb INK-20 fd5154 21 94038b 22 8838dd RP-1 d529bd 2 86e460 5 598d89","entries":"D%3AmnTask%3Dpartition 972948 D%3AmnTask%3Dones 972948 D%3AmnTask%3Dcompose 972948 D%3AmnDenoms%3Dhalves-quarters 972948 D%3AmnDenoms%3Dto-8 972948 D%3AmnWholes%3D1 972948 D%3AmnWholes%3D2 972948 D%3AmnWholes%3D3 972948 D%3AmnWholes%3D5 972948 D%3Amodel%3Dbar 972948 D%3Amodel%3Dnone 972948 D%3AmnForm%3Ddiagram 972948 D%3AmnForm%3Deq 972948 D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Aopener 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Alesson 972948 D%3Arole%3Aword-problems 11baa8 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card 972948 D%3Ahost%3Aonline-worksheet 972948 D%3Ahost%3Aquiz 972948 D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
+{"card":"mixed-partition","kind":"template","template":"frac-model","families":["fractions"],"match":{"templates":["frac-model"]},"config":"design/cards/mixed-partition/card.json","indexSha":"5eb60f823a61d7bfbe0dd3dace6970f20a184b09","bodySha":"eb3ae0a870a9e578","format":2,"configSha":"55108a49fb4b"}
+{"cited":"AX-4 H1 H2 H4 H5 H7 H8 H10 H11 H12 H13 INK-5 L1 L6 L10 OC1 OC4 OC14 PT-RSN-1 RP-90 RP-91 SC-3 SP-2 SP-3 TY-7","rules":"AK-1 a0cc12 2 d4709f H13 36f579 RP-60 89c323 92 114d99 93 1c0c0e TY-7 e3e1e1 VQ-1 dea36a 2 f15b47 3 db17cc 4 b89965 9 0b5532 10 2ed85c RP-90 45cbc9 91 6e8da5 71 55103e 72 b10450 LS-3 62bf3d INK-1 0e2b59 3 b9f1f1 10 7755c0 SL-2 f404d5 3 f5cbcc 4 911174 7 1c59c4 11 fc569a CL-4 1a96ce 5 75480a 6 102a92 P-1 5a3076 7 aa3040 10 256ad3 SCC-01 8aa70b SCC-T15 fc9373 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H6 e90105 8 44c23b 14 395d48 15 cfa87a 16 ad15de 17 eabdac L1 4f7d0c 2 885b43 3 901e56 6 6e19d8 10 d2ca35 C1 a670d9 2 a51365 3 075ae0 4 e59efd AX-4 2eb6c1 H4 464c24 H5@RUBRIC b3892d H7 3d3d38 10 fbd802 11 bef034 12 2de4f7 INK-5 631a6d OC1 01f283 4 00a5e1 14 719519 PT-RSN-1 a3e2c1 SC-3 8e1ff4 SP-2 1f2df0 3 7b7bfb DN-10 91ac9d INK-20 fd5154 21 94038b 22 8838dd RP-1 d529bd 2 86e460 5 598d89","entries":"D%3AmnTask%3Dpartition bcefeb D%3AmnTask%3Dones bcefeb D%3AmnTask%3Dcompose bcefeb D%3AmnTask%3Dname bcefeb D%3AmnDenoms%3Dhalves-quarters 972948 D%3AmnDenoms%3Dto-8 972948 D%3AmnWholes%3D1 972948 D%3AmnWholes%3D2 972948 D%3AmnWholes%3D3 972948 D%3AmnWholes%3D5 972948 D%3Amodel%3Dbar 972948 D%3Amodel%3Dnone 972948 D%3AmnForm%3Ddiagram 972948 D%3AmnForm%3Deq 972948 D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Aopener 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Alesson 972948 D%3Arole%3Aword-problems 11baa8 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card 972948 D%3Ahost%3Aonline-worksheet 972948 D%3Ahost%3Aquiz 972948 D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
 -->
 <!-- rulings
 {"v": 1, "card": "mixed-partition",
@@ -14,6 +14,7 @@
  {"id":"T-5.2","source":"§5.2","text":"No owner sign-off of skill cards in the lessons-first program: lanes decide from the st..."},
  {"id":"T-5.3","source":"§5.3","text":"Two print sizes, M and L; S dropped. Screens: print, computer 1280-1366 px and tablet 8..."},
  {"id":"T-5.4","source":"§5.4","text":"WRM Year 4 = school grade 3: this skill is built for grade 3 in lane lf-algebra (lead-c..."},
+ {"id":"T-5.5","source":"§5.5","text":"Owner: 'It would've good to have an option to have the top number empty as well.' Lead ..."},
  {"id":"T-9.1","source":"§9.1","text":"Accept every role, host and option decision marked PROPOSED in section 7a, and the new ..."},
  {"id":"T-9.2","source":"§9.2","text":"Grade and primary standard: CCSS puts the mixed-number decomposition in 4.NF.B.3b (grad..."},
  {"id":"T-9.3","source":"§9.3","text":"frac_beyond_1 also covers Y4.B7.S2 (count beyond 1), S5 (compare and order) and S12 (a ..."},
@@ -42,11 +43,11 @@ ONE new skill, fractions:mixed_numbers_intro 'Partition a Mixed Number' (WRM Y4.
 
 - **fractions** (1): `mixed_numbers_intro`
 
-**CCSS** (SKILL_STANDARDS of those skills): (none)
+**CCSS** (SKILL_STANDARDS of those skills): 3.NF.A.1, 4.NF.B.3b
 
-**Essential Elements:** (none)
+**Essential Elements:** M.EE.3.NF.1, M.EE.4.NF.3
 
-**WRM small steps** (SKILL_WRM): (none)
+**WRM small steps** (SKILL_WRM): Y4.B7 S3
 
 ## 2. Problem types and progression
 
@@ -63,7 +64,7 @@ ONE new skill, fractions:mixed_numbers_intro 'Partition a Mixed Number' (WRM Y4.
 **Progression** (one new thing per step, P-1)
 
 1. 1 halves and quarters, 1 whole (1 1/2, 1 3/4): bar model beside the part-whole -> 2 two wholes (2 1/4) -> 3 thirds, fifths, sixths, eighths (denominators 3-8) -> 4 three wholes (3 2/5; 4 bars stacked) - one change a step: the denominator set OR the number of wholes, never both (P-1).
-2. 5 model faded: the part-whole alone, two across (the scaffold change alone, on step-3 numbers) -> 6 wholes to 5 without a model (a model of 6 bars does not fit a cell) -> 7 task 'ones' (1 + 1 + 3/4) with the model back on for its first page (a new task brings its scaffold back, P-7) -> 8 task 'compose' (the reverse) -> 9 the equation form (the exit-slip form) -> stretch: flexible partitions (2 3/4 = 1 + 1 3/4 = 2 1/4 + 2/4; Q8: stretch / reason-it only, not a practice task).
+2. 5 model faded: the part-whole alone, two across (the scaffold change alone, on step-3 numbers) -> 6 wholes to 5 without a model (a model of 6 bars does not fit a cell) -> 7 task 'ones' (1 + 1 + 3/4) with the model back on for its first page (a new task brings its scaffold back, P-7) -> 8 task 'compose' (the reverse: top box empty, bars kept) -> 8b task 'name' (every box empty, read the bars; bars kept, A18) -> 9 the equation form (the exit-slip form) -> stretch: flexible partitions (2 3/4 = 1 + 1 3/4 = 2 1/4 + 2/4; Q8: stretch / reason-it only, not a practice task).
 3. Structural (stay on every item of every step): the part-whole diagram, its joins, the part boxes and their printed labels 'wholes' / 'fraction' (RP-71: the pupil fills numbers, not words), the fraction bar inside the fraction box. Hint (fades, in this order): the shaded bar model (Guided keeps it on its Model only after step 4), then nothing else - the labels never fade (an ELL pupil keeps the words).
 
 **Build-list entries on this template** (standards, ladder and full spec of each in `design/BUILD_LIST.md`)
@@ -75,7 +76,7 @@ ONE new skill, fractions:mixed_numbers_intro 'Partition a Mixed Number' (WRM Y4.
 - `div_frac_frac` (new) Divide Fractions by Fractions — host `fraction_operations:div_frac_frac`
 - `frac_add_multi` (option) Add and Subtract More Fractions — host `fraction_operations:add_fractions_like`
 - `frac_amount_wp` (new) Fraction of an Amount Problems — host `fractions:fraction_of_amount_problems`
-- `frac_beyond_1` (new) Fractions Beyond 1 — host `fractions:mixed_numbers_intro`
+- `frac_beyond_1` (option) Fractions Beyond 1 — host `fractions:mixed_numbers_intro`
 - `frac_compare_gt1` (option) Compare and Order Fractions Greater Than 1 — host `fractions:compare`
 - `frac_find_whole` (option) Fraction of an Amount: Find the Whole — host `fractions:fraction_of_set_hard_nv`
 - `frac_nl_equiv` (option) Equivalent Fractions on a Number Line — host `fractions:equiv_frac_visual`
@@ -108,7 +109,7 @@ Template `frac-model` — `js/modules/sheet/cells/frac-model.js`; also A NEW DRA
 - Layout: model cells are full-width rows (bars left after the tab keep-out, the part-whole centred in the rest, CL-6 the response always in the part boxes); model-off cells two across. Capacity (PROPOSED Q9, measured at build by ws-empty-band / ws-options-verify --render; content never shrinks): model on, wholes <= 2: M 3 / L 2 a page; wholes 3 (4 bars): M 2 / L 2; model off: M 6 (2 x 3) / L 4 (2 x 2); ones form +1 part box: the same rows; equation form: M 8 (2 x 4) / L 6 (2 x 3). WDS 12.1 wide-visual rows 4 / 3 is the ceiling; the model is taller than a number line, so it holds fewer. EB-SIDE risk: the model row leaves ~30 mm white right of the diagram at M (mock-M.png) - the diagram is centred in the space after the bars to keep each side under 30 % (Q10).
 - Key (AK-1, AK-2): the same cell with the answers in the pupil's own boxes at the digit / fraction size in key ink; the bars are already shaded (they show the printed number, not the answer).
 - Screen twin: the same drawing at --mq-k2 px; part boxes are 48 px touch targets (tablets, plan item 7); the fraction box is two inputs (numerator over denominator) on its bar; at 820-1024 px the model row stacks the bars above the diagram if the card is narrower than bars + diagram. No production becomes a choice on screen (SL-7, SCC-T15).
-- Instruction strings (contract.js library, NEW, <= 8 words, PROPOSED Q11): 'mixed-partition' 'Split the mixed number into wholes and a fraction.' (as on the mock); 'mixed-ones' 'Split it into ones and a fraction.'; 'mixed-compose' 'Write the mixed number.'; 'mixed-eq' 'Write the wholes and the fraction.'. iCan: 'I can split a mixed number into wholes and a fraction.'
+- Instruction strings (contract.js library, NEW, <= 8 words, PROPOSED Q11): 'mixed-partition' 'Split the mixed number into wholes and a fraction.' (as on the mock); 'mixed-ones' 'Split it into ones and a fraction.'; 'mixed-compose' 'Write the mixed number.'; 'mixed-name' 'Write the mixed number. Then split it into wholes and a fraction.' (A18; INSTR-SLOTS names all three boxes); 'mixed-eq' 'Write the wholes and the fraction.'. iCan: 'I can split a mixed number into wholes and a fraction.'
 - Say frame (the model's Say: band, oral, never a slot): '2 3/4 is 2 wholes and 3/4.' / '2 and 3/4 make 2 3/4.' (compose) / '2 3/4 is 1 + 1 + 3/4.' (ones). Lesson routine (PROPOSED, prereqs.js lesson data): 1 Read the mixed number. 2 Count the whole bars. Write the wholes. 3 Look at the last bar. Write the fraction. 4 Say it. Chant: 'Wholes first. Then the part.'
 - Misconception-driven items for error analysis, True or False? and Reason It come from the provider's wrongAnswer list (section 6): each wrong partition is a real error, never the right answer (ws-providers-unit WRONG-DIFFERS per box, L27).
 - Files the build touches: js/modules/gen-fractions.js (the mixed_numbers_intro branch); js/modules/sheet/cells/frac-model.js (task 'partition') and css/sheet-kit.css (ADDITIVE rules only, CLAUDE.md); the fractions provider under js/modules/sheet/providers/ (strings, workedSteps, wrongAnswer, footprint, misconceptions); js/modules/sheet/contract.js (the four instruction strings); js/modules/screen-cell.js only if the twin needs a branch; js/modules/data.js (APPEND { v: 'mixed_numbers_intro', l: 'Partition a Mixed Number' } to the END of SKILLS.fractions, grade 3 in the grade map, SKILL_PRINT_SIZE 'wide'); js/modules/skill-options.js (mnTask, mnWholes, mnDenoms, model, mnForm); js/modules/skill-presets.js + data.js (the compose preset, Q7); js/modules/standards.js (SKILL_STANDARDS 'fractions:mixed_numbers_intro': {ccss: ['4.NF.B.3b', '3.NF.A.1'], ee: ['M.EE.4.NF.3', 'M.EE.3.NF.1']}); js/modules/wrm.js (SKILL_WRM ['Y4.B7.S3'], the preset ['Y4.B7.S2' partial]; frac_beyond_1 in WRM_PROPOSALS narrowed to its S2 / S5 / S12 parts, not deleted, Q3); data/curriculum/links/Y4.json (Y4.B7.S3 direct; pre of Y4.B7.S4 / S5 / S6 / S7 and of fraction_operations add_mixed_like's step; its own pre: composing:fraction_number_line, composing:compose_whole, fractions:shade_fraction, placevalue:expand; related: decompose_fractions, mixed_improper_visual, add_mixed_like, mixed_nl_drag); js/modules/search-terms.js (CONCEPT_RULES 'mixed number' hit + SKILL_TERMS: 'partition a mixed number', 'split a mixed number', 'wholes and a fraction', 'mixed number part whole', 'decompose mixed number', 'fractions beyond 1'); js/modules/build-list.js / build-specs.js (frac_beyond_1 kept for its other steps, its S3 'wholes and a fraction' problem type removed); js/modules/standards-audit.js (the 4.NF.B.3b verdict's mixed-number clause to full when built); design/wrm-visuals/year-4.md (R50 S3 -> MATCH for the stacked-bar form) and visual-catalogue.js V164 (drop frac_beyond_1 only when every R50 step it lists is MATCH). Share codes: the new skill id is APPENDED to SKILLS.fractions and its option keys appended to skill-option-keys.js; never inserted, never spliced (four share-code systems index by position; ws-code-snapshot must show only a rising count).
@@ -132,7 +133,7 @@ From the rule-id index (`design/cards/rule-index.json`, sha `5eb60f823a61`). An 
 - **RP-93** (WDS) Shade-it and partition-it items: parts are empty; each part is at least 6 mm at mid-radius or across. Denominator caps: circle 8 / 10 / 12 at S / M / L; bar 8 in 3 columns, 12 in 2 columns. Partition items show guide dots on the circumference (dotted semantics), never the partition lines. <!-- nos: S token value (compact layout / decode alias), not an offered size -->
 - **TY-7** (WDS) Fractions are always stacked over a bar, including inside story text. A slash fraction is a defect.
 
-### 4b. Also applies — ids only (66 rules)
+### 4b. Also applies — ids only (67 rules)
 
 Each id's full text is in `design/cards/rule-index.json` (look it up by id) and in the standard it names; open it when the rule is in play. Grouped by the heading that defines them:
 
@@ -146,6 +147,7 @@ Each id's full text is in `design/cards/rule-index.json` (look it up by id) and 
 - WDS · 11.1 Rules for every drawing — `RP-1` `RP-2` `RP-5`
 - WDS · 11.9 Schema diagrams — `RP-71` `RP-72`
 - WDS · 11.11 Fractions and decimals — `RP-90` `RP-91`
+- WDS · 12.2 The column x size rule — `DN-10`
 - WDS · 15.1 What must match — `SP-2` `SP-3`
 - WDS · 16. Accessibility — `AX-4`
 - WDS · 18. Visual quality bar — `VQ-1` `VQ-2` `VQ-3` `VQ-4` `VQ-9` `VQ-10`
@@ -165,6 +167,7 @@ Each id's full text is in `design/cards/rule-index.json` (look it up by id) and 
 - **2026-11-07** — No owner sign-off of skill cards in the lessons-first program: lanes decide from the standards, the lead signs on the recommended answers under the owner's delegation. (`lead brief 2026-11-07; design/STATUS.md`)
 - **2026-11-13** — Two print sizes, M and L; S dropped. Screens: print, computer 1280-1366 px and tablet 820-1024 px; no 390 px. (`CLAUDE.md fastest-implementation plan items 7 and 9`)
 - **2026-11-20** — WRM Year 4 = school grade 3: this skill is built for grade 3 in lane lf-algebra (lead-confirmed in the brief). (`lead brief 2026-11-20 (lf-algebra spec cards)`)
+- **2026-11-20** — Owner: 'It would've good to have an option to have the top number empty as well.' Lead ruling A18: mnTask gains 'name' (every box empty, pupil reads the bars and writes the mixed number, the wholes and the fraction); 'compose' is the top-box-empty form; both keep the bar model; 'name' is also the preset skill fractions:name_mixed_from_model; the key fills every pupil box. (`owner message 2026-11-20 via lead`)
 
 ## 6. Misconceptions
 
@@ -178,8 +181,8 @@ For answer keys, `wrongAnswer`, error analysis, True or False? and Reason It (P-
 
 ## 7. Options and presets
 
-- Options (skill-options.js, keys APPENDED to skill-option-keys.js at build, PROPOSED): mnDenoms (O2 number size: 'halves-quarters' | 'to-8' (2, 3, 4, 5, 6, 8), default halves-quarters); mnWholes (O2: 1 | 2 | 3 | 5, the most wholes; 5 only with model none); model (O3 fading support + O6 appearance: 'bar' default | 'none'; a circle model is NOT offered, Q6); mnTask (complexity / task kind: 'partition' default | 'ones' | 'compose'); mnForm (response form: 'diagram' default | 'eq').
-- The 2026-10-17 check, option by option (Q7): mnTask 'compose' is a distinct task kind (write the mixed number from its parts: WRM Y4.B7.S2 'name the mixed number') -> ALSO a findable preset skill 'Write a Mixed Number from Wholes and a Fraction' {mnTask: compose}; mnTask 'ones' (1 + 1 + 3/4) is the same WRM lesson S3 and the same part-whole, one more part -> a plain option, NOT a preset (recommended; the alternative is a preset tagged 4.NF.B.3b); mnForm 'eq' is a response form (fade) -> plain; model 'none' is a scaffold fade -> plain; mnDenoms / mnWholes are number-size controls -> plain.
+- Options (skill-options.js, keys APPENDED to skill-option-keys.js at build, PROPOSED): mnDenoms (O2 number size: 'halves-quarters' | 'to-8' (2, 3, 4, 5, 6, 8), default halves-quarters); mnWholes (O2: 1 | 2 | 3 | 5, the most wholes; 5 only with model none); model (O3 fading support + O6 appearance: 'bar' default | 'none'; a circle model is NOT offered, Q6); mnTask (complexity / task kind: 'partition' default | 'ones' | 'compose' | 'name'; A18 owner 2026-11-20: 'compose' = the top box empty, the parts given - write the mixed number; 'name' = EVERY box empty - read the bars, write the mixed number AND its wholes and fraction. compose and name always keep the bar model (it is the only source of the number); the model fades only on partition / ones); mnForm (response form: 'diagram' default | 'eq').
+- The 2026-10-17 check, option by option (Q7): mnTask 'compose' is a distinct task kind (write the mixed number from its parts: WRM Y4.B7.S2 'name the mixed number') -> ALSO a findable preset skill 'Write a Mixed Number from Wholes and a Fraction' {mnTask: compose}; mnTask 'name' (A18, owner 2026-11-20: name the mixed number from a picture, then split it) is a distinct task -> ALSO a preset skill fractions:name_mixed_from_model 'Name a Mixed Number from a Model' {mnTask: name} (grade 3, 4.NF.B.3b + 3.NF.A.1, WRM Y4.B7.S2 partial + Y4.B7.S3; its own search terms 'name the mixed number from the picture', 'mixed number from bars', 'what mixed number is shaded'; share code APPENDED); mnTask 'ones' (1 + 1 + 3/4) is the same WRM lesson S3 and the same part-whole, one more part -> a plain option, NOT a preset (recommended; the alternative is a preset tagged 4.NF.B.3b); mnForm 'eq' is a response form (fade) -> plain; model 'none' is a scaffold fade -> plain; mnDenoms / mnWholes are number-size controls -> plain.
 - addsDrawingValues (PROPOSED): model=bar adds a drawing (a page holds fewer cells), mnTask=ones adds a part box.
 - Search terms (search-terms.js, same change; ws-search-terms gate): host - 'partition a mixed number', 'split a mixed number', 'wholes and a fraction', 'mixed number part whole', 'decompose a mixed number', 'fractions greater than 1', 'fractions beyond 1'; preset - 'write the mixed number', 'name a mixed number', 'wholes and parts make a mixed number'. CONCEPT_RULES: 'mixed number' -> both.
 
@@ -191,7 +194,7 @@ What the critic grades and the panel may show. Each live line in §7b needs one 
 
 **Option values (offeredOptionsFor)**
 
-- `mnTask=partition | ones | compose` — **offered** (PROPOSED) — the task kind; compose is ALSO the preset skill (Q7) (this card section 7 (new option, PROPOSED))
+- `mnTask=partition | ones | compose | name` — **offered** — the task kind; compose (top box empty) and name (every box empty, A18 owner 2026-11-20) are ALSO preset skills (Q7, A18); both keep the bar model (this card section 7 (new option, PROPOSED))
 - `mnDenoms=halves-quarters | to-8` — **offered** (PROPOSED) — the number-size ladder (denominators) (this card section 7 (new option, PROPOSED))
 - `mnWholes=1 | 2 | 3 | 5` — **offered** (PROPOSED) — the most wholes; 5 only with model none (appliesTo) (this card section 7 (new option, PROPOSED))
 - `model=bar | none` — **offered** (PROPOSED) — the fading support and appearance; circle not offered (Q6) (this card section 7 (new option, PROPOSED))
@@ -259,15 +262,29 @@ Each runs as `node tests/scripts/<script> …`.
 10. **The model row leaves white right of the diagram at M (EB-SIDE risk). Fix?** Recommended: Centre the diagram in the width after the bars (as on the mock) and measure EB-SIDE; if a side still passes 30 %, widen the part-whole spacing (gap 22 -> 30 mm) rather than shrink anything.
 11. **The four new instruction strings and the iCan as worded in section 3?** Recommended: Yes.
 
-Signed: owner, 2026-11-20
+Signed: owner, 2026-11-21
 
 <!-- informational: not signed. Not hashed, not compared, never read by any check. -->
 ## 7b. What the repo offers today (informational, not signed)
 
 Listed from the repo at generation. The decisions are signed in §7a; `--check-signed` re-derives this listing from the repo and FAILS on any line without a decision (`[UNDECIDED]`). Not part of the signed card.
 
-**Option values (offeredOptionsFor)** (3 lines; 0 undecided)
+**Option values (offeredOptionsFor)** (17 lines; 0 undecided)
 
+- `mnTask=partition` Task [difficulty], default (all 1) [offered]
+- `mnTask=ones` Task [difficulty] (all 1) [offered]
+- `mnTask=compose` Task [difficulty] (all 1) [offered]
+- `mnTask=name` Task [difficulty] (all 1) [offered]
+- `mnDenoms=halves-quarters` Denominators [difficulty], default (all 1) [offered, PROPOSED]
+- `mnDenoms=to-8` Denominators [difficulty] (all 1) [offered, PROPOSED]
+- `mnWholes=1` Most wholes [difficulty] (all 1) [offered, PROPOSED]
+- `mnWholes=2` Most wholes [difficulty] (all 1) [offered, PROPOSED]
+- `mnWholes=3` Most wholes [difficulty], default (all 1) [offered, PROPOSED]
+- `mnWholes=5` Most wholes [difficulty] (all 1) [offered, PROPOSED]
+- `model=bar` Bar model [support], default (all 1) [offered, PROPOSED]
+- `model=none` Bar model [support] (all 1) [offered, PROPOSED]
+- `mnForm=diagram` Write the answer in [difficulty], default (all 1) [offered, PROPOSED]
+- `mnForm=eq` Write the answer in [difficulty] (all 1) [offered, PROPOSED]
 - `calculator=true` Calculator [play] (all 1) [out of scope, PROPOSED]
 - `calculator=false` Calculator [play], default (all 1) [out of scope, PROPOSED]
 - `skipAfter=*` Skip button (0 = off) [play] (all 1) [out of scope, PROPOSED]
@@ -277,9 +294,9 @@ Listed from the repo at generation. The decisions are signed in §7a; `--check-s
 - `role:independent` — the skill's own items (all 1) [offered, PROPOSED]
 - `role:more-practice` — the skill's own items (all 1) [offered, PROPOSED]
 - `role:opener` (also lesson-opener) — provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
-- `role:scripted-model` (also model) — provider workedSteps: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
-- `role:guided` — provider workedSteps: real 0/1 (default on mixed_numbers_intro); provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
-- `role:error-analysis` (also check-it) — provider wrongAnswer: real 0/1 (default on mixed_numbers_intro); provider misconceptions: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
+- `role:scripted-model` (also model) — provider workedSteps: real 1/1 (all 1) [offered, PROPOSED]
+- `role:guided` — provider workedSteps: real 1/1; provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
+- `role:error-analysis` (also check-it) — provider wrongAnswer: real 1/1; provider misconceptions: real 1/1 (all 1) [offered, PROPOSED]
 - `role:review` — earlier skills: data.js order (print-sheet.js earlierSkills); provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
 - `role:test` (also test-a, test-b) — provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
 - `role:pre-skill-check` (also pre-skill) — earlier skills: data.js order (print-sheet.js earlierSkills) (all 1) [offered, PROPOSED]
@@ -287,10 +304,10 @@ Listed from the repo at generation. The decisions are signed in §7a; `--check-s
 - `role:fact-rows` — provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [out of scope, PROPOSED]
 - `role:fact-probe` — the skill's own items (all 1) [out of scope, PROPOSED]
 - `role:mixed-practice` (also mixed) — provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
-- `role:true-false` — provider wrongAnswer: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
-- `role:reason-it` (also reason) — provider workedSteps: real 0/1 (default on mixed_numbers_intro); provider wrongAnswer: real 0/1 (default on mixed_numbers_intro); provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
+- `role:true-false` — provider wrongAnswer: real 1/1 (all 1) [offered, PROPOSED]
+- `role:reason-it` (also reason) — provider workedSteps: real 1/1; provider wrongAnswer: real 1/1; provider stories: real 0/1 (default on mixed_numbers_intro) (all 1) [offered, PROPOSED]
 - `role:stretch` — the skill's own items (all 1) [offered, PROPOSED]
-- `role:lesson` — lesson data: prereqs.js 0/1 (FALLBACK, warm-up from the earlier skills in data.js order, on mixed_numbers_intro) (all 1) [offered, PROPOSED]
+- `role:lesson` — lesson data: prereqs.js 1/1 (all 1) [offered, PROPOSED]
 
 **Screen hosts** (8 lines; 0 undecided)
 
@@ -303,5 +320,13 @@ Listed from the repo at generation. The decisions are signed in §7a; `--check-s
 - `host:quiz` — driven by ws-chromebook-fit, ws-envelope, ws-screen-answer, ws-screen-slots, ws-support-ladder (all 1) [offered, PROPOSED]
 - `host:race` — driven by ws-chromebook-fit (all 1) [out of scope, PROPOSED]
 
-**Preset skills on these hosts** (`js/modules/skill-presets.js`): (none)
+**Options declared today** (`js/modules/skill-options.js`; id, label, values, skills that declare it):
+
+- `mnDenoms` Denominators: halves-quarters / to-8 (1)
+- `mnForm` Write the answer in: diagram / eq (1)
+- `mnTask` Task: partition / ones / compose / name (1)
+- `mnWholes` Most wholes: 1 / 2 / 3 / 5 (1)
+- `model` Bar model: bar / none (1)
+
+**Preset skills on these hosts** (`js/modules/skill-presets.js`): `fractions:name_mixed_from_model` → `fractions:mixed_numbers_intro` {"mnTask":"name"}; `fractions:write_mixed_from_parts` → `fractions:mixed_numbers_intro` {"mnTask":"compose"}
 <!-- /informational -->

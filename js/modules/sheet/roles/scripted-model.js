@@ -120,6 +120,8 @@ export function stepStatesFor(it, steps) {
 }
 /** The ctx a state draws with: a step-state template's state k (registry.renderCell reads `modelState`). */
 const stateCtx = (c, ss, i) => (ss ? Object.assign({}, c, { modelState: { steps: ss, k: i } }) : c);
+/** The item's kit cell payload ({} when it has none). */
+const cellPayloadOf = (it) => (it && it.q && it.q.cell && it.q.cell.payload) || {};
 
 /** A state's step text: "(n) text" (the outlined circle marker). */
 const stepTextHtml = (steps, i) => `<div class="mq-steptext"><em>${i + 1}</em><span>${esc(steps[i])}</span></div>`;
@@ -471,7 +473,13 @@ export function plan(input = {}) {
     // dealt at the measure, a count row that fits one page at its capped 50 mm took two, or merged its steps)
     // (a stepState state - stepStatesFor, lf-ops sizes r2 - is laid out at its measure less hMinAt's 2 mm only: with the tab
     // keep-out taken off too, the area model's L states ran 1.3 mm past their cells, ws-cell-checks OVERFLOW)
-    const offMm = stepStatesFor(it, steps) ? 1 : 2 + koMm(ctx.size);
+    // (a template whose measured state holds NO top label keep-out - its tab keep-out is a LEFT inset, drawn on the state too -
+    // says so with `stateKeepOutMm(payload)` = 0: taking koMm off its measure laid the row 3 / 4 mm under the state it draws, and
+    // in print the grid row grew to the state and covered the Model frame's foot (lf-algebra mixed_numbers_intro, RR-BOX / EB-CLIP))
+    const tKo = stepTemplateOf(it);
+    const koOwn = tKo && typeof tKo.stateKeepOutMm === 'function' ? tKo.stateKeepOutMm(cellPayloadOf(it), ctx) : null;
+    const koState = koOwn !== null && koOwn !== undefined && Number.isFinite(Number(koOwn)) ? Math.max(0, Number(koOwn)) : koMm(ctx.size);
+    const offMm = koOwn === null && stepStatesFor(it, steps) ? 1 : 2 + koState;
     const laidH = (h) => (it.statesMeasured && cols === 1 ? Math.min(h, rowCapMm(h - offMm, [it])) : h);
     let H = cols === 2 ? Math.max(hMinAt([it], 2, ctx), textH2) : laidH(h1 + textOn);
     let laid = !!it.statesMeasured && cols === 1;   // (H is already the laid-out height: the cap below is not taken twice)
@@ -532,6 +540,18 @@ export function plan(input = {}) {
             }
         }
         if (best) { steps = best.v.steps; marks = best.v.marks; H = best.Hs; deal = best.d; tightTop = !!best.t.tight; }
+    }
+    // (opt-in, a template that declares `stateKeepOutMm` - lf-algebra mixed_numbers_intro r3: the greedy deal kept the Say band's room
+    // on EVERY page, so page 1 held one state of four (1 + 2 + 1, ws-print-lint LONE at L) while it had room for two. The Say band
+    // stands on the last page only: with it there, the fewest pages that hold every state with none alone. Other templates: as before.)
+    if (koOwn !== null && koOwn !== undefined && !marks && cols === 1 && hasLone(deal, steps.length)) {
+        const capAt = (k, P) => Math.max(1, Math.floor(((k ? mCont.budget : m.budget) - m.strip - (k === P - 1 ? m.say : 0) - (k ? 0 : storyMm)) / H));
+        for (let P = 1; P <= steps.length; P++) {
+            const caps = Array.from({ length: P }, (_, k) => capAt(k, P));
+            if (P === 1) { if (caps[0] >= steps.length) { deal = [steps.length]; break; } continue; }
+            const even = spread(steps.length, caps);
+            if (even) { if (even.length <= deal.length) deal = even; break; }
+        }
     }
     // A FACT page (factRows; lf-ops facts-roles task, RUBRIC H13): the short fact beside its step text left 35 % of the state
     // cell and 48-72 % of the text cell empty. Its states stand side by side instead, one column a state, each with its
