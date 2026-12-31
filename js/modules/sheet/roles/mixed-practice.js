@@ -156,6 +156,16 @@ function packing(poolsIn, input) {
     // `lessonFit` (a library lesson's Mixed page, live-pm r2 finding 3): when the one-shelf-per-skill start already runs
     // past page 1, the extra shelves fill the pages it takes (as with anchor bands) - a continuation page is never one
     // lone shelf on a 72 % blank page.
+    // (LESSON-MIXED: with `leadDealt` a chart lesson's Mixed page is ONE full page - the last partner gives its band up while the
+    // start runs past page 1; two pages left the second about half empty, and an odd window alone on a shelf)
+    if (input.leadDealt && !A) {
+        while (pagesOf() > 1) {
+            const live = ids.slice(1).filter((id) => shelf[id].n > 0);
+            if (live.length < 2) break;
+            shelf[live[live.length - 1]].n = 0;
+        }
+        used = usedNow();
+    }
     const multi = !!A || (!!input.lessonFit && pagesOf() > 1);
     const basePages = multi ? pagesOf() : 1;
     for (let guard = 0; guard < 40; guard++) {
@@ -164,6 +174,7 @@ function packing(poolsIn, input) {
         const gaps = ids.map((id) => ({ id, gap: (weights[id] || 1) / tw - (shelf[id].n * shelf[id].per) / Math.max(1, total()) }))
             .sort((a, b) => b.gap - a.gap);
         const fits = (id) => {
+            if (input.leadDealt && (!shelf[id].n || (shelf[id].n + 1) * shelf[id].per > poolsIn[id].length)) return false;
             if (!multi) return used + bandH(id, shelf[id].n) <= m.budget;
             shelf[id].n++;
             const ok = pagesOf() <= basePages;
@@ -180,10 +191,12 @@ function packing(poolsIn, input) {
     // a partner gives up an extra shelf, and the lesson takes a shelf where one fits.
     if (input.leadHalf && ids.length > 1 && !A) {
         const lead = ids[0];
-        const cnt = (id) => shelf[id].n * shelf[id].per;
+        // (LESSON-MIXED, lead ruling A11: with `leadDealt`, the lead counts only the items its probe could deal - a chart lesson's
+        // Mixed page deals two windows however many its shelves hold)
+        const cnt = (id) => (input.leadDealt && id === lead ? Math.min(shelf[id].n * shelf[id].per, (poolsIn[id] || []).length) : shelf[id].n * shelf[id].per);
         const rest = () => ids.slice(1).reduce((a, id) => a + cnt(id), 0);
         // (lessonFit over several pages: a lead shelf fits when the pages stay the pages the start took)
-        const leadFits = () => { if (!multi) return used + bandH(lead, shelf[lead].n) <= m.budget; shelf[lead].n++; const ok = pagesOf() <= basePages; shelf[lead].n--; return ok; };
+        const leadFits = () => { if (input.leadDealt && cnt(lead) >= (poolsIn[lead] || []).length) return false; if (!multi) return used + bandH(lead, shelf[lead].n) <= m.budget; shelf[lead].n++; const ok = pagesOf() <= basePages; shelf[lead].n--; return ok; };
         for (let g = 0; g < 24 && cnt(lead) < rest(); g++) {
             const shelves = ids.reduce((a, id) => a + shelf[id].n, 0);
             if (shelves < maxShelves * basePages && leadFits()) { shelf[lead].n++; used = usedNow(); continue; }

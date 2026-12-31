@@ -387,6 +387,58 @@ function hcf100Bands(key) {
 }
 /** Lead ruling A23: may a band-100 lesson Model (a shown 3 x 5 window) sit at chart row r, column c? */
 const hcf100ModelOk = (r, c) => HCF100_LAYOUT[`${r}${c}`] !== undefined;
+/* Which R x 5 chart windows (R 2 or 3) can still be dealt beside the sheet's kept windows - `can(r0, c0)`, and `any()`? The deal's own hard rules (hundreds_chart_fill below),
+ * tried on every window and every spread of `want` gaps; the preferences that ease as tries run out are left out, so `false`
+ * means no try could succeed. Remembered per sheet: the dealer asks up to 400 times for one item. */
+const _chartAny = new Map();
+const _row5 = Array.from({ length: 32 }, (_, m) => m).filter((m) => !(m & (m << 1)));   // a row's gap sets, no two side by side
+const _bits = (m) => { let n = 0; for (let x = m; x; x &= x - 1) n++; return n; };
+function chartFits({ R, kept, want, rowHi, per5, edge, lesson, step, lay, top }) {
+    const key = [R, want, rowHi, per5, edge, lesson, step, top, lay ? lay.join(';') : '', kept.map((k) => `${k.rows}|${k.cols}|${k.gaps}|${k.shows}|${k.ext}`).join('/')].join('#');
+    if (_chartAny.has(key)) return _chartAny.get(key);
+    if (_chartAny.size > 500) _chartAny.clear();
+    const N = R * 5, lo = Math.floor(want / R), more = want % R;
+    const shown = kept.filter((k) => k.shows), k0 = kept.find((k) => !k.shows);
+    const inK = (k, n) => k.rows.includes(Math.floor((n - 1) / 10)) && k.cols.includes((n - 1) % 10);
+    const res = (n) => `${Math.floor((n - 1) / 10)}:${((n - 1) % 10) % 5}`;
+    const P = per5 && k0 && !shown.length ? new Set(k0.gaps.map(res)) : null;
+    const can = (r0, c0) => {
+        const num = (i) => (r0 + Math.floor(i / 5)) * 10 + c0 + (i % 5) + 1;
+        const all = Array.from({ length: N }, (_, i) => num(i));
+        if (kept.some((k) => k.rows.length === R && k.cols.length === 5 && k.rows[0] === r0 && k.cols[0] === c0 && (!k.ext || k.shows || lesson))) return false;
+        const bar = [0, 0, 0], must = [0, 0, 0];
+        const put = (m, i) => { m[Math.floor(i / 5)] |= 1 << (i % 5); };
+        all.forEach((n, i) => { for (const k of kept) if (inK(k, n)) put(!k.shows && k.gaps.includes(n) ? must : bar, i); });
+        if (lay && lay.some(([a, b]) => a === r0 && b === c0)) for (const [a, b] of lay) if (a !== r0 || b !== c0) all.forEach((n, i) => { const r = Math.floor((n - 1) / 10), c = (n - 1) % 10; if (r >= a && r < a + 3 && c >= b && c < b + 5) put(bar, i); });
+        if (edge && shown.some((k) => k.rows.some((x) => x >= r0 && x < r0 + R))) {
+            const sc = shown.flatMap((k) => k.cols), ok = [Math.min(...sc) - 1, Math.max(...sc) + 1];
+            if (ok.includes(c0)) return false;
+            all.forEach((n, i) => { if (!ok.includes((n - 1) % 10)) put(bar, i); });
+        }
+        if (P) { must.fill(0); all.forEach((n, i) => { if (P.has(res(n))) put(must, i); }); }
+        const opt = [0, 1, 2].map((r) => r >= R ? [0] : _row5.filter((m) => (m & must[r]) === must[r] && !(m & bar[r]) && (_bits(m) === lo || (more && _bits(m) === lo + 1)) && !(per5 && (m & 1) && (m & 16))));
+        for (const a of opt[0]) for (const b of opt[1]) for (const c of opt[2]) {
+            if (_bits(a) + _bits(b) + _bits(c) !== want) continue;
+            // (a gap in the first column reads its square above, or - top row - the one below: STEP-COVER)
+            if (step && (((a & 1) && (b & 1)) || ((b & 1) && (a & 1)) || ((c & 1) && (b & 1)))) continue;
+            if (!lesson) return true;
+            const gs = all.filter((n, i) => [a, b, c][Math.floor(i / 5)] & (1 << (i % 5)));
+            if (!kept.some((k) => {
+                if (k.shows) return false;
+                if (k.gaps.slice().sort((x, y) => x - y).join() === gs.join()) return true;
+                const sh = all.filter((n) => inK(k, n));
+                return sh.length * 10 >= Math.max(k.rows.length * k.cols.length, N) * 6 && sh.some((n) => gs.includes(n));
+            })) return true;
+        }
+        return false;
+    };
+    const memo = new Map();
+    const fits = { can: (r, c) => { const k = `${r}:${c}`; if (!memo.has(k)) memo.set(k, can(r, c)); return memo.get(k); } };
+    let any = null;
+    fits.any = () => { if (any === null) { any = false; for (let r = Math.max(0, top); r <= rowHi - R + 1 && !any; r++) for (let c = 0; c <= 5 && !any; c++) any = fits.can(r, c); } return any; };
+    _chartAny.set(key, fits);
+    return fits;
+}
 
 /* ================================================================================ the generator */
 
@@ -1014,6 +1066,14 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                 }
                 r0 = _tri100[0];
             }
+            // (LESSON-MIXED: the crossing rows 91-120 hold two windows at most that neither twin nor give each other away, so a
+            // Mixed page of crossing windows alone was a third empty. Beside a crossing window it also draws from 1-90, a stretch of
+            // three rows no other Mixed window prints)
+            if (_lp === 'mixed' && _to120 && _grid === 'window' && R === 3 && C === 5) {
+                const mx = kept.filter((k) => !k.shows), top = mx.filter((k) => k.rows[0] === 9).length;
+                const fr = [0, 3, 6].filter((a) => !mx.some((k) => k.rows[0] === a));
+                if (fr.length && (top >= 2 || (top === 1 && rng(0, 1)))) { r0 = fr[rng(0, fr.length - 1)]; c0 = rng(0, 5); }
+            }
             if (_lp === 'teach' && R === 3 && C === 5) {
                 // (lead ruling 2026-11-20, critic blanks r4 F1: Guided crosses 100 on 91-120; each Independent window reviews 1-25,
                 // in columns no earlier window there holds - 1-25 or 6-30)
@@ -1122,7 +1182,14 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // SKELETON-TWIN - and only when no grid meets them, without)
         const _want0 = want;
         let _caps100 = false;
-        for (let _cp = 0; _cp < 2 && !pickIdx.length; _cp++) {
+        // (speed, 2026-12-31: beside a full sheet no window can hold the gaps, and every try of the dealer searched 24 windows x 60
+        // deals to learn it - a chart lesson took 10-27 s to build. The rules are exact, so the answer is worked out once a sheet;
+        // when no window can be dealt the search is skipped, and what it can deal is dealt exactly as before)
+        const _fits = !big && kept.length && _gaps === 'scatter' && !_lessonRows && (R === 2 || R === 3) && C === 5
+            ? chartFits({ R, kept, want, rowHi, per5: _sameRows, edge: _to120 && chartEdge(), lesson: chartLesson(), step: chartLesson() || (_to120 && chartEdge()), lay: _lay100, top: _to120 && _lp !== 'teach' && _lp !== 'mixed' ? 9 : 0 }) : null;
+        const _dead = !!_fits && !_fits.any();
+        if (_dead) { const win = pickWin(); rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1; }
+        for (let _cp = 0; !_dead && _cp < 2 && !pickIdx.length; _cp++) {
         _caps100 = _lessonRows && band === 100 && _cp === 0; want = _want0;
         if (_cp && !(_lessonRows && band === 100)) break;
         for (; want >= _wantMin && !pickIdx.length; want--) {
@@ -1137,6 +1204,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                 if (!runLast) runLast = { rows, cols, at: atW, idx };
                 continue;
             }
+            if (_fits && !_fits.can(rows[0], cols[0])) continue;
             const inWin = (n) => rows.includes(Math.floor((n - 1) / 10)) && cols.includes((n - 1) % 10);
             const idxOf = (n) => rows.indexOf(Math.floor((n - 1) / 10)) * C + cols.indexOf((n - 1) % 10);
             // (a window of the same squares: never on the same run or a shown one; on another page it repeats with the same gaps)
@@ -1182,6 +1250,12 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                 for (let i = 0; i < N; i++) if (P.has(resKey(atW(i)))) forced.add(i);
             }
             if ([...forced].some((i) => barred.has(i)) || forced.size > want) continue;
+            // (a rows-of-ten row that cannot hold its share - no such spread exists - needs no 60 deals to find out)
+            if (_lessonRows) {
+                const cap = Array.from({ length: R }, (_, r) => { let n = 0, last = -2; for (let c = 0; c < C; c++) if (!barred.has(r * C + c) && c - last > 1) { n++; last = c; } return n; }).filter((n) => n > 0);
+                const lo = Math.floor(want / (cap.length || R));
+                if (cap.some((n) => n < lo) || cap.reduce((t, n) => t + Math.min(n, lo + 1), 0) < want) continue;
+            }
             // spread across the rows: each row holds floor(want / R) or one more, the extra rows dealt
             for (let t = 0, T = kept.length ? 60 : 300; t < T && !pickIdx.length; t++) {
                 // (critic blanks r6 H2: a rows-of-ten grid spreads its gaps over the rows that still have a free square - a row the
