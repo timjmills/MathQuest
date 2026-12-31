@@ -802,7 +802,7 @@ const COMPARE_WHOLE = {
 // Steps, and the lesson's step list, Remember line and Rule (roles/lesson.js fitLessonData), start from the whole parts.
 const COMPARE_DEC = Object.assign({}, COMPARE_WHOLE, {
     sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
-    steps: ['Compare the whole parts: more digits is bigger.', 'Same whole part: find the first different digit after the point.', 'No digit there? It is 0. The bigger digit is the bigger number.'],
+    steps: ['Compare the whole parts. The bigger whole part wins.', 'Same whole part: find the first different digit after the point.', 'No digit there? It is 0. The bigger digit is the bigger number.'],
     remember: 'Whole parts first. Then tenths, then hundredths.',
     lessonRule: 'Whole parts first. Then the first different digit.',
     lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
@@ -824,7 +824,7 @@ registerSkill('placevalue:compare', {
             return {
                 steps: [`Compare the whole parts of ${A} and ${B}.`,
                     'Same whole part: compare the tenths, then the hundredths. A missing place is 0.',
-                    'More digits is not bigger. Now write the sign in the box.'],
+                    'A longer decimal is not always bigger. Now write the sign in the box.'],
                 say: `${A} is ___ ${B}.`,
             };
         }

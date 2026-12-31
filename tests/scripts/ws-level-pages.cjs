@@ -11,6 +11,11 @@
 //               without "whole"): 0.45 has more digits than 0.5 and is smaller.
 // SAYS-MIX      the teacher line at the foot of a mixed page names the mix; a page with one level ticked has no such words.
 // ONE-LINE      on the online worksheet (1366 and 820 wide) "a ( ) b" stands on one line: no second number under the first.
+// CELL-CLOSED   no cell's work runs past its cell: in print the overflow paints over the rule under it, and the box loses its
+//               divider and its bottom border (critic r1 D2 / D3).
+// TWO-COLS      a page never stands in one column when its widest problem takes under 45 % of the row (critic r1 D1).
+// SIGN-ROOM     on Reason It the numbers stand 2.4 mm or more from the circle, and every problem of a page has one layout (r1 D4).
+// (MIX-ON-PAGE runs six seeds on Error analysis and Reason It, whose few problems missed a level on half the seeds, r1 D6)
 // Prints `ws-level-pages: OK` / `FAIL (n)` last; exits 1 on FAIL.
 const H = require('../lib/ws-harness.cjs');
 const argv = process.argv.slice(2);
@@ -39,14 +44,14 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
     await sheet.setViewport({ width: 900, height: 1200 });
     await sheet.goto(page.url(), { waitUntil: 'domcontentloaded' });
     let built = 0;
-    for (const [tag, skillId, opts] of CASES) for (const role of ROLES) for (const size of SIZES) {
-        const r = await page.evaluate(async ({ role, size, skillId, opts }) => {
+    for (const [tag, skillId, opts] of CASES) for (const role of ROLES) for (const size of SIZES) for (const seed of (/^(error-analysis|reason-it)$/.test(role) && [].concat(opts.band || [], opts.dp || []).length > 1 ? [4242, 5041, 5042, 5043, 5044, 5045] : [4242])) {
+        const r = await page.evaluate(async ({ role, size, skillId, opts, seed }) => {
             try {
-                const r = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId, opts }], columns: 'auto' }], size, look: 'auto', paper: 'A4', seed: 4242, form: 'A', key: true, anchors: 'off' });
+                const r = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId, opts }], columns: 'auto' }], size, look: 'auto', paper: 'A4', seed, form: 'A', key: true, anchors: 'off' });
                 return { html: window.sheetDocument(r.pupilHtml, 't', { paper: 'A4' }) };
             } catch (e) { return { error: String((e && e.message) || e).slice(0, 160) }; }
-        }, { role, size, skillId, opts });
-        const at = `${tag} ${role} ${size}`;
+        }, { role, size, skillId, opts, seed });
+        const at = `${tag} ${role} ${size}${seed === 4242 ? '' : ' seed ' + seed}`;
         if (r.error) { if (!/No Stretch for this skill yet/i.test(r.error)) bad.push(`BUILD ${at}: ${r.error}`); continue; }
         built++;
         await sheet.setContent(r.html, { waitUntil: 'load', timeout: 60000 });
@@ -65,8 +70,28 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                     for (const q of g.getClientRects()) if (q.width && (q.right > frame.right + 1 || q.left < frame.left - 1)) { out.push(n.textContent.trim().slice(0, 40)); break; }
                 }
             }
-            return { pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const mm = 96 / 25.4, box = (e) => e.getBoundingClientRect();
+            const spill = [], oneCol = [], tight = [], shapes = new Set();
+            document.querySelectorAll('.ws-grid > .ws-cell').forEach((c) => {
+                const s = getComputedStyle(c), b = box(c);
+                const need = (parseFloat(s.paddingTop) || 0) + (parseFloat(s.paddingBottom) || 0) + [...c.children].filter((k) => getComputedStyle(k).position !== 'absolute').reduce((n, k) => n + box(k).height, 0);
+                if (c.querySelector('.pv-compare') && need > b.height + 0.3 * mm) spill.push(`${c.innerText.replace(/\s+/g, ' ').slice(0, 30)} (${((need - b.height) / mm).toFixed(1)} mm)`);
+            });
+            document.querySelectorAll('.ws-grid').forEach((g) => {
+                const line = [...g.querySelectorAll(':scope > .ws-cell > .pv-cell > .pv-compare')];
+                if (line.length < 4 || getComputedStyle(g).gridTemplateColumns.split(' ').length > 1) return;
+                const w = Math.max(...line.map((l) => box(l.lastElementChild).right - box(l.firstElementChild).left - 0)) / box(g).width;
+                if (w < 0.42) oneCol.push(`${line.length} in one column, the widest ${(w * 100).toFixed(0)} % of the row`);
+            });
+            document.querySelectorAll('.mq-ab').forEach((ab) => {
+                shapes.add(getComputedStyle(ab).gridTemplateColumns.split(' ').length);
+                ab.querySelectorAll('.pv-compare').forEach((l) => { const [a, s, z] = [...l.children].map(box); const gap = Math.min(s.left - a.right, z.left - s.right) / mm; if (gap < 2.4) tight.push(`${l.innerText.replace(/\s+/g, ' ')} ${gap.toFixed(1)} mm`); });
+            });
+            return { spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
+        if (on('CELL-CLOSED') && got.spill.length) bad.push(`CELL-CLOSED ${at}: ${got.spill.slice(0, 2).join(', ')}`);
+        if (on('TWO-COLS') && got.oneCol.length) bad.push(`TWO-COLS ${at}: ${got.oneCol[0]}`);
+        if (on('SIGN-ROOM') && (got.tight.length || got.shapes > 1)) bad.push(`SIGN-ROOM ${at}: ${got.tight[0] || 'two layouts on one page'}`);
         if (on('INK-IN-PAGE') && got.out.length) bad.push(`INK-IN-PAGE ${at}: ${got.out.slice(0, 3).map((x) => `"${x}"`).join(', ')}`);
         const dec = (opts.dp || []).some((d) => d > 0);
         const uniq = [...new Set(got.pairs.filter((p) => p.length === 2).map((p) => p.join('|')))].map((p) => p.split('|').map(levelOf));
@@ -79,7 +104,8 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         }
         if (on('TRUE-WORDS') && dec && (/More digits wins/i.test(got.text) || /(?<!whole parts: )more digits is bigger/i.test(got.text))) bad.push(`TRUE-WORDS ${at}: "${(got.text.match(/.{0,30}more digits (?:wins|is bigger).{0,20}/i) || [''])[0]}"`);
         const mixed = Object.values(opts).some((v) => Array.isArray(v) && v.length > 1);
-        if (on('SAYS-MIX') && mixed !== /Mixed: /.test(got.text)) bad.push(`SAYS-MIX ${at}: the foot ${mixed ? 'does not name the mix' : 'names a mix on a one-level page'}`);
+        if (on('SAYS-MIX') && (role !== 'scripted-model' || !mixed) && mixed !== /Mixed: /.test(got.text))   // (one worked example names its own level)
+            bad.push(`SAYS-MIX ${at}: the foot ${mixed ? 'does not name the mix' : 'names a mix on a one-level page'}`);
     }
     if (on('ONE-LINE')) for (const w of [1366, 820]) for (const [tag, skillId, opts] of CASES) {
         await page.setViewport({ width: w, height: 900 });

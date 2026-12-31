@@ -82,7 +82,9 @@ export function prepare(it, info = {}) {
     // the WRONG panel draws with the wrong answer's own slots (its sign, its numbers), as Error Analysis does: given only the value,
     // a word-work story printed an "added" wrong answer under the item's minus sign (11 - 2 = 13; lf-builds via the lead, SIGNMATCH)
     const wrongSlots = wrong.slots && typeof wrong.slots === 'object' ? wrong.slots : null;
-    let work = (c, o, v, slots) => it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: twoCol ? 1 : sentence || column ? 2 : 3, shown: v, prompt: false }, slots ? { shownSlots: slots } : {}, sentence || column ? { payload: { noStory: true } } : {}));
+    // (a one-line compare: its own 4 mm gaps in the panel, where the three-across gap left 1.5 mm each side of the circle at L)
+    const line = !!(it.footprint && it.footprint.inkHMm);
+    let work = (c, o, v, slots) => it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: twoCol ? 1 : sentence || column ? 2 : 3, shown: v, prompt: false }, slots ? { shownSlots: slots } : {}, sentence || column ? { payload: { noStory: true } } : line ? { payload: { gapMm: Number((it.footprint || {}).inkWMm) > 110 ? 2.6 : 4 } } : {}));
     const story = (c) => (sentence || column ? `<div class="mq-abstory" style="margin-bottom:3mm;">${it.render(Object.assign({}, c, { state: 'blank' }), { cols: 2, prompt: false, payload: column ? { storyOnly: true } : { noFrame: true, bar: false } })}</div>` : '');
     // A worked line wider than half the room beside the response (an across "72 ÷ 9 = 8" at L:
     // div_facts' Standard form, critic R1 follow-up) puts B UNDER A, so neither runs out of its
@@ -133,7 +135,10 @@ export function prepare(it, info = {}) {
     // (a chart window past 100 - chart_120's band 120, three-digit squares, 85 mm at L - states its true width as footprint
     // inkWMm, so it takes the UNDER layout: A | B at half the cell each, the response under them; stacked it held one a page)
     const legacy = it.template === 'vocab-match3' || (it.template === 'equation' && workW > halfBeside);
-    const under = !legacy && !twoCol && (story1 ? true : workW > halfBeside && workW <= halfCell);
+    // (a compare line keeps 3 mm more a side beside the response; and a page of several ticked levels lays every pair out one way -
+    // UNDER - never the short numbers beside their answer and the long ones over it)
+    const lineUnder = line && workW <= halfCell && (workW + 6 > halfBeside || !!(it.q && it.q.pv && it.q.pv.levelMix));
+    const under = !legacy && !twoCol && (story1 ? true : lineUnder || (workW > halfBeside && workW <= halfCell));
     const wide = legacy || twoCol || (!under && workW > halfBeside);
     const at = (col, row) => (wide ? ` style="grid-column:${col};grid-row:${row}"` : '');
     // the A / B block centres in a cell its row stretches (the cell is 57 / 76 / 113.5 mm by PT-RSN-1 whatever the problem's
@@ -180,7 +185,7 @@ export function prepare(it, info = {}) {
     };
     // (critic cbt r1 D7, CL-40: a count row's A / B panels start below the cell label's keep-out - the A panel's corner painted
     // 3 mm across, 5 mm down at M / L; r3b's --ws-koin start was lost in the merge of master's three layouts)
-    const koTop = it.template === 'count-row' ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
+    const koTop = it.template === 'count-row' || (line && wide) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
     const render = (c, o = {}) => head(c) + `<div class="mq-ab" style="${abStyle}${koTop}">`
         + `<div class="mq-abbox"${boxAt(c, 1, 1)}><span class="mq-abtag">A</span>${work(c, o, aRight ? correct : wrong.value, aRight ? null : wrongSlots)}</div>`
         + `<div class="mq-abbox"${boxAt(c, 1, 2)}><span class="mq-abtag">B</span>${work(c, o, aRight ? wrong.value : correct, aRight ? wrongSlots : null)}</div>`

@@ -1354,9 +1354,12 @@ export function plan(input = {}) {
         // hinted tries reserves the larger of the two, never their sum: the Model takes its tab's clearance, the tries their hint
         // line, side by side in one row; the sum left compare's Model row 38 mm at M for 10 mm of ink, EB-BAND)
         const tightAdd = guidedTight(use.slice(at, at + chunk.length));
+        // (the hinted try beside the Model starts under the Model's tab line too - cellStyle: tab + 1.5 mm of top pad, not 3 mm - so its
+        // row holds that as well: planned without it, the cell ran 2 mm over the rule under it and the printed grid lost it)
+        const hintTabMm = !facts && !fit.span && cols > 1 ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
         const add = (r) => (pi === 0 && nModels > 1 ? mixRowAdd(r, cols, nModels, partialEnd, pg.extra || 0, fit.hint)
-            : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint)
-            : (r === 0 ? pg.extra || 0 : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
+            : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint + hintTabMm)
+            : (r === 0 ? Math.max(pg.extra || 0, pi === 0 && inkRow(0) ? Number((ctx.s && ctx.s.tabMm) || 6) - 1.5 : 0) : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
         // (guided-tight-rows, lf-roles r8a: a `tightRows` page's plain try rows - no Model, no hint - drop the label keep-out
         // the measure reserved (layout.koMm: a Guided try has no letter), so the row is its ink and pads, centred below)
         const ko = tightAll ? koMm(ctx.size) : 0;

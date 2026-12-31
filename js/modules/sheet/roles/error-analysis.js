@@ -980,6 +980,13 @@ const sigOf = (it) => String(it.fixSig || (it.thinking && it.thinking.kind) || '
  * right) still has room. null when fewer than n fit.
  */
 function pick(items, cols, rows, G, mode) {
+    return pickOf(items, cols, rows, G, mode, true) || pickOf(items, cols, rows, G, mode, false);
+}
+
+const levelMixOf = (it) => (it.q && it.q.pv && it.q.pv.levelMix) || null;
+
+/** (`levels`: on a page of several ticked levels the last places are kept for the levels not picked yet) */
+function pickOf(items, cols, rows, G, mode, levels) {
     const n = cols * rows;
     const h = (G - SAFETY_H_MM) / rows;
     const wantWrong = Math.max(1, Math.round(n / 2));
@@ -990,6 +997,11 @@ function pick(items, cols, rows, G, mode) {
         if (heightAt(it, cols, mode) > h) continue;
         const bad = !!(it.thinking && it.thinking.isWrong);
         if (bad ? w >= wantWrong : out.length - w >= n - wantWrong) continue;
+        const lm = levels ? levelMixOf(it) : null;
+        if (lm) {
+            const seen = new Set(out.map((x) => (levelMixOf(x) || {}).key));
+            if (seen.has(lm.key) && lm.of - seen.size >= n - out.length) continue;
+        }
         out.push(it);
         if (bad) w++;
     }

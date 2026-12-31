@@ -811,21 +811,24 @@ function pvRenderBody(p, ctx0) {
                 // until the line spans 46 % of its cell: the problem spread over its row, never enlarged)
                 const cols = Number(ctx.columns) || 0;
                 let gapMm = ctx.size === 'L' && cols >= 3 ? 3 : 4;
+                // (`gapMm`: a host that sizes its own panel - Reason It's A and B - names the gap; never squeezed to a third of the page)
+                const own = Number(p.gapMm) || 0;
                 // (compare r4, critic r2 F9: three across at L the 6-digit line stood 4.5-4.8 mm from the cell rules - the gaps
                 // give way, down to 1.6 mm, until the line keeps 5.2 mm a side inside its 61.5 mm cell; the digits and the circle
                 // keep their size. ws-pv-compare-pages SIDE-PAD)
-                if (ctx.mode !== 'screen' && ctx.size === 'L' && cols >= 3) {
+                if (!own && ctx.mode !== 'screen' && ctx.size === 'L' && cols >= 3) {
                     const em = m.digitPt * 25.4 / 72;
                     const txt = fmt(p.a) + fmt(p.b);
                     const bare = 0.606 * em * txt.replace(/[^0-9]/g, '').length + 0.324 * em * txt.replace(/[^,]/g, '').length + 12;
                     gapMm = Math.max(1.6, Math.min(gapMm, Math.floor(((186 / cols - 0.6 - 2 * 5.2) - bare) / 2 * 10) / 10));
                 }
-                if (ctx.mode !== 'screen' && cols > 0 && cols <= 2) {
+                if (!own && ctx.mode !== 'screen' && cols > 0 && cols <= 2) {
                     const em = m.digitPt * 25.4 / 72;
                     const txt = fmt(p.a) + fmt(p.b);
                     const bare = 0.606 * em * txt.replace(/[^0-9]/g, '').length + 0.324 * em * txt.replace(/[^,]/g, '').length + ({ S: 8, M: 10, L: 12 }[ctx.size] || 10);
                     gapMm = Math.max(gapMm, Math.min(10, Math.round(((0.46 * (186 / cols - 1) - bare) / 2) * 10) / 10));
                 }
+                if (own) gapMm = own;
                 const slot = blank({ id: 'answer', kind: 'sign', shape: 'circle', graded: true, order: 0, scopes: ['full', 'answer-only'] }, ctx, kv);
                 // (lf-placevalue compare r2, critic r1 F2: a step state - stepState below, `_marks` - draws each step's own mark: the
                 // digit count over each number, the two deciding digits boxed, the bigger number underlined; the newest mark grey,
@@ -840,16 +843,16 @@ function pvRenderBody(p, ctx0) {
                     // character it does not mark (the digit count above stands 2.6 mm over a boxed state, not 1.2). A state that draws no
                     // box keeps the line as it was, so a Guided cell (the counts only) is neither widened nor heightened. An "=" item's "every digit" box is one box round the
                     // whole number. ws-pv-compare-pages MARK-CLEAR)
-                    const boxed = (inner, ink, room) => `<span data-pv-mark="digit" style="position:relative;display:inline-block;line-height:1;${room ? 'margin:0 1.6mm;' : ''}">${inner}`
+                    const boxed = (inner, ink, room) => `<span data-pv-mark="digit" style="position:relative;display:inline-block;line-height:1;${room ? `margin:0 ${room === 'comma' ? '1.1mm' : '1.6mm'} 0 1.6mm;` : ''}">${inner}`
                         + `<span data-pv-box="1" style="position:absolute;left:-0.5mm;right:-0.5mm;top:-0.12em;bottom:-0.5mm;border:1.5pt solid ${ink};border-radius:0.8mm;"></span></span>`;
                     const side = (n, who) => {
                         let di = 0;
                         const all = !!mk.digits && mk.digits.value === 'all';
-                        const body0 = [...fmt(n)].map((ch) => {
+                        const body0 = [...fmt(n)].map((ch, j, chs) => {
                             if (!/\d/.test(ch)) return esc(ch);
                             const i = di++;
                             const on = !all && !!mk.digits && Number(mk.digits.value) === i;
-                            return on ? boxed(ch, col(mk.digits.ink), true) : ch;
+                            return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true) : ch;   // (a comma stays with its digit)
                         }).join('');
                         const body = all ? boxed(body0, col(mk.digits.ink), false) : body0;
                         const len = sd(n).length;

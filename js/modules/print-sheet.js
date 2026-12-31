@@ -2889,7 +2889,7 @@ function optionTitle(sk, baseICan) {
 function applyLevelTags(meta, sk) {
     let mix = '', o = null;
     try { mix = levelSetLabel(sk.categoryId, sk.skillId, sk.opts || {}); o = normalizeOptions(sk.categoryId, sk.skillId, sk.opts || {}); } catch (e) { return; }
-    if (mix) meta.levelMix = mix;
+    if (mix) { meta.levelMix = mix; meta.levelOpts = o; }
     if (sk.categoryId !== 'placevalue' || !Array.isArray(o.dp) || !Array.isArray(o.band)) return;
     if (!mix && !o.dp.some((d) => Number(d) > 0)) return;
     const tags = [];
@@ -2900,6 +2900,21 @@ function applyLevelTags(meta, sk) {
     meta.grade = meta.grades[0];
     meta.ccss = [...new Set(tags.map((t) => t[1]))].join(', ');
     meta.levelTags = { ccss: [...new Set(tags.map((t) => t[1]))], ee: o.dp.includes(0) };   // (the lesson's own tag line)
+}
+
+/** A page with fewer problems than ticked levels (Reason It at L holds two) names the levels it prints, not every one ticked. */
+function nameDealtLevels(skills, items) {
+    skills.forEach((meta, i) => {
+        if (!meta || !meta.levelMix || !meta.levelOpts) return;
+        const mixes = items.filter((it) => it && it.q && it.q.pv && it.q.pv.levelMix && String(it.skill || '').split(':').pop() === meta.skillId).map((it) => it.q.pv.levelMix);
+        const keys = [...new Set(mixes.map((m) => m.key))];
+        if (!keys.length || keys.length >= mixes[0].of) return;
+        const has = (at, v) => keys.some((k) => Number(k.split('|')[at]) === Number(v));
+        const o = Object.assign({}, meta.levelOpts, { band: meta.levelOpts.band.filter((v) => has(0, v)), dp: meta.levelOpts.dp.filter((v) => has(1, v)) });
+        const m = Object.assign({}, meta, { levelMix: '' });
+        applyLevelTags(m, { categoryId: meta.categoryId, skillId: meta.skillId, opts: o });
+        skills[i] = m;
+    });
 }
 
 const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups']);
@@ -4791,6 +4806,11 @@ async function buildRoleSheet(n, metaOf) {
             // each level its even share, so a short page never holds one level only)
             const lm = pass < 3 && g.q && g.q.pv && g.q.pv.levelMix;
             if (lm && lm.of > 1 && out.filter((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key === lm.key).length >= Math.ceil(want / lm.of)) return false;
+            // (and the places left are kept for the levels not on the page yet: four problems of three levels never came out 2 + 2 + 0)
+            if (lm && lm.of > 1) {
+                const seen = new Set(out.map((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key).filter(Boolean));
+                if (seen.has(lm.key) && lm.of - seen.size >= want - out.length) return false;
+            }
             const prepared = typeof mod.prepare === 'function'
                 ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look })
                 : it;
@@ -4837,7 +4857,9 @@ async function buildRoleSheet(n, metaOf) {
         };
         for (let pass = 0; pass < passes && out.length < want; pass++) {
             const need = want - out.length;
-            const batch = pass === 0 ? need : noRepeat ? need * 3 + 6 : need * 2 + 2;
+            // (a page of several ticked levels looks further for the level it still misses: a named wrong sign is rare in some)
+            const lmOf = Math.max(0, ...out.map((x) => (x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.of) || 0));
+            const batch = pass === 0 ? need : noRepeat ? need * 3 + 6 : Math.max(need * 2 + 2, lmOf * 6);
             const gen = generateRun(pool.skills, batch, base, { startIndex: next, seen: st.seen, kept: st.kept });
             next += batch;
             // (a mixed page sweeps the batch once a rung, up to this pass's rung: unique facts first,
@@ -5126,6 +5148,7 @@ async function buildRoleSheet(n, metaOf) {
     const numberLine = nline ? drawNumberLine(nline, items.some((it) => nline.keys.has(String(it.skill))) ? items.filter((it) => nline.keys.has(String(it.skill))) : items, n.size, header) : null;
     if (Array.isArray(input.skills) && n.role !== 'lesson') {
         retitleByDealt(input.skills, items, n);
+        nameDealtLevels(input.skills, items);
         const t = input.targetSkill && input.skills.find((x) => x && x.categoryId === input.targetSkill.categoryId && x.skillId === input.targetSkill.skillId);
         if (t && t.iCan) input.targetSkill = Object.assign({}, input.targetSkill, { iCan: t.iCan });
     }

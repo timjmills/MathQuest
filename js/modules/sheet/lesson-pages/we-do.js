@@ -169,6 +169,8 @@ export function weDoBand(env) {
 /** The teacher's We Do count (lesson.partN.wedo), or null for the lesson's own. */
 const weDoCap = (input) => (input && input.lesson && input.lesson.partN && Number.isFinite(input.lesson.partN.wedo) ? Math.max(0, input.lesson.partN.wedo) : null);
 
+/** The grey count line over a compare number ("7 digits"), with its gap, at L. */
+const COUNT_LINE_MM = 8;
 function weDoBandOwn(env) {
     const { input, ctx, m, data, main, example, example2, example3, example4, exSteps, extrasList, stepsZone, groups } = env;
     const rest = main.filter((it) => it !== example && it !== example2 && it !== example3 && it !== example4);
@@ -241,8 +243,9 @@ function weDoBandOwn(env) {
         // rows that left the page before it 43 % empty; opt-in, every other wide lesson keeps its rows)
         const gc = Math.max(0, Math.min(3, Number(data.guidedCols) || 0));
         if (set.length && gc >= 2 && set.length <= gc && fitsWidth(set, gc)) top = { set, cols: gc, h: Math.max(20, hAt(set, gc)) };
-        // (a one-line compare row with its grey count over it - "7 digits" - is 2 mm taller than its measure)
-        else if (set.length) top = { set, cols: 1, rows: set.length, h: Math.max(20, hAt(set, 1)) + (set.some((it) => it.footprint && it.footprint.inkHMm) ? 2 : 0) };
+        // (a one-line compare row with its grey count over it - "7 digits" - holds the line, the count and the cell's pads: a row
+        // planned shorter lets the cell run over the rule under it, and the printed grid lost its divider and bottom border)
+        else if (set.length) top = { set, cols: 1, rows: set.length, h: Math.max(20, hAt(set, 1), ...set.map((it) => (it.footprint && it.footprint.inkHMm ? it.footprint.inkHMm + COUNT_LINE_MM + 6.5 : 0))) };
     } else if (stepsZone && stripX && weDo.length && !stackRows && (gH < 0.72 * zH || wantN > weDo.length)) {
         const w3 = example ? pickWeDo(weDoPool, example, data, 3, exOthers) : rest.slice(0, 3);
         const k = w3.length >= 3 && fitsWidth(w3.slice(0, 3), 3) ? 3 : Math.min(2, w3.length);

@@ -1101,7 +1101,7 @@ function genCompareDecimal(q, skill, o, dp, lvAt) {
     q.ans = Number(a) > Number(b) ? '>' : Number(a) < Number(b) ? '<' : '=';
     q.answerType = 'symbol';
     q.options = ['>', '<', '='];
-    q.hint = 'Compare the whole parts first. Same whole part: compare the tenths, then the hundredths. More digits is not bigger.';
+    q.hint = 'Compare the whole parts first. Same whole part: compare the tenths, then the hundredths. A longer decimal is not always bigger.';
     q.skillLabel = 'Compare Numbers';
     q.visual = `<div style="display:flex;justify-content:center;align-items:center;gap:20px;color:#000;">`
         + `<div style="font-size:2rem;font-weight:700;">${A}</div>`

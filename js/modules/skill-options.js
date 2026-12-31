@@ -717,7 +717,7 @@ const _pvLengths = () => ({
     id: 'lengths', label: 'Digit counts', type: 'enum', default: 'equal', group: 'difficulty',
     // 'some' (appended, lf-placevalue compare-opts 2026-11-21): about half the items the same count, half different, interleaved.
     values: [{ v: 'equal', l: 'Same number of digits' }, { v: 'mixed', l: 'Different numbers of digits' }, { v: 'some', l: 'Mixed: some the same, some different' }],
-    help: 'Different lengths teach that more digits means a bigger number. Mixed puts both on one page, so the pupil counts first every time.',
+    help: 'Different lengths teach that a whole number with more digits is bigger, and that a longer decimal is not always bigger. Mixed puts both on one page.',
 });
 // compare's "Numbers to" as a LEVEL SET (lf-placevalue compare-opts, 2026-11-21): tick one or more sizes; the page deals
 // every ticked size, interleaved easy to hard. The old band values keep their meaning (a number at most the value) and an
@@ -4406,7 +4406,9 @@ export function levelSetLabel(categoryId, skillId, opts) {
         if (v.length < 2) continue;
         const labels = def.values.filter(x => v.includes(x.v)).map(x => String(x.l));
         // (the teacher line holds two lines: four sizes or more are named by their first and last)
-        const words = labels.length > 3 ? `${labels[0]} \u2013 ${labels[labels.length - 1]} (${labels.length} sizes)` : and(labels);
+        // (only a run with no size left out: a gap in the ticks is always spelled out)
+        const run = def.values.map((x) => v.includes(x.v)).lastIndexOf(true) - def.values.findIndex((x) => v.includes(x.v)) + 1 === labels.length;
+        const words = labels.length > 3 && run ? `${labels[0]} \u2013 ${labels[labels.length - 1]} (${labels.length} sizes)` : and(labels);
         parts.push(typeof def.mixWords === 'function' ? def.mixWords(words) : words);
     }
     return parts.join(' · ');

@@ -844,7 +844,10 @@ function resolveSectionLayoutCore(section = {}, items = [], paper = DEFAULT_PAPE
         const dCeil = section.ceiling !== undefined && section.ceiling !== null ? Math.min(dCeil1, ceiling) : dCeil1;
         // (an in-place cell - footprint `inPlace` - may also pack FEWER columns: a K picture story beside its story at full
         // width is far shorter than stacked in a column, so one column can hold more; visual-quality r2, L1 at S)
-        const c0 = requested === 'auto' && infos.length && infos.every((i) => i.fp && i.fp.inPlace) ? 1 : cols;
+        // (not where each cell names its true ink width - `inkWMm`, the compare line - and the widest fits the columns the page
+        // already has: at L "54 ( ) 16" won 1 x 10 on the tie with 2 x 5 and stood in a full-width row, 35 % empty each side)
+        const inkFits = infos.length > 0 && cols > 1 && infos.every((i) => i.fp && Number(i.fp.inkWMm) > 0 && Number(i.fp.inkWMm) <= cellWidthMm(cols, W, look).inner);
+        const c0 = requested === 'auto' && infos.length && infos.every((i) => i.fp && i.fp.inPlace) && !inkFits ? 1 : cols;
         const colOpts = requested === 'auto'
             ? Array.from({ length: Math.max(0, Math.min(Number(section.denseMaxCols) > 0 ? Number(section.denseMaxCols) : DENSE_MAX_COLS_AT[size] || DENSE_MAX_COLS, hardCap) - c0 + 1) }, (_, k) => c0 + k)
             : [cols];

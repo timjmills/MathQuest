@@ -304,7 +304,7 @@ export function optionControlHTML(def, cur, color, h) {
         // A LEVEL SET (skill-options.js levelSetOption): the last tick stays, so there is no None; the line under the list says
         // what the page will mix, and the skills that already teach one of its levels are one tap away (`seeAlso`).
         const level = isLevelSet(def);
-        const mix = level ? `<div class="sko-level-note" style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;">${chosen.length > 1 ? `The page mixes all ${chosen.length} sizes ticked.` : 'Tick more than one to mix them.'}</div>` : '';
+        const mix = level ? `<div class="sko-level-note" style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;">${chosen.length > 1 ? chosen.length === 2 ? 'The page mixes both.' : `The page mixes all ${chosen.length}.` : 'Tick more than one to mix them.'}</div>` : '';
         const also = level && h.open && typeof def.seeAlso === 'function' ? def.seeAlso(chosen) : [];
         const see = also.length ? `<div class="sko-see-also" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:0.76rem;margin-top:6px;">See also: ${also.map((x) =>
             `<button type="button" onclick="${h.open(x.categoryId, x.skillId)}" title="Open this skill instead" style="min-height:32px;padding:2px 4px;border:none;background:transparent;color:var(--text);text-decoration:underline;font-size:0.76rem;cursor:pointer;">${escHTML(_skillName(x.categoryId, x.skillId))}</button>`).join('')}</div>` : '';
