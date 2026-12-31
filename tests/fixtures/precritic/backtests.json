@@ -19614,6 +19614,86 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "page-rules-r2",
+   "check": "NEW ws-page-rules: FOOT-RULE, HEAD-CLEAR on the printed page (each fires on the failed state)",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 D2, MT-N1, MT-N2, MN-N2",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "Guided L without its row line and foot rule in print; letter tails on the rule under a heading"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "both rules print; headings clear"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:mixed_numbers_intro,multiplication:mult_three_missing_factor --role guided,opener,stretch 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-check-foot",
+   "check": "ws-page-rules CHECK-FOOT: a Pre-skill check leaves at most 20 % of its page white",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 S3",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "three sections, 23 % white at L"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "two sections, 15 %"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_two_ways --role pre-skill-check --size L 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mixed-page-whole-vary",
+   "check": "ws-mixed-page WHOLE-VARY: no three items in a row hold one whole",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 V1",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "a page of six could hold one whole six times"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "the wholes go round"
+   },
+   "command": "node tests/scripts/ws-mixed-page.cjs --skill fractions:name_mixed_from_model --only WHOLE-VARY 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-stretch-band",
+   "check": "ws-mult-three-unit MT-STRETCH: every task's Stretch inside the band, no heading that wraps",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 S1, MT-N1",
+   "browser": false,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "420 and 630 on a page to 100; 'Check: product' wraps"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "three numbers within the band; 'Product'"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
