@@ -616,7 +616,7 @@ const PW = Object.freeze({
 });
 const pwSize = (ctx) => (sizeOf(ctx) === 'L' ? 'L' : 'M');
 /** The part labels' type: the zone label's, and on a lesson chart panel - drawn at zoom 0.7 - 15 pt, so it prints over 10 pt (critic r1 MN3: 8.4 pt). */
-const pwLabPt = (p, ctx) => (p && p._barsUnder && !p._example ? 15 : zonePt(ctx));
+const pwLabPt = (p, ctx) => (p && p._example ? Math.max(10, zonePt(ctx)) : p && p._barsUnder ? 15 : zonePt(ctx));
 /** Task 'ones' on the Opener and Guided at L: its bars in one row under the diagram (as on screen); stacked beside it, the Opener ran 9 mm past the page and Guided dropped its hint line. */
 const pwOnesRow = (p, ctx) => (!!ctx.openerSheet || !!ctx.guided) && p.form === 'ones' && p.model === 'bar' && pwSize(ctx) === 'L';
 /** The part boxes' geometry at the ctx size (mm). */

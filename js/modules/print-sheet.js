@@ -3205,8 +3205,8 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
     let post = null;            // (side by side: measures fresh twins in their pairs, measureSide2)
     const base = ((n.seed ^ 0x2545F491) + si * 65537) >>> 0;
     const isShort = (a) => !!(a.source.footprint && a.source.footprint.exampleShort);
-    // (and one whose wholes and top number differ, so the pupil sees which number goes where: 1 3/4 before 1 1/2)
-    const short = (a) => { const p = isShort(a) && a.source.q.cell && a.source.q.cell.payload; return p ? 2 * Math.round(anchorHeightMm(a, 1) / 2) + (p.w === p.n ? 1 : 0) : 0; };
+    // (and one whose wholes and top number differ, and shaded and white parts too, so the pupil sees which number goes where: 1 3/4 before 1 1/2, 1 2/4)
+    const short = (a) => { const p = isShort(a) && a.source.q.cell && a.source.q.cell.payload; return p ? 2 * Math.round(anchorHeightMm(a, 1) / 2) + (p.w === p.n || 2 * p.n === p.d ? 1 : 0) : 0; };
     const grow = (want) => {
         const fresh = [];
         while (cands.length < Math.min(want, ANCHOR_MAX) && next < ANCHOR_MAX * 3) {
