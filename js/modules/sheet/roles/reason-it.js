@@ -163,13 +163,15 @@ export function prepare(it, info = {}) {
     // (both groupings, six lines and a list answer: its response is the A / B rings alone, 30 mm, so the two panels stand beside it
     // - with the rings in a row under them the item was 128 mm and L held one, ws-cell-checks LONE-PAGE)
     const ringsBeside = chainEq && place.kind !== 'one' && workW > halfBeside && workW <= (LIVE_W_MM - 30 - 6) / 2;
-    const under = !full && !legacy && !twoCol && !ringsBeside && (story1 ? true : workW > halfBeside && workW <= halfCell);
+    // (a page of ones to 3 wholes - `fullRow`, gen-fractions.js: four part boxes need half the cell, so every item takes it, one panel width a page)
+    const onesRow = partition && !!it.q.cell.payload.fullRow && it.q.cell.payload.form === 'ones';
+    const under = !full && !legacy && !twoCol && !ringsBeside && (story1 || onesRow ? true : workW > halfBeside && workW <= halfCell);
     const wide = !full && (legacy || twoCol || (!under && !ringsBeside && workW > halfBeside));
     const at = (col, row) => (wide ? ` style="grid-column:${col};grid-row:${row}"` : '');
     // the A / B block centres in a cell its row stretches (the cell is 57 / 76 / 113.5 mm by PT-RSN-1 whatever the problem's
     // height): the white splits above and below, never one band under short work (critic r1/r2 R11; owner CL-4b, 2026-11-12)
     const abStyle = full ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
-        : under ? 'margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:4mm'
+        : under ? `margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:${onesRow ? 1 : 4}mm`
         : twoCol ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : wide ? `${legacy ? 'margin-top:auto;margin-bottom:auto' : 'margin-top:0;margin-bottom:auto'};grid-template-columns:1fr ${!legacy && place.kind !== 'one' ? 'auto' : 'minmax(52mm,auto)'};row-gap:3mm`
             : `margin-top:auto;margin-bottom:auto${ringsBeside ? ';grid-template-columns:1fr 1fr 30mm;column-gap:3mm' : ''}`;
@@ -179,11 +181,16 @@ export function prepare(it, info = {}) {
     // the story takes two thirds of the line, and the row under the panels held a Grade 2 story to one item a page at L, critic
     // r6d D1 - the panels then follow both)
     const topResp = (under || twoCol) && story1;
-    const resp = (c) => `<div class="mq-abresp" style="${topResp ? 'flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3mm' : respStyle}">`
+    // (an equation of boxes beside the panels breaks before its "=": in one line it was 88 mm at L and pushed panel B over panel A)
+    const boxAns = (c) => { const h = answerPlaceHtml(place, 'ri-ans', c, key); return !under && place.boxes.some((t) => t.sign === '=') ? `<div${c.size === 'L' ? ' class="mq-boxeq"' : ''} style="max-width:${c.size === 'L' ? 62 : 54}mm">${h}</div>` : h; };
+    // (at L its two lines and the bars over the panels are the whole of a half page: the column closes up to 3 mm, its boxes to 2 mm over the
+    // writing line, so the page holds two)
+    const eqL = (c) => c.size === 'L' && !under && !!place.boxes && place.boxes.some((t) => t.sign === '=');
+    const resp = (c) => `<div class="mq-abresp" style="${eqL(c) ? 'gap:3mm;' : ''}${topResp ? 'flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3mm' : respStyle}">`
         + `<div class="mq-abchoice"${ringsBeside ? ' style="gap:1mm;padding-left:0"' : ''}>${blank({ id: 'ri-a', kind: 'choice', shape: 'choice', text: 'A' }, c, key)}${blank({ id: 'ri-b', kind: 'choice', shape: 'choice', text: 'B' }, c, key)}</div>`
         // (a partition's answer line - "3 1/2 = 3 + 1/2" - goes under its words: in one line it took 80 mm and squeezed A and B at L)
         // (critic r1 D5 / D6 / MN6: a partition's answer is written in boxes under its words, the same two lines on every item)
-        + (place.boxes ? `<div class="mq-frame" style="flex-direction:${under ? 'row' : 'column'};align-items:${under ? 'center' : 'flex-start'};gap:2mm"><span>The answer is</span>${answerPlaceHtml(place, 'ri-ans', c, key)}</div>`
+        + (place.boxes ? `<div class="mq-frame${onesRow && c.size === 'L' ? ' mq-boxeq' : ''}" style="flex-direction:${under ? 'row' : 'column'};align-items:${under ? 'center' : 'flex-start'};gap:${eqL(c) ? 1 : 2}mm"><span>The answer is</span>${boxAns(c)}</div>`
             : place.kind !== 'one' ? '' : `<div class="${answerFrameCls(place, 56)}"${partition && !under ? ' style="flex-wrap:wrap;row-gap:5mm;white-space:normal;max-width:58mm"' : ''}>${partition ? '<span>The answer is</span><span style="white-space:nowrap">' : 'The answer is '}${answerPlaceHtml(place, 'ri-ans', c, key)}.${partition ? '</span>' : ''}</div>`)
         + `</div>`;
     const head = (c) => (topResp ? `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin-bottom:3mm"><div style="flex:1 1 auto;min-width:0">${story(c).replace('margin-bottom:3mm;', '')}</div>${resp(c)}</div>` : story(c));

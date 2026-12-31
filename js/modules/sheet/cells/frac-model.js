@@ -617,6 +617,8 @@ const PW = Object.freeze({
 const pwSize = (ctx) => (sizeOf(ctx) === 'L' ? 'L' : 'M');
 /** The part labels' type: the zone label's, and on a lesson chart panel - drawn at zoom 0.7 - 15 pt, so it prints over 10 pt (critic r1 MN3: 8.4 pt). */
 const pwLabPt = (p, ctx) => (p && p._barsUnder ? 15 : zonePt(ctx));
+/** Task 'ones' on the Opener and Guided at L: its bars in one row under the diagram (as on screen); stacked beside it, the Opener ran 9 mm past the page and Guided dropped its hint line. */
+const pwOnesRow = (p, ctx) => (!!ctx.openerSheet || !!ctx.guided) && p.form === 'ones' && p.model === 'bar' && pwSize(ctx) === 'L';
 /** The part boxes' geometry at the ctx size (mm). */
 function pwGeom(p, ctx) {
     const k = pwSize(ctx), G0 = PW[k];
@@ -624,10 +626,10 @@ function pwGeom(p, ctx) {
     // (a lesson chart panel, `_barsUnder`: an anchor chart read, not written in - 6 mm joins and boxes 2 mm over their digits,
     // so two panels with their bars fit the chart page, lead ruling 2026-11-21 (2))
     const lvl = Number(ctx.scaffoldLevel), shownWork = ctx.state === 'wrong';
-    const drop = isTwin(ctx) ? 8 : p._barsUnder ? 6 : p.form === 'shown' ? G0.figureDrop : p._reason ? (p.form === 'ones' ? (k === 'L' ? 8 : G0.drop) : p._reason === 'bars' ? G0.reasonBarsDrop : G0.reasonDrop) : shownWork ? (pwGrid(p, ctx) ? G0.wrongGridDrop : G0.shownDrop)
+    const drop = isTwin(ctx) ? 8 : p._barsUnder ? 6 : p.form === 'shown' ? G0.figureDrop : p._reason ? (p.form === 'ones' ? (k === 'L' ? 5 : 8) : p._reason === 'bars' ? G0.reasonBarsDrop : G0.reasonDrop) : shownWork ? (pwGrid(p, ctx) ? G0.wrongGridDrop : G0.shownDrop)
         // (the Opener's full-width Model and its Guided row share one page with the Steps; at L a Guided row on the 2 x 2 bars is short, so
         // its hint line and its rules fit the page - critic r1 MN1 / D2 / D3)
-        : ctx.openerSheet && p.model === 'bar' ? G0.openerDrop : ctx.guided && k === 'L' && pwGrid(p, ctx) ? 10
+        : ctx.openerSheet && p.model === 'bar' ? G0.openerDrop : pwOnesRow(p, ctx) ? G0.openerDrop : ctx.guided && k === 'L' && pwGrid(p, ctx) ? 10
         : ctx.lessonSheet && k === 'L' ? 8 : ctx.reviewSheet && p.model !== 'bar' ? G0.reviewDrop : ctx.guided ? (p.model === 'bar' ? G0.teachDrop : G0.guidedDrop)
         : lvl >= 2 ? (p.model === 'bar' || k === 'M' ? G0.teachDrop : G0.drop) : p.model === 'bar' ? G0.modelDrop : G0.offDrop;
     const G = Object.assign({}, G0, { drop });
@@ -637,7 +639,7 @@ function pwGeom(p, ctx) {
     const tight = !!p._reason && p.form === 'ones';
     const wholeW = blankWidth(1, k) + (tight ? 2 : 6), fracBar = blankWidth(2, k), fracW = fracBar + (tight ? 3 : 6);
     // (a made-up pupil's boxed mixed number at L is read, not written in: its boxes 2 mm over their digits, so two stand on a page - r1 D12)
-    const partH = 2 * hw + (p._barsUnder ? 2 : shownWork && k === 'L' && p.form === 'name' ? 4 : 8);
+    const partH = 2 * hw + (p._barsUnder ? 2 : pwOnesRow(p, ctx) ? 4 : (shownWork && k === 'L' && p.form === 'name') || (p._reason && p.form === 'ones') ? 4 : 8);
     const ones = p.form === 'ones' ? Math.max(1, Math.round(Number(p.w) || 1)) : 1;
     const gap = ones > 1 ? G.onesGap : 16;
     const parts = [...Array.from({ length: ones }, () => wholeW), fracW];
@@ -652,7 +654,7 @@ function pwGeom(p, ctx) {
     // compose: the whole box is the writing place - a wholes zone beside the fraction slot
     const writeTop = p.form === 'compose' || p.form === 'name';
     const topW = writeTop ? Math.max(G.topW, wholeW + 2 + fracW) : G.topW;
-    const topH = writeTop ? Math.max(partH, 2 * hw + 4.6) : G.topH;
+    const topH = writeTop ? Math.max(partH, 2 * hw + 4.6) : pwOnesRow(p, ctx) ? G.topH - 4 : k === 'L' && p._reason && p.form === 'ones' ? G.topH - 6 : G.topH;
     const lab = pwLabPt(p, ctx) * PT_MM * 1.35;
     const W = Math.max(topW, rowW);
     return { k, G, hw, wholeW, fracBar, fracW, partH, parts, gap, colW, rowW, maxW, minW: Math.max(minW, topW), topW, topH, lab, W, H: topH + G.drop + partH + 1.5 + lab };
@@ -851,13 +853,19 @@ function partitionRow(p, ctx) {
     // the diagram: they wrapped over it and the page ran 13 mm past its foot (ws-print-lint: cell and page overflow). The bars go under, in
     // one row the cell's width; the measure draws the same, so the page is planned at the height it prints.)
     // (`_barsRow`: a judging cell's statement column, that many mm wide - true-false.js at L: the bars under the diagram at its full size)
-    const barsRow = Number(p._barsRow) > 0 ? Number(p._barsRow) : 0;
+    const barsRow = Number(p._barsRow) > 0 ? Number(p._barsRow) : pwOnesRow(p, ctx) ? 170 : 0;
     const narrowCols = !isTwin(ctx) && !barsRow && !(Number(p._barsUnder) > 0) && Number(ctx && ctx.columns) >= 2 && Math.floor(Number(ctx.columns)) === Number(ctx.columns);
     if (!isTwin(ctx) && (Number(p._barsUnder) > 0 || narrowCols || barsRow)) {
         const under = barsRow || (Number(p._barsUnder) > 0) ? barsRow || Number(p._barsUnder) : 186 / Number(ctx.columns) - 6;
         const rowMm = Math.max(60, Math.min(under - 8, 170));
         return `<div class="fm-row fm-pw-row" data-fm-model="bar" data-fm-bars-under="1" style="display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;gap:${L(ctx, 2.5)};">`
             + `${diagram}${pwBars(p, ctx, rowMm)}</div>`;
+    }
+    // (task 'ones' on screen: a part box for every whole leaves no room beside it, and four bars stacked under it put CHECK 390 px below
+    // the default card's - critic r1 MN8. Its bars stand in one row under the diagram, whatever the number)
+    if (isTwin(ctx) && p.form === 'ones') {
+        return `<div class="fm-row fm-pw-row" data-fm-model="bar" data-fm-bars-under="1" style="display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;gap:${L(ctx, 3)};">`
+            + `${diagram}${pwBars(p, ctx, 116)}</div>`;
     }
     // model on: the bars at the left, the diagram centred in the width after them (card Q10, EB-SIDE); on a narrow
     // screen card the bars stand above the diagram (flex-wrap)

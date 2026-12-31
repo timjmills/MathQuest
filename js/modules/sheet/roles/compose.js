@@ -443,7 +443,8 @@ export function stackSlashFracs(html) {
 export function answerPlaceHtml(place, id, ctx, key) {
     if (place.kind === 'none') return '';
     if (place.boxes) {
-        const w = { M: 16, L: 18 }[ctx.size] || 16;
+        // (a row of ones and the fraction, four boxes at L: 15 mm each, so the row stays one line)
+        const w = place.boxes.length > 3 ? 15 : { M: 16, L: 18 }[ctx.size] || 16;
         const box = (sid) => blank({ id: sid, kind: 'number', shape: 'box', widthMm: w, graded: false }, ctx, slotOnly(key, sid));
         const html = place.boxes.map((t, i) => (t.sign ? `<span class="mq-fixglue mq-fixsym">${t.sign}</span>` : '')
             + (t.b ? `<span class="mq-frac mq-fixfrac"><span>${box(`${id}-${i}`)}</span><span>${box(`${id}-${i}d`)}</span></span>` : box(`${id}-${i}`)));
