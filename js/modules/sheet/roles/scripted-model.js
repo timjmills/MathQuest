@@ -21,6 +21,7 @@ import { isWideRow } from '../cells/count-row.js';
 import { stepTemplateOf } from '../anchors.js';
 import { dotTile, countCueRow } from './guided.js';
 import { rowCapMm, koMm } from '../layout.js';
+import { getProvider } from '../index.js';
 
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
 export const MEASURE_LEVEL = 3;
@@ -224,6 +225,23 @@ function dealOf(n, perFirst, perCont) {
     }
     return caps;
 }
+/**
+ * The fewest pages P whose pages hold n states of height Hs with the Say band on page P only, each page 2 or more; null when none.
+ * `lastH`: the last state's own height (a state that alone draws its writing lines).
+ */
+function exactDealOf(n, Hs, m, mCont, lastH = Hs) {
+    const capAt = (k, P) => {
+        const room = (k ? mCont.budget : m.budget) - m.strip - (k === P - 1 ? m.say : 0);
+        return k === P - 1 && lastH !== Hs ? (room < lastH ? 0 : 1 + Math.floor((room - lastH) / Hs)) : Math.floor(room / Hs);
+    };
+    for (let P = 1; P <= n; P++) {
+        const caps = Array.from({ length: P }, (_, k) => capAt(k, P));
+        if (P === 1 && caps[0] >= n) return [n];
+        const even = P > 1 ? spread(n, caps) : null;
+        if (even) return even;
+    }
+    return null;
+}
 const hasLone = (deal, n) => n > 1 && deal.some((c) => c === 1);
 
 /* ======================================================================= the fact Model */
@@ -259,6 +277,38 @@ const FACT_MODEL_CSS = `<style data-mq-factmodel>
 :is(.ws-page,.ws-sheet) .mq-mjots{font-size:var(--ws-text);line-height:1.25;text-align:center;color:#949494}
 :is(.ws-page,.ws-sheet) .mq-mgap{display:inline-block;width:2.4em;height:.9em;border-bottom:1pt solid #949494;vertical-align:baseline}
 </style>`;
+/**
+ * MODEL-PAGES (lf-ops-sizes critic r1 F11): the layouts a provider's `modelFit` opens to a full-width step-state Model that would take
+ * more than one page - area_model_4by1 M printed 2 states a page on 3 pages, area_model_2by2 / 3by2 L ONE a page on 4. The digits
+ * and boxes keep their size; each state's height is its measured one less what the layout gives back:
+ *   tight   the step text's band is one line tall when every text is one line (it is always reserved two);
+ *   late    also, the lines the LAST step writes on (the template's `lateLines`: an area model's add lines) are drawn from the last
+ *           state on - they stood empty in every state before it.
+ * The first that takes the fewest pages wins; null when neither saves a page.
+ */
+function fitLayout(it, steps, H, deal, m, mCont, ctx) {
+    const lineMm = m.textPt * 1.3 * (25.4 / 72), charMm = 0.52 * m.textPt * (25.4 / 72);
+    // (the last step - "Add the parts: 8,000 + 2,400 + 320 + 1,000 + 300 + 40 = 12,060." - may keep its two lines)
+    const wraps = (t) => String(t).length * charMm > 186 - 8 - 9.5;
+    const n = steps.length, tightH = H - lineMm, lastTwo = wraps(steps[n - 1]);
+    if (steps.slice(0, -1).some(wraps)) return null;
+    const lastH = lastTwo ? H : tightH;
+    const tries = [{ lastTwo, H: tightH, lastH }];
+    const t = stepTemplateOf(it);
+    const late = t && typeof t.lateLines === 'function' ? t.lateLines(it.q.cell.payload || {}, ctx) : null;
+    if (late && late.mm > 0) tries.push({ lastTwo, H: tightH - late.mm, lastH, late: late.payload });
+    let best = null;
+    for (const x of tries) {
+        const d = exactDealOf(n, x.H, m, mCont, x.lastH);
+        if (d && d.length < (best ? best.deal.length : deal.length)) best = Object.assign(x, { deal: d });
+    }
+    return best;
+}
+/** A PDF drops some of the grid's gap rules (white cells over an ink ground: sheet-kit.css ROWRULES), so a `modelFit` Model draws them. */
+const MODEL_RULES_CSS = '<style data-mq-modelrules>:is(.ws-page,.ws-sheet) .ws-grid.mq-mrules>.ws-cell{outline:var(--ws-cell) solid var(--ws-ink)}</style>';
+/** The item's provider declares `modelFit`. */
+const modelFitOf = (it) => { const q = (it && it.q) || {}; try { return getProvider(q.categoryId || '', q.skillId || '').modelFit === true; } catch (e) { return false; } };
+
 /** The grey lines and the dot tile the steps 0..k have drawn. */
 function drawnUpTo(steps, k) {
     const lines = [];
@@ -432,6 +482,13 @@ export function plan(input = {}) {
     // page holds a lone state where the same pages allow it ([3, 1] -> [2, 2], [3, 3, 1] -> [3, 2, 2]; critic r2 D8, r4 D12).
     let deal = dealOf(steps.length, Math.max(1, Math.floor(room1 / H)), Math.max(1, Math.floor(roomC / H)));
     let tightTop = false;
+    // (MODEL-PAGES: a full-width step-state Model of more than one page takes a layout that saves a page)
+    const canFit = !marks && !story && modelFitOf(it) && !!stepStatesFor(it, steps);
+    let late = null, lastH = 0, lastTwo = false;
+    if (canFit && cols === 1 && it.statesMeasured && deal.length > 1) {
+        const f = fitLayout(it, steps, H, deal, m, mCont, ctx);
+        if (f) { H = f.H; deal = f.deal; tightTop = true; lastTwo = f.lastTwo; late = f.late || null; lastH = f.lastH !== f.H ? f.lastH : 0; }
+    }
     if (marks && cols === 1) {
         // A COUNT ROW (marks non-null: the count-row template with the provider's traced steps) re-plans. Its candidates:
         //  - the step text on one line (critic r1 D5: every step <= 48 characters is one line across the full-width state);
@@ -456,17 +513,7 @@ export function plan(input = {}) {
         // already fit keeps its page; chosen before a merge. ws-cell-checks SM-STATE-PARITY.)
         const oneTopMm = m.textPt * 1.3 * (25.4 / 72) + 4;
         if (!it.statesMeasured && steps.every((t) => t.length <= 48)) texts.push({ tH: oneTopMm, one: 2, tight: true });
-        const exactDeal = (n, Hs) => {
-            // the fewest pages P whose pages hold n states with the Say band on page P only, each page >= 2 when that can be
-            const capAt = (k, P) => Math.floor(((k ? mCont.budget : m.budget) - m.strip - (k === P - 1 ? m.say : 0)) / Hs);
-            for (let P = 1; P <= n; P++) {
-                const caps = Array.from({ length: P }, (_, k) => capAt(k, P));
-                if (P === 1 && caps[0] >= n) return [n];
-                const even = P > 1 ? spread(n, caps) : null;
-                if (even) return even;
-            }
-            return null;   // no lone-free deal: the greedy deal (dealOf) stands
-        };
+        const exactDeal = (n, Hs) => exactDealOf(n, Hs, m, mCont);   // (null: no lone-free deal, the greedy deal (dealOf) stands)
         const better = (a, b) => { for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return a[k] < b[k]; return false; };
         let best = null;
         for (const v of variants) for (const t of texts) {
@@ -487,7 +534,7 @@ export function plan(input = {}) {
     // A FACT page (factRows; lf-ops facts-roles task, RUBRIC H13): the short fact beside its step text left 35 % of the state
     // cell and 48-72 % of the text cell empty. Its states stand side by side instead, one column a state, each with its
     // step text over it at one height (the facts level), so the row is as tall as one fact and the longest step's text.
-    let across = 0, textMm = 0;
+    let across = 0, textMm = 0, lastTextMm = 0;
     // (a fact too wide for one column a state - div_facts' "42 ÷ 7 = ___" at L - takes two a row: 2 + 2)
     // A TALL state beside its step text (lf-roles, RUBRIC H13; ws-empty-band EB-BAND / EB-SIDE on the text cell): a function
     // table 74 mm tall beside a one-line step left 60-80 % of the text cell empty, and two states a page left half of page 1
@@ -498,28 +545,37 @@ export function plan(input = {}) {
     const rowMarks = !!marks && it.q && it.q.cell && it.q.cell.template === 'count-row';
     const tallBeside = !factRows(input) && !rowMarks && !story && cols === 2 && steps.length >= 2 && steps.length <= 5
         && hMinAt([it], 2, ctx) * 0.7 >= textH2 && deal.length > 1;
-    const acrossOk = (a, em = 0.5) => {
+    // (`own`: the last `own` states stand in a row of their own at full width, their step text one line)
+    const acrossOk = (a, em = 0.5, texts = steps, own = 0) => {
         if (!tallBeside) return true;
         const colW = 186 / a - 6 - 9.5;
         const charMm = em * m.textPt * (25.4 / 72);
-        const lines = Math.max(...steps.map((t) => Math.max(1, Math.ceil((String(t).length * charMm) / colW))));
-        return lines <= 2 && Math.ceil(steps.length / a) * (hMinAt([it], a, ctx) + lines * m.textPt * 1.3 * (25.4 / 72) + 4) <= room1;
+        const lines = Math.max(...texts.map((t) => Math.max(1, Math.ceil((String(t).length * charMm) / colW))));
+        const h = hMinAt([it], a, ctx) + 4, lineMm = m.textPt * 1.3 * (25.4 / 72);
+        return lines <= 2 && (own ? Math.floor(steps.length / a) * (h + lines * lineMm) + h + lineMm : Math.ceil(steps.length / a) * (h + lines * lineMm)) <= room1;
     };
     // (FIVE states - a provider's five worked steps, function_table_easy since its PT-MOD-1 marks: 3 + 2, a row of three over a
     // row of two, never a 2 x 3 grid with an empty state cell, MOD-GRID; lf-roles r8)
-    const acrossAt = (factRows(input) || tallBeside) && !rowMarks && !story && steps.length >= 2 && steps.length <= 4
-        ? [steps.length, 2].find((a) => steps.length % a === 0 && fitsAt([it], a, ctx) && acrossOk(a))
+    // (MODEL-PAGES: five column states that took 3 + 2 on two pages stand two across, 2 + 2 + the product state full width, with
+    // the provider's short step texts; four that took 2 + 2 because their long texts wrap to three lines stand 2 x 2 with them)
+    const briefs = providerWorkedSteps(it, 6).map((s) => s.short || s.text);
+    const briefAcross = canFit && tallBeside && (steps.length === 5 || steps.length === 4) && briefs.length === steps.length && fitsAt([it], 2, ctx) && acrossOk(2, 0.5, briefs, steps.length % 2);
+    const longAcross = (factRows(input) || tallBeside) && !rowMarks && !story && steps.length >= 2 && steps.length <= 4
+        ? [steps.length, 2].find((a) => steps.length % a === 0 && fitsAt([it], a, ctx) && acrossOk(a)) || 0
         : tallBeside && steps.length === 5 && fitsAt([it], 3, ctx) && acrossOk(3, 0.6)
             // (the state draws the SAME at three columns as at two - a word bank that wraps narrower changes the drawing from
             // state to state: identify L, lf-roles r8)
             && hMinAt([it], 3, ctx) <= hMinAt([it], 2, ctx) * 1.02 ? 3 : 0;
+    const twoAcross = !longAcross && briefAcross, acrossAt = longAcross || (twoAcross ? 2 : 0);
     if (acrossAt) {
+        if (acrossAt === 2 && twoAcross) steps = briefs;
         across = acrossAt;
         const colW = 186 / across - 6 - 9.5;
         const charMm = 0.5 * m.textPt * (25.4 / 72);
         const lines = Math.max(...steps.map((t) => Math.max(1, Math.ceil((String(t).length * charMm) / colW))));
         textMm = lines * m.textPt * 1.3 * (25.4 / 72) + 4;
         H = hMinAt([it], across, ctx) + textMm;
+        if (across === 2 && twoAcross && steps.length % 2) lastTextMm = m.textPt * 1.3 * (25.4 / 72) + 4;
         deal = [steps.length];
         laid = false;
     }
@@ -530,7 +586,7 @@ export function plan(input = {}) {
     // not the tab keep-out; taken off too, the word-work state's ink ran 0.8 mm past its rule at L and covered the frame's foot in print)
     // (a one-column stepState state - stepStatesFor, lf-ops sizes r2 - is drawn at its measure too: the area model's L states ran
     // 1.3 mm past their cells with the keep-out taken off)
-    if (!laid) { const off = it.statesMeasured && !across && cols !== 2 && stepStatesFor(it, steps) ? 1 : 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
+    if (!laid) { const off = (it.statesMeasured && !across && cols !== 2 && stepStatesFor(it, steps)) || (twoAcross && steps.length === 4) ? 1 : 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
     const ans = answerOf(it);
     // the sentence story: the step that first writes each place (the provider's worked-step marks)
     const writtenAt = new Map();
@@ -549,11 +605,12 @@ export function plan(input = {}) {
     const itRender = it.stateRender || it.render;
     const stateItem = (i) => smState(planItem(it, {
         cols: across || cols, level: 3, nolabel: true,
-        render: (c, o) => (across ? `<div class="mq-steptop" style="height:${textMm.toFixed(1)}mm">${stepText(i)}</div>` : cols === 1 ? `<div class="mq-steptop"${tightTop ? ' style="height:calc(1.3em + 4mm)"' : ''}>${stepText(i)}</div>` : '')
+        render: (c, o) => (canFit && i === 0 ? MODEL_RULES_CSS : '') + (across ? `<div class="mq-steptop" style="height:${(i === steps.length - 1 && lastTextMm ? lastTextMm : textMm).toFixed(1)}mm">${stepText(i)}</div>` : cols === 1 ? `<div class="mq-steptop"${tightTop && !(lastTwo && i === steps.length - 1) ? ' style="height:calc(1.3em + 4mm)"' : ''}>${stepText(i)}</div>` : '')
             + (story ? sentenceFrameAt(itRender(Object.assign({}, c, { state: 'answered' }), o), writtenAt, i) : itRender(stateCtx(Object.assign({}, c, { state: 'blank' }), ssW, i), Object.assign({}, o, it.template === 'vocab-pick3' && cols === 1 ? { payload: Object.assign({}, o && o.payload, { wideState: true }) } : {},
                 marks ? (Object.keys(marks[i]).length ? { payload: Object.assign({}, o && o.payload, { traceSlots: marks[i], traceNew: marks[i].__new || [] }) } : {})
                     : stAt(i) ? Object.assign({ payload: Object.assign({}, o && o.payload, stAt(i).payload) }, stAt(i).answer && ans ? { shown: ans, ink: 'trace' } : {})
-                        : i === steps.length - 1 && ans && !ssW ? { shown: ans, ink: 'trace' } : {}))),
+                        : i === steps.length - 1 && ans && !ssW ? { shown: ans, ink: 'trace' } : {},
+                late && i < steps.length - 1 ? { payload: Object.assign({}, o && o.payload, late) } : {}))),
     }));
     const textItem = (i) => ({
         render: () => stepText(i),
@@ -575,9 +632,15 @@ export function plan(input = {}) {
         const evenTwo = caps.length === 2 && caps[0] === 2 && caps[1] === 2;   // (the honest 2 + 2 split: four states, two a page)
         const noLone = !across && i + take.length < steps.length && (take.length < fitsHere || evenTwo) && steps.length - i - take.length >= 2 ? 'mq-model-nolone' : '';
         const grid = split ? null : across ? gridPart(cells, { cols: across, rows: acrossRows, cellH: H, labels: 'none' }) : gridPart(cells, { cols, rows: take.length, cellH: H, labels: 'none', cls: noLone });
+        // (the last state alone draws its writing lines: its row is taller, each other row its own drawing's height)
+        if (lastH && grid && i + take.length >= steps.length) {
+            grid.height = `${Math.round(((take.length - 1) * H + lastH) * 100) / 100}mm`;
+            grid.rowsTpl = take.map((k) => `${Math.round((k === steps.length - 1 ? lastH : H) * 10) / 10}fr`).join(' ');
+        }
         // (3 + 2: the full rows in `across` columns, the rest in a grid of their own count, same row height)
         const grids = split ? [gridPart(cells.slice(0, across * Math.floor(take.length / across)), { cols: across, rows: Math.floor(take.length / across), cellH: H, labels: 'none' }),
-            gridPart(cells.slice(across * Math.floor(take.length / across)), { cols: take.length % across, rows: 1, cellH: H, labels: 'none' })] : null;
+            gridPart(cells.slice(across * Math.floor(take.length / across)), { cols: take.length % across, rows: 1, cellH: lastTextMm ? H - textMm + lastTextMm : H, labels: 'none' })] : null;
+        if (canFit) (grids || [grid]).forEach((g) => { g.cls = `${g.cls} mq-mrules`; });
         const storyHtml = story ? `<div class="mq-wwstory mq-modelstory" style="padding:1.5mm 4mm 2mm;font-size:${m.textPt + 2}pt;line-height:1.3;">${story.map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : '';
         const sections = [{ kind: 'band', label: 'Model:', instr: instructionText('trace-say'), ...(story ? { contents: [{ kind: 'html', html: storyHtml }, grid] } : grids ? { contents: grids } : { content: grid }) }];
         i += take.length;

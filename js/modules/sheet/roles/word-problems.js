@@ -124,6 +124,13 @@ export function modelOnly(html, template) {
     return html.slice(0, start) + html.slice(end + 6);
 }
 
+/** An area model of two rows at M: its story's work space draws the parts, then a blank strip to add them in (WP-FILL). */
+const ADD_STRIP_MM = 18;
+const gridModel = (it, size) => {
+    const pl = (it.q && it.q.cell && it.q.cell.payload) || {};
+    return size === 'M' && it.template === 'area-model' && Array.isArray(pl.rows) && pl.rows.length >= 2;
+};
+
 /** The noun of a story's label, as printed beside a Kindergarten number box. */
 const nounOf = (st) => String(st.label || '').trim();
 
@@ -174,9 +181,12 @@ export function prepare(it, info = {}) {
         if (model) {
             let m = '';
             // R3: a take-away picture is drawn uncrossed on the pupil page (the pupil crosses out).
-            const mp = it.template === 'counters' ? { payload: { crossOnKey: true } } : {};
+            // (critic r1 word problems M, WP-FILL: a grid area model - 2 rows - with its two add lines held ONE story on the page, the work
+            // space half empty under it. The model prints without those lines, over a blank strip to add in, and two stories fit.)
+            const grid = gridModel(it, c.size);
+            const mp = it.template === 'counters' ? { payload: { crossOnKey: true } } : grid ? { payload: { noWork: true } } : {};
             try { m = modelOnly(it.render(c, Object.assign({ cols: 1, prompt: false }, mp)), it.template); } catch (e) { m = ''; }
-            if (m) space = `<div class="mq-wpspace mq-wpmodel"><small>work space</small><div>${m}${answered && st.equation ? `<b class="mq-wpsentence" data-ws-ink="solid">${esc(st.work || st.equation)}</b>` : ''}</div></div>`;
+            if (m) space = `<div class="mq-wpspace mq-wpmodel"><small>work space</small><div>${m}${grid && !answered ? `<div style="height:${ADD_STRIP_MM}mm"></div>` : ''}${grid && answered ? `<div style="height:${ADD_STRIP_MM}mm;display:flex;align-items:center">` : ''}${answered && st.equation ? `<b class="mq-wpsentence" data-ws-ink="solid">${esc(st.work || st.equation)}</b>` : ''}${grid && answered ? '</div>' : ''}</div></div>`;
         }
         if (!space) space = `<div class="mq-wpspace"><small>work space</small>${answered && st.equation ? `<b class="mq-wpsentence" data-ws-ink="solid">${esc(st.work || st.equation)}</b>` : ''}</div>`;
         const labelPart = kLevel
