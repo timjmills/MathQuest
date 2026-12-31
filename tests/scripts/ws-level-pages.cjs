@@ -24,6 +24,7 @@
 // KEY-SAME      the key's worked example and first lesson try carry the pupil page's marks in the same places (r6 D2).
 // LENGTHS-LIVE  "different digit counts" ticked deals such a pair, and the missing-0 step has a pair that needs it (r7 D5).
 // EDGE-ROOM     the Guided Model's marked line, its grey underline too, keeps 1.9 mm from its cell's rules (r9 D2).
+// ROW-LOOSE     a stacked Guided row of a lesson has under 30 % white over and under its line (r10 D1).
 // ROW-PULLED    a lesson's one-line compare cell is never pulled past 31 mm by the Steps beside it (r9 D1).
 // CIRCLE-LEVEL  the circles of the Guided page's first row, the Model's too, stand within 1 mm (r8 D1).
 // HINT-WRAP     a hint never leaves one word on its last line (r7 D4).
@@ -142,7 +143,9 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             const edges = [...document.querySelectorAll('.ws-cell .pv-compare')].filter((e) => e.querySelector('[data-pv-mark="win"]')).map((e) => { const c = box(e.closest('.ws-cell')), ws = [...e.querySelectorAll('[data-pv-mark="win"], [data-pv-box]')].map(box), l = { left: Math.min(...ws.map((w) => w.left), box(e.firstElementChild).left), right: Math.max(...ws.map((w) => w.right)) }; return Math.min(l.left - c.left, c.right - l.right) / mm; });
             const edge = edges.length ? Math.min(...edges) : 0;
             const pulled = [...document.querySelectorAll('.pv-compare')].filter((e) => !e.closest('.mq-chartgrid') && !e.closest('.ws-cell').querySelector('.ws-label, [data-ws-label]') && e.closest('.ws-cell')).map((e) => box(e.closest('.ws-cell')).height / mm).filter((h) => h > 31).map((h) => `a one-line cell ${h.toFixed(1)} mm tall`)[0] || '';
-            return { edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            // (stacked one-line rows of a lesson's Guided grid: the white over and under the circle's line, as a share of the row)
+            const loose = [...document.querySelectorAll('.pv-compare')].filter((e) => { const c = e.closest('.ws-cell'), g = c && c.closest('.ws-grid'); return g && !g.classList.contains('mq-chartgrid') && c.classList.contains('mq-lvcenter') && !c.querySelector('[data-ws-label]') && getComputedStyle(g).gridTemplateColumns.split(' ').length === 1; }).map((e) => { const c = box(e.closest('.ws-cell')), t = box(e.querySelector('[data-ws-slot]')); k = e.querySelector('[data-pv-mark="count"]'); return Math.max((k ? box(k).top : t.top) - c.top, c.bottom - t.bottom) / c.height; }).filter((x) => x >= 0.3).map((x) => `a stacked Guided row ${Math.round(x * 100)} % empty on one side`)[0] || '';
+            return { loose, edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
         const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
@@ -161,6 +164,7 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             if (/It is 0\./.test(got.text) && !two.some(needs) && !/0/.test(got.model.join(''))) bad.push(`LENGTHS-LIVE ${at}: the missing-0 step and no pair that needs it`);
         }
         if (on('EDGE-ROOM') && got.edge && got.edge < 1.9) bad.push(`EDGE-ROOM ${at}: the Model's line stands ${got.edge.toFixed(1)} mm from its cell rule`);
+        if (on('ROW-LOOSE') && role === 'lesson' && got.loose) bad.push(`ROW-LOOSE ${at}: ${got.loose}`);
         if (on('ROW-PULLED') && role === 'lesson' && got.pulled) bad.push(`ROW-PULLED ${at}: ${got.pulled}`);
         if (on('CIRCLE-LEVEL') && got.uneven) bad.push(`CIRCLE-LEVEL ${at}: the circles of the first Guided row are ${got.uneven} mm apart`);
         if (on('LENGTHS-LIVE') && role === 'lesson' && opts.lengths && opts.lengths !== 'equal') {

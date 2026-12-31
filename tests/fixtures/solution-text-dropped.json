@@ -1,0 +1,31 @@
+{
+ "about": "ws-solution-text SOL-DROPPED pin (shrink-only): lines per skill at 4 seeds that solution-display.js generateSolutionSteps leaves out or swaps because its branch built a broken line. The branch owner fixes the branch, then lowers the count (--write-pins).",
+ "owner": "lf-placevalue (solution-display.js branches; design/status/lf-placevalue.md, Show Solution text fix)",
+ "skills": {
+  "addition:nl_add": 2,
+  "all_mixed:all_domains_mixed": 4,
+  "area_perimeter:area": 2,
+  "area_perimeter:composite_area_perimeter": 4,
+  "area_perimeter:composite_shapes": 4,
+  "area_perimeter:mixed_area_perimeter": 1,
+  "area_perimeter:perimeter": 2,
+  "area_perimeter:volume": 1,
+  "area_perimeter:volume_composite": 4,
+  "decimals:mult_decimal": 8,
+  "division:div_check_by_multiplying": 4,
+  "division:div_equation_parts": 4,
+  "division:div_fix_estimate": 4,
+  "division:missing_mult_div": 4,
+  "division:mixed_division": 2,
+  "division:remainder_too_big": 4,
+  "fractions:compare": 4,
+  "fractions:compare_fractions_nl": 8,
+  "integers:add_negative": 1,
+  "measurement:capacity": 4,
+  "multiplication:mixed_multiplication": 1,
+  "multiplication:repeated_add_to_mult": 4,
+  "patterns:count_by_fill": 2,
+  "subtraction:nl_sub": 2,
+  "subtraction:sub_check_by_adding": 4
+ }
+}

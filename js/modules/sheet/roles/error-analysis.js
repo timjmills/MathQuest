@@ -591,8 +591,8 @@ export function prepare(it, info = {}) {
     const slots = { 'ea-ok': isWrong ? '' : '✓', 'ea-fix': isWrong ? '✓' : '' };
     // The fix is written the way the item writes its own numbers: "1,000,000" beside an item that
     // prints "981,156", never "1000000" (critic round 3).
-    const commas = /\d,\d{3}/.test(`${q.printText || ''} ${q.text || ''} ${q.printAnswer || ''}`);
-    const fixText = commas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
+    const bigCommas = /\d,\d{3}/.test(`${q.printText || ''} ${q.text || ''} ${q.printAnswer || ''}`);
+    const fixText = bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
     if (kind === 'parts') P.parts.forEach((x, i) => { slots[`ea-ans-${i}`] = isWrong ? x.value : ''; });
     if (kind === 'line') (partsOfList(correct) || []).forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });

@@ -65,6 +65,10 @@
 //                1-point cells keep their tries (the Model and 3 at least).
 //   GUIDED-MODEL-ALONE page 1 of a Guided sheet holds the Model AND its hinted try when both fit the drawn page (§2.3).
 //   GUIDED-COUNT-TIGHT continuation-page count rows are held to their measured height (lf-roles r11 X1, EB-BAND).
+//   NON-LIVE-ID  (critic d2d5 r2: "Pre-skill check: subtracting sub 50" printed for subtraction:sub_50, not a skill) print-sheet.js
+//                buildSheet refuses an id that is not in SKILLS, by name, on every kind of reference a request carries (sections,
+//                mixedSkills, practiceSheets); a live, a retired, an aliased and an other-category id are not refused; and every id the lesson library,
+//                the detailed lessons, the prerequisite lists, the providers' preSkills, the presets and SKILL_WRM can hand it is known.
 //   node tests/scripts/ws-roles-unit.mjs [--only KEYJOIN-ROLE,REVIEW-TITLE,MOD-ACROSS,INSTR-FOLLOWS,REVIEW-MIXED,KEY-TRUE-BLANK,GUIDED-MODEL-SPAN,GUIDED-STACK-SIDE,GUIDED-MODEL-ROW,ONE-ROW-CAP]
 // Last line `ws-roles-unit: OK (...)` / `ws-roles-unit: FAIL - n finding(s)`; exit 1 on FAIL.
 // MQ_ROOT=<tree> checks another checkout's roles (ws-backtest commit-pair rows).
@@ -707,6 +711,66 @@ if (on('RI-TWOSTEP')) {
         if (!/grid-template-columns:1fr;/.test(ab)) findings.push(`RI-TWOSTEP: A and B of a two-step story stand side by side (${ab.slice(0, 80)}) - its 107-115 mm step columns run out of a half cell`);
         if ((html.match(/story/g) || []).length !== 1 + 2 && !/>story</.test(html)) findings.push('RI-TWOSTEP: the story is not printed once over A and B');
     } catch (e) { findings.push(`RI-TWOSTEP: ERROR ${String(e && e.stack || e).split('\n').slice(0, 2).join(' ')}`); }
+}
+
+if (on('NON-LIVE-ID')) {
+    const js = (rel) => import(pathToFileURL(path.join(ROOT, 'js/modules', rel)).href);
+    const { loadApp } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), 'ws-card-rulings.mjs')).href);
+    const { data } = await loadApp(ROOT);
+    const log = console.log; const mute = (v) => { for (const k of ['log', 'warn', 'error']) console[k] = v ? () => {} : log; };
+    const PS = await js('print-sheet.js');
+    const AL = await js('skill-aliases.js');
+    const refusal = (e) => /is not a skill|are not skills/.test(String(e && e.message));
+    // (a refusal is a rejection before any page work; a request that is let through is left running and never read)
+    const ask = async (req) => {
+        mute(true);
+        try { return await Promise.race([PS.buildSheet(req).then(() => null, (e) => e), new Promise((r) => { setTimeout(() => r(null), 60); })]); } catch (e) { return e; } finally { mute(false); }
+    };
+    const ref = (k) => ({ categoryId: k.split(':')[0], skillId: k.split(':')[1] });
+    const DEAD = 'subtraction:sub_50', LIVE = 'subtraction:sub_50_no_regroup';
+    for (const [what, req] of [
+        ['pre-skill-check section', { role: 'pre-skill-check', sections: [{ skills: [ref(DEAD)] }] }],
+        ['independent section, second skill', { role: 'independent', sections: [{ skills: [ref(LIVE), ref(DEAD)] }] }],
+        ['titled request', { role: 'pre-skill-check', sections: [{ skills: [ref(DEAD)] }], header: { titleText: 'x' } }],
+        ['lesson mixedSkills', { role: 'lesson', sections: [{ skills: [ref(LIVE)] }], mixedSkills: [ref(DEAD)] }],
+        ['lesson practiceSheets', { role: 'lesson', sections: [{ skills: [ref(LIVE)] }], practiceSheets: [{ skill: ref(DEAD) }] }],
+    ]) {
+        checks++;
+        const e = await ask(req);
+        if (!refusal(e) || !String(e.message).includes(DEAD)) findings.push(`NON-LIVE-ID ${what}: ${DEAD} (not in SKILLS) was not refused by name (${e ? String(e.message).slice(0, 80) : 'built'})`);
+    }
+    const retired = Object.entries(data.SKILLS).flatMap(([c, l]) => l.filter((s) => s.retired).map((s) => `${c}:${s.v}`));
+    const alias = Object.keys(AL.SKILL_ALIASES).filter((k) => k.includes(':'));
+    // (addition:sub_facts: a live skill queued under another category, which the simple print names and prints)
+    for (const k of new Set([LIVE, 'addition:sub_facts', ...retired, ...alias])) {
+        checks++;
+        const e = await ask({ role: 'independent', sections: [{ skills: [ref(k)] }] });
+        if (refusal(e)) findings.push(`NON-LIVE-ID ${k}: a live, retired, aliased or other-category id was refused`);
+    }
+    // the ids the app's own tables can hand to buildSheet
+    const known = (k) => (data.SKILLS[ref(k).categoryId] || []).some((s) => s.v === ref(k).skillId) || AL.mergedSkillFor(ref(k).categoryId, ref(k).skillId).aliased;
+    const from = new Map();
+    const put = (k, w) => { if (!from.has(k)) from.set(k, w); };
+    const walk = (o, w, keys, seen = new Set()) => {
+        if (!o || typeof o !== 'object' || seen.has(o)) return;
+        seen.add(o);
+        if (typeof o.categoryId === 'string' && typeof o.skillId === 'string') put(`${o.categoryId}:${o.skillId}`, w);
+        for (const [f, v] of Object.entries(o)) { if (keys && typeof v === 'string' && (f === 'key' || f === 'skill') && /^[a-z_]+:\w+$/.test(v)) put(v, w); walk(v, w, keys, seen); }
+    };
+    const Lib = await js('lessons/library.js'), Det = await js('lessons/detailed/index.js'), Pre = await js('skill-presets.js'), Wrm = await js('wrm.js'), Con = await js('sheet/contract.js');
+    walk(Lib.LESSONS, 'lesson library', true);
+    // (a detailed lesson's `related` rows also name skills still to be made - never built; its refs are the {categoryId, skillId} objects)
+    walk(Det.DETAILED_LESSONS, 'detailed lessons', false);
+    for (const [k, p] of Object.entries(Pre.SKILL_PRESETS)) { put(k, 'presets'); put(`${p.category || ref(k).categoryId}:${p.skill}`, 'preset hosts'); }
+    for (const k of Object.keys(Wrm.SKILL_WRM)) put(k, 'SKILL_WRM');
+    for (const [c, l] of Object.entries(data.SKILLS)) for (const s of l) {
+        for (const r of Lib.prerequisiteSkillsFor(c, s.v)) put(`${r.categoryId}:${r.skillId}`, `prerequisites of ${c}:${s.v}`);
+        const p = Con.getProvider(c, s.v) || Con.getProvider(`${c}:${s.v}`);
+        try { walk(p && (typeof p.preSkills === 'function' ? p.preSkills({ categoryId: c, skillId: s.v, opts: {} }) : p.preSkills), `preSkills of ${c}:${s.v}`, true); } catch (e) { findings.push(`NON-LIVE-ID preSkills of ${c}:${s.v} threw ${e.message}`); }
+    }
+    checks++;
+    for (const [k, w] of from) if (!known(k)) findings.push(`NON-LIVE-ID ${k} (${w}) is not in SKILLS: its page would be refused`);
+    if (from.size < 400) findings.push(`NON-LIVE-ID: the table sweep read only ${from.size} ids`);
 }
 
 for (const f of findings) console.log(`  FAIL ${f}`);

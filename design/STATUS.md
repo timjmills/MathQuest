@@ -1083,3 +1083,12 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 - 45 library lessons: Warm-up plays in 20, We do in 5; the other parts say "coming soon". You do and Exit ticket are slice 3. Pupil mode needs the on-screen keypad before pupils use it.
 - Gates: ws-lesson-player all modes OK; lesson baseline identical (session 4 OK); session 1 and the screen-slots / chromebook-fit shards of session 2 compared with master, no new red. Not run: the dark and big-board sweeps of session 2, the matrix and performance gates of session 3, sessions 5 and 6 (Options panel): the change is the player's own files plus data the lesson composer hands to it.
 - Found red on master, not from this deploy: ws-chromebook-fit, 5 quiz pages with the answer box 6 to 10 px under the fold (add_column_multi, perimeter_intro at 1366 x 650; tape_diagram, time_hour, time_quarter at 1280 x 600); ws-detailed-lesson --check on 6 lessons; ws-student-opts; backtest rows sibling-compare-unpinned-pilot, frame-title-ident-planted.
+
+
+## 2026-12-31 — Deploy: the missing automatic checks (design/status/speed-audit.md, 14 rows taken off the list)
+- New or stricter checks: ws-code-tail (one share code, one skill; run by every ws-merge-master), gate lines with `--note-check`, `--only` and session 7 in ws-deploy-gates, TOUCH-WIDTH / SAVE-LATE (ws-my-worksheets), STUDENT-OPTS-WORDS (ws-student-opts), NON-LIVE-ID (buildSheet refuses an unknown skill id), LINE-ORPHAN / GUIDED-TAB (ws-guided-cellfit), STATE-PROGRESS-MODEL / STEP-CASE (ws-patterns-cells), MIN-PT (ws-print-lint), SOL-DROPPED (ws-solution-text), LESSON-OPENER-SAME reads drawings, and the browser queue refuses a nested slot. Faults already on master are pinned shrink-only.
+- App fixes: the Error Analysis page of rounding:"Mixed Rounding & Estimation" prints again; the My Worksheets bar and its Save dialog; pupil words for the option caps.
+- gate lines: head 8dee07d81, 2026-12-31T07:08Z (25 of 91 gates, on master ec0e467da)
+  FAIL | ws-providers-unit | ws-providers-unit: FAIL (1 of 105719 checks)
+  FAIL | ws-layout-unit | ws-layout-unit: FAIL (31 of 1748)
+- Both reds are the same on master ec0e467da (SAY-AGREE composing:number_chart_fill; the 31 known layout rows). ws-lesson-player, ws-teacher-wrm (both ways) and ws-teacher-library passed one merge earlier (ef5c4487f, before the chart lessons). Not run: sessions 2, 3, 5 and 6; `ws-backtest --kind fixture` was stopped part way; session 7's backtest rows were stopped after 30 rows, all PASS.

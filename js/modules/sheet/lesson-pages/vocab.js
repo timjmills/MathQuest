@@ -250,7 +250,9 @@ export function vocabBands({ vocab, data, m, input }) {
     // (lf-partopts: `lesson.partN.remember === false` - the teacher left the Remember strip off)
     const remOff = !!(input && input.lesson && input.lesson.partN && input.lesson.partN.remember === false);
     const concept = !remOff && data && data.concepts && data.concepts[0] ? data.concepts[0].text : '';
-    if (concept) groups.push(band(m.strip, { kind: 'band', label: 'Remember:', instr: concept, html: '' }));
+    // (`roomMm`, a provider's `rememberRoom`: at M the strip's descenders ran into the rule under it; critic r10 D2)
+    const room = concept && m.strip < 8.5 ? Number(data.concepts[0].roomMm) || 0 : 0;
+    if (concept) groups.push(band(m.strip + room, { kind: 'band', label: 'Remember:', instr: concept, html: room ? `<div style="height:${room}mm"></div>` : '' }));
     return groups;
 }
 

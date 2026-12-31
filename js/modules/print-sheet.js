@@ -30,6 +30,7 @@ import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from '
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
 import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
+import { mergedSkillFor } from './skill-aliases.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
 import { getSkillGrade, getSkillPrintSize, SKILL_FULL_LABELS, cleanSkillLabel, SKILLS, isMixedMetaSkill, getMixedPoolSkills, DOMAINS } from './data.js';
@@ -4745,6 +4746,7 @@ async function buildRoleSheet(n, metaOf) {
     const reqSkills = n.sections.flatMap((s) => s.skills);
     const pools = (mod.sources(reqSkills, { earlier: earlierSkills, review: n.perQuestion || n.routes ? null : reviewCandidates, lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
     if (!pools.length) throw new Error(`buildSheet: ${n.role} has no skill to print`);
+    refuseUnknownSkills(pools.flatMap((p) => p.skills), `the ${n.role} page's own sources`);
     // (the skills a role sources for itself - a pre-skill check's earlier skills, a review's - take the role's option values
     // too: provider roleOpts, identify's place heads off on the unaided roles, lead ruling PEDAGOGY 4.1a 2026-11-13)
     for (let i = 0; i < pools.length; i++) {
@@ -6848,6 +6850,18 @@ try{if(d.fonts&&d.fonts.ready){d.fonts.ready.then(done,done);}else{done();}}catc
  * The result carries `stats`: the build's time, deals, page checks and cell measurements.
  */
 let buildQueue = Promise.resolve();
+/** True when a skill id is in SKILLS (a retired id keeps its place there), is an alias of one that is, or is a skill queued
+ *  under another category (simple-print.js labelOf names those; an old saved set must still print). */
+const skillIdKnown = (k) => (Array.isArray(SKILLS[k.categoryId]) && SKILLS[k.categoryId].some((s) => s && s.v === k.skillId))
+    || mergedSkillFor(k.categoryId, k.skillId).aliased || Object.values(SKILLS).some((l) => Array.isArray(l) && l.some((s) => s && s.v === k.skillId));
+/**
+ * NON-LIVE-ID (critic d2d5 r2, design/status/lf-roles.md; ws-roles-unit): a skill id that is not in SKILLS is refused by name. It
+ * used to build anyway - subtraction:sub_50 printed a page titled "Pre-skill check: subtracting sub 50".
+ */
+function refuseUnknownSkills(refs, where) {
+    const bad = [...new Set((refs || []).filter((k) => k && k.categoryId && k.skillId && !skillIdKnown(k)).map((k) => `${k.categoryId}:${k.skillId}`))];
+    if (bad.length) throw new Error(`buildSheet: ${bad.join(', ')} ${bad.length > 1 ? 'are not skills' : 'is not a skill'} in SKILLS (${where})`);
+}
 // (CROSS-GIVEAWAY, lead 2026-11-14: on a role that opens with a worked Model - Guided, the Scripted Model - the
 // first chart window shows its answers traced, so it is recorded as a SHOWN window: a later window leaves none of its squares empty)
 let _cwShowFirst = false;
@@ -6911,6 +6925,10 @@ export function buildSheet(req = {}) {
         if (!ref) return Promise.reject(new Error(`buildSheet: no lesson "${req.lessonId}" in the library`));
         req = Object.assign({}, req, { lessonId: lessonById(req.lessonId).id, sections: [Object.assign({}, (req.sections || [])[0] || {}, { skills: [ref] })] });
     }
+    try {
+        refuseUnknownSkills([...(Array.isArray(req && req.sections) ? req.sections : []).flatMap((x) => (x && Array.isArray(x.skills) ? x.skills : [])),
+            ...(req && Array.isArray(req.mixedSkills) ? req.mixedSkills : []), ...(req && Array.isArray(req.practiceSheets) ? req.practiceSheets.map((x) => x && x.skill) : [])], 'the request');
+    } catch (e) { return Promise.reject(e); }
     // the teacher's page title (lf-roles 2026-11-13): a request without the option goes through exactly as before
     const h = req && req.header;
     const titled = !!(h && typeof h === 'object' && ('titleText' in h || 'titlePos' in h));

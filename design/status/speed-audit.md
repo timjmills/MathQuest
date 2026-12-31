@@ -1194,27 +1194,20 @@ Verified by grep on tests/scripts at master 4d7c09f63: 0 hits unless noted.
 |---|---|---|
 | STEPS-PANEL-EMPTY (lesson Steps panel draws step text) + Model state ink (step marks on every Model state) | lf-ops | -lf-ops-sizes: design/status/lf-ops-sizes.md "F1 master check" (backtest on master f8164ca5d FAIL) |
 | KEYLABEL-CLEAR (review key label box clear of the cell's ink) + review grade window | lf-roles | -lf-roles-qreview: design/status/lf-roles.md "Quick review A24" item 5 |
-| CODE-TAIL (ws-merge-master: two branches claiming one share code) | lf-checks | -lf-algebra-mult3: design/status/lf-algebra.md A25 |
-| THUMB-NO-FREEZE (CPU ×4 main-thread budget) | lf-checks | **-lf-tools-lessons branch only** (ws-lessons-browse.mjs, row lessons-browse-thumb-no-freeze); fails on its own head 0e0811755 |
 | NEAR-TWIN-smaller (measured against the smaller window; row c120b-near-twin-small) | lf-builds | -lf-builds: lf-builds.md A11 (2). NEAR-TWIN itself is only on the lf-builds branch |
 | EDGE-SHARE / PAGE-COL-RUN / SKELETON-TWIN | lf-builds | -lf-builds 67cf59870 (no backtest rows; no pass commit) |
-| GUIDED-TAB | lf-engine | design/STATUS.md 2026-11-20 rowcap deploy, routed minor m1 |
-| STATE-PROGRESS on vocab_grade_pictures Scripted Model | lf-vocab | STATUS rowcap deploy m2. Exists in ws-patterns-cells, but for patterns skills only |
-| MIN-PT (EA name tag) | lf-engine | STATUS rowcap deploy m3 |
-| SOL leftovers: a pinned, shrink-only count of the Problem / "[object" lines ws-solution-text's wrapper drops; sub_facts Show Solution method = card (R3-6); nearest_10000 box wording (R3-5) | lf-placevalue (tool), lf-ops (R3-6) | design/status/lf-placevalue.md "HINT-NO-BLANK r3 critic" + "Show Solution text fix" |
-| N1 My Worksheets: every button in #wsSaveSheet's bar the same height, ≥ 48 px at 820 / 1024 | lf-partopts | CHECKS_FROM_CRITICS 2026-11-20 (PENDING) |
-| N2 My Worksheets: late deal (5 s) answered at 4.5 s then saved = screen, or a message | lf-partopts | CHECKS_FROM_CRITICS 2026-11-20 (PENDING) |
-| STUDENT-OPTS-WORDS over mixed `members` names (bans B&W, mc, q\d, ", visual") | lf-partopts | CHECKS_FROM_CRITICS 2026-11-20 (planned; STUDENT-OPTS-WORDS exists without it) |
+| SOL leftovers: sub_facts Show Solution method = card (R3-6); nearest_10000 box wording (R3-5). (The pinned count is live: SOL-DROPPED) | lf-ops (R3-6), lf-placevalue (R3-5) | design/status/lf-placevalue.md "HINT-NO-BLANK r3 critic" |
 | PSC-REVIEW-DOMAINS / PSC-SCORES / EB-PAGE on every PSC page / EB-PSCCAP | lf-roles | -lf-roles-qreview / -psc2 branches only (red on purpose) |
 | PSC-QUADRANT-16 (declared 16-item quadrant exception read by EB-PSCCAP) | lf-roles | lf-roles.md (qreview branch) "item 2, option iii" |
-| NON-LIVE-ID (buildSheet / PSC title refuse an id not in SKILLS) | lf-roles | design/status/lf-roles.md d2d5 notes |
-| LINE-ORPHAN (Guided Model line ending on a lone word) | lf-roles | CHECKS_FROM_CRITICS 2026-11-20 (deferred, lead) |
 | Model-state change step by step, wrong work coherent, screen clipping (area_model_4by1), PSC tests the size below | lf-ops | lf-ops-sizes.md critic r1 next-week list F1, F2/F12, F6, F9 |
 | ws-chart-offer (exists on -lf-builds only; not on master or its precritic path) | lf-builds | CHECKS_FROM_CRITICS 2026-11-20 c120b-gaps-row-hidden |
-| DEPLOY-BT: ws-partopts-unit --bt-only, the mws-* and lesson-player backtest rows in ws-deploy-gates.sh for a shared-engine deploy | lf-checks | this audit (lesson 7); ws-deploy-gates.sh has no partopts-unit / lesson-player entry |
-| GATE-LINE: the deploy gate log prints each gate's last line with the head sha, and the lead's deploy note quotes it | lf-checks | this audit (lesson 1, rule 11) |
-| LESSON-OPENER-SAME signature fix (5 misfires: compare cells, not masked text) | lf-checks | STATUS 2026-11-20 lesson first-page deploy |
-| nested mq-browser-run slot guard | lf-checks | LESSONS_LEARNED rule 8a ("Check: none yet") |
+
+Taken off 2026-12-31 (lf-checks): CODE-TAIL, GATE-LINE, DEPLOY-BT, LESSON-OPENER-SAME signature, nested runner guard, NON-LIVE-ID,
+LINE-ORPHAN, GUIDED-TAB, STATE-PROGRESS-MODEL, MIN-PT, SAVE-LATE (N2), the online top bar height (N1), STUDENT-OPTS-WORDS over
+`members` and SOL-DROPPED are live; THUMB-NO-FREEZE was already on master (owner waiver 2026-11-21). Known findings they pin,
+shrink-only, for their lanes: LINE-ORPHAN 60 pages (lf-roles), GUIDED-TAB 83 pages (lf-engine), STATE-PROGRESS-MODEL / STEP-CASE on
+vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (needs a ruling: TY-11 allows 8 pt labels, table 3.2 says 10), SOL-DROPPED 25 skills
+(lf-placevalue), LESSON-OPENER-SAME Y4.B14.S4 / S5 (lf-builds).
 
 ### Top speed-ups for the week of 2026-11-26
 1. **Checks before builds, and they cover the whole surface.** The critic should never be the first to find a class: the freeze, keyboard traps, every width, every skill. Most round-cap lanes lost their rounds this way.

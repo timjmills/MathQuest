@@ -16,7 +16,13 @@
 #                                                           # vs the pin; ≈ 13 min on one slot)
 #   bash tests/scripts/ws-deploy-gates.sh --session 5       # ws-options-shots: every Options panel sample, shards 1-2 of 4
 #   bash tests/scripts/ws-deploy-gates.sh --session 6       # ws-options-shots: shards 3-4 of 4
-#   bash tests/scripts/ws-deploy-gates.sh --all             # sessions 1, 2, 3, 4 in sequence
+#   bash tests/scripts/ws-deploy-gates.sh --session 7       # DEPLOY-BT: a shared-engine deploy runs the dependent lanes'
+#                                                           # suites and backtest rows (else says "not needed", seconds)
+#   bash tests/scripts/ws-deploy-gates.sh --all             # every session in sequence
+#   bash tests/scripts/ws-deploy-gates.sh --only 'boot-smoke|code-'   # just the gates whose name matches (a bug-fix deploy):
+#                                                           # the same logs and gate lines; the verdict says SUBSET
+#   bash tests/scripts/ws-deploy-gates.sh --note-check <note.md> --gate-lines <gate-lines.txt>
+#                                                           # GATE-LINE: the deploy note quotes this run (see below)
 #   bash tests/scripts/ws-deploy-gates.sh --session 3 --accept-notyet digests
 #                                                           # the lead accepts a named NOT YET gate (logged)
 #   bash tests/scripts/ws-deploy-gates.sh --deploy-check [--lanes-dir design/lanes] [--status-dir design/status]
@@ -103,8 +109,8 @@
 #            (ws-lesson-baseline.cjs --all-lessons --sizes M,L --seeds 4242,1 --per-lesson --write <the pin>) and the
 #            commit message names the changed lessons / pages; the gate fails until then (no lesson page changes unseen).
 #            No pin in the tree: the gate is SKIPPED (INCOMPLETE). Backtest row lesson-baseline-deploy-gate.
-#            Also session 4: ws-lesson-pages --grade 3 --warn (owner via the lead 2026-11-19: LESSON-EMPTY-FIRST, LESSON-OPENER-SAME
-#            on every built grade-3 WRM lesson; nfn, so its exit 4 is a WARNING until lf-engine's fix lands, then it blocks).
+#            Also session 4: ws-lesson-pages --grade 3 (owner via the lead 2026-11-19: LESSON-EMPTY-FIRST, LESSON-OPENER-SAME
+#            on every built grade-3 WRM lesson; blocks since 2026-12-31).
 #            (merge 2026-11-13: ws-options-shots moved from sessions 4-5 to 5-6; session 4 is the lesson baseline)
 # Session 5  ws-options-shots (lf-partopts, from lf-algebra F8/G11, 2026-11-13): the Options panel's live sample of EVERY
 #            skill whose Sets row offers Options (725 on 2026-11-13), opened the teacher's way at 1280 and 390 px, must lie
@@ -117,6 +123,17 @@
 #            1366x768, 1024x768 and 820x1180 (390 dropped), twice the readings of 1280 + 390, plus the new clip / cover /
 #            choices / svgtext / parts / summary / repeat checks; one session cannot hold the sweep, so shards 1-2 run in
 #            session 4 and 3-4 here (timed: tests/fixtures/precritic/deploy/budget/timings-options-shots.jsonl).
+# Session 7  DEPLOY-BT (speed audit 2026-11-20, lesson 7): a deploy of shared engine code broke another lane's thresholds and
+#            nobody saw it until after the deploy. When the diff since the deployed tip touches SHARED_RE (the sheet kit,
+#            print-sheet.js, the lesson engine, the sheet / screen-cell css, or one of these suites), it runs on this tree
+#            ws-partopts-unit --bt-only and the whole ws-lesson-player, and the backtest rows mws-*, lesson-player-*,
+#            partopts-*-bt-*, fillfix-* (two shards). Otherwise each gate passes with "not needed: ...".
+#
+# GATE-LINE (speed audit 2026-11-20, rule 11). Every run writes $MQ_GATES_LOGDIR/gate-lines.txt and prints it above the verdict: the
+# head sha, then for each gate its result and the LAST LINE OF ITS OWN LOG. The deploy note in design/STATUS.md quotes the
+# head line, and every line that is not OK, word for word: ws-layout-unit was once reported OK while failing 33.
+# --note-check reads the newest "## " entry of the note file and FAILs when one is missing or the head is another commit.
+#
 # Prerequisites, checked before any session runs: PyMuPDF (python3 -c "import fitz"; fix: pip install pymupdf),
 # puppeteer, flock. A missing one fails at once with its fix.
 #
@@ -154,9 +171,9 @@ NODE_WORKERS=${MQ_NODE_WORKERS:-2}
 BROWSER_WORKERS=${MQ_BROWSER_WORKERS:-2}
 PRINT_LINT_LIMIT=${MQ_PRINT_LINT_LIMIT:-461/33}
 COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
-[ -n "$(git status --porcelain 2>/dev/null | grep -v '^??' | head -n 1)" ] && COMMIT="$COMMIT+dirty"
+[ -n "$(git status --porcelain 2>/dev/null | grep -vE '^\?\?|design/audit/baselines/(deploy-gate-timings|flakes)\.jsonl$' | head -n 1)" ] && COMMIT="$COMMIT+dirty"
 
-usage() { sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,48p' "$0" | sed 's/^# \{0,1\}//'; }
 MATRIX_DIR=${MQ_MATRIX_DIR:-design/audit/matrix}
 MATRIX_BUDGET=${MQ_MATRIX_BUDGET:-500}
 ACCEPT_NOTYET=()
@@ -169,6 +186,32 @@ ACCEPT_NOTYET=()
 #   Owner go: <family>, <YYYY-MM-DD>
 # in the lane's status file (<status-dir>/<lane>.md). "makesLive": false (a manifest kept for a lane that is not
 # in this deploy) is skipped. No manifests: nothing is made live by a lane, OK.
+# --- GATE-LINE
+gate_last_line() {   # a log's last verdict line ("name: OK | FAIL ..."), else its last line that says something
+  local v; v=$(grep -E '^[A-Za-z][A-Za-z0-9 ._/-]*: (OK|FAIL|WARNING|ERROR|REFUSED|INCOMPLETE)' "$1" 2>/dev/null | tail -n 1 | tr -d '\r' | cut -c1-240)
+  [ -n "$v" ] && { printf '%s\n' "$v"; return; }
+  grep -vE '^\[agent-proxy\]|^- [^ ]+:443 |^(real|user|sys)[[:space:]]|^[[:space:]]*$' "$1" 2>/dev/null | tail -n 1 | tr -d '\r' | cut -c1-240
+}
+gate_lines() {   # results file: "head <sha>", then "<result> | <gate> | <its last line>"
+  echo "gate lines: head $COMMIT, $(date -u +%FT%H:%MZ)"
+  sort -t$'\t' -k1,1n -s "$1" | while IFS=$'\t' read -r ses name res secs wt log idx; do
+    [ "$res" = FLAKE ] && [ -f "${log%.log}.retry.log" ] && log="${log%.log}.retry.log"
+    printf '  %s | %s | %s\n' "$res" "$name" "$(gate_last_line "$log")"
+  done
+}
+note_check() {   # note file, gate-lines file
+  local note=$1 lines=$2 entry head l bad=0
+  [ -f "$note" ] && [ -f "$lines" ] || { echo "note-check: missing file ($note / $lines)"; return 1; }
+  entry=$(awk '/^## /{b=""} {b=b $0 "\n"} END{printf "%s", b}' "$note")
+  head=$(head -n 1 "$lines" | sed -E 's/^gate lines: head ([^,]+),.*/\1/')
+  case "$head" in *+dirty) echo "note-check: the gates ran on uncommitted changes ($head): commit, then run them again"; bad=1 ;; esac
+  printf '%s' "$entry" | grep -qF -- "gate lines: head $head" || { echo "note-check: the newest entry does not quote \"gate lines: head $head\""; bad=1; }
+  while IFS= read -r l; do
+    l=${l#  }; printf '%s' "$entry" | grep -qF -- "$l" || { echo "note-check: not quoted: $l"; bad=1; }
+  done < <(tail -n +2 "$lines" | grep -vE '^  OK \|')
+  return $bad
+}
+
 deploy_check() {
   local lanes=$1 status=$2
   node - "$lanes" "$status" <<'EOF'
@@ -519,6 +562,23 @@ self_test() {
   if [ "$r1" = FLAKE ] && [ "$r2" = BLOCKED ] && [ "$lines" = 2 ] && grep -q '"item":"addition:add_facts"' "$FLAKES"; then echo "  ok   FLAKE then BLOCKED, 2 flake lines with the item"
   else echo "  FAIL first $r1, second $r2, $lines flake line(s)"; bad=1; fi
 
+  # GATE-LINE: each gate's own last line under the head sha, and a deploy note held to it
+  echo "-- the gate lines and the deploy note"
+  printf 'x\nws-a: OK (3)\n\n' > "$tmp/a.log"; printf 'ws-b: FAIL (33)\n[agent-proxy] noise\n' > "$tmp/b.log"; printf 'ws-c: FAIL\n' > "$tmp/c.log"; echo 'ws-c: OK' > "$tmp/c.retry.log"
+  printf '1\ta\tOK\t1\t0\t%s\t0\n1\tb\tFAIL\t1\t0\t%s\t1\n1\tc\tFLAKE\t1\t0\t%s\t2\n' "$tmp/a.log" "$tmp/b.log" "$tmp/c.log" > "$tmp/gl.tsv"
+  COMMIT=abc1234 gate_lines "$tmp/gl.tsv" > "$tmp/gl.txt"
+  if [ "$(tail -n +2 "$tmp/gl.txt")" = "$(printf '  OK | a | ws-a: OK (3)\n  FAIL | b | ws-b: FAIL (33)\n  FLAKE | c | ws-c: OK')" ]; then echo "  ok   each gate's last line, noise out, a flake's from its re-run"; else echo "  FAIL gate lines:"; cat "$tmp/gl.txt"; bad=1; fi
+  local H; H=$(head -n 1 "$tmp/gl.txt")
+  ncheck() { printf '%b' "$3" > "$tmp/note.md"; note_check "$tmp/note.md" "$tmp/gl.txt" > "$tmp/nc.out"; local rc=$?; if [ $rc = "$2" ]; then echo "  ok   $1"; else echo "  FAIL $1 (exit $rc)"; cat "$tmp/nc.out"; bad=1; fi; }
+  ncheck "a note that quotes the head and every line not OK passes" 0 "## old\n## new\n$H\nFAIL | b | ws-b: FAIL (33)\nFLAKE | c | ws-c: OK\n"
+  ncheck "a note that calls the failing gate OK is refused" 1 "## new\n$H\nGates: a, b, c all OK\nFLAKE | c | ws-c: OK\n"
+  ncheck "the quote in an older entry does not count" 1 "## old\n$H\nFAIL | b | ws-b: FAIL (33)\nFLAKE | c | ws-c: OK\n## new\nall OK\n"
+  ncheck "another head is refused" 1 "## new\n${H/abc1234/def5678}\nFAIL | b | ws-b: FAIL (33)\nFLAKE | c | ws-c: OK\n"
+  # DEPLOY-BT: runs the command only for a shared-engine diff
+  echo "-- session 7 on a shared-engine diff"
+  if [ "$(MQ_CHANGED_FILES='js/modules/sheet/frame.js' shared_engine_gate echo ran | tail -n 1)" = ran ] && [ "$(MQ_CHANGED_FILES='css/play-teacher.css' shared_engine_gate echo ran | tail -n 1 | cut -c1-10)" = 'not needed' ] && ! MQ_CHANGED_FILES='js/modules/print-sheet.js' shared_engine_gate false > /dev/null; then echo "  ok   runs for the sheet kit, not for a teacher css file, and passes a failure on"
+  else echo "  FAIL session 7 gating"; bad=1; fi
+
   # the final verdict (critic r1 D2): only all-OK prints OK; a gate that did not run is INCOMPLETE (exit 2)
   echo "-- the final verdict"
   local v rc last
@@ -838,6 +898,21 @@ EOF
   rc=$?; rm -f "$gl"; return $rc
 }
 
+# --- DEPLOY-BT (session 7): run "$@" when this deploy changes shared engine code, else say why not
+SHARED_RE='^(js/modules/sheet/|js/modules/print-sheet\.js|js/modules/lessons/|js/modules/lesson-player/|js/modules/screen-cell\.js|js/modules/my-worksheets\.js|js/modules/(skill-options|worksheet)\.js|css/(sheet-kit|screen-cell|lesson-player)[^/]*\.css|tests/scripts/ws-(partopts-unit|lesson-player|my-worksheets)\.)'
+shared_engine_gate() {
+  local base files hit
+  if [ -n "${MQ_CHANGED_FILES:-}" ]; then files=$MQ_CHANGED_FILES; base=given
+  else base=$(deploy_base) || return 1; files=$(git diff --name-only "$base" HEAD) || return 1; fi
+  hit=$(printf '%s\n' "$files" | grep -E "$SHARED_RE" | head -n 5)
+  [ -n "$hit" ] || { echo "not needed: no shared engine file changed since ${base:0:9}"; return 0; }
+  echo "shared engine files changed since ${base:0:9}: $(echo $hit)"
+  "$@"
+}
+bt_rows() {   # shard i of n over the dependent lanes' backtest rows
+  node -e 'const [i,n]=process.argv[1].split("/").map(Number);console.log(require("./tests/fixtures/precritic/backtests.json").rows.map((r)=>r.id).filter((x)=>/^(mws-|lesson-player-|partopts-(fill|rowfit|band)-bt|fillfix-)/.test(x)).filter((_,k)=>k%n===i-1).join(","))' "$1"
+}
+
 # ---------------------------------------------------------------------------------------------- the gate list
 # G_SES / G_KIND / G_NAME / G_CMD / G_KEY: kind node (plain), browser (through the runner), fn (a function here, on a
 # browser worker), nfn (a function here, on a node worker), skip (SKIPPED (tool not built)), notyet (NOT YET; G_KEY is
@@ -969,9 +1044,9 @@ build_list() {
   if [ -f "$LESSON_BASE" ]; then browser_gate "${MQ_LESSON_BASELINE_SESSION:-4}" "ws-lesson-baseline --all-lessons --check" ws-lesson-baseline.cjs --all-lessons --sizes M,L --seeds 4242,1 --per-lesson --unpinned --check "$LESSON_BASE"
   else add "${MQ_LESSON_BASELINE_SESSION:-4}" skip "ws-lesson-baseline --all-lessons --check" "$LESSON_BASE (the pin is not in the tree)"; fi
   # (owner via the lead, 2026-11-19) LESSON-EMPTY-FIRST + LESSON-OPENER-SAME on every built grade-3 WRM lesson the White Rose
-  # screen prints (size M, seed 4242). A WARNING (nfn, exit 4) until lf-engine's fix lands: then drop --warn and it blocks.
+  # screen prints (size M, seed 4242). Blocks since 2026-12-31 (lf-engine's fix is live; one real pair is listed in opener-known.json).
   # The browser runner is inside the command (an nfn gate runs on a node worker).
-  if [ -f tests/scripts/ws-lesson-pages.mjs ]; then add "${MQ_LESSON_BASELINE_SESSION:-4}" nfn "ws-lesson-pages --grade 3 (WARNING until lf-engine's fix)" "MQ_BROWSER_WAIT_LOG=1 \"\$RUNNER\" node tests/scripts/ws-lesson-pages.mjs --grade 3 --warn"
+  if [ -f tests/scripts/ws-lesson-pages.mjs ]; then add "${MQ_LESSON_BASELINE_SESSION:-4}" nfn "ws-lesson-pages --grade 3" "MQ_BROWSER_WAIT_LOG=1 \"\$RUNNER\" node tests/scripts/ws-lesson-pages.mjs --grade 3"
   else add "${MQ_LESSON_BASELINE_SESSION:-4}" skip "ws-lesson-pages --grade 3" "tests/scripts/ws-lesson-pages.mjs"; fi
   # session 5-6 (lf-partopts, sessions 4-5 before the lesson baseline took 4, from lf-algebra F8/G11, 2026-11-13): the Options panel sample of every skill with an options
   # panel (725 x 1280 / 390 px; ≈ 1.8 s a skill a width, ≈ 2,600 slot-s in all), sharded over the two browser slots, one
@@ -984,6 +1059,12 @@ build_list() {
     local os_s=$os_base; [ "$OPTSHOTS_SHARDS" -ge 3 ] && [ "$i" -gt "$os_half" ] && os_s=$(( os_base + 1 ))
     browser_gate "$os_s" "ws-options-shots --shard $i/$OPTSHOTS_SHARDS" ws-options-shots.cjs --shard "$i/$OPTSHOTS_SHARDS" --workers 1
   done
+  # session 7: DEPLOY-BT. The suites take a browser slot each; ws-backtest takes its own (node workers).
+  add 7 fn "ws-partopts-unit --bt-only (shared engine)" "shared_engine_gate \"\$RUNNER\" node tests/scripts/ws-partopts-unit.cjs --bt-only"
+  add 7 fn "ws-lesson-player (shared engine)" "shared_engine_gate \"\$RUNNER\" node tests/scripts/ws-lesson-player.mjs"
+  for i in 1 2; do add 7 nfn "ws-backtest dependent rows $i/2 (shared engine)" "shared_engine_gate node tests/scripts/ws-backtest.mjs --row \"\$(bt_rows $i/2)\""; done
+  node_gate 1 "ws-code-tail --self-test" ws-code-tail.mjs --self-test
+  node_gate 1 ws-code-tail ws-code-tail.mjs   # two lanes never ship one share code (2026-12-31: four branches at ZK)
 }
 
 # --accept-notyet: every name must be the key of a NOT YET gate on the list
@@ -1028,7 +1109,7 @@ run_gate() {   # index [retry]
     node)   ( eval "$cmd" ) > "$log" 2>&1; rc=$? ;;
     browser) eval "MQ_BROWSER_WAIT_LOG=1 \"\$RUNNER\" $cmd" > "$log" 2>&1; rc=$? ;;
     # both slots: the outer runner takes one, the inner one waits for the other (nothing else can then start a browser)
-    excl)   eval "MQ_BROWSER_WAIT_LOG=1 \"\$RUNNER\" \"\$RUNNER\" $cmd" > "$log" 2>&1; rc=$? ;;
+    excl)   eval "MQ_BROWSER_NEST=1 MQ_BROWSER_WAIT_LOG=1 \"\$RUNNER\" \"\$RUNNER\" $cmd" > "$log" 2>&1; rc=$? ;;
     fn|nfn) ( [ -n "$tag" ] && export MQ_GATE_RETRY=1; eval "$cmd" ) > "$log" 2>&1; rc=$? ;;
   esac
   t1=$(now_ms)
@@ -1159,12 +1240,15 @@ print_table() {
 # ---------------------------------------------------------------------------------------------- main
 # `source ws-deploy-gates.sh --source-only` defines the functions and stops here (the self-test's sub-shells)
 [ "${1:-}" = --source-only ] && return 0
-SESSIONS=(); MODE=run; LANES_DIR=design/lanes; STATUS_DIR=
+SESSIONS=(); ONLY=; NOTE=; LINES_FILE=; MODE=run; LANES_DIR=design/lanes; STATUS_DIR=
 while [ $# -gt 0 ]; do
   case "$1" in
     --session) SESSIONS+=("$2"); shift ;;
     --accept-notyet) IFS=', ' read -r -a _acc <<< "$2"; ACCEPT_NOTYET+=("${_acc[@]}"); shift ;;
-    --all) SESSIONS=(1 2 3 4 5 6) ;;
+    --all) SESSIONS=(1 2 3 4 5 6 7) ;;
+    --only) ONLY=$2; shift ;;
+    --note-check) MODE=note; NOTE=$2; shift ;;
+    --gate-lines) LINES_FILE=$2; shift ;;
     --list) MODE=list ;;
     --budget) MODE=budget ;;
     --timings) TIMINGS_READ=$2; shift ;;
@@ -1181,10 +1265,21 @@ done
 
 case "$MODE" in
   selftest) self_test; exit $? ;;
+  note) note_check "$NOTE" "$LINES_FILE"; rc=$?; [ $rc = 0 ] && echo 'ws-deploy-gates --note-check: OK' || echo 'ws-deploy-gates --note-check: FAIL'; exit $rc ;;
   deploy) deploy_check "$LANES_DIR" "$STATUS_DIR"; rc=$?; [ $rc = 0 ] && echo 'ws-deploy-gates --deploy-check: OK' || echo 'ws-deploy-gates --deploy-check: REFUSED'; exit $rc ;;
 esac
 
 build_list
+if [ -n "$ONLY" ]; then   # keep the gates whose name matches; their sessions are the ones run (within --session, when given)
+  G_ALL=${#G_SES[@]}; want=" ${SESSIONS[*]} "; SESSIONS=()
+  for i in "${!G_SES[@]}"; do
+    if printf '%s\n' "${G_NAME[$i]}" | grep -qE -- "$ONLY" && { [ "$want" = "  " ] || [[ "$want" == *" ${G_SES[$i]} "* ]]; }; then
+      [[ " ${SESSIONS[*]} " == *" ${G_SES[$i]} "* ]] || SESSIONS+=("${G_SES[$i]}")
+    else unset "G_SES[$i]"; fi
+  done
+  TIMINGS_READ=${TIMINGS_READ:-$TIMINGS}; TIMINGS="$LOGDIR/timings.jsonl"   # (a subset does not write the tracked timings)
+  [ ${#G_SES[@]} -gt 0 ] || { echo "ws-deploy-gates: FAIL (--only $ONLY matches no gate)"; exit 64; }
+fi
 check_accept || exit 64
 if [ "$MODE" = list ]; then
   printf '%-8s %-8s %-50s %s\n' session kind gate command
@@ -1218,8 +1313,12 @@ node -e 'require("puppeteer")' >/dev/null 2>&1 || { echo 'ws-deploy-gates: prere
 command -v flock >/dev/null 2>&1 || { echo 'ws-deploy-gates: prerequisite missing: flock (util-linux), needed by the browser runner'; prereq_bad=1; }
 [ $prereq_bad = 0 ] || { echo 'ws-deploy-gates: FAIL'; exit 1; }
 export BW=$BROWSER_WORKERS NW=$NODE_WORKERS
-BUDGET_AT_START=1
+BUDGET_AT_START=1; [ -n "$ONLY" ] && BUDGET_AT_START=0
 for s in "${SESSIONS[@]}"; do run_session "$s"; done
 print_table
 echo
+gate_lines "$RES" | tee "$LOGDIR/gate-lines.txt"
+echo "(quote the head line and every line that is not OK in the deploy note; --note-check <note> --gate-lines $LOGDIR/gate-lines.txt)"
+echo
+if [ -n "$ONLY" ]; then verdict "$RES" | sed -E "s/^(ws-deploy-gates: (OK|FAIL|INCOMPLETE))/\1 SUBSET ${#G_SES[@]} of $G_ALL gates/"; exit "${PIPESTATUS[0]}"; fi
 verdict "$RES"; exit $?

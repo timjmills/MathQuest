@@ -2162,7 +2162,7 @@ async function factsSweep(app, full) {
                 await page.setViewport({ width: w, height: vh, deviceScaleFactor: 1 });
                 await page.evaluate(async () => {
                     window.closeSimplePrint && window.closeSimplePrint();
-                    window.openSimplePrint([{ categoryId: 'addition', skillId: 'add_two_digit' }, { categoryId: 'subtraction', skillId: 'missing_add_sub' }], { from: 'tray' });
+                    window.openSimplePrint([{ categoryId: 'addition', skillId: 'add_100_regroup' }, { categoryId: 'subtraction', skillId: 'missing_add_sub' }], { from: 'tray' });
                     const r = document.getElementById('spRoot');
                     const pg = r.querySelector('[data-sp="how"][data-v="pages"]'); if (pg && pg.getAttribute('aria-checked') !== 'true') pg.click();
                     await new Promise((x) => setTimeout(x, 50));
@@ -2275,7 +2275,7 @@ async function factsSweep(app, full) {
                 await page.setViewport({ width: 1366, height: 768, deviceScaleFactor: 1 });
                 await page.evaluate(async () => {
                     window.closeSimplePrint && window.closeSimplePrint();
-                    window.openSimplePrint([{ categoryId: 'addition', skillId: 'add_two_digit' }, { categoryId: 'subtraction', skillId: 'missing_add_sub' }], { from: 'tray' });
+                    window.openSimplePrint([{ categoryId: 'addition', skillId: 'add_100_regroup' }, { categoryId: 'subtraction', skillId: 'missing_add_sub' }], { from: 'tray' });
                     const r = document.getElementById('spRoot');
                     const pg = r.querySelector('[data-sp="how"][data-v="pages"]'); if (pg && pg.getAttribute('aria-checked') !== 'true') pg.click();
                     await new Promise((x) => setTimeout(x, 50));
@@ -2328,7 +2328,7 @@ async function factsSweep(app, full) {
                 if (SH) await page.screenshot({ path: SH + '/larger-sets2-1366.png' });
                 await page.evaluate(() => { const st = document.getElementById('spSets'); window.closeSimplePrint && window.closeSimplePrint(); return !!st; });
                 // put Sets back to 1 so later runs start from the default
-                await page.evaluate(async () => { window.openSimplePrint([{ categoryId: 'addition', skillId: 'add_two_digit' }], { from: 'tray' }); const st = document.getElementById('spSets'); st.value = '1'; st.dispatchEvent(new Event('input', { bubbles: true })); st.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((x) => setTimeout(x, 400)); window.closeSimplePrint(); });
+                await page.evaluate(async () => { window.openSimplePrint([{ categoryId: 'addition', skillId: 'add_100_regroup' }], { from: 'tray' }); const st = document.getElementById('spSets'); st.value = '1'; st.dispatchEvent(new Event('input', { bubbles: true })); st.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((x) => setTimeout(x, 400)); window.closeSimplePrint(); });
             }
         }
 

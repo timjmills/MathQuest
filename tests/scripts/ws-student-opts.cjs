@@ -23,6 +23,8 @@
 //            reads as pupil words: no teacher / print term (setting, Max Number, page, print, pupil, item(s), dealt, row(s),
 //            steps before, the class, worksheet, teacher, scaffold, level N, "% of the items", "1 in N", default, core), no
 //            parenthesis that explains in words (it opens with a word of 3+ letters; "(7 × 8)" is a maths example), a label of at most 6 words and a choice of at most 8, and no two choices of one option read the same. Pin: 0.
+//            (critic r2 N1) a name in a mixed skill's `members` list ("Which skills") carries no catalogue tag ("B&W", "mc",
+//            "q<digit>", ", visual"), and one concept has one label ("Numbers to" / "Numbers up to" together is a finding).
 //   STUDENT-OPTS-VERDICT (node, critic r1 F4, card D3) one teacher label, one pupil verdict: an option label a pupil is
 //            offered on one skill is never withheld on another (a role-gated option, hiddenOnRoles, is its own rule).
 //   STUDENT-OPTS-SWEEP  (critic r1 F1) every skill with pupil options, opened through the module beside Quick Start card 1
@@ -109,6 +111,10 @@ const WORD_BAN = [
     [/the class\b/i, 'the class'], [/worksheet/i, 'worksheet'], [/teacher/i, 'teacher'], [/scaffold/i, 'scaffold'], [/\blevel \d/i, 'level N'],
     [/%\s*(of (the )?)?(items|page|questions|of them)/i, '%'], [/\b1 in \d/i, '1 in N'], [/\bdefault\b/i, 'default'], [/\bcore\b/i, 'core'],
 ];
+// (critic r2 N1) a mixed skill's "Which skills" list names skills: no catalogue tag in a name
+const MEMBER_BAN = [[/B\s*&\s*W/i, 'B&W'], [/\bmc\b/i, 'mc'], [/\bq\d/i, 'q<digit>'], [/,\s*visual\b/i, ', visual']];
+// (critic r2 N1) one concept, one label: "Numbers to" and "Numbers up to" are one label to a pupil
+const capConcept = (label) => (/\bto$/i.test(label) ? String(label).trim().toLowerCase().replace(/\s+up to$/, ' to') : null);
 const countWords = (t) => String(t).split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 /** The reasons a pupil-facing text breaks the wording rules (critic r1 F2; the lead: "Numbers up to", "Easier / Harder"). */
 function wordFaults(text, max) {
@@ -122,6 +128,7 @@ function words(data, so) {
     const hits = new Map();
     const hit = (k, text, why) => { const key = `${k} "${text}": ${why.join(', ')}`; hits.set(key, (hits.get(key) || 0) + 1); };
     let n = 0;
+    const caps = new Map();
     for (const [cat, list] of Object.entries(data.SKILLS)) {
         for (const s of list || []) {
             if (!s || !s.v || (data.isTombstone && data.isTombstone(cat, s.v))) continue;
@@ -130,9 +137,12 @@ function words(data, so) {
                 n++;
                 let w = wordFaults(d.label, 6); if (w.length) hit(`label ${d.id}`, d.label, w);
                 if (d.allLabel) { w = wordFaults(d.allLabel, 8); if (w.length) hit(`all ${d.id}`, d.allLabel, w); }
+                const cap = capConcept(d.label);
+                if (cap) { if (!caps.has(cap)) caps.set(cap, new Map()); const m = caps.get(cap); m.set(d.label, (m.get(d.label) || 0) + 1); }
                 const seen = new Set();
                 for (const v of d.values || []) {
                     w = wordFaults(v.l, 8);
+                    if (d.id === 'members') w.push(...MEMBER_BAN.filter(([re]) => re.test(String(v.l))).map(([, name]) => `catalogue tag "${name}"`));
                     const t = String(v.l).trim().toLowerCase();
                     if (seen.has(t)) w.push('two choices read the same'); seen.add(t);
                     if (w.length) hit(`choice ${d.id}:${v.v}`, v.l, w);
@@ -142,6 +152,8 @@ function words(data, so) {
     }
     const total = [...hits.values()].reduce((a, b) => a + b, 0);
     if (total) F(`WORDS ${total} pupil text(s) in teacher / print words or too long (${hits.size} distinct; pin 0): ${[...hits.keys()].slice(0, 8).join('; ')}`);
+    const split = [...caps.values()].filter((m) => m.size > 1);
+    if (split.length) F(`WORDS ${split.length} concept(s) with two labels (one concept, one label): ${split.map((m) => [...m].map(([l, k]) => `"${l}" ${k}`).join(' / ')).join('; ')}`);
     console.log(`  words: ${n} pupil option(s) read; ${total} wording hit(s)`);
 }
 /* ------------------------------------------------------------------ STUDENT-OPTS-VERDICT (node) */

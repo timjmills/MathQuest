@@ -181,6 +181,16 @@ const weDoCap = (input) => (input && input.lesson && input.lesson.partN && Numbe
 
 /** The grey count line over a compare number ("7 digits"), with its gap, at L. */
 const COUNT_LINE_MM = 8;
+/**
+ * Stacked one-line compare rows (critic r10 D1): only the first carries the grey counts, so each later row is that line shorter -
+ * the white is the same in every row, never a third of the second one. `mm`: the rows' height together. null: not such a stack.
+ */
+const COUNT_ROOM_MM = 6;
+const stackSplit = (items, mm) => {
+    if (items.length < 2 || !items.every((it) => it && it.template === 'pv' && it.footprint && it.footprint.inkHMm)) return null;
+    const later = (mm - COUNT_ROOM_MM) / items.length;
+    return { rowsTpl: [later + COUNT_ROOM_MM, ...items.slice(1).map(() => later)].map((h) => `${h.toFixed(2)}fr`).join(' '), later };
+};
 function weDoBandOwn(env) {
     const { input, ctx, m, data, main, example, example2, example3, example4, exSteps, extrasList, stepsZone, groups } = env;
     const rest = main.filter((it) => it !== example && it !== example2 && it !== example3 && it !== example4);
@@ -248,8 +258,8 @@ function weDoBandOwn(env) {
     // (`guidedRows: 1` - lf-algebra: ONE full-width row when the lesson asks for it; 2-4 as before, 2 when absent)
     // (or a compare line whose own ink is wider than its cell beside the Steps: 6-digit numbers at L beside 2-digit ones)
     const inkWide = weDo.some((it) => it.footprint && it.footprint.inkHMm && Number(it.footprint.inkWMm) > 124 / gcols * (stackRows ? 2 : 1) - 4);
-    // (or one-line compare cells that a long Steps list beside them pulls past 30 mm a row, a third of each empty; critic r9 D1)
-    const pulled = stackRows > 0 && zH / stackRows > 30 && weDo.every((it) => it.footprint && it.footprint.inkHMm);
+    // (or one-line compare cells that a long Steps list beside them pulls past 26 mm a row, a third of each empty; critic r9 D1)
+    const pulled = stackRows > 0 && zH / stackRows > 26 && weDo.every((it) => it.footprint && it.footprint.inkHMm);
     const wideG = !!(data && data.chartWide) || inkWide || pulled;
     if (wideG && stepsZone && stripX && example) {
         const gw = guidedRowsOf(data);
@@ -314,11 +324,12 @@ function weDoBandOwn(env) {
     // (CL-4d, lead 2026-11-13; lf-placevalue compare r3: a pv cell whose row stretches it by 30 % or more (layout.rowStretches) carries
     // `ws-rowstretch`, so a template that opted in - data-ws-stretchmid, the compare line - is centred down the box,
     // css/sheet-kit.css; the Guided rows split the Steps panel's height, lesson S Guided row 2 left 30 % under the line)
-    const rowStretch = (it, cols, cellH) => (it && it.template === 'pv' && rowStretches(it, cols, cellH) ? 'ws-rowstretch' : '');
+    const rowStretch = (it, cols, cellH, split) => (it && it.template === 'pv' && (split || rowStretches(it, cols, cellH)) ? (split ? 'ws-rowstretch ws-rowmid' : 'ws-rowstretch') : '');
     const weCellH = stackRows ? weH / stackRows : weH;
-    const weItems = weDo.map((it, i) => planItem(centre ? Object.assign({}, it, { cellCls: [it.cellCls || '', 'mq-lvcenter', rowStretch(it, gcols, weCellH)].join(' ').trim() }) : it, { cols: gcols, level: 2, render: weDoRender(it, i, (bandW - 10) / Math.max(1, stackRows ? 1 : weDo.length)), nolabel: true }));
+    const weSplit = stackRows ? stackSplit(weDo, weH) : null;
+    const weItems = weDo.map((it, i) => planItem(centre ? Object.assign({}, it, { cellCls: [it.cellCls || '', 'mq-lvcenter', rowStretch(it, gcols, weCellH, weSplit)].join(' ').trim() }) : it, { cols: gcols, level: 2, render: weDoRender(it, i, (bandW - 10) / Math.max(1, stackRows ? 1 : weDo.length)), nolabel: true }));
     const zoneCtx = resolveCtx({ size: ctx.size, look: ctx.look, mode: 'print' });
-    const guidedPart = { kind: 'band', label: 'Guided Practice:', instr: instructionText(instructionKeyOf(weDo, input.skills), weDo), content: gridPart(weItems, stackRows ? { cols: 1, rows: stackRows, cellH: weH / stackRows, labels: 'none' } : { cols: weDo.length || 1, rows: 1, cellH: weNoSt ? Math.min(weH, gH * NO_STRETCH_ROOM) : weH, labels: 'none' }) };
+    const guidedPart = { kind: 'band', label: 'Guided Practice:', instr: instructionText(instructionKeyOf(weDo, input.skills), weDo), content: Object.assign(gridPart(weItems, stackRows ? { cols: 1, rows: stackRows, cellH: weH / stackRows, labels: 'none' } : { cols: weDo.length || 1, rows: 1, cellH: weNoSt ? Math.min(weH, gH * NO_STRETCH_ROOM) : weH, labels: 'none' }), weSplit ? { rowsTpl: weSplit.rowsTpl } : {}) };
     // (A28: no Steps zone - the Guided band alone, at the page's width; no empty "Steps:" frame beside it)
     const stepsPart = noSteps ? null : { kind: 'band', label: 'Steps:', instr: '', html: `<div class="mq-lstepsbox" style="height:${weH.toFixed(2)}mm">${stepsZone.render(zoneCtx)}</div>` };
     const weBand = noSteps ? guidedPart : {
@@ -328,8 +339,11 @@ function weDoBandOwn(env) {
     // The Guided cells take little of the page's spare height: they are sized to their problems
     // (or to the Steps beside them); the Independent rows under them take the rest.
     if (top) {
-        const items = weDo.map((it, i) => planItem(Object.assign({}, it, { cellCls: [it.cellCls || '', 'mq-lvcenter', rowStretch(it, top.cols, top.h)].join(' ').trim() }), { cols: top.cols, level: 2, render: weDoRender(it, i, 186 / Math.max(1, top.rows ? 1 : weDo.length) - 10), nolabel: true }));
+        const split = top.rows ? stackSplit(weDo, top.h * top.rows - COUNT_ROOM_MM * (top.rows - 1)) : null;
+        if (split) top.h -= COUNT_ROOM_MM * (top.rows - 1) / top.rows;
+        const items = weDo.map((it, i) => planItem(Object.assign({}, it, { cellCls: [it.cellCls || '', 'mq-lvcenter', rowStretch(it, top.cols, top.h, split)].join(' ').trim() }), { cols: top.cols, level: 2, render: weDoRender(it, i, 186 / Math.max(1, top.rows ? 1 : weDo.length) - 10), nolabel: true }));
         const grid = top.rows ? gridPart(items, { cols: 1, rows: top.rows, cellH: top.h, labels: 'none' }) : gridPart(items, { cols: weDo.length, rows: 1, cellH: top.h, labels: 'none' });
+        if (split) grid.rowsTpl = split.rowsTpl;
         const stripH = hOf(stripX, 1);
         // The chant: on the Remember line when the sheet has one (it becomes the Rule line - the
         // rule is what the pupil needs beside the Guided cells), else under the strip.
