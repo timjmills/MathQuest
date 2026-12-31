@@ -27,6 +27,9 @@ import { EXAMPLE_KEYS, sigOf, digitsOfOps, stateGroups, namedSteps, stepMarker, 
  * research: easy numbers first, but never the trivial 1 + 1).
  */
 export function pickExample(items, data, opt = {}) {
+    // (critic blanks B2: a lesson's teaching sheet works the chart page's example - the host deals it first, pinned)
+    const pinned = items.find((it) => it && it.q && it.q.cwExample);
+    if (pinned) return pinned;
     const re = data && data.example && data.example.match ? new RegExp(data.example.match, 'i') : null;
     const want = data && Array.isArray(data.steps) ? data.steps.length : 0;
     const all0 = items.map((it, i) => ({ it, i, steps: workedStepsOf(it) })).filter((x) => x.steps.length >= 2);
@@ -72,6 +75,11 @@ export function pickExample(items, data, opt = {}) {
     // move to the nearer ten is seen, not a 1-tick hop from 79).
     const pref = data && data.example && data.example.prefer ? new RegExp(data.example.prefer) : null;
     if (pref && pool.some((x) => pref.test(String((x.it.q && x.it.q.text) || '')))) pool = pool.filter((x) => pref.test(String((x.it.q && x.it.q.text) || '')));
+    // CROSS-GIVEAWAY (critic blanks B2): a chart window example prints its answers, so it holds none of the squares the pool's
+    // other windows leave empty
+    const cwOf = (q) => (q && q.chartWindow && Array.isArray(q.keyParts) ? { rows: q.chartWindow.rows, cols: q.chartWindow.cols, gaps: q.keyParts.map(Number) } : null);
+    const cwFree = (x) => { const c = cwOf(x.it.q); return !c || items.every((o) => { const w = o === x.it ? null : cwOf(o.q); return !w || !w.gaps.some((n) => c.rows.includes(Math.floor((n - 1) / 10)) && c.cols.includes((n - 1) % 10)); }); };
+    if (pool.some((x) => cwOf(x.it.q)) && pool.some(cwFree)) pool = pool.filter(cwFree);
     // LESSON-OPENER-SAME (lf-engine, owner's grade-3 review 2026-11-19): a times-table lesson (every fact of the pool shares
     // one factor - mult_facts {constant: [6]}) is modelled on an ordinary fact of ITS OWN table. The widest-operands rule below
     // is a column skill's; on a fixed table it picked 10 / 11 / 12 x the table for every lesson ("11 x 6", "11 x 9": the edge

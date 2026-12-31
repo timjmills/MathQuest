@@ -10678,8 +10678,8 @@
     "state": "grid=rows / whole drawn on lesson, guided, test of hundreds_chart_fill and chart_to_120"
    },
    "pass": {
-    "commit": "25e62c6d6",
-    "state": "skill-options hiddenOnRoles + print-sheet optsForRole: the roles fall back to the window"
+    "commit": "03a646117",
+    "state": "skill-options hiddenOnRoles + print-sheet optsForRole: the roles fall back to the window (pass state moved from 25e62c6d6 to 03a646117, 2026-11-20: the checks tightened since, and the old pass commit fails them; verified OK on 03a646117)"
    },
    "command": "node tests/scripts/ws-role-hidden.cjs --skills composing:hundreds_chart_fill,composing:chart_to_120",
    "expect": {
@@ -10738,8 +10738,8 @@
     "state": "every scored chart page counted one point a window (guided /3 vs 5-7 squares, independent /6 vs 11-13)"
    },
    "pass": {
-    "commit": "280161c7e",
-    "state": "chartwindow footprint points = its blanks (slotPoints); error-analysis.js keeps 1 a cell"
+    "commit": "03a646117",
+    "state": "chartwindow footprint points = its blanks (slotPoints); error-analysis.js keeps 1 a cell (pass state moved from 280161c7e to 03a646117, 2026-11-20: the checks tightened since, and the old pass commit fails them; verified OK on 03a646117)"
    },
    "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --seeds 4 --only SCORE-SLOTS",
    "expect": {
@@ -10777,8 +10777,8 @@
     "state": "card@1280 34 px, quiz@820 28.9 px, worksheet@1024 24.7 px"
    },
    "pass": {
-    "commit": "4b464e322",
-    "state": "squares sized from the digits on the card / quiz (48 / 56 px) and the worksheet (30 px), scoped to the window"
+    "commit": "03a646117",
+    "state": "squares sized from the digits on the card / quiz (48 / 56 px) and the worksheet (30 px), scoped to the window (pass state moved from 4b464e322 to 03a646117, 2026-11-20: the checks tightened since, and the old pass commit fails them; verified OK on 03a646117)"
    },
    "command": "node tests/scripts/ws-screen-slots.cjs --skills composing:chart_to_120,composing:hundreds_chart_fill --screen-digit",
    "expect": {
@@ -10933,8 +10933,8 @@
     "state": "band 120 rows and band 10 pages give answers away item to item"
    },
    "pass": {
-    "commit": "de7225b14",
-    "state": "the dealer never deals a window of squares already on the sheet (pass state moved to de7225b14, 2026-11-14: the check now also judges the unfilled frame / the screen deals, which ee8c6c287 still failed - r2 N3 / N2)"
+    "commit": "03a646117",
+    "state": "the dealer never deals a window of squares already on the sheet (pass state moved to de7225b14, 2026-11-14: the check now also judges the unfilled frame / the screen deals, which ee8c6c287 still failed - r2 N3 / N2) (pass state moved from de7225b14 to 03a646117, 2026-11-20: the checks tightened since, and the old pass commit fails them; verified OK on 03a646117)"
    },
    "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --seeds 2 --sizes L --variants --only CROSS-GIVEAWAY",
    "expect": {
@@ -11073,8 +11073,8 @@
     "state": "worksheet.js / quiz-builder deal without the window rule"
    },
    "pass": {
-    "commit": "de7225b14",
-    "state": "chart-giveaway.js shared by print-sheet, the worksheet and the quiz builder"
+    "commit": "8c42961f1",
+    "state": "chart-giveaway.js shared by print-sheet, the worksheet and the quiz builder; re-pointed 2026-11-14 from de7225b14, which the stricter CROSS-GIVEAWAY (overlapping windows too) now fails"
    },
    "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --seeds 0 --only CROSS-GIVEAWAY --screen-seeds 20",
    "expect": {
@@ -17074,6 +17074,966 @@
     "state": "the bug fixes"
    },
    "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "psc-review-band",
+   "kind": "commit-pair",
+   "check": "card design/cards/psc-review (owner ruling 2026-11-20): a Pre-skill Check with room under its check prints a Quick review band of earlier skills, one per CCSS domain in turn (the grade's), never the lesson skill or a prerequisite, seeded; two scores Check __/n and Review __/m; the key labels each review answer <domain> · <skill>",
+   "rule": "ws-psc-review PSC-REVIEW-DOMAINS / PSC-SCORES",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-REVIEW-DOMAINS,PSC-SCORES",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "e4b28d588",
+    "state": "no Quick review band, one Score: 12 findings on add_facts M/L, div_facts M (R1, S1, S2, S3)"
+   },
+   "pass": {
+    "commit": "edfa8cd7a",
+    "state": "pre-skill-check.js reviewRows + print-sheet.js reviewCandidates: add_facts M 4 / L 2, div_facts M 4 review items, both scores, key labels"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-ebpage",
+   "kind": "commit-pair",
+   "check": "EB-PAGE on every Pre-skill Check page (6e130f36f, lead 2026-11-20 item 1): the at-ceiling fact check page is filled by the Quick review band (card design/cards/psc-review), not left 42-61 % white",
+   "rule": "ws-empty-band EB-PAGE (pre-skill-check, every page)",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill addition:add_facts,subtraction:sub_facts,multiplication:mult_facts,division:div_facts --roles pre-skill-check --sizes M --hosts none --page-fill --only EB-PAGE && node tests/scripts/ws-empty-band.cjs --skill addition:add_facts,subtraction:sub_facts --roles pre-skill-check --sizes L --hosts none --page-fill --only EB-PAGE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "e4b28d588",
+    "state": "add/sub/mult_facts M 42 %, div_facts M 53 %, add/sub_facts L 60 % white"
+   },
+   "pass": {
+    "commit": "edfa8cd7a",
+    "state": "the Quick review rows fill the last page (M 4 items, add/sub L 2 items); mult/div_facts L (31 / 33 %) and sub_wp_20 L p1 (51 %, not the last page) stay red, for a ruling"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-ebpage-l",
+   "kind": "commit-pair",
+   "check": "EB-PAGE on every Pre-skill Check page, the L pages left red by the first Quick review build (lead ruling A24 item 1): mult_facts L 31 %, div_facts L 33 %, sub_wp_20 L p1 51 % white",
+   "rule": "ws-empty-band EB-PAGE (pre-skill-check, every page)",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill multiplication:mult_facts,division:div_facts,subtraction:sub_wp_20 --roles pre-skill-check --sizes L --hosts none --page-fill --only EB-PAGE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "39cdc584e",
+    "state": "mult_facts L 31 %, div_facts L 33 %, sub_wp_20 L p1 51 % white (review rows of 4 or 2 only, ink >= 72 % of the cell, last page only)"
+   },
+   "pass": {
+    "commit": "d8ff5a1c6",
+    "state": "pre-skill-check.js: 3-column choice (measureCols, checkColsOf, review rows of 3), the review side rule (the wider empty side < 27 % of the cell), page 1 of a 2-page check takes review rows: mult_facts L 9 %, div_facts L 11 %, sub_wp_20 L p1 16 % / p2 23 %"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-clear",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-CLEAR (lead ruling A24 item 5): on every Quick review answer in the key, the grey <domain> · <skill> label box does not intersect the cell's ink box (union of the painted parts, label and number tab aside) and stays inside its cell",
+   "rule": "ws-psc-review KEYLABEL-CLEAR",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-CLEAR",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b78a07ef",
+    "state": "the label at the cell's top-right corner over the item's first line: 8 overlaps on add_facts M, div_facts M/L, mult_facts M/L (e.g. Operations · Addition Word Problems 40.3 x 2.0 mm)"
+   },
+   "pass": {
+    "commit": "8b520fd20",
+    "state": "print-sheet.js measures each cell's ink box in both states (inkTop/Bot/Left/RightMm); pre-skill-check.js keyTagPlace lays the label in a clear strip (foot, top right of the tab, or a column beside the ink) and passes over an item with none; answer-key.js draws it there"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-grade",
+   "kind": "commit-pair",
+   "check": "PSC-REVIEW-GRADE (lead ruling A24 item 5): Quick review items come only from the pupil's grade down to two grades below; a domain with nothing in that window is skipped (a grade-3 page takes no K counting)",
+   "rule": "ws-psc-review PSC-REVIEW-GRADE",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-REVIEW-GRADE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "87fb8dcf5",
+    "state": "div_facts / mult_facts (grade 3) review K skills: comparing:classify_count at M, counting:count_objects at L (4 findings)"
+   },
+   "pass": {
+    "commit": "352c8244a",
+    "state": "print-sheet.js reviewCandidates skips a skill below the pupil's grade minus 2 (REVIEW_GRADE_SPAN), 12 candidates a domain"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-grey",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-GREY (lf-roles critic qreview r1 #1): every Quick review key label prints in the one grey (computed colour = the --ws-grey token) and has no [data-ws-key-ans] on it or an ancestor",
+   "rule": "ws-psc-review KEYLABEL-GREY",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-GREY",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): tagKeyAnswers tagged the key-only label as an added mark (data-ws-key-ans data-ws-key-add), so the key ink !important rule printed it rgb(194,65,12): 44 labels on the default fixtures"
+   },
+   "pass": {
+    "commit": "de58999de",
+    "state": "key-short.js tagKeyAnswers passes [data-review-label] over; the label stays an untagged sibling in the cell, grey (no CSS change)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-words",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-WORDS (critic qreview r1 #2, lead A32-2): each key label is one line and no word of it spans two line boxes (Range rects)",
+   "rule": "ws-psc-review KEYLABEL-WORDS",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-WORDS",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): side-column labels 10-15 mm wide under overflow-wrap:anywhere: 53 findings, e.g. \"Counting · More/Fewer/Same Groups\" on 8 lines, \"Operations\" broken"
+   },
+   "pass": {
+    "commit": "baedb54be",
+    "state": "keyTagPlace lays one line in the foot or the top strip (full tag, then the domain name alone), else passes the item over; answer-key draws it nowrap"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-tag-id",
+   "kind": "commit-pair",
+   "check": "REVIEW-TAG-ID (critic qreview r1 #3): each review tag (chosen items and every candidate in meta.reviewFit.cands) names the label of that category + skill in SKILLS",
+   "rule": "ws-psc-review REVIEW-TAG-ID",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-TAG-ID",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): reviewCandidates read SKILL_FULL_LABELS[id] (keyed by id alone): fractions:identify tagged \"Name the Place\" (placevalue:identify) on div/mult_facts M and L"
+   },
+   "pass": {
+    "commit": "b8dc5c2e9",
+    "state": "the tag cleans the skill's own l (data.js cleanSkillLabel, shared with SKILL_FULL_LABELS)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-instr",
+   "kind": "commit-pair",
+   "check": "REVIEW-INSTR (critic qreview r1 #4): a Quick review cell answering in a choice / check / shade / circle slot prints its own verb prompt ([data-review-prompt])",
+   "rule": "ws-psc-review REVIEW-INSTR",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-INSTR",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): 13 review cells (fact family Yes/No, odd/even boxes, a.m./p.m., more/fewer groups) under only \"Quick review. Solve each one.\""
+   },
+   "pass": {
+    "commit": "5d6597615",
+    "state": "pre-skill-check prepare gives each review item its library instruction as a measured prompt line at the top of its cell (pure compute instructions excepted)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-order",
+   "kind": "commit-pair",
+   "check": "PSC-REVIEW-ORDER (critic qreview r1 #5): every review number is after every check number, on two-page checks too",
+   "rule": "ws-psc-review PSC-REVIEW-ORDER",
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-REVIEW-ORDER",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "bd27ee70d",
+    "state": "8b0d78056 + the check (and the tag diagnostic in meta.reviewFit): sub_wp_20 L: review 9-10 on page 1, check 11-16 on page 2"
+   },
+   "pass": {
+    "commit": "e3db32ba6",
+    "state": "review grids start after the whole check (rStart): sub_wp_20 L page 1 review 15-16, page 2 check 9-14"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-bank",
+   "kind": "commit-pair",
+   "check": "REVIEW-BANK (critic qreview r2 F1): a review story prints no word bank holding a word its story never says",
+   "rule": "ws-psc-review REVIEW-BANK",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-BANK",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_decimal M item 9: \"beads, boxes, days\" beside a story of beads"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "a column story with a unit bank is never a review item (reviewBarred)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-giveaway",
+   "kind": "commit-pair",
+   "check": "REVIEW-GIVEAWAY (critic qreview r2 F2): no one-ten rod item under \"One rod is one ten.\", no single coin to count",
+   "rule": "ws-psc-review REVIEW-GIVEAWAY",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-GIVEAWAY",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "sub_facts L item 10: one rod, \"1 tens\""
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "one ten is dealt again (reviewBarred)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-plural",
+   "kind": "commit-pair",
+   "check": "REVIEW-PLURAL (critic qreview r2 F6): a prompt that says \"numbers\" / \"each number\" has two or more answers",
+   "rule": "ws-psc-review REVIEW-PLURAL",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-PLURAL",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_facts M item 14: \"Write the missing numbers.\" over one box"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "onePrompt says it in the singular over one gap"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-prompt-top",
+   "kind": "commit-pair",
+   "check": "REVIEW-PROMPT-TOP (critic qreview r2 F4): the prompts of one review row start within 1 mm of one height",
+   "rule": "ws-psc-review REVIEW-PROMPT-TOP",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-PROMPT-TOP",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_facts M: prompts 3.0 / 11.5 mm under the cell top"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": ".mq-revcell: the prompt stands at the cell top, no tab spacer above it"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-foot",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-FOOT (critic qreview r2 F5): every review key label stands in its cell foot",
+   "rule": "ws-psc-review KEYLABEL-FOOT",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-FOOT",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "sub_facts L, add_decimal L: labels at the cell top"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "reviewPadMm gives every review cell the room its label needs in the foot"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-varies",
+   "kind": "commit-pair",
+   "check": "REVIEW-VARIES (critic qreview r3): over 8 seeds a review skill deals more than one item",
+   "rule": "ws-psc-review REVIEW-VARIES",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-VARIES",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4a0635a31",
+    "state": "the pool starts at place 0 of the page deal: Time to the Hour 12:00 and Time to Half Hour 12:30 on every seed"
+   },
+   "pass": {
+    "commit": "c8329957b",
+    "state": "a review pool starts at a seeded place 1-6 of a fresh page deal"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-form",
+   "kind": "commit-pair",
+   "check": "REVIEW-FORM (critic qreview r4 F1, F3): over every skill the band can deal, the prompt says what this item asks",
+   "rule": "ws-psc-review REVIEW-FORM",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-FORM",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "273be5627",
+    "state": "fractions:identify \"Write the fraction, or circle the model that shows it.\" over one bar; 17 mismatches over 134 pool skills"
+   },
+   "pass": {
+    "commit": "abf8ebb17",
+    "state": "formPrompt gives each item the prompt of its own task form"
+   },
+   "browser": true
+  },
+  {
+   "id": "c120r3-overlap-giveaway",
+   "check": "no value missing in one chart window is printed in another window of the same sheet, overlapping windows included (lead 2026-11-14, chart_120 r3 n1 upgraded: chart_to_120 independent M seed 18144 - item 1 missing 94, item 3 prints 94; item 6 missing 95 / 105, items 1 and 5 print them)",
+   "kind": "commit-pair",
+   "rule": "ws-guided-echo CROSS-GIVEAWAY (overlap)",
+   "browser": true,
+   "fail": {
+    "commit": "448bc5e74",
+    "state": "overlapping band-120 windows dealt with their own gaps (only identical windows were refused)"
+   },
+   "pass": {
+    "commit": "8c42961f1",
+    "state": "chart-giveaway.js setChartSheet: the dealers blank shared squares consistently (band 120 one pattern every five columns); a window that still gives one away is never dealt"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --seed-list 18144 --sizes M --score-roles independent --only CROSS-GIVEAWAY --screen-seeds 0",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120-blank-count",
+   "check": "every dealt chart window holds exactly the chosen 'Numbers to fill in' (default 5, capped silently at the legal maximum), spread across its rows, no whole row, at most half its squares, every blank a printed neighbour, one key answer a blank - print roles, online worksheet, quiz and practice card (lead ruling 2026-11-14); a Guided page holds 3 (lead ruling (a) 2026-11-14, the role overrides the option)",
+   "kind": "commit-pair",
+   "rule": "ws-guided-echo BLANK-COUNT",
+   "browser": true,
+   "fail": {
+    "commit": "448bc5e74",
+    "state": "'Empty boxes' default null dealt 1 to 3 a window, bunched by row"
+   },
+   "pass": {
+    "commit": "b74bd2d48",
+    "state": "tiles 'Numbers to fill in' default 5 (2-8) dealt spread across the rows under the cap; Guided 3 (print-sheet _cwRoleTiles)"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120,composing:hundreds_chart_fill --seeds 1 --sizes M --score-roles independent,guided --only BLANK-COUNT --screen-seeds 1",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-option-items",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo OPTION-ITEMS",
+   "check": "every offered 'Numbers to fill in' value deals Independent / Test windows at least two thirds of the default's (critic blanks B3: tiles 8 on band 120 dealt 2 windows where the default deals 6)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --seeds 1 --score-roles independent --variants --only OPTION-ITEMS",
+   "fail": {
+    "commit": "335e6cc2b",
+    "state": "tiles 8 on band 120 capped at 7 a window: the consistent deal held 2 windows"
+   },
+   "pass": {
+    "commit": "f3cca806d",
+    "state": "band-120 cap 6 a window (one pattern every five columns, chartGapCap per5): tiles 8 keeps the default's windows"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-blank-count-lesson",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BLANK-COUNT (min(N, cap); band-120 lesson 3)",
+   "check": "every pupil window of the whole lesson packet holds exactly min(N, cap) blanks - a band-120 lesson's N is 3 (lead ruling (a) 2026-11-14)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --seed-list 4242 --score-roles lesson --only BLANK-COUNT",
+   "fail": {
+    "commit": "335e6cc2b",
+    "state": "band-120 lesson windows held the skill's 5"
+   },
+   "pass": {
+    "commit": "f3cca806d",
+    "state": "band-120 lesson pupil windows hold 3 on the columns beside the worked example (print-sheet _cwEdge, chart-giveaway chartEdge)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-guided-try-count",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo GUIDED-TRY-COUNT",
+   "check": "a Guided chart page deals 2 or more tries after its Model (critic blanks B4: band 120 Guided dealt 1 try, half the try row empty)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --seed-list 4242 --score-roles guided --only GUIDED-TRY-COUNT",
+   "fail": {
+    "commit": "335e6cc2b",
+    "state": "band-120 Guided: the Model's five shown columns left room for 1 try"
+   },
+   "pass": {
+    "commit": "f3cca806d",
+    "state": "the first try keeps within three columns of the Model, so a second try fits (gen-counting shown preference)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-empty-page",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-EMPTY-PAGE",
+   "check": "no lesson packet page past the first is empty: every printed page has a plan holding an item, and the key prints as many pages (critic blanks B1: page 3 printed only its header)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --seed-list 4242 --score-roles lesson --only LESSON-EMPTY-PAGE",
+   "fail": {
+    "commit": "335e6cc2b",
+    "state": "the practice part dealt no window it could keep and printed an empty page (3 pages, 2 planned)"
+   },
+   "pass": {
+    "commit": "f3cca806d",
+    "state": "lesson parts keyed apart (_cwPart) and the band-120 practice page fills with 5 windows of 3"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-packet-giveaway",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo CROSS-GIVEAWAY (lesson packet)",
+   "check": "a lesson packet is one sheet: no pupil window leaves empty a square any other window prints, and the chart page's and teaching sheet's worked examples print every square of theirs (critic blanks B2: the anchor printed the pupil's practice answers)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --seed-list 4242 --score-roles lesson --only CROSS-GIVEAWAY",
+   "fail": {
+    "commit": "335e6cc2b",
+    "state": "the teaching sheet's worked example was picked from its dealt pool after the pupil windows, and shared their gaps"
+   },
+   "pass": {
+    "commit": "f3cca806d",
+    "state": "the teaching sheet works the chart page's example, dealt first and SHOWN (print-sheet _cwForceFirst, pickExample pinned); every later window keeps its gaps off it"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-grid-even",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-print-lint L-DENSITY GRID-EVEN (lesson practice page)",
+   "check": "a chart-window page dealt short of whole rows (band 120's lesson practice: 5 windows, a sixth would give an answer away) keeps one cell width: its last window is not re-laid 185 mm wide (precritic r3, chart blanks)",
+   "command": "node tests/scripts/ws-print-lint.cjs --source kit --skills composing:chart_to_120 --roles lesson --size M --lints L-DENSITY",
+   "fail": {
+    "commit": "6f397027c",
+    "state": "the fifth practice window was re-laid across the whole last row (grid.js relaid): cells 92.3 to 184.9 mm"
+   },
+   "pass": {
+    "commit": "417177a60",
+    "state": "grid.js centerLast (practice.js on chart-window grids): the last window keeps the lattice, centred, paper either side"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-side-band",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-empty-band EB-SIDE (lesson practice page)",
+   "check": "no chart window sits in a cell far wider than its ink on the lesson practice page (same root as GRID-EVEN: the re-laid fifth window)",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill composing:chart_to_120 --roles lesson --sizes M --hosts none --no-baseline --margin 2 --only EB-SIDE",
+   "fail": {
+    "commit": "6f397027c",
+    "state": "lesson M p3 cell 5: 52.3 mm empty beside the ink of a 184.9 mm wide cell"
+   },
+   "pass": {
+    "commit": "417177a60",
+    "state": "the fifth window is one column wide, centred"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-guided-tight",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-empty-band EB-BAND (Guided, chart windows)",
+   "check": "a Guided page of chart windows (3 blanks a window: the answer ceiling leaves the Model and 2 tries) holds its rows to their measured height, the spare under the grid",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill composing:chart_to_120 --roles guided --sizes M --hosts none --no-baseline --margin 2 --only EB-BAND",
+   "fail": {
+    "commit": "6f397027c",
+    "state": "guided M p1: Model 35.7 %, cell 2 36.1 %, cell 3 42.3 % empty bands - the rows stretched to the page"
+   },
+   "pass": {
+    "commit": "417177a60",
+    "state": "chartwindow footprint guidedTight: rows at their measure"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-model-steps-across",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-empty-band EB-BAND / EB-PAGE (Scripted Model, 4+ gap chart window)",
+   "check": "a chart window of four or more gaps writes Scripted Model steps of two lines at most, so its states stand across with the step over each - never a one-line step text cell beside a 63 mm state",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill composing:chart_to_120 --roles scripted-model --sizes L --hosts none --no-baseline --margin 2 --page-fill --only EB-BAND,EB-PAGE",
+   "fail": {
+    "commit": "6f397027c",
+    "state": "scripted-model L: step text cells 60-70 % empty, page 1 43 % empty (the 'along the row' / 'Check: across ...' steps wrapped to three lines)"
+   },
+   "pass": {
+    "commit": "417177a60",
+    "state": "k2 chartSteps: 'From 91 to 100, count on by 1. Write ...' and 'Check: each number is 1 more across and 10 more down.'"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "hcf-band30-pattern",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-empty-band EB-BAND (independent, band 30 windows)",
+   "check": "a band whose 3-row windows all sit on the same rows (band 30, band 120) deals the five-column gap pattern, so a page holds its six windows and no cell is stretched round a lone few",
+   "command": "node tests/scripts/ws-empty-band.cjs --skill composing:hundreds_chart_fill --opts '{\"band\":30}' --roles independent --sizes L --hosts none --no-baseline --margin 2 --only EB-BAND",
+   "fail": {
+    "commit": "6f397027c",
+    "state": "independent L band 30: four windows dealt (the rest gave answers away), cells 106.6 mm, 44.5 % bands"
+   },
+   "pass": {
+    "commit": "417177a60",
+    "state": "gen-counting _sameRows: the per-five pattern on band 30 too; six windows a page"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-twin",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-TWIN",
+   "check": "no two pupil windows of one lesson packet hold the same squares and the same gaps; the worked example is left out (critic blanks r2 R2-1)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only LESSON-TWIN",
+   "fail": {
+    "commit": "09c4c80fe",
+    "state": "practice items 1, 2 and 4 copied the teaching sheet's windows verbatim"
+   },
+   "pass": {
+    "commit": "01a74586b",
+    "state": "the practice page prints three rows of ten per chart stretch (91-120, 61-90, 31-60); lesson deals refuse a twin on any page (chart-giveaway chartLesson)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-answer-variety",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo ANSWER-VARIETY",
+   "check": "on a page of 4 or more pupil windows no one answer set covers more than half of them (critic blanks r2 R2-1)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 4242 --only ANSWER-VARIETY",
+   "fail": {
+    "commit": "09c4c80fe",
+    "state": "4 of the 5 practice windows answered 94, 104, 114"
+   },
+   "pass": {
+    "commit": "01a74586b",
+    "state": "the practice page holds 3 grids, each its own answers"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-crossing-in-play",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo CROSSING-IN-PLAY",
+   "check": "a chart_to_120 lesson packet leaves a pupil gap at 100, 101, 110 or 111 (critic blanks r2 R2-1)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only CROSSING-IN-PLAY",
+   "fail": {
+    "commit": "09c4c80fe",
+    "state": "seed 1: every pupil gap was 96, 106 or 116"
+   },
+   "pass": {
+    "commit": "01a74586b",
+    "state": "pupil windows keep off the crossing squares the example does not show, and the 91-120 grid leaves one empty"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-step-cover",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo STEP-COVER",
+   "check": "on a page with a Steps band every gap is solved by a printed step (left +1, up +10, top row down -10, right -1 only when printed) from a printed neighbour (critic blanks r2 R2-2)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 4242 --only STEP-COVER",
+   "fail": {
+    "commit": "09c4c80fe",
+    "state": "a blank left-edge column (94, 104, 114) had only a right neighbour"
+   },
+   "pass": {
+    "commit": "01a74586b",
+    "state": "lesson deals never blank a square whose only printed neighbour is on its right (gen-counting, chartLesson)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-gaps-row-hidden",
+   "kind": "commit-pair",
+   "browser": false,
+   "rule": "ws-chart-offer OFFER / NOTE",
+   "check": "at band 120 'A run along one row' is not offered, and the host's panel help says why (lead ruling 2026-11-20 (b))",
+   "command": "node tests/scripts/ws-chart-offer.mjs",
+   "fail": {
+    "commit": "09c4c80fe",
+    "state": "chart_to_120 offered gaps=row: options-verify --render printed half-empty pages"
+   },
+   "pass": {
+    "commit": "01a74586b",
+    "state": "PRESET_HIDE_VALUES hides it on chart_to_120; the help names it; the generator deals Scattered at band 120"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-sheet-answer-set",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo SHEET-ANSWER-SET",
+   "check": "no two pupil windows on one lesson page share a sorted answer set (critic blanks r4 F1)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242,777 --only SHEET-ANSWER-SET",
+   "fail": {
+    "commit": "1ab2801ef",
+    "state": "the teaching sheet dealt Guided and both Independent windows 96, 106, 116 (94, 104, 114 at seed 1)"
+   },
+   "pass": {
+    "commit": "c29d324f8",
+    "state": "Independent windows review 1-25 in disjoint columns (lead ruling 2026-11-20 option 1); lesson deals refuse a kept window's answer set"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-answer-reuse",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo ANSWER-REUSE",
+   "check": "at most a third of a lesson practice page's answers were asked on an earlier page of the packet (critic blanks r4 F2)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 4242 --only ANSWER-REUSE",
+   "fail": {
+    "commit": "1ab2801ef",
+    "state": "practice p3 re-asked 13 of its 15 answers"
+   },
+   "pass": {
+    "commit": "c29d324f8",
+    "state": "band-100 teaching windows keep to the middle rows; practice prints rows of ten on the bands they leave fresh"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-near-twin",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo NEAR-TWIN",
+   "check": "no two pupil windows of a lesson packet share 60 % of the larger's squares with the same gaps there (critic blanks r4 F2)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 4242 --only NEAR-TWIN",
+   "fail": {
+    "commit": "1ab2801ef",
+    "state": "practice item 3 was Guided 1 shifted one column (12 of 15 squares, same gaps)"
+   },
+   "pass": {
+    "commit": "c29d324f8",
+    "state": "lesson deals refuse a window sharing 60 % of a kept window's squares with a gap there"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-practice-fill",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo PRACTICE-FILL",
+   "check": "a lesson practice page prints at least its capacity minus 1 items, or rows-of-ten grids (critic blanks r4 F2)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 4242 --only PRACTICE-FILL",
+   "fail": {
+    "commit": "1ab2801ef",
+    "state": "3 windows on a page that holds 6"
+   },
+   "pass": {
+    "commit": "c29d324f8",
+    "state": "band-100 practice prints rows of ten"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-sections",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-SECTIONS",
+   "check": "a lesson teaching sheet keeps Guided >= 1 and, at M, Independent >= 2 (critic blanks r5 G1)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242 --only LESSON-SECTIONS",
+   "fail": {
+    "commit": "70c218ed7",
+    "state": "band-100 teaching windows pinned to rows 41-70 hold only two disjoint 3x5 windows: the hcf M teaching sheet lost Independent"
+   },
+   "pass": {
+    "commit": "ef388f498",
+    "state": "band-100 teaching slot list (Guided 41-65, Independent 46-70 / 61-85) with A13 given squares"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-answer-reuse-given",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo ANSWER-REUSE",
+   "check": "at most a third of a lesson practice page's answers are real re-asks; A13 given squares are not re-asks",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,777 --only ANSWER-REUSE",
+   "fail": {
+    "commit": "cbf9fa56f",
+    "state": "slot list without A13: practice rows grids forced to re-ask the teaching gaps (hcf M p3 seed 1: 7/18; seed 777: 7/17)"
+   },
+   "pass": {
+    "commit": "ef388f498",
+    "state": "lead ruling A13: the practice rows grids print the teaching gaps as given numbers, never re-asks"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-sheet-reask",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo SHEET-REASK",
+   "check": "an Independent window re-asks at most 1 answer a Guided window on the same lesson teaching sheet asked (critic blanks r6 H1)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only SHEET-REASK",
+   "fail": {
+    "commit": "fa3c427ba",
+    "state": "band-100 slot list put Independent 21-45 / 61-85 on Guided 41-65's rows: 4 of 10 answers re-asked at seed 1"
+   },
+   "pass": {
+    "commit": "4bf14d937",
+    "state": "band-100 four-window layout with no shared square between Guided and Independent"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-grid-blank-floor",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo GRID-BLANK-FLOOR",
+   "check": "every rows-of-ten grid on a lesson practice page holds at least 5 blanks (critic blanks r6 H2)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 4242 --only GRID-BLANK-FLOOR",
+   "fail": {
+    "commit": "fa3c427ba",
+    "state": "the 31-60 grid at seed 4242 had 1 blank: the band was chosen before its fresh squares"
+   },
+   "pass": {
+    "commit": "4bf14d937",
+    "state": "practice bands chosen by fresh squares, floor 5, gaps spread over live rows"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-edge-share",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo EDGE-SHARE",
+   "check": "a lesson practice page's edge-column gaps are at most half its gaps (critic blanks r7 H4)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,2,4242 --only EDGE-SHARE",
+   "fail": {
+    "commit": "5ae71ee5b",
+    "state": "11-13 of 19 practice gaps on columns 1 and 10: the pinned windows left only the edge columns fresh"
+   },
+   "pass": {
+    "commit": "f051558d8",
+    "state": "STEP-COVER-aware layout searched with a simulated practice deal, Model kept on searched places (A23), practice caps"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-page-col-run",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo PAGE-COL-RUN",
+   "check": "no column of a lesson practice page is blank in more than 4 of its 9 rows (critic blanks r7 H4)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,2,4242 --only PAGE-COL-RUN",
+   "fail": {
+    "commit": "5ae71ee5b",
+    "state": "column 10 blank in 7-8 of 9 rows"
+   },
+   "pass": {
+    "commit": "f051558d8",
+    "state": "STEP-COVER-aware layout searched with a simulated practice deal, Model kept on searched places (A23), practice caps"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-skeleton-twin",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo SKELETON-TWIN",
+   "check": "no two rows-of-ten grids of a lesson practice page share 4+ gap places, also under a row shift of -2..+2 (critic blanks r7 H4; r8 F1 seed 17)",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242,17 --only SKELETON-TWIN --no-mixed",
+   "fail": {
+    "commit": "5ae71ee5b",
+    "state": "seed 4242 grid 2 is grid 1 shifted 30 (5 places); seed 1 shares 4; seed 17 grids 2 and 3 share 4 after a one-row shift"
+   },
+   "pass": {
+    "commit": "150a92181",
+    "state": "STEP-COVER-aware layout searched with a simulated practice deal, Model kept on searched places (A23), practice caps"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-mixed",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-MIXED",
+   "check": "a chart lesson's Mixed page is one full page of new, solvable windows, the lesson skill at least half of it",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242 --only LESSON-MIXED",
+   "fail": {
+    "commit": "1ed894923",
+    "state": "six identical 95-119 windows, 18 of 18 answers re-asked, two pages"
+   },
+   "pass": {
+    "commit": "77ce76250",
+    "state": "four different windows and one earlier skill on one page"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-bands",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-BANDS",
+   "check": "a chart lesson to 20-50 prints windows on its teaching, practice and Mixed pages",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only LESSON-BANDS",
+   "fail": {
+    "commit": "989d46b86",
+    "state": "the practice page to 50 holds no window"
+   },
+   "pass": {
+    "commit": "77ce76250",
+    "state": "each page is its own sheet on the short charts"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-build-time",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BUILD-TIME",
+   "check": "no chart sheet takes over 8 s to build",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242 --only BUILD-TIME --no-mixed",
+   "fail": {
+    "commit": "1ed894923",
+    "state": "the 120-chart lesson builds in 21-27 s"
+   },
+   "pass": {
+    "commit": "77ce76250",
+    "state": "windows that cannot be dealt are ruled out once a sheet: 1-3 s"
+   },
    "expect": {
     "fail": "FAIL",
     "pass": "OK"

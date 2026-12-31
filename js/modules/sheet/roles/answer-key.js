@@ -340,6 +340,20 @@ function itemHtml(item, ctx, report) {
             });
             inner += keyStamp(words, ctx);
         }
+        // (PSC-REVIEW, card design/cards/psc-review: a Quick review answer names its domain and skill on the key, in the one grey;
+        // laid over the cell so no cell moves between the pupil page and its key - AK-1. KEYLABEL-CLEAR (lead A24 item 5): in the
+        // clear strip the role chose from the measured ink, `keyTagAt` {at: 'top' (right of the number tab) | 'bottom', off mm},
+        // right-aligned and held inside the cell's width)
+        if (item.keyTag) {
+            const t = item.keyTagAt || {};
+            const at = t.at === 'top' || t.at === 'side' ? 'top' : 'bottom';
+            const off = Number.isFinite(t.off) ? t.off : 0.8;
+            // (`side`: a column right of the ink, `w` mm wide, from the cell's top - kept for an older plan; the role lays one-line
+            // labels in the foot or top strip only, critic qreview r1 KEYLABEL-WORDS: a label never wraps, so no word breaks)
+            const room = t.at === 'side' && t.w > 0 ? `${t.w}mm` : at === 'top' ? `calc(100% - 3mm - ${2 * (ctx.metrics.tabMm || 5) + 1}mm)` : 'calc(100% - 3mm)';
+            inner += `<span class="ws-revlabel" data-review-label style="position:absolute;right:1.5mm;${at}:${off}mm;max-width:${room};`
+                + `white-space:nowrap;text-align:right;font-size:${ctx.metrics.letterPt}pt;line-height:1;color:var(--ws-grey)">${esc(item.keyTag)}</span>`;
+        }
     }
 
     if (item.work) inner += workBox(item, ctx);
@@ -407,6 +421,7 @@ function gridPart(part, ctx, report) {
         spanFirst: !!part.spanFirst,
         rowGap: Number(part.rowGap) || 0,
         relay: part.relay !== false,
+        centerLast: !!part.centerLast,
     });
 }
 
@@ -429,7 +444,9 @@ function partHtml(part, ctx, report) {
             const inner = contentHtml(part, ctx, report);
             report.inModel = was;
             const html = band(part.label || '', part.instr || '', inner, { grow: !!part.grow, extra: part.extra || '' });
-            return part.style ? html.replace('<div class="ws-band', `<div style="${part.style}" class="ws-band`) : html;
+            // (`reviewBand`: a Pre-skill Check's Quick review, marked for the checks - PSC-REVIEW)
+            const marked = part.reviewBand ? html.replace('<div class="ws-band', '<div data-psc-review class="ws-band') : html;
+            return part.style ? marked.replace('<div class="ws-band', `<div style="${part.style}" class="ws-band`) : marked;
         }
         case 'day': return dayBand(part.day, part.score, contentHtml(part, ctx, report));
         case 'row': {

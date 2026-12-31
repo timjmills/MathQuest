@@ -1358,6 +1358,9 @@ function buildPlan(ctx) {
             if (m[1] === 'OK' && code === 0) return { result: 'PASS', findings: m[2].slice(0, 200), detail: [], explainsExit: false };
             return { result: m[1] === 'INCOMPLETE' ? 'INCOMPLETE' : 'FAIL', findings: m[2].slice(0, 200), detail: det, explainsExit: true };
         } }));
+        // ---- lead ruling 2026-11-20 (lf-builds chart blanks): at band 120 the gaps value "A run along one row" is not offered
+        // (ws-chart-offer: OFFER + the host's honest help NOTE). Node only; on the path whenever a chart skill is in scope.
+        if (keys.some((k) => /^composing:(hundreds_chart_fill|chart_to_120)$/.test(k))) add(gate('chart-offer', 'ws-chart-offer (band 120 offers no gaps="row"; the host help says so)', 'composing:chart_to_120 + host help', 'node', 'ws-chart-offer', [], { missingMsg: 'ws-chart-offer is not in this tree' }));
         add(gate('text-misconception', 'ws-text-misconception (a text-only misconception reaches the screen card and Reason It; no chart square holds more digits than its window)', `${scope} × reason-it, error-analysis, true-false × M/L`, 'browser', 'ws-text-misconception', ['--skills', keys.join(',')], { missingMsg: 'ws-text-misconception is not in this tree' }));
         // ---- lf-roles critic r8b on chart_120 (D5, n5): no Guided try shows the Model's own picture (GUIDED-MODEL-ECHO), and
         // a page's Score equals the answer places of its scored cells (SCORE-SLOTS; chartwindow, the template that scores slots)
@@ -1483,6 +1486,9 @@ function buildPlan(ctx) {
             const rk = ctx.skills.length ? ctx.skills.map((s) => s.key) : sample;
             add(gate(`cell-checks-role-${ctx.role}`, `ws-cell-checks --roles ${ctx.role}`, `role ${ctx.role} × ${rk.length} skill(s)`, 'browser', 'ws-cell-checks', ['--skills', rk.join(','), '--roles', ctx.role], { missingMsg: 'ws-cell-checks is not in this tree' }));
             if (ctx.role === 'error-analysis') add(gate('ea-stem-fixture', 'ws-ea-stem --fixture (EA-STEM guard: a correct story sentence is true of its numbers)', 'planted key', 'node', 'ws-ea-stem', ['--fixture', 'tests/fixtures/precritic/ea-stem.pass.html'], { missingMsg: 'ws-ea-stem is not in this tree' }));
+            // PSC-REVIEW-DOMAINS / PSC-SCORES (card design/cards/psc-review, lead 2026-11-20): the Quick review band and the two scores
+            if (ctx.role === 'pre-skill-check' && scriptPath('ws-psc-review')) { add(gate('psc-review-self', 'ws-psc-review --self-test (PSC-REVIEW-DOMAINS / PSC-SCORES / PSC-REVIEW-GRADE / KEYLABEL-* / REVIEW-* judges)', 'planted plans', 'node', 'ws-psc-review', ['--self-test'], { missingMsg: 'ws-psc-review is not in this tree' }));
+                add(gate('psc-review', 'ws-psc-review (PSC-REVIEW-DOMAINS, PSC-SCORES, PSC-REVIEW-GRADE, KEYLABEL-CLEAR/-GREY/-WORDS, REVIEW-TAG-ID, REVIEW-INSTR, PSC-REVIEW-ORDER: add/div/mult_facts M/L, sub_wp_20 L)', 'PSC fixtures', 'browser', 'ws-psc-review', [], { missingMsg: 'ws-psc-review is not in this tree' })); }
             // PSC-TITLE / PSC-INSTR / PSC-DEAL (lf-roles critic D2-D4, 2026-11-20): the Pre-skill Check's title, instructions and deal
             if (ctx.role === 'pre-skill-check' && scriptPath('ws-psc-lint')) { add(gate('psc-lint-self', 'ws-psc-lint --self-test (PSC-TITLE / PSC-INSTR / PSC-TWIN-MIX / PSC-DEAL judges)', 'planted cases', 'node', 'ws-psc-lint', ['--self-test'], { missingMsg: 'ws-psc-lint is not in this tree' }));
                 add(gate('psc-lint', 'ws-psc-lint (PSC-TITLE, PSC-INSTR, PSC-STRIP1, PSC-TWIN(-MIX), PSC-DEAL on every passed PSC skill, M / L, Forms A and B; PSC-LESSON on g3-oa8-two-step-wp)', 'passed PSC skills', 'browser', 'ws-psc-lint', [], { missingMsg: 'ws-psc-lint is not in this tree' })); }
