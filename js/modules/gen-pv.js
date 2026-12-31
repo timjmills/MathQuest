@@ -978,8 +978,10 @@ function comparePair(cap, o, ord, close) {
 let _cmpPage = null, _cmpLive = null;
 onNewPage(() => { _cmpPage = null; });
 const _rng32 = (seed) => { let x = (seed >>> 0) || 1; return () => { x = (x + 0x6D2B79F5) >>> 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-function comparePlan() {
-    const mk = (s) => { const rEq = _rng32(s), rSign = _rng32(s ^ 0x5bd1e995); return { rEq, rSign, eq: new Set(), nextEq: 2 + Math.floor(rEq() * 5), signs: [] }; };
+// (`early`: the first "=" at item 3 .. 5 - pages of the newer, wider levels hold as few as five same-length pairs, and a lesson that
+// teaches "All the same? Write =." must print one; critic r11 D3. Pages of the older levels deal as they always did.)
+function comparePlan(early = false) {
+    const mk = (s) => { const rEq = _rng32(s), rSign = _rng32(s ^ 0x5bd1e995); return { rEq, rSign, eq: new Set(), nextEq: 2 + Math.floor(rEq() * (early ? 3 : 5)), signs: [] }; };
     if (!Number.isFinite(state.itemIndex)) return _cmpLive || (_cmpLive = mk(_liveRun * 7919 + 17));
     return _cmpPage || (_cmpPage = mk(Math.floor(Math.random() * 2147483646) + 1));
 }
@@ -1085,6 +1087,7 @@ function genCompare(q, skill, o0) {
     // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
     const decPage = { decimals: true, missing: o0.lengths !== 'equal', most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
     const shift = nLevels > 1 ? 1 + Math.max(0, [].concat(o0.band).indexOf(o.band)) + Math.max(0, [].concat(o0.dp || 0).filter((d) => d > 0).indexOf(dp)) : 0;
+    comparePlan(nLevels > 1 || dp > 0 || Number(o.band) >= 9999999);
     if (dp > 0) {
         genCompareDecimal(q, skill, o, dp, lvAt, shift);
         Object.assign(q.pv, decPage);

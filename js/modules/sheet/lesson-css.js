@@ -71,7 +71,8 @@ ${ICON_CSS}
 :is(.ws-page,.ws-sheet) .mq-cfinal-h>b{font-weight:700;display:block}
 :is(.ws-page,.ws-sheet) .mq-cfinal>.mq-cdraw{align-items:center}
 :is(.ws-page,.ws-sheet) .ws-cell.mq-cdrawcell{padding:0;justify-content:flex-start;align-items:flex-start}
-:is(.ws-page,.ws-sheet) .ws-band.mq-cchantband{flex:none;display:flex;align-items:center}
+:is(.ws-page,.ws-sheet) .ws-band.mq-cchantband{flex:none;display:flex;align-items:center;justify-content:center}
+:is(.ws-page,.ws-sheet) .ws-band:not(.ws-band--say)>.ws-strip:not(.ws-strip--say)>:is(b,span){position:relative;top:-.65mm}
 :is(.ws-page,.ws-sheet) .mq-cchant{display:flex;align-items:center;gap:5mm;padding:0 3mm;width:100%}
 :is(.ws-page,.ws-sheet) .mq-cchant>b{font-size:var(--ws-text);font-weight:700}
 :is(.ws-page,.ws-sheet) .mq-cchant>span{flex:1;border:1.5pt solid var(--ws-ink);border-radius:3mm;padding:1.2mm 5mm;font-size:var(--ws-title);font-weight:700;line-height:1.25;text-align:center}

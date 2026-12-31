@@ -129,7 +129,7 @@ export function fitLessonData(data, example) {
     const s = stringsOf(example) || {};
     const out = Object.assign({}, data);
     if (typeof s.lessonRule === 'string') out.chant = s.lessonRule;
-    if (typeof s.remember === 'string') out.concepts = s.remember ? [{ id: 'kind', text: s.remember, ...(s.rememberRoom ? { roomMm: s.rememberRoom } : {}) }, ...(data.concepts || []).slice(1)] : [];
+    if (typeof s.remember === 'string') out.concepts = s.remember ? [{ id: 'kind', text: s.remember }, ...(data.concepts || []).slice(1)] : [];
     // (`lessonSteps`: the step list's words for this kind, on the routine's own icons - compare with decimals)
     if (Array.isArray(s.lessonSteps) && Array.isArray(data.steps)) {
         out.steps = data.steps.map((st, i) => (s.lessonSteps[i] ? Object.assign({}, st, { text: s.lessonSteps[i] }) : st));

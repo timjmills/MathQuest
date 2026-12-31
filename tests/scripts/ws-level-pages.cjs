@@ -24,6 +24,9 @@
 // KEY-SAME      the key's worked example and first lesson try carry the pupil page's marks in the same places (r6 D2).
 // LENGTHS-LIVE  "different digit counts" ticked deals such a pair, and the missing-0 step has a pair that needs it (r7 D5).
 // EDGE-ROOM     the Guided Model's marked line, its grey underline too, keeps 1.9 mm from its cell's rules (r9 D2).
+// RULE-MID      a lesson's Rule box stands in the middle of its band, 1 mm clear of its rules (r11 D2).
+// STRIP-CLEAR   a lesson strip's descenders end 0.4 mm or more over the rule under it (r11 D1).
+// EQ-PRINTED    a lesson that teaches "=" prints an equal pair (r11 D3).
 // ROW-LOOSE     a stacked Guided row of a lesson has under 30 % white over and under its line (r10 D1).
 // ROW-PULLED    a lesson's one-line compare cell is never pulled past 31 mm by the Steps beside it (r9 D1).
 // CIRCLE-LEVEL  the circles of the Guided page's first row, the Model's too, stand within 1 mm (r8 D1).
@@ -145,7 +148,11 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             const pulled = [...document.querySelectorAll('.pv-compare')].filter((e) => !e.closest('.mq-chartgrid') && !e.closest('.ws-cell').querySelector('.ws-label, [data-ws-label]') && e.closest('.ws-cell')).map((e) => box(e.closest('.ws-cell')).height / mm).filter((h) => h > 31).map((h) => `a one-line cell ${h.toFixed(1)} mm tall`)[0] || '';
             // (stacked one-line rows of a lesson's Guided grid: the white over and under the circle's line, as a share of the row)
             const loose = [...document.querySelectorAll('.pv-compare')].filter((e) => { const c = e.closest('.ws-cell'), g = c && c.closest('.ws-grid'); return g && !g.classList.contains('mq-chartgrid') && c.classList.contains('mq-lvcenter') && !c.querySelector('[data-ws-label]') && getComputedStyle(g).gridTemplateColumns.split(' ').length === 1; }).map((e) => { const c = box(e.closest('.ws-cell')), t = box(e.querySelector('[data-ws-slot]')); k = e.querySelector('[data-pv-mark="count"]'); return Math.max((k ? box(k).top : t.top) - c.top, c.bottom - t.bottom) / c.height; }).filter((x) => x >= 0.3).map((x) => `a stacked Guided row ${Math.round(x * 100)} % empty on one side`)[0] || '';
-            return { loose, edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const ruleMid = [...document.querySelectorAll('.mq-cchant > span')].map((e) => { const b = box(e.closest('.ws-band')), r = box(e); return [(r.top - b.top) / mm, (b.bottom - r.bottom) / mm]; }).filter(([t, b]) => Math.min(t, b) < 1 || Math.abs(t - b) > 1).map(([t, b]) => `the Rule box stands ${t.toFixed(1)} mm under and ${b.toFixed(1)} mm over the band's rules`)[0] || '';
+            const cx = document.createElement('canvas').getContext('2d');
+            const strip = [...document.querySelectorAll('.ws-band > .ws-strip:not(.ws-strip--say)')].map((st) => { const sp = st.querySelector('b'); const cs = getComputedStyle(sp); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const z = document.createElement('i'); z.style.cssText = 'display:inline-block;width:0;height:0'; sp.appendChild(z); const base = z.getBoundingClientRect().bottom; z.remove(); return (box(st).bottom - base - cx.measureText('gpqy').actualBoundingBoxDescent) / mm; }).filter((g) => g < 0.4).map((g) => `strip text ${g.toFixed(2)} mm from the rule under it`)[0] || '';
+            const eq = [...document.querySelectorAll('.pv-compare')].some((e) => { const c = e.closest('.ws-cell').cloneNode(true); c.querySelectorAll('[data-ws-label]').forEach((x) => x.remove()); const k = [...c.querySelector('.pv-compare').children].filter((x) => !x.matches('[data-ws-slot]')).map((x) => x.textContent.trim()); return k.length === 2 && parseFloat(k[0].replace(/,/g, '')) === parseFloat(k[1].replace(/,/g, '')); });
+            return { ruleMid, strip, eq, loose, edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
         const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
@@ -164,6 +171,9 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             if (/It is 0\./.test(got.text) && !two.some(needs) && !/0/.test(got.model.join(''))) bad.push(`LENGTHS-LIVE ${at}: the missing-0 step and no pair that needs it`);
         }
         if (on('EDGE-ROOM') && got.edge && got.edge < 1.9) bad.push(`EDGE-ROOM ${at}: the Model's line stands ${got.edge.toFixed(1)} mm from its cell rule`);
+        if (on('RULE-MID') && role === 'lesson' && got.ruleMid) bad.push(`RULE-MID ${at}: ${got.ruleMid}`);
+        if (on('STRIP-CLEAR') && role === 'lesson' && got.strip) bad.push(`STRIP-CLEAR ${at}: ${got.strip}`);
+        if (on('EQ-PRINTED') && role === 'lesson' && !got.eq) bad.push(`EQ-PRINTED ${at}: the page teaches "=" and prints no equal pair`);
         if (on('ROW-LOOSE') && role === 'lesson' && got.loose) bad.push(`ROW-LOOSE ${at}: ${got.loose}`);
         if (on('ROW-PULLED') && role === 'lesson' && got.pulled) bad.push(`ROW-PULLED ${at}: ${got.pulled}`);
         if (on('CIRCLE-LEVEL') && got.uneven) bad.push(`CIRCLE-LEVEL ${at}: the circles of the first Guided row are ${got.uneven} mm apart`);
