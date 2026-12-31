@@ -201,9 +201,10 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             if (r) bad.push(`SKIP-CLEAR ${w}: ${r}`);
             if (process.env.SHOT) await q.page.screenshot({ path: `${process.env.SHOT}_${w}.png` });
         }
+        await q.close();
     }
     bad.forEach((b) => console.log(`  FAIL ${b}`));
     console.log(bad.length ? `ws-level-pages: FAIL (${bad.length})` : `ws-level-pages: OK (${built} pages)`);
-    await H.close?.(app);
+    await app.close();
     process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(e); console.log('ws-level-pages: FAIL (crash)'); process.exit(1); });
