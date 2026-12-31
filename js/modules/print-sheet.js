@@ -41,7 +41,7 @@ import { plan as morePracticePlan, letterSeed } from './sheet/roles/more-practic
 import { normKeyOptions, shortKeyRows, renderShortKey, tagKeyAnswers, answerText } from './sheet/roles/key-short.js';
 import { composePractice, renderPlan, SHEET_ENGINE_CSS, skillWords, splitCellH, splitPairH, fineSplit, GRID_BORDERS_MM } from './sheet/roles/practice.js';
 import { onePageRows, setOnePagePaper, ONE_PAGE_ITEMS } from './count-rows.js';
-import { resolveSectionLayout, resolveBandedLayout, cellWidthMm, LIVE_W_MM, bodyHeightMm, instructionMm, autoFitsAt, itemInfo, itemCap, DENSE_MAX_COLS_AT, DENSE_MAX_COLS, groupByHeight, packByHeight, measuredH, NO_STRETCH_ROOM, crowdsLevels } from './sheet/layout.js';
+import { resolveSectionLayout, resolveBandedLayout, cellWidthMm, LIVE_W_MM, bodyHeightMm, instructionMm, autoFitsAt, itemInfo, itemCap, DENSE_MAX_COLS_AT, DENSE_MAX_COLS, groupByHeight, packByHeight, measuredH, NO_STRETCH_ROOM, crowdsLevels, stallsLevels } from './sheet/layout.js';
 import { paginate } from './sheet/paginate.js';
 import { ROLE_MODULES, ROLE_ALIASES } from './sheet/roles/index.js';
 import { tagLine as lessonTagLine, CASE_TESTS as LESSON_CASE_TESTS } from './sheet/roles/lesson.js';
@@ -4809,7 +4809,7 @@ async function buildRoleSheet(n, metaOf) {
             const lm = pass < 3 && g.q && g.q.pv && g.q.pv.levelMix;
             if (lm && lm.of > 1 && out.filter((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key === lm.key).length >= Math.ceil(want / lm.of)) return false;
             // (and the places left are kept for the levels not on the page yet: four problems of three levels never came out 2 + 2 + 0)
-            if (pass < 3 && crowdsLevels(out, g, want)) return false;
+            if (pass < 3 && (crowdsLevels(out, g, want) || stallsLevels(out, g))) return false;
             const prepared = typeof mod.prepare === 'function'
                 ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look })
                 : it;
@@ -4854,13 +4854,14 @@ async function buildRoleSheet(n, metaOf) {
                 q.a !== undefined && q.b !== undefined ? { a: q.b, b: q.a } : {});
             return Object.assign({}, g, { q: q2 });
         };
+        let lmOf = 0;
         for (let pass = 0; pass < passes && out.length < want; pass++) {
             const need = want - out.length;
             // (a page of several ticked levels looks further for the level it still misses: a named wrong sign is rare in some)
-            const lmOf = Math.max(0, ...out.map((x) => (x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.of) || 0));
             const batch = pass === 0 ? need : noRepeat ? need * 3 + 6 : Math.max(need * 2 + 2, lmOf * 6);
             const gen = generateRun(pool.skills, batch, base, { startIndex: next, seen: st.seen, kept: st.kept });
             next += batch;
+            lmOf = Math.max(lmOf, ...gen.map((g) => (g.q && g.q.pv && g.q.pv.levelMix && g.q.pv.levelMix.of) || 0));
             // (a mixed page sweeps the batch once a rung, up to this pass's rung: unique facts first,
             // then - only for places still open - what the next rung allows)
             const caps = noRepeat ? Array.from({ length: rungAt(pass) + 1 }, (_, i) => i) : [0];

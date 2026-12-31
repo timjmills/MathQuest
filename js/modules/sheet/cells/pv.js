@@ -1051,11 +1051,15 @@ register('pv', {
                 const txt = fmt(p.a) + fmt(p.b);
                 const dg = txt.replace(/[^0-9]/g, '').length, cm = txt.replace(/[^,.]/g, '').length;   // (a point is as wide as a comma)
                 const circle = { S: 8, M: 10, L: 12 }[ctx.size] || 10;
-                const inkWMm = Math.round((0.606 * em * dg + 0.324 * em * cm + 8 + circle + 0.5) * 10) / 10;
+                const inkOf = (d, c) => Math.round((0.606 * em * d + 0.324 * em * c + 8 + circle + 0.5) * 10) / 10;
+                const inkWMm = inkOf(dg, cm);
+                // (`pageInkWMm`: the widest pair a page of several ticked levels can deal, so a role lays all its pairs out one way)
+                const wt = String(p.widest || '');
+                const pageInk = wt ? { pageInkWMm: inkOf(2 * wt.replace(/[^0-9]/g, '').length, 2 * wt.replace(/[^,.]/g, '').length) } : {};
                 // (`inkHMm`, compare r3, the lead's stretch ruling 2026-11-13: the line is as tall as its sign circle - Chrome, S / M / L - so a row is judged stretched
                 // against the ink, as L-TOPSTART reads it, never against a measured height that holds the tab clearance and the pads)
                 // (`chartWide`: past two 6-digit numbers - 7 digits, or long decimals - a lesson chart gives the drawing its own full-width line)
-                return { wMm: 62, inkWMm, ...(0.606 * dg + 0.324 * cm > 8.2 ? { chartWide: true } : {}), inkHMm: circle, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, keepCols: true, spreadMax: ctx.size === 'L' ? 1.38 : 1.3, ...tight };
+                return { wMm: 62, inkWMm, ...pageInk, ...(0.606 * dg + 0.324 * cm > 8.2 ? { chartWide: true } : {}), inkHMm: circle, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, keepCols: true, spreadMax: ctx.size === 'L' ? 1.38 : 1.3, ...tight };
             }
             // (an expanded-form row is one line of boxes: one row a line, the boxes never wrapped below 4 places, so its
             // cell is the full width at every size - two half-width columns held 2 x 8 at S over half-empty cells)

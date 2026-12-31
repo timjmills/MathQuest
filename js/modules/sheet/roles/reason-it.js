@@ -137,9 +137,11 @@ export function prepare(it, info = {}) {
     const legacy = it.template === 'vocab-match3' || (it.template === 'equation' && workW > halfBeside);
     // (a compare line keeps 3 mm more a side beside the response; and a page of several ticked levels lays every pair out one way -
     // UNDER - never the short numbers beside their answer and the long ones over it)
-    const lineUnder = line && workW <= halfCell && (workW + 6 > halfBeside || !!(it.q && it.q.pv && it.q.pv.levelMix));
-    const under = !legacy && !twoCol && (story1 ? true : lineUnder || (workW > halfBeside && workW <= halfCell));
-    const wide = legacy || twoCol || (!under && workW > halfBeside);
+    // (and where the widest pair its ticks can deal is too wide for half a cell, every pair is stacked: A over B)
+    const stackAll = line && Math.max(workW, Number(fp.pageInkWMm) || 0) > halfCell;
+    const lineUnder = line && !stackAll && (workW + 6 > halfBeside || !!(it.q && it.q.pv && it.q.pv.levelMix));
+    const under = !legacy && !twoCol && !stackAll && (story1 ? true : lineUnder || (workW > halfBeside && workW <= halfCell));
+    const wide = legacy || twoCol || stackAll || (!under && workW > halfBeside);
     const at = (col, row) => (wide ? ` style="grid-column:${col};grid-row:${row}"` : '');
     // the A / B block centres in a cell its row stretches (the cell is 57 / 76 / 113.5 mm by PT-RSN-1 whatever the problem's
     // height): the white splits above and below, never one band under short work (critic r1/r2 R11; owner CL-4b, 2026-11-12)

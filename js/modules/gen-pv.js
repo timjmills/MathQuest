@@ -1075,15 +1075,30 @@ function genCompare(q, skill, o0) {
     const nLevels = [o0.band, o0.dp].reduce((n, l) => n * (Array.isArray(l) && l.length > 1 ? l.length : 1), 1);
     const levelMix = nLevels > 1 ? { of: nLevels, key: `${o.band}|${dp}`, axes: [o0.band, o0.dp].map((l) => (Array.isArray(l) ? l.length : 1)) } : null;
     // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
-    const decPage = { decimals: true, missing: o0.lengths !== 'equal', most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
-    if (dp > 0) { genCompareDecimal(q, skill, o, dp, lvAt); Object.assign(q.pv, decPage); if (levelMix) q.pv.levelMix = levelMix; return; }
+    const decPage = { decimals: true, missing: o0.lengths !== 'equal', wholes: o0.lengths !== 'equal' && [].concat(o0.dp || 0).includes(0), most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
+    if (dp > 0) {
+        genCompareDecimal(q, skill, o, dp, lvAt);
+        Object.assign(q.pv, decPage);
+        if (String(q.pv.a).split('.')[0] !== String(q.pv.b).split('.')[0]) q.noModel = true;   // (the Model shows every step: same whole part)
+        if (levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
+        return;
+    }
     if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][((lvAt % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
     const atAll = _at;
     _at = lvAt;
     try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
     // (a whole-number item of a page that also deals decimals: the page's steps must be true of both)
     if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) Object.assign(q.pv, decPage);
-    if (q.pv && levelMix) q.pv.levelMix = levelMix;
+    if (q.pv && q.pv.decimals) q.noModel = true;   // (a page that deals decimals models a decimal pair)
+    if (q.pv && levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
+}
+
+/** The widest number the page's ticks can deal, on the cell: a page lays every pair out one way, by its widest (Reason It). */
+function markWidest(q, o0) {
+    if (!q.cell || !q.cell.payload) return;
+    const one = (band, dp) => (dp > 0 ? `${fmt(Math.max(1, Math.floor(band / 10)))}.${'9'.repeat(dp)}` : fmt(band));
+    const all = [].concat(o0.band).flatMap((b) => [].concat(o0.dp || 0).map((d) => one(Number(b), Number(d))));
+    q.cell.payload.widest = all.reduce((m, t) => (t.length > m.length ? t : m), '');
 }
 
 function genCompareDecimal(q, skill, o, dp, lvAt) {

@@ -20,7 +20,7 @@ import {
     poolItems, answerOf, labelStyleOf, stripExtraMm, oneKindFirst, stepsKindOf,
 } from './compose.js';
 import { slotScore } from '../paginate.js';
-import { koMm, rowCapMm, drawnRowMm } from '../layout.js';
+import { koMm, rowCapMm, drawnRowMm, spreadLevels } from '../layout.js';
 
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
 export const MEASURE_LEVEL = 3;
@@ -233,7 +233,7 @@ export function counts(pools, input) {
 const mixedKinds = (pool) => Array.isArray(pool) && new Set(pool.map(stepsKindOf)).size > 1;
 
 export function plan(input = {}) {
-    const dealt = poolItems(input, 'main');
+    const dealt = spreadLevels(poolItems(input, 'main'));
     // critic r4 N12: when the deal comes up short of the plan, the Independent rows are filled before the second Guided row
     // (PT-OPN-7 rows are scored; the second Guided row only fills a page that would otherwise end in a blank band)
     const split = (fit) => {

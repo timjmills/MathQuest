@@ -802,9 +802,10 @@ const COMPARE_WHOLE = {
 // Steps, and the lesson's step list, Remember line and Rule (roles/lesson.js fitLessonData), start from the whole parts.
 // `missing`: the page deals different numbers of decimal places (12 and 12.0, 76.6 and 76.60), so it teaches "No digit there?
 // It is 0."; a page whose places match never prints that line. `most`: the most decimal places ticked, for the Remember line.
-const compareDec = (missing, most) => Object.assign({}, COMPARE_WHOLE, {
+// `wholes`: whole numbers of different lengths are on it too, so step 1 says how to compare those (716 and 79).
+const compareDec = (missing, most, wholes) => Object.assign({}, COMPARE_WHOLE, {
     sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
-    steps: ['Compare the whole parts. The bigger whole part wins.', 'Same whole part: find the first different digit after the point.', missing ? 'No digit there? It is 0. The bigger digit is the bigger number.' : 'The bigger digit is the bigger number.'],
+    steps: [wholes ? 'Compare the whole parts: more digits is bigger.' : 'Compare the whole parts. The bigger whole part wins.', 'Same whole part: find the first different digit after the point.', missing ? 'No digit there? It is 0. The bigger digit is the bigger number.' : 'The bigger digit is the bigger number.'],
     remember: missing ? 'Whole parts first. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
     lessonRule: missing ? 'No digit there? It is 0. So 4.5 = 4.50.' : 'Whole parts first. Then the first different digit.',
     lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
@@ -864,7 +865,7 @@ registerSkill('placevalue:compare', {
     // (compare r4, critic r2 N1: an item M6 gets right - "=", a pair the ones place decides - names no error on purpose; a True
     // or False? False slot skips it, as Error analysis does, instead of printing it True: 12-33 % false, PT-TOF-1 asks 40-60 %)
     falseNeedsWrong: true,
-    strings: stringsBy((q) => (pvOf(q).decimals ? compareDec(!!pvOf(q).missing, Number(pvOf(q).most) || 2) : null), COMPARE_WHOLE),
+    strings: stringsBy((q) => (pvOf(q).decimals ? compareDec(!!pvOf(q).missing, Number(pvOf(q).most) || 2, !!pvOf(q).wholes) : null), COMPARE_WHOLE),
     misconceptions: ['M-C1', 'M-C2', 'M-C3', 'M-D1', 'M-D2'],
     // HINT-NO-BLANK r3 (critic r2 R2-7): the printed steps write the sign; the screen teaches the order of the checks on the
     // item's two numbers, and the Say line keeps the relation as its one gap

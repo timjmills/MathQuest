@@ -214,6 +214,16 @@ export const levelMixOf = (it) => (it && it.q && it.q.pv && it.q.pv.levelMix) ||
  * A page of several ticked levels: is `it` one too many of a level while the places left (`want` in all, `out` taken) are
  * only just enough for the ticks not on the page yet? Judged per option, so 4 sizes x 3 kinds need four places, not twelve.
  */
+export const stallsLevels = (out, it) => {   // (nothing new on it while a tick is still missing: a page trimmed later keeps every tick)
+    const lm = levelMixOf(it);
+    if (!lm || !(lm.of > 1)) return false;
+    const parts = String(lm.key).split('|');
+    const open = (lm.axes || []).map((n, i) => {
+        const seen = new Set(out.map(levelMixOf).filter(Boolean).map((m) => String(m.key).split('|')[i]));
+        return n > 1 && seen.size < n ? !seen.has(parts[i]) : null;
+    }).filter((x) => x !== null);
+    return open.length > 0 && !open.includes(true);
+};
 export const crowdsLevels = (out, it, want) => {
     const lm = levelMixOf(it);
     if (!lm || !(lm.of > 1)) return false;
@@ -222,6 +232,19 @@ export const crowdsLevels = (out, it, want) => {
         const seen = new Set(out.map(levelMixOf).filter(Boolean).map((m) => String(m.key).split('|')[i]));
         return n > 1 && seen.has(parts[i]) && n - seen.size > 0 && n - seen.size >= want - out.length;
     });
+};
+/** The items with the first (the Model) kept first and then one of each tick not seen yet, so a page cut short still shows every tick. */
+export const spreadLevels = (items) => {
+    if (!items.length || !items.some((it) => (levelMixOf(it) || {}).of > 1)) return items;
+    const ticks = (it) => { const m = levelMixOf(it); return m ? String(m.key).split('|').map((v, i) => `${i}=${v}`) : []; };
+    const out = [items[0]], left = items.slice(1), seen = new Set(ticks(items[0]));
+    while (left.length) {
+        const n = left.map((it) => ticks(it).filter((t) => !seen.has(t)).length), top = Math.max(...n);
+        const it = left.splice(top ? n.indexOf(top) : 0, 1)[0];
+        ticks(it).forEach((t) => seen.add(t));
+        out.push(it);
+    }
+    return out;
 };
 /**
  * CL-4d (lead, delegated approval, 2026-11-13; lf-placevalue compare r3): does a row of `rowMm` stretch this item by 30 % or more?

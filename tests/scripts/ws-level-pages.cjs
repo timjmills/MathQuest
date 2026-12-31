@@ -36,6 +36,7 @@ const CASES = [
     ['millions and decimal', 'compare', { band: [9999999], dp: [0, 1] }],
     ['ten million', 'compare_to_ten_million', {}],
     ['every size', 'compare', { band: [99, 999, 9999, 99999, 999999] }],
+    ['decimals and whole, some shorter', 'compare', { dp: [0, 1, 2], lengths: 'some' }],
     ['decimals, some shorter', 'compare', { dp: [1, 3], lengths: 'mixed' }],
     ['both options', 'compare', { band: [99, 9999999], dp: [0, 2] }],
     ['both, with gaps', 'compare', { band: [99, 999, 99999, 9999999], dp: [0, 2, 3] }],
@@ -91,7 +92,8 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 if (w < 0.42) oneCol.push(`${line.length} in one column, the widest ${(w * 100).toFixed(0)} % of the row`);
             });
             document.querySelectorAll('.mq-ab').forEach((ab) => {
-                shapes.add(getComputedStyle(ab).gridTemplateColumns.split(' ').length);
+                const [A, B] = [...ab.querySelectorAll('.mq-abbox')].map(box);
+                shapes.add(B && B.top > A.top + 4 ? 'A over B' : 'A beside B' + (ab.querySelector('.mq-abresp') && box(ab.querySelector('.mq-abresp')).top > A.bottom - 2 ? ', answer under' : ''));
                 ab.querySelectorAll('.pv-compare').forEach((l) => { const [a, s, z] = [...l.children].map(box); const gap = Math.min(s.left - a.right, z.left - s.right) / mm; if (gap < 2.4) tight.push(`${l.innerText.replace(/\s+/g, ' ')} ${gap.toFixed(1)} mm`); });
             });
             const foot = [];
@@ -101,12 +103,13 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) rs.push([q, n]); }
                 for (const [a, x] of rs) for (const [b, y] of rs) if (x !== y && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 3 && b.top < a.bottom - 3) foot.push(`"${x.textContent.trim().slice(0, 24)}" on "${y.textContent.trim().slice(0, 24)}"`);
             });
-            return { foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const plain = [...document.querySelectorAll('.pv-compare')].filter((el) => !el.querySelector('[data-pv-box]')).map((el) => (el.innerText.replace(/\d+ digits?/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2));   // (a worked model's boxed digit splits its number)
+            return { plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
         if (on('FOOT-CLEAR') && got.foot.length) bad.push(`FOOT-CLEAR ${at}: ${got.foot[0]}`);
         if (on('ZERO-RULE') && /^(lesson|guided|opener)$/.test(role)) {
             const says = /It is 0\./.test(got.text), can = (opts.dp || []).some((d) => d > 0) && !!opts.lengths && opts.lengths !== 'equal';
-            const uneven = got.pairs.filter((p) => p.length === 2 && p.some((x) => x.includes('.')) && (p[0].split('.')[1] || '').length !== (p[1].split('.')[1] || '').length);
+            const uneven = got.plain.filter((p) => p.length === 2 && p.some((x) => x.includes('.')) && (p[0].split('.')[1] || '').length !== (p[1].split('.')[1] || '').length);
             if (uneven.length && !says) bad.push(`ZERO-RULE ${at}: asks ${uneven[0].join(' and ')} and never says "No digit there? It is 0."`);
             if (says !== can) bad.push(`ZERO-RULE ${at}: ${can ? 'pairs with a missing place, and no "No digit there? It is 0."' : 'the missing-0 step, and no pair that needs it'}`);
         }
