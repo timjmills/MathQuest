@@ -15932,6 +15932,246 @@
    }
   },
   {
+   "id": "lesson-player-s2-hints",
+   "check": "ws-lesson-player --hints --slice2: We do items open at rungs 1 -> 2 -> 3, a right Check moves the next item down a rung and a wrong one keeps it (P-ON-7), Hint never writes into an answer box (P-ON-8), live per-digit marks with a badge (SP-31), black ink still between rungs, rung 3 = 'What comes next?' + its Steps row; board Hint / Next / Show answer; Warm-up Check and the 'If missed' route; pupil I do reads itself only with sound on (A17)",
+   "kind": "commit-pair",
+   "rule": "lesson-player card §2 We do + Warm-up, D6, P-ON-7, P-ON-8, SP-31 (lane lf-hosts slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: We do hint fade and Warm-up in both modes"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --hints --slice2",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-any-part",
+   "check": "ws-lesson-player --any-part --slice2: Warm-up and We do open as cells by ?part= in board AND pupil mode, the part bar jumps to every part, pupil mode resumes at the last part reached (D4), You do / Exit stay coming soon and navigable",
+   "kind": "commit-pair",
+   "rule": "PLAYER-ANY-PART slice 2 (lesson-player card D4, D11)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: both parts and both modes open by URL; pupil resumes"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --any-part --slice2",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-unit",
+   "check": "ws-lesson-player --unit --slice2: D2 partSeed(S, part, i) = S+100+i / S+200+i / S+300+i / S+900+i; the player's Warm-up and We do items equal the printed packet's own Warm-up and Guided items for the same seed (text, answer, seed; P-ON-5)",
+   "kind": "commit-pair",
+   "rule": "lesson-player card D2, P-ON-5 (lane lf-hosts slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: Warm-up / We do = the packet's items"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --unit --slice2",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-render",
+   "check": "ws-lesson-player --render --slice2 --widths 1280,820: Warm-up (every item) and We do (every item and rung) on the board, and I do / Warm-up / We do in pupil mode: no scroll, B&W Andika cell ink (feedback chrome excluded, SP-30), H13 < 30 %, the cell top level with the Steps / the stage top, < 30 % of the stage empty, digits in [signed, 1.25 x] (board 104 / 83, pupil 56 / 48; under it only where the drawing takes the whole stage), every button and answer input >= 64 px (board) / 48 px (pupil), the cell height constant across rungs",
+   "kind": "commit-pair",
+   "rule": "lesson-player card D5, A22, H13, SP-10 (lane lf-hosts slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: every item / rung measured green at 1280 and 820"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --render --slice2 --widths 1280,820",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-a30-no-record",
+   "check": "ws-lesson-player --any-part A30-5: reaching a part in pupil mode creates no progress record (the part reached is kept only on a record the pupil already has); pupil resume still works",
+   "kind": "commit-pair",
+   "rule": "lead ruling A30-5 (lesson player slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "0201f77b9",
+    "state": "saveReached created a 0-attempt progress record for the practice skill (add_facts)"
+   },
+   "pass": {
+    "commit": "c92602377",
+    "state": "reachedRec(lesson, false): no record is created; resume works from an existing record"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --any-part --slice2 --a30",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-column-grade",
+   "check": "ws-lesson-player --column-grade F1: pupil 820 / 1024 / 1280, every Warm-up and We do item: the caret starts in the ONES box (SP-32), a blank Check grades nothing, the answer typed one column to the left is graded wrong (per column), a wrong digit keeps the rung",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "autofocus on the tens box; valueOf joined the boxes, so \"5|_\" passed as 5"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "caret in the ones box; judge() grades each box against its own place"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --column-grade",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-board-ink",
+   "check": "ws-lesson-player --board-ink F2: board 1920 / 1366 / 1024, every We do item: no black mark moves > 1 px on any rung change (Hint, Show me)",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "the words column took each rung's own width (the centred group moved 37-69 px); a wrong Check's longer feedback shrank the cell"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "the words column sized for every rung's words; the feedback strip keeps its longest message's height from the start"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --board-ink",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-showme",
+   "check": "ws-lesson-player --showme F3 (P-ON-7): after two wrong Checks the control reads \"Show me\" and opens rung 1",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "Show me at rung 3 opened rung 2"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "Show me sets rung 1"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --showme",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-rung1-marks",
+   "check": "ws-lesson-player --rung1-marks F4: every We do item at rung 1 draws only the chart's state-1 grey marks (I do step 1), never step 2's dot card",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "rung 1 drew the dot card (step 2's cue) in grey"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "the dot card keeps its room at rung 1 but is not drawn"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --rung1-marks",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-warmup-bond",
+   "check": "ws-lesson-player --warmup-bond F5: board Warm-up at every width: digits >= the signed size (no \"takes the whole stage\" pass) and >= 0.25 digit clear under the drawing's lowest ink",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "the bond at 1366 drew 75 px digits (signed 104), its part boxes on the cell border"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "a compact screen bond (parts 0.35 box under the whole, digits 0.75 box) and 0.3 digit of foot room"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --warmup-bond",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-feedback",
+   "check": "ws-lesson-player --feedback F6: a wrong Check is told in words with no colour word and a drawn cross in the feedback strip; no unused (blank-is-right) box carries a cross",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "\"The red box is wrong\", no mark in the strip"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "\"Not yet. The ones box is empty ...\" with a drawn cross beside the words"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --feedback",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-pupil-fill",
+   "check": "ws-lesson-player --pupil-fill F7 (as A22b): pupil 1280 / 1366 / 1920 Warm-up and We do: < 30 % of the room between the bars outside the card, digits 56-70 px",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "the pupil card filled 26-36 % of the room (64-86 % outside)"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "the card takes the stage width and grows to 2.2 x its content, trimmed to H13 (28 %); counting pictures put their box under the picture"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --pupil-fill",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "lesson-steps-panel-empty",
    "check": "ws-lesson-pages STEPS-PANEL-EMPTY (lead via lf-ops 2026-11-21): no lesson page - pupil or key - prints a \"Steps:\" panel (a band's .ws-strip label, or the practice pages' [data-mq-lesson-strip]) whose content, with the label taken off, holds no text",
    "kind": "commit-pair",

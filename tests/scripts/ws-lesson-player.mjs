@@ -34,7 +34,38 @@
 //                ON by default on this tree; a backtest checkout (MQ_ROOT set) runs it only with --hops-below.
 //                A26b (lead 2026-11-20): at 820 portrait ONLY, the answer row + the hops' room under it is reserved room (H13:
 //                <= 35 % without it, <= 47 % with it, and the last step inks all of it - a check of its own).
-//   --hints / --exit / --sheet-to-play / packet page ids: later slices (2, 3, 5 / 4) - reported NOT IN SLICE 1, never passed
+//   --slice2     (lane lf-hosts slice 2: Warm-up + We do, both modes) - ON by default on this tree; a backtest checkout (MQ_ROOT
+//                set) runs it only with --slice2, so the slice-1 rows keep judging the contract their commits were built to. Adds:
+//                --render  Warm-up and We do (every item, every rung) and the I do, in BOARD and PUPIL mode, at every width: the
+//                          slice-1 checks (no scroll, cell ink, Andika, emoji, H13, Leave) + stage-fill (cell top level with the Steps /
+//                          the stage top, < 30 % of the stage empty, the cell inside the stage), the digit window [signed, 1.25 x]
+//                          (board 156 / 104 / 83, pupil the card scale 56 / 48), every button AND answer input >= 64 px (board) /
+//                          48 px (pupil)
+//                --hints   We do: items open at rungs 1 -> 2 -> 3, a correct Check moves the next item down a rung, a wrong Check
+//                          keeps it (P-ON-7), Hint never writes into an input (P-ON-8), live per-digit marks (SP-31), the black ink
+//                          never moves between rungs; rung 1 = grey working + the next step's sentence, rung 2 = the sentence,
+//                          rung 3 = "What comes next?" + its Steps row highlighted; the board drives the rung with Hint / Next;
+//                          Warm-up: Check marks it, a miss shows the "If missed" line; pupil I do reads itself only with sound on (A17)
+//                --any-part  Warm-up and We do open as cells by URL in both modes; pupil mode resumes at the last part reached;
+//                          You do / Exit ticket stay "coming soon" and navigable
+//                --unit    D2: partSeed(S, part, i) = S+100+i / S+200+i / S+300+i / S+900+i; the player's Warm-up and We do items ==
+//                          the printed packet's own Warm-up and Guided items for the same seed (buildSheet, P-ON-5)
+//   SLICE 2 critic r1 checks (on in --hints / --render on this tree; on a backtest checkout only with their own flag; a flag
+//   alone runs that check alone):
+//   --column-grade  pupil 820 / 1024 / 1280, every Warm-up and We do item: autofocus on the ONES box (the right-most, SP-32);
+//                   a blank Check says "Type your answer first" and grades nothing; the right digit(s) one column to the left
+//                   are graded WRONG (per column, never the boxes joined); a wrong digit keeps the We do rung (P-ON-7)
+//   --board-ink     board 1920 / 1366 / 1024, every We do item: no black mark moves > 1 px on any rung change (Hint, Show me)
+//   --showme        pupil: after two wrong Checks on an item the Hint control reads "Show me" and opens rung 1 (P-ON-7)
+//   --rung1-marks   board: every We do item at rung 1 draws only the grey kinds the chart's state 1 (I do step 1) draws -
+//                   never a later step's mark such as the dot card
+//   --feedback      pupil: a wrong Check is told in words with no colour word, with a non-colour mark (a drawn tick / cross)
+//                   in the feedback strip; an unused box (blank is right) never carries a cross
+//   --warmup-bond   board, every width, every Warm-up item: digits >= the signed size (no "takes the whole stage" pass) and
+//                   >= 0.25 of a digit clear under the drawing's lowest ink inside the cell
+//   --pupil-fill    pupil 1280 / 1366 / 1920, Warm-up / We do: < 30 % of the room between the top bar and the bottom bar
+//                   outside the card (cell, Steps, feedback); digits in [56, 70] px (I do: measured and noted, not judged)
+//   --exit / --sheet-to-play / packet page ids: later slices (3, 5 / 4) - reported NOT IN THIS SLICE, never passed
 //
 //   --widths 1280,1920   override the widths (default SCREEN_WIDTHS + 1920)   --shots <dir>  write PNGs (dsf 2)
 //   --lesson <id|slug>   default add-within-10 (the slice-1 lesson, D8)
@@ -56,15 +87,26 @@ const TOOL = 'ws-lesson-player';
 const argv = process.argv.slice(2);
 const arg = (k, d = null) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const MODES = ['unit', 'render', 'reveal', 'any-part', 'leave'];
-const LATER = { hints: 'slice 2 (We do)', exit: 'slice 3 (Exit ticket)', 'sheet-to-play': 'slice 5 (D12 itemsFor)' };
+// SLICE 2 (Warm-up + We do, both modes): on by default on this tree; a backtest checkout runs it only with --slice2
+const S2 = argv.includes('--slice2') || !process.env.MQ_ROOT;
+const LATER = Object.assign(S2 ? {} : { hints: 'slice 2 (We do)' }, { exit: 'slice 3 (Exit ticket)', 'sheet-to-play': 'slice 5 (D12 itemsFor)' });
+if (S2 && !MODES.includes('hints')) MODES.push('hints');
 let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
-if (!modes.length && !later.length) modes = MODES.slice();
+// SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
+// checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render' };
+const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
+if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
+const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
 const LESSON = arg('--lesson', 'add-within-10');
 // A22 (lead ruling 2026-11-20): the stage-fill / Say-band contract; see --stage-fill above
 const A22 = argv.includes('--stage-fill') || !process.env.MQ_ROOT;
 // A26 (lead ruling 2026-11-20): the hops go below the answer row (or beside the drawing), never above it; see --hops-below
 const A26 = argv.includes('--hops-below') || !process.env.MQ_ROOT;
+// A30-5 (lead ruling 2026-11-21): pupil mode never creates a progress record to store the part reached; on by default on
+// this tree, a backtest checkout runs it only with --a30 (so lesson-player-s2-any-part keeps judging deac66eaa's contract)
+const A30 = argv.includes('--a30') || !process.env.MQ_ROOT;
 const BOARD_W = 1920;
 const WIDTHS = SW.widthsArg(process.argv, [...SW.SCREEN_WIDTHS, BOARD_W]);
 const HEIGHT = (w) => (w === BOARD_W ? 1080 : SW.heightOf(w));
@@ -190,7 +232,8 @@ function measureInPage() {
         out.stageBandY = band(sq.top, sq.bottom, blocks.map((q) => [q.top, q.bottom]));
         out.stageBandX = band(sq.left, sq.right, blocks.map((q) => [q.left, q.right]));
     }
-    out.small = [...r.querySelectorAll('button')].filter((b) => b.offsetParent !== null).map((b) => { const q = b.getBoundingClientRect(); return { t: b.textContent.trim(), w: q.width, h: q.height }; });
+    out.small = [...r.querySelectorAll('button, .mq-lp-cell input')].filter((b) => b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden').map((b) => { const q = b.getBoundingClientRect(); return { t: b.tagName === 'INPUT' ? `input ${b.getAttribute('aria-label') || ''}` : b.textContent.trim(), w: q.width, h: q.height }; });
+    out.part = r.dataset.part || '';
     const EMOJI = /\p{Extended_Pictographic}/u;
     const walker = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
     const emo = [];
@@ -212,6 +255,8 @@ function measureInPage() {
     for (const el of cell.querySelectorAll('*')) {
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        // (SP-30: feedback marks are chrome, data-ws-feedback, outside INK-1)
+        if (el.closest('[data-ws-feedback]')) continue;
         const hasText = [...el.childNodes].some((c) => c.nodeType === 3 && c.nodeValue.trim());
         if (hasText) { if (!allowed.has(cs.color)) bad.add(`color ${cs.color}`); fonts.add(cs.fontFamily.split(',')[0].replace(/["']/g, '').trim()); }
         for (const s of ['Top', 'Right', 'Bottom', 'Left']) if (parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== 'none' && !allowed.has(cs[`border${s}Color`])) bad.add(`border ${cs[`border${s}Color`]}`);
@@ -266,7 +311,17 @@ function measureInPage() {
         for (let a = el; a && a !== r; a = a.parentElement) z *= parseFloat(getComputedStyle(a).zoom) || 1;
         dpx = Math.max(dpx, parseFloat(getComputedStyle(el).fontSize) * z);
     }
+    for (const el of r.querySelectorAll('.mq-lp-draw input')) {
+        let z = 1;
+        for (let a = el; a && a !== r; a = a.parentElement) z *= parseFloat(getComputedStyle(a).zoom) || 1;
+        dpx = Math.max(dpx, parseFloat(getComputedStyle(el).fontSize) * z);
+    }
     out.digitPx = dpx;
+    {
+        // how much of the cell's work area the drawing takes (card §3: a drawing too big for the stage takes the whole stage)
+        const wk = r.querySelector('.mq-lp-cell .mq-lp-work'), dz = r.querySelector('.mq-lp-cell .mq-lp-draw');
+        if (wk && dz) { const a = wk.getBoundingClientRect(), b = dz.getBoundingClientRect(), cs = getComputedStyle(wk); const ih = a.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), iw = a.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); out.drawFill = { h: ih > 0 ? b.height / ih : 0, w: iw > 0 ? b.width / iw : 0 }; }
+    }
     out.k = parseFloat(getComputedStyle(r).getPropertyValue('--lp-k')) || 1;
     // the Say band: its frame, its label and its line (A22: the frame and label from step 1, the line after the last step)
     const sayEl = r.querySelector('.mq-lp-say');
@@ -294,7 +349,9 @@ function measureInPage() {
         const area = (q) => Math.max(0, Math.min(q.right, R) - Math.max(q.left, L)) * Math.max(0, Math.min(q.bottom, B) - Math.max(q.top, T));
         const stp = r.querySelector('.mq-lp-steps');
         const pq = stp ? stp.getBoundingClientRect() : null;
-        out.stageEmpty = 1 - (area(cr) + (pq ? area(pq) : 0)) / Math.max(1, (R - L) * (B - T));
+        const fbs = [...r.querySelectorAll('.mq-lp-stage .mq-lp-fb')].filter((e) => e.offsetParent !== null).map((e) => e.getBoundingClientRect());
+        out.stageEmpty = 1 - (area(cr) + (pq ? area(pq) : 0) + fbs.reduce((a, q) => a + area(q), 0)) / Math.max(1, (R - L) * (B - T));
+        out.stageTopD = cr.top - T;
         out.cellOut = Math.max(0, sq.left - cr.left, cr.right - sq.right, sq.top - cr.top, cr.bottom - sq.bottom);
         if (pq) {
             const beside = pq.right <= cr.left + 1;
@@ -713,7 +770,11 @@ async function leaveAndMarks() {
         if (h) {
             try {
                 const m = await h.page.evaluate(() => { const r = document.getElementById('mqLessonPlayer'); return { mode: r.dataset.mode, pill: (r.querySelector('.mq-lp-mode') || {}).textContent || '', url: location.search }; });
-                if (m.mode !== 'board' || /pupil/i.test(m.pill)) fail('leave', `F7 mode=pupil shows "${m.pill}" in the ${m.mode} layout (pupil mode is not built: Board, no Pupil pill)`);
+                if (S2) {
+                    // (slice 2 builds pupil mode: mode=pupil opens it, and says so)
+                    if (m.mode !== 'pupil' || !/pupil/i.test(m.pill) || !/mode=pupil/.test(m.url)) fail('leave', `S2 mode=pupil opened the ${m.mode} layout (pill "${m.pill}", url ${m.url})`);
+                    else ok('leave', 'S2 mode=pupil opens pupil mode (Pupil pill, the URL keeps mode=pupil)');
+                } else if (m.mode !== 'board' || /pupil/i.test(m.pill)) fail('leave', `F7 mode=pupil shows "${m.pill}" in the ${m.mode} layout (pupil mode is not built: Board, no Pupil pill)`);
                 else ok('leave', 'F7 mode=pupil opens the Board (pupil mode not built), no Pupil pill');
             } finally { await h.close(); }
         }
@@ -754,7 +815,7 @@ async function anyPart() {
             const s = await state(page);
             const cur = await page.evaluate(() => (document.querySelector('.mq-lp-pill[aria-current]') || {}).dataset?.part || '');
             const shows = await page.evaluate(() => (document.querySelector('.mq-lp-cell') ? 'cell' : document.querySelector('[data-soon]') && document.querySelector('.mq-lp-stage [data-soon]') ? 'soon' : 'none'));
-            const want = part === 'ido' ? 'cell' : 'soon';
+            const want = part === 'ido' || (S2 && (part === 'warmup' || part === 'wedo')) ? 'cell' : 'soon';
             if (s.part !== part || cur !== part || shows !== want) fail('any-part', `?part=${part} opened ${s.part} (bar ${cur}, stage ${shows})`);
             // the part bar jumps to every other part; the URL follows
             for (const to of parts.filter((x) => x !== part)) {
@@ -772,6 +833,8 @@ async function anyPart() {
     try { h = await openPlayer(1280, 'warmup'); } catch (e) { fail('any-part', 'warmup did not open'); return; }
     try {
         const { page } = h;
+        // (S2: Next steps through the Warm-up's items first, as through the I do's steps)
+        if (S2) { const w0 = await state(page); for (let i = 1; i < (w0.items || 1); i++) await press(page, 'ArrowRight'); }
         await press(page, 'ArrowRight');
         let s = await state(page);
         if (s.part !== 'ido' || s.step !== 0) fail('any-part', `Next from Warm-up went to ${s.part} step ${s.step + 1}`);
@@ -790,16 +853,647 @@ async function anyPart() {
     notes.push('PLAYER-ANY-PART packet page ids (anchor chart, Guided, Independent ...): slice 4, not in slice 1');
 }
 
+
+/* ================================================================ slice 2: Warm-up + We do, both modes (S2) */
+const PUPIL_DIGIT = (w) => (w >= 1200 ? 56 : 48);
+const targetOf = (w, mode) => (mode === 'pupil' ? PUPIL_DIGIT(w) : DIGIT_TARGET(w));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const gotoPart = async (page, part) => { await page.click(`.mq-lp-pill[data-part="${part}"]`); await sleep(160); };
+/** Press a presenter-bar control by its act (a hidden or disabled one is a miss: false). */
+const act = async (page, a) => { const okd = await page.evaluate((x) => { const b = document.querySelector(`#mqLessonPlayer .mq-lp-bar [data-act="${x}"]`); if (!b || b.disabled || b.hidden || b.offsetParent === null) return false; b.click(); return true; }, a); await sleep(160); return okd; };
+const inputsOf = (page) => page.evaluate(() => [...document.querySelectorAll('#mqLessonPlayer .mq-lp-cell input')].map((i) => i.value));
+/** Type an answer into the cell's boxes, right-aligned (one box: the whole answer), as the pupil does. */
+const fillAns = (page, v) => page.evaluate((val) => {
+    const ins = [...document.querySelectorAll('#mqLessonPlayer .mq-lp-cell input')];
+    const d = String(val);
+    const set = (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); };
+    if (ins.length === 1) { set(ins[0], d); return ins.length; }
+    const pad = ins.length - d.length;
+    ins.forEach((e, i) => set(e, i >= pad ? d.charAt(i - pad) : ''));
+    return ins.length;
+}, v);
+/** The live per-digit marks (SP-31): each box's data-mq-lp ('ok' / 'bad' / ''), and a badge drawn for each mark. */
+const liveMarks = (page) => page.evaluate(() => [...document.querySelectorAll('#mqLessonPlayer .mq-lp-cell input')].map((i) => ({ v: i.value, mark: i.dataset.mqLp || '', badge: !!(i.parentElement && i.parentElement.querySelector(`[data-ws-feedback][data-for="${i.id}"]`)) })));
+const greyCount = (page) => page.evaluate(() => [...document.querySelectorAll('#mqLessonPlayer .mq-lp-draw *')].filter((e) => !e.closest('[data-ws-feedback]')).filter((e) => { const c = getComputedStyle(e); return e.matches('[data-ws-ink="trace"], [data-ws-mark="trace"]') || c.color === 'rgb(148, 148, 148)' && [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) || c.fill === 'rgb(148, 148, 148)' || c.stroke === 'rgb(148, 148, 148)'; }).length);
+
+/** One measured item state (Warm-up / We do / pupil I do), judged against slice 2's contract. */
+function checkS2(tag, m, w, mode, part) {
+    const mode0 = 'render';
+    if (m.hscroll) fail(mode0, `${tag}: horizontal scroll`);
+    const min = mode === 'board' ? 64 : 48;
+    const small = m.small.filter((b) => b.h < min - 0.5 || b.w < min - 0.5);
+    if (small.length) fail(mode0, `${tag}: targets under ${min} px: ${small.map((b) => `${b.t} ${Math.round(b.w)}x${Math.round(b.h)}`).join(', ')}`);
+    if (m.emoji.length) fail(mode0, `${tag}: emoji in the player: ${m.emoji.join(' ')}`);
+    if (!m.cell) { fail(mode0, `${tag}: no screen cell`); return; }
+    if (m.part !== part) fail(mode0, `${tag}: the stage shows ${m.part}, not ${part}`);
+    if (m.clip > 1) fail(mode0, `${tag}: the cell runs ${m.clip} px past the stage`);
+    if (m.badInk.length) fail(mode0, `${tag}: cell ink not #000/#fff/#949494: ${m.badInk.join(', ')}`);
+    if (m.fonts.some((f) => !/^Andika$/i.test(f))) fail(mode0, `${tag}: non-Andika type in the cell: ${m.fonts.join(', ')}`);
+    if (m.band >= 0.30) fail(mode0, `${tag}: H13 empty band ${(m.band * 100).toFixed(1)} % of the cell (${m.cellH} px)`);
+    if (m.stepsFoot !== undefined && m.stepsFoot > 6) fail(mode0, `${tag}: H13 the Steps column has ${Math.round(m.stepsFoot)} px empty under its last row`);
+    const t = targetOf(w, mode);
+    // (card §3: "a drawing too big for the stage takes the whole stage" - under the signed size only when the drawing already
+    // fills its work area's height or width, so no room was left; reported as a note, never silently)
+    const full = m.drawFill && (m.drawFill.h >= 0.9 || m.drawFill.w >= 0.9);
+    if (m.digitPx < t - 1 && full) notes.push(`${tag}: digits ${m.digitPx.toFixed(0)} px under the signed ${t} px - the drawing takes the whole stage (${(m.drawFill.h * 100).toFixed(0)} % of the height, ${(m.drawFill.w * 100).toFixed(0)} % of the width)`);
+    else if (m.digitPx < t - 1) fail(mode0, `${tag}: digits ${m.digitPx.toFixed(0)} px under the signed ${t} px`);
+    if (m.digitPx > t * 1.25 + 1) fail(mode0, `${tag}: digits ${m.digitPx.toFixed(0)} px over 1.25 x the signed ${t} px`);
+    if (!m.leave) fail(mode0, `${tag}: no visible Leave control`);
+    else if (m.leave.w < min - 0.5 || m.leave.h < min - 0.5) fail(mode0, `${tag}: Leave ${Math.round(m.leave.w)}x${Math.round(m.leave.h)} under ${min} px`);
+    if (m.stageEmpty >= 0.30) fail(mode0, `${tag}: ${(m.stageEmpty * 100).toFixed(1)} % of the stage is outside the cell and the Steps (< 30 %)`);
+    if (m.cellOut > 1) fail(mode0, `${tag}: the cell runs ${m.cellOut.toFixed(0)} px past the stage`);
+    if (m.align) { if (Math.abs(m.align.d) > 4) fail(mode0, `${tag}: the cell top is ${m.align.d.toFixed(0)} px from ${m.align.beside ? "the Steps' top" : 'directly under the chip row'} (+-4)`); }
+    else if (Math.abs(m.stageTopD) > 4) fail(mode0, `${tag}: the cell top is ${m.stageTopD.toFixed(0)} px under the stage's top (+-4)`);
+    console.log(`       ${tag}: band ${(m.band * 100).toFixed(1)} %, stage empty ${(m.stageEmpty * 100).toFixed(1)} %, cell ${m.cellH} px, digits ${m.digitPx.toFixed(0)} px (signed ${t})`);
+}
+
+async function shotS2(page, w, mode, name) {
+    if (!SHOTS) return;
+    if (!((mode === 'board' && (w === 1920 || w === 1280)) || (mode === 'pupil' && (w === 1024 || w === 820)))) return;
+    mkdirSync(SHOTS, { recursive: true });
+    await page.screenshot({ path: join(SHOTS, `${name}.png`) });
+}
+
+async function renderS2() {
+    for (const mode of ['board', 'pupil']) {
+        for (const w of WIDTHS) {
+            let h;
+            try { h = await openPlayer(w, 'warmup', `&mode=${mode}`); } catch (e) { fail('render', `S2 ${mode} ${w}: the player did not open (${e.message.split('\n')[0]})`); continue; }
+            try {
+                const { page } = h;
+                const st0 = await state(page);
+                if (st0.mode !== mode) fail('render', `S2 ${w}: mode=${mode} opened ${st0.mode}`);
+                const parts = mode === 'pupil' ? ['ido', 'warmup', 'wedo'] : ['warmup', 'wedo'];
+                for (const part of parts) {
+                    await gotoPart(page, part);
+                    let st = await state(page);
+                    if (st.part !== part) { fail('render', `S2 ${mode} ${w}: ${part} did not open`); continue; }
+                    if (part === 'ido') {
+                        for (let k = 0; k < st.steps; k++) {
+                            const m = await page.evaluate(measureInPage);
+                            checkS2(`${mode} ${w} ido step ${k + 1}/${st.steps}`, m, w, mode, part);
+                            await shotS2(page, w, mode, `ido-${mode}-${w}-step${k + 1}`);
+                            if (k < st.steps - 1) await press(page, 'ArrowRight');
+                        }
+                        continue;
+                    }
+                    const n = st.items || 0;
+                    if (!n) { fail('render', `S2 ${mode} ${w}: ${part} has no items`); continue; }
+                    for (let i = 0; i < n; i++) {
+                        st = await state(page);
+                        if (st.item !== i) fail('render', `S2 ${mode} ${w} ${part}: expected item ${i + 1}, at ${st.item + 1}`);
+                        if (part === 'warmup') {
+                            const m = await page.evaluate(measureInPage);
+                            checkS2(`${mode} ${w} warmup item ${i + 1}/${n}`, m, w, mode, part);
+                            await shotS2(page, w, mode, `warmup-${mode}-${w}-item${i + 1}`);
+                        } else {
+                            let cellH = null;
+                            for (let guard = 0; guard < 4; guard++) {
+                                st = await state(page);
+                                const m = await page.evaluate(measureInPage);
+                                checkS2(`${mode} ${w} wedo item ${i + 1}/${n} rung ${st.rung}`, m, w, mode, part);
+                                if (cellH !== null && Math.abs(cellH - m.cellH) > 1) fail('render', `S2 ${mode} ${w} wedo item ${i + 1}: the cell is ${m.cellH} px at rung ${st.rung}, ${cellH} px before (it must not jump between rungs)`);
+                                cellH = m.cellH;
+                                await shotS2(page, w, mode, `wedo-${mode}-${w}-item${i + 1}-rung${st.rung}`);
+                                if (st.rung <= 1) break;
+                                if (!(await act(page, 'hint'))) { fail('render', `S2 ${mode} ${w} wedo item ${i + 1}: no Hint control at rung ${st.rung}`); break; }
+                            }
+                        }
+                        if (i < n - 1 && !(await act(page, 'next'))) fail('render', `S2 ${mode} ${w} ${part}: no Next to item ${i + 2}`);
+                    }
+                }
+                if (h.problems.length) fail('render', `S2 ${mode} ${w}: console errors: ${h.problems.map((p) => p.text).join(' | ').slice(0, 300)}`);
+                ok('render', `S2 ${mode} ${w}: ${parts.join(', ')} measured`);
+            } finally { await h.close(); }
+        }
+    }
+}
+
+async function hintsS2() {
+    const M = 'hints';
+    // PUPIL: the rung follows the pupil (P-ON-7), Hint never writes (P-ON-8), live per-digit marks (SP-31), ink still
+    {
+        let h;
+        try { h = await openPlayer(1280, 'wedo', '&mode=pupil'); } catch (e) { fail(M, `pupil We do did not open (${e.message.split('\n')[0]})`); h = null; }
+        if (h) try {
+            const { page } = h;
+            let st = await state(page);
+            if (st.items < 2 || st.items > 3) fail(M, `We do has ${st.items} items (2-3)`);
+            const plan = st.plan && st.plan.wedo;
+            if (!plan || plan.some((it, i) => it.rung !== Math.min(3, i + 1))) fail(M, `the plan's rungs are ${plan ? plan.map((x) => x.rung).join(',') : '-'} (1, 2, 3)`);
+            // item 1 at rung 1: grey working + the next step's sentence; Hint at rung 1 writes nothing
+            if (st.rung !== 1) fail(M, `item 1 opens at rung ${st.rung}, not 1`);
+            if (!(await greyCount(page))) fail(M, 'rung 1: no grey working marks in the cell');
+            if (!st.words || st.words !== st.nextSentence) fail(M, `rung 1: the words "${st.words}" are not the next step's sentence "${st.nextSentence}"`);
+            await press(page, 'h');
+            if ((await inputsOf(page)).some(Boolean)) fail(M, 'P-ON-8: a hint wrote into an answer box (item 1)');
+            // a right answer: every typed box marked right, live
+            await fillAns(page, st.itemAns);
+            let lm = await liveMarks(page);
+            if (lm.filter((x) => x.v).some((x) => x.mark !== 'ok' || !x.badge)) fail(M, `SP-31: the right answer ${st.itemAns} is not marked right per digit, live (${JSON.stringify(lm)})`);
+            await act(page, 'check');
+            st = await state(page);
+            if (st.checked !== 'right') fail(M, `Check on the right answer: ${st.checked}`);
+            await act(page, 'next');
+            st = await state(page);
+            if (st.item !== 1 || st.rung !== 2) fail(M, `after a right item 1: item ${st.item + 1} at rung ${st.rung} (want item 2 at rung 2)`);
+            if (!st.words || st.words !== st.nextSentence) fail(M, `rung 2: the words "${st.words}" are not the next step's sentence`);
+            const g2 = await greyCount(page);
+            const ink2 = await page.evaluate(inkMarksInPage);
+            // a wrong answer: the wrong digit marked live; Check keeps the rung
+            const wrong = String(Number(st.itemAns) + 1);
+            await fillAns(page, wrong);
+            lm = await liveMarks(page);
+            if (!lm.some((x) => x.mark === 'bad' && x.badge)) fail(M, `SP-31: the wrong answer ${wrong} shows no live wrong-digit mark (${JSON.stringify(lm)})`);
+            if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, 'wedo-pupil-1280-wrong-live.png') }); }
+            await act(page, 'check');
+            if (SHOTS) await page.screenshot({ path: join(SHOTS, 'wedo-pupil-1280-wrong-checked.png') });
+            st = await state(page);
+            if (st.checked !== 'wrong' || st.rung !== 2) fail(M, `a wrong Check: ${st.checked}, rung ${st.rung} (want wrong, rung kept at 2)`);
+            const before = await inputsOf(page);
+            await act(page, 'hint');
+            st = await state(page);
+            const after = await inputsOf(page);
+            if (st.rung !== 1) fail(M, `Hint at rung 2 opened rung ${st.rung} (want 1)`);
+            if (JSON.stringify(before) !== JSON.stringify(after)) fail(M, `P-ON-8: Hint changed the answer boxes ${JSON.stringify(before)} -> ${JSON.stringify(after)}`);
+            if (!((await greyCount(page)) > g2)) fail(M, 'rung 1 (after Hint) draws no more grey working than rung 2');
+            const ink1 = await page.evaluate(inkMarksInPage);
+            const at = new Map(ink1.map((x) => [x.key, x]));
+            const moved = ink2.filter((x) => { const y = at.get(x.key); return y && (Math.abs(y.x - x.x) > 1 || Math.abs(y.y - x.y) > 1); });
+            if (moved.length) fail(M, `ink-still: ${moved.length} black mark(s) moved between rung 2 and rung 1 (${moved[0].key})`);
+            await fillAns(page, st.itemAns);
+            await act(page, 'check');
+            await act(page, 'next');
+            st = await state(page);
+            if (st.items === 3) {
+                if (st.item !== 2 || st.rung !== 3) fail(M, `after a right item 2: item ${st.item + 1} at rung ${st.rung} (want item 3 at rung 3)`);
+                const hl = await page.evaluate(() => { const e = document.querySelector('#mqLessonPlayer .mq-lp-steps .mq-lp-step.is-now'); return e ? e.textContent.trim() : ''; });
+                if (st.words !== 'What comes next?' || !hl) fail(M, `rung 3: words "${st.words}", highlighted Steps row "${hl}" (want "What comes next?" and the next step's row)`);
+            }
+            if (h.problems.length) fail(M, `pupil: console errors: ${h.problems.map((p) => p.text).join(' | ').slice(0, 300)}`);
+        } finally { await h.close(); }
+    }
+    // PUPIL: a wrong item keeps the rung for the next item
+    {
+        let h;
+        try { h = await openPlayer(1280, 'wedo', '&mode=pupil'); } catch (e) { h = null; fail(M, 'pupil We do (2) did not open'); }
+        if (h) try {
+            const { page } = h;
+            let st = await state(page);
+            await fillAns(page, String(Number(st.itemAns) + 1));
+            await act(page, 'check');
+            await act(page, 'next');
+            st = await state(page);
+            if (st.item !== 1 || st.rung !== 1) fail(M, `after a wrong item 1 the next item opens at rung ${st.rung} (P-ON-7: a wrong Check keeps the rung, 1)`);
+            else ok(M, 'pupil: rungs 1 -> 2 -> 3 on right items, a wrong Check keeps the rung, Hint writes nothing, live per-digit marks, ink still');
+        } finally { await h.close(); }
+    }
+    // BOARD: the teacher drives the rung with Hint / Next; Show answer is the teacher's (A), never a hint
+    {
+        let h;
+        try { h = await openPlayer(1280, 'wedo', '&mode=board'); } catch (e) { h = null; fail(M, 'board We do did not open'); }
+        if (h) try {
+            const { page } = h;
+            let st = await state(page);
+            const seen = [];
+            for (let i = 0; i < st.items; i++) {
+                st = await state(page);
+                seen.push(`${st.item + 1}@${st.rung}`);
+                if (st.rung !== Math.min(3, i + 1)) fail(M, `board item ${i + 1} opens at rung ${st.rung} (want ${Math.min(3, i + 1)})`);
+                while (st.rung > 1) {
+                    const r0 = st.rung;
+                    await act(page, 'hint');
+                    st = await state(page);
+                    if (st.rung !== r0 - 1) { fail(M, `board Hint at rung ${r0} -> ${st.rung}`); break; }
+                    if ((await inputsOf(page)).some(Boolean)) fail(M, `P-ON-8: board Hint wrote into an answer box (item ${i + 1})`);
+                }
+                if (i < st.items - 1) await act(page, 'next');
+            }
+            if (!(await act(page, 'show'))) fail(M, 'board: no Show answer control on We do');
+            else { const v = (await inputsOf(page)).join(''); st = await state(page); if (v !== String(st.itemAns)) fail(M, `board Show answer shows "${v}", not ${st.itemAns}`); }
+            ok(M, `board: items open at rungs ${seen.join(', ')}, Hint lowers the rung and writes nothing, Show answer reveals`);
+        } finally { await h.close(); }
+    }
+    // WARM-UP (pupil): Check marks it; a miss shows the "If missed" line (the Prerequisite Check's route), in chrome
+    {
+        let h;
+        try { h = await openPlayer(1280, 'warmup', '&mode=pupil'); } catch (e) { h = null; fail(M, 'pupil Warm-up did not open'); }
+        if (h) try {
+            const { page } = h;
+            let st = await state(page);
+            await fillAns(page, String(Number(st.itemAns) + 1));
+            await act(page, 'check');
+            st = await state(page);
+            const fb = await page.evaluate(() => { const e = document.querySelector('#mqLessonPlayer .mq-lp-fb'); return e && e.offsetParent !== null ? e.textContent.replace(/\s+/g, ' ').trim() : ''; });
+            if (st.checked !== 'wrong') fail(M, `Warm-up wrong Check: ${st.checked}`);
+            if (st.ifMissed && !/If missed/.test(fb)) fail(M, `Warm-up miss: no "If missed" line (feedback "${fb}")`);
+            if (!st.ifMissed) notes.push(`Warm-up item 1 (${st.itemText}) has no Prerequisite Check route: no "If missed" line expected`);
+            await fillAns(page, st.itemAns);
+            await act(page, 'check');
+            st = await state(page);
+            if (st.checked !== 'right') fail(M, `Warm-up right Check: ${st.checked}`);
+            else ok(M, `Warm-up: Check marks it, a miss shows "${fb.slice(0, 80)}"`);
+        } finally { await h.close(); }
+    }
+    // PUPIL I do reads itself, only while sound is on (D6, A17)
+    {
+        let h;
+        try { h = await openPlayer(1280, 'ido', '&mode=pupil'); } catch (e) { h = null; fail(M, 'pupil I do did not open'); }
+        if (h) try {
+            const { page } = h;
+            await page.evaluate(() => { window.setTTS(false); window.speechSynthesis && (window.speechSynthesis.speak = () => {}); });
+            await press(page, 'ArrowRight');
+            let st = await state(page);
+            if (st.autoSpoke) fail(M, `A17: pupil I do spoke "${st.autoSpoke}" with sound off`);
+            await page.evaluate(() => window.setTTS(true));
+            await press(page, 'ArrowLeft');
+            st = await state(page);
+            const words = await page.evaluate(() => (document.querySelector('.mq-lp-words') || {}).textContent || '');
+            if (!st.autoSpoke || !st.autoSpoke.startsWith(words)) fail(M, `D6: pupil I do with sound on did not read "${words}" (spoke "${st.autoSpoke}")`);
+            else ok(M, 'pupil I do reads each step itself with sound on, never with sound off (A17)');
+        } finally { await h.close(); }
+    }
+}
+
+async function anyPartS2() {
+    const M = 'any-part';
+    for (const mode of ['board', 'pupil']) {
+        for (const part of ['warmup', 'ido', 'wedo', 'youdo', 'exit']) {
+            let h;
+            try { h = await openPlayer(1280, part, `&mode=${mode}`); } catch (e) { fail(M, `S2 ${mode} ?part=${part}: did not open`); continue; }
+            try {
+                const { page } = h;
+                const s0 = await state(page);
+                const shows = await page.evaluate(() => (document.querySelector('.mq-lp-cell') ? 'cell' : document.querySelector('.mq-lp-stage [data-soon]') ? 'soon' : 'none'));
+                const want = ['youdo', 'exit'].includes(part) ? 'soon' : 'cell';
+                if (s0.part !== part || s0.mode !== mode || shows !== want) fail(M, `S2 ${mode} ?part=${part} opened ${s0.part} (${s0.mode}, stage ${shows}, want ${want})`);
+                for (const to of ['warmup', 'ido', 'wedo', 'youdo', 'exit'].filter((x) => x !== part)) {
+                    await gotoPart(page, to);
+                    const t = await state(page);
+                    if (t.part !== to) fail(M, `S2 ${mode} from ${part}: the part bar did not jump to ${to}`);
+                }
+            } finally { await h.close(); }
+        }
+    }
+    // pupil mode resumes at the last part reached (D4); a link with ?part= opens that part
+    let h;
+    try { h = await openPlayer(1280, 'wedo', '&mode=pupil'); } catch (e) { fail(M, 'S2 resume: pupil did not open'); return; }
+    try {
+        const { page } = h;
+        // lead ruling A30-5: with no progress record for the lesson's practice skill, reaching a part creates NONE
+        const made = await page.evaluate(() => { const sk = window.lessonPlayerState().practice; const sp = (window.state && window.state.skillProgress) || {}; return { sk, has: !!sp[sk] }; });
+        if (!A30) { /* A30-5 off on this backtest checkout */ }
+        else if (!made.sk) fail(M, 'A30-5: the player exposes no practice skill');
+        else if (made.has) fail(M, `A30-5: reaching a part created a progress record for ${made.sk} (lead ruling: never create a 0-attempt record)`);
+        else ok(M, 'A30-5: no progress record is created just to store the part reached');
+        // resume needs a record the pupil already has (A30-5): give one, as a pupil who has practised the skill has, then reach We do again
+        await page.evaluate(async (lesson) => {
+            const sk = window.lessonPlayerState().practice;
+            window.state.skillProgress[sk] = window.state.skillProgress[sk] || { correct: 1, total: 1, streak: 1, bestStreak: 1, mastery: 0, lastPracticed: Date.now(), history: [] };
+            window.closeLessonPlayer(); await window.openLessonPlayer(`?lesson=${encodeURIComponent(lesson)}&part=wedo&mode=pupil`);
+        }, LESSON);
+        await H.waitFor(page, () => window.lessonPlayerState().ready, 90000, 'reopened at We do');
+        await page.evaluate(async (lesson) => { history.replaceState({}, '', `/index.html?lesson=${encodeURIComponent(lesson)}&mode=pupil`); window.closeLessonPlayer(); await window.openLessonPlayer(`?lesson=${encodeURIComponent(lesson)}&mode=pupil`); }, LESSON);
+        await H.waitFor(page, () => window.lessonPlayerState().ready, 90000, 'resumed');
+        const s = await state(page);
+        if (s.part !== 'wedo') fail(M, `D4: pupil mode reopened at ${s.part}, not the last part reached (We do)`);
+        else ok(M, 'S2: Warm-up and We do open as cells by URL in both modes, the part bar jumps, pupil mode resumes at the last part reached, You do / Exit stay coming soon');
+    } finally { await h.close(); }
+}
+
+/** D2 seeds and paper parity of the Warm-up and We do (browser). */
+async function unitS2(mods) {
+    const { P } = mods;
+    if (typeof P.partSeed !== 'function') { fail('unit', 'D2: plan.js has no partSeed(S, part, i)'); return; }
+    const S = 1000;
+    const want = { warmup: 1100, wedo: 1200, youdo: 1300, exit: 1900 };
+    for (const [k, v] of Object.entries(want)) if (P.partSeed(S, k, 0) !== v || P.partSeed(S, k, 2) !== v + 2) fail('unit', `D2: partSeed(S, ${k}, i) != S + ${v - S} + i`);
+    let h;
+    try { h = await openPlayer(1280, 'wedo'); } catch (e) { fail('unit', 'S2: the player did not open'); return; }
+    try {
+        const r = await h.page.evaluate(async (lesson) => {
+            const P2 = await import('/js/modules/lesson-player/plan.js');
+            const ps = await import('/js/modules/print-sheet.js');
+            const st = window.lessonPlayerState();
+            const res = await ps.buildSheet(P2.chartRequest(P2.resolveLessonId(lesson), st.seed));
+            const t = (res.lesson && res.lesson.teach) || {};
+            return { plan: st.plan, warm: (t.warmQs || []).map((l) => l.map((q) => ({ text: q.text, ans: q.ans, seed: q.seed }))), wedo: (t.weDoQs || []).map((q) => ({ text: q.text, ans: q.ans, seed: q.seed })) };
+        }, LESSON);
+        const pw = (r.plan && r.plan.warmup) || [], pd = (r.plan && r.plan.wedo) || [];
+        const paperWarm = r.warm.map((l) => l[0]).filter(Boolean).slice(0, 3);
+        const same = (a, b) => a.length === b.length && a.every((x, i) => x.text === b[i].text && String(x.ans) === String(b[i].ans) && x.seed === b[i].seed);
+        if (!pw.length) fail('unit', 'S2: the plan has no Warm-up items');
+        else if (paperWarm.length && !same(pw, paperWarm)) fail('unit', `P-ON-5: Warm-up ${pw.map((x) => x.text).join(' | ')} != the packet's ${paperWarm.map((x) => x.text).join(' | ')}`);
+        else ok('unit', `Warm-up = the packet's own (${pw.map((x) => `${x.text} [seed ${x.seed}]`).join('; ')})`);
+        if (!pd.length) fail('unit', 'S2: the plan has no We do items');
+        else if (r.wedo.length && !same(pd, r.wedo)) fail('unit', `P-ON-5: We do ${pd.map((x) => x.text).join(' | ')} != the packet's Guided ${r.wedo.map((x) => x.text).join(' | ')}`);
+        else ok('unit', `We do = the packet's Guided cells (${pd.map((x) => `${x.text} [seed ${x.seed}]`).join('; ')})`);
+    } finally { await h.close(); }
+}
+
+/* ================================================================ slice 2 critic r1 (F1-F7) */
+const boxesOf = (page) => page.evaluate(() => {
+    const ins = [...document.querySelectorAll('#mqLessonPlayer .mq-lp-cell input.mq-lp-in')];
+    const a = document.activeElement;
+    const xs = ins.map((e) => e.getBoundingClientRect().right);
+    const right = xs.length ? xs.indexOf(Math.max(...xs)) : -1;
+    return { n: ins.length, vals: ins.map((e) => e.value), focused: ins.indexOf(a), right };
+});
+/** Put one value per box (left to right), as typed. */
+const setBoxes = (page, vals) => page.evaluate((v) => {
+    [...document.querySelectorAll('#mqLessonPlayer .mq-lp-cell input.mq-lp-in')].forEach((e, i) => { e.value = v[i] || ''; e.dispatchEvent(new Event('input', { bubbles: true })); });
+}, vals);
+const fbText = (page) => page.evaluate(() => { const e = document.querySelector('#mqLessonPlayer .mq-lp-fb'); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; });
+/** The wrong-answer feedback: its words, a non-colour mark in the strip, crosses on unused boxes (blank is right). */
+const fbInfo = (page, ans) => page.evaluate((a) => {
+    const fb = document.querySelector('#mqLessonPlayer .mq-lp-fb');
+    const ins = [...document.querySelectorAll('#mqLessonPlayer .mq-lp-cell input.mq-lp-in')];
+    const unused = ins.length > 1 ? ins.length - String(a).length : 0;
+    const crossed = (i) => i.dataset.mqLp === 'bad' || !!(i.parentElement && i.parentElement.querySelector(`[data-ws-feedback][data-for="${i.id}"][data-mark="bad"]`));
+    const mk = fb && fb.querySelector('svg, [data-fb-mark]');
+    return { text: fb ? fb.textContent.replace(/\s+/g, ' ').trim() : '', mark: !!(mk && mk.getBoundingClientRect().width > 4), crossUnused: ins.slice(0, Math.max(0, unused)).filter((i) => !i.value && crossed(i)).length };
+}, ans);
+const greyKinds = (page) => page.evaluate(() => {
+    const out = new Set();
+    const GREY = 'rgb(148, 148, 148)';
+    for (const e of document.querySelectorAll('#mqLessonPlayer .mq-lp-cell .mq-lp-draw *')) {
+        if (e.closest('[data-ws-feedback]')) continue;
+        const c = getComputedStyle(e);
+        if (c.visibility === 'hidden' || c.display === 'none') continue;
+        const q = e.getBoundingClientRect();
+        if (q.width < 1 && q.height < 1) continue;
+        const grey = e.matches('[data-ws-ink="trace"], [data-ws-mark="trace"]') || (c.color === GREY && [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()))
+            || c.fill === GREY || c.stroke === GREY || (c.borderTopColor === GREY && parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle !== 'none');
+        if (grey) out.add(e.closest('.mq-cue') ? 'cue' : e.closest('.mq-hops, .mq-chops') ? 'hops' : 'mark');
+    }
+    return [...out].sort();
+});
+const inkMoved = (a, b) => { const at = new Map(b.map((x) => [x.key, x])); return a.filter((x) => { const y = at.get(x.key); return y && (Math.abs(y.x - x.x) > 1 || Math.abs(y.y - x.y) > 1); }); };
+
+/** F1: autofocus on the ones box, per-column grading, blank Check, a wrong digit keeps the rung (pupil, every item). */
+async function columnGrade() {
+    const M = 'column-grade';
+    let bad = 0, wrongCol = 0;
+    for (const w of [820, 1024, 1280]) {
+        for (const part of ['warmup', 'wedo']) {
+            let h;
+            try { h = await openPlayer(w, part, '&mode=pupil'); } catch (e) { fail(M, `${w} ${part}: did not open`); bad++; continue; }
+            try {
+                const { page } = h;
+                let st = await state(page);
+                for (let i = 0; i < st.items; i++) {
+                    st = await state(page);
+                    const tag = `pupil ${w} ${part} item ${i + 1} (${st.itemText} = ${st.itemAns})`;
+                    const b = await boxesOf(page);
+                    if (!b.n) { fail(M, `${tag}: no answer box`); bad++; continue; }
+                    if (b.focused !== b.right) { fail(M, `${tag}: SP-32 the caret is in box ${b.focused + 1} of ${b.n}, not the ones box (box ${b.right + 1}, the right-most)`); bad++; }
+                    await act(page, 'check');
+                    const t0 = await fbText(page);
+                    const s0 = await state(page);
+                    if (!/Type your answer first/i.test(t0) || s0.checked) { fail(M, `${tag}: a blank Check said "${t0}" (graded ${s0.checked || 'nothing'})`); bad++; }
+                    const ans = String(st.itemAns);
+                    if (b.n > ans.length) {
+                        // the right digits, one column to the left (a ones digit typed into the tens box)
+                        const v = Array(b.n).fill('');
+                        for (let j = 0; j < ans.length; j++) v[b.n - ans.length - 1 + j] = ans.charAt(j);
+                        await setBoxes(page, v);
+                        await act(page, 'check');
+                        const s1 = await state(page);
+                        wrongCol++;
+                        if (s1.checked !== 'wrong') { fail(M, `${tag}: "${v.map((x) => x || '_').join('|')}" (the answer one column to the left) graded ${s1.checked}, not wrong`); bad++; }
+                    }
+                    // a wrong digit in the right column keeps the rung (P-ON-7)
+                    const r0 = st.rung;
+                    await fillAns(page, String((Number(ans) + 1) % 10 === Number(ans) ? Number(ans) + 2 : Number(ans) + 1));
+                    await act(page, 'check');
+                    const s2 = await state(page);
+                    if (s2.checked !== 'wrong') { fail(M, `${tag}: a wrong answer graded ${s2.checked}`); bad++; }
+                    if (part === 'wedo' && s2.rung !== r0) { fail(M, `${tag}: a wrong Check moved the rung ${r0} -> ${s2.rung}`); bad++; }
+                    await fillAns(page, ans);
+                    await act(page, 'check');
+                    if (i < st.items - 1) await act(page, 'next');
+                }
+            } finally { await h.close(); }
+        }
+    }
+    if (!wrongCol) notes.push(`${M}: no item had a spare column to type into (the wrong-column case did not run)`);
+    if (!bad) ok(M, `pupil 820 / 1024 / 1280: the caret starts in the ones box, a blank Check grades nothing, the answer one column left is wrong (${wrongCol} items), a wrong digit keeps the rung`);
+}
+
+/** F2 (board ink still on every rung change) and, at 1366 board, F3 (Show me). */
+async function boardInk() {
+    const M = 'board-ink';
+    let bad = 0;
+    for (const w of [1920, 1366, 1024]) {
+        let h;
+        try { h = await openPlayer(w, 'wedo', '&mode=board'); } catch (e) { fail(M, `${w}: did not open`); bad++; continue; }
+        try {
+            const { page } = h;
+            let st = await state(page);
+            for (let i = 0; i < st.items; i++) {
+                st = await state(page);
+                let prev = await page.evaluate(inkMarksInPage);
+                while (st.rung > 1) {
+                    const r0 = st.rung;
+                    if (!(await act(page, 'hint'))) { fail(M, `board ${w} item ${i + 1}: no Hint at rung ${r0}`); bad++; break; }
+                    st = await state(page);
+                    const now = await page.evaluate(inkMarksInPage);
+                    const mv = inkMoved(prev, now);
+                    if (mv.length) { const y = now.find((x) => x.key === mv[0].key); fail(M, `board ${w} item ${i + 1} rung ${r0} -> ${st.rung}: ${mv.length} black mark(s) moved (${mv[0].key} by ${Math.round(y.x - mv[0].x)}, ${Math.round(y.y - mv[0].y)} px)`); bad++; }
+                    prev = now;
+                }
+                if (i < st.items - 1) await act(page, 'next');
+            }
+            // Show me on the board: the last item back at its opening rung is not reachable (rungs only fall); a fresh open
+            // of item 3 (rung 3), two wrong Checks, Show me
+            await page.evaluate(() => window.closeLessonPlayer());
+        } finally { await h.close(); }
+        try { h = await openPlayer(w, 'wedo', '&mode=board'); } catch (e) { continue; }
+        try {
+            const { page } = h;
+            await act(page, 'next'); await act(page, 'next');
+            let st = await state(page);
+            const before = await page.evaluate(inkMarksInPage);
+            for (let k = 0; k < 2; k++) { await fillAns(page, String(Number(st.itemAns) + 1)); await act(page, 'check'); }
+            await act(page, 'hint');
+            st = await state(page);
+            const mv = inkMoved(before, await page.evaluate(inkMarksInPage));
+            if (mv.length) { fail(M, `board ${w} item 3: Show me moved ${mv.length} black mark(s) (${mv[0].key})`); bad++; }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, 'board 1920 / 1366 / 1024: no black mark moved on any rung change (Hint, Show me)');
+}
+
+/** F3: after two wrong Checks, "Show me" opens rung 1 (P-ON-7). */
+async function showMe() {
+    const M = 'showme';
+    let h;
+    try { h = await openPlayer(1280, 'wedo', '&mode=pupil'); } catch (e) { fail(M, 'pupil We do did not open'); return; }
+    try {
+        const { page } = h;
+        let st = await state(page);
+        for (let i = 0; i < st.items - 1; i++) { st = await state(page); await fillAns(page, st.itemAns); await act(page, 'check'); await act(page, 'next'); }
+        st = await state(page);
+        const r0 = st.rung;
+        if (r0 < 2) { fail(M, `the last item opens at rung ${r0}; Show me needs a rung above 1`); return; }
+        for (let k = 0; k < 2; k++) { await fillAns(page, String(Number(st.itemAns) + 1)); await act(page, 'check'); }
+        const lbl = await page.evaluate(() => { const b = document.querySelector('#mqLessonPlayer .mq-lp-bar [data-act="hint"]'); return b && !b.hidden ? b.textContent.trim() : ''; });
+        if (lbl !== 'Show me') fail(M, `after two wrong Checks the hint control reads "${lbl}", not "Show me"`);
+        await act(page, 'hint');
+        st = await state(page);
+        if (st.rung !== 1) fail(M, `P-ON-7: Show me at rung ${r0} opened rung ${st.rung}, not rung 1`);
+        else ok(M, `two wrong Checks at rung ${r0} -> "Show me" -> rung 1`);
+    } finally { await h.close(); }
+}
+
+/** F4: rung 1 draws only the chart's state-1 marks (the I do step 1), never a later step's (the dot card). */
+async function rung1Marks() {
+    const M = 'rung1-marks';
+    let h;
+    try { h = await openPlayer(1280, 'ido', '&mode=board'); } catch (e) { fail(M, 'board did not open'); return; }
+    try {
+        const { page } = h;
+        const chart1 = await greyKinds(page);
+        await gotoPart(page, 'wedo');
+        let st = await state(page);
+        let bad = 0;
+        for (let i = 0; i < st.items; i++) {
+            st = await state(page);
+            while (st.rung > 1) { if (!(await act(page, 'hint'))) break; st = await state(page); }
+            const k = await greyKinds(page);
+            const extra = k.filter((x) => !chart1.includes(x));
+            if (!k.length) { fail(M, `item ${i + 1} rung 1 draws no grey working`); bad++; }
+            if (extra.length) { fail(M, `item ${i + 1} rung 1 draws grey ${extra.join(', ')} - the chart's state 1 draws only ${chart1.join(', ') || 'nothing'}`); bad++; }
+            if (i < st.items - 1) await act(page, 'next');
+        }
+        if (!bad) ok(M, `every We do item at rung 1 draws only the chart's state-1 marks (${chart1.join(', ')})`);
+    } finally { await h.close(); }
+}
+
+/** F6: the wrong-answer feedback in words + a non-colour mark; no cross on an unused box. */
+async function feedbackCheck() {
+    const M = 'feedback';
+    let bad = 0;
+    for (const part of ['warmup', 'wedo']) {
+        let h;
+        try { h = await openPlayer(1024, part, '&mode=pupil'); } catch (e) { fail(M, `${part}: did not open`); bad++; continue; }
+        try {
+            const { page } = h;
+            let st = await state(page);
+            for (let i = 0; i < st.items; i++) {
+                st = await state(page);
+                const ans = String(st.itemAns);
+                await fillAns(page, String(Number(ans) + 1 === 10 && ans.length === 1 ? Number(ans) - 1 : Number(ans) + 1));
+                await act(page, 'check');
+                const f = await fbInfo(page, ans);
+                const tag = `pupil 1024 ${part} item ${i + 1}`;
+                if (!/Not yet/i.test(f.text)) { fail(M, `${tag}: a wrong Check says "${f.text}" (no "Not yet")`); bad++; }
+                if (/\b(red|green|orange|blue)\b/i.test(f.text)) { fail(M, `${tag}: the feedback leans on colour: "${f.text}"`); bad++; }
+                if (!f.mark) { fail(M, `${tag}: no non-colour mark (drawn cross) in the feedback strip`); bad++; }
+                if (f.crossUnused) { fail(M, `${tag}: ${f.crossUnused} unused box(es) (blank is right) carry a cross`); bad++; }
+                if (i < st.items - 1) await act(page, 'next');
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, 'a wrong Check is told in words (no colour word) with a drawn cross in the strip; no unused box is crossed');
+}
+
+/** F5: board Warm-up digits >= the signed size at every width, >= 0.25 digit clear under the drawing's lowest ink. */
+async function warmupBond() {
+    const M = 'warmup-bond';
+    let bad = 0;
+    for (const w of WIDTHS) {
+        let h;
+        try { h = await openPlayer(w, 'warmup', '&mode=board'); } catch (e) { fail(M, `${w}: did not open`); bad++; continue; }
+        try {
+            const { page } = h;
+            let st = await state(page);
+            for (let i = 0; i < st.items; i++) {
+                st = await state(page);
+                const m = await page.evaluate(measureInPage);
+                const foot = await page.evaluate(() => {
+                    const cell = document.querySelector('#mqLessonPlayer .mq-lp-cell');
+                    const cq = cell.getBoundingClientRect();
+                    const inner = cq.bottom - (parseFloat(getComputedStyle(cell).borderBottomWidth) || 0);
+                    let low = -Infinity;
+                    // (ink only: SVG shapes, bordered boxes, answer inputs, text - never a layout box's empty padding)
+                    for (const e of cell.querySelectorAll('.mq-lp-draw *')) {
+                        if (e.closest('[data-ws-feedback]')) continue;
+                        const c = getComputedStyle(e);
+                        if (c.display === 'none' || c.visibility === 'hidden') continue;
+                        const q = e.getBoundingClientRect();
+                        if (!(q.width > 0.5 && q.height > 0.5)) continue;
+                        const shape = e instanceof SVGElement && ['path', 'text', 'rect', 'circle', 'ellipse', 'line', 'polygon', 'polyline'].includes(e.tagName);
+                        const border = !(e instanceof SVGElement) && ['Top', 'Bottom', 'Left', 'Right'].some((sd) => parseFloat(c[`border${sd}Width`]) > 0 && c[`border${sd}Style`] !== 'none');
+                        if (shape || border || e.tagName === 'INPUT') low = Math.max(low, q.bottom);
+                        // (a digit in a writing box is drawn inside the box: its text line box, taller than the glyph, is clipped to it)
+                        for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); low = Math.max(low, border ? Math.min(q.bottom, rg.getBoundingClientRect().bottom) : rg.getBoundingClientRect().bottom); }
+                    }
+                    return inner - low;
+                });
+                const t = DIGIT_TARGET(w);
+                const tag = `board ${w} warm-up item ${i + 1} (${st.itemText})`;
+                if (m.digitPx < t - 1) { fail(M, `${tag}: digits ${m.digitPx.toFixed(0)} px under the signed ${t} px`); bad++; }
+                if (foot < 0.25 * m.digitPx - 0.5) { fail(M, `${tag}: ${foot.toFixed(0)} px under the drawing's lowest ink (want >= 0.25 digit, ${(0.25 * m.digitPx).toFixed(0)} px)`); bad++; }
+                console.log(`       ${tag}: digits ${m.digitPx.toFixed(0)} px (signed ${t}), foot ${foot.toFixed(0)} px`);
+                if (i < st.items - 1) await act(page, 'next');
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, `board Warm-up at ${WIDTHS.join(' / ')}: digits >= signed, >= 0.25 digit clear under the drawing`);
+}
+
+/** F7: the pupil card fills the stage on a computer (A22b): < 30 % of the room between the bars outside the card. */
+async function pupilFill() {
+    const M = 'pupil-fill';
+    let bad = 0;
+    for (const w of WIDTHS.filter((x) => x >= 1200)) {
+        let h;
+        try { h = await openPlayer(w, 'ido', '&mode=pupil'); } catch (e) { fail(M, `${w}: did not open`); bad++; continue; }
+        try {
+            const { page } = h;
+            for (const part of ['ido', 'warmup', 'wedo']) {
+                if (part !== 'ido') await gotoPart(page, part);
+                // (the I do card is measured and reported, not judged: its step-1 reserved rows (answer row, hops, Say line)
+                // bind it to H13 before it can fill the stage at the 70 px cap - open for a lead ruling)
+                const f = await page.evaluate(() => {
+                    const r = document.getElementById('mqLessonPlayer');
+                    const T = r.querySelector('.mq-lp-top').getBoundingClientRect().bottom, B = r.querySelector('.mq-lp-bar').getBoundingClientRect().top;
+                    const W = window.innerWidth;
+                    const area = (q) => Math.max(0, Math.min(q.right, W) - Math.max(q.left, 0)) * Math.max(0, Math.min(q.bottom, B) - Math.max(q.top, T));
+                    const used = [...r.querySelectorAll('.mq-lp-stage .mq-lp-cell, .mq-lp-stage .mq-lp-steps, .mq-lp-stage .mq-lp-fb')].filter((e) => e.offsetParent !== null).reduce((a, e) => a + area(e.getBoundingClientRect()), 0);
+                    return { empty: 1 - used / Math.max(1, W * (B - T)), digit: Number(r.dataset.digitPx) || 0 };
+                });
+                const tag = `pupil ${w} ${part}`;
+                if (f.empty >= 0.30 && part === 'ido') notes.push(`${tag}: ${(f.empty * 100).toFixed(1)} % of the room between the bars is outside the I do card (H13-bound at step 1; not judged, open for the lead)`);
+                else if (f.empty >= 0.30) { fail(M, `${tag}: ${(f.empty * 100).toFixed(1)} % of the room between the bars is outside the card (< 30 %)`); bad++; }
+                if (f.digit < 55 || f.digit > 71) { fail(M, `${tag}: digits ${f.digit} px outside [56, 70]`); bad++; }
+                console.log(`       ${tag}: ${(f.empty * 100).toFixed(1)} % outside the card, digits ${f.digit} px`);
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, 'the pupil Warm-up / We do card fills the stage on a computer (< 30 % outside it), digits 56-70 px');
+}
+
 /* ================================================================ run */
 (async () => {
     console.log(`${TOOL}: lesson ${LESSON}, modes ${modes.join(', ') || '-'}${modes.some((m) => m !== 'unit') ? `, widths ${WIDTHS.join(', ')}` : ''}`);
     let mods = null;
     try {
-        if (modes.includes('unit')) { mods = await unitNode(); if (mods) await unitBrowser(mods); }
-        if (modes.includes('render') && !fails.some((f) => /player did not open|no js\/modules\/lesson-player/.test(f))) await render();
+        if (modes.includes('unit')) { mods = await unitNode(); if (mods) { await unitBrowser(mods); if (S2) await unitS2(mods); } }
+        if (modes.includes('render') && !fails.some((f) => /player did not open|no js\/modules\/lesson-player/.test(f))) { await render(); if (S2) await renderS2(); }
         if (modes.includes('reveal')) await reveal();
+        if (modes.includes('hints') && S2) await hintsS2();
         if (modes.includes('any-part')) await anyPart();
+        if (modes.includes('any-part') && S2) await anyPartS2();
         if (modes.includes('leave')) await leaveAndMarks();
+        if (r1On('column-grade')) await columnGrade();
+        if (r1On('board-ink')) await boardInk();
+        if (r1On('showme')) await showMe();
+        if (r1On('rung1-marks')) await rung1Marks();
+        if (r1On('feedback')) await feedbackCheck();
+        if (r1On('warmup-bond')) await warmupBond();
+        if (r1On('pupil-fill')) await pupilFill();
     } catch (e) { fail('run', e.stack || String(e)); }
     for (const n of notes) console.log(`  note ${n}`);
     console.log(fails.length ? `${TOOL}: FAIL (${fails.length})` : `${TOOL}: OK`);
