@@ -248,7 +248,9 @@ function weDoBandOwn(env) {
     // (`guidedRows: 1` - lf-algebra: ONE full-width row when the lesson asks for it; 2-4 as before, 2 when absent)
     // (or a compare line whose own ink is wider than its cell beside the Steps: 6-digit numbers at L beside 2-digit ones)
     const inkWide = weDo.some((it) => it.footprint && it.footprint.inkHMm && Number(it.footprint.inkWMm) > 124 / gcols * (stackRows ? 2 : 1) - 4);
-    const wideG = !!(data && data.chartWide) || inkWide;
+    // (or one-line compare cells that a long Steps list beside them pulls past 30 mm a row, a third of each empty; critic r9 D1)
+    const pulled = stackRows > 0 && zH / stackRows > 30 && weDo.every((it) => it.footprint && it.footprint.inkHMm);
+    const wideG = !!(data && data.chartWide) || inkWide || pulled;
     if (wideG && stepsZone && stripX && example) {
         const gw = guidedRowsOf(data);
         const set = pickWeDo(weDoPool, example, data, gw, exOthers).slice(0, gw);

@@ -835,15 +835,24 @@ function pvRenderBody(p, ctx0) {
                 // earlier ones black, as every step state is. Every state keeps the room of the last, so the problem stands still)
                 if (p._marks) {
                     const mk = p._marks;
-                    const col = (ink) => (ink === 'trace' ? '#949494' : '#000');
                     const sd = (n) => String(Math.trunc(Math.abs(Number(n))));
+                    // (three across at L the marked line is as wide as its cell: a first or last digit's box needs no room on its
+                    // outer side, and the gaps give way until the line keeps 3 mm a side, 2 at least; critic r9 D2. ws-level-pages EDGE-ROOM)
+                    const snug = ctx.mode !== 'screen' && ctx.size === 'L' && cols >= 3 && !!mk.digits && mk.digits.value !== 'all';
+                    if (snug) {
+                        const em = m.digitPt * 25.4 / 72, txt = fmt(p.a) + fmt(p.b), at = Number(mk.digits.value);
+                        const outer = (at === 0 ? 1 : 0) + (at === sd(p.b).length - 1 ? 1 : 0);
+                        const line = 0.606 * em * txt.replace(/[^0-9]/g, '').length + 0.324 * em * txt.replace(/[0-9]/g, '').length + 12 + 2 + 2 * 2.4 - 0.7 * 2 * outer;
+                        gapMm = Math.max(1, Math.min(gapMm, Math.floor(((186 / cols - 0.6 - 6) - line) / 2 * 10) / 10));
+                    }
+                    const col = (ink) => (ink === 'trace' ? '#949494' : '#000');
                     // (compare r4, critic r2 N2: the box round the deciding digit was that digit's own advance wide, so its rules ran
                     // through the ink of the digits beside it - "4[1]7". A boxed digit stands in 1.6 mm of room each side, and its box
                     // - a drawn frame, 0.5 mm out to the sides and below, 0.12 em above the digit - ends 0.5 mm short of every
                     // character it does not mark (the digit count above stands 2.6 mm over a boxed state, not 1.2). A state that draws no
                     // box keeps the line as it was, so a Guided cell (the counts only) is neither widened nor heightened. An "=" item's "every digit" box is one box round the
                     // whole number. ws-pv-compare-pages MARK-CLEAR)
-                    const boxed = (inner, ink, room) => `<span data-pv-mark="digit" style="position:relative;display:inline-block;line-height:1;${room ? `margin:0 ${room === 'comma' ? '1.1mm' : '1.6mm'} 0 1.6mm;` : ''}">${inner}`
+                    const boxed = (inner, ink, room, ends = '') => `<span data-pv-mark="digit" style="position:relative;display:inline-block;line-height:1;${room ? `margin:0 ${ends.includes('r') ? '0.5mm' : room === 'comma' ? '1.1mm' : ends ? '1.2mm' : '1.6mm'} 0 ${ends.includes('l') ? '0.5mm' : ends ? '1.2mm' : '1.6mm'};` : ''}">${inner}`
                         + `<span data-pv-box="1" style="position:absolute;left:-0.5mm;right:-0.5mm;top:-0.12em;bottom:-0.5mm;border:1.5pt solid ${ink};border-radius:0.8mm;"></span></span>`;
                     const side = (n, who) => {
                         let di = 0;
@@ -854,7 +863,7 @@ function pvRenderBody(p, ctx0) {
                             if (!/\d/.test(ch)) return esc(ch);
                             const i = di++;
                             const on = !all && !!mk.digits && Number(mk.digits.value) === i;
-                            return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true) : ch;   // (a comma stays with its digit)
+                            return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true, snug ? 's' + (j === 0 ? 'l' : '') + (j === chs.length - 1 ? 'r' : '') : '') : ch;   // (a comma stays with its digit)
                         });
                         // (the missing 0: the digit a step names is not written - 46.5 beside 46.53 - so it is put on in grey, boxed)
                         const wholeN = chars.includes('.') ? chars.indexOf('.') : chars.length;
@@ -862,7 +871,7 @@ function pvRenderBody(p, ctx0) {
                             const at = Number(mk.digits.value), zero = '<span style="color:#949494">0</span>';
                             if (!chars.includes('.')) chars.push('<span style="color:#949494">.</span>');
                             while (di < at) { chars.push(zero); di++; }
-                            chars.push(boxed(zero, col(mk.digits.ink), true));
+                            chars.push(boxed(zero, col(mk.digits.ink), true, snug ? 'r' : ''));
                         }
                         // (a page that deals decimals: the count stands over a bracket on the whole part alone - "2 digits" over the 75
                         // of 75.8 - since a point's digits are not counted; critic r6 D3)

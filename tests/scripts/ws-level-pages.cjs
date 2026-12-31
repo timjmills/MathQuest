@@ -23,6 +23,8 @@
 // STEP-COVERS   its Steps decide every pair, 576 and 595 too: the first different digit from the left (r4 D2, r5 D2).
 // KEY-SAME      the key's worked example and first lesson try carry the pupil page's marks in the same places (r6 D2).
 // LENGTHS-LIVE  "different digit counts" ticked deals such a pair, and the missing-0 step has a pair that needs it (r7 D5).
+// EDGE-ROOM     the Guided Model's marked line, its grey underline too, keeps 1.9 mm from its cell's rules (r9 D2).
+// ROW-PULLED    a lesson's one-line compare cell is never pulled past 31 mm by the Steps beside it (r9 D1).
 // CIRCLE-LEVEL  the circles of the Guided page's first row, the Model's too, stand within 1 mm (r8 D1).
 // HINT-WRAP     a hint never leaves one word on its last line (r7 D4).
 // MODEL-MARKS   the Guided and Opener Model draws its working, and the first try's hint never shows the sign (r5 D3, D4).
@@ -45,6 +47,7 @@ const CASES = [
     ['decimals', 'compare', { dp: [2], lengths: 'some' }],
     ['millions and decimal', 'compare', { band: [9999999], dp: [0, 1] }],
     ['ten million', 'compare_to_ten_million', {}],
+    ['one size', 'compare', { band: [999], dp: [0] }],
     ['every size', 'compare', { band: [99, 999, 9999, 99999, 999999] }],
     ['decimals and whole, some shorter', 'compare', { dp: [0, 1, 2], lengths: 'some' }],
     ['decimals, some shorter', 'compare', { dp: [1, 3], lengths: 'mixed' }],
@@ -136,7 +139,10 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             const gapT = tops.length ? (Math.max(...tops) - Math.min(...tops)) / mm : 0;
             const uneven = gapT > 1 ? gapT.toFixed(1) : '';
             const added = [...document.querySelectorAll('.pv-compare')].slice(0, 3).map((e) => [...e.querySelectorAll('[data-pv-mark="digit"] span[style*="949494"]')].map((x) => x.textContent.trim()).filter(Boolean).join('')).filter(Boolean).join(' ');
-            return { uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const edges = [...document.querySelectorAll('.ws-cell .pv-compare')].filter((e) => e.querySelector('[data-pv-mark="win"]')).map((e) => { const c = box(e.closest('.ws-cell')), ws = [...e.querySelectorAll('[data-pv-mark="win"], [data-pv-box]')].map(box), l = { left: Math.min(...ws.map((w) => w.left), box(e.firstElementChild).left), right: Math.max(...ws.map((w) => w.right)) }; return Math.min(l.left - c.left, c.right - l.right) / mm; });
+            const edge = edges.length ? Math.min(...edges) : 0;
+            const pulled = [...document.querySelectorAll('.pv-compare')].filter((e) => !e.closest('.mq-chartgrid') && !e.closest('.ws-cell').querySelector('.ws-label, [data-ws-label]') && e.closest('.ws-cell')).map((e) => box(e.closest('.ws-cell')).height / mm).filter((h) => h > 31).map((h) => `a one-line cell ${h.toFixed(1)} mm tall`)[0] || '';
+            return { edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
         const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
@@ -154,6 +160,8 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             const needs = ([a, b]) => { const n = Math.min(a[1].length, b[1].length); return a[0] === b[0] && a[1].length !== b[1].length && a[1].slice(0, n) === b[1].slice(0, n); };
             if (/It is 0\./.test(got.text) && !two.some(needs) && !/0/.test(got.model.join(''))) bad.push(`LENGTHS-LIVE ${at}: the missing-0 step and no pair that needs it`);
         }
+        if (on('EDGE-ROOM') && got.edge && got.edge < 1.9) bad.push(`EDGE-ROOM ${at}: the Model's line stands ${got.edge.toFixed(1)} mm from its cell rule`);
+        if (on('ROW-PULLED') && role === 'lesson' && got.pulled) bad.push(`ROW-PULLED ${at}: ${got.pulled}`);
         if (on('CIRCLE-LEVEL') && got.uneven) bad.push(`CIRCLE-LEVEL ${at}: the circles of the first Guided row are ${got.uneven} mm apart`);
         if (on('LENGTHS-LIVE') && role === 'lesson' && opts.lengths && opts.lengths !== 'equal') {
             if (!/More (whole-part )?(digits )?(is bigger|wins)|More digits wins/i.test(got.text)) bad.push(`LENGTHS-LIVE ${at}: no line for two different digit counts`);
