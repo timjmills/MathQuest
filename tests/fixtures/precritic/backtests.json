@@ -16951,7 +16951,7 @@
     "state": "six identical 95-119 windows, 18 of 18 answers re-asked, two pages"
    },
    "pass": {
-    "commit": "842f366f7",
+    "commit": "77ce76250",
     "state": "four different windows and one earlier skill on one page"
    },
    "expect": {
@@ -16971,7 +16971,7 @@
     "state": "the practice page to 50 holds no window"
    },
    "pass": {
-    "commit": "842f366f7",
+    "commit": "77ce76250",
     "state": "each page is its own sheet on the short charts"
    },
    "expect": {
@@ -16991,7 +16991,7 @@
     "state": "the 120-chart lesson builds in 21-27 s"
    },
    "pass": {
-    "commit": "842f366f7",
+    "commit": "77ce76250",
     "state": "windows that cannot be dealt are ruled out once a sheet: 1-3 s"
    },
    "expect": {
