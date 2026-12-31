@@ -3725,7 +3725,7 @@ async function buildSheetDeal(req = {}) {
         const gen2 = divUnderTabSection(sec, n.size) ? gen1.map(factUnderTab) : gen1;
         // (an example above the problems: the two ways of mult_three_two_ways side by side, one problem a row - equation.js `beside`)
         const besideOk = anchorMode === 'sections';
-        const gen = besideOk ? gen2.map((g) => { const cl = g && g.q && g.q.cell; return cl && cl.payload && cl.payload.chain && cl.payload.form === 'both'
+        const gen = besideOk ? gen2.map((g) => { const cl = g && g.q && g.q.cell; return cl && cl.payload && cl.payload.chain && (cl.payload.form === 'both' || cl.payload.form === 'missing')
             ? Object.assign({}, g, { q: Object.assign({}, g.q, { cell: Object.assign({}, cl, { payload: Object.assign({}, cl.payload, { beside: true }) }) }) }) : g; }) : gen2;
         const mix = { key: sectionIdx, count: n.sections.length, sheet: n.mix, alt: sec.supportAlt, stage: sec.fadeStage };
         return gen.map((g) => settlePrompts([hostItem(g, sectionIdx, n.size, { mix })], sec.instructionKey || metaOf(g.skill).instructionKey)[0]);

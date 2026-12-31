@@ -10,6 +10,15 @@ Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill p
 
 ## Now
 
+- **2026-12-31 - both families passed (six skills), branch w-join / w-layouts.** Critics r4 narrow PASS (549 pages), Stretch r7 PASS (36), example
+  layouts: both ways / missing factor r3 PASS, mixed numbers r2 PASS. Cards signed. Rule 00, what the last rounds found and what now catches it:
+  a written "How do you check?" on the Stretch (MT-ASK); an L key that left out ways (STRETCH-KEY); an L page that asked for examples and printed
+  none (EXAMPLE-SHOWN); one problem under its worked example on a four-skill sheet (EXAMPLE-ONE, which then found the same fault on all three
+  mixed number skills before a critic did); ws-options-verify still held the Skip rule from before the always-on Skip (corrected).
+  Shared, opt-in: `exampleShort` (frac-model footprint: the example band is as tall as the example it prints, two problems follow it or none is
+  printed and the note says so), `beside` (equation both ways with an example), `ownPage` for it. Known, shared, not ours: a sheet of several skills
+  with 2 pages asked for prints one row on page 1 (page planner; add_100_regroup, mult_facts and expand do the same on master).
+
 - **2026-12-31 - mixed-number partition, fixes of critic round 1 (three skills; w-fixB c3a4a34fb).** Whole box drawn on paper; True or False? and
   Reason It answered in boxes; bars and bar-counting steps on the Opener and lesson page 1; Stretch counts distinct unordered ways (the example is
   one of the count); no fraction twice on a page until the set is used; two items on every Error Analysis and Reason It page; task "ones" shows its

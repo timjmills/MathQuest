@@ -92,7 +92,7 @@ const SZ_IDS = [
     'multiplication:area_model_2by2',
     'multiplication:area_model_3by2',
 ];
-const M3 = 'Lane lf-algebra, multiply three numbers (card multiply-three) and partition a mixed number (card mixed-partition): three independent medium critics side by side, r1 FAIL, r2 FAIL (32 of 537 pages; round-cap root cause, checks ws-page-rules / WHOLE-VARY / MT-STRETCH), r3 FAIL (12 pages; MT-LIVE), r4 narrow PASS, 549 pages at M / L and every screen host, lowest 8; design/audit/runs/lf-algebra/critic-{1,2,3}-r4.md, 2026-12-31';
+const M3 = 'Lane lf-algebra, multiply three numbers (card multiply-three) and partition a mixed number (card mixed-partition): three independent medium critics side by side, r1 FAIL, r2 FAIL (32 of 537 pages; round-cap root cause, checks ws-page-rules / WHOLE-VARY / MT-STRETCH), r3 FAIL (12 pages; MT-LIVE), r4 narrow PASS, 549 pages at M / L and every screen host, lowest 8; design/audit/runs/lf-algebra/critic-{1,2,3}-r4.md, 2026-12-31; Stretch redrawn, critic-stretch-r7.md PASS; practice pages with worked examples, critic-layouts-r3.md and critic-layouts-mixed-r2.md PASS, lowest 8';
 const M3_IDS = [
     'multiplication:multiply_three_numbers',
     'multiplication:mult_three_two_ways',
