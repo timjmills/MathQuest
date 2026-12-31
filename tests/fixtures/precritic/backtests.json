@@ -16818,6 +16818,26 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "lesson-player-s2-help-stays-r3",
+   "check": "ws-lesson-player --help-stays: every wrong answer ends in an action, Read aloud keeps the caret and says the question, two misses give the next item more help, one bar height",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r3 1 / pupil r2 D1, D2, 4-7",
+   "browser": true,
+   "fail": {
+    "commit": "ebf3bce31",
+    "state": "Read aloud took the caret; a two-box miss said nothing to do; the item after two misses had the least help"
+   },
+   "pass": {
+    "commit": "bdbf66019",
+    "state": "all of it holds"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
