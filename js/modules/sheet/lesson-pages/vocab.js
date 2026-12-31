@@ -23,7 +23,10 @@ export function vocabPicture(pic, c) {
         case 'fact': return factGridMini(Number(pic.a), Number(pic.b));
         case 'glyph': return `<span class="mq-lvpic-glyph" style="font-size:${Math.round(m.digitPt * 1.3)}pt">${esc(pic.text)}</span>`;
         // A longer text picture ("10, 20, 30") at four fifths, so it never crowds its neighbour.
-        case 'text': return `<span class="mq-lvpic-text" style="font-size:${String(pic.text || '').length > 7 ? Math.round(m.digitPt * 0.8) : m.digitPt}pt">${esc(pic.text)}</span>`;
+        // (`fit` n, VOCAB-ONE-LINE: a number sentence is one line, sized so n of its characters - 0.56 em each - lie in a third of the
+        // page; the words of one match give the same n, so their pictures are one size. Absent: as before.)
+        case 'text': if (Number(pic.fit) > 0) return `<span class="mq-lvpic-text" style="white-space:nowrap;font-size:${Math.min(Math.round(m.digitPt * 0.8), Math.floor(55 / (Number(pic.fit) * 0.56 * PT_MM)))}pt">${esc(pic.text)}</span>`;
+            return `<span class="mq-lvpic-text" style="font-size:${String(pic.text || '').length > 7 ? Math.round(m.digitPt * 0.8) : m.digitPt}pt">${esc(pic.text)}</span>`;
         // The place heads as the stack draws them (critic s3-stack r1 N6b: "HTh TTh Th H T O" as
         // a text picture wrapped at L): {heads: 'HTh TTh Th H T O'}, each head in its own grid
         // column, bold at the size's text type (a label, as the heads are), over a rule. Never
