@@ -690,12 +690,31 @@ function mnWrongs(q) {
     }
     return c;
 }
-const mnWrong = (q) => chooseWrong(q, mnWrongs(q));
+// (`sure`: 13/4 for 1 3/4 is a different number, though the two read the same once the space is taken out - roles/compose.js wrongOf)
+const mnWrong = (q) => { const w = chooseWrong(q, mnWrongs(q)); return w && w.misconception === 'concat-digits' ? Object.assign({}, w, { sure: true }) : w; };
+
+/** The screen help (never printed): the same route in words, with no number of the answer (HINT-NO-BLANK). */
+const MN_SCREEN_STEPS = {
+    two: ['Read the mixed number.', 'Find the big number. Write it for the wholes.', 'Find the {parts} beside it. Write them for the part.'],
+    ones: ['Read the mixed number.', 'Find the big number. Write that many ones.', 'Find the {parts} beside it. Write them for the part.'],
+    compose: ['Read the wholes box.', 'Write the wholes as the big number.', 'Write the {parts} beside it.'],
+    name: ['Count the full bars. They are the wholes.', 'Look at the last bar. Count the shaded parts.', 'Count all the parts of that bar.', 'Write the wholes, then the {parts}.'],
+};
+MN_SCREEN_STEPS.eq = MN_SCREEN_STEPS.two;
+const MN_PARTS = { 2: 'half', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths', 10: 'tenths', 12: 'twelfths' };
+const mnScreen = (q) => {
+    const p = partitionOf(q);
+    if (!p) return null;
+    const parts = (Number(p.n) === 1 && MN_PARTS[p.d]) ? MN_PARTS[p.d].replace(/s$/, '') : MN_PARTS[p.d] || 'fraction';
+    const one = Number(p.n) === 1 || parts === 'fraction';
+    return { steps: MN_SCREEN_STEPS[p.ones ? 'ones' : mnFormOf(p)].map((s) => s.replace('{parts}', parts).replace(/Write them/, one ? 'Write it' : 'Write them')) };
+};
 
 registerSkill('fractions:mixed_numbers_intro', {
     strings: mnStrings,
     misconceptions: ['concat-digits', 'all-parts-denominator', 'shaded-as-wholes', 'swapped-parts', 'counted-part-bar'],
     workedSteps: mnSteps,
+    screenHelp: mnScreen,
     wrongAnswer: mnWrong,
     wrongAnswers: (q) => mnWrongs(q).map((c) => chooseWrong(q, [c], { rotate: false })).filter(Boolean),
     // Stretch (card Q8): the flexible partitions of the item's mixed number - a whole number and a mixed number (2 3/4 =
