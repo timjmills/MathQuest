@@ -1284,7 +1284,7 @@ function _gridOptions() {
             id: 'gaps', label: 'Empty squares', type: 'enum', default: 'scatter', group: 'difficulty',
             values: [{ v: 'scatter', l: 'Scattered anywhere (default)' }, { v: 'row', l: 'A run along one row (count on by 1)' },
                 { v: 'column', l: 'A run down one column (count on by 10)' }, { v: 'pattern', l: 'Every other square in a row' }],
-            help: '"Empty boxes" says how many (in each row, on three rows or the whole chart). A run stays one square in from the edge, so a printed number stands at each end to count from: a run along a row is two or more boxes, a run down a column needs three rows. The whole chart with every other square varies from page to page. Every other square needs a row of at least four.',
+            help: '"Numbers to fill in" says how many (in each row, on three rows or the whole chart). A run stays one square in from the edge, so a printed number stands at each end to count from: a run along a row is two or more boxes, a run down a column needs three rows. The whole chart with every other square varies from page to page. Every other square needs a row of at least four. On the chart to 120 a run along a row is not offered: its windows all sit on the same three rows, so only three row runs fit a page without one window giving another\'s answer away - those pages get scattered squares.',
         },
     ];
 }
@@ -1387,9 +1387,17 @@ const P11_K2_OPTIONS = {
     'composing:hundreds_chart_fill': [
         _opsBand([50, 100], 100, { label: 'Numbers to', help: 'Which part of the hundreds chart the window is cut from.' }),
         {
-            id: 'tiles', label: 'Empty boxes', type: 'enum', default: null, group: 'difficulty',
-            values: [{ v: null, l: '1 to 3, dealt' }, { v: 1, l: '1 box' }, ...[2, 3, 4, 5, 6, 7].map(n => ({ v: n, l: `${n} boxes` }))],
-            help: 'How many numbers the pupil writes in each window.',
+            // Owner request, lead ruling 2026-11-14 (card chartwindow): 5 a window by default, 2-8 offered. null (an old code's
+            // "1 to 3, dealt"), 1 and 7 still decode (hidden: true keeps them out of the panel); null deals the default, 5.
+            id: 'tiles', label: 'Numbers to fill in', type: 'enum', default: 5, group: 'difficulty',
+            values: [{ v: null, l: '5 (default)', hidden: true }, { v: 1, l: '1 number', hidden: true },
+                ...[2, 3, 4, 5, 6, 7, 8].map(n => ({ v: n, l: n === 5 ? '5 numbers (default)' : `${n} numbers`, ...(n === 7 ? { hidden: true } : {}) }))],
+            // (critic blanks n2: the cap sentence on the visible line too - a tablet has no hover)
+            helpShort: 'How many numbers the pupil writes in each window. A small window holds fewer: never more than half its squares. A lesson on the chart to 120 holds 3.',
+            help: 'How many numbers the pupil writes in each window. A window too small to hold them all (the row 1 to 10, '
+                + 'or more than half its squares) holds as many as it can: never more than half the squares, never a whole row, '
+                + 'and every empty box keeps a printed number beside it. A lesson on the chart to 120 holds 3 in each window: '
+                + 'its worked example prints five of the ten columns, so the pupil fills the columns beside it.',
         },
         ..._gridOptions(),
     ],
@@ -2385,6 +2393,10 @@ export const PRESET_HIDE_VALUES = {
     // under the BAND-BITES 10 % bar, so it is hidden the same way.
     'algebra:two_step_mult_div_first': { band: [50] },
     'algebra:two_step_add_then_mult': { band: [50] },
+    // Lead ruling 2026-11-20 (option b): at band 120 "A run along one row" is not offered - the six windows on rows 91-120
+    // hold at most three row runs that give no answer away, so its page printed half empty. The host's panel note says so,
+    // and the generator deals Scattered there (ws-chart-offer is the gate).
+    'composing:chart_to_120': { gaps: ['row'] },
 };
 // A whole control a preset does not offer: on the preset's own task it changes nothing. The two groupings are told apart by
 // their brackets, so "Print the bracket" cannot be off there (ws-options-verify, 2026-12-31). Codes decode as before.
@@ -4121,6 +4133,8 @@ export function offeredOptionsFor(categoryId, skillId) {
         // stays in the model so an old share code still decodes, but the teacher never sees it.
         if (o.hidden) continue;
         if (sized && o.id === 'range' && !ownIds.has('range')) continue;
+        // (a value flagged `hidden` - kept so an old share code decodes - is not offered: "Numbers to fill in" 1 and 7)
+        if (Array.isArray(o.values) && o.values.some((x) => x && x.hidden)) { out.push({ ...o, values: o.values.filter((x) => !(x && x.hidden)) }); continue; }
         if (ownIds.has(o.id) || o.id !== 'level') { out.push(o); continue; }
         // A review's own "Support, for the whole review" sets every member's level already.
         if (ownIds.has('poolSupport')) continue;
