@@ -4612,7 +4612,7 @@ export function reviewDomainOf(categoryId, skillId) {
     return REVIEW_DOMAIN_NAMES[d] ? d : '';
 }
 const REVIEW_GRADE_SPAN = 2;
-function reviewCandidates(sk, exclude = [], perDomain = 12) {
+export function reviewCandidates(sk, exclude = [], perDomain = 12) {
     const own = (() => { try { return GRADE_RANK(getSkillGrade(sk.skillId, sk.categoryId)); } catch (e) { return null; } })();
     if (own === null) return {};
     const out = Object.fromEntries(Object.keys(REVIEW_DOMAIN_NAMES).map((d) => [d, []]));

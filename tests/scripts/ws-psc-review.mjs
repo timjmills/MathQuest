@@ -34,6 +34,8 @@
 // (lf-roles critic qreview r2, 2026-12-31 - each check first:)
 // REVIEW-BANK: a review story cell prints no word bank holding a word the story never says ("boxes · days" beside a story of beads).
 // REVIEW-GIVEAWAY: a "how many tens" review cell never asks for ONE ("One rod is one ten." over one rod says the answer; "1 tens").
+// REVIEW-FORM: over every skill the band can deal, the prompt says what THIS item asks (one way to answer, the part / time / order asked for).
+// REVIEW-REPEAT: no two items of one band are built on the same three numbers.
 // REVIEW-PLURAL: a prompt that says "numbers" / "each number" has two or more answers to write ("Write the missing numbers." over one box).
 // REVIEW-PROMPT-TOP: the prompts of one review row start at one height (within 1 mm).
 // REVIEW-VARIES (critic qreview r3): over 8 seeds a review skill's answer changes. The band deals ONE item a skill, and a generator puts
@@ -248,6 +250,38 @@ export function reviewContentBad(cells, where = '') {
     }
     return out;
 }
+/**
+ * REVIEW-FORM (critic qreview r4 F1, the class behind r2 F6 and r3's sign prompt: a skill has ONE library instruction, but deals several task
+ * FORMS, and the band prints one item of it). The prompt says what THIS item asks, over [{skill, prompt, tpl, p (payload), shapes}]. Pure.
+ */
+export function reviewFormBad(items, where = '') {
+    const out = []; const seen = new Set();
+    for (const { skill, prompt: t0, tpl, p = {}, shapes = [] } of items || []) {
+        const t = String(t0 || ''); const bad = (why) => { const k = `${skill}|${why}`; if (!seen.has(k)) { seen.add(k); out.push({ rule: 'REVIEW-FORM', msg: `${where}${skill}: "${t}" ${why}` }); } };
+        const picks = shapes.some((x) => /choice|check|circle|ring/.test(x));
+        if (/, or (?:circle|write|check|shade|mark|draw)\b/i.test(t)) bad('names two ways to answer, one item has one');
+        else if (/\bCircle the (?:model|picture)/i.test(t) && !picks) bad('says circle, the item has nothing to choose');
+        else if (picks && tpl === 'frac-model' && p.task === 'pick' && !/\bCircle\b/i.test(t)) bad('does not say to choose');
+        if (/\bAnswer the questions\b/i.test(t) && p.question) bad('over one question');
+        if (tpl === 'frac-model' && p.task === 'part' && !new RegExp(p.part === 'd' ? 'denominator' : 'numerator', 'i').test(t)) bad('does not name the part asked for');
+        if (tpl === 'coins' && p.kind === 'order' && !/\bleast|order\b/i.test(t)) bad('over notes to put in order');
+        if (tpl === 'coins' && p.kind === 'order' && (p.notes || []).length === 4 && !/\b4\b/.test(t)) bad('over four notes');
+        if (tpl === 'timeline' && /\b(?:start|end) time\b/.test(t) && /^(?:later|earlier|start)$/.test(p.mode) && !t.includes(p.mode === 'later' ? 'end time' : 'start time')) bad(`over a "${p.mode}" line`);
+        if (/= or \u2260/.test(t)) bad('can break before \u2260 and leave it alone on a line (join it with no-break spaces)');
+    }
+    return out;
+}
+/** The three numbers of an addition or multiplication fact an item is built on, as one key ('' when it is not one fact). Pure. */
+export function factTriple(text, ans) {
+    const n = [...new Set((`${text} ${ans}`.match(/\d+/g) || []).map(Number))].sort((x, y) => x - y);
+    return n.length === 3 && (n[0] + n[1] === n[2] || n[0] * n[1] === n[2]) ? n.join(',') : '';
+}
+/** REVIEW-REPEAT (critic qreview r4 F2): no two items of one band are built on the same three numbers. Pure. */
+export function reviewRepeatBad(cells, where = '') {
+    const by = new Map();
+    for (const c of cells || []) if (c.triple) (by.get(c.triple) || by.set(c.triple, []).get(c.triple)).push(c.n);
+    return [...by].filter(([, a]) => a.length > 1).map(([k, a]) => ({ rule: 'REVIEW-REPEAT', msg: `${where}review items ${a.join(' and ')} use the same three numbers ${k}` }));
+}
 /** REVIEW-VARIES: `runs` [[{skill, ans}]], one list a seed. A skill dealt in 5 or more runs with one single answer is frozen. Pure. */
 export function variesBad(runs, where = '') {
     const by = new Map();
@@ -306,6 +340,10 @@ function selfTest() {
         ['GIVEAWAY one coin fails', reviewContentBad([{ n: 9, coins: 1 }, { n: 10, coins: 3 }]).length, 1],
         ['VARIES one answer on every seed fails', variesBad(Array(6).fill([{ skill: 'a:b', ans: '12:00' }])).length, 1],
         ['VARIES two answers pass', variesBad([1, 2, 1, 1, 1, 1].map((x) => [{ skill: 'a:b', ans: x }])).length, 0],
+        ['FORM two ways fails', reviewFormBad([{ skill: 'x', prompt: 'Write the fraction, or circle the model that shows it.', tpl: 'frac-model', p: { task: 'write' }, shapes: ['box'] }]).length, 1],
+        ['FORM write passes', reviewFormBad([{ skill: 'x', prompt: 'Write the fraction.', tpl: 'frac-model', p: { task: 'write' }, shapes: ['box'] }, { skill: 'y', prompt: 'Circle the model that shows the fraction.', tpl: 'frac-model', p: { task: 'pick' }, shapes: ['choice'] }, { skill: 'z', prompt: 'Write the numerator.', tpl: 'frac-model', p: { task: 'part', part: 'n' }, shapes: ['box'] }]).length, 0],
+        ['FORM earlier line, notes in order, one question fail', reviewFormBad([{ skill: 'a', prompt: 'Use the time line. Write the end time.', tpl: 'timeline', p: { mode: 'earlier' } }, { skill: 'b', prompt: 'Circle every coin worth the number. Write how many.', tpl: 'coins', p: { kind: 'order', notes: [1, 5, 10] } }, { skill: 'c', prompt: 'Use the graph. Answer the questions.', tpl: 'bar-graph', p: { question: 'How many?' } }]).length, 3],
+        ['REPEAT one fact twice fails', reviewRepeatBad([{ n: 13, triple: factTriple('14, 4, 10', 'yes') }, { n: 14, triple: factTriple('10 + __ = 14', 4) }, { n: 15, triple: factTriple('7:15', '7:15') }]).length, 1],
         ['PLURAL one box fails', reviewContentBad([{ n: 9, plural: 'Write the missing numbers.', answers: 1 }, { n: 10, plural: 'Write the missing numbers.', answers: 2 }, { n: 11, plural: 'Mark the number on the line.', answers: 1 }]).length, 1],
         ['PROMPT-TOP uneven row fails', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 10, promptT: 18 }]).length, 1],
         ['PROMPT-TOP two rows pass', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 60, promptT: 63 }]).length, 0],
@@ -352,7 +390,7 @@ async function main() {
                 // (critic qreview r2: each review item's own cell data - the plan's items, by the review's skills)
                 content: (() => { const got = []; const seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o); if ((o.reviewSkill || o.keyTag) && (o.q || (o.item && o.item.q))) { got.push(o.item && !o.q ? Object.assign({}, o.item, { keyTag: o.keyTag }) : o); return; } for (const v of Object.values(o)) walk(v); }; walk(r.plan.pages);
                     return got.map((it, i) => { const p = (it.q.cell && it.q.cell.payload) || {}; const tpl = it.q.cell && it.q.cell.template; const one = (it.q.keyParts || p.blanks || p.targets || p.marks || p.chips || []);
-                        return { n: i + 1, skill: it.reviewSkill, plural: it.reviewPrompt || '', lines: p.lines, bank: tpl === 'word-work' && !p.layout ? p.bank : [], signs: /= or \u2260/.test(String(it.q.text || '')), coins: tpl === 'coins' && p.kind === 'count' ? (p.coins || []).length + (p.notes || []).length : null, tens: p.kind === 'tens' ? Number(p.ans) : null, answers: Array.isArray(one) && one.length ? one.length : null }; }); })(),
+                        return { n: i + 1, skill: it.reviewSkill, text: String(it.q.text || ''), ans: JSON.stringify(it.q.ans), pl: JSON.stringify(p), plural: it.reviewPrompt || '', lines: p.lines, bank: tpl === 'word-work' && !p.layout ? p.bank : [], signs: /= or \u2260/.test(String(it.q.text || '')), coins: tpl === 'coins' && p.kind === 'count' ? (p.coins || []).length + (p.notes || []).length : null, tens: p.kind === 'tens' ? Number(p.ans) : null, answers: Array.isArray(one) && one.length ? one.length : null }; }); })(),
                 reviewGrades: (meta.review || []).map((x) => { const [c2, s2] = x.skill.split(':'); return { skill: x.skill, grade: String((window.getSkillGrade && window.getSkillGrade(s2, c2)) || '') }; }),
                 grade: (window.getSkillGrade && window.getSkillGrade(a.s)) || '' };
         }, { c: categoryId, s: skillId, size: j.size, seed: j.seed || seed });
@@ -391,6 +429,8 @@ async function main() {
             } finally { await kp.close(); }
         }
         out.push(...reviewContentBad(b.content));
+        if (process.env.KL_DEBUG) for (const c of b.content || []) console.log('   item', c.n, c.skill, c.plural, '|', c.text, '|', c.ans, '|', c.pl.slice(0, 160));
+        out.push(...reviewRepeatBad((b.content || []).map((c) => ({ n: c.n, triple: factTriple(c.text, c.ans) }))));
         out.push(...tagIdBad(b.plan.meta.review, (c, id) => labelBy.get(`${c}:${id}`), printed));
         // (and every candidate the band chose from - meta.reviewFit.cands carries each one's tag)
         out.push(...tagIdBad(candTags, (c, id) => labelBy.get(`${c}:${id}`), [], 'candidate: '));
@@ -405,6 +445,25 @@ async function main() {
             out.push(((r.plan.meta.reviewFit || {}).cands || []).map((x) => ({ skill: x.skill, ans: x.ans, cell: x.cell }))); } return out; }, { c, i });
         const bad = runs.flat().some((x) => x.ans) ? variesBad(runs) : [{ rule: 'REVIEW-VARIES', msg: 'no candidate answers to read' }];
         for (const x of bad) console.log(`  FAIL ${x.rule} ${k} pre-skill-check M: ${x.msg}`);
+        fails += bad.length;
+    }
+    // REVIEW-FORM over the WHOLE pool: every skill a check of any grade can review, ten deals each
+    if (!only || only.has('REVIEW-FORM')) {
+        const items = await app.page.evaluate(async () => {
+            const [ps, rp, rg] = await Promise.all(['print-sheet.js', 'sheet/roles/pre-skill-check.js', 'sheet/registry.js'].map((f) => import(`/js/modules/${f}`)));
+            const grades = {}; const pool = new Map(); const out = [];
+            for (const [c, l] of Object.entries(window.SKILLS)) for (const s of l || []) { if (!s || !s.v || s.retired) continue; const g = String(window.getSkillGrade(s.v, c)); grades[g] = grades[g] || { categoryId: c, skillId: s.v }; }
+            for (const sk of Object.values(grades)) for (const l of Object.values(ps.reviewCandidates(sk, []))) for (const x of l) pool.set(`${x.categoryId}:${x.skillId}`, x);
+            for (const [k, x] of pool) for (let i = 0; i < 10; i++) {
+                const q = window.generateQuestionFor({ category: x.categoryId, skill: x.skillId, seed: 100 + i * 37, itemIndex: i });
+                if (!q || !q.cell || rp.reviewBarred(q)) continue;
+                const it = { q }; const own = [{ categoryId: x.categoryId, skillId: x.skillId }]; const p = q.cell.payload || {};
+                out.push({ skill: k, prompt: rp.onePrompt(rp.reviewPromptOf(it, own), it), tpl: q.cell.template, p, shapes: (rg.getCell(q.cell.template).inputs(p) || []).map((z) => z.shape) });
+            }
+            return out;
+        });
+        const bad = items.length < 500 ? [{ rule: 'REVIEW-FORM', msg: `the pool gave only ${items.length} items` }] : reviewFormBad(items);
+        for (const x of bad) console.log(`  FAIL ${x.rule} pool: ${x.msg}`);
         fails += bad.length;
     }
     await app.close();
