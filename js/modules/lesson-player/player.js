@@ -86,6 +86,7 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
         S.item = exQ ? ps.lessonPlayerItem(exQ) : null;
         S.hosts.warmup = warmQs.slice(0, WARM_MAX).map((list) => ps.lessonPlayerItem(list[0]));
         S.hosts.wedo = weDoQs.slice(0, WEDO_MAX).map((q) => ps.lessonPlayerItem(q));
+        for (const p of S.plan.parts) if (ITEM_PARTS.includes(p.part)) p.built = answerable(p.part);
         S.ready = true;
     } catch (e) {
         console.warn('[lesson-player] the lesson did not build', e);
@@ -336,16 +337,17 @@ function render() {
         if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
         b.classList.toggle('is-on', on);
         // (critic r1 F8: the tick only once the part was finished - for I do, its last step reached)
-        const tick = !on && S.done.has(id) && def.built;
+        const built = partBuilt(id);
+        b.toggleAttribute('data-soon', !built);
+        const tick = !on && S.done.has(id) && built;
         b.classList.toggle('is-done', tick);
         b.textContent = def.name + (tick ? ' ✓' : '');
-        b.setAttribute('aria-label', `${def.name}${def.built ? '' : ' (coming soon)'}${on ? ', showing' : ''}`);
+        b.setAttribute('aria-label', `${def.name}${built ? '' : ' (coming soon)'}${on ? ', showing' : ''}`);
     });
     const bar = r.querySelector('.mq-lp-bar');
     delete bar.dataset.idle;
     delete r.dataset.idle;
     if (S.part === 'ido' && idoPart().steps.length && (S.pos.ido || 0) >= idoPart().steps.length - 1) S.done.add('ido');
-    r.querySelectorAll('.mq-lp-fb-bar').forEach((e) => e.remove());
     syncButtons(r);
     if (S.part === 'ido') renderIdo(r);
     else if (isItemPart(S.part)) renderItem(r, S.part);
@@ -666,7 +668,23 @@ function applyFit(r, f) {
 /* ============================================================== slice 2: Warm-up and We do (item parts) */
 
 const ITEM_PARTS = ['warmup', 'wedo'];
-function isItemPart(id) { return ITEM_PARTS.includes(id); }
+function isItemPart(id) { return ITEM_PARTS.includes(id) && partPlan(id).built !== false; }
+/**
+ * Can every item of this part be answered in its own drawing? One answer slot, empty on paper, holding a whole number - the
+ * drawings adoptSlots turns into inputs. A stack, a table, a choice, a word answer or a number-sentence frame needs its own
+ * inputs (slice 4, every library lesson); until then that lesson's part says "coming soon", never a box over the sum.
+ */
+function answerable(part) {
+    const items = partPlan(part).items || [];
+    const box = document.createElement('div');
+    return items.length > 0 && items.every((it, i) => {
+        if (!/^\d+$/.test(String(it.ans).trim())) return false;
+        box.innerHTML = itemDrawing(part, i, 2);
+        const slots = [...box.querySelectorAll('[data-ws-slot]')].filter((e) => e.getAttribute('data-ws-slot') !== 'draw');
+        return slots.length === 1 && /^(ans|answer)$/.test(slots[0].getAttribute('data-ws-slot')) && !slots[0].textContent.trim();
+    });
+}
+const partBuilt = (id) => !!(partOf(id) || {}).built && !(S && S.plan && partPlan(id).built === false);
 function partPlan(id) { return (S && S.plan && S.plan.parts.find((p) => p.part === id)) || { items: [] }; }
 const plainQ = (t) => String(t || '').replace(/<[^>]*>/g, '').replace(/\?(?=\s*$)/, '?').trim();
 
@@ -725,9 +743,11 @@ function wordsOf(i) { const it = partPlan('wedo').items[i] || {}; return rungOf(
 function syncButtons(r) {
     const item = isItemPart(S.part);
     const show = (a, on) => { const b = r.querySelector(`.mq-lp-bar [data-act="${a}"]`); if (b) b.hidden = !on; };
-    show('hint', S.part === 'wedo');
+    show('hint', item && S.part === 'wedo');
     show('check', item);
     show('show', item && S.launch.mode === 'board');
+    const sb = r.querySelector('.mq-lp-bar [data-act="show"]');
+    if (sb && item) { const on = !!S.shown[`${S.part}:${S.pos[S.part] || 0}`]; sb.textContent = on ? 'Hide' : 'Answer'; sb.setAttribute('aria-label', on ? 'Hide the answer' : 'Show the answer'); }
     if (S.part === 'wedo') {
         const i = S.pos.wedo || 0;
         const hb = r.querySelector('.mq-lp-bar [data-act="hint"]');
@@ -739,7 +759,7 @@ function syncButtons(r) {
 
 /** Hint (H; the board's rung control): one rung more help on this item; never writes into a box (P-ON-8). */
 function hint() {
-    if (!S || S.part !== 'wedo') return;
+    if (!S || S.part !== 'wedo' || !isItemPart('wedo')) return;
     try { stopSpeaking(); } catch (e) { /* no speech */ }
     const i = S.pos.wedo || 0;
     if (rungOf(i) <= 1) return;
@@ -774,22 +794,24 @@ function judge(ans) {
     return { right: !wrongs.length, wrongs };
 }
 
-/** Critic s2 r1 F6: the wrong answer told in words (never by colour), naming each box by its place. */
+/**
+ * Critic s2 r1 F6: the wrong answer told in words (never by colour), naming each box by its place; short enough for one line
+ * of the strip (its height is reserved, so a long message costs the drawing its size).
+ */
+const HINT_TAIL = ' Try again, or ask for a hint.';
 function wrongWords(wrongs) {
-    if (!wrongs.length) return '';
-    const say = (w) => (w.why === 'empty' ? `the ${w.place} box is empty` : w.why === 'extra' ? `the ${w.place} box should be empty` : `the ${w.place} digit is not right`);
-    const parts = wrongs.slice().reverse().map(say);
-    const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
-    return `${list.charAt(0).toUpperCase()}${list.slice(1)}.`;
+    const names = (why) => wrongs.filter((w) => w.why === why).map((w) => w.place).reverse();
+    const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
+    const say = [['digit', 'digit is not right', 'digits are not right'], ['empty', 'box is empty', 'boxes are empty'], ['extra', 'box should be empty', 'boxes should be empty']]
+        .map(([why, one, many]) => { const a = names(why); return a.length ? `the ${list(a)} ${a.length > 1 ? many : one}` : ''; }).filter(Boolean);
+    const t = say.join(' and ');
+    return t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}.` : 'Look at the box with the cross.';
 }
 
-// (said only while there is a hint left to ask for: at rung 1 the Hint button is off)
-const HINT_TAIL = ', or ask for a hint';
-/** The whole wrong-answer message of an item (words only; the strip adds the drawn cross). */
+/** The whole wrong-answer message (the strip adds the drawn cross). A hint is offered only while there is one: not at rung 1. */
 function wrongMsg(wrongs, part, it, canHint = true) {
-    // (short enough for one line on the board: the strip's height is reserved from the start, fitItem)
     const miss = part === 'warmup' && it && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
-    return `Not yet. ${[wrongWords(wrongs), `${wrongs.length > 1 ? 'Fix the boxes with a cross' : 'Fix the box with the cross'}${part === 'wedo' && canHint ? HINT_TAIL : ''}.`].filter(Boolean).join(' ')}${miss}`;
+    return `Not yet. ${wrongWords(wrongs)}${part === 'wedo' && canHint && wrongs.length < 2 ? HINT_TAIL : ''}${miss}`;
 }
 
 /** SP-32: the caret's box - after a wrong Check the right-most wrong box, else the ones box (the right-most). */
@@ -806,6 +828,9 @@ function focusCaret(select) {
     try { b.focus({ preventScroll: true }); if (select) b.select(); } catch (e) { /* no focus */ }
 }
 
+/** Give the keys back to the page: Next, Back, H and A are ignored inside a box (D6). */
+function releaseBox() { const a = document.activeElement; if (a && cellInputs().includes(a)) a.blur(); }
+
 /** Check (Enter): the whole answer judged; right / wrong in chrome (SP-33); a wrong one keeps the rung (P-ON-7). */
 function checkItem() {
     if (!S || !isItemPart(S.part)) return;
@@ -813,11 +838,14 @@ function checkItem() {
     const it = partPlan(S.part).items[i] || {};
     const k = `${S.part}:${i}`;
     const v = valueOf();
-    if (!v) { feedback('Type your answer first.', ''); focusCaret(false); return; }
+    // (the board: the keys belong to the teacher's clicker, so a Check always leaves the boxes; a pupil's caret goes to a box)
+    if (S.launch.mode === 'board') releaseBox();
+    if (!v) { feedback('Type your answer first.', ''); if (S.launch.mode === 'pupil') focusCaret(false); return; }
     const jd = judge(it.ans);
     const right = jd.right;
     S.checked[k] = right ? 'right' : 'wrong';
     if (!right) S.wrongs[k] = (S.wrongs[k] || 0) + 1;
+    else markDone(S.part);
     keepVals();
     cellInputs().forEach((x) => markInput(x, true));
     const cell = rootEl().querySelector('.mq-lp-cell');
@@ -827,16 +855,29 @@ function checkItem() {
     if (!right && S.launch.mode === 'pupil') focusCaret(true);
 }
 
-/** Show answer (A, board only): the teacher's reveal - the answer written in the boxes, marked as shown. */
+/** Show answer (A, board only): the teacher's reveal - the answer written in the boxes, marked as shown; again hides it. */
 function showAnswer() {
     if (!S || !isItemPart(S.part) || S.launch.mode !== 'board') return;
     const i = S.pos[S.part] || 0;
     const it = partPlan(S.part).items[i] || {};
-    fillBoxes(cellInputs(), String(it.ans));
-    S.shown[`${S.part}:${i}`] = true;
+    const k = `${S.part}:${i}`;
+    releaseBox();
+    // (a reveal is not a verdict: an earlier Check's ring, marks and words go)
+    delete S.checked[k];
+    const cell = rootEl().querySelector('.mq-lp-cellwrap');
+    if (cell) delete cell.dataset.verdict;
+    S.shown[k] = !S.shown[k];
+    const ins = cellInputs();
+    fillBoxes(ins, S.shown[k] ? String(it.ans) : '');
+    ins.forEach((x) => { if (S.shown[k]) x.dataset.mqShown = '1'; else delete x.dataset.mqShown; clearMark(x); });
     keepVals();
-    cellInputs().forEach((x) => { x.dataset.mqShown = '1'; markInput(x, false); });
-    feedback(`The answer is ${it.ans}.`, 'shown');
+    if (S.shown[k]) { markDone(S.part); feedback(`The answer is ${it.ans}.`, 'shown'); } else feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), '');
+    syncButtons(rootEl());
+}
+
+/** An item part is finished (its pill's tick) once every item was answered right or shown. */
+function markDone(part) {
+    if (partPlan(part).items.every((x, i) => S.checked[`${part}:${i}`] === 'right' || S.shown[`${part}:${i}`])) S.done.add(part);
 }
 
 function fillBoxes(ins, val) {
@@ -844,6 +885,10 @@ function fillBoxes(ins, val) {
     const pad = ins.length - val.length;
     ins.forEach((e, j) => { e.value = j >= pad ? val.charAt(j - pad) : ''; });
 }
+
+/** The strip's words before a Check. */
+const promptOf = (part, rung) => (S.launch.mode === 'pupil' ? 'Type your answer, then press Check.'
+    : part !== 'wedo' ? 'Answer together, then Check.' : rung > 1 ? 'Work it together. Hint gives more help.' : 'Work it together, then Check.');
 
 function feedback(text, kind) {
     const fb = rootEl() && rootEl().querySelector('.mq-lp-fb');
@@ -867,7 +912,13 @@ const BADGE_BAD = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 
  * The live mark of one box (SP-31, Guided items: as typed). A digit box judges its own place (the answer right-aligned in
  * the boxes); a whole-answer box judges a finished value, and a prefix still being typed stays unmarked. `final`: the
  * Check's judgement (a prefix is then wrong). The mark is chrome: an outline and a badge outside the box (SP-30).
+ * Live marks are for We do (Guided); a Warm-up box is marked by Check only, and unmarked again as it is retyped.
  */
+function clearMark(el) {
+    el.dataset.mqLp = '';
+    const b = el.parentElement && el.parentElement.querySelector(`[data-ws-feedback][data-for="${el.id}"]`);
+    if (b) b.remove();
+}
 function markInput(el, final) {
     const want = String(el.dataset.want || '');
     const v = el.value.trim();
@@ -897,7 +948,7 @@ function adoptSlots(root, want, part, i) {
         inp.setAttribute('aria-label', label);
         inp.dataset.want = wantV; if (digit) inp.dataset.digit = '1';
         inp.addEventListener('input', () => {
-            inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, max); markInput(inp, false); keepVals();
+            inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, max); delete inp.dataset.mqShown; if (part === 'wedo') markInput(inp, false); else clearMark(inp); keepVals();
             // (column entry, ones first: a digit typed moves the caret to the next place on the left, if any)
             if (digit && inp.value && inp.isConnected) { const ins = cellInputs(); const j = ins.indexOf(inp); if (j > 0) { try { ins[j - 1].focus({ preventScroll: true }); ins[j - 1].select(); } catch (e) { /* no focus */ } } }
         });
@@ -978,10 +1029,10 @@ function renderItem(r, part) {
     const saved = S.vals[k];
     if (saved) cellInputs().forEach((x, j) => { if (saved[j] !== undefined) x.value = saved[j]; });
     if (S.shown[k]) cellInputs().forEach((x) => { x.dataset.mqShown = '1'; });
-    cellInputs().forEach((x) => markInput(x, !!S.checked[k]));
+    if (S.checked[k] || (part === 'wedo' && !S.shown[k])) cellInputs().forEach((x) => markInput(x, !!S.checked[k]));
     const fbs = S.fb && S.fb[k];
     if (fbs && fbs.kind) feedback(rung <= 1 ? fbs.text.replace(HINT_TAIL, '') : fbs.text, fbs.kind);
-    else feedback(S.launch.mode === 'pupil' ? 'Type your answer, then press Check.' : (part === 'wedo' && rung > 1 ? 'Work it together. Hint gives more help.' : part === 'wedo' ? 'Work it together, then Check.' : 'Answer together, then Check.'), '');
+    else feedback(promptOf(part, rung), '');
     const label0 = `Item ${i + 1} of ${n}`;
     setBar(esc(label0));
     syncButtons(r);
@@ -1001,6 +1052,10 @@ function fitItem(r, part, i) {
     const wrap = r.querySelector('.mq-lp-cellwrap');
     const work = r.querySelector('.mq-lp-work');
     const zoomEl = r.querySelector('.mq-lp-draw > .mq-lp-zoom');
+    // (a Steps strip taller than the stage would push the cell and the strip off the screen: it becomes the chip row)
+    delete r.dataset.chips;
+    const st = r.querySelector('.mq-lp-stage'), steps = r.querySelector('.mq-lp-steps');
+    if (steps && steps.getBoundingClientRect().bottom > st.getBoundingClientRect().bottom - 4) r.dataset.chips = '1';
     if (!cell || !work || !zoomEl) return;
     const k = kOf(r);
     // the drawing's box and digit size at zoom 1, over every rung's drawing of this item (they keep one size)
@@ -1032,7 +1087,8 @@ function fitItem(r, part, i) {
     sizer.remove();
     // (critic s2 r1 F5: a Warm-up drawing keeps 0.3 of a digit clear under its lowest ink - the bond's part boxes sat on the
     // cell's border)
-    if (part === 'warmup') hD += 0.3 * base;
+    // (and a We do sum: its marks hang under the answer boxes, inside the cell)
+    hD += (part === 'warmup' ? 0.3 : 0.36) * base;
     const cap = want * 1.25;
     const fb = r.querySelector('.mq-lp-fb');
     // (critic s2 r1 F2: the feedback strip keeps the height of the LONGEST message this item can show from the start, so a
@@ -1043,9 +1099,9 @@ function fitItem(r, part, i) {
         fb.style.minHeight = '';
         let hm = fb.getBoundingClientRect().height;
         const n = cellInputs().length;
-        const worst = Array.from({ length: Math.max(1, n) }, (x, j) => ({ place: PLACE_NAMES[j] || 'digit', why: 'extra' }));
+        const worst = Array.from({ length: Math.max(1, n) }, (x, j) => ({ place: PLACE_NAMES[j] || 'digit', why: j ? 'extra' : 'digit' }));
         const it = partPlan(part).items[i] || {};
-        for (const t of [wrongMsg(n > 1 ? worst : [], part, it), wrongMsg([], part, it)]) {
+        for (const t of [wrongMsg(n > 1 ? worst : [], part, it), wrongMsg(n > 1 ? worst.slice(0, 1) : [], part, it)]) {
             fb.dataset.kind = 'wrong';
             fb.innerHTML = `<span class="mq-lp-fbmark">${BADGE_BAD}</span><span class="mq-lp-fbtext"></span>`;
             fb.lastChild.textContent = t;

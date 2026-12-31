@@ -72,6 +72,14 @@
 //                   before a Check, after a wrong Check and after Show me; two crossed boxes are told as boxes
 //   --slot-frame    an answer input never paints over its slot's rounded frame, and a digit selected for typing over stays
 //                   black on white (SP-2)
+//   SLICE 2 critic r2 checks:
+//   --board-keys    board: after a blank, a wrong and a right Check typed in a box, the clicker's Right still moves on; Answer
+//                   clears an earlier verdict and hides again
+//   --warmup-live   Warm-up: no mark on a box before Check (SP-31: live marks are for Guided items)
+//   --short-window  1366 x 650 (a Chromebook window), both modes: digits >= 85 % of the signed size, the longest wrong-answer
+//                   words, every mark and the cell inside the stage, no mark over another box
+//   --every-lesson  every library lesson at 1366 x 650: a part is either answerable - each item has its inputs, none over a
+//                   printed digit, the Steps, cell and strip inside the stage - or says "coming soon"
 //   --exit / --sheet-to-play / packet page ids: later slices (3, 5 / 4) - reported NOT IN THIS SLICE, never passed
 //
 //   --widths 1280,1920   override the widths (default SCREEN_WIDTHS + 1920)   --shots <dir>  write PNGs (dsf 2)
@@ -102,7 +110,7 @@ let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
 // SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
 // checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
-const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render' };
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render' };
 const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
 if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
 const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
@@ -1492,6 +1500,144 @@ async function pupilFill(all = false) {
     if (!bad) ok(M, all ? 'pupil I do, Warm-up and We do fill the stage at every width (< 30 % outside)' : 'the pupil Warm-up / We do card fills the stage on a computer (< 30 % outside it), digits in their window');
 }
 
+async function boardKeys() {
+    const M = 'board-keys';
+    let bad = 0;
+    for (const part of ['warmup', 'wedo']) for (const kind of ['blank', 'wrong', 'right']) {
+        const h = await openPlayer(1366, part, '&mode=board');
+        try {
+            const { page } = h;
+            const st = await state(page);
+            const ans = String(st.itemAns);
+            await page.click('.mq-lp-cell input.mq-lp-in:last-of-type');
+            const ins = await page.$$('.mq-lp-cell input.mq-lp-in');
+            await ins[ins.length - 1].click();
+            if (kind === 'right') { if (ins.length > 1 && ans.length > 1) await fillAns(page, ans); else await page.keyboard.type(ans); }
+            if (kind === 'wrong') await page.keyboard.type(String((Number(ans.slice(-1)) + 1) % 10));
+            await page.keyboard.press('Enter');
+            await sleep(120);
+            const s1 = await state(page);
+            if ((s1.checked || 'blank') !== kind) { fail(M, `${part}: a ${kind} Check graded "${s1.checked}"`); bad++; }
+            await press(page, 'ArrowRight');
+            const s2 = await state(page);
+            if (s2.part === s1.part && s2.item === s1.item) { fail(M, `${part}: after a ${kind} Check the clicker's Next does nothing`); bad++; }
+            if (kind === 'right') {
+                await press(page, 'ArrowLeft');
+                await press(page, 'a');
+                const look = () => page.evaluate(() => ({ v: document.querySelector('.mq-lp-cellwrap').dataset.verdict || '', b: document.querySelectorAll('.mq-lp-badge').length, t: [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')].map((x) => x.value).join('') }));
+                const a = await look();
+                if (a.v || a.b || a.t !== ans) { fail(M, `${part}: the shown answer reads "${a.t}" with verdict "${a.v}" and ${a.b} mark(s)`); bad++; }
+                await press(page, 'a');
+                if ((await look()).t) { fail(M, `${part}: Answer does not hide again`); bad++; }
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, 'board: Next works after a blank, wrong and right Check; Answer clears the verdict and hides again');
+}
+
+async function warmupLive() {
+    const M = 'warmup-live';
+    let bad = 0;
+    const h = await openPlayer(1366, 'warmup', '&mode=pupil');
+    try {
+        const { page } = h;
+        const n = (await state(page)).items;
+        for (let i = 0; i < n; i++) {
+            const ans = String((await state(page)).itemAns);
+            const marks = () => page.evaluate(() => document.querySelectorAll('.mq-lp-cell [data-ws-feedback]').length);
+            for (const v of [String((Number(ans.slice(0, 1)) + 1) % 10), ans]) {
+                await fillAns(page, v);
+                if (await marks()) { fail(M, `item ${i + 1}: "${v}" is marked before Check`); bad++; }
+            }
+            await act(page, 'check');
+            if (!(await marks())) { fail(M, `item ${i + 1}: no mark after Check`); bad++; }
+            if (i < n - 1) await act(page, 'next');
+        }
+    } finally { await h.close(); }
+    if (!bad) ok(M, 'a Warm-up box is marked by Check only');
+}
+
+/** What must lie inside what, on the item now showing. */
+const insideInPage = () => {
+    const q = (e) => e.getBoundingClientRect();
+    const st = q(document.querySelector('.mq-lp-stage')), cell = document.querySelector('.mq-lp-cell'), c = q(cell);
+    const out = [];
+    for (const e of document.querySelectorAll('.mq-lp-steps, .mq-lp-cell, .mq-lp-fb')) if (q(e).bottom > st.bottom + 1 || q(e).right > st.right + 1) out.push(`${e.className.split(' ')[0]} runs past the stage`);
+    const fb = document.querySelector('.mq-lp-fb');
+    if (fb && fb.scrollHeight > fb.clientHeight + 1) out.push('the strip cuts its words');
+    const ins = [...cell.querySelectorAll('input.mq-lp-in')];
+    for (const e of [...ins, ...cell.querySelectorAll('.mq-lp-badge, svg')]) { const b = q(e); if (b.width && (b.bottom > c.bottom + 0.5 || b.right > c.right + 0.5 || b.left < c.left - 0.5)) out.push(`${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} runs past the cell`); }
+    for (const b of cell.querySelectorAll('.mq-lp-badge')) for (const x of ins) if (b.dataset.for !== x.id) { const a = q(b), d = q(x); if (Math.min(a.right, d.right) - Math.max(a.left, d.left) > 1 && Math.min(a.bottom, d.bottom) - Math.max(a.top, d.top) > 1) out.push('a mark lies on another box'); }
+    // a printed character under an input: its line box covered by more than a third
+    const w = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    let t, covered = 0;
+    while ((t = w.nextNode())) {
+        if (!t.nodeValue.trim()) continue;
+        const g = document.createRange(); g.selectNodeContents(t); const a = q(g);
+        if (ins.some((x) => { const d = q(x); return Math.min(a.right, d.right) - Math.max(a.left, d.left) > 3 && Math.min(a.bottom, d.bottom) - Math.max(a.top, d.top) > a.height * 0.35; })) covered++;
+    }
+    if (covered) out.push(`${covered} printed text(s) under an answer box`);
+    return { out, boxes: ins.length, digit: Number(document.getElementById('mqLessonPlayer').dataset.digitPx) || 0 };
+};
+
+async function shortWindow() {
+    const M = 'short-window';
+    let bad = 0;
+    for (const mode of ['board', 'pupil']) for (const part of ['warmup', 'wedo']) {
+        const h = await openPlayer(1366, part, `&mode=${mode}`);
+        try {
+            const { page } = h;
+            await page.setViewport({ width: 1366, height: 650, deviceScaleFactor: 1 });
+            await sleep(300);
+            const n = (await state(page)).items;
+            for (let i = 0; i < n; i++) {
+                const b = await boxesOf(page);
+                await setBoxes(page, Array(b.n).fill(String((Number(String((await state(page)).itemAns).slice(-1)) + 1) % 10 || 1)));
+                await act(page, 'check');
+                const m = await page.evaluate(insideInPage);
+                const tag = `${mode} 1366x650 ${part} item ${i + 1}`;
+                if (m.digit < 0.85 * 104) { fail(M, `${tag}: digits ${m.digit} px, under 85 % of the signed 104 px`); bad++; }
+                for (const o of m.out) { fail(M, `${tag}: ${o}`); bad++; }
+                if (i < n - 1) await act(page, 'next');
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, '1366 x 650, board and pupil: digits >= 88 px, words, marks and cell all inside');
+}
+
+async function everyLesson() {
+    const M = 'every-lesson';
+    const L = await import(pathToFileURL(join(ROOT, 'js/modules/lessons/library.js')).href);
+    const ids = Object.keys(L.LESSONS);
+    let bad = 0;
+    const played = { warmup: 0, wedo: 0 };
+    const run = async (list) => {
+        const h = await H.open({ viewport: { width: 1366, height: 650, deviceScaleFactor: 1 } });
+        try {
+            const { page } = h;
+            for (const id of list) for (const part of ['warmup', 'wedo']) {
+                await page.evaluate(async (l, p) => { const m = await import('/js/modules/lesson-player/player.js'); await m.openLessonPlayer({ raw: l, lesson: l, part: p, partGiven: true, mode: 'board' }); window.__lp = m.lessonPlayerState; }, id, part);
+                const n = await page.evaluate(() => window.__lp().items || 0);
+                if (!n) {
+                    if (!(await page.evaluate(() => !!document.querySelector('.mq-lp-soon')))) { fail(M, `${id} ${part}: no items and no "coming soon"`); bad++; }
+                    continue;
+                }
+                played[part]++;
+                for (let i = 0; i < n; i++) {
+                    const m = await page.evaluate(insideInPage);
+                    const ans = await page.evaluate(() => String(window.__lp().itemAns));
+                    if (!m.boxes) m.out.push('no answer box');
+                    if (!/^\d+$/.test(ans)) m.out.push(`the answer "${ans}" cannot be typed`);
+                    for (const o of m.out) { fail(M, `${id} ${part} item ${i + 1}: ${o}`); bad++; }
+                    if (i < n - 1) await page.evaluate(() => document.querySelector('.mq-lp-next').click());
+                }
+            }
+        } finally { await h.close(); }
+    };
+    await Promise.all([0, 1].map((k) => run(ids.filter((x, i) => i % 2 === k))));
+    if (!bad) ok(M, `${ids.length} library lessons: Warm-up plays in ${played.warmup}, We do in ${played.wedo}, every other one says "coming soon"`);
+}
+
 /** The strip's words agree with the Hint button, and with the number of crossed boxes. */
 async function hintWords() {
     const M = 'hint-words';
@@ -1580,6 +1726,10 @@ async function slotFrame() {
         if (r1On('pupil-fill-all')) await pupilFill(true);
         if (r1On('hint-words')) await hintWords();
         if (r1On('slot-frame')) await slotFrame();
+        if (r1On('board-keys')) await boardKeys();
+        if (r1On('warmup-live')) await warmupLive();
+        if (r1On('short-window')) await shortWindow();
+        if (r1On('every-lesson')) await everyLesson();
     } catch (e) { fail('run', e.stack || String(e)); }
     for (const n of notes) console.log(`  note ${n}`);
     console.log(fails.length ? `${TOOL}: FAIL (${fails.length})` : `${TOOL}: OK`);
