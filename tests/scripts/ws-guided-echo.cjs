@@ -57,6 +57,18 @@
 //                      "24976" and "24,976". Digit tracks, model part boxes and answer boxes are not running text.
 //   SIZE-TITLE         (critic r1 F15) a preset skill whose own label names a size pair ("2-Digit by 2-Digit") prints that pair in the
 //                      title of every page titled "I Can ...".
+//   (lf-ops sizes critic r3, the column round, 2026-12-31:)
+//   KEY-CARRIES        (F1, AK-2) a key fills the carry boxes of every column multiplication by one digit that regroups: the filled boxes
+//                      on the key are at least the carries its items write (a page whose cells draw no carry strip is not judged).
+//   MODEL-DIGITS       (F6 / F7) a long multiplication's worked example (lesson chart, Model of the Opener and Guided page) multiplies by
+//                      a tens digit and a ones digit of 2-9 and regroups in its tens row (982 x 16, 47 x 90 were the examples).
+//   TRY-TRACED         (F8, PT-OPN-6) on lesson, opener and guided the first tries of a long multiplication, or of a 4-digit by 1-digit
+//                      column, hold a grey start: one cell at least draws trace ink and still leaves answer places empty.
+//   STEP-INK           (F6, P-LC-9) the chart's "write the 0" state draws only the placeholder 0 grey; the row before it is black.
+//   VOCAB-RING         (F9) a multiplication lesson's vocabulary match has one right answer a picture: a picture that is a whole number
+//                      sentence rings the one part it names ("135 x 4 = 540" was a product and a number ending in 0 at once).
+//   TITLE-WHOLE        (F2, H17) no Review title stops at "N-digit" ("Review: multiplying 3-digit").
+//   GUIDED-ONE-SHEET   (F5) a long-multiplication Guided of six grids or fewer stands on one sheet (L: 5 tries on two pages, 36 / 50 % empty).
 //   EA-WRONG-KIND also (critic r2 N4) an area model of 4 or more parts: the wrong works a skill's Error analysis, True or False? and
 //                      Reason It pages show at ONE seed and size are two kinds or more (left a part out | dropped a part's zeros).
 //   SAY-AGREE          every Say frame a page prints - the opener's UNFILLED one among them - agrees in number with the page's
@@ -96,7 +108,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const { seedFrom = 1, seedTo = N, vBand = null, finalize = false, screen = 0 } = part || {};
             const variantsOnly = vBand !== null;
             const on = (id) => !only || only.includes(id);
-            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE'].some(on);
+            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE', 'KEY-CARRIES', 'MODEL-DIGITS', 'TRY-TRACED', 'STEP-INK', 'VOCAB-RING', 'TITLE-WHOLE', 'GUIDED-ONE-SHEET'].some(on);
             // (the templates whose Model states draw their marks; absent on a tree without the export - every template then)
             let TRACE = null;
             try { const SMm = await import(new URL('js/modules/sheet/roles/scripted-model.js', location.href).href); TRACE = SMm.TRACE_TEMPLATES || null; } catch (e) { TRACE = null; }
@@ -348,6 +360,43 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 if (bad.length) out.push(`COLUMN-NO-GROUP ${key} ${role} ${size} seed ${s} ${which}: a column template's digit row draws a grouping mark (${bad.length}x "${bad[0]}") - it takes a digit column and moves the digits left of their places`);
                             }
                         }
+                        // the column round (lf-ops sizes critic r3 F1 F2 F6 F7 F8 F9; see the header)
+                        if (categoryId === 'multiplication') {
+                            const at = `${key} ${role} ${size} seed ${s}`;
+                            const pd = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
+                            pd.querySelectorAll('.mq-untraced').forEach((e) => { e.textContent = ''; });   // (a partial trace keeps the digits it hides)
+                            const carries1 = (a, d) => { let c = 0, n = 0; for (let x = a; x >= 10; x = Math.floor(x / 10)) { c = Math.floor(((x % 10) * d + c) / 10); if (c) n++; } return n; };
+                            const stackOps = (it) => { const cl = it && it.q && it.q.cell; const o = cl && cl.template === 'stack' && cl.payload && cl.payload.op === '*' ? (cl.payload.operands || []).map(Number) : []; return o.length === 2 && o[1] < 10 ? o : null; };
+                            if (on('KEY-CARRIES') && ['guided', 'opener', 'review', 'independent', 'test'].includes(role)) {
+                                const want = pp.flatMap((pg) => pg.items).map(stackOps).filter(Boolean).reduce((t, o) => t + carries1(o[0], o[1]), 0);
+                                let kh = ''; if (want) try { kh = (await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }] }], size, paper: 'A4', seed: s, key: true })).keyHtml || ''; } catch (e) { kh = ''; }
+                                const boxes = [...new DOMParser().parseFromString(`<div>${kh}</div>`, 'text/html').querySelectorAll('[data-ws-cell="stack"] .rg[data-ws-seg]')];
+                                const got = boxes.filter((b) => /\d/.test(b.textContent)).length;
+                                if (boxes.length && got < want) out.push(`KEY-CARRIES ${at}: the key fills ${got} carry box(es); its items regroup ${want} time(s) (AK-2)`);
+                            }
+                            const lm = [...pd.querySelectorAll('.ws-ops-longmult [role="group"]')].map((g) => ({ g, ab: ((/^(\d+) times (\d+)$/.exec(g.getAttribute('aria-label') || '')) || []).slice(1).map(Number), chart: !!g.closest('.mq-cstate') }));
+                            const ansOf = (g) => [...g.querySelectorAll('[data-ws-slot^="t-"]')].map((e) => e.textContent.trim()).join('');
+                            if (on('MODEL-DIGITS') && ['lesson', 'opener', 'guided', 'scripted-model'].includes(role)) for (const m of lm.filter((x) => x.ab.length === 2 && x.ab[1] >= 10 && (x.chart || ansOf(x.g)))) {
+                                const [a, b] = m.ab;
+                                if (b % 10 < 2 || Math.floor(b / 10) < 2 || !carries1(a, Math.floor(b / 10))) { out.push(`MODEL-DIGITS ${at}: the worked example is ${a} × ${b} - its multiplier's digits are not both 2-9, or its tens row never regroups`); break; }
+                            }
+                            if (on('TRY-TRACED') && ['lesson', 'opener', 'guided'].includes(role)) {
+                                const tries = [...pd.querySelectorAll('[data-ws-cell="long-multiplication"], [data-ws-cell="stack"]')].filter((c) => !c.closest('.mq-cstate'))
+                                    .map((c) => ({ c, ink: c.querySelectorAll('[data-ws-ink="trace"]').length, ans: c.matches('[data-ws-cell="long-multiplication"]') ? [...c.querySelectorAll('[data-ws-slot^="t-"]')] : [...c.querySelectorAll('.ab')] }));
+                                const four = pp.flatMap((pg) => pg.items).map(stackOps).some((o) => o && o[0] >= 1000);
+                                if (tries.length && (lm.length || four) && !tries.some((t) => t.ink && t.ans.some((e) => !e.textContent.trim()) && t.ans.filter((e) => e.textContent.trim()).length < 2)) out.push(`TRY-TRACED ${at}: no try starts with its first digit or first row in grey (PT-OPN-6)`);
+                            }
+                            if (on('GUIDED-ONE-SHEET') && role === 'guided' && lm.length && r.pageCount > 1 && lm.length <= 6) out.push(`GUIDED-ONE-SHEET ${at}: ${lm.length} grids (the Model and ${lm.length - 1} tries) stand on ${r.pageCount} part-empty pages; six fit on one`);
+                            if (on('STEP-INK') && role === 'lesson') pd.querySelectorAll('.mq-cstate').forEach((st) => {
+                                const h = st.querySelector('.mq-chead b'); const g = st.querySelector('.ws-ops-longmult');
+                                if (!g || !h || !/write (?:the )?0/i.test(h.textContent)) return;
+                                const grey = [...g.querySelectorAll('[data-ws-ink="trace"]')].map((e) => e.textContent.trim()).filter(Boolean).join(' ');
+                                if (grey !== '0') out.push(`STEP-INK ${at}: the "${h.textContent.trim()}" state draws "${grey}" grey; only its new 0 is`);
+                            });
+                            if (on('VOCAB-RING') && role === 'lesson') { const bad = [...pd.querySelectorAll('.mq-lvpic-text')].filter((e) => /\d\s*=\s*\d/.test(e.textContent) && !e.querySelector('[data-ws-vring]'));
+                                if (bad.length) out.push(`VOCAB-RING ${at}: ${bad.length} vocabulary picture(s) show a whole number sentence and ring no part ("${bad[0].textContent.trim().slice(0, 40)}")`); }
+                            if (on('TITLE-WHOLE') && role === 'review') pd.querySelectorAll('.ws-title').forEach((e) => { if (/-digit$/i.test(e.textContent.trim())) out.push(`TITLE-WHOLE ${at}: the title stops at "${e.textContent.trim()}"`); });
+                        }
                         // MODEL-FINAL-COMPLETE (lf-ops sizes N-round, critic r2 N1): the LAST state of a Scripted Model and of the lesson's
                         // anchor chart leaves no work place empty that the answer key fills. Judged for every template with its own
                         // `stepState`: the final drawing's numbers must hold every number the same item draws answered (the key's
@@ -514,7 +563,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     } catch (e) { console.log(`${TOOL}: FAIL - error ${String(e && e.message || e).slice(0, 200)}`); await app.close(); process.exit(2); }
     await app.close();
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE|KEY-CARRIES|MODEL-DIGITS|TRY-TRACED|STEP-INK|VOCAB-RING|TITLE-WHOLE|GUIDED-ONE-SHEET) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     console.log(`${TOOL}: ${bad.length ? `FAIL - ${bad.length} finding(s)` : 'OK'} (${res.pages} pages, ${keys.join(', ')}, sizes ${sizes.join('/')}, ${N} seeds${notComposed ? `; ${notComposed} not composed` : ''})`);
     process.exit(bad.length ? 1 : 0);
