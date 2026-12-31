@@ -639,7 +639,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             // BAND-SOLVE (critic short r1): the chart page works every Step the pupil pages print
                             if (on('BAND-SOLVE')) { const p1 = ((d.querySelector('.ws-page') || {}).textContent || ''); const miss = ['Look left', 'Look up', 'Look down'].filter((w) => !p1.includes(w)); if (miss.length) out.push(`BAND-SOLVE ${key} band ${b} lesson ${size} seed ${s} chart page: "${miss.join('", "')}" is a Step no panel works`); }
                             // BAND-REASK (critic short r1 F3): "10 + 3 = __" and "10 + __ = 13" are one question; none comes twice, nor a Warm-up's again
-                            const asked = new Map();
+                            const asked = new Map(), taught = [];
                             // PARTNER-RANGE / BAND-REASK / BAND-SOLVE (critic mixed r2 F1, F2): each page of the packet by itself
                             const at = `${key} band ${b} lesson ${size} seed ${s}`;
                             for (const x of (rb.partPlans || [])) if (['teach', 'practice', 'mixed'].includes(x.part)) for (const pl of x.plans || []) for (const pg0 of (pl && pl.pages) || []) {
@@ -647,6 +647,9 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 const ws = pupilWins(its), gaps = ws.flatMap((w) => w.gaps), diff = new Set(gaps), gapSet = diff;
                                 const others = its.filter((it) => !winOf(it.q));
                                 if (on('PARTNER-RANGE')) others.forEach((it) => { const n = (`${it.q.text || ''}`.match(/\d+/g) || []).map(Number).concat(Number(it.q.ans) || 0, /tens/.test(it.q.text || '') ? Number(it.q.ans) * 10 : 0); if (Math.max(...n) > b) out.push(`PARTNER-RANGE ${at} ${x.part}: "${it.q.text}" (${it.q.ans}) goes past the chart to ${b}`); });
+                                // (critic short r2 N1 / R1: the Mixed page reprinted a teaching window - over half of its answers again)
+                                if (x.part === 'teach') taught.push(...ws.map((w) => w.gaps));
+                                if (on('BAND-REASK') && x.part === 'mixed') ws.forEach((w) => { const g = taught.find((v) => v.filter((n) => w.gaps.includes(n)).length > v.length / 2); if (g) out.push(`BAND-REASK ${at} mixed: a window asks ${w.gaps.join(', ')}, the teaching page's ${g.join(', ')}`); });
                                 if (on('BAND-REASK')) others.forEach((it) => { const t = String(it.q.text || ''); const kd = /tens/.test(t) ? `${it.q.ans} tens` : /^10 \+/.test(t) ? `10 and ${Math.max(Number(it.q.ans), ...(t.match(/\d+/g) || []).map(Number)) - 10}` : ''; if (!kd) return; if (asked.has(kd)) out.push(`BAND-REASK ${at} ${x.part}: "${t}" was asked on the ${asked.get(kd)} page (${kd})`); asked.set(kd, x.part); });
                                 if (on('BAND-SOLVE')) others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) - Number(it.q.ans) === 1) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" - no Step takes away 1`); });
                                 if (on('BAND-REASK')) {

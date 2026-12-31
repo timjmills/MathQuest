@@ -25,7 +25,7 @@
 import { generateQuestionFor as _generateQuestionFor, configuredItem } from './generate-question.js';
 import { resetPageDeals, setDealPin } from './page-deal.js';
 import { rng as seededRng } from './sheet/rng.js';
-import { chartOfQ, cwKey, cwExt, chartGivesAway, setChartSheet, setChartEdge, setChartPageGrid, setChartLesson, setChartPart, setChartAsked, setChartPiece, chartSentences, setChartSentence } from './chart-giveaway.js';
+import { chartOfQ, cwKey, cwExt, chartGivesAway, setChartSheet, setChartEdge, setChartPageGrid, setChartLesson, setChartPart, setChartAsked, setChartPiece, setChartPrior, chartSentences, setChartSentence } from './chart-giveaway.js';
 import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
@@ -5770,8 +5770,9 @@ async function buildLesson(n, metaOf) {
         _cwMixAsked = _cwMixPrior ? new Set(_cwMixPrior.flatMap((w) => w.gaps)) : null;
         _cwSheet.clear();
         _cwEdge = false; setChartEdge(false); setChartPart('mixed');
+        if (cwPieces) { const pw = []; for (const pl of teach.keyPlans || [teach.plan]) walkItems(pl, (it) => { const w = it.q && !it.anchor && !it.model && chartOfQ(it.q); if (w) pw.push(w.gaps); }); setChartPrior(pw); }
         let res;
-        try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwLessonFew = few0; _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
+        try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwLessonFew = few0; _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); setChartPrior(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
         parts.push({ part: 'mixed', role: 'mixed-practice', res });
         // (lf-partopts §8a: `partOpts.mixed.n` is the total - a whole number of Mixed pages, each its own sheet that fills its page,
         // each dealt avoiding the pages before it)
@@ -6936,7 +6937,7 @@ export function buildSheet(req = {}) {
     _cwModelGaps = '';
     _cwOwnOnly = false;
     _cwLessonFew = 0;
-    _cwEdge = false; setChartEdge(false); setChartPageGrid(null); setChartPart(null); setChartLesson(!!(req && req.role === 'lesson'));
+    _cwEdge = false; setChartEdge(false); setChartPageGrid(null); setChartPart(null); setChartPrior(null); setChartLesson(!!(req && req.role === 'lesson'));
     _cwSheet.clear();
     // The DETAILED lesson maker (V22, 2026-10-16): a whole teacher + pupil pack of its own (outside the
     // queue: it builds its pages through buildSheet itself).

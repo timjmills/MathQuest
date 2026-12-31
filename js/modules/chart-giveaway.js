@@ -111,6 +111,11 @@ export const chartPageGrid = () => PAGE_GRID;
 let PIECE = null;
 export const setChartPiece = (v) => { PIECE = Number.isInteger(v) ? v : null; };
 export const chartPiece = () => PIECE;
+/* The answers of the short-chart windows the packet's teaching page asks ([[n, ...], ...]): its Mixed page never asks a window's
+ * again, nor over half of them (critic short r2 N1 / R1). Null elsewhere. */
+let PRIOR = null;
+export const setChartPrior = (v) => { PRIOR = v || null; };
+export const chartPrior = () => PRIOR;
 /* The 1 / 10 more or less sentence a short chart's practice page asks next ({n, step, dir}), or null (gen-pv.js genMoreLess). */
 let SENTENCE = null;
 export const setChartSentence = (v) => { SENTENCE = v || null; };

@@ -39,7 +39,7 @@ import { k2Twin, K2_SHAPES } from './sheet/index.js';
 import { optionsFor } from './skill-options.js';
 import { fadeRung } from './sheet/index.js';
 import { onNewPage } from './page-deal.js';
-import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartPiece, sentencePlan, chartPageGridMax, chartAsked, chartLesson, chartPart } from './chart-giveaway.js';
+import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartPiece, chartPrior, sentencePlan, chartPageGridMax, chartAsked, chartLesson, chartPart } from './chart-giveaway.js';
 
 /* ================================================= P11 · the teacher's options (skill-options.js) */
 // The K-2 options P11_K2_OPTIONS declares (count to, objects, arrangement, support level, compare
@@ -425,7 +425,7 @@ function shortModel(R, rowHi, rng) {
     return { rows: Array.from({ length: R }, (_, k) => r0 + k), cols: [0, 1, 2, 3, 4].map((k) => c0 + k), idx: s.flatMap((m, r) => [0, 1, 2, 3, 4].filter((c) => m & (1 << c)).map((c) => r * 5 + c)) };
 }
 /** One window of a short chart: {rows, cols, idx}, or null. `then`: the places dealt after it, each of which it must leave a full window. */
-function shortWindow({ slots, R, want, spec, kept, rng, then }) {
+function shortWindow({ slots, R, want, spec, kept, rng, then, prior = [] }) {
     const winOf = ([r0, c0], s) => {
         const rows = Array.from({ length: R }, (_, k) => r0 + k), cols = [0, 1, 2, 3, 4].map((k) => c0 + k);
         const idx = s.flatMap((m, r) => [0, 1, 2, 3, 4].filter((c) => m & (1 << c)).map((c) => r * 5 + c));
@@ -434,7 +434,11 @@ function shortWindow({ slots, R, want, spec, kept, rng, then }) {
     for (let w = want; w >= Math.min(2, want); w--) for (const at of slots) {
         const wins = shortSets(at, R, w, spec, kept).map((s) => winOf(at, s));
         const good = then ? wins.filter((x) => then.every((t) => shortSets(t, R, w, spec, [...kept, x]).length)) : wins;
-        if (good.length) return good[rng(0, good.length - 1)];
+        // (against the teaching page's windows: at most half of one's answers, else as few as can be)
+        const again = (x) => Math.max(0, ...prior.map((g) => g.filter((n) => x.gaps.includes(n)).length));
+        const least = good.length ? Math.max(Math.floor(w / 2), Math.min(...good.map(again))) : 0;
+        const fresh = good.filter((x) => again(x) <= least);
+        if (fresh.length) return fresh[rng(0, fresh.length - 1)];
     }
     return null;
 }
@@ -1279,7 +1283,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // (a short chart's five-column pieces: few enough to try every one, so nothing is searched at random - shortWindow)
         if (_short && !_shortGrid) {
             const slots = _lp ? shuffle(shortSlots()) : [[rng(0, rowHi - R + 1), rng(0, 5)]];
-            const win = _lp === 'model' ? shortModel(R, rowHi, rng) : shortWindow({ slots, R, want, spec: _short, kept: _ownWindows(5), rng,
+            const win = _lp === 'model' ? shortModel(R, rowHi, rng) : shortWindow({ slots, R, want, spec: _short, kept: _ownWindows(5), rng, prior: (_lp === 'mixed' && chartPrior()) || [],
                 then: _lp === 'teach' && _short.rows.length === 1 && !_ownWindows(5).length ? [[0, 0], [0, 5]] : null });
             if (!win) throw new Error('hundreds chart lesson: the short chart holds no more windows');
             rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1;
