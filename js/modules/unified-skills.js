@@ -27,6 +27,10 @@ export const UnifiedSkills = {
     // The single array of selected skills
     skills: [],
 
+    // The lessons this set holds beside its skills ([{ kind: 'lesson', key, name }], teacher-ui.js currentLessons()).
+    // They belong to the set: clearing it for another one drops them.
+    lessons: [],
+
     // UI state
     expanded: false,
 
@@ -99,6 +103,7 @@ export const UnifiedSkills = {
     // Clear all skills
     clear() {
         this.skills = [];
+        this.lessons = [];
         this.expanded = false;
         clearSetOptions({ silent: true });
         state.queueUses = null;   // a code's repeated uses belong to the set it loaded

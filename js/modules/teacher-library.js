@@ -40,7 +40,7 @@ import {
     gbadge, gradeName, shortName, trayItems, TRAY_SET_ID, openTrayPopup,
 } from './teacher-tray.js';
 import { mountCropped, refitCropped, croppedReady, openChipSheet } from './teacher-chip.js';
-import { savedSets, writeSets } from './teacher-ui.js';
+import { savedSets, writeSets, setLessonEntries, setWhatText } from './teacher-ui.js';
 import { REDESIGN_PASSED } from './redesign-passed.js';
 import { mountQuickPrints } from './simple-print.js';   // owner 2026-11-03 item 5: Quick prints on the Skills page
 import { offeredSize } from './sheet/tokens.js';   // owner 2026-11-13: a set saved at S is labelled M
@@ -1186,7 +1186,7 @@ function setsHTML() {
             if (st.id === TRAY_SET_ID) return `<button type="button" class="ts-set" data-act="openset" data-arg="${i}"><span class="ts-set-name">Your tray (saved as you go)</span>${chips(live)}<span class="ts-note">${plural2(live.length, 'skill')} · open the tray</span></button>`;
             const nm = esc(st.name || 'Untitled set');
             const pr = st.print && st.print.opts ? setPrintWords(st.print.opts) : '';
-            return `<div class="ts-set ts-set-saved" data-set-id="${esc(st.id)}"><span class="ts-set-name">${nm}</span>${chips(live)}<span class="ts-note">${plural2(live.length, 'skill')}${pr ? ` · ${esc(pr)}` : ''}</span>
+            return `<div class="ts-set ts-set-saved" data-set-id="${esc(st.id)}"><span class="ts-set-name">${nm}</span>${chips(live)}<span class="ts-note"${setLessonEntries(st).length ? ' data-set-lessons="' + setLessonEntries(st).length + '"' : ''}>${esc(setWhatText(st, live.length))}${pr ? ` · ${esc(pr)}` : ''}</span>
   <span class="ts-set-acts">
     <button type="button" class="tv-btn tv-btn-sm" data-act="setquiz" data-arg="${i}" aria-label="Quiz: ${nm}">${icon('sheet', 16)}<span>Quiz</span></button>
     <button type="button" class="tv-btn tv-btn-sm" data-act="setsend" data-arg="${i}" aria-label="Send: ${nm}">${icon('link', 16)}<span>Send</span></button>
@@ -1225,9 +1225,21 @@ function setPrintWords(o) {
     return w.join(' · ');
 }
 /** The saved set goes in the tray (with Undo), its print settings come back, then the sheet opens. */
-function openSetIn(st, kind) {
+async function openSetIn(st0, kind) {
+    let st = st0;
+    // a set that holds a lesson (lf-wrmsend): Quiz and Send carry the lesson's own practice beside the set's skills, and a
+    // lesson with no skills beside it brings its practice for Print and Edit too (Print offers the lesson itself as well)
+    if (setLessonEntries(st0).length) {
+        try { st = await (await import('./teacher-wrm.js')).withLessonPractice(st0, kind); } catch (e) { console.warn('[teacher-library] set lesson', e); }
+        if (!(st.skills || []).some((x) => findSkill(x.categoryId, x.skillId))) {
+            if (kind === 'print') { (await import('./teacher-wrm.js')).printLessonByKey(setLessonEntries(st0)[0].key); return; }
+            toast('No skills teach this lesson yet: print the lesson, or add skills to the set');
+            return;
+        }
+    }
     trayLoadSet(st);
-    st.lastUsed = Date.now();
+    st0.lastUsed = Date.now();
+    if (kind === 'load') return;
     if (kind === 'tray') { openTrayPopup(); return; }
     if (typeof window.tvOpenSheet === 'function') window.tvOpenSheet(kind);
 }
@@ -1357,7 +1369,7 @@ function gAction(act, arg, b) {
             const st = setsShown[Number(arg)];
             if (!st) return;
             if (st.id === TRAY_SET_ID) { openTrayPopup(); return; }
-            trayLoadSet(st);
+            openSetIn(st, 'load');
             return;
         }
         case 'setquiz': case 'setsend': case 'setprint': case 'setedit': case 'setrename': case 'setcopy': case 'setdelete': case 'setmenu': {
