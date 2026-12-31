@@ -154,6 +154,27 @@ export function vocabPicture(pic, c) {
             }
             return `<svg viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}" width="${mm(W)}" height="${mm(H)}" data-per-row="${Math.max(C, pic.mark === 'turn' ? R : 0)}" aria-hidden="true">${b}</svg>`;
         }
+        // (lf-ops sizes r3 area, critic F1, VOCAB-ONE) a small area model: {cols: [relative widths], rows, mark: 'part' | 'row' | ''} -
+        // the whole split rectangle, or the same one with one box / one row in the single grey: the shaded place is the word.
+        case 'amodel': {
+            const W = { S: 34, M: 36, L: 40 }[c.size] || 40, R = Math.max(1, Number(pic.rows) || 1), rh = R > 1 ? 6.5 : 9;
+            const ws = (Array.isArray(pic.cols) && pic.cols.length ? pic.cols : [1, 1]).map(Number), sum = ws.reduce((t, v) => t + v, 0);
+            const sw = (0.75 * PT_MM).toFixed(3);
+            let b = '';
+            for (let r = 0; r < R; r++) {
+                let x = 0.5;
+                ws.forEach((w, i) => {
+                    const cw = ((W - 1) * w) / sum;
+                    const on = r === 0 && (pic.mark === 'row' || (pic.mark === 'part' && i === 0));
+                    b += `<rect x="${x.toFixed(2)}" y="${(0.5 + r * rh).toFixed(2)}" width="${cw.toFixed(2)}" height="${rh}" fill="${on ? '#949494' : 'none'}" stroke="#000" stroke-width="${sw}"/>`;
+                    x += cw;
+                });
+            }
+            const H = R * rh + 1;
+            return `<svg viewBox="0 0 ${W} ${H}" width="${mm(W)}" height="${mm(H)}" data-mq-amodel="${esc(pic.mark || 'whole')}" aria-hidden="true">${b}</svg>`;
+        }
+        // (the same) a fact with only its answer marked: {text: '4 × 3 =', ans: '12'} - the boxed number is the word 'product'
+        case 'answer': return `<span class="mq-lvpic-text" style="white-space:nowrap;font-size:${Math.round(m.digitPt * 0.8)}pt">${esc(pic.text)} <span style="display:inline-block;border:1.5pt solid #000;border-radius:1mm;padding:0 .3em;line-height:1.25">${esc(pic.ans)}</span></span>`;
         default: return `<span class="mq-lvpic-text">${esc((pic && pic.text) || '')}</span>`;
     }
 }
@@ -182,6 +203,8 @@ export function lessonPictureAlsoShows(pic, word) {
         case 'trade': return out(['exchange', 'change']);
         case 'bar': return out(pic.mark === 'whole' ? ['total', 'all'] : pic.mark === 'parts' ? ['parts', 'piece'] : ['bar model', 'story']);
         case 'fact': return out(['answer', 'times table', 'multiply']);
+        case 'amodel': return out(pic.mark === 'part' ? ['box'] : pic.mark === 'row' ? ['line'] : ['rectangle', 'grid']);
+        case 'answer': return out(['answer', 'multiply']);
         case 'line': return out(['number line', 'between', 'middle']);
         // (the marks pick the word: the drawn-round row, the turn arrow; the bar's marked whole or parts - the same bar, three marks)
         case 'array': return out(pic.mark === 'row' ? ['line', 'dots'] : pic.mark === 'turn' ? ['commutative', 'turn round'] : ['rows', 'equal groups', 'dots']);

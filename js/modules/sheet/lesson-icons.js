@@ -29,6 +29,10 @@ const DRAW = {
         + '<rect x="6.8" y="6" width="1.3" height="1.3"/><rect x="8.4" y="6" width="1.3" height="1.3"/>',
     // a minus sign in a ring: subtract / take away
     subtract: '<circle cx="5" cy="5" r="4.2"/><path d="M2.6 5 H7.4"/>',
+    // a times sign and a plus sign in the same ring: multiply, add (lf-ops sizes r3 area, critic F2c: the area model's steps wore
+    // the regroup and the counting-hops icons, and nothing is regrouped or hopped)
+    multiply: '<circle cx="5" cy="5" r="4.2"/><path d="M3.3 3.3 L6.7 6.7 M6.7 3.3 L3.3 6.7"/>',
+    add: '<circle cx="5" cy="5" r="4.2"/><path d="M2.6 5 H7.4 M5 2.6 V7.4"/>',
     // lessons r1: one icon per STEP - the ring's minus beside a ones cube: subtract the ones
     subOnes: '<circle cx="3.4" cy="5" r="2.9"/><path d="M1.9 5 H4.9"/><rect x="7" y="3.6" width="2.6" height="2.6"/>',
     // ... and beside a ten rod: subtract the tens
