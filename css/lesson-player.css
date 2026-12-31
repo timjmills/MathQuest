@@ -334,11 +334,11 @@ body.mq-lp-open { overflow: hidden; }
     min-width: 64px; min-height: 64px; margin: 0; padding: 0; border: 2px solid var(--lp-chrome); border-radius: 12px;
     background: #fff; color: var(--lp-chrome); font: 700 calc(40px * var(--lp-k)) "Andika", sans-serif; line-height: 1;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
-    touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .mq-lp-key-del { grid-column: span 2; font-size: max(18px, calc(22px * var(--lp-k))); }
 .mq-lp-key-del svg { width: 1.5em; height: 1.1em; flex: none; }
-.mq-lp-key:active { background: #ffd166; }
+.mq-lp-key:active, .mq-lp-key.is-down { background: #ffd166; }
 .mq-lp-key:disabled { opacity: 0.45; cursor: default; }
 .mq-lp-stage-item.has-pad { grid-template-columns: minmax(0, 1fr) auto; }
 .mq-lp-stage-wedo.has-pad { grid-template-columns: calc(260px * var(--lp-k)) minmax(0, 1fr) auto; }
@@ -367,3 +367,6 @@ body.mq-lp-open { overflow: hidden; }
 @media (orientation: landscape) and (max-width: 1199px) {
     .mq-lp-stage-wedo.has-pad .mq-lp-cellwrap, .mq-lp-stage-wedo.has-pad .mq-lp-pad { grid-row: 2 !important; }
 }
+/* pupil: Check beside Next, nearest the keys - type, Check, Next read left to right */
+.mq-lp[data-mode="pupil"] .mq-lp-btn.mq-lp-check { order: 2; margin-left: auto; }
+.mq-lp[data-mode="pupil"][data-part="warmup"] .mq-lp-btn.mq-lp-next, .mq-lp[data-mode="pupil"][data-part="wedo"] .mq-lp-btn.mq-lp-next { order: 3; margin-left: 0; }

@@ -861,13 +861,18 @@ function wrongMsg(wrongs, part, it, canHint = true, missed2 = false) {
     return `Not yet. ${wrongWords(wrongs)}${wrongs.length > 1 ? (missed2 && it && it.show ? ' Or press Show me.' : wrongs.every((w) => w.why === 'digit') ? RETRY_TAIL : '') : wrongs.length && wrongs[0].why !== 'digit' ? '' : missed2 && it && it.show ? SHOW_TAIL : part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`.replace('.  ', '. ');
 }
 
-/** SP-32: the caret's box - after a wrong Check the right-most wrong box, else the ones box (the right-most). */
+/**
+ * SP-32: the caret's box - after a wrong Check the right-most wrong box, else the next box to fill (SP-20: the right-most
+ * empty one, the ones box at first), so a turned tablet or Next and Back never puts the next digit over one typed before.
+ */
 function caretBox() {
     const ins = cellInputs();
     if (!ins.length) return null;
     const byRight = ins.slice().sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right);
     const wrong = byRight.filter((x) => x.dataset.mqLp === 'bad');
-    return wrong.length ? wrong[wrong.length - 1] : byRight[byRight.length - 1];
+    if (wrong.length) return wrong[wrong.length - 1];
+    const empty = byRight.filter((x) => !x.value);
+    return empty.length ? empty[empty.length - 1] : byRight[0];
 }
 function focusCaret(select) {
     const b = caretBox();
@@ -1003,18 +1008,32 @@ function padHtml() {
     return `<div class="mq-lp-pad" role="group" aria-label="Number keys" aria-live="off">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(key).join('')}<button type="button" class="mq-lp-key mq-lp-key-del" data-key="del" tabindex="-1" aria-label="Delete">${DEL_ICON}<span>Delete</span></button></div>`;
 }
 function bindPad(pad) {
-    // (a press never takes the caret out of its box)
+    // (critic keypad r1 F1: a key writes as the finger lands, each finger for itself - the browser makes a click only of one
+    // clean tap, so two thumbs, a resting hand or a finger that slides lost the digit; a click with no finger behind it is
+    // assistive technology's. A press never takes the caret out of its box)
+    const pressed = new Set();
+    const keyAt = (e) => { const b = e.target.closest('[data-key]'); return b && !b.disabled ? b : null; };
+    pad.addEventListener('pointerdown', (e) => {
+        const b = keyAt(e);
+        if (!b || e.button > 0) return;
+        pressed.add(b);
+        b.classList.add('is-down');
+        setTimeout(() => b.classList.remove('is-down'), 160);
+        padKey(b.dataset.key);
+    });
     pad.addEventListener('mousedown', (e) => e.preventDefault());
-    pad.addEventListener('click', (e) => { const b = e.target.closest('[data-key]'); if (b && !b.disabled) padKey(b.dataset.key); });
+    pad.addEventListener('click', (e) => { const b = keyAt(e); if (b && !pressed.delete(b)) padKey(b.dataset.key); });
 }
 function padKey(key) {
     const ins = cellInputs();
-    if (!ins.includes(document.activeElement)) focusCaret(true);
+    if (!ins.includes(document.activeElement)) focusCaret(!!ins.length && caretBox().dataset.mqLp === 'bad');
     let inp = document.activeElement;
     if (!ins.includes(inp)) return;
     if (key === 'del') {
         // (one press, one digit: from an empty digit box it takes the one typed before it, a place to the right)
         for (let j = ins.indexOf(inp); !inp.value && ins[j + 1];) inp = ins[j += 1];
+        // (nothing left there: the nearest digit to the left, so Delete always empties the answer)
+        for (let j = ins.indexOf(inp); !inp.value && j > 0;) inp = ins[j -= 1];
         if (!inp.value) return;
         try { inp.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
         inp.value = inp.value.slice(0, -1);

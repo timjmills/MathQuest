@@ -1705,7 +1705,7 @@ async function keypadTouch() {
     const no = (m) => { fail(M, m); bad++; };
     const one = async (lesson, part, w, hh) => {
         const at = `pupil ${w}x${hh} ${lesson} ${part}`;
-        const h = await openPlayer(w, part, `&mode=pupil${lesson === LESSON ? '' : `&lesson=${encodeURIComponent(lesson)}`}`, { height: hh, hasTouch: true });
+        const h = await openPlayer(w, part, `&mode=pupil${lesson === LESSON ? '' : `&lesson=${lesson}`}`, { height: hh, hasTouch: true });
         try {
             const { page } = h;
             const cdp = await page.createCDPSession();
