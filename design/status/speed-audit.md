@@ -1214,3 +1214,10 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (needs a ruling: TY-11 allo
 1. **Checks before builds, and they cover the whole surface.** The critic should never be the first to find a class: the freeze, keyboard traps, every width, every skill. Most round-cap lanes lost their rounds this way.
 2. **Rulings and codes are checked against what already exists.** A layout ruling states its cap allowance. A share code is taken from the live tail at merge. A ruling that removes an output greps for the gates that assert it.
 3. **Deploy claims are pasted, never asserted.** Each claim is the gate's last line on the exact head. A shared-engine deploy runs the dependent lanes' backtests first. A new* red is the branch's own.
+
+### Quick review on the Pre-skill check, critic rounds r2 to r4 (lane `lf-roles`, 2026-12-31)
+- Seven automatic checks came out of three rounds; all are built and on precritic's path (REVIEW-BANK, -GIVEAWAY, -PLURAL, -PROMPT-TOP,
+  -VARIES, -FORM, KEYLABEL-FOOT), plus REVIEW-REPEAT.
+- Lost rounds: r3 and r4 each found ONE odd item among sampled sheets. A band that draws from the whole catalogue is checked over the
+  whole pool from the first round; REVIEW-FORM does so in about 10 seconds and found 17 prompts where the critics had found one.
+- Speed-up: critics split by two or three skills came back in minutes, and the re-check covered only the failed skills plus a sample.

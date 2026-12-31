@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T03:20:40.548Z",
- "head": "3286be3bf",
+ "generated": "2026-12-31T05:42:54.727Z",
+ "head": "a23c1de18",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -564,7 +564,7 @@
    },
    "todoChecks": 24,
    "liveRecorded": true,
-   "ledgerAdded": 154,
+   "ledgerAdded": 177,
    "added": {
     "skills": 6,
     "passed": 1,
@@ -972,16 +972,16 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "3286be3bf",
+   "rev": "a23c1de18",
    "skills": 742,
    "retired": 10,
    "presets": 130,
    "core": 602,
    "corePassed": 29,
    "passed": 33,
-   "gates": 178,
-   "backtests": 823,
-   "ledger": 674,
+   "gates": 179,
+   "backtests": 873,
+   "ledger": 723,
    "lessons": 57,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1061,12 +1061,12 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 1,
+   "ledgerAdded": 27,
    "added": {
     "skills": 0,
     "passed": 0,
-    "gates": 0,
-    "backtests": 2,
+    "gates": 1,
+    "backtests": 52,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
@@ -2412,6 +2412,20 @@
   "2026-12-10": [],
   "2026-12-17": [],
   "2026-12-24": [
+   {
+    "date": "2026-12-31",
+    "title": "Deploy lesson player slice 2: Warm-up and We do (board and pupil)",
+    "detail": "The lesson player plays Warm-up and We do, for a class (board) and for one pupil. Independent critics: board PASS, pupil PASS, every criterion >= 8 at 1280 / 1366 x 768 / 1366 x 650 / 820 / 1024 (board also 1920). 7 new checks in ws-lesson-player, each with a backtest row.",
+    "kind": "lesson",
+    "from": "STATUS.md"
+   },
+   {
+    "date": "2026-12-31",
+    "title": "Deploy lf-wrmsend (What to send + Add to a set on lesson pages)",
+    "detail": "The lesson page asks \"What to send\": this lesson, its skills, or both; Print, Share, Add to tray and Add to a set each say what goes. A set can hold a lesson, and it stays with the set wherever the set is opened, printed, sent or quizzed. The tray says what is from this lesson and what is from earlier.",
+    "kind": "lesson",
+    "from": "STATUS.md"
+   },
    {
     "date": "2026-12-31",
     "title": "Deploy lf-engine nosteps (bug fix, no critic)",
