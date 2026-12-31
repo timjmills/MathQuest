@@ -4,7 +4,7 @@
  "name": "lf-algebra-r1-c1",
  "template": null,
  "envelope": null,
- "args": "--sample /tmp/rev1/critic-1.sample.json --golden diff --golden-name lf-algebra-r1-c1 --recheck --round 3",
+ "args": "--sample /tmp/rev1/critic-1.sample.json --golden diff --golden-name lf-algebra-r1-c1 --recheck --round 4",
  "ruleSet": "87bd7550687a9ddb",
  "ruleSetFiles": {
   "design/audit/RUBRIC.md": "4e96cfffaedcecae",
@@ -14,7 +14,7 @@
   "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
   "design/PROBLEM_TYPES.md": "5eb4215072665045"
  },
- "round": 3,
+ "round": 4,
  "written": "2026-12-31",
  "renders": "tests/audit-runs/golden-diff/lf-algebra-r1-c1",
  "skills": [
@@ -433,13 +433,7 @@
     "contentHash": "3bfbf42c3dfe08e0",
     "commit": null,
     "line": 51
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 289 px (20 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|error-analysis|L|pupil|p1",
@@ -491,16 +485,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "03c13cc815049a58",
     "commit": null,
-    "line": 50
+    "line": 52
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 289 px (20 % of the body) is white between the frame and the footer.",
+    "N5 · C2 · wrong answers · The wrong 85 / 55 is the product plus a factor (80 + 5, 50 + 5): a pupil cannot tell from the page how it was made. The errors do vary now (17 is the second step added).",
+    "N3 · C3 · page foot · 285 px (20 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -559,13 +553,7 @@
     "contentHash": "0ccfe6e79178464f",
     "commit": null,
     "line": 49
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 114 px (8 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|error-analysis|M|pupil|p1",
@@ -622,13 +610,7 @@
     "contentHash": "e00c100620c09955",
     "commit": null,
     "line": 93
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 114 px (8 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|guided|L|key|p1",
@@ -643,8 +625,8 @@
    "optsKey": null,
    "seed": 31163,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep12/guided-L-key-p1.png",
-   "pixelHash": "b5184eaa4897315c",
-   "contentHash": "9b3168b075f1d343",
+   "pixelHash": "e243d1860a40049c",
+   "contentHash": "b20e864c55718ace",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -663,11 +645,11 @@
      ]
     },
     "band": {
-     "hPct": 13.6,
+     "hPct": 9.7,
      "wPct": 14.3,
      "cell": 1
     },
-    "footPct": 2.2,
+    "footPct": 4.1,
     "fits": "2x2",
     "problems": 0
    },
@@ -679,16 +661,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "9b3168b075f1d343",
+    "contentHash": "b20e864c55718ace",
     "commit": null,
-    "line": 48
+    "line": 51
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 54 px (4 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 77 px (5 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -705,8 +687,8 @@
    "optsKey": null,
    "seed": 31163,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep12/guided-L-p1.png",
-   "pixelHash": "31b9bfcb4cefe05b",
-   "contentHash": "505a5e09d5a5ae70",
+   "pixelHash": "2b2dbcda83dd70b0",
+   "contentHash": "991869698da681a3",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -725,11 +707,11 @@
      ]
     },
     "band": {
-     "hPct": 13.6,
+     "hPct": 9.7,
      "wPct": 14.3,
      "cell": 1
     },
-    "footPct": 2.2,
+    "footPct": 4.1,
     "fits": "2x2",
     "problems": 0
    },
@@ -741,16 +723,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "505a5e09d5a5ae70",
+    "contentHash": "991869698da681a3",
     "commit": null,
-    "line": 47
+    "line": 50
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 54 px (4 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 77 px (5 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -767,8 +749,8 @@
    "optsKey": null,
    "seed": 31162,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep11/guided-M-key-p1.png",
-   "pixelHash": "23172826f3a03589",
-   "contentHash": "4cb24f29b506d004",
+   "pixelHash": "c05cbcb67fce9dc7",
+   "contentHash": "9e7b200a1d5fd540",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -787,11 +769,11 @@
      ]
     },
     "band": {
-     "hPct": 15.6,
+     "hPct": 12.2,
      "wPct": 22,
      "cell": 1
     },
-    "footPct": 15.7,
+    "footPct": 17.2,
     "fits": "2x2",
     "problems": 0
    },
@@ -803,16 +785,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "4cb24f29b506d004",
+    "contentHash": "9e7b200a1d5fd540",
     "commit": null,
-    "line": 46
+    "line": 49
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 245 px (17 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 263 px (18 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -829,8 +811,8 @@
    "optsKey": null,
    "seed": 31162,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep11/guided-M-p1.png",
-   "pixelHash": "398b6fccf627d9dc",
-   "contentHash": "7f84c9dadc2d45be",
+   "pixelHash": "1205029c36697283",
+   "contentHash": "2e82c8a05edf9e6a",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -849,11 +831,11 @@
      ]
     },
     "band": {
-     "hPct": 15.6,
+     "hPct": 12.2,
      "wPct": 22,
      "cell": 1
     },
-    "footPct": 15.7,
+    "footPct": 17.2,
     "fits": "2x2",
     "problems": 0
    },
@@ -865,16 +847,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "7f84c9dadc2d45be",
+    "contentHash": "2e82c8a05edf9e6a",
     "commit": null,
-    "line": 45
+    "line": 48
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 245 px (17 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 263 px (18 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -932,13 +914,7 @@
     "contentHash": "7e2d0a66dc4c1cd5",
     "commit": null,
     "line": 83
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 171 px (12 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|L|pupil|p1",
@@ -989,16 +965,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "ddb773b744d4076d",
     "commit": null,
-    "line": 82
+    "line": 39
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 171 px (12 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 167 px (12 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -1056,13 +1032,7 @@
     "contentHash": "a3dc7948e3034d0d",
     "commit": null,
     "line": 37
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|o:130784a1|key|p1",
@@ -1120,13 +1090,7 @@
     "contentHash": "dca936099fc3392f",
     "commit": null,
     "line": 118
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N6 · C2 · both first lines · With the brackets off both ways start with the same line; nothing says which pair each way takes until the next line.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|o:130784a1|pupil|p1",
@@ -1179,16 +1143,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "fd2aece153fbc159",
     "commit": null,
-    "line": 79
+    "line": 71
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N6 · C2 · both first lines · With the brackets off both ways start with the same line; nothing says which pair each way takes until the next line.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
+    "N6 · C2 · first line of both ways · With the brackets off both ways start with the same line; nothing says which pair each way takes until the next line.",
+    "N3 · C3 · page foot · 269 px (19 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -1248,13 +1212,7 @@
     "contentHash": "420d1aab9d63081e",
     "commit": null,
     "line": 111
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "S5 · C2 · items 2 and 4 · Two of the four items hold a 1, where one step does no work.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|o:4d307af4|pupil|p1",
@@ -1307,16 +1265,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "4d063fd58876df8d",
     "commit": null,
-    "line": 110
+    "line": 68
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "S5 · C2 · items 2 and 4 · Two of the four items hold a 1, where one step does no work.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 269 px (19 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -1376,13 +1334,7 @@
     "contentHash": "83f6f7ff40453e77",
     "commit": null,
     "line": 114
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|o:7004f595|pupil|p1",
@@ -1440,13 +1392,7 @@
     "contentHash": "ab9a756a901aaa90",
     "commit": null,
     "line": 113
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|o:a1af228f|key|p1",
@@ -1504,13 +1450,7 @@
     "contentHash": "8c9e4f2e2c48dbf3",
     "commit": null,
     "line": 78
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N10 · C2 · second products · mtPair any gives second products past the known facts (18 x 4, 48 x 2, 3 x 24 on paper; 2 x 28 on the card).",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|o:a1af228f|pupil|p1",
@@ -1568,13 +1508,7 @@
     "contentHash": "65c02e209a381c70",
     "commit": null,
     "line": 116
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N10 · C2 · second products · mtPair any gives second products past the known facts (18 x 4, 48 x 2, 3 x 24 on paper; 2 x 28 on the card).",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|independent|M|pupil|p1",
@@ -1630,13 +1564,7 @@
     "contentHash": "949981cccda002a6",
     "commit": null,
     "line": 81
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|lesson|L|key|p1",
@@ -1651,7 +1579,7 @@
    "optsKey": null,
    "seed": 31179,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep28/lesson-L-key-p1.png",
-   "pixelHash": "c1210adcacf19fcf",
+   "pixelHash": "ab586baf8347edfe",
    "contentHash": "8e0231f3ed42eb2e",
    "measured": {
     "cells": 4,
@@ -1682,16 +1610,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "8e0231f3ed42eb2e",
     "commit": null,
-    "line": 73
+    "line": 61
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -1751,14 +1679,7 @@
     "contentHash": "4ec036d37f8b990f",
     "commit": null,
     "line": 74
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 51 px (4 % of the body) is white between the frame and the footer.",
-    "N11 · C3 · Guided Practice band · The band label and its instruction wrap on two lines.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|lesson|L|key|p3",
@@ -1809,16 +1730,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "6c3d639cc5102ea4",
     "commit": null,
-    "line": 106
+    "line": 62
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 59 px (4 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 55 px (4 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -1835,7 +1756,7 @@
    "optsKey": null,
    "seed": 31179,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep28/lesson-L-p1.png",
-   "pixelHash": "f42d740114ef07ef",
+   "pixelHash": "24e5ab7b0ed1cce9",
    "contentHash": "7aee906f7d58a799",
    "measured": {
     "cells": 4,
@@ -1866,16 +1787,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7aee906f7d58a799",
     "commit": null,
-    "line": 71
+    "line": 59
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -1935,14 +1856,7 @@
     "contentHash": "231d2e2443b5bc2a",
     "commit": null,
     "line": 72
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 51 px (4 % of the body) is white between the frame and the footer.",
-    "N11 · C3 · Guided Practice band · The band label and its instruction wrap on two lines.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|lesson|L|pupil|p3",
@@ -1993,16 +1907,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "e5694c2665d232b1",
     "commit": null,
-    "line": 105
+    "line": 60
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 59 px (4 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 55 px (4 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -2019,7 +1933,7 @@
    "optsKey": null,
    "seed": 31178,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep27/lesson-M-key-p1.png",
-   "pixelHash": "dc9abcb0538ecb2d",
+   "pixelHash": "9633c95b41514d8d",
    "contentHash": "12393e27b4c5bf8b",
    "measured": {
     "cells": 4,
@@ -2050,16 +1964,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "12393e27b4c5bf8b",
     "commit": null,
-    "line": 69
+    "line": 58
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -2119,14 +2033,7 @@
     "contentHash": "e9753eeefc8afc75",
     "commit": null,
     "line": 70
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 161 px (11 % of the body) is white between the frame and the footer.",
-    "N11 · C3 · Guided Practice band · The band label and its instruction wrap on two lines.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|lesson|M|key|p3",
@@ -2182,13 +2089,7 @@
     "contentHash": "b67bb95449c09096",
     "commit": null,
     "line": 104
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 159 px (11 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|lesson|M|pupil|p1",
@@ -2203,7 +2104,7 @@
    "optsKey": null,
    "seed": 31178,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep27/lesson-M-p1.png",
-   "pixelHash": "625879457a67d88b",
+   "pixelHash": "d64263e82a8970d3",
    "contentHash": "aa15ba0da0f119cf",
    "measured": {
     "cells": 4,
@@ -2234,16 +2135,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "aa15ba0da0f119cf",
     "commit": null,
-    "line": 66
+    "line": 57
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -2303,14 +2204,7 @@
     "contentHash": "99170449d5316b2c",
     "commit": null,
     "line": 67
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 161 px (11 % of the body) is white between the frame and the footer.",
-    "N11 · C3 · Guided Practice band · The band label and its instruction wrap on two lines.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|lesson|M|pupil|p3",
@@ -2366,13 +2260,7 @@
     "contentHash": "7a58d0e4ec6a187d",
     "commit": null,
     "line": 68
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 159 px (11 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|mixed-practice|L|key|p1",
@@ -2428,13 +2316,7 @@
     "contentHash": "420799d75683982c",
     "commit": null,
     "line": 96
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 164 px (11 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|mixed-practice|L|pupil|p1",
@@ -2490,13 +2372,7 @@
     "contentHash": "15da1321a9000881",
     "commit": null,
     "line": 95
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 164 px (11 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|mixed-practice|M|key|p1",
@@ -2547,16 +2423,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "75721f919c478f1c",
     "commit": null,
-    "line": 60
+    "line": 55
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 270 px (19 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 266 px (18 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -2614,13 +2490,7 @@
     "contentHash": "e68c74a08a08ecfc",
     "commit": null,
     "line": 59
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 270 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|more-practice|L|key|p1",
@@ -2676,13 +2546,7 @@
     "contentHash": "b0d752fac0e2c5d9",
     "commit": null,
     "line": 38
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 171 px (12 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|more-practice|L|pupil|p1",
@@ -2738,13 +2602,7 @@
     "contentHash": "d247d019b194e05b",
     "commit": null,
     "line": 86
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 171 px (12 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|more-practice|M|key|p1",
@@ -2800,13 +2658,7 @@
     "contentHash": "b216cdef7e34c02a",
     "commit": null,
     "line": 85
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|more-practice|M|pupil|p1",
@@ -2862,13 +2714,7 @@
     "contentHash": "6a908046195c9403",
     "commit": null,
     "line": 84
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|o:130784a1|screen|card|1280",
@@ -2884,8 +2730,8 @@
    "optsKey": "130784a1",
    "seed": 31193,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep42-o130784a1/card-1280.png",
-   "pixelHash": "c6c0522f9b3b0f67",
-   "contentHash": "575ca70b9e5927bd",
+   "pixelHash": "27930cdad9cff656",
+   "contentHash": "38e4a377a211ee8c",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -2897,21 +2743,22 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "575ca70b9e5927bd",
+    "contentHash": "38e4a377a211ee8c",
     "commit": null,
-    "line": 80
+    "line": 72
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 3 x 4 x 6 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 3 x 4 x 6: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "N6 · C2 · first line of both ways · With the brackets off both ways start with the same line; nothing says which pair each way takes until the next line.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -2930,8 +2777,8 @@
    "optsKey": "4d307af4",
    "seed": 31187,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep36-o4d307af4/card-1280.png",
-   "pixelHash": "5cd548ecb5d9d302",
-   "contentHash": "0a0600b2a6cf4469",
+   "pixelHash": "e212d32b8aea389e",
+   "contentHash": "567cc2303f60cb95",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -2943,21 +2790,21 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "0a0600b2a6cf4469",
+    "contentHash": "567cc2303f60cb95",
     "commit": null,
-    "line": 112
+    "line": 69
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 7 x 1 x 3 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 7 x 1 x 3: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "L1 · C2 · later cards of a session · The first three cards within 30 hold 2 and 5 (this one does); from the 4th on live play runs through the later parts (page-deal.js dealTiered, _LIVE_MIN 4; read in code). Same rule as ruling 2 for a page.",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -2976,8 +2823,8 @@
    "optsKey": "7004f595",
    "seed": 31189,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep38-o7004f595/card-1280.png",
-   "pixelHash": "ae00c572cba92eea",
-   "contentHash": "4056bb5709ac4d27",
+   "pixelHash": "42fd8328072ee673",
+   "contentHash": "b9ddc643c45dcc03",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -2989,21 +2836,21 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "4056bb5709ac4d27",
+    "contentHash": "b9ddc643c45dcc03",
     "commit": null,
-    "line": 115
+    "line": 70
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 2 x 2 x 6 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 2 x 2 x 6: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -3046,13 +2893,7 @@
     "contentHash": "d7c55c05bd62b776",
     "commit": null,
     "line": 117
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N10 · C2 · second products · mtPair any gives second products past the known facts (18 x 4, 48 x 2, 3 x 24 on paper; 2 x 28 on the card).",
-    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|opener|L|key|p1",
@@ -3067,7 +2908,7 @@
    "optsKey": null,
    "seed": 31159,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep8/opener-L-key-p1.png",
-   "pixelHash": "104226139e2310ab",
+   "pixelHash": "8c5f42d621a884fc",
    "contentHash": "c367d2f1d658ed2e",
    "measured": {
     "cells": 3,
@@ -3103,16 +2944,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c367d2f1d658ed2e",
     "commit": null,
-    "line": 90
+    "line": 43
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 75 px (5 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 71 px (5 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · The Steps end near mid-height; about half of the panel under them is white, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3129,7 +2972,7 @@
    "optsKey": null,
    "seed": 31159,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep8/opener-L-p1.png",
-   "pixelHash": "5c7f6d1280807e19",
+   "pixelHash": "47ba4e41045d6582",
    "contentHash": "183050571303d967",
    "measured": {
     "cells": 3,
@@ -3165,16 +3008,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "183050571303d967",
     "commit": null,
-    "line": 89
+    "line": 42
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 75 px (5 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 71 px (5 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · The Steps end near mid-height; about half of the panel under them is white, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3191,7 +3036,7 @@
    "optsKey": null,
    "seed": 31158,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep7/opener-M-key-p1.png",
-   "pixelHash": "76c9afaacfc352e0",
+   "pixelHash": "5df42a8dd4f24160",
    "contentHash": "a23db72748899e28",
    "measured": {
     "cells": 3,
@@ -3227,16 +3072,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a23db72748899e28",
     "commit": null,
-    "line": 42
+    "line": 41
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 189 px (13 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 185 px (13 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · The Steps end near mid-height; about half of the panel under them is white, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3253,7 +3100,7 @@
    "optsKey": null,
    "seed": 31158,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep7/opener-M-p1.png",
-   "pixelHash": "8d9d5b54e26208b2",
+   "pixelHash": "71a6c5424a7a8b57",
    "contentHash": "c2f20c222cc32558",
    "measured": {
     "cells": 3,
@@ -3289,16 +3136,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c2f20c222cc32558",
     "commit": null,
-    "line": 41
+    "line": 40
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 189 px (13 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 185 px (13 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · The Steps end near mid-height; about half of the panel under them is white, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3352,16 +3201,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "ae501765f96ee2dc",
     "commit": null,
-    "line": 58
+    "line": 54
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 275 px (19 % of the body) is white between the frame and the footer. The page holds its ceiling (8 items) and one more chain row (397 px) does not fit.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 271 px (19 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3420,13 +3269,7 @@
     "contentHash": "b4a2e0a7230b4c03",
     "commit": null,
     "line": 57
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 275 px (19 % of the body) is white between the frame and the footer. The page holds its ceiling (8 items) and one more chain row (397 px) does not fit.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|pre-skill-check|M|key|p1",
@@ -3483,13 +3326,7 @@
     "contentHash": "87599b236452d933",
     "commit": null,
     "line": 56
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 197 px (14 % of the body) is white between the frame and the footer. The page holds its ceiling (12 items).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|pre-skill-check|M|pupil|p1",
@@ -3546,13 +3383,7 @@
     "contentHash": "a30d5d469eb4aca9",
     "commit": null,
     "line": 55
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 197 px (14 % of the body) is white between the frame and the footer. The page holds its ceiling (12 items).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|reason-it|L|key|p1",
@@ -3604,17 +3435,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "9ebd0cd2f1f10839",
     "commit": null,
-    "line": 103
+    "line": 56
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied.",
-    "N3 · C3 · page foot · 123 px (9 % of the body) is white between the frame and the footer.",
-    "R1 · C3 · A  B at the right · The letters stand close: a ring round one nearly meets the other.",
+    "N5 · C2 · wrong answers · The wrong 85 / 55 is the product plus a factor (80 + 5, 50 + 5): a pupil cannot tell from the page how it was made. The errors do vary now (17 is the second step added).",
+    "N3 · C3 · page foot · 119 px (8 % of the body) is white between the frame and the footer.",
+    "R1 · C3 · A / B letters · The letters stand close: a ring round one nearly meets the other.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3673,14 +3504,7 @@
     "contentHash": "9bd4617d93b47d65",
     "commit": null,
     "line": 102
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied.",
-    "N3 · C3 · page foot · 123 px (9 % of the body) is white between the frame and the footer.",
-    "R1 · C3 · A  B at the right · The letters stand close: a ring round one nearly meets the other.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|reason-it|M|key|p1",
@@ -3737,13 +3561,7 @@
     "contentHash": "f207c3339142b5d9",
     "commit": null,
     "line": 101
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied.",
-    "N3 · C3 · page foot · 289 px (20 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|reason-it|M|pupil|p1",
@@ -3800,13 +3618,7 @@
     "contentHash": "43b51c3b12233076",
     "commit": null,
     "line": 100
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied.",
-    "N3 · C3 · page foot · 289 px (20 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|review|L|key|p1",
@@ -3862,14 +3674,7 @@
     "contentHash": "f871fe024c94e916",
     "commit": null,
     "line": 94
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N9 · C2 · page · No Mixed Review section at L; only the four items of the skill print.",
-    "N3 · C3 · page foot · 164 px (11 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|review|L|pupil|p1",
@@ -3920,17 +3725,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "33762252935ae0ef",
     "commit": null,
-    "line": 54
+    "line": 53
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
     "N9 · C2 · page · No Mixed Review section at L; only the four items of the skill print.",
-    "N3 · C3 · page foot · 164 px (11 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 160 px (11 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -3989,13 +3794,7 @@
     "contentHash": "71bc1758d44e1640",
     "commit": null,
     "line": 53
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 90 px (6 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|review|M|pupil|p1",
@@ -4052,13 +3851,7 @@
     "contentHash": "8381881ee3928488",
     "commit": null,
     "line": 52
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 90 px (6 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|screen|card|1024",
@@ -4072,8 +3865,8 @@
    "optsKey": null,
    "seed": 31183,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep32/card-1024.png",
-   "pixelHash": "0a18df00696437c1",
-   "contentHash": "db5eefdaa5907620",
+   "pixelHash": "2ee5ad0feea496bf",
+   "contentHash": "7498a3847f5966b0",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -4085,21 +3878,21 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "db5eefdaa5907620",
+    "contentHash": "7498a3847f5966b0",
     "commit": null,
-    "line": 109
+    "line": 66
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 3 x 3 x 6 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 3 x 3 x 6: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -4116,8 +3909,8 @@
    "optsKey": null,
    "seed": 31180,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep29/card-1280.png",
-   "pixelHash": "798a083dbab6cc2f",
-   "contentHash": "22977617a1757f96",
+   "pixelHash": "42fd8328072ee673",
+   "contentHash": "b9ddc643c45dcc03",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -4129,21 +3922,21 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "22977617a1757f96",
+    "contentHash": "b9ddc643c45dcc03",
     "commit": null,
-    "line": 107
+    "line": 63
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 8 x 4 x 2 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 8 x 4 x 2: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -4160,8 +3953,8 @@
    "optsKey": null,
    "seed": 31181,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep30/card-1366x768.png",
-   "pixelHash": "93a3d45278930cf5",
-   "contentHash": "e1a83533055dba5f",
+   "pixelHash": "9b08dcd636dc541d",
+   "contentHash": "6c9d0c9b8c6fa59b",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -4173,21 +3966,21 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "e1a83533055dba5f",
+    "contentHash": "6c9d0c9b8c6fa59b",
     "commit": null,
-    "line": 75
+    "line": 64
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 3 x 2 x 6 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 3 x 2 x 6: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -4204,8 +3997,8 @@
    "optsKey": null,
    "seed": 31182,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep31/card-820.png",
-   "pixelHash": "09cb61d269142eab",
-   "contentHash": "fd5f82fe7fb95e98",
+   "pixelHash": "0ebecde4d3a94cae",
+   "contentHash": "02c8e1c45515eb6d",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -4217,21 +4010,21 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "fd5f82fe7fb95e98",
+    "contentHash": "02c8e1c45515eb6d",
     "commit": null,
-    "line": 108
+    "line": 65
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 4 x 3 x 6 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 4 x 3 x 6: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -4273,13 +4066,7 @@
     "contentHash": "b66303772efbae90",
     "commit": null,
     "line": 77
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|screen|worksheet|1280",
@@ -4293,7 +4080,7 @@
    "optsKey": null,
    "seed": 31184,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep33/worksheet-1280.png",
-   "pixelHash": "66e1e916f4105e66",
+   "pixelHash": "e7ae0964ac18443c",
    "contentHash": "0ce37ce3dd7190b4",
    "measured": {
     "hScroll": 0,
@@ -4312,15 +4099,15 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "0ce37ce3dd7190b4",
     "commit": null,
-    "line": 76
+    "line": 67
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -4338,7 +4125,7 @@
    "optsKey": null,
    "seed": 31161,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep10/scripted-model-L-key-p1.png",
-   "pixelHash": "6bb8b8ac89ea4b6c",
+   "pixelHash": "f4910c32d533bf44",
    "contentHash": "428cca3dd5934423",
    "measured": {
     "cells": 4,
@@ -4374,16 +4161,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "428cca3dd5934423",
     "commit": null,
-    "line": 92
+    "line": 47
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 176 px (12 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 172 px (12 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -4400,7 +4187,7 @@
    "optsKey": null,
    "seed": 31161,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep10/scripted-model-L-p1.png",
-   "pixelHash": "6bb8b8ac89ea4b6c",
+   "pixelHash": "f4910c32d533bf44",
    "contentHash": "fedc059c0c09a573",
    "measured": {
     "cells": 4,
@@ -4436,16 +4223,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "fedc059c0c09a573",
     "commit": null,
-    "line": 91
+    "line": 46
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 176 px (12 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 172 px (12 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -4462,7 +4249,7 @@
    "optsKey": null,
    "seed": 31160,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep9/scripted-model-M-key-p1.png",
-   "pixelHash": "51600a53885caace",
+   "pixelHash": "f0b023360a5990fa",
    "contentHash": "729d369eda3cac14",
    "measured": {
     "cells": 4,
@@ -4498,16 +4285,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "729d369eda3cac14",
     "commit": null,
-    "line": 44
+    "line": 45
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 358 px (25 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 353 px (25 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -4524,7 +4311,7 @@
    "optsKey": null,
    "seed": 31160,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__mult_three_two_ways__ep9/scripted-model-M-p1.png",
-   "pixelHash": "51600a53885caace",
+   "pixelHash": "f0b023360a5990fa",
    "contentHash": "2f727088ce59a2cd",
    "measured": {
     "cells": 4,
@@ -4560,16 +4347,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "2f727088ce59a2cd",
     "commit": null,
-    "line": 43
+    "line": 44
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 358 px (25 % of the body) is white between the frame and the footer.",
+    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (12 x 5, 25 x 2, 5 x 18), harder than the known facts the card names.",
+    "N3 · C3 · page foot · 353 px (25 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -4629,14 +4416,7 @@
     "contentHash": "a5282d9a2277cb27",
     "commit": null,
     "line": 65
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "S2k · C3 · key, the written example · The tails of p and y in \"easy pair\" come to the answer line (0-2 px clear).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|stretch|L|pupil|p1",
@@ -4694,13 +4474,7 @@
     "contentHash": "fd60bbbd7005529c",
     "commit": null,
     "line": 64
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|stretch|M|key|p1",
@@ -4758,14 +4532,7 @@
     "contentHash": "671aecde51f46c27",
     "commit": null,
     "line": 63
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "S2k · C3 · key, the written example · The tails of p and y in \"easy pair\" come to the answer line (0-2 px clear).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|stretch|M|pupil|p1",
@@ -4823,13 +4590,7 @@
     "contentHash": "ed3a50786eb99c8a",
     "commit": null,
     "line": 62
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|test|L|key|p1",
@@ -4885,13 +4646,7 @@
     "contentHash": "a6a5fa3dfa5b78ee",
     "commit": null,
     "line": 88
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 171 px (12 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|test|L|pupil|p1",
@@ -4947,13 +4702,7 @@
     "contentHash": "de4d9c1ef6843f76",
     "commit": null,
     "line": 40
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 171 px (12 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|test|M|key|p1",
@@ -5009,13 +4758,7 @@
     "contentHash": "f52aa37c9d5020aa",
     "commit": null,
     "line": 87
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|test|M|pupil|p1",
@@ -5071,13 +4814,7 @@
     "contentHash": "6f9b1d63e6177d87",
     "commit": null,
     "line": 39
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2b · C2 · item set · One of the two ways can end in a 2-digit by 1-digit product (18 x 5, 45 x 2, 2 x 25), harder than the known facts the card names.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|true-false|L|key|p1",
@@ -5134,13 +4871,7 @@
     "contentHash": "251363b1531561bd",
     "commit": null,
     "line": 99
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 331 px (23 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|true-false|L|pupil|p1",
@@ -5197,13 +4928,7 @@
     "contentHash": "ae0d260944d35049",
     "commit": null,
     "line": 61
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 331 px (23 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|true-false|M|key|p1",
@@ -5260,13 +4985,7 @@
     "contentHash": "ef6c63b902552e2d",
     "commit": null,
     "line": 98
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 187 px (13 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_two_ways|true-false|M|pupil|p1",
@@ -5323,13 +5042,7 @@
     "contentHash": "3c20e77ea206db26",
     "commit": null,
     "line": 97
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied; the key rewrites both products though one was right.",
-    "N3 · C3 · page foot · 187 px (13 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|error-analysis|L|key|p1",
@@ -5438,12 +5151,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "082d8f55ab2912ad",
     "commit": null,
-    "line": 27
-   }
+    "line": 16
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 250 px (17 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|error-analysis|M|key|p1",
@@ -5557,13 +5276,7 @@
     "contentHash": "241c8d16090b796f",
     "commit": null,
     "line": 11
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N5 · C2 · wrong items · Almost every wrong answer is the second step added instead of multiplied.",
-    "N3 · C3 · page foot · 542 px (38 % of the body) is white between the frame and the footer. Four items is the ceiling of the role (accepted ruling 2026-11-20).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|guided|L|key|p1",
@@ -5578,8 +5291,8 @@
    "optsKey": null,
    "seed": 42144,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep12/guided-L-key-p1.png",
-   "pixelHash": "12a2d2c2dc2368f4",
-   "contentHash": "d846dc97eb863ab0",
+   "pixelHash": "264aa9dd3cac1564",
+   "contentHash": "acccbe44a4afac71",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -5598,11 +5311,11 @@
      ]
     },
     "band": {
-     "hPct": 16.8,
+     "hPct": 12.1,
      "wPct": 14.3,
      "cell": 1
     },
-    "footPct": 20.9,
+    "footPct": 22.8,
     "fits": "2x2",
     "problems": 0
    },
@@ -5614,17 +5327,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "d846dc97eb863ab0",
+    "contentHash": "acccbe44a4afac71",
     "commit": null,
-    "line": 10
+    "line": 15
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "D12 · C2 · key, grey cue · The blank in the cue \"Turn it: 2 and 5 make ___\" stays empty on the key; the two-ways keys now fill theirs.",
-    "N3 · C3 · page foot · 320 px (22 % of the body) is white between the frame and the footer.",
+    "D12 · C2 · cue under the hinted try · The blank in the cue \"Turn it: 2 and 5 make ___\" stays empty on the key; the two-ways keys fill theirs.",
+    "N3 · C3 · page foot · 343 px (24 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -5641,8 +5354,8 @@
    "optsKey": null,
    "seed": 42144,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep12/guided-L-p1.png",
-   "pixelHash": "f0a72e64f5fba584",
-   "contentHash": "f4ff2b921be2c89c",
+   "pixelHash": "a86f34cdde9fc6a9",
+   "contentHash": "8c8faf5ac6e1edca",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -5661,11 +5374,11 @@
      ]
     },
     "band": {
-     "hPct": 16.8,
+     "hPct": 12.1,
      "wPct": 14.3,
      "cell": 1
     },
-    "footPct": 20.9,
+    "footPct": 22.8,
     "fits": "2x2",
     "problems": 0
    },
@@ -5677,16 +5390,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "f4ff2b921be2c89c",
+    "contentHash": "8c8faf5ac6e1edca",
     "commit": null,
-    "line": 9
+    "line": 14
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 320 px (22 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 343 px (24 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -5703,8 +5416,8 @@
    "optsKey": null,
    "seed": 42143,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep11/guided-M-key-p1.png",
-   "pixelHash": "ac2f5afe4fe13555",
-   "contentHash": "82046f7d5aae36b4",
+   "pixelHash": "4ec1ba64b57f3541",
+   "contentHash": "db567c431103f423",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -5723,11 +5436,11 @@
      ]
     },
     "band": {
-     "hPct": 20.2,
+     "hPct": 15.9,
      "wPct": 22,
      "cell": 1
     },
-    "footPct": 11.3,
+    "footPct": 12.8,
     "fits": "2x3",
     "problems": 0
    },
@@ -5739,16 +5452,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "82046f7d5aae36b4",
+    "contentHash": "db567c431103f423",
     "commit": null,
-    "line": 8
+    "line": 13
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 184 px (13 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 200 px (14 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -5765,8 +5478,8 @@
    "optsKey": null,
    "seed": 42143,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep11/guided-M-p1.png",
-   "pixelHash": "7b4c8d02d3016b57",
-   "contentHash": "11b7130dd0b86d2f",
+   "pixelHash": "355a1e2fdc578c29",
+   "contentHash": "a7d5dcf5ac16a499",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -5785,11 +5498,11 @@
      ]
     },
     "band": {
-     "hPct": 20.2,
+     "hPct": 15.9,
      "wPct": 22,
      "cell": 1
     },
-    "footPct": 11.3,
+    "footPct": 12.8,
     "fits": "2x3",
     "problems": 0
    },
@@ -5801,16 +5514,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "11b7130dd0b86d2f",
+    "contentHash": "a7d5dcf5ac16a499",
     "commit": null,
-    "line": 7
+    "line": 12
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 184 px (13 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 200 px (14 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -6386,13 +6099,7 @@
     "contentHash": "30245bae9aa164b1",
     "commit": null,
     "line": 33
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|independent|M|o:7004f595|pupil|p1",
@@ -6450,13 +6157,7 @@
     "contentHash": "c0cb116a7f6f2de9",
     "commit": null,
     "line": 32
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|independent|M|o:a1af228f|key|p1",
@@ -6514,13 +6215,7 @@
     "contentHash": "0285c3b953ce794b",
     "commit": null,
     "line": 34
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|independent|M|o:a1af228f|pupil|p1",
@@ -6694,13 +6389,7 @@
     "contentHash": "086b03281e53daea",
     "commit": null,
     "line": 36
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 273 px (19 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|independent|M|pupil|p1",
@@ -6771,7 +6460,7 @@
    "optsKey": null,
    "seed": 42160,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep28/lesson-L-key-p1.png",
-   "pixelHash": "7b27d7d2a2cb3bcd",
+   "pixelHash": "05ee240e375167cd",
    "contentHash": "0a09474667d9ea85",
    "measured": {
     "cells": 4,
@@ -6802,16 +6491,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "0a09474667d9ea85",
     "commit": null,
-    "line": 29
+    "line": 28
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -6866,17 +6555,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "f20b1f7525d2ae18",
     "commit": null,
-    "line": 30
+    "line": 29
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 242 px (17 % of the body) is white between the frame and the footer.",
-    "N11 · C3 · Guided Practice band · The band label and its instruction wrap on two lines.",
+    "N3 · C3 · page foot · 238 px (17 % of the body) is white between the frame and the footer.",
+    "N11 · C3 · Guided Practice strip · The band label and its instruction wrap on two lines.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -6949,7 +6638,7 @@
    "optsKey": null,
    "seed": 42160,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep28/lesson-L-p1.png",
-   "pixelHash": "41bb3e9fb707a8d9",
+   "pixelHash": "c0cde7edad7d13c6",
    "contentHash": "23260a6c254641ca",
    "measured": {
     "cells": 4,
@@ -6980,7 +6669,7 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "23260a6c254641ca",
     "commit": null,
@@ -6989,7 +6678,7 @@
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -7049,14 +6738,7 @@
     "contentHash": "9a72b43e93847a18",
     "commit": null,
     "line": 28
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 242 px (17 % of the body) is white between the frame and the footer.",
-    "N11 · C3 · Guided Practice band · The band label and its instruction wrap on two lines.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|lesson|L|pupil|p3",
@@ -7127,7 +6809,7 @@
    "optsKey": null,
    "seed": 42159,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep27/lesson-M-key-p1.png",
-   "pixelHash": "08846d68547b5dc0",
+   "pixelHash": "dfa96e4b2712149f",
    "contentHash": "fd8a6392004b0d97",
    "measured": {
     "cells": 4,
@@ -7158,7 +6840,7 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "fd8a6392004b0d97",
     "commit": null,
@@ -7167,7 +6849,7 @@
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -7227,13 +6909,7 @@
     "contentHash": "89b47c9200689c99",
     "commit": null,
     "line": 26
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 84 px (6 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|lesson|M|key|p3",
@@ -7284,12 +6960,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "18bf5064f775f28b",
     "commit": null,
-    "line": 58
-   }
+    "line": 26
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 256 px (18 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|lesson|M|pupil|p1",
@@ -7304,7 +6986,7 @@
    "optsKey": null,
    "seed": 42159,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep27/lesson-M-p1.png",
-   "pixelHash": "7bb3f0f4dbcc26be",
+   "pixelHash": "5d6d3773d617e2d4",
    "contentHash": "86a7cef4181b970d",
    "measured": {
     "cells": 4,
@@ -7335,16 +7017,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "86a7cef4181b970d",
     "commit": null,
-    "line": 23
+    "line": 22
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -7399,16 +7081,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "405eff3833230ddd",
     "commit": null,
-    "line": 24
+    "line": 23
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 84 px (6 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 80 px (6 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -7461,12 +7143,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7229e53271245a16",
     "commit": null,
-    "line": 55
-   }
+    "line": 24
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 256 px (18 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|mixed-practice|L|key|p1",
@@ -7573,16 +7261,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1f8e81d9cb8c59dc",
     "commit": null,
-    "line": 18
+    "line": 19
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 131 px (9 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 127 px (9 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -7640,13 +7328,7 @@
     "contentHash": "035aa4c5ec5795ff",
     "commit": null,
     "line": 17
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 62 px (4 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|mixed-practice|M|pupil|p1",
@@ -7702,13 +7384,7 @@
     "contentHash": "77d3122eadb1569c",
     "commit": null,
     "line": 16
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 62 px (4 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|more-practice|L|key|p1",
@@ -7871,12 +7547,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5147ce6cf0dc2b26",
     "commit": null,
-    "line": 6
-   }
+    "line": 1
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|more-practice|M|pupil|p1",
@@ -7948,8 +7630,8 @@
    "optsKey": "130784a1",
    "seed": 42174,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep42-o130784a1/card-1280.png",
-   "pixelHash": "a1dcf4eb15d23770",
-   "contentHash": "982a048ba859e7f4",
+   "pixelHash": "fd562a430d0c7830",
+   "contentHash": "c1999b85255a07d4",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -7967,15 +7649,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "982a048ba859e7f4",
+    "contentHash": "c1999b85255a07d4",
     "commit": null,
-    "line": 35
+    "line": 36
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -7994,8 +7677,8 @@
    "optsKey": "25d5024d",
    "seed": 42178,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep46-o25d5024d/card-1280.png",
-   "pixelHash": "d06d64c01204c6bc",
-   "contentHash": "d82195a149567a76",
+   "pixelHash": "5205296cbda0660a",
+   "contentHash": "436c3df01f7df818",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -8006,19 +7689,26 @@
     ]
    },
    "scores": {
-    "C1": 8,
+    "C1": 9,
     "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "d82195a149567a76",
+    "contentHash": "436c3df01f7df818",
     "commit": null,
-    "line": 88
-   }
+    "line": 38
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|o:4d307af4|screen|card|1280",
@@ -8034,8 +7724,8 @@
    "optsKey": "4d307af4",
    "seed": 42168,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep36-o4d307af4/card-1280.png",
-   "pixelHash": "808aada7a65cf8a9",
-   "contentHash": "f275309295f1766d",
+   "pixelHash": "66353b92ccd673fc",
+   "contentHash": "37e9674d8a396051",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -8053,12 +7743,19 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "f275309295f1766d",
+    "contentHash": "37e9674d8a396051",
     "commit": null,
-    "line": 73
-   }
+    "line": 34
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "L1 · C2 · later cards of a session · The first three cards within 30 hold 2 and 5 (this one does); from the 4th on live play runs through the later parts (page-deal.js dealTiered, _LIVE_MIN 4; read in code). Same rule as ruling 2 for a page.",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|o:7004f595|screen|card|1280",
@@ -8074,8 +7771,8 @@
    "optsKey": "7004f595",
    "seed": 42170,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep38-o7004f595/card-1280.png",
-   "pixelHash": "34b9561db7d3dd26",
-   "contentHash": "02b4c7edde73a1e1",
+   "pixelHash": "6f04408921e1873f",
+   "contentHash": "63fd3c858bf41b82",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -8093,12 +7790,19 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "02b4c7edde73a1e1",
+    "contentHash": "63fd3c858bf41b82",
     "commit": null,
-    "line": 76
-   }
+    "line": 35
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|o:a1af228f|screen|card|1280",
@@ -8154,8 +7858,8 @@
    "optsKey": "aad1a96a",
    "seed": 42176,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep44-oaad1a96a/card-1280.png",
-   "pixelHash": "f54acae55c25a9bb",
-   "contentHash": "6bde255bcab213cb",
+   "pixelHash": "ce0d73ef70f2dd57",
+   "contentHash": "e692c1b5b53d7475",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -8173,12 +7877,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "6bde255bcab213cb",
+    "contentHash": "e692c1b5b53d7475",
     "commit": null,
-    "line": 85
-   }
+    "line": 37
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|opener|L|key|p1",
@@ -8193,7 +7903,7 @@
    "optsKey": null,
    "seed": 42140,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep8/opener-L-key-p1.png",
-   "pixelHash": "acec3e0aa6d5e792",
+   "pixelHash": "b5f98019ddfd54e6",
    "contentHash": "b4977447915ebcbf",
    "measured": {
     "cells": 3,
@@ -8229,16 +7939,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b4977447915ebcbf",
     "commit": null,
-    "line": 4
+    "line": 7
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 440 px (30 % of the body) is white between the frame and the footer. An Independent band (about 460 px with its heading) does not fit.",
+    "N3 · C3 · page foot · 436 px (30 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · About a third of the Steps panel is white under step 4, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -8255,7 +7967,7 @@
    "optsKey": null,
    "seed": 42140,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep8/opener-L-p1.png",
-   "pixelHash": "57a078682a8ec15f",
+   "pixelHash": "a78f66ef59183332",
    "contentHash": "f8c6e92a33e89769",
    "measured": {
     "cells": 3,
@@ -8291,12 +8003,20 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "f8c6e92a33e89769",
     "commit": null,
-    "line": 15
-   }
+    "line": 6
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 436 px (30 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · About a third of the Steps panel is white under step 4, because the Model beside it sets the height.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|opener|M|key|p1",
@@ -8311,7 +8031,7 @@
    "optsKey": null,
    "seed": 42139,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep7/opener-M-key-p1.png",
-   "pixelHash": "ccc6e8817787cf35",
+   "pixelHash": "95d078d4d73f05bb",
    "contentHash": "0a0d3e97dadb33fe",
    "measured": {
     "cells": 5,
@@ -8347,16 +8067,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "0a0d3e97dadb33fe",
     "commit": null,
-    "line": 3
+    "line": 5
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 250 px (17 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 246 px (17 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · About a third of the Steps panel is white under step 4, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -8373,7 +8095,7 @@
    "optsKey": null,
    "seed": 42139,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep7/opener-M-p1.png",
-   "pixelHash": "74620fe017dca8ed",
+   "pixelHash": "a480d336fd47d19a",
    "contentHash": "1b2cf15521e5800e",
    "measured": {
     "cells": 5,
@@ -8409,16 +8131,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1b2cf15521e5800e",
     "commit": null,
-    "line": 2
+    "line": 4
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 250 px (17 % of the body) is white between the frame and the footer.",
+    "N3 · C3 · page foot · 246 px (17 % of the body) is white between the frame and the footer.",
+    "Y1 · C3 · Say band · The label \"Say:\" stands about 10 px above the line of its sentence when the sentence has blanks (it did so before the fix too).",
+    "O1 · C3 · Steps panel · About a third of the Steps panel is white under step 4, because the Model beside it sets the height.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -8591,13 +8315,7 @@
     "contentHash": "6f83960ce8f395f2",
     "commit": null,
     "line": 15
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 170 px (12 % of the body) is white between the frame and the footer. The page holds its ceiling (12 items).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|pre-skill-check|M|pupil|p1",
@@ -8649,16 +8367,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a74312475f753ee4",
     "commit": null,
-    "line": 14
+    "line": 18
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 170 px (12 % of the body) is white between the frame and the footer. The page holds its ceiling (12 items).",
+    "N3 · C3 · page foot · 166 px (12 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -8712,12 +8430,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "efc843c35dd02ba5",
     "commit": null,
-    "line": 48
-   }
+    "line": 20
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 202 px (14 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|reason-it|L|pupil|p1",
@@ -8940,12 +8664,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "9fe579d5f68f9628",
     "commit": null,
-    "line": 32
-   }
+    "line": 17
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 218 px (15 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|review|L|pupil|p1",
@@ -9059,13 +8789,7 @@
     "contentHash": "206a9034fe273c40",
     "commit": null,
     "line": 13
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 61 px (4 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|review|M|pupil|p1",
@@ -9122,13 +8846,7 @@
     "contentHash": "e2f227188573cc68",
     "commit": null,
     "line": 12
-   },
-   "defects": [
-    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 61 px (4 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|screen|card|1024",
@@ -9142,8 +8860,8 @@
    "optsKey": null,
    "seed": 42164,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep32/card-1024.png",
-   "pixelHash": "571b4f4639535f0b",
-   "contentHash": "fbd8646f602a28bc",
+   "pixelHash": "be821579358775df",
+   "contentHash": "cacd29cb422caa88",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -9155,21 +8873,22 @@
    },
    "scores": {
     "C1": 9,
-    "C2": 7,
+    "C2": 8,
     "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "fbd8646f602a28bc",
+    "contentHash": "cacd29cb422caa88",
     "commit": null,
-    "line": 31
+    "line": 33
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
-    "P1 · C2 · the item 7 x 3 x 3 · The setting is Easy pair = \"A pair that makes 10 (2 and 5)\" (the default), but the card deals 7 x 3 x 3: no 2 and 5 in it. Paper and the online worksheet use the 2-and-5 sets up first; the practice card does not. With no page position dealTiered deals the whole list, where only 8 of 44 sets (42 for both ways) hold 2 and 5 (3 of 29 to 31 within 30). Expected: a set with 2 and 5 while any is unused.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
     "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
@@ -9186,8 +8905,8 @@
    "optsKey": null,
    "seed": 42161,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep29/card-1280.png",
-   "pixelHash": "37c0ecf1a7fd597f",
-   "contentHash": "526f1a30d6c087b2",
+   "pixelHash": "c4f3e4f2a28611c0",
+   "contentHash": "ed6ef680df26034b",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -9205,12 +8924,19 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "526f1a30d6c087b2",
+    "contentHash": "ed6ef680df26034b",
     "commit": null,
-    "line": 65
-   }
+    "line": 30
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|screen|card|1366x768",
@@ -9224,8 +8950,8 @@
    "optsKey": null,
    "seed": 42162,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep30/card-1366x768.png",
-   "pixelHash": "6cbad3af58c04551",
-   "contentHash": "034fb23b9e3f7e68",
+   "pixelHash": "4e6ef681fbe33e76",
+   "contentHash": "6292877d17fc48fb",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -9243,12 +8969,19 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "034fb23b9e3f7e68",
+    "contentHash": "6292877d17fc48fb",
     "commit": null,
-    "line": 66
-   }
+    "line": 31
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|screen|card|820",
@@ -9281,12 +9014,19 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1d8be462a0e25eea",
     "commit": null,
-    "line": 67
-   }
+    "line": 32
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "V1 · C2 · later cards of a session · Live play goes round 8 sets; a set can come back two cards later where one round meets the next (dealer run in node: 1 2 1).",
+    "N3 · C3 · cell · The chain is centred with free white on both sides; nothing is cut off or scrolls sideways.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|screen|quiz|1280",
@@ -9378,7 +9118,7 @@
    "optsKey": null,
    "seed": 42142,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep10/scripted-model-L-key-p1.png",
-   "pixelHash": "dadc1e6e19ad2645",
+   "pixelHash": "19d317063171cf09",
    "contentHash": "2d0f4e216586e102",
    "measured": {
     "cells": 4,
@@ -9414,12 +9154,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "2d0f4e216586e102",
     "commit": null,
-    "line": 20
-   }
+    "line": 11
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 385 px (27 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|scripted-model|L|pupil|p1",
@@ -9434,7 +9180,7 @@
    "optsKey": null,
    "seed": 42142,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep10/scripted-model-L-p1.png",
-   "pixelHash": "dadc1e6e19ad2645",
+   "pixelHash": "19d317063171cf09",
    "contentHash": "23c3b77290d6e34d",
    "measured": {
     "cells": 4,
@@ -9470,12 +9216,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "23c3b77290d6e34d",
     "commit": null,
-    "line": 19
-   }
+    "line": 10
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 385 px (27 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|scripted-model|M|key|p1",
@@ -9490,7 +9242,7 @@
    "optsKey": null,
    "seed": 42141,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep9/scripted-model-M-key-p1.png",
-   "pixelHash": "e1400b54daf4dce3",
+   "pixelHash": "91117f81d1b50ef3",
    "contentHash": "d90b31ac36fefb83",
    "measured": {
     "cells": 4,
@@ -9526,16 +9278,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "d90b31ac36fefb83",
     "commit": null,
-    "line": 6
+    "line": 9
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 573 px (40 % of the body) is white between the frame and the footer. The four states of the one example are complete and nothing is left to deal on this one-page role.",
+    "N3 · C3 · page foot · 569 px (40 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -9552,7 +9304,7 @@
    "optsKey": null,
    "seed": 42141,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c1/multiplication__multiply_three_numbers__ep9/scripted-model-M-p1.png",
-   "pixelHash": "e1400b54daf4dce3",
+   "pixelHash": "91117f81d1b50ef3",
    "contentHash": "1e83eca230374f63",
    "measured": {
     "cells": 4,
@@ -9588,16 +9340,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1e83eca230374f63",
     "commit": null,
-    "line": 5
+    "line": 8
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "N3 · C3 · page foot · 573 px (40 % of the body) is white between the frame and the footer. The four states of the one example are complete and nothing is left to deal on this one-page role.",
+    "N3 · C3 · page foot · 569 px (40 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -9657,14 +9409,7 @@
     "contentHash": "d90ceda6b2bfab20",
     "commit": null,
     "line": 22
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "S2k · C3 · key, the written example · The tails of p and y in \"easy pair\" come to the answer line (0-2 px clear).",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|stretch|L|pupil|p1",
@@ -9722,13 +9467,7 @@
     "contentHash": "85b75e029ea00981",
     "commit": null,
     "line": 21
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|stretch|M|key|p1",
@@ -9781,17 +9520,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "4f9be3cd9500278f",
     "commit": null,
-    "line": 20
+    "line": 21
    },
    "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
+    "N1 · C1 · I found ___ answers · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row.",
     "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "S2k · C3 · key, the written example · The tails of p and y in \"easy pair\" come to the answer line (0-2 px clear).",
+    "S2k · C3 · key writing · The tails of p and y in \"easy pair\" come to the answer line.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },
@@ -9851,13 +9590,7 @@
     "contentHash": "2212ff1c802d0f27",
     "commit": null,
     "line": 19
-   },
-   "defects": [
-    "N1 · C1 · line \"I found ___ answers\" · The prompt asks for OTHER ways, but the key writes 4, counting the grey example row; a pupil who finds the three others may write 3.",
-    "T1 · C2 · table · The table has exactly as many rows as there are ways (4), so a full table answers \"I found them all\".",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
-    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
-   ]
+   }
   },
   {
    "id": "multiplication:multiply_three_numbers|test|L|key|p1",
@@ -9964,12 +9697,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "f004ee0111286620",
     "commit": null,
-    "line": 11
-   }
+    "line": 3
+   },
+   "defects": [
+    "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
+    "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
+    "N3 · C3 · page foot · 105 px (7 % of the body) is white between the frame and the footer.",
+    "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
+   ]
   },
   {
    "id": "multiplication:multiply_three_numbers|test|M|key|p1",
@@ -10021,17 +9760,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "432e5f8dfaececd2",
     "commit": null,
-    "line": 1
+    "line": 2
    },
    "defects": [
     "N1 · C1 · chains · The working box and the product slot carry no label; the pupil must infer which is the final answer.",
     "N2 · C2 · item set · Almost every easy pair is 2 and 5 (ruling 2), so the first product can be written without reading.",
-    "S4 · C2 · item 9 · 5 x 4 x 5 = 100 gets wider boxes than the other items: it shifts the = column and hints at three digits.",
-    "N3 · C3 · page foot · 26 px (2 % of the body) is white between the frame and the footer.",
+    "S4 · C2 · item 9 · 5 x 4 x 5 = 100 gets wider boxes than the other items and hints at three digits.",
+    "N3 · C3 · page foot · 22 px (2 % of the body) is white between the frame and the footer.",
     "N4 · C4 · signs · Signs (x, =) print heavier than the digits beside them."
    ]
   },

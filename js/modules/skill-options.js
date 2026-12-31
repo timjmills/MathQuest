@@ -4204,7 +4204,7 @@ const LF_ALGEBRA_MIXED_OPTIONS = {
         {
             id: 'mnForm', label: 'Write the answer in', type: 'enum', default: 'diagram', group: 'difficulty',
             values: [{ v: 'diagram', l: 'The part-whole diagram' }, { v: 'eq', l: 'A number sentence: 2 3/4 = [ ] + [ ]/[ ]' }],
-            appliesTo: (cur) => cur.mnTask !== 'compose', appliesBase: { mnTask: 'partition' },
+            appliesTo: (cur) => cur.mnTask !== 'compose' && cur.mnTask !== 'name', appliesBase: { mnTask: 'partition' },
             help: 'The number sentence is the faded form (and the exit-slip form): the same parts, written after the equals sign.',
         },
     ],

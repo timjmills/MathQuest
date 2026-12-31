@@ -4,7 +4,7 @@
  "name": "lf-algebra-r1-c3",
  "template": null,
  "envelope": null,
- "args": "--sample /tmp/rev1/critic-3.sample.json --golden diff --golden-name lf-algebra-r1-c3 --recheck --round 3",
+ "args": "--sample /tmp/rev1/critic-3.sample.json --golden diff --golden-name lf-algebra-r1-c3 --recheck --round 4",
  "ruleSet": "87bd7550687a9ddb",
  "ruleSetFiles": {
   "design/audit/RUBRIC.md": "4e96cfffaedcecae",
@@ -14,7 +14,7 @@
   "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
   "design/PROBLEM_TYPES.md": "5eb4215072665045"
  },
- "round": 3,
+ "round": 4,
  "written": "2026-12-31",
  "renders": "tests/audit-runs/golden-diff/lf-algebra-r1-c3",
  "skills": [
@@ -510,13 +510,7 @@
     "contentHash": "9de8e15beffa5973",
     "commit": null,
     "line": 93
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|error-analysis|M|key|p1",
@@ -575,13 +569,7 @@
     "contentHash": "840ea2dc0b662005",
     "commit": null,
     "line": 92
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m14 · C4 · key answer row · the answer row sits 0.5-1 mm off its place on the pupil page"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|error-analysis|M|pupil|p1",
@@ -635,17 +623,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "34c63486f4c56337",
     "commit": null,
-    "line": 91
+    "line": 49
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -704,13 +692,7 @@
     "contentHash": "e77d30fcb16549f1",
     "commit": null,
     "line": 89
-   },
-   "defects": [
-    "m12 · C1 · band heading · \"Guided Practice\" and its instruction each wrap to two tight lines",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|guided|L|key|p2",
@@ -768,13 +750,7 @@
     "contentHash": "55fa146c40f78237",
     "commit": null,
     "line": 90
-   },
-   "defects": [
-    "m12 · C1 · band heading · \"Guided Practice\" and its instruction each wrap to two tight lines",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|guided|L|pupil|p1",
@@ -832,13 +808,7 @@
     "contentHash": "e7e2cdd29495e57d",
     "commit": null,
     "line": 87
-   },
-   "defects": [
-    "m12 · C1 · band heading · \"Guided Practice\" and its instruction each wrap to two tight lines",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|guided|L|pupil|p2",
@@ -892,13 +862,7 @@
     "contentHash": "9808c2e3d56f3d8b",
     "commit": null,
     "line": 88
-   },
-   "defects": [
-    "m12 · C1 · band heading · \"Guided Practice\" and its instruction each wrap to two tight lines",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|guided|M|key|p1",
@@ -951,17 +915,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b2749895d15d97cf",
     "commit": null,
-    "line": 85
+    "line": 48
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m1 · C3 · cells and page foot · the four bars are stacked here and 2 x 2 on page 2; about 13 % white foot",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -1020,13 +984,7 @@
     "contentHash": "7677b0f711e8f227",
     "commit": null,
     "line": 86
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|guided|M|pupil|p1",
@@ -1084,13 +1042,7 @@
     "contentHash": "98e8a479701260ee",
     "commit": null,
     "line": 83
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|guided|M|pupil|p2",
@@ -1144,13 +1096,7 @@
     "contentHash": "d8d5f4f074efd201",
     "commit": null,
     "line": 84
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|L|key|p1",
@@ -1208,13 +1154,7 @@
     "contentHash": "3b9f32d50623e631",
     "commit": null,
     "line": 74
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|L|pupil|p1",
@@ -1267,17 +1207,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "75381e2131d16d31",
     "commit": null,
-    "line": 73
+    "line": 37
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -1336,13 +1276,7 @@
     "contentHash": "446553b997c6e609",
     "commit": null,
     "line": 72
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:1bb3f4c2|key|p1",
@@ -1397,12 +1331,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "bc1e4ee0d85d2add",
     "commit": null,
-    "line": 179
-   }
+    "line": 65
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:1bb3f4c2|pupil|p1",
@@ -1522,13 +1462,7 @@
     "contentHash": "2eedca4f779c04c2",
     "commit": null,
     "line": 128
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:651879bf|pupil|p1",
@@ -1588,13 +1522,7 @@
     "contentHash": "203837e99fa530b1",
     "commit": null,
     "line": 127
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:6785324b|key|p1",
@@ -1654,13 +1582,7 @@
     "contentHash": "9479ac85ea58e6c7",
     "commit": null,
     "line": 122
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:6785324b|pupil|p1",
@@ -1715,17 +1637,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "59dd27ce1f81cf2a",
     "commit": null,
-    "line": 121
+    "line": 64
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -1906,13 +1828,7 @@
     "contentHash": "4c779ffbbd8aca6e",
     "commit": null,
     "line": 126
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:ffc6d4d3|pupil|p1",
@@ -1972,13 +1888,7 @@
     "contentHash": "21569ea05e182372",
     "commit": null,
     "line": 125
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:fffb69d4|key|p1",
@@ -2038,13 +1948,7 @@
     "contentHash": "91157281b1eea2b8",
     "commit": null,
     "line": 119
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|independent|M|o:fffb69d4|pupil|p1",
@@ -2099,17 +2003,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "d7a1ea54d6641b10",
     "commit": null,
-    "line": 118
+    "line": 62
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -2168,13 +2072,7 @@
     "contentHash": "f2e8a8417765ca3e",
     "commit": null,
     "line": 71
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|lesson|L|key|p1",
@@ -2189,7 +2087,7 @@
    "optsKey": null,
    "seed": 87499,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep28/lesson-L-key-p1.png",
-   "pixelHash": "4cc81ad40e471c32",
+   "pixelHash": "3df30c59fdff885a",
    "contentHash": "234cc68d438322de",
    "measured": {
     "cells": 4,
@@ -2215,22 +2113,22 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 8
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "234cc68d438322de",
     "commit": null,
-    "line": 113
+    "line": 58
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m7 · C1 · step labels · short step labels wrap to two lines beside their numbers (\"Count the bars.\")",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "T1 · C3 · Say band, second line · the sentence wraps to two lines and the tail of the q in \"quarters\" stands on the rule under the band: 0 px clear at 150 dpi (tail ink to y 1516, rule from y 1517, x 187)",
-    "m9 · C4 · worked mixed number · the fraction part is about 0.7 mm taller than the whole box, so the captions under them do not line up"
+    "m23 · C3 · Say band · the wrapped sentence leaves one word on line 2; its first line is 5 px (0.8 mm) under the rule above and its last tail 3 px (0.5 mm) over the rule below, clear but tight",
+    "m9 · C4 · worked drawing · the fraction box is about 0.7 mm taller than the whole box, so the captions do not line up"
    ]
   },
   {
@@ -2290,13 +2188,7 @@
     "contentHash": "35f61b1e6471729c",
     "commit": null,
     "line": 114
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|lesson|L|key|p3",
@@ -2369,7 +2261,7 @@
    "optsKey": null,
    "seed": 87499,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep28/lesson-L-p1.png",
-   "pixelHash": "b8f63088cdab450b",
+   "pixelHash": "e4a646cf6a9d79ef",
    "contentHash": "b5ac2a282b52575d",
    "measured": {
     "cells": 4,
@@ -2395,22 +2287,22 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 8
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b5ac2a282b52575d",
     "commit": null,
-    "line": 110
+    "line": 57
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m7 · C1 · step labels · short step labels wrap to two lines beside their numbers (\"Count the bars.\")",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "T1 · C3 · Say band, second line · the sentence wraps to two lines and the tail of the q in \"quarters\" stands on the rule under the band: 0 px clear at 150 dpi (tail ink to y 1516, rule from y 1517, x 187)",
-    "m9 · C4 · worked mixed number · the fraction part is about 0.7 mm taller than the whole box, so the captions under them do not line up"
+    "m23 · C3 · Say band · the wrapped sentence leaves one word on line 2; its first line is 5 px (0.8 mm) under the rule above and its last tail 3 px (0.5 mm) over the rule below, clear but tight",
+    "m9 · C4 · worked drawing · the fraction box is about 0.7 mm taller than the whole box, so the captions do not line up"
    ]
   },
   {
@@ -2470,13 +2362,7 @@
     "contentHash": "5f84ba379fcc2c0e",
     "commit": null,
     "line": 111
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|lesson|L|pupil|p3",
@@ -2534,13 +2420,7 @@
     "contentHash": "71a47974f8f5c276",
     "commit": null,
     "line": 112
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|lesson|M|key|p1",
@@ -2555,7 +2435,7 @@
    "optsKey": null,
    "seed": 87498,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep27/lesson-M-key-p1.png",
-   "pixelHash": "3b664b2d7472c097",
+   "pixelHash": "031f45bb8e410377",
    "contentHash": "57d6712b873c73cc",
    "measured": {
     "cells": 4,
@@ -2586,17 +2466,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "57d6712b873c73cc",
     "commit": null,
-    "line": 107
+    "line": 55
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m7 · C1 · step labels · short step labels wrap to two lines beside their numbers (\"Count the bars.\")",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m9 · C4 · worked mixed number · the fraction part is about 0.7 mm taller than the whole box, so the captions under them do not line up"
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m9 · C4 · worked drawing · the fraction box is about 0.7 mm taller than the whole box, so the captions do not line up"
    ]
   },
   {
@@ -2656,14 +2536,7 @@
     "contentHash": "dbea3cbe97931968",
     "commit": null,
     "line": 108
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it",
-    "m11 · C3 · \"Warm-up:\" heading · the tail of the p is clear of the rule below by 1 px only (0.17 mm at 150 dpi); it no longer touches"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|lesson|M|key|p3",
@@ -2716,17 +2589,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "674415a8e1d80b87",
     "commit": null,
-    "line": 109
+    "line": 56
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -2742,7 +2615,7 @@
    "optsKey": null,
    "seed": 87498,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep27/lesson-M-p1.png",
-   "pixelHash": "ecd5d13b08f5ca6e",
+   "pixelHash": "1a887aa54ed40a99",
    "contentHash": "dad1e136106686c6",
    "measured": {
     "cells": 4,
@@ -2773,17 +2646,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "dad1e136106686c6",
     "commit": null,
-    "line": 104
+    "line": 54
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m7 · C1 · step labels · short step labels wrap to two lines beside their numbers (\"Count the bars.\")",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m9 · C4 · worked mixed number · the fraction part is about 0.7 mm taller than the whole box, so the captions under them do not line up"
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m9 · C4 · worked drawing · the fraction box is about 0.7 mm taller than the whole box, so the captions do not line up"
    ]
   },
   {
@@ -2843,14 +2716,7 @@
     "contentHash": "132a5af2b302ae0e",
     "commit": null,
     "line": 105
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it",
-    "m11 · C3 · \"Warm-up:\" heading · the tail of the p is clear of the rule below by 1 px only (0.17 mm at 150 dpi); it no longer touches"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|lesson|M|pupil|p3",
@@ -2908,13 +2774,7 @@
     "contentHash": "39df683bf213be98",
     "commit": null,
     "line": 106
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|mixed-practice|L|key|p1",
@@ -3088,13 +2948,7 @@
     "contentHash": "95c3844ea0eb0e4f",
     "commit": null,
     "line": 100
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|mixed-practice|M|pupil|p1",
@@ -3152,13 +3006,7 @@
     "contentHash": "78e0225d4e8bc568",
     "commit": null,
     "line": 99
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|more-practice|L|key|p1",
@@ -3216,13 +3064,7 @@
     "contentHash": "2fc7d165e541b82a",
     "commit": null,
     "line": 75
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|more-practice|L|pupil|p1",
@@ -3436,13 +3278,7 @@
     "contentHash": "c8df73326895723c",
     "commit": null,
     "line": 124
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|o:651879bf|screen|card|1280",
@@ -3522,13 +3358,7 @@
     "contentHash": "c476775f1988abba",
     "commit": null,
     "line": 123
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|o:efc609e9|screen|card|1280",
@@ -3563,12 +3393,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1927a4ddd02ed9e2",
     "commit": null,
-    "line": 148
-   }
+    "line": 63
+   },
+   "defects": [
+    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|o:ffc6d4d3|screen|card|1280",
@@ -3648,13 +3484,7 @@
     "contentHash": "c8df73326895723c",
     "commit": null,
     "line": 120
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|opener|L|key|p1",
@@ -3669,7 +3499,7 @@
    "optsKey": null,
    "seed": 87479,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep8/opener-L-key-p1.png",
-   "pixelHash": "1c94ab85b9acddce",
+   "pixelHash": "9ac7a10bedf0d877",
    "contentHash": "a48d115f60353de9",
    "measured": {
     "cells": 2,
@@ -3707,17 +3537,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a48d115f60353de9",
     "commit": null,
-    "line": 78
+    "line": 42
    },
    "defects": [
-    "m21 · C1 · Steps · the step lines wrap",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -3733,7 +3563,7 @@
    "optsKey": null,
    "seed": 87479,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep8/opener-L-p1.png",
-   "pixelHash": "2632e7da771b6a29",
+   "pixelHash": "f2604eacd29b173c",
    "contentHash": "5b9cdc10bf1457d9",
    "measured": {
     "cells": 2,
@@ -3771,12 +3601,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5b9cdc10bf1457d9",
     "commit": null,
-    "line": 106
-   }
+    "line": 41
+   },
+   "defects": [
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|opener|M|key|p1",
@@ -3791,7 +3627,7 @@
    "optsKey": null,
    "seed": 87478,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep7/opener-M-key-p1.png",
-   "pixelHash": "fbb94abeb6dc1eec",
+   "pixelHash": "a5cd2b72ee1e56f2",
    "contentHash": "014be9e63845574f",
    "measured": {
     "cells": 2,
@@ -3829,17 +3665,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "014be9e63845574f",
     "commit": null,
-    "line": 77
+    "line": 40
    },
    "defects": [
-    "m21 · C1 · Steps · the step lines wrap",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -3855,7 +3691,7 @@
    "optsKey": null,
    "seed": 87478,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep7/opener-M-p1.png",
-   "pixelHash": "c037a36414c07959",
+   "pixelHash": "d1837d9c4ace30fa",
    "contentHash": "8b14a37594ca65e6",
    "measured": {
     "cells": 2,
@@ -3893,17 +3729,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "8b14a37594ca65e6",
     "commit": null,
-    "line": 76
+    "line": 39
    },
    "defects": [
-    "m21 · C1 · Steps · the step lines wrap",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -3961,13 +3797,7 @@
     "contentHash": "95418d1121f45b3e",
     "commit": null,
     "line": 98
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m15 · C2 · both sections · two sections have the same instruction, and one uses number lines although the skill uses bars",
-    "m16 · C3 · page foot · 10-15 % white foot and a footer list that wraps",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|pre-skill-check|L|pupil|p1",
@@ -4019,12 +3849,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5fa15c5439b0fe8a",
     "commit": null,
-    "line": 134
-   }
+    "line": 51
+   },
+   "defects": [
+    "m17 · C1 · number lines · 0 and 1 are the only labels and the smallest text in the cell",
+    "m15 · C2 · sections 1 and 3 · both sections say \"Write the fraction.\" and one uses number lines although the skill uses bars",
+    "m16 · C3 · page foot · the footer list of skill ids wraps to two lines",
+    "m18 · C4 · section strips · the section instruction starts 3-4 mm right of the frame other strips start at"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|pre-skill-check|M|key|p1",
@@ -4081,13 +3917,7 @@
     "contentHash": "bb9c0683deb223c5",
     "commit": null,
     "line": 97
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m15 · C2 · both sections · two sections have the same instruction, and one uses number lines although the skill uses bars",
-    "m16 · C3 · page foot · 10-15 % white foot and a footer list that wraps",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|pre-skill-check|M|pupil|p1",
@@ -4144,13 +3974,7 @@
     "contentHash": "7c85d32c5e398334",
     "commit": null,
     "line": 96
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m15 · C2 · both sections · two sections have the same instruction, and one uses number lines although the skill uses bars",
-    "m16 · C3 · page foot · 10-15 % white foot and a footer list that wraps",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|reason-it|L|key|p1",
@@ -4555,17 +4379,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "e41ef7d376a9227f",
     "commit": null,
-    "line": 95
+    "line": 50
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m22 · C2 · items · the wholes run 1, 2, 3 and equal the item numbers on this page",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -4624,13 +4448,7 @@
     "contentHash": "d157bfef71094e0b",
     "commit": null,
     "line": 94
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|screen|card|1024",
@@ -4663,17 +4481,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "cfe3a1e673373075",
     "commit": null,
-    "line": 116
+    "line": 60
    },
    "defects": [
     "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
    ]
   },
   {
@@ -4726,7 +4544,7 @@
    "optsKey": null,
    "seed": 87501,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep30/card-1366x768.png",
-   "pixelHash": "f972b22a442d4c9c",
+   "pixelHash": "8413d0893eccba7a",
    "contentHash": "d66d7154407d9db1",
    "measured": {
     "hScroll": 0,
@@ -4745,17 +4563,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "d66d7154407d9db1",
     "commit": null,
-    "line": 115
+    "line": 59
    },
    "defects": [
     "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
    ]
   },
   {
@@ -4808,7 +4626,7 @@
    "optsKey": null,
    "seed": 87505,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep34/quiz-1280.png",
-   "pixelHash": "ba12a57dfdb05cc2",
+   "pixelHash": "5d958529f0d4e408",
    "contentHash": "06ab1d45bf578e0c",
    "measured": {
     "hScroll": 0,
@@ -4828,12 +4646,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "06ab1d45bf578e0c",
     "commit": null,
-    "line": 169
-   }
+    "line": 61
+   },
+   "defects": [
+    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|screen|worksheet|1280",
@@ -4871,13 +4695,7 @@
     "contentHash": "4e331a5e04bf4ecb",
     "commit": null,
     "line": 117
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|scripted-model|L|key|p1",
@@ -4930,12 +4748,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a15097a472201b08",
     "commit": null,
-    "line": 114
-   }
+    "line": 46
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m20 · C4 · page head · the key page says \"Name\", not \"Answer Key\""
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|scripted-model|L|key|p2",
@@ -4950,7 +4774,7 @@
    "optsKey": null,
    "seed": 87481,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep10/scripted-model-L-key-p2.png",
-   "pixelHash": "0cf5521af419172e",
+   "pixelHash": "ac209000b7dfb6b3",
    "contentHash": "22ca67e4cc715763",
    "measured": {
     "cells": 2,
@@ -4988,12 +4812,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "22ca67e4cc715763",
     "commit": null,
-    "line": 115
-   }
+    "line": 47
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m20 · C4 · page head · the key page says \"Name\", not \"Answer Key\""
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|scripted-model|L|pupil|p1",
@@ -5066,7 +4896,7 @@
    "optsKey": null,
    "seed": 87481,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep10/scripted-model-L-p2.png",
-   "pixelHash": "0cf5521af419172e",
+   "pixelHash": "ac209000b7dfb6b3",
    "contentHash": "7477de67e2a45268",
    "measured": {
     "cells": 2,
@@ -5104,12 +4934,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7477de67e2a45268",
     "commit": null,
-    "line": 113
-   }
+    "line": 45
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|scripted-model|M|key|p1",
@@ -5167,13 +5003,7 @@
     "contentHash": "32a8dcd808b80fc6",
     "commit": null,
     "line": 81
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m20 · C4 · header · the key page says \"Name\", not \"Answer Key\""
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|scripted-model|M|key|p2",
@@ -5188,7 +5018,7 @@
    "optsKey": null,
    "seed": 87480,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep9/scripted-model-M-key-p2.png",
-   "pixelHash": "7f3a30683e8a9445",
+   "pixelHash": "ab3e4ab83059af94",
    "contentHash": "af38904bf9ee40ea",
    "measured": {
     "cells": 2,
@@ -5226,17 +5056,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "af38904bf9ee40ea",
     "commit": null,
-    "line": 82
+    "line": 44
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m20 · C4 · header · the key page says \"Name\", not \"Answer Key\""
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m20 · C4 · page head · the key page says \"Name\", not \"Answer Key\""
    ]
   },
   {
@@ -5295,13 +5125,7 @@
     "contentHash": "65780b1a8e04125c",
     "commit": null,
     "line": 79
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|scripted-model|M|pupil|p2",
@@ -5316,7 +5140,7 @@
    "optsKey": null,
    "seed": 87480,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__name_mixed_from_model__ep9/scripted-model-M-p2.png",
-   "pixelHash": "7f3a30683e8a9445",
+   "pixelHash": "ab3e4ab83059af94",
    "contentHash": "b61dc5ab76221b79",
    "measured": {
     "cells": 2,
@@ -5354,17 +5178,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b61dc5ab76221b79",
     "commit": null,
-    "line": 80
+    "line": 43
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -5476,12 +5300,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "8d7135d78779da11",
     "commit": null,
-    "line": 150
-   }
+    "line": 53
+   },
+   "defects": [
+    "m12 · C1 · table · the traced example row is light grey and regular weight beside bold answers",
+    "m13 · C2 · table rows · the number of rows equals the number of ways, so \"I found them all\" is given away",
+    "m19 · C3 · cell · about 17.5 % of the cell is white above the work and again below it",
+    "m25 · C4 · right of the table · the closing lines sit low beside an empty area"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|stretch|M|key|p1",
@@ -5539,13 +5369,7 @@
     "contentHash": "99c7df73996a9688",
     "commit": null,
     "line": 103
-   },
-   "defects": [
-    "m17 · C1 · table · both columns are headed \"part\" and the grey first row is not labelled as an example",
-    "m18 · C2 · table · the number of rows equals the number of ways, which answers the last question",
-    "m19 · C3 · cell · about 18.5 % of the cell is white above the work and again below",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|stretch|M|pupil|p1",
@@ -5603,13 +5427,7 @@
     "contentHash": "21f8a239dc129e8d",
     "commit": null,
     "line": 102
-   },
-   "defects": [
-    "m17 · C1 · table · both columns are headed \"part\" and the grey first row is not labelled as an example",
-    "m18 · C2 · table · the number of rows equals the number of ways, which answers the last question",
-    "m19 · C3 · cell · about 18.5 % of the cell is white above the work and again below",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:name_mixed_from_model|test|L|key|p1",
@@ -5662,12 +5480,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "830a0838edce66ba",
     "commit": null,
-    "line": 103
-   }
+    "line": 38
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|test|L|pupil|p1",
@@ -5954,12 +5778,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c54a3cf17ba3e3c1",
     "commit": null,
-    "line": 142
-   }
+    "line": 52
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:name_mixed_from_model|true-false|M|key|p1",
@@ -6077,13 +5907,7 @@
     "contentHash": "0318301db396748b",
     "commit": null,
     "line": 101
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|error-analysis|L|key|p1",
@@ -6259,13 +6083,7 @@
     "contentHash": "dc422e1362a619a4",
     "commit": null,
     "line": 30
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m13 · C2 · both items · both items have 3 wholes (3 1/2 and 3 2/4, equal in value), so the go-round of wholes does not reach this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m14 · C4 · key answer row · the answer row sits 0.5-1 mm off its place on the pupil page"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|error-analysis|M|pupil|p1",
@@ -6323,13 +6141,7 @@
     "contentHash": "d7ee145d50e931f9",
     "commit": null,
     "line": 29
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m13 · C2 · both items · both items have 3 wholes (3 1/2 and 3 2/4, equal in value), so the go-round of wholes does not reach this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|guided|L|key|p1",
@@ -6386,13 +6198,7 @@
     "contentHash": "334bbdf83f4bf27a",
     "commit": null,
     "line": 27
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|guided|L|key|p2",
@@ -6444,17 +6250,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b172f97f4c79b89d",
     "commit": null,
-    "line": 28
+    "line": 13
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -6507,17 +6313,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "722af465b464d18d",
     "commit": null,
-    "line": 25
+    "line": 12
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -6575,13 +6381,7 @@
     "contentHash": "0b20080005a51477",
     "commit": null,
     "line": 26
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|guided|M|key|p1",
@@ -6638,13 +6438,7 @@
     "contentHash": "278766f6f418392d",
     "commit": null,
     "line": 23
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|guided|M|key|p2",
@@ -6701,13 +6495,7 @@
     "contentHash": "8aa83f7871e6d507",
     "commit": null,
     "line": 24
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|guided|M|pupil|p1",
@@ -6764,13 +6552,7 @@
     "contentHash": "dd22cf1400d0808d",
     "commit": null,
     "line": 21
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|guided|M|pupil|p2",
@@ -6827,13 +6609,7 @@
     "contentHash": "67de041ba03de068",
     "commit": null,
     "line": 22
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m1 · C3 · page · page 1 stacks four bars and page 2 draws them 2 x 2; page 2 leaves about 23 % of the page white at its foot",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|L|key|p1",
@@ -6890,13 +6666,7 @@
     "contentHash": "97441690d12fd022",
     "commit": null,
     "line": 4
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|L|pupil|p1",
@@ -6953,13 +6723,7 @@
     "contentHash": "7d6e02ca0d955b08",
     "commit": null,
     "line": 3
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|key|p1",
@@ -7016,13 +6780,7 @@
     "contentHash": "2a1c4a11fa3a6eaa",
     "commit": null,
     "line": 2
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:1bb3f4c2|key|p1",
@@ -7081,13 +6839,7 @@
     "contentHash": "28725f9896275144",
     "commit": null,
     "line": 66
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:1bb3f4c2|pupil|p1",
@@ -7141,17 +6893,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "21a71b2a29484c3d",
     "commit": null,
-    "line": 65
+    "line": 33
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -7211,13 +6963,7 @@
     "contentHash": "d62ec4151b5cd91f",
     "commit": null,
     "line": 70
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:651879bf|pupil|p1",
@@ -7271,17 +7017,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c518163258d75296",
     "commit": null,
-    "line": 69
+    "line": 35
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -7341,13 +7087,7 @@
     "contentHash": "156d00cf2414d0f1",
     "commit": null,
     "line": 64
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:6785324b|pupil|p1",
@@ -7406,13 +7146,7 @@
     "contentHash": "609dc1207e636787",
     "commit": null,
     "line": 63
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:efc609e9|key|p1",
@@ -7589,13 +7323,7 @@
     "contentHash": "ffc1a0d1c5d84796",
     "commit": null,
     "line": 68
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:ffc6d4d3|pupil|p1",
@@ -7654,13 +7382,7 @@
     "contentHash": "6b4d607ec3fb6a36",
     "commit": null,
     "line": 67
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:fffb69d4|key|p1",
@@ -7719,13 +7441,7 @@
     "contentHash": "a29d2c5bef55484d",
     "commit": null,
     "line": 61
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|o:fffb69d4|pupil|p1",
@@ -7784,13 +7500,7 @@
     "contentHash": "9b3b0fe912889e60",
     "commit": null,
     "line": 60
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|independent|M|pupil|p1",
@@ -7847,13 +7557,7 @@
     "contentHash": "4e9a2c514d798199",
     "commit": null,
     "line": 1
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|lesson|L|key|p1",
@@ -7868,7 +7572,7 @@
    "optsKey": null,
    "seed": 32902,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep28/lesson-L-key-p1.png",
-   "pixelHash": "9bc742cfd8878982",
+   "pixelHash": "1c3358ed9c2faa96",
    "contentHash": "ffe4f5cf66209117",
    "measured": {
     "cells": 4,
@@ -7899,17 +7603,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "ffe4f5cf66209117",
     "commit": null,
-    "line": 53
+    "line": 29
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m7 · C1 · step labels · short step labels wrap to two lines beside their numbers (\"Read the parts.\", \"Say it.\")",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -7969,13 +7673,7 @@
     "contentHash": "fee744a376261428",
     "commit": null,
     "line": 54
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|lesson|L|key|p3",
@@ -8047,7 +7745,7 @@
    "optsKey": null,
    "seed": 32902,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep28/lesson-L-p1.png",
-   "pixelHash": "3ff819cab7a16649",
+   "pixelHash": "4a4c9c121d5a4e6f",
    "contentHash": "dd60e05fe8ccf3fe",
    "measured": {
     "cells": 4,
@@ -8078,17 +7776,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "dd60e05fe8ccf3fe",
     "commit": null,
-    "line": 51
+    "line": 27
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m7 · C1 · step labels · short step labels wrap to two lines beside their numbers (\"Read the parts.\", \"Say it.\")",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -8148,13 +7846,7 @@
     "contentHash": "e4dda488e78efe8c",
     "commit": null,
     "line": 52
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|lesson|L|pupil|p3",
@@ -8206,12 +7898,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a94ef02065c3d61e",
     "commit": null,
-    "line": 66
-   }
+    "line": 28
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|lesson|M|key|p1",
@@ -8226,7 +7924,7 @@
    "optsKey": null,
    "seed": 32901,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep27/lesson-M-key-p1.png",
-   "pixelHash": "fbc80ca76414ec5a",
+   "pixelHash": "a51ec1304e13c8e9",
    "contentHash": "e0fb610bad6804fe",
    "measured": {
     "cells": 4,
@@ -8257,17 +7955,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "e0fb610bad6804fe",
     "commit": null,
-    "line": 48
+    "line": 26
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -8327,14 +8025,7 @@
     "contentHash": "dcbd8ec877bcc597",
     "commit": null,
     "line": 49
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it",
-    "m11 · C3 · \"Warm-up:\" heading · the tail of the p is clear of the rule below by 1 px only (0.17 mm at 150 dpi); it no longer touches"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|lesson|M|key|p3",
@@ -8391,13 +8082,7 @@
     "contentHash": "06c464c26ac48fe0",
     "commit": null,
     "line": 50
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|lesson|M|pupil|p1",
@@ -8412,7 +8097,7 @@
    "optsKey": null,
    "seed": 32901,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep27/lesson-M-p1.png",
-   "pixelHash": "111dac0d37797c38",
+   "pixelHash": "21fb4d1ea85658be",
    "contentHash": "a308655808a1dd94",
    "measured": {
     "cells": 4,
@@ -8443,17 +8128,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a308655808a1dd94",
     "commit": null,
-    "line": 45
+    "line": 24
    },
    "defects": [
-    "m7 · C1 · step labels · \"Say it.\", \"Read the parts.\" and \"Count the bars.\" wrap to two lines beside their numbers",
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
     "m8 · C2 · step 4 and the Say band · step 4 and the Say band give the same sentence twice",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -8508,18 +8193,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7eee4e14eae482e3",
     "commit": null,
-    "line": 46
+    "line": 25
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m10 · C3 · Warm-up and Guided cells · cell borders double into a heavier line where they meet the band",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it",
-    "m11 · C3 · \"Warm-up:\" heading · the tail of the p is clear of the rule below by 1 px only (0.17 mm at 150 dpi); it no longer touches"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m11 · C3 · \"Warm-up:\" strip · the tail of the p is clear of the rule below by 1 px (0.17 mm at 150 dpi)",
+    "m10 · C4 · cell borders · cell borders double into a heavier line where they meet the band"
    ]
   },
   {
@@ -8577,13 +8261,7 @@
     "contentHash": "a87fd3b6d6961859",
     "commit": null,
     "line": 47
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|mixed-practice|L|key|p1",
@@ -8754,13 +8432,7 @@
     "contentHash": "76e1b08284374e9f",
     "commit": null,
     "line": 37
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|mixed-practice|M|pupil|p1",
@@ -8817,13 +8489,7 @@
     "contentHash": "4709dc879608f203",
     "commit": null,
     "line": 36
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|more-practice|L|key|p1",
@@ -8880,13 +8546,7 @@
     "contentHash": "8930e91733f30aab",
     "commit": null,
     "line": 8
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|more-practice|L|pupil|p1",
@@ -8943,13 +8603,7 @@
     "contentHash": "44b1c3b00fa59db4",
     "commit": null,
     "line": 7
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|more-practice|M|key|p1",
@@ -9001,17 +8655,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7c1d8d58874aec7e",
     "commit": null,
-    "line": 6
+    "line": 1
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m22 · C2 · items · the wholes run 1, 2, 3 and equal the item numbers on this page",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -9069,13 +8723,7 @@
     "contentHash": "abd19a60541e0ffb",
     "commit": null,
     "line": 5
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m22 · C2 · items · the wholes run 1, 2, 3 and so equal the item numbers on this page",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|o:1bb3f4c2|screen|card|1280",
@@ -9131,7 +8779,7 @@
    "optsKey": "651879bf",
    "seed": 32920,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep46-o651879bf/card-1280.png",
-   "pixelHash": "1ab91c1b1f0cd486",
+   "pixelHash": "2187105dc0289879",
    "contentHash": "dc6ed19314fd807b",
    "measured": {
     "hScroll": 0,
@@ -9150,12 +8798,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "dc6ed19314fd807b",
     "commit": null,
-    "line": 91
-   }
+    "line": 36
+   },
+   "defects": [
+    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|o:6785324b|screen|card|1280",
@@ -9230,12 +8884,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "04bb076f218b872a",
     "commit": null,
-    "line": 52
-   }
+    "line": 32
+   },
+   "defects": [
+    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|o:ffc6d4d3|screen|card|1280",
@@ -9270,12 +8930,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "81ad5d20385262f8",
     "commit": null,
-    "line": 53
-   }
+    "line": 34
+   },
+   "defects": [
+    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|o:fffb69d4|screen|card|1280",
@@ -9315,13 +8981,7 @@
     "contentHash": "6b4493e16db88f3a",
     "commit": null,
     "line": 62
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|opener|L|key|p1",
@@ -9336,7 +8996,7 @@
    "optsKey": null,
    "seed": 32882,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep8/opener-L-key-p1.png",
-   "pixelHash": "d0dee7091b6716bb",
+   "pixelHash": "824a60aead706fdb",
    "contentHash": "21a81a3baa6ecadb",
    "measured": {
     "cells": 2,
@@ -9373,12 +9033,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "21a81a3baa6ecadb",
     "commit": null,
-    "line": 16
-   }
+    "line": 7
+   },
+   "defects": [
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|opener|L|pupil|p1",
@@ -9393,7 +9059,7 @@
    "optsKey": null,
    "seed": 32882,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep8/opener-L-p1.png",
-   "pixelHash": "cdfdb37278bae7ca",
+   "pixelHash": "285771c1d50bb1a8",
    "contentHash": "c93f4040d49ab206",
    "measured": {
     "cells": 2,
@@ -9430,12 +9096,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c93f4040d49ab206",
     "commit": null,
-    "line": 15
-   }
+    "line": 6
+   },
+   "defects": [
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|opener|M|key|p1",
@@ -9450,7 +9122,7 @@
    "optsKey": null,
    "seed": 32881,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep7/opener-M-key-p1.png",
-   "pixelHash": "8c95427ff929e4df",
+   "pixelHash": "0ae2574585932194",
    "contentHash": "1cabcb5b4057f1dc",
    "measured": {
     "cells": 2,
@@ -9487,17 +9159,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1cabcb5b4057f1dc",
     "commit": null,
-    "line": 14
+    "line": 5
    },
    "defects": [
-    "m21 · C1 · Steps · the step lines wrap",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -9513,7 +9185,7 @@
    "optsKey": null,
    "seed": 32881,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep7/opener-M-p1.png",
-   "pixelHash": "999ec70976dbabf2",
+   "pixelHash": "6136421376db49f8",
    "contentHash": "dc8e51cfed58b679",
    "measured": {
     "cells": 2,
@@ -9550,17 +9222,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "dc8e51cfed58b679",
     "commit": null,
-    "line": 13
+    "line": 4
    },
    "defects": [
-    "m21 · C1 · Steps · the step lines wrap",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m21 · C1 · Steps · the step lines wrap to two lines",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m24 · C3 · Say band · \"Say:\" stands about 1.6 mm (M) or 2.4 mm (L) higher than the words of its sentence, because the blanks make the sentence taller",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -9614,12 +9286,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "cd9fe02c273a282f",
     "commit": null,
-    "line": 59
-   }
+    "line": 19
+   },
+   "defects": [
+    "m17 · C1 · number lines · 0 and 1 are the only labels and the smallest text in the cell",
+    "m15 · C2 · sections 1 and 3 · both sections say \"Write the fraction.\" and one uses number lines although the skill uses bars",
+    "m16 · C3 · page foot · the footer list of skill ids wraps to two lines; the title wraps with one word on line 2; white foot under the last row",
+    "m18 · C4 · section strips · the section instruction starts 3-4 mm right of the frame other strips start at"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|pre-skill-check|L|pupil|p1",
@@ -9672,12 +9350,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "65fd53f65e26da10",
     "commit": null,
-    "line": 60
-   }
+    "line": 18
+   },
+   "defects": [
+    "m17 · C1 · number lines · 0 and 1 are the only labels and the smallest text in the cell",
+    "m15 · C2 · sections 1 and 3 · both sections say \"Write the fraction.\" and one uses number lines although the skill uses bars",
+    "m16 · C3 · page foot · the footer list of skill ids wraps to two lines; the title wraps with one word on line 2; white foot under the last row",
+    "m18 · C4 · section strips · the section instruction starts 3-4 mm right of the frame other strips start at"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|pre-skill-check|M|key|p1",
@@ -9730,17 +9414,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "f5c9166b40a1652c",
     "commit": null,
-    "line": 35
+    "line": 17
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m15 · C2 · both sections · two sections have the same instruction, and one uses number lines although the skill uses bars",
-    "m16 · C3 · page foot · 10-15 % white foot and a footer list that wraps",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m17 · C1 · number lines · 0 and 1 are the only labels and the smallest text in the cell",
+    "m15 · C2 · sections 1 and 3 · both sections say \"Write the fraction.\" and one uses number lines although the skill uses bars",
+    "m16 · C3 · page foot · the footer list of skill ids wraps to two lines; white foot under the last row",
+    "m18 · C4 · section strips · the section instruction starts 3-4 mm right of the frame other strips start at"
    ]
   },
   {
@@ -9799,13 +9483,7 @@
     "contentHash": "ccf999c3e4b322e1",
     "commit": null,
     "line": 34
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m15 · C2 · both sections · two sections have the same instruction, and one uses number lines although the skill uses bars",
-    "m16 · C3 · page foot · 10-15 % white foot and a footer list that wraps",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|reason-it|L|key|p1",
@@ -9863,13 +9541,7 @@
     "contentHash": "a701b89947e1d0cf",
     "commit": null,
     "line": 43
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m14 · C4 · key answer row · the answer row sits 0.5-1 mm off its place on the pupil page"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|reason-it|L|pupil|p1",
@@ -9922,17 +9594,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "88e0a275c2c61d94",
     "commit": null,
-    "line": 42
+    "line": 23
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -9986,17 +9658,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "8188a4d240788199",
     "commit": null,
-    "line": 41
+    "line": 22
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m14 · C4 · key answer row · the answer row sits 0.5-1 mm off its place on the pupil page"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m14 · C4 · answer row · the answer row sits about 0.5 mm off its place on the pupil page"
    ]
   },
   {
@@ -10050,17 +9722,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "8719d5118278310d",
     "commit": null,
-    "line": 40
+    "line": 21
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -10113,12 +9785,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c685aaa31e53ee2f",
     "commit": null,
-    "line": 40
-   }
+    "line": 16
+   },
+   "defects": [
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
+   ]
   },
   {
    "id": "fractions:write_mixed_from_parts|review|L|pupil|p1",
@@ -10175,13 +9853,7 @@
     "contentHash": "d249a9946e5e1308",
     "commit": null,
     "line": 33
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|review|M|key|p1",
@@ -10234,17 +9906,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "e5b5330739733191",
     "commit": null,
-    "line": 32
+    "line": 15
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -10298,17 +9970,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "92a7ec504a61ed0a",
     "commit": null,
-    "line": 31
+    "line": 14
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -10347,13 +10019,7 @@
     "contentHash": "993b589475ce3f15",
     "commit": null,
     "line": 57
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|screen|card|1280",
@@ -10405,7 +10071,7 @@
    "optsKey": null,
    "seed": 32904,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep30/card-1366x768.png",
-   "pixelHash": "fa752b57b855d55c",
+   "pixelHash": "2d55ee24cc8ed690",
    "contentHash": "946cd27b3908068c",
    "measured": {
     "hScroll": 0,
@@ -10424,17 +10090,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "946cd27b3908068c",
     "commit": null,
-    "line": 55
+    "line": 30
    },
    "defects": [
     "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
    ]
   },
   {
@@ -10473,13 +10139,7 @@
     "contentHash": "91708d0519e4cf8a",
     "commit": null,
     "line": 56
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|screen|quiz|1280",
@@ -10513,17 +10173,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7b4dae1f8a63a0ec",
     "commit": null,
-    "line": 59
+    "line": 31
    },
    "defects": [
     "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
+    "s2 · C2 · card · the Say frame of the lesson is not on screen",
+    "s3 · C3 · left half of the cell · bars are top-aligned; white stands under a set shorter than the part-whole",
+    "s4 · C4 · mixed-number box · the fraction boxes are wider than the whole box; on paper the fraction has a bar and no boxes"
    ]
   },
   {
@@ -10562,13 +10222,7 @@
     "contentHash": "ae9bc44d0953e4e6",
     "commit": null,
     "line": 58
-   },
-   "defects": [
-    "s1 · C1 · answer boxes · only the focus ring says which box to fill first",
-    "s2 · C2 · whole screen · the oral frame of the lesson is not on screen",
-    "s3 · C3 · question cell · bars are top-aligned with white under them; on the online worksheet some frames end about 45 px apart",
-    "s4 · C4 · mixed-number entry · the fraction boxes are wider than the whole box, on paper it is the other way round"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|scripted-model|L|key|p1",
@@ -10640,7 +10294,7 @@
    "optsKey": null,
    "seed": 32884,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep10/scripted-model-L-key-p2.png",
-   "pixelHash": "beb2201bda73d632",
+   "pixelHash": "2b47b8ca2ce19834",
    "contentHash": "07e693b028136ebe",
    "measured": {
     "cells": 2,
@@ -10677,17 +10331,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "07e693b028136ebe",
     "commit": null,
-    "line": 20
+    "line": 11
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m20 · C4 · header · the key page says \"Name\", not \"Answer Key\""
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m20 · C4 · page head · the key page says \"Name\", not \"Answer Key\""
    ]
   },
   {
@@ -10760,7 +10414,7 @@
    "optsKey": null,
    "seed": 32884,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep10/scripted-model-L-p2.png",
-   "pixelHash": "beb2201bda73d632",
+   "pixelHash": "2b47b8ca2ce19834",
    "contentHash": "45426040b09b50eb",
    "measured": {
     "cells": 2,
@@ -10797,17 +10451,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "45426040b09b50eb",
     "commit": null,
-    "line": 19
+    "line": 10
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -10865,13 +10519,7 @@
     "contentHash": "01fa4fbb5c4c1ce3",
     "commit": null,
     "line": 17
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m20 · C4 · header · the key page says \"Name\", not \"Answer Key\""
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|scripted-model|M|key|p2",
@@ -10886,7 +10534,7 @@
    "optsKey": null,
    "seed": 32883,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep9/scripted-model-M-key-p2.png",
-   "pixelHash": "686c6f51f03f5c7f",
+   "pixelHash": "3e2b4f6b03118bf1",
    "contentHash": "b5c6846bb19b052c",
    "measured": {
     "cells": 2,
@@ -10923,17 +10571,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b5c6846bb19b052c",
     "commit": null,
-    "line": 18
+    "line": 9
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m20 · C4 · header · the key page says \"Name\", not \"Answer Key\""
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m20 · C4 · page head · the key page says \"Name\", not \"Answer Key\""
    ]
   },
   {
@@ -10991,13 +10639,7 @@
     "contentHash": "2acc77c8c85ad47a",
     "commit": null,
     "line": 15
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|scripted-model|M|pupil|p2",
@@ -11012,7 +10654,7 @@
    "optsKey": null,
    "seed": 32883,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c3/fractions__write_mixed_from_parts__ep9/scripted-model-M-p2.png",
-   "pixelHash": "686c6f51f03f5c7f",
+   "pixelHash": "3e2b4f6b03118bf1",
    "contentHash": "02b193436032ebbc",
    "measured": {
     "cells": 2,
@@ -11049,17 +10691,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "02b193436032ebbc",
     "commit": null,
-    "line": 16
+    "line": 8
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -11176,13 +10818,7 @@
     "contentHash": "789d49344be2bec3",
     "commit": null,
     "line": 44
-   },
-   "defects": [
-    "m17 · C1 · table · both columns are headed \"part\" and the grey first row is not labelled as an example",
-    "m18 · C2 · table · the number of rows equals the number of ways, which answers the last question",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|stretch|M|key|p1",
@@ -11355,13 +10991,7 @@
     "contentHash": "9d6265ab8c2e37ff",
     "commit": null,
     "line": 12
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|test|L|pupil|p1",
@@ -11413,17 +11043,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "bb639695a5d2c71b",
     "commit": null,
-    "line": 11
+    "line": 3
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -11476,17 +11106,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "d03d362674d3bb5e",
     "commit": null,
-    "line": 10
+    "line": 2
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
@@ -11544,13 +11174,7 @@
     "contentHash": "96ac439dac6682c6",
     "commit": null,
     "line": 9
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|true-false|L|key|p1",
@@ -11608,13 +11232,7 @@
     "contentHash": "81e4b0a67c625ddf",
     "commit": null,
     "line": 39
-   },
-   "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m14 · C4 · key answer row · the answer row sits 0.5-1 mm off its place on the pupil page"
-   ]
+   }
   },
   {
    "id": "fractions:write_mixed_from_parts|true-false|L|pupil|p1",
@@ -11667,17 +11285,17 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 3,
+    "round": 4,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "8517a988fa7e8377",
     "commit": null,
-    "line": 38
+    "line": 20
    },
    "defects": [
-    "m3 · C1 · captions of the mixed-number box · the captions are the smallest text in the cell and always say \"wholes\", also for 1",
-    "m4 · C2 · page · few items on the page, so few wholes and fractions are met",
-    "m5 · C3 · page foot and cell · white space at the page foot or beside and under a short bar set that no item uses",
-    "m6 · C4 · mixed-number box · uneven padding inside the outer box; the whole box and the fraction part do not sit evenly in it"
+    "m3 · C1 · captions of the mixed-number drawing · the captions are the smallest text in the cell and say \"wholes\" also for 1",
+    "m4 · C2 · items · few items on the page, so few wholes and fractions are met",
+    "m5 · C3 · cell or page foot · white under a short bar set or at the page foot that no item uses",
+    "m6 · C4 · mixed-number box · uneven padding: the whole box and the fraction part do not sit evenly in the outer box"
    ]
   },
   {
