@@ -293,16 +293,16 @@ export function saveWorksheetToHistory(correct, total, isPassing, skipped = 0) {
  * A lesson's Exit ticket, finished (design/cards/lesson-player D7): ONE row, no new store. The score is the string every
  * reader of the history shows; the teacher sees it as "Lesson exit" beside the lesson's name.
  */
-export function saveLessonExit({ lessonId, title, seed, score, of }) {
+export function saveLessonExit({ lessonId, title, seed, score, of, attempt = 1 }) {
     const now = new Date();
     state.sessionHistory.unshift({
         type: 'lesson-exit',
-        lessonId, seed, of,
+        lessonId, seed, of, attempt,
         date: now.toISOString().split('T')[0],
         day: now.toLocaleDateString('en-US', { weekday: 'short' }),
         time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         duration: '',
-        mode: 'Lesson exit',
+        mode: attempt > 1 ? `Lesson exit, try ${attempt}` : 'Lesson exit',
         challenge: title || lessonId,
         score: `${score}/${of}`,
         result: 'Finished',

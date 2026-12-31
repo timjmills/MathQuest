@@ -6,12 +6,14 @@
 // the run and puts everything back.
 //
 //   startRun({ref, questions, onEnd})   start a run; onEnd({score, of, marks}) once, in place of the app's end screen
-//   lendView(stage) / returnView()      put #gameView in the stage / back in its own place (the run goes on)
+//   lendView(stage) / returnView()      put #gameView in the stage / back in its own place (the run goes on; the card there
+//                                       is inert, so its next problem never takes the caret from the part on show)
 //   stopRun()                           over or left: an unfinished run is saved as every left practice run is, settings restored
 
 import { state } from '../state.js';
 import { startGame } from '../game-control.js';
 import { exitGame, showView } from '../navigation.js';
+import { updateSkillProgress } from '../progress.js';
 
 const KEPT = ['category', 'skill', 'range', 'decimalPlaces', 'gameMode', 'infinityMode', 'isMixedMode', 'mixedModeSettings', 'skillOptions', 'adaptiveModeEnabled', 'mapMode', 'quizMode', 'timerDuration', 'problemCount'];
 let run = null;
@@ -24,11 +26,12 @@ export function lendView(stage) {
     if (!v || !stage || v.parentElement === stage) return;
     if (!home) { home = document.createComment('gameView'); v.before(home); }
     stage.appendChild(v);
+    v.inert = false;
 }
 
 export function returnView() {
     const v = view();
-    if (home && v) { home.replaceWith(v); v.style.zoom = ''; }
+    if (home && v) { home.replaceWith(v); v.style.zoom = ''; v.inert = !!run; }
     home = null;
 }
 
@@ -36,7 +39,8 @@ export function startRun({ ref, questions, onEnd }) {
     stopRun();
     const kept = {};
     for (const k of KEPT) kept[k] = state[k];
-    run = { kept, before: ((document.querySelector('.view.active') || {}).id) || 'homeView' };
+    const rec = (state.skillProgress || {})[ref.skillId];
+    run = { skill: ref.skillId, had: (rec && rec.total) || 0, kept, before: ((document.querySelector('.view.active') || {}).id) || 'homeView' };
     state.lessonRun = {
         category: ref.categoryId, skill: ref.skillId, questions,
         onEnd: () => {
@@ -57,8 +61,11 @@ export function startRun({ ref, questions, onEnd }) {
 /** The run is over or left: the view that was open before it and the app's own settings come back. */
 export function stopRun() {
     if (!run) { returnView(); return; }
-    const { kept, before } = run;
+    const { kept, before, skill, had } = run;
     run = null;
+    // (some kinds of answer - expanded form, sorting - keep no skill record of their own: the run's answers are kept here)
+    const rec = (state.skillProgress || {})[skill];
+    if (((rec && rec.total) || 0) === had) (state.questionHistory || []).forEach((h) => { if (h && (h.status === 'correct' || h.status === 'incorrect')) updateSkillProgress(skill, h.status === 'correct' && !h.wasWrong); });
     const ended = state._runEnded;
     if (!ended) {
         // (Exit's own path: stops the timers and saves the row of a run left early; nothing answered yet = no row)

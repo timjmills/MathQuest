@@ -80,6 +80,7 @@
 //                   words, every mark and the cell inside the stage, no mark over another box
 //   --youdo         a pupil's You do is the practice card with the lesson's six new questions; the board saves nothing (D9)
 //   --exit          three new items, no help or mark before the one Check, one "Lesson exit" row, the board saves nothing (D7)
+//   --card-in-lesson  the practice card in the lesson (critic s3 r1): marks on their box, Check in sight, the caret never lost
 //   --every-lesson  every library lesson at 1366 x 650: a part is either answerable - each item has its inputs, none over a
 //                   printed digit, the Steps, cell and strip inside the stage - or says "coming soon"
 //   SLICE 2 critic board r2 / pupil r1 checks:
@@ -131,7 +132,7 @@ let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
 // SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
 // checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
-const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render', keypad: 'hints', 'keypad-touch': 'hints' };
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render', keypad: 'hints', 'keypad-touch': 'hints', 'card-in-lesson': 'youdo' };
 const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
 if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
 const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
@@ -2243,6 +2244,72 @@ async function youDo() {
     if (!bad) ok(M, 'a pupil\'s You do is the practice card with the lesson\'s six new questions (retry, Skip and its return, one practice row, card put back); the board steps the six and saves nothing');
 }
 
+/** Critic s3 r1: the practice card inside the lesson - marks on their box, Check in sight, the caret where the pupil is. */
+async function cardInLesson() {
+    const M = 'card-in-lesson';
+    let bad = 0;
+    const no = (msg) => { fail(M, msg); bad++; };
+    const wrong = (page) => page.evaluate(() => { [...document.querySelectorAll('#gameView #questionPaper input:not([type=hidden])')].filter((e) => e.offsetParent).forEach((a) => { a.focus(); a.value = '77'; a.dispatchEvent(new Event('input', { bubbles: true })); }); document.getElementById('qcCheckBtn').click(); });
+    const jobs = [[820, 1180, 'add-within-10'], [1280, 800, 'skill:placevalue:expand'], [1366, 650, 'Y4.B1.S14'], [1024, 768, 'add-within-10'], [1366, 650, 'skill:placevalue:expand']];
+    const one = async ([w, h0, lesson]) => {
+        const h = await openPlayer(w, 'youdo', `&lesson=${lesson}&mode=pupil`, { height: h0 });
+        const tag = `${lesson} ${w}x${h0}`;
+        try {
+            const { page } = h;
+            await wait(1300);
+            const z = await page.evaluate(() => parseFloat(document.getElementById('gameView').style.zoom) || 1);
+            if (z < 1.1) no(`${tag}: the card is drawn at ${z}, with room for more (F9)`);
+            for (let t = 1; t <= 2; t++) {
+                await wrong(page);
+                await wait(1500);
+                const m = await page.evaluate(() => {
+                    const out = [], st = document.querySelector('.mq-lp-stage').getBoundingClientRect(), z = parseFloat(document.getElementById('gameView').style.zoom) || 1;
+                    const boxes = [...document.querySelectorAll('#gameView #questionPaper input[data-mq-badge]')];
+                    if (!boxes.length) out.push('no box carries a mark');
+                    for (const el of boxes) {
+                        const b = document.querySelector(`.mq-live-badge[data-id="${el.dataset.mqBadge}"]`), q = el.getBoundingClientRect(), p = b && b.getBoundingClientRect();
+                        if (!p || p.left > q.right + 24 * z || p.right < q.left - 24 * z || p.top > q.bottom + 24 * z || p.bottom < q.top - 24 * z) out.push('a cross stands away from its box');
+                    }
+                    for (const mir of document.querySelectorAll('#questionCard .mq-wd-mirror')) {
+                        const p = mir.getBoundingClientRect();
+                        if (!boxes.some((el) => { const q = el.getBoundingClientRect(); return Math.abs(q.left - p.left) < 4 && Math.abs(q.top - p.top) < 4 && Math.abs(q.width - p.width) < 5; })) out.push('the red digits stand away from their box');
+                    }
+                    const c = document.getElementById('qcCheckBtn').getBoundingClientRect();
+                    if (c.bottom > st.bottom + 1 || c.top < st.top) out.push('Check is out of sight');
+                    if (/Next/.test(document.getElementById('feedbackArea').textContent)) out.push('the words name a Next button the card does not have');
+                    return { out, mirrors: document.querySelectorAll('#questionCard .mq-wd-mirror').length };
+                });
+                m.out.forEach((o) => no(`${tag}, wrong try ${t}: ${o}`));
+            }
+            if (w === 1280) {
+                // (F7: a kind of answer with no skill record of its own is still kept, on Leave too)
+                await page.click('.mq-lp-leave'); await wait(200);
+                const n = await page.evaluate(() => ((window.state.skillProgress || {}).expand || {}).total || 0);
+                if (n !== 1) no(`${tag}: the skill's record holds ${n} answers, want 1`);
+            }
+        } finally { await h.close(); }
+    };
+    await Promise.all([jobs.slice(0, 3), jobs.slice(3)].map(async (l) => { for (const j of l) await one(j); }));
+    // F2: the next problem dealt behind another part never takes the typing
+    const h = await openPlayer(1366, 'youdo', '&mode=pupil');
+    try {
+        const { page } = h;
+        await wait(400);
+        await page.evaluate(() => { const a = document.getElementById('answerInput'); a.value = String(window.state.currentQ.ans); a.dispatchEvent(new Event('input', { bubbles: true })); window.submitAnswer(); });
+        await gotoPart(page, 'exit');
+        await wait(3400);
+        await page.keyboard.type('9');
+        const r = await page.evaluate(() => ({ box: [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')].map((x) => x.value).join(''), hidden: document.getElementById('answerInput').value, n: window.state.qCount }));
+        if (r.box !== '9' || r.hidden) no(`typing on the Exit ticket went to the hidden card (${JSON.stringify(r)})`);
+        if (r.n !== 2) no(`the run did not go on (problem ${r.n})`);
+        await gotoPart(page, 'youdo');
+        await wait(200);
+        const c = await page.evaluate(() => { const a = document.getElementById('answerInput'); a.focus(); return document.activeElement === a; });
+        if (!c) no('back in You do the box cannot be typed in');
+    } finally { await h.close(); }
+    if (!bad) ok(M, 'the practice card fills the stage, its marks stand on their boxes at every size, Check stays in sight, the hidden card never takes the typing');
+}
+
 /** M-LP4: the class's answers on the board are nobody's score. */
 async function boardSavesNothing(M, part, n) {
     let bad = 0;
@@ -2296,13 +2363,17 @@ async function exitTicket() {
                 const f = await page.evaluate(() => document.querySelector('.mq-lp-fb').textContent);
                 if ((await state(page)).exit || !/Item 2 has no answer/.test(f)) no(`${tag}: an empty item was not asked for ("${f}")`);
                 await act(page, 'check');
+                if ((await state(page)).exit) no(`${tag}: a double press on Check finished past the question about the empty item`);
+                await wait(1600);
+                await act(page, 'check');
             }
             const x = (await state(page)).exit;
             if (!x || x.score !== want || x.of !== 3) no(`${tag}: score ${JSON.stringify(x)}, want ${want} of 3`);
             const look = await page.evaluate(() => { const st = document.querySelector('.mq-lp-stage'), s = st.getBoundingClientRect(); const over = [...st.querySelectorAll('h2, .mq-lp-mini, .mq-lp-mini .mq-lp-draw, figcaption, .mq-lp-again')].filter((e) => { const q = e.getBoundingClientRect(); return q.left < s.left - 1 || q.right > s.right + 1 || q.top < s.top - 1 || q.bottom > s.bottom + 1; }).length; const spill = [...st.querySelectorAll('.mq-lp-mini')].filter((c) => { const a = c.getBoundingClientRect(), b = c.querySelector('.mq-lp-zoom').getBoundingClientRect(); return b.left < a.left || b.right > a.right || b.top < a.top || b.bottom > a.bottom; }).length;
-                return { head: (st.querySelector('h2') || {}).textContent, ok: st.querySelectorAll('[data-mark="ok"]').length, over, spill, again: !!st.querySelector('[data-act="reteach"]') }; });
+                return { head: (st.querySelector('h2') || {}).textContent, ok: st.querySelectorAll('[data-mark="ok"]').length, over, spill, blank: (s.bottom - Math.max(...[...st.querySelectorAll('.mq-lp-mini, figcaption, .mq-lp-again')].map((e) => e.getBoundingClientRect().bottom))) / s.height, again: !!st.querySelector('[data-act="reteach"]') }; });
             if (look.head !== `You got ${want} of 3 right.` || look.ok !== want) no(`${tag}: the result says "${look.head}" with ${look.ok} ticks`);
             if (look.over || look.spill) no(`${tag}: ${look.over} part(s) of the result off the stage, ${look.spill} drawing(s) over their cell`);
+            if (look.blank >= 0.3) no(`${tag}: ${Math.round(look.blank * 100)} % of the stage under the result is empty`);
             if (look.again !== (want <= 1)) no(`${tag}: "I do again" ${look.again ? 'shown' : 'missing'} at ${want} of 3`);
             const sv = await page.evaluate(savedInPage);
             const row = sv.rows[0] || {};
@@ -2316,6 +2387,18 @@ async function exitTicket() {
             if (w === 1366) { await gotoPart(page, 'exit'); await press(page, ' '); if (!(await state(page)).open) no(`${tag}: a stray Space left the lesson`); }
             if (want === 2) { await page.click('.mq-lp-next'); await wait(150); if ((await state(page)).open) no(`${tag}: Finish did not leave the lesson`); }
             if (want <= 1) { await page.click('[data-act="reteach"]'); await wait(150); const s = await state(page); if (s.part !== 'ido' || s.step !== 0) no(`${tag}: "I do again" went to ${s.part} step ${s.step + 1}`); }
+            // (F8) opened again: new problems, and its row says it is a second try
+            if (w === 1366) {
+                await page.goto(page.url().replace(/part=\w+/, 'part=exit'), { waitUntil: 'domcontentloaded' });
+                await H.waitFor(page, () => window.lessonPlayerState && !window.lessonPlayerState.__mqStub && window.lessonPlayerState().ready, 60000, 'second try');
+                const s2 = await state(page);
+                if (s2.exit || s2.plan.exit.some((q) => texts.includes(q.text))) no(`${tag}: the second try asks ${s2.plan.exit.map((q) => q.text).join(' | ')} after ${texts.join(' | ')}`);
+                // (F11: the right digit in the wrong box is told as that)
+                for (let i = 0; i < 3; i++) { await page.evaluate((a) => { const xs = [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')]; xs[0].value = a; xs[0].dispatchEvent(new Event('input', { bubbles: true })); }, String((await state(page)).itemAns)); if (i < 2) await act(page, 'next'); }
+                await act(page, 'check');
+                const m = await page.evaluate(() => ({ cap: document.querySelector('figcaption').textContent, mode: window.state.sessionHistory[0].mode, n: window.state.sessionHistory.length }));
+                if (!/in the ones box/.test(m.cap) || !/try 2/.test(m.mode) || m.n !== 2) no(`${tag}: second try ${JSON.stringify(m)}`);
+            }
             // the teacher's Progress screen after a reload shows the row
             if (w === 1024) {
                 await page.goto(`${page.url().split('?')[0]}`, { waitUntil: 'domcontentloaded' });
@@ -2365,6 +2448,7 @@ async function exitTicket() {
         if (r1On('retry')) await retry();
         if (r1On('keypad')) await keypad();
         if (r1On('keypad-touch')) await keypadTouch();
+        if (r1On('card-in-lesson')) await cardInLesson();
         if (r1On('help-stays')) await helpStays();
         if (r1On('screen-words')) await screenWords();
         if (r1On('short-window')) await shortWindow();

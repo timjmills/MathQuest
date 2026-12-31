@@ -214,15 +214,16 @@ export function planWeDo(weDoQs = [], stepsOf = () => [], instr = '', data = nul
  * Deal a part of the practice skill: item i at partSeed(S, part, i), dealt again (its seed + 1000 each time) while it repeats
  * a question of `met` or of this part, or - `wants`, one test per item: the lesson's cases - is not the case asked. A small
  * skill may have too few different questions: then a question met in another part, never one of this part, then any.
+ * `again`: the Exit ticket's earlier tries - each new try asks new questions.
  * `deal(seed, k)` -> question or null; `keyOf(q)` -> its identity.
  */
-export function dealPractice(part, S, n, { deal, keyOf, met = [], wants = null, tries = wants ? 90 : 24 }) {
+export function dealPractice(part, S, n, { deal, keyOf, met = [], wants = null, again = 0, tries = wants ? 90 : 24 }) {
     const out = [], mine = new Set(), old = new Set(met);
     for (let i = 0; i < n; i++) {
         let best = null, rank = 0;
         for (let t = 0; t < tries && rank < 4; t++) {
             // (a later try moves 7 places on in the skill's own order of kinds, so no kind is out of reach)
-            const q = deal((partSeed(S, part, i) + 1000 * t) >>> 0, i + 7 * t);
+            const q = deal((partSeed(S, part, i) + 1000 * t + 100000 * again) >>> 0, i + 7 * t);
             if (!q) continue;
             const key = keyOf(q);
             const r = mine.has(key) ? 1 : old.has(key) ? 2 : wants && wants[i] && !wants[i](q) ? 3 : 4;

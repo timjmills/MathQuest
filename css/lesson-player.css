@@ -419,6 +419,17 @@ body.mq-lp-open { overflow: hidden; }
 .mq-lp-exitcell .mq-lp-fbmark svg { width: 72%; height: 72%; }
 .mq-lp-again { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(16px * var(--lp-k)); }
 .mq-lp-btn.mq-lp-reteach { background: var(--lp-chrome); border-color: var(--lp-chrome); }
-@media (orientation: portrait) { .mq-lp-exits { flex: 0 1 auto; height: 38%; } }
+/* a tablet held upright: the three problems under each other, each beside its words */
+@media (orientation: portrait) {
+    .mq-lp-exits { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+    .mq-lp-exitcell { flex-direction: row; align-items: stretch; }
+    .mq-lp-exitcell .mq-lp-mini { flex: 1 1 58%; }
+    .mq-lp-exitcell figcaption { align-self: center; flex: 1 1 42%; font-size: calc(30px * var(--lp-k)); }
+}
 /* (nothing of the app's own play screen stands over the lesson's bars) */
 body.mq-lp-open .floating-timer { display: none !important; }
+/* the card's buttons stay in sight when help makes it taller than the stage (as the practice screen pins them) */
+.mq-lp-stage-card > #gameView, .mq-lp-stage-card #questionCard { overflow: visible !important; }
+.mq-lp-stage-card #questionCard > .mq-qactions:has(> #qcCheckBtn.mq-show), .mq-lp-stage-card #questionCard > .next-btn-container {
+    position: sticky; bottom: 0; z-index: 30; background: #fff;
+}

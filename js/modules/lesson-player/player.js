@@ -91,7 +91,7 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
         let warmQs = (teach.warmQs || []).filter((x) => x && x.length);
         let weDoQs = (teach.weDoQs || []).filter(Boolean);
         if (!warmQs.length || !weDoQs.length) ({ warmQs, weDoQs } = await dealOwn(l, warmQs, weDoQs));
-        const { youDoQs, exitQs } = await dealSets(l, ps, [exQ, ...weDoQs]);
+        const { youDoQs, exitQs, tries } = await dealSets(l, ps, [exQ, ...weDoQs]);
         const setInstr = teach.weDoInstr || (youDoQs[0] && ps.lessonPlayerItem(youDoQs[0]).cellPrompt) || '';
         S.plan = planLesson(l.lesson, { seed: l.seed, mode: l.mode, example: exQ || null, title: (res && res.title) || '', warmQs, weDoQs, warmInstr: teach.warmInstr || [], weDoInstr: teach.weDoInstr || '', youDoQs, exitQs, setInstr });
         S.chartExample = (res && res.lesson && res.lesson.example) || '';
@@ -99,6 +99,7 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
         S.hosts.warmup = warmQs.slice(0, WARM_MAX).map((list) => ps.lessonPlayerItem(list[0]));
         S.hosts.wedo = weDoQs.slice(0, WEDO_MAX).map((q) => ps.lessonPlayerItem(q));
         S.youDoQs = youDoQs;
+        S.tries = tries || 0;
         S.hosts.youdo = youDoQs.map((q) => ps.lessonPlayerItem(q));
         S.hosts.exit = exitQs.map((q) => ps.lessonPlayerItem(q));
         // (the practice card draws every kind of answer; the item cell only those answerable() finds)
@@ -779,6 +780,9 @@ async function dealOwn(l, warmQs, weDoQs) {
     return { warmQs, weDoQs };
 }
 
+/** How many times this lesson's Exit ticket was already finished here (D7: its rows in the session history). */
+const triesOf = (l) => (appState.sessionHistory || []).filter((h) => h && h.type === 'lesson-exit' && h.lessonId === l.lesson && Number(h.seed) === Number(l.seed)).length;
+
 /** The You do's six and the Exit ticket's three: the practice skill as the lesson sets it (its Practice page's first block). */
 async function dealSets(l, ps, before) {
     const { lessonData: ld, practiceRef } = await import('../lessons/library.js');
@@ -790,8 +794,9 @@ async function dealSets(l, ps, before) {
     const opts = Object.assign({}, pr.opts || {}, (block && block.opts) || {});
     const keyOf = (q) => `${plainQ(q.text)}|${q.ans}|${JSON.stringify((q.cell && q.cell.payload) || '')}`;
     const met = before.filter(Boolean).map(keyOf);
+    let again = 0;
     const set = (part, n, wants = null) => {
-        const qs = dealPractice(part, l.seed, n, { keyOf, met, wants, deal: (seed, k) => { try { return generateQuestionFor({ category: pr.categoryId, skill: pr.skillId, opts, seed, itemIndex: k, itemCount: n, range: 100 }); } catch (e) { return null; } } });
+        const qs = dealPractice(part, l.seed, n, { keyOf, met, wants, again, deal: (seed, k) => { try { return generateQuestionFor({ category: pr.categoryId, skill: pr.skillId, opts, seed, itemIndex: k, itemCount: n, range: 100 }); } catch (e) { return null; } } });
         met.push(...qs.map(keyOf));
         return qs;
     };
@@ -799,7 +804,9 @@ async function dealSets(l, ps, before) {
     // (one Exit item per case of the lesson where it names three: round up, round down, ends in 5)
     const cases = (data.guided || []).map((c) => CASE_TESTS[c]).filter(Boolean);
     const wants = cases.length === EXIT_N ? cases.map((t) => (q) => { try { return !!t(ps.lessonPlayerItem(q)); } catch (e) { return false; } }) : null;
-    return { youDoQs, exitQs: set('exit', EXIT_N, wants) };
+    // (a ticket already checked on this device - its answers were shown - is never asked again: a later try has new questions)
+    again = l.mode === 'pupil' ? triesOf(l) : 0;
+    return { youDoQs, exitQs: set('exit', EXIT_N, wants), tries: again };
 }
 
 /** P-ON-7: a right item = one rung less help on the next; still wrong = the same rung; two misses on it = one rung more help. */
@@ -1265,12 +1272,14 @@ function fitCard(st) {
     const v = st.querySelector('#gameView');
     if (cardWatch) { cardWatch.disconnect(); cardWatch = null; }
     if (!v) return;
-    let q = null, z = 1;
+    let q = null, z = 1, since = 0;
     const fits = () => st.scrollHeight <= st.clientHeight + 1 && st.scrollWidth <= st.clientWidth + 1 && [...v.querySelectorAll('#questionPaper, .mq-qactions')].every((e) => e.scrollWidth <= e.clientWidth + 2);
     const fit = () => {
         if (!v.isConnected || v.parentElement !== st || !v.offsetParent) return;
         const now = appState.currentQ;
-        if (now !== q) { q = now; z = 1.7; }
+        // (a new problem takes a moment to settle - fonts, its own fit: until then it may still grow)
+        if (now !== q) { q = now; since = Date.now(); [250, 600, 1000].forEach((ms) => setTimeout(fit, ms)); }
+        if (Date.now() - since < 1100 && !appState.currentQAttempts) z = 1.7;
         v.style.zoom = String(z);
         while (z > 1 && !fits()) { z = Math.max(1, +(z - 0.05).toFixed(2)); v.style.zoom = String(z); }
     };
@@ -1286,21 +1295,27 @@ function checkExit() {
     const items = partPlan('exit').items;
     const given = items.map((it, i) => (S.vals[`exit:${i}`] || []).map((v) => String(v || '').trim()));
     const empty = given.map((g, i) => (g.join('') ? 0 : i + 1)).filter(Boolean);
+    if (empty.length && S.exitAsked === empty.join() && Date.now() - S.exitAskedAt < 1500) return;      // (a double press: the words are still to be read)
     if (empty.length && S.exitAsked !== empty.join()) {
         S.exitAsked = empty.join();
+        S.exitAskedAt = Date.now();
         feedback(`${empty.length > 1 ? `Items ${empty.slice(0, -1).join(', ')} and ${empty[empty.length - 1]} have` : `Item ${empty[0]} has`} no answer yet. Go back, or press Check to finish.`, '');
         focusCaret(false);
         return;
     }
     try { stopSpeaking(); } catch (e) { /* no speech */ }
-    const marks = items.map((it, i) => ({ given: given[i].join(''), ans: String(it.ans), ok: sameAnswer(given[i], String(it.ans)) }));
+    const marks = items.map((it, i) => {
+        const ans = String(it.ans), typed = given[i].join(''), ok = sameAnswer(given[i], ans);
+        // (the right digits in the wrong boxes: said as that, not as a wrong number)
+        return { given: typed, ans, ok, place: !ok && typed === ans ? PLACE_NAMES[ans.length - 1] : '' };
+    });
     const score = marks.filter((m) => m.ok).length;
     S.exit = { score, of: items.length, marks };
     S.done.add('exit');
     const sk = S.plan.practice && S.plan.practice.skillId;
     try {
         if (sk) marks.forEach((m) => updateSkillProgress(sk, m.ok));
-        saveLessonExit({ lessonId: S.plan.id, title: S.plan.title, seed: S.plan.seed, score, of: items.length });
+        saveLessonExit({ lessonId: S.plan.id, title: S.plan.title, seed: S.plan.seed, score, of: items.length, attempt: (S.tries || 0) + 1 });
         // (the skill has a record now, so the part reached can be kept with it, D4)
         saveReached(S.launch.lesson, 'exit');
     } catch (e) { console.warn('[lesson-player] the Exit ticket was not saved', e); }
@@ -1321,7 +1336,7 @@ function renderExitResult(r) {
     st.className = 'mq-lp-stage mq-lp-stage-result mq-lp-stage-exitdone';
     st.innerHTML = `<div class="mq-lp-result"><h2>You got ${x.score} of ${x.of} right.</h2>
 <div class="mq-lp-exits">${x.marks.map((m, i) => `<figure class="mq-lp-exitcell" data-mark="${m.ok ? 'ok' : 'bad'}"><div class="mq-scell mq-lp-mini"><div class="mq-lp-draw">${kit(itemDrawing('exit', i, 0))}</div></div>`
-        + `<figcaption><span class="mq-lp-fbmark" aria-hidden="true">${m.ok ? BADGE_OK : BADGE_BAD}</span><span>${m.ok ? 'Right' : `${m.given ? 'Not yet' : 'No answer'}. The answer is ${esc(m.ans)}.`}</span></figcaption></figure>`).join('')}</div>`
+        + `<figcaption><span class="mq-lp-fbmark" aria-hidden="true">${m.ok ? BADGE_OK : BADGE_BAD}</span><span>${m.ok ? 'Right' : m.place ? `Not yet. Put the ${esc(m.ans.charAt(0))} in the ${m.place} box.` : `${m.given ? 'Not yet' : 'No answer'}. The answer is ${esc(m.ans)}.`}</span></figcaption></figure>`).join('')}</div>`
         + `${again ? '<div class="mq-lp-again"><p>Look at the steps again.</p><button type="button" class="mq-lp-btn mq-lp-reteach" data-act="reteach">Show me I do again</button></div>' : ''}</div>`;
     st.querySelectorAll('.mq-lp-mini').forEach((c, i) => {
         adoptSlots(c, x.marks[i].ans, 'exitdone', i);
