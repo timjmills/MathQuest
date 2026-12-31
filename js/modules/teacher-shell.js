@@ -26,10 +26,10 @@ import { listTests, loadTest, deleteTest, exportTestJSON, importTestJSON, compre
 import { populateVoicePicker, setSelectedVoiceURI, testSelectedVoice, getSelectedVoiceURI } from './voice-picker.js';
 import { isSfxEnabled } from './sfx.js';
 import {
-    icon, esc, toast, copyText, fmtDay, savedSets, findSkill, levelText, levelsSummary, currentSet,
+    icon, esc, toast, copyText, fmtDay, savedSets, setWhatText, setLessonEntries, currentLessons, findSkill, levelText, levelsSummary, currentSet,
     loadSetIntoQueue, skillCatalogue, optionsSummary, readStore, writeStore, PRINT_DEFAULTS_KEY, printDefaults, pupilCode, hideToast, toastAction,
 } from './teacher-ui.js';
-import { renderSetsScreen, openSavedSet, startNewSet, currentSetName } from './teacher-sets.js';
+import { renderSetsScreen, openSetWithLesson, startNewSet, currentSetName } from './teacher-sets.js';
 import { renderPrintScreen, recentPrintouts, reprint, printoutMeta, openPrintWith } from './teacher-print.js';
 import { renderLibraryScreen, renderSkillsScreen } from './teacher-library.js';
 import { renderMapScreen } from './teacher-map.js';
@@ -497,7 +497,7 @@ function renderHome(el) {
         const n = s.skills.length;
         const lv = levelsSummary(s.skills);
         return `<tr>
-  <td><button type="button" class="tv-cell-title tv-link-row" data-open-set="${esc(s.id)}">${esc(s.name || 'Untitled set')}</button><span class="tv-cell-sub">${n} skill${n === 1 ? '' : 's'}${lv ? ' · ' + esc(lv) : ''}</span></td>
+  <td><button type="button" class="tv-cell-title tv-link-row" data-open-set="${esc(s.id)}">${esc(s.name || 'Untitled set')}</button><span class="tv-cell-sub">${esc(setWhatText(s, n))}${lv ? ' · ' + esc(lv) : ''}</span></td>
   <td>${s.code ? `<code class="tv-code" title="${esc(pupilCode(s.code))}">${esc(pupilCode(s.code))}</code><span class="tv-cell-sub" style="margin-top:2px;">${s.type === 'qs' ? 'Quick Start link' : 'Direct link'}</span>` : '<span class="tv-cell-sub">No link yet</span>'}</td>
   <td><span class="tv-cell-sub">${esc(fmtDay(s.lastUsed || s.createdAt))}</span></td>
   <td style="text-align:right;padding:0 16px 0 0;overflow:visible;">${s.link ? `<button type="button" class="tv-icon-btn" data-copy-set="${esc(s.id)}" aria-label="Copy the link for ${esc(s.name || 'this set')}">${icon('copy', 18)}</button>` : ''}</td>
@@ -548,7 +548,7 @@ function renderHome(el) {
                 if (b.dataset.homeGo === 'sets' && b.classList.contains('tv-job')) startNewSet();
                 tvGo(b.dataset.homeGo);
             } else if (b.hasAttribute('data-home-new')) { startNewSet(); tvGo('sets'); }
-            else if (b.dataset.openSet) { if (openSavedSet(b.dataset.openSet)) tvGo('sets'); }
+            else if (b.dataset.openSet) { if (await openSetWithLesson(b.dataset.openSet)) tvGo('sets'); }
             else if (b.dataset.copySet) {
                 const s = savedSets().find((x) => x.id === b.dataset.copySet);
                 if (s && s.link) toast((await copyText(s.link)) ? 'Link copied' : 'Could not copy');
@@ -597,6 +597,7 @@ function renderRun(el) {
     const sets = savedSets();
     if (run.setId !== '__current' && !sets.some((s) => s.id === run.setId)) run.setId = '__current';
     const skills = runSkills();
+    const holds = run.setId === '__current' ? currentLessons() : setLessonEntries(sets.find((s) => s.id === run.setId));
     const setChoice = `
     <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;">
       <div><label class="tv-label" for="tvRunSet">Skill set</label><select id="tvRunSet" class="tv-select" data-run-set>
@@ -610,7 +611,7 @@ function renderRun(el) {
         const sum = optionsSummary(k.categoryId, k.skillId, k.opts);
         const label = hit ? hit.label : k.skillId;
         return `<span class="tv-pill" role="listitem" tabindex="0"${tvpAttrs(k.categoryId, k.skillId, k.opts)}>${esc(label)}${sum ? `<small>· ${esc(sum)}</small>` : ''}${k.weight > 1 ? `<strong>×${k.weight}</strong>` : ''}${infoButtonHTML(label)}</span>`;
-    }).join('')}</div>` : '<p class="tv-empty">This set has no skills yet. Build one in “Send a skill set”.</p>'}`;
+    }).join('')}</div>${holds.length ? `<p class="tv-cap" data-run-holds="${holds.length}">Also in this set: ${holds.map((x) => esc(x.name)).join(', ')}. Practice here plays the skills above.</p>` : ''}` : `<p class="tv-empty">${holds.length ? 'This set holds a lesson and no skills. Press Edit set to add its practice skills.' : 'This set has no skills yet. Build one in “Send a skill set”.'}</p>`}`;
     const oneChoice = `
     <div><label class="tv-label" for="tvRunOne">Skill</label>
       <div class="tv-search">${icon('search', 18)}<input id="tvRunOne" class="tv-input" type="search" placeholder="Search, e.g. Subtract Across Zeros" autocomplete="off" value="${esc(run.oneQuery)}"></div></div>
@@ -704,7 +705,7 @@ function onRunClick(e, el) {
     if (b.hasAttribute('data-go-settings')) { tvGo('settings'); return; }
     switch (d.runAct) {
         case 'edit-set': {
-            if (run.setId !== '__current') openSavedSet(run.setId);
+            if (run.setId !== '__current') { openSetWithLesson(run.setId).then(() => tvGo('sets')); break; }
             tvGo('sets');
             break;
         }

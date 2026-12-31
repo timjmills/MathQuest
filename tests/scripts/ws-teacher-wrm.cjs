@@ -6,6 +6,7 @@
 //                tagging lanes' files are merged. Without it the computed fallbacks are tested.
 //   node tests/scripts/ws-teacher-wrm.cjs --grade 3                 # the every-lesson sweeps cover grade 3 only
 //   node tests/scripts/ws-teacher-wrm.cjs --lesson 3:D4:2            # ... only this lesson (its key, site id or WRM step id)
+//   node tests/scripts/ws-teacher-wrm.cjs --send [what|set|tray|use]     # only SEND-WHAT / SET-LESSON / TRAY-SOURCE-LABEL / SEND-USE (lf-wrmsend)
 //     --grade / --lesson (ws-precritic --teacher, IMPROVEMENT_PLAN §1.4 S1) narrow the two every-lesson sweeps (the
 //     rendered-text sweep and the detailed lessons) to the lessons a lane touched; every scenario check still runs.
 //     Grade ids: PK, K, 1-6 ("Grade 3" and "G3" are read as 3). A filter that matches no lesson FAILS.
@@ -25,6 +26,13 @@ const { open, waitFor } = require('../lib/ws-harness.cjs');
 // MQ_ROOT (ws-backtest commit-pair rows): the tree under test; the check itself is always this script
 const ROOT = process.env.MQ_ROOT ? path.resolve(process.env.MQ_ROOT) : path.join(__dirname, '..', '..');
 const SHOTS = process.argv.includes('--shots');
+// --send: only the lf-wrmsend scenarios (SEND-WHAT, SET-LESSON, TRAY-SOURCE-LABEL), each in its own fresh page
+const SEND_ONLY = process.argv.includes('--send');
+// --send what | set | tray: only that one (the backtest rows prove each check alone)
+const SEND_PART = ((i) => (i > 0 && /^(what|set|tray|use)$/.test(process.argv[i + 1] || '') ? process.argv[i + 1] : ''))(process.argv.indexOf('--send'));
+// --at 1280 | 1366 | 1024 | 820: SEND-USE at that width only (the widths can then run side by side)
+const USE_AT = ((i) => (i > 0 ? Number(process.argv[i + 1]) : 0))(process.argv.indexOf('--at'));
+const sendRuns = (part) => !SEND_PART || SEND_PART === part;
 const CUR_AT = process.argv.indexOf('--curated');
 const CUR_DIR = CUR_AT > 0 ? path.resolve(process.argv[CUR_AT + 1]) : '';
 // --fallback: serve an empty index.json, so the computed fallbacks are tested (as shipped, the page reads the
@@ -169,6 +177,9 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
       if (on !== (x === g)) { await tap(sel); await sleep(80); }
     }
   };
+  // lf-wrmsend: these scenarios send the TICKED skills only, so they choose "These N skills" first (the default with
+  // ticks is Lesson + N skills); a no-op on a page without the choice
+  const skillsOnly = async () => { const sel = '[data-screen="wrm"].is-active #tvwBar [data-w-send="skills"][aria-pressed="false"]:not([aria-disabled="true"])'; if (await page.$(sel)) { await tap(sel); await sleep(100); } };
   // T4: "Skills to be made for this lesson" is folded at the end of the panel: unfold it before using it
   const openTm = async () => { if (await page.$('[data-screen="wrm"].is-active [data-w-tm-toggle][aria-expanded="false"]')) { await tap('[data-screen="wrm"].is-active [data-w-tm-toggle]'); await sleep(150); } };
   const decode = (u) => page.evaluate((link) => {
@@ -218,7 +229,579 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     check(!r.over.length, `${tag}: clipped past the right edge: ${r.over.join(', ')}`);
     check(!r.small.length, `${tag}: targets under 44 px: ${r.small.join(', ')}`);
   };
+  /* ==================================================================== lf-wrmsend (owner ruling A34, 2026-11-21)
+   * SEND-WHAT: the "What to send" choice (This lesson | These N skills | Lesson + N skills) × Print / Share / Tray / Set
+   *   receives exactly the stated items, with their options (compare_groups {band:5, level:[1]}); real clicks at 1280,
+   *   real taps at 820; the labels and the toasts name what goes.
+   * SET-LESSON: a set holding a lesson ({kind:'lesson', key}, stored once) round-trips (save, reload, link encode /
+   *   decode) and is shown by Home's "Your skill sets" and My sets; old sets and old links load unchanged.
+   * TRAY-SOURCE-LABEL: with older items in the tray the lesson page's tray bar says they are from earlier, and one tap on
+   *   Clear tray empties it; the What-to-send card stays in view after scrolling at 1280 / 1366 / 1024, in flow at 820.
+   * Each scenario runs in its own fresh page (no tray or sets from the scenarios above). --send runs only these. */
+  const SEND_HASH = '#wrm/PK/CC1/compareamounts';
+  const sendLesson = all.find((l) => links.lessonHash(l) === SEND_HASH);
+  const sendWhatChecks = async () => {
+    check(!!sendLesson, `SEND-WHAT: no lesson at ${SEND_HASH}`);
+    if (!sendLesson) return;
+    const lr = links.linksFor(sendLesson);
+    const liveOf = (x) => !!x;   // the page drops dead keys itself; the lesson's tagged skills are all live
+    const teach = lr.direct.filter(liveOf).map((x) => ({ key: x.key, opts: x.opts && Object.keys(x.opts).length ? x.opts : null }));
+    const cg = teach.find((x) => x.key === 'comparing:compare_groups');
+    check(cg && JSON.stringify(cg.opts) === JSON.stringify({ band: 5, level: [1] }), `SEND-WHAT: compare_groups is not a teaching skill with {band:5, level:[1]} (${JSON.stringify(teach)})`);
+    const fresh = async (W, H, touch) => {
+      const a = await open({ seed: 11, viewport: { width: W, height: H, deviceScaleFactor: 1, isMobile: !!touch, hasTouch: !!touch } });
+      const p = a.page;
+      await p.evaluate(() => {
+        window.__copied = ''; navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); };
+        try { localStorage.setItem('mq_teacher_skill_view', JSON.stringify('list')); } catch (e) {}
+        window.setUserRole('teacher');
+      });
+      await sleep(250);
+      return a;
+    };
+    const go = async (p, hash) => {
+      await p.evaluate((h) => { location.hash = h; }, hash);
+      await waitFor(p, () => !!document.querySelector('[data-screen="wrm"].is-active #tvwBar'), 20000, `lesson ${hash}`);
+      await sleep(300);
+    };
+    const press = async (p, sel, touch) => {
+      await p.$eval(sel, (el) => el.scrollIntoView({ block: 'center' }));
+      await sleep(60);
+      if (touch) await p.tap(sel); else await p.click(sel);
+      await sleep(120);
+    };
+    // the print frame's print() is recorded, not run (the lesson document is still made and written into it)
+    const stubPrint = (p) => p.evaluate(() => {
+      window.__printed = [];
+      let f = document.getElementById('tvPrintFrame');
+      if (!f) { f = document.createElement('iframe'); f.id = 'tvPrintFrame'; f.title = 'Print'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;'; document.body.appendChild(f); }
+      f.contentWindow.print = function () { window.__printed.push(this.document.title || 'untitled'); };
+    });
+    const state = (p) => p.evaluate(() => {
+      const bar = document.querySelector('#tvwBar');
+      const lab = (a) => ((bar && bar.querySelector(`[data-w-act="${a}"]`)) || { textContent: '' }).textContent.replace(/\s+/g, ' ').trim();
+      return {
+        pressed: bar ? [...bar.querySelectorAll('[data-w-send][aria-pressed="true"]')].map((b) => b.dataset.wSend) : [],
+        cap: ((bar && bar.querySelector('#tvwSendCap')) || { textContent: '' }).textContent,
+        print: lab('print'), link: lab('link'), tray: lab('tray'), set: lab('set'),
+        ticked: [...document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick[aria-checked="true"]')].map((b) => b.dataset.wTick.replace('|', ':')),
+      };
+    });
+    const queue = (p) => p.evaluate(() => (window.skillQueue || []).map((x) => ({ key: `${x.categoryId}:${x.skillId}`, opts: x.opts && Object.keys(x.opts).length ? x.opts : null })));
+    const toastText = (p) => p.evaluate(() => ['#tvToast', '#tvTrayToast'].map((s) => document.querySelector(s)).filter((e) => e && !e.hidden && (e.id !== 'tvToast' || e.classList.contains('is-on'))).map((e) => e.textContent.replace(/\s+/g, ' ').trim()).join(' | '));
+    // options compared as the skill reads them (a default such as level [1] may be left out of a code or the tray)
+    const SO = await import(path.join(ROOT, 'js/modules/skill-options.js'));
+    const normO = (k, o) => { const [c, sk] = k.split(':'); return JSON.stringify(SO.normalizeOptions(c, sk, o || {})); };
+    const same = (got, want) => !!got && JSON.stringify([...got].map((x) => [x.key, normO(x.key, x.opts)]).sort()) === JSON.stringify([...want].map((x) => [x.key, normO(x.key, x.opts)]).sort()) && got.length === want.length;
+    const clearTray = (p) => p.evaluate(() => { const b = document.querySelector('#tvTray [data-act="tray-clear"]'); if (b) b.click(); });
+
+    /* ---------------- SEND-WHAT at 1280 (clicks) and 820 (taps) */
+    for (const [W, H, touch] of sendRuns('what') ? [[1280, 720, false], [820, 1180, true]] : []) {
+      const tag = `SEND-WHAT @${W}`;
+      const a = await fresh(W, H, touch);
+      const p = a.page;
+      try {
+        await go(p, SEND_HASH);
+        await stubPrint(p);
+        // tick one skill to do first and one that goes with it: 1 that teaches + 2 = 3 ticked
+        for (const g of ['prereq', 'related']) {
+          const sel = `[data-w-group="${g}"] .tvw-tick[aria-checked="false"]`;
+          if (await p.$(sel)) await press(p, sel, touch);
+        }
+        const s0 = await state(p);
+        const n = s0.ticked.length;
+        const lname = (await p.$eval('.tvw-title', (h) => h.textContent.replace(/\s+/g, ' ').trim())).replace(/^(Lesson \d+) /, '$1: ');
+        check(n === 3 && s0.ticked.includes('comparing:compare_groups'), `${tag}: ${n} ticked (${s0.ticked}), want compare_groups + 2`);
+        const optsOf = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-screen="wrm"].is-active .tvw-row[data-tvp]')].map((r) => [r.dataset.tvp.replace('|', ':'), r.dataset.tvpOpts ? JSON.parse(r.dataset.tvpOpts) : null])));
+        const tickedItems = s0.ticked.map((k) => ({ key: k, opts: optsOf[k] && Object.keys(optsOf[k]).length ? optsOf[k] : null }));
+        check(s0.pressed.join() === 'both', `${tag}: the default with ticks is ${s0.pressed} (want Lesson + ${n} skills)`);
+        const nSk = `${n} skills`;
+        const want = {
+          lesson: { print: 'Print lesson', link: 'Share lesson practice', tray: 'Add lesson to tray', what: lname, items: teach, lesson: true, skills: [] },
+          skills: { print: `Print ${nSk}`, link: `Share ${nSk}`, tray: `Add ${nSk} to tray`, what: nSk, items: tickedItems, lesson: false, skills: tickedItems },
+          both: { print: `Print lesson + ${nSk}`, link: `Share lesson + ${nSk}`, tray: `Add lesson + ${nSk} to tray`, what: `${lname} + ${nSk}`, items: [...teach, ...tickedItems.filter((x) => !teach.some((t) => t.key === x.key))], lesson: true, skills: tickedItems },
+        };
+        let setId = '';
+        for (const c of ['lesson', 'skills', 'both']) {
+          const w = want[c];
+          const t = `${tag} ${c}`;
+          await press(p, `#tvwBar [data-w-send="${c}"]`, touch);
+          const s = await state(p);
+          check(s.pressed.join() === c, `${t}: pressed ${s.pressed}`);
+          check(s.print === w.print && s.link === w.link && s.tray === w.tray && s.set === 'Add to a set', `${t}: labels ${JSON.stringify([s.print, s.link, s.tray, s.set])} want ${JSON.stringify([w.print, w.link, w.tray])}`);
+          check(s.cap.includes(c === 'skills' ? `only the ${n} ticked skills` : lname) && (c === 'lesson' || s.cap.includes(`${n} ticked skill`)), `${t}: caption "${s.cap}"`);
+          // Share: the link carries exactly the stated skills with their options
+          await press(p, '#tvwBar [data-w-act="link"]', touch);
+          await waitFor(p, () => !!document.querySelector('#tvwLink') && !!window.__copied, 5000, `${t} link`);
+          const link = await p.$eval('#tvwLink', (i) => i.value);
+          const dec = await p.evaluate((u) => window.parseSkillCodeParts((new URL(u).searchParams.get('c') || '').split('|')[0]).map((x) => ({ key: `${x.categoryId}:${x.skillId}`, opts: x.opts && Object.keys(x.opts).length ? x.opts : null })), link);
+          check(same(dec, w.items), `${t} Share: link holds ${JSON.stringify(dec)} want ${JSON.stringify(w.items)}`);
+          const shareToast = await toastText(p);
+          check(shareToast.includes(c === 'lesson' ? `${lname} practice` : w.what), `${t} Share: toast "${shareToast}" does not name ${w.what}`);
+          // Tray: an empty tray receives exactly the stated skills (with options), as this lesson's group
+          await clearTray(p);
+          await sleep(150);
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await sleep(200);
+          const q = await queue(p);
+          check(same(q, w.items), `${t} Tray: holds ${JSON.stringify(q)} want ${JSON.stringify(w.items)}`);
+          const trayToast = await toastText(p);
+          check(trayToast.includes(`Added to tray: ${w.what}`), `${t} Tray: toast "${trayToast}" not "Added to tray: ${w.what}"`);
+          await clearTray(p);
+          await sleep(150);
+          // Print: the lesson's own document (This lesson, Lesson + N) and / or the Print sheet on ONLY the ticked skills
+          await p.evaluate(() => { window.__printed = []; window.tvwLastLessonPrint = null; });
+          await press(p, '#tvwBar [data-w-act="print"]', touch);
+          if (w.lesson) await waitFor(p, () => (window.__printed || []).length > 0, 30000, `${t} lesson printed`).catch(() => {});
+          if (w.skills.length) await waitFor(p, () => !!document.querySelector('#tvSheet .tvs-sheet'), 30000, `${t} print sheet`).catch(() => {});
+          const pr = await p.evaluate(() => ({ printed: window.__printed || [], lp: window.tvwLastLessonPrint, sheet: !!document.querySelector('#tvSheet .tvs-sheet'), st: window.tvSheetState ? window.tvSheetState() : null }));
+          const pq = pr.sheet ? await queue(p) : [];
+          check(w.lesson ? pr.printed.length === 1 && pr.lp && pr.lp.lesson === sendLesson.key : !pr.printed.length, `${t} Print: lesson printed ${JSON.stringify(pr.printed)} ${JSON.stringify(pr.lp)} (want ${w.lesson ? 'the lesson once' : 'no lesson'})`);
+          check(w.skills.length ? pr.sheet && pr.st && pr.st.sheet === 'print' && same(pq, w.skills) : !pr.sheet, `${t} Print: sheet ${pr.sheet} holds ${JSON.stringify(pq)} want ${JSON.stringify(w.skills)}`);
+          if (pr.sheet) { await p.keyboard.press('Escape'); await sleep(300); }
+          // Set: the popover names what goes; New set… (first) then the same set again: skills once, the lesson once
+          await press(p, '#tvwBar [data-w-act="set"]', touch);
+          const pop = await p.evaluate(() => { const e = document.querySelector('#tvwSetPop'); return e ? { sum: e.querySelector('.tvw-setpop-sum').textContent.replace(/\s+/g, ' ').trim(), sets: [...e.querySelectorAll('[data-w-setto]')].map((b) => b.dataset.wSetto), neu: !!e.querySelector('[data-w-setnew]') } : null; });
+          check(pop && pop.sum === `Adds: ${w.what}` && pop.neu, `${t} Set: popover ${JSON.stringify(pop)} want "Adds: ${w.what}" and New set…`);
+          if (!pop) continue;
+          await p.evaluate(() => localStorage.removeItem('mq_teacher_sets'));
+          // the list is drawn when it opens: close and open it on an empty My sets
+          await press(p, '#tvwBar [data-w-act="set"]', touch);
+          await press(p, '#tvwBar [data-w-act="set"]', touch);
+          await press(p, '#tvwSetPop [data-w-setnew]', touch);
+          await p.$eval('#tvwSetName', (i) => { i.value = ''; });
+          await p.type('#tvwSetName', `Send ${c}`);
+          await press(p, '#tvwSetPop [data-w-setsave]', touch);
+          const setToast = await toastText(p);
+          check(setToast.includes(`Send ${c}`) && setToast.includes(w.what), `${t} Set: toast "${setToast}" does not name the set and ${w.what}`);
+          // again into the same set: nothing doubles
+          await press(p, '#tvwBar [data-w-act="set"]', touch);
+          const sid = await p.evaluate(() => (document.querySelector('#tvwSetPop [data-w-setto]') || { dataset: {} }).dataset.wSetto || '');
+          if (sid) await press(p, `#tvwSetPop [data-w-setto="${sid}"]`, touch);
+          const sets = await p.evaluate(() => JSON.parse(localStorage.getItem('mq_teacher_sets') || '[]'));
+          const st = sets.find((x) => x.name === `Send ${c}`);
+          const stSkills = st ? st.skills.map((x) => ({ key: `${x.categoryId}:${x.skillId}`, opts: x.opts && Object.keys(x.opts).length ? x.opts : null })) : null;
+          const ents = st && Array.isArray(st.entries) ? st.entries : [];
+          check(st && sets.length === 1 && same(stSkills, w.skills), `${t} Set: the set holds ${JSON.stringify(stSkills)} want ${JSON.stringify(w.skills)} (${sets.length} sets)`);
+          check(w.lesson ? ents.length === 1 && ents[0].kind === 'lesson' && ents[0].key === sendLesson.key : !ents.length, `${t} Set: lesson entries ${JSON.stringify(ents)} want ${w.lesson ? `one {kind:'lesson', key:'${sendLesson.key}'}` : 'none'}`);
+          if (c === 'both') setId = st ? st.id : '';
+        }
+        // This lesson is refused, with its reason, on a lesson the app cannot make (a lesson no skill teaches)
+        const noMade = all.find((l) => l.grade === 'PK' && l.type === 'wr' && l.step && !links.linksFor(l).direct.length);
+        if (noMade) {
+          await go(p, links.lessonHash(noMade));
+          const nm = await p.evaluate(() => { const b = document.querySelector('#tvwBar [data-w-send="lesson"]'); return b ? { dis: b.getAttribute('aria-disabled'), why: b.dataset.why || '' } : null; });
+          check(nm && nm.dis === 'true' && /no lesson to print/.test(nm.why), `${tag}: "This lesson" on ${noMade.key} (no made lesson) ${JSON.stringify(nm)}`);
+        }
+        // 48 px targets for every choice and action
+        await go(p, SEND_HASH);
+        const small = await p.evaluate(() => [...document.querySelectorAll('#tvwBar [data-w-send], #tvwBar [data-w-act]')].filter((b) => b.getClientRects().length && b.getBoundingClientRect().height < 48).map((b) => `${b.textContent.trim()} ${Math.round(b.getBoundingClientRect().height)}`));
+        check(!small.length, `${tag}: targets under 48 px: ${small.join(', ')}`);
+        const sc = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        check(sc <= 0, `${tag}: page scrolls sideways by ${sc}px`);
+        if (SHOTS && W === 1280) {
+          await p.evaluate(() => { for (const id of ['tvToast', 'tvTrayToast']) { const e = document.getElementById(id); if (e) { e.classList.remove('is-on'); e.hidden = id === 'tvTrayToast'; } } });
+          if (!(await p.$('#tvwSetPop'))) await press(p, '#tvwBar [data-w-act="set"]', touch);
+          await p.$eval('#tvwBar', (e) => e.scrollIntoView({ block: 'start' }));
+          await sleep(300);
+          fs.mkdirSync(OUT, { recursive: true });
+          await p.screenshot({ path: path.join(OUT, 'send-set-popover-1280.png') });
+          await press(p, '#tvwBar [data-w-act="set"]', touch);
+        }
+        if (SHOTS && W === 820) { fs.mkdirSync(OUT, { recursive: true }); await p.$eval('#tvwBar', (e) => e.scrollIntoView({ block: 'center' })); await sleep(200); await p.screenshot({ path: path.join(OUT, 'send-820.png') }); }
+
+        // the set the page made holds the lesson once and the ticked skills (SET-LESSON reads it back after a reload)
+        if (!touch) {
+          await p.reload({ waitUntil: 'networkidle0' });
+          await sleep(400);
+          const back = await p.evaluate(() => JSON.parse(localStorage.getItem('mq_teacher_sets') || '[]'));
+          const bs = back.find((x) => x.id === setId);
+          check(bs && (bs.entries || []).length === 1 && bs.entries[0].key === sendLesson.key && bs.skills.length === n, `SEND-WHAT: after reload the set made here is ${JSON.stringify(bs)}`);
+        }
+        // (a lesson document written into the print frame twice aborts the first one's style sheets: not an error)
+        const probs = a.problems.filter((x) => !(x.type === 'requestfailed' && /ERR_ABORTED/.test(x.text)));
+        if (probs.length) failures.push(`${tag}: console/page errors: ${probs.slice(0, 5).map((x) => `[${x.type}] ${x.text}`).join(' | ')}`);
+      } catch (e) { failures.push(`${tag}: ${e.stack || e.message}`); } finally { await a.close(); }
+    }
+
+
+    /* ---------------- SET-LESSON: a set holding a lesson round-trips; old sets and old links load unchanged */
+    if (sendRuns('set')) {
+      const tag = 'SET-LESSON';
+      const a = await fresh(1280, 720, false);
+      const p = a.page;
+      try {
+        const lname = `Lesson 7: ${sendLesson.title}`;
+        const NEW = { id: 'set_les1', name: 'With a lesson', createdAt: 2, lastUsed: 2, skills: [{ categoryId: 'comparing', skillId: 'compare_groups', weight: 1, opts: { band: 5, level: [1] } }, { categoryId: 'comparing', skillId: 'classify_count', weight: 1 }], entries: [{ kind: 'lesson', key: sendLesson.key, name: lname }] };
+        const ONLY = { id: 'set_les2', name: 'Lesson only', createdAt: 3, lastUsed: 3, skills: [], entries: [{ kind: 'lesson', key: sendLesson.key, name: lname }] };
+        const OLD = { id: 'set_old1', name: 'Old set', createdAt: 1, lastUsed: 1, skills: [{ categoryId: 'comparing', skillId: 'compare_groups', weight: 1, opts: { band: 5, level: [1] } }, { categoryId: 'comparing', skillId: 'classify_count', weight: 1 }] };
+        await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [NEW, ONLY, OLD]);
+        await p.reload({ waitUntil: 'networkidle0' });
+        await p.evaluate(() => window.setUserRole('teacher'));
+        await sleep(400);
+        await p.evaluate(() => window.tvGo('home'));
+        await waitFor(p, () => !!document.querySelector('[data-open-set]'), 10000, 'home sets');
+        const home = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-open-set]')].map((b) => [b.dataset.openSet, b.parentElement.textContent.replace(/\s+/g, ' ').trim()])));
+        check((home.set_les1 || '').includes(`${lname} + 2 skills`), `${tag}: Home "Your skill sets" shows "${home.set_les1}" (want "${lname} + 2 skills")`);
+        check((home.set_les2 || '').includes(lname) && !/0 skills/.test(home.set_les2 || ''), `${tag}: Home shows the lesson-only set as "${home.set_les2}"`);
+        check(/2 skills/.test(home.set_old1 || '') && !/Lesson/.test(home.set_old1 || ''), `${tag}: Home shows the old set as "${home.set_old1}"`);
+        await p.evaluate(() => window.tvGo('skills'));
+        await sleep(400);
+        if (await p.$('[data-act="browse"][data-arg="sets"]')) {
+          await p.click('[data-act="browse"][data-arg="sets"]');
+          await waitFor(p, () => !!document.querySelector('.ts-set-saved'), 10000, 'my sets');
+          const lib = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.ts-set-saved')].map((e) => [e.dataset.setId, e.querySelector('.ts-note').textContent.replace(/\s+/g, ' ').trim()])));
+          check((lib.set_les1 || '').includes(`${lname} + 2 skills`) && (lib.set_les2 || '').startsWith(lname) && /^2 skills/.test(lib.set_old1 || ''), `${tag}: My sets shows ${JSON.stringify(lib)}`);
+          // playing a set that holds a lesson: it goes in the tray with its skills (Print from My sets), no error
+          const i = await p.evaluate(() => [...document.querySelectorAll('.ts-set-saved')].findIndex((e) => e.dataset.setId === 'set_les1'));
+          const pb = await p.$(`.ts-set-saved[data-set-id="set_les1"] [data-act="setprint"]`);
+          if (pb) { await pb.click(); await sleep(500); const q = await queue(p); check(q.length === 2, `${tag}: Print from My sets put ${q.length} skills in the tray (want 2)`); await p.keyboard.press('Escape'); await sleep(200); }
+          else check(i >= 0, `${tag}: no Print on the set`);
+        } else check(false, `${tag}: no Browse by › My sets`);
+        // still stored as written (nothing rewrote the entries away)
+        const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('mq_teacher_sets') || '[]').find((x) => x.id === 'set_les1'));
+        check(kept && JSON.stringify(kept.entries) === JSON.stringify(NEW.entries), `${tag}: after reload and play the set reads ${JSON.stringify(kept && kept.entries)}`);
+        // the link: a set with a lesson round-trips; an old set's link is byte-for-byte the old link and decodes unchanged
+        const mod = await p.evaluate(() => { const l = document.querySelector('link[rel="modulepreload"][href*="/teacher-ui.js"]'); return l ? l.href : new URL('js/modules/teacher-ui.js', location.href).href; });
+        const oldLink = Buffer.from(JSON.stringify({ v: 1, n: OLD.name, s: OLD.skills })).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const rt = await p.evaluate(async (u, rec, only, old, oldLinkIn) => {
+          const m = await import(u);
+          const enc = m.encodeSetParam(rec);
+          const encOnly = m.encodeSetParam(only);
+          return { enc: !!enc, dec: m.decodeSetParam(enc), decOnly: encOnly ? m.decodeSetParam(encOnly) : null, oldEnc: m.encodeSetParam(old), oldDec: m.decodeSetParam(oldLinkIn) };
+        }, mod, NEW, ONLY, OLD, oldLink);
+        check(rt.enc && rt.dec && JSON.stringify(rt.dec.entries) === JSON.stringify(NEW.entries) && JSON.stringify(rt.dec.skills) === JSON.stringify(NEW.skills), `${tag}: link round trip ${JSON.stringify(rt.dec)}`);
+        check(rt.decOnly && JSON.stringify(rt.decOnly.entries) === JSON.stringify(ONLY.entries), `${tag}: a lesson-only set's link ${JSON.stringify(rt.decOnly)}`);
+        check(rt.oldEnc === oldLink, `${tag}: an old set's link changed: ${rt.oldEnc} vs ${oldLink}`);
+        check(rt.oldDec && !('entries' in rt.oldDec) && JSON.stringify(rt.oldDec.skills) === JSON.stringify(OLD.skills) && rt.oldDec.name === 'Old set', `${tag}: an old link decodes to ${JSON.stringify(rt.oldDec)}`);
+        const probs = a.problems.filter((x) => !(x.type === 'requestfailed' && /ERR_ABORTED/.test(x.text)));
+        if (probs.length) failures.push(`${tag}: console/page errors: ${probs.slice(0, 5).map((x) => `[${x.type}] ${x.text}`).join(' | ')}`);
+      } catch (e) { failures.push(`${tag}: ${e.stack || e.message}`); } finally { await a.close(); }
+    }
+
+    /* ---------------- TRAY-SOURCE-LABEL and the card in view */
+    for (const [W, H, touch] of sendRuns('tray') ? [[1280, 720, false], [1366, 768, false], [1024, 768, false], [820, 1180, true]] : []) {
+      const tag = `TRAY-SOURCE-LABEL @${W}`;
+      const a = await fresh(W, H, touch);
+      const p = a.page;
+      try {
+        if (W === 1280) {
+          // older items: another lesson's skills go in the tray first
+          const other = all.find((l) => l.grade === 'PK' && l.key !== sendLesson.key && links.linksFor(l).direct.length >= 1);
+          await go(p, links.lessonHash(other));
+          if (await p.$('#tvwBar [data-w-send="skills"]')) await press(p, '#tvwBar [data-w-send="skills"]', touch);
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await sleep(200);
+          const nOld = (await queue(p)).length;
+          await go(p, SEND_HASH);
+          await sleep(200);
+          const lab = await p.evaluate(() => ((document.querySelector('#tvTray') || {}).textContent || '').replace(/\s+/g, ' '));
+          check(nOld > 0 && lab.includes(`${nOld} skill${nOld === 1 ? '' : 's'} from earlier (not this lesson)`), `${tag}: tray bar "${lab.slice(0, 160)}" does not say its ${nOld} skills are from earlier`);
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await sleep(200);
+          const lab2 = await p.evaluate(() => ((document.querySelector('#tvTray [data-tt-src]') || {}).textContent || '').replace(/\s+/g, ' '));
+          check(/^this lesson \(the lesson \+ \d+ skills?\)/.test(lab2) && lab2.includes(`${nOld} skill${nOld === 1 ? '' : 's'} from earlier`), `${tag}: after adding this lesson the bar says "${lab2}"`);
+          if (SHOTS) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, 'send-tray-source-1280.png') }); }
+          const clr = await p.evaluate(() => { const b = document.querySelector('#tvTray [data-act="tray-clear"]'); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; });
+          check(/Clear tray/.test(clr), `${tag}: no "Clear tray" on the bar ("${clr}")`);
+          await press(p, '#tvTray [data-act="tray-clear"]', touch);
+          await sleep(200);
+          const after = await queue(p);
+          check(!after.length, `${tag}: Clear tray left ${after.length} skills`);
+        } else await go(p, SEND_HASH);
+        // the card in view after scrolling (sticky at >= 1024), in flow at 820: the box that scrolls the lesson (the page,
+        // or the lesson panel's own scroll box) is scrolled to its end
+        const SCROLLER = `(() => { for (let e = document.querySelector('#tvwBar').parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 1) return e; } return document.scrollingElement; })()`;
+        const before = await p.evaluate((S) => { const sc = eval(S); const b = document.querySelector('#tvwBar'); return { top: b.getBoundingClientRect().top + sc.scrollTop }; }, SCROLLER);
+        await p.evaluate((S) => { const sc = eval(S); sc.scrollTop = sc.scrollHeight; }, SCROLLER);
+        await sleep(250);
+        const r = await p.evaluate((S) => {
+          const sc = eval(S);
+          const b = document.querySelector('#tvwBar').getBoundingClientRect();
+          const t = document.querySelector('#tvTray');
+          const tt = t && t.getClientRects().length ? t.getBoundingClientRect().top : innerHeight;
+          const st = sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top;
+          const sb = sc === document.scrollingElement ? innerHeight : sc.getBoundingClientRect().bottom;
+          return { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height), tray: Math.round(Math.min(tt, sb)), viewTop: Math.round(st), H: innerHeight, y: Math.round(sc.scrollTop), pos: getComputedStyle(document.querySelector('#tvwBar')).position, box: sc === document.scrollingElement ? 'page' : (sc.id || sc.className) };
+        }, SCROLLER);
+        if (W >= 1024) {
+          check(r.y > 0 && r.pos === 'sticky' && r.top >= r.viewTop && r.bottom <= r.tray, `${tag}: the What-to-send card is not in view after scrolling ${JSON.stringify(r)}`);
+          check(r.h <= 0.5 * (r.tray - r.viewTop), `${tag}: the sticky card covers ${r.h}px of ${r.tray}px (over half the page)`);
+          // SEND-UNCOVERED: while the card sticks, its heading, every choice and every action is what a click on it hits (the
+          // lessons browser's own sticky "All lessons" bar once lay over the choice)
+          const cov = await p.evaluate(() => [...document.querySelectorAll('#tvwBar #tvwSendH, #tvwBar button')].map((el) => { const b = el.getBoundingClientRect(); const bad = [[b.left + b.width / 2, b.top + 3], [b.left + b.width / 2, b.top + b.height / 2], [b.left + b.width / 2, b.bottom - 3]].map(([x, y]) => document.elementFromPoint(x, y)).find((h) => !h || !(el === h || el.contains(h))); return bad === undefined ? '' : `${el.textContent.trim()} under ${bad ? bad.className || bad.id || bad.tagName : 'nothing'}`; }).filter(Boolean));
+          check(!cov.length, `${tag}: SEND-UNCOVERED the sticky card is covered: ${cov.join(' | ')}`);
+          if (SHOTS && W === 1280) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, 'send-sticky-1280.png') }); }
+        } else {
+          check(r.y > 0 && r.pos !== 'sticky' && r.pos !== 'fixed' && Math.abs((r.top + r.y) - Math.round(before.top)) <= 2, `${tag}: the card is not in flow at 820 ${JSON.stringify(r)} (was at ${Math.round(before.top)})`);
+        }
+        // (a lesson document written into the print frame twice aborts the first one's style sheets: not an error)
+        const probs = a.problems.filter((x) => !(x.type === 'requestfailed' && /ERR_ABORTED/.test(x.text)));
+        if (probs.length) failures.push(`${tag}: console/page errors: ${probs.slice(0, 5).map((x) => `[${x.type}] ${x.text}`).join(' | ')}`);
+      } catch (e) { failures.push(`${tag}: ${e.stack || e.message}`); } finally { await a.close(); }
+    }
+
+    /* ---------------- SEND-USE (critic r1, 2026-12-31): the set list is on screen wherever the page is scrolled and its rows
+     * are whole; a lesson in a set survives Send and Edit > Save and can be used on its own; a changed set drops its old link */
+    if (sendRuns('use')) {
+      const lname = `Lesson 7: ${sendLesson.title}`;
+      const LONG = 'Lesson 41: Solve two-step problems with addition and subtraction of numbers to 100 in different contexts';
+      const les = { kind: 'lesson', key: sendLesson.key, name: lname };
+      const sk = (id, opts) => Object.assign({ categoryId: 'comparing', skillId: id, weight: 1 }, opts ? { opts } : {});
+      const MIX = { id: 'set_mix', name: 'Mixed', createdAt: 4, lastUsed: 4, skills: [sk('classify_count'), sk('compare_objects')], entries: [les] };
+      const ONLY = { id: 'set_only', name: 'Lesson only', createdAt: 3, lastUsed: 3, skills: [], entries: [les] };
+      const LINKED = { id: 'set_link', name: LONG, createdAt: 2, lastUsed: 2, skills: [sk('compare_objects')], entries: [{ ...les, key: 'x', name: LONG }], link: 'https://example.org/?c=AA', code: 'AA' };
+      const SAME = { id: 'set_same', name: lname, createdAt: 1, lastUsed: 1, skills: [sk('compare_objects')] };
+      const seed = async (p) => { await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [MIX, ONLY, LINKED, SAME]); };
+      const stored = (p, id) => p.evaluate((i) => JSON.parse(localStorage.getItem('mq_teacher_sets') || '[]').find((x) => x.id === i) || null, id);
+      const reload = async (p, hash) => {
+        await p.goto('about:blank');
+        await p.goto(`${base}/index.html${hash}`, { waitUntil: 'networkidle2', timeout: 60000 });
+        await waitFor(p, () => typeof window.setUserRole === 'function', 30000, 'boot');
+        await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.resolve(); window.setUserRole('teacher'); });
+        if (/^#wrm/.test(hash)) await waitFor(p, () => !!document.querySelector('[data-screen="wrm"].is-active #tvwBar'), 20000, `load ${hash}`);
+        await sleep(400);
+      };
+      for (const [W, H, touch] of [[1280, 720, false], [1366, 768, false], [1024, 768, false], [820, 1180, true]].filter((x) => !USE_AT || x[0] === USE_AT)) {
+        const tag = `SEND-USE @${W}`;
+        const a = await fresh(W, H, touch);
+        const p = a.page;
+        try {
+          await reload(p, SEND_HASH);
+          await seed(p);
+          // the button is pressed where it stands (no scroll to it first), at the page's opening place and part way down
+          for (const y of W >= 1024 ? [0, 400, 800] : [0]) {
+            await p.evaluate((t) => window.scrollTo(0, t), y);
+            await sleep(150);
+            const y0 = await p.evaluate(() => window.scrollY);
+            const b = await p.$('#tvwBar [data-w-act="set"]');
+            const bb = await b.boundingBox();
+            if (touch) await p.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); else await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+            await sleep(250);
+            const r = await p.evaluate(() => {
+              const pop = document.querySelector('#tvwSetPop');
+              if (!pop) return null;
+              const q = pop.getBoundingClientRect();
+              const t = document.querySelector('#tvTray');
+              const foot = t && t.getClientRects().length ? t.getBoundingClientRect().top : innerHeight;
+              const seen = (el) => { const e = el.getBoundingClientRect(); const h = document.elementFromPoint(e.left + e.width / 2, e.top + e.height / 2); return !!h && (el === h || el.contains(h)); };
+              return { top: Math.round(q.top), bottom: Math.round(q.bottom), foot: Math.round(foot), y: window.scrollY, ring: (() => { const l = pop.querySelector('.tvw-setpop-list'), f = l && l.querySelector('button'); return f ? Math.min(f.getBoundingClientRect().left - l.getBoundingClientRect().left, f.getBoundingClientRect().top - l.getBoundingClientRect().top) : 9; })(), focus: !!document.activeElement && pop.contains(document.activeElement) && seen(document.activeElement), neu: seen(pop.querySelector('[data-w-setnew]')),
+                cut: [...pop.querySelectorAll('[data-w-setto], [data-w-setto] span')].filter((x) => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').map((x) => x.textContent.slice(0, 30)), small: [...pop.querySelectorAll('button')].filter((x) => x.getBoundingClientRect().height < 47.5).length };
+            });
+            check(r && r.top >= 0 && r.bottom <= r.foot && r.focus && r.neu, `${tag}: SET-POP-IN-VIEW at scroll ${y0}: ${JSON.stringify(r)}`);
+            check(r && (W < 1024 || Math.abs(r.y - y0) <= 2), `${tag}: SET-POP-IN-VIEW the page jumped ${y0} -> ${r && r.y}`);
+            check(r && r.ring >= 3.5, `${tag}: SET-RING-CLIP the first row's focus ring has ${r && r.ring} px of room`);
+            check(r && !r.cut.length && !r.small, `${tag}: SET-ROWS-FIT ${JSON.stringify(r && [r.cut, r.small])}`);
+            if (SHOTS && y === 0) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, `send-set-popover-${W}.png`) }); }
+            await p.keyboard.press('Escape');
+            await sleep(120);
+            check(!(await p.$('#tvwSetPop')), `${tag}: Escape left the set list open`);
+          }
+          // Tab: no control of the lesson's head is focused under the card
+          if (W >= 1024) {
+            await p.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.tvw-panel-top button').focus({ preventScroll: true }); });
+            const hid = [];
+            for (let i = 0; i < 5; i++) {
+              await p.keyboard.press('Tab');
+              await sleep(60);
+              const h = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest('.tvw-head')) return ''; const b = e.getBoundingClientRect(); const o = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return o && (e === o || e.contains(o)) ? '' : e.textContent.trim(); });
+              if (h) hid.push(h);
+            }
+            check(!hid.length, `${tag}: FOCUS-UNCOVERED focused under the card: ${hid.join(', ')}`);
+          }
+          // the tray's words after opening the lesson by its link, and after a reload on it
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await p.evaluate(() => window.scrollTo(0, 0));
+          await sleep(200);
+          for (const when of ['opened by link', 'reloaded']) {
+            if (when === 'reloaded') { await reload(p, SEND_HASH); }
+            const t = await p.evaluate(() => { const c = document.querySelector('#tvTray [data-act="tray-clear"]'); const l = c && c.querySelector('.tt-l'); const s = document.querySelector('#tvTray [data-tt-src]'); return { src: s ? s.textContent : '', clear: l && l.getClientRects().length ? l.textContent : '', h: Math.round(document.querySelector('#tvTray').getBoundingClientRect().height) }; });
+            const fit = await p.evaluate(() => { const b = document.querySelector('#tvwBar').getBoundingClientRect(), t2 = document.querySelector('#tvTray').getBoundingClientRect(), l = document.querySelector('#tvTray [data-tt-src]'); return { over: Math.round(b.bottom - t2.top), stuck: getComputedStyle(document.querySelector('#tvwBar')).position === 'sticky', w: l ? Math.round(l.getBoundingClientRect().width) : 0, h: Math.round(t2.height) }; });
+            check(fit.h <= 130 && fit.w >= 180 && (!fit.stuck || fit.over <= 0), `${tag}: TRAY-FIT ${when}: ${JSON.stringify(fit)}`);
+            check(/^this lesson \(the lesson \+ /.test(t.src) && t.clear === 'Clear tray', `${tag}: TRAY-SOURCE-LOAD ${when}: ${JSON.stringify(t)}`);
+          }
+          // (critic r2) the lesson is held ONE way: adding skills after it keeps it in the tray, on the bar and on the Print sheet
+          const trayUrl = await p.evaluate(() => { const l = document.querySelector('link[rel="modulepreload"][href*="/teacher-tray.js"]'); return l ? l.href : new URL('js/modules/teacher-tray.js', location.href).href; });
+          const held = () => p.evaluate(async (u) => { const m = await import(u); return { ents: m.trayEntries().map((x) => x.key), groups: m.trayLessons().map((g) => [g.id, g.skills.length]), n: m.trayKeys().length, src: ((document.querySelector('#tvTray [data-tt-src]') || {}).textContent || '') }; }, trayUrl);
+          const h0 = await held();
+          await press(p, '#tvwBar [data-w-send="skills"]', touch);
+          await p.evaluate(() => { const t = [...document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick')]; const on = t.filter((x) => x.getAttribute('aria-checked') === 'true' || x.getAttribute('aria-pressed') === 'true' || x.checked); if (!on.length && t[0]) t[0].click(); });
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await sleep(200);
+          const h1 = await held();
+          check(h1.ents.join() === sendLesson.key && h1.groups.length === 1 && h1.groups[0][1] >= h0.groups[0][1] && /^this lesson \(the lesson \+ /.test(h1.src) && !/earlier/.test(h1.src), `${tag}: TRAY-ADD-KEEPS-LESSON ${JSON.stringify([h0, h1])}`);
+          const btns = await p.evaluate(() => { const r = (q) => { const b = document.querySelector(q); return b ? Math.round(b.getBoundingClientRect().height) : 0; }; return [r('#tvTray .tt-src-open'), r('#tvTray [data-act="tray-clear"]')]; });
+          check(btns.every((h) => h >= 48), `${tag}: TRAY-TARGETS Open tray / Clear tray ${btns} px high`);
+          // a set that holds this lesson, in the tray: the bar on the lesson's page names the lesson, never "not this lesson"
+          await p.evaluate(async (u, st) => { const m = await import(u); m.trayLoadSet(st, true); }, trayUrl, MIX);
+          await reload(p, SEND_HASH);
+          const h2 = await held();
+          check(h2.ents.join() === sendLesson.key && /^this lesson/.test(h2.src) && !/not this lesson/.test(h2.src), `${tag}: TRAY-SOURCE-SET this lesson came in a set: ${JSON.stringify(h2)}`);
+          const elsewhere = all.find((l) => l.grade === 'PK' && l.key !== sendLesson.key && links.linksFor(l).direct.length);
+          await reload(p, links.lessonHash(elsewhere));
+          const h3 = await held();
+          check(/^1 lesson \+ 2 skills from earlier \(not this lesson\)$/.test(h3.src), `${tag}: TRAY-SOURCE-SET on another lesson's page: "${h3.src}"`);
+          // its Print sheet: one row for the lesson, its button readable
+          await p.evaluate(async (u, st) => { const m = await import(u); m.trayLoadSet({ ...st, lessons: [{ id: st.entries[0].key, name: st.entries[0].name, ord: 1, skills: st.skills.map((x) => `${x.categoryId}:${x.skillId}`) }] }, true); }, trayUrl, { ...MIX, entries: [{ ...les, name: LONG }] });
+          await press(p, '#tvTray [data-act="tray-print"]', touch);
+          await waitFor(p, () => !!document.querySelector('[data-act="x-lesson"]'), 10000, 'print sheet lesson button').catch(() => {});
+          const ps = await p.evaluate(() => { const b = document.querySelector('[data-act="x-lesson"]'); if (!b) return null; const i = b.querySelector('svg').getBoundingClientRect(); return { icon: Math.round(i.width), h: Math.round(b.getBoundingClientRect().height), rows: document.querySelectorAll('[data-w-lp-own], [data-w-lp]').length }; });
+          check(ps && ps.icon >= 16 && ps.h >= 48 && ps.h <= 104 && ps.rows === 1, `${tag}: PRINT-LESSON-ROW ${JSON.stringify(ps)}`);
+          await p.evaluate(() => window.tvCloseSheet?.());
+          // (critic r3) the lesson belongs to the CURRENT SET: every way to replace, clear or send that set takes it along or drops it
+          const PLAIN = { id: 'set_plain', name: 'Plain', createdAt: 5, lastUsed: 5, skills: [sk('compare_objects')] };
+          await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [MIX, PLAIN]);
+          const load = (st) => p.evaluate(async (u, x) => { const m = await import(u); m.trayLoadSet(x, true); }, trayUrl, st);
+          const homeOpen = async (q) => { await p.evaluate(() => window.tvGo('home')); await p.waitForSelector(q, { timeout: 10000 }).catch(() => {}); await sleep(150); await p.evaluate((x) => document.querySelector(x).click(), q); await sleep(500); };
+          const codeOf = () => p.evaluate(() => { const t = [...document.querySelectorAll('input, a, code, p')].map((e) => e.value || e.href || e.textContent || '').find((x) => /[?&]c=/.test(x)); return t ? new URL(t.trim()).searchParams.get('c').split('|')[0] : ''; });
+          const nIn = (c) => (c ? c.split('~')[0].split('-').length : 0);
+          await load(MIX);
+          await homeOpen('[data-open-set="set_plain"]');
+          const f1 = await held();
+          check(!f1.ents.length && f1.n === 1, `${tag}: LESSON-FOLLOWS-SET a plain set opened from Home keeps the old lesson ${JSON.stringify(f1)}`);
+          const from = () => p.evaluate(async (u) => (await import(u)).trayFromSetName(), trayUrl);
+          check((await from()) === 'Plain', `${tag}: SAVE-RIGHT-SET Save in the tray would write over "${await from()}", not the opened set Plain`);
+          await homeOpen('[data-open-set="set_mix"]');
+          const f2 = await held();
+          check(f2.ents.join() === sendLesson.key && f2.n === 2, `${tag}: LESSON-FOLLOWS-SET a set opened from Home brings its lesson ${JSON.stringify(f2)}`);
+          await p.evaluate(() => document.querySelector('[data-screen="sets"] [data-act="save"], .tv-screen.is-active [data-act="save"]').click());
+          const f3 = await stored(p, 'set_mix');
+          check(f3 && f3.entries && f3.entries.length === 1, `${tag}: LESSON-FOLLOWS-SET Save set in the builder ${JSON.stringify(f3)}`);
+          await p.evaluate(() => document.querySelector('.tv-screen.is-active [data-act="create"]').click());
+          await sleep(900);
+          const cB = await codeOf();
+          const f4 = await stored(p, 'set_mix');
+          check(nIn(cB) === 3 && f4 && f4.skills.length === 2 && f4.code, `${tag}: SET-BUILDER-LINK the link holds ${nIn(cB)} skills (${cB}), the set ${f4 && f4.skills.length}: it leaves out the lesson's practice`);
+          check((await p.$eval('[data-set-holds]', (e) => e.textContent).catch(() => '')).includes('practice'), `${tag}: SET-BUILDER-LINK the builder does not say the link carries the lesson's practice`);
+          await homeOpen('[data-home-new]');
+          const f5 = await held();
+          check((await from()) === '', `${tag}: SAVE-RIGHT-SET after New set, Save in the tray would write over "${await from()}"`);
+          check(!f5.ents.length && f5.n === 0, `${tag}: LESSON-FOLLOWS-SET New set keeps the old lesson ${JSON.stringify(f5)}`);
+          for (const kind of ['share', 'quiz']) {
+            await load(MIX);
+            await p.evaluate(() => window.tvGo('skills')); await sleep(200);
+            await p.evaluate((k) => document.querySelector(`#tvTray [data-act="tray-${k}"]`).click(), kind);
+            await sleep(900);
+            const n = (await held()).n;
+            const c = kind === 'share' ? nIn(await codeOf()) : 3;
+            check(n === 3 && c === 3, `${tag}: TRAY-SENDS-PRACTICE ${kind} from the tray: ${n} skills in the tray, ${c} in the code, not the 2 + the lesson's 1`);
+            await p.evaluate(() => window.tvCloseSheet?.());
+          }
+          // (critic r4) the lesson's group holds only some of its practice; the builder's own menu; its Print and quiz links
+          await load({ ...MIX, skills: [...MIX.skills, sk('classify_count')], lessons: [{ id: sendLesson.key, name: lname, ord: 1, skills: ['comparing:classify_count'] }] });
+          await p.evaluate(() => window.tvGo('skills')); await sleep(200);
+          await p.evaluate(() => document.querySelector('#tvTray [data-act="tray-share"]').click()); await sleep(900);
+          check(nIn(await codeOf()) === 3, `${tag}: TRAY-SENDS-PRACTICE a lesson with a part of its practice in the tray sends ${nIn(await codeOf())} skills, not 3`);
+          await p.evaluate(() => window.tvCloseSheet?.());
+          await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [MIX, ONLY]);
+          await p.evaluate(() => window.UnifiedSkills.clear());
+          await homeOpen('[data-home-new]');
+          await p.evaluate(() => document.querySelector('.tv-screen.is-active [data-act="open-menu"]').click()); await sleep(200);
+          await p.evaluate(() => document.querySelector('[data-act="load-set"][data-id="set_only"]').click()); await sleep(900);
+          const f6 = await held();
+          check(f6.n === 1 && f6.ents.length === 1, `${tag}: SET-ONLY-USABLE "Open a saved set" opens a lesson-only set as ${JSON.stringify(f6)}`);
+          for (const go of ['print', 'quizzes']) {
+            await homeOpen('[data-open-set="set_mix"]');
+            await p.evaluate(() => { window.UnifiedSkills.skills.forEach((x) => { x.weight = 1; }); });
+            await p.evaluate((g) => document.querySelector(`.tv-screen.is-active [data-go="${g}"]`).click(), go); await sleep(1000);
+            const wts = await p.evaluate(() => [...new Set((window.UnifiedSkills.skills).map((x) => x.weight))]);
+            check(wts.length === 1, `${tag}: PRACTICE-WEIGHT the lesson's practice comes up more often than the set's own skills (${wts})`);
+            const g = await p.evaluate(() => ({ les: !!document.querySelector('[data-act="x-lesson"]'), q: (window.skillQueue || []).length }));
+            check(go === 'print' ? g.les : g.q === 3, `${tag}: LESSON-FOLLOWS-SET the builder's ${go} link loses the lesson ${JSON.stringify(g)}`);
+            await p.evaluate(() => window.tvCloseSheet?.());
+          }
+          await p.evaluate(() => window.tvGo('run')); await sleep(400);
+          await p.evaluate(() => { const x = document.querySelector('#tvRunSet'); if (x) { x.value = 'set_mix'; x.dispatchEvent(new Event('change', { bubbles: true })); } });
+          await sleep(200);
+          check(await p.evaluate((n) => ((document.querySelector('[data-run-holds]') || {}).textContent || '').includes(n), lname), `${tag}: RUN-NAMES-LESSON Run practice does not name the set's lesson`);
+          await p.evaluate(() => window.UnifiedSkills.clear());
+          await reload(p, SEND_HASH);
+          await seed(p);
+          if (W === 1280) {
+            // the skills-only toast names no lesson; the suggested set name is free
+            await press(p, '#tvwBar [data-w-send="skills"]', touch);
+            await press(p, '#tvwBar [data-w-act="tray"]', touch);
+            const tt = await toastText(p);
+            check(/Added to tray/.test(tt) && !/lesson/i.test(tt), `${tag}: TOAST-SKILLS-ONLY "${tt}"`);
+            await press(p, '#tvwBar [data-w-send="both"]', touch);
+            // a set with a link: what is added drops the old link and code
+            await press(p, '#tvwBar [data-w-act="set"]', touch);
+            await press(p, '#tvwSetPop [data-w-setto="set_link"]', touch);
+            const lk = await stored(p, 'set_link');
+            check(lk && lk.skills.length > 1 && lk.entries.length === 2 && !lk.link && !lk.code, `${tag}: SET-STALE-LINK ${JSON.stringify(lk)}`);
+            await press(p, '#tvwBar [data-w-act="set"]', touch);
+            await press(p, '#tvwSetPop [data-w-setnew]', touch);
+            const nm = await p.$eval('#tvwSetName', (i) => i.value);
+            check(nm && nm !== lname && nm.startsWith(lname), `${tag}: SET-NAME-FREE suggests "${nm}" beside a set of that name`);
+            await p.keyboard.press('Escape');
+            // My sets: Send carries the lesson; Edit > Save keeps it; a set with only a lesson prints, sends, quizzes and opens
+            await seed(p);
+            const act = async (id, what) => {
+              await p.evaluate(() => { window.tvCloseSheet?.(); window.tvGo('skills'); });
+              await sleep(200);
+              await p.click('[data-act="browse"][data-arg="sets"]');
+              await waitFor(p, () => !!document.querySelector('.ts-set-saved'), 10000, 'my sets');
+              if (what === 'setedit') { await p.click(`.ts-set-saved[data-set-id="${id}"] [data-act="setmenu"]`); await sleep(150); }
+              await p.click(`.ts-set-saved[data-set-id="${id}"] [data-act="${what}"]`);
+              await sleep(900);
+            };
+            const uiUrl = await p.evaluate(() => { const l = document.querySelector('link[rel="modulepreload"][href*="/teacher-ui.js"]'); return l ? l.href : new URL('js/modules/teacher-ui.js', location.href).href; });
+            const sentSet = () => p.evaluate(async (u) => {
+              const t = [...document.querySelectorAll('input, a, code, p')].map((e) => e.value || e.href || e.textContent || '').find((x) => /[?&]set=/.test(x));
+              const m = await import(u);
+              return t ? m.decodeSetParam(new URL(t.trim()).searchParams.get('set')) : null;
+            }, uiUrl);
+            for (const id of ['set_mix', 'set_only']) {
+              await act(id, 'setsend');
+              const d = await sentSet();
+              check(d && d.entries && d.entries.length === 1 && d.entries[0].key === sendLesson.key && d.skills.some((x) => x.skillId === 'compare_groups'), `${tag}: SET-SEND-LESSON ${id}: the link's set is ${JSON.stringify(d)}`);
+              await p.keyboard.press('Escape');
+            }
+            await act('set_only', 'setprint');
+            const pr = await p.evaluate(() => ({ q: (window.skillQueue || []).length, btn: !!document.querySelector('[data-act="x-lesson"]') }));
+            check(pr.q >= 1 && pr.btn, `${tag}: SET-ONLY-USABLE Print: ${JSON.stringify(pr)}`);
+            await stubPrint(p);
+            if (pr.btn) { await p.click('[data-act="x-lesson"]'); await waitFor(p, () => window.__printed.length > 0, 20000, 'the lesson printed').catch(() => {}); }
+            const done = await p.evaluate(() => [window.__printed, window.tvwLastLessonPrint || null]);
+            check(done[0].length === 1 && done[1] && done[1].lesson === sendLesson.key, `${tag}: SET-ONLY-USABLE Print the lesson: ${JSON.stringify(done)}`);
+            await p.keyboard.press('Escape');
+            await act('set_only', 'setquiz');
+            check((await queue(p)).length >= 1, `${tag}: SET-ONLY-USABLE Quiz has no skills`);
+            await p.keyboard.press('Escape');
+            await act('set_mix', 'setedit');
+            const row = await p.evaluate((n) => [...document.querySelectorAll('[data-tt-lesson]')].some((e) => e.textContent.includes(n)), lname);
+            check(row, `${tag}: SET-EDIT-KEEPS the open tray does not show the set's lesson`);
+            await p.keyboard.press('Escape');
+            await sleep(200);
+            await p.click('#tvTray [data-act="tray-save"]');
+            await sleep(100);
+            await p.keyboard.press('Enter');
+            await sleep(200);
+            const mx = await stored(p, 'set_mix');
+            check(mx && JSON.stringify(mx.entries) === JSON.stringify(MIX.entries) && mx.skills.length === 2, `${tag}: SET-EDIT-KEEPS after Edit > Save: ${JSON.stringify(mx)}`);
+            await p.evaluate(() => window.tvGo('home'));
+            await waitFor(p, () => !!document.querySelector('[data-open-set="set_only"]'), 10000, 'home');
+            await p.click('[data-open-set="set_only"]');
+            await sleep(700);
+            check((await queue(p)).length >= 1, `${tag}: SET-ONLY-USABLE Home opens an empty builder`);
+            check(await p.evaluate((n) => ((document.querySelector('[data-set-holds]') || {}).textContent || '').includes(n), lname), `${tag}: BUILDER-NAMES-LESSON the set builder does not say the set holds its lesson`);
+            // a lesson with no skills asks for none
+            const bare = all.filter((l) => l.type !== 'assessment').filter((l) => { const r = links.linksFor(l); return !r.direct.length && !r.prereq.length && !r.related.length; }).slice(0, 8);
+            let none = null;
+            for (const l of bare) { await reload(p, links.lessonHash(l)); none = await p.evaluate(() => (document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick').length ? null : 1)); if (none) break; }
+            if (none) none = await p.evaluate(() => ({ n: document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick').length, t: document.querySelector('#tvwBar').textContent + document.querySelector('.tvw-acts-after').textContent }));
+            if (none) check(none.n === 0 && !/send its skills|Tick (the )?skills/i.test(none.t), `${tag}: NO-SKILLS-WORDS ${JSON.stringify(none)}`);
+            else if (bare.length) failures.push(`${tag}: NO-SKILLS-WORDS none of ${bare.length} untagged lessons opened without skills`);
+            console.log(`  NO-SKILLS-WORDS: ${bare.length} untagged lesson(s) to try`);
+          }
+          const probs = a.problems.filter((x) => !(x.type === 'requestfailed' && /ERR_ABORTED/.test(x.text)));
+          if (probs.length) failures.push(`${tag}: console/page errors: ${probs.slice(0, 5).map((x) => `[${x.type}] ${x.text}`).join(' | ')}`);
+        } catch (e) { failures.push(`${tag}: ${e.stack || e.message}`); } finally { await a.close(); }
+      }
+    }
+  };
   try {
+    if (SEND_ONLY) await sendWhatChecks(); else {
     check(gapLesson && buildLesson && rich, 'data: could not pick the test lessons');
     await page.evaluate(() => { window.__copied = ''; navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); }; });
     await page.evaluate(() => { try { localStorage.setItem('mq_teacher_skill_view', JSON.stringify('list')); } catch (e) {} window.setUserRole('teacher'); });
@@ -323,10 +906,10 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     const firstDirect = await page.$eval('[data-w-group="direct"] .tvw-tick', (b) => b.dataset.wTick);
     await tap('[data-w-group="direct"] .tvw-tick');
     await sleep(100);
-    check(await page.$eval('#tvwBar .tv-h3', (h) => /^1 skill selected/.test(h.textContent)), 'tick: bar does not say 1 skill');
+    check(await page.$eval('.tvw-acts-after .tvw-count, #tvwBar .tvw-acts-sub .tv-h3', (h) => /^1 skill selected/.test(h.textContent)), 'tick: bar does not say 1 skill');
     await tap('[data-w-all="prereq"]');
     await sleep(100);
-    check(await page.$eval('#tvwBar .tv-h3', (h, n) => h.textContent.startsWith(`${n + 1} skills`), nPre), 'select all prereq: count wrong');
+    check(await page.$eval('.tvw-acts-after .tvw-count, #tvwBar .tvw-acts-sub .tv-h3', (h, n) => h.textContent.startsWith(`${n + 1} skills`), nPre), 'select all prereq: count wrong');
     await tap('[data-w-all="direct"]');
     await sleep(100);
     const ticked = await page.$$eval('[data-w-group="direct"] .tvw-tick[aria-checked="true"]', (b) => b.map((x) => x.dataset.wTick));
@@ -338,6 +921,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     check(tickedPre.length === new Set(await page.$$eval('[data-w-group="prereq"] .tvw-tick', (b) => b.map((x) => x.dataset.wTick))).size, `only do-first ticked: ${tickedPre.length}`);
 
     /* ---------------------------------------------------- practice link decodes to the ticked skills */
+    await skillsOnly();
     await tap('[data-w-act="link"]');
     await waitFor(page, () => !!document.querySelector('#tvwLink'), 5000, 'link box');
     const link = await page.$eval('#tvwLink', (i) => i.value);
@@ -365,6 +949,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
 
     /* ---------------------------------------------------- Print practice: the sheet opens on ONLY the ticked skills (T4) */
     const trayBefore = await page.evaluate(() => JSON.stringify((window.skillQueue || []).map((x) => `${x.categoryId}|${x.skillId}`)));
+    await skillsOnly();
     await tap('[data-w-act="print"]');
     await waitFor(page, () => !!document.querySelector('#tvSheet .tvs-sheet'), 8000, 'print sheet');
     const pr = await page.evaluate(() => ({ st: window.tvSheetState(), keys: (window.skillQueue || []).map((x) => `${x.categoryId}|${x.skillId}`), hash: location.hash, screen: (document.querySelector('#teacherMain .tv-screen.is-active') || {}).dataset?.screen }));
@@ -383,6 +968,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     const oneKey = await page.$eval('[data-w-group="related"] .tvw-tick', (b) => b.dataset.wTick);
     await tap('[data-w-group="related"] .tvw-tick');
     await sleep(100);
+    await skillsOnly();
     await tap('[data-w-act="link"]');
     await waitFor(page, () => !!document.querySelector('#tvwLink'), 5000, 'one link');
     const one = await decode(await page.$eval('#tvwLink', (i) => i.value));
@@ -460,6 +1046,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     await fit('1280 thumbs');
     await shot('11-thumbs-1280');
     await tickAll();
+    await skillsOnly();
     await tap('[data-w-act="link"]');
     await sleep(300);
     await page.evaluate(() => window.scrollTo(0, 400));
@@ -556,7 +1143,8 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
       await waitFor(page, () => !!document.querySelector('[data-screen="wrm"].is-active .tvw-head'), 10000, 'opt lesson');
       await sleep(300);
       await tickOnly('prereq');
-      await tap('[data-w-act="link"]');
+      await skillsOnly();
+    await tap('[data-w-act="link"]');
       await waitFor(page, () => !!document.querySelector('#tvwLink'), 5000, 'opt link');
       const od = await decodeOpts(await page.$eval('#tvwLink', (i) => i.value));
       const want = links.linksFor(optLesson).prereq.filter((x) => x.opts);
@@ -1081,6 +1669,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
       await waitFor(page, () => !!document.querySelector('[data-screen="wrm"].is-active .tvw-head'), 20000, 'm8 wrm');
       await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.resolve(); });
       await tickAll();
+      await skillsOnly();
       await tap('[data-screen="wrm"].is-active [data-w-act="link"]');
       await sleep(80);
       const on1 = await page.evaluate(() => document.getElementById('tvToast')?.classList.contains('is-on'));
@@ -1160,7 +1749,8 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
         const r = links.linksFor(siteTagged);
         check(tv.tag === r.verdict && tv.flag === links.siteFlagText(siteTagged), `tagged site lesson head ${JSON.stringify(tv)} want ${r.verdict}`);
         await tickOnly('direct');
-        await tap('[data-w-act="link"]');
+        await skillsOnly();
+    await tap('[data-w-act="link"]');
         await waitFor(page, () => !!document.querySelector('#tvwLink'), 5000, 'site link');
         const sd = await decode(await page.$eval('#tvwLink', (i) => i.value));
         const wantKeys = r.direct.map((x) => x.key.replace(':', '|'));
@@ -1485,6 +2075,9 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     }
     await page.setViewport({ width: 1366, height: 768, deviceScaleFactor: 1 });
 
+    // these name the shipped link files' own skills and options, so they run on the shipped data (the plain run), not on the emptied files of --fallback
+    if (FALLBACK) console.log("  SEND-*: not run with --fallback (they check the shipped link data; the plain run has them)"); else await sendWhatChecks();
+    }
     if (app.problems.length) failures.push(`console/page errors: ${app.problems.slice(0, 5).map((p) => `[${p.type}] ${p.text}`).join(' | ')}`);
   } catch (e) {
     failures.push(e.stack || e.message);

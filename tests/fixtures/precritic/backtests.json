@@ -15932,6 +15932,246 @@
    }
   },
   {
+   "id": "lesson-player-s2-hints",
+   "check": "ws-lesson-player --hints --slice2: We do items open at rungs 1 -> 2 -> 3, a right Check moves the next item down a rung and a wrong one keeps it (P-ON-7), Hint never writes into an answer box (P-ON-8), live per-digit marks with a badge (SP-31), black ink still between rungs, rung 3 = 'What comes next?' + its Steps row; board Hint / Next / Show answer; Warm-up Check and the 'If missed' route; pupil I do reads itself only with sound on (A17)",
+   "kind": "commit-pair",
+   "rule": "lesson-player card §2 We do + Warm-up, D6, P-ON-7, P-ON-8, SP-31 (lane lf-hosts slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: We do hint fade and Warm-up in both modes"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --hints --slice2",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-any-part",
+   "check": "ws-lesson-player --any-part --slice2: Warm-up and We do open as cells by ?part= in board AND pupil mode, the part bar jumps to every part, pupil mode resumes at the last part reached (D4), You do / Exit stay coming soon and navigable",
+   "kind": "commit-pair",
+   "rule": "PLAYER-ANY-PART slice 2 (lesson-player card D4, D11)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: both parts and both modes open by URL; pupil resumes"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --any-part --slice2",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-unit",
+   "check": "ws-lesson-player --unit --slice2: D2 partSeed(S, part, i) = S+100+i / S+200+i / S+300+i / S+900+i; the player's Warm-up and We do items equal the printed packet's own Warm-up and Guided items for the same seed (text, answer, seed; P-ON-5)",
+   "kind": "commit-pair",
+   "rule": "lesson-player card D2, P-ON-5 (lane lf-hosts slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: Warm-up / We do = the packet's items"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --unit --slice2",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-render",
+   "check": "ws-lesson-player --render --slice2 --widths 1280,820: Warm-up (every item) and We do (every item and rung) on the board, and I do / Warm-up / We do in pupil mode: no scroll, B&W Andika cell ink (feedback chrome excluded, SP-30), H13 < 30 %, the cell top level with the Steps / the stage top, < 30 % of the stage empty, digits in [signed, 1.25 x] (board 104 / 83, pupil 56 / 48; under it only where the drawing takes the whole stage), every button and answer input >= 64 px (board) / 48 px (pupil), the cell height constant across rungs",
+   "kind": "commit-pair",
+   "rule": "lesson-player card D5, A22, H13, SP-10 (lane lf-hosts slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "7e3421868",
+    "state": "master after slice 1: Warm-up and We do are 'coming soon', mode=pupil opens the Board, no partSeed"
+   },
+   "pass": {
+    "commit": "deac66eaa",
+    "state": "slice 2: every item / rung measured green at 1280 and 820"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --render --slice2 --widths 1280,820",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-a30-no-record",
+   "check": "ws-lesson-player --any-part A30-5: reaching a part in pupil mode creates no progress record (the part reached is kept only on a record the pupil already has); pupil resume still works",
+   "kind": "commit-pair",
+   "rule": "lead ruling A30-5 (lesson player slice 2)",
+   "browser": true,
+   "fail": {
+    "commit": "0201f77b9",
+    "state": "saveReached created a 0-attempt progress record for the practice skill (add_facts)"
+   },
+   "pass": {
+    "commit": "c92602377",
+    "state": "reachedRec(lesson, false): no record is created; resume works from an existing record"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --any-part --slice2 --a30",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-column-grade",
+   "check": "ws-lesson-player --column-grade F1: pupil 820 / 1024 / 1280, every Warm-up and We do item: the caret starts in the ONES box (SP-32), a blank Check grades nothing, the answer typed one column to the left is graded wrong (per column), a wrong digit keeps the rung",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "autofocus on the tens box; valueOf joined the boxes, so \"5|_\" passed as 5"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "caret in the ones box; judge() grades each box against its own place"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --column-grade",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-board-ink",
+   "check": "ws-lesson-player --board-ink F2: board 1920 / 1366 / 1024, every We do item: no black mark moves > 1 px on any rung change (Hint, Show me)",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "the words column took each rung's own width (the centred group moved 37-69 px); a wrong Check's longer feedback shrank the cell"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "the words column sized for every rung's words; the feedback strip keeps its longest message's height from the start"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --board-ink",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-showme",
+   "check": "ws-lesson-player --showme F3 (P-ON-7): after two wrong Checks the control reads \"Show me\" and opens rung 1",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "Show me at rung 3 opened rung 2"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "Show me sets rung 1"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --showme",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-rung1-marks",
+   "check": "ws-lesson-player --rung1-marks: rung 1 keeps every grey kind rung 2 drew and adds the chart's state-1 marks",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r2 (replaces critic r1 F4)",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "the last hint took the dot card away"
+   },
+   "pass": {
+    "commit": "5720ac745",
+    "state": "rung 1 keeps rung 2's dot card and adds step 1's marks"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --rung1-marks",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-warmup-bond",
+   "check": "ws-lesson-player --warmup-bond F5: board Warm-up at every width: digits >= the signed size (no \"takes the whole stage\" pass) and >= 0.25 digit clear under the drawing's lowest ink",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "the bond at 1366 drew 75 px digits (signed 104), its part boxes on the cell border"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "a compact screen bond (parts 0.35 box under the whole, digits 0.75 box) and 0.3 digit of foot room"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --warmup-bond",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-feedback",
+   "check": "ws-lesson-player --feedback F6: a wrong Check is told in words with no colour word and a drawn cross in the feedback strip; no unused (blank-is-right) box carries a cross",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "\"The red box is wrong\", no mark in the strip"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "\"Not yet. The ones box is empty ...\" with a drawn cross beside the words"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --feedback",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-pupil-fill",
+   "check": "ws-lesson-player --pupil-fill F7 (as A22b): pupil 1280 / 1366 / 1920 Warm-up and We do: < 30 % of the room between the bars outside the card, digits 56-70 px",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r1",
+   "browser": true,
+   "fail": {
+    "commit": "7c18dbafa",
+    "state": "the pupil card filled 26-36 % of the room (64-86 % outside)"
+   },
+   "pass": {
+    "commit": "c261c290c",
+    "state": "the card takes the stage width and grows to 2.2 x its content, trimmed to H13 (28 %); counting pictures put their box under the picture"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --pupil-fill",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "lesson-steps-panel-empty",
    "check": "ws-lesson-pages STEPS-PANEL-EMPTY (lead via lf-ops 2026-11-21): no lesson page - pupil or key - prints a \"Steps:\" panel (a band's .ws-strip label, or the practice pages' [data-mq-lesson-strip]) whose content, with the label taken off, holds no text",
    "kind": "commit-pair",
@@ -16380,6 +16620,246 @@
    }
   },
   {
+   "id": "lesson-player-s2-pupil-fill-all",
+   "check": "ws-lesson-player --pupil-fill-all: pupil I do / Warm-up / We do fill the stage at every width, digits at the board's size",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2, before critic r2",
+   "browser": true,
+   "fail": {
+    "commit": "aef51c137",
+    "state": "pupil mode at the card scale: up to 70 % of a tablet and 60 % of a computer screen empty"
+   },
+   "pass": {
+    "commit": "7de202b01",
+    "state": "pupil mode draws at the board's size"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --pupil-fill-all",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-hint-words",
+   "check": "ws-lesson-player --hint-words: the strip never offers a hint while the Hint button is off; several crossed boxes are told as boxes",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2, before critic r2",
+   "browser": true,
+   "fail": {
+    "commit": "aef51c137",
+    "state": "\"or ask for a hint\" and \"Hint gives more help\" at rung 1, where Hint is off"
+   },
+   "pass": {
+    "commit": "7de202b01",
+    "state": "the words follow the rung and the number of crosses"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --hint-words",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-slot-frame",
+   "check": "ws-lesson-player --slot-frame: an answer input never covers its box's rounded frame",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2, before critic r2",
+   "browser": true,
+   "fail": {
+    "commit": "aef51c137",
+    "state": "a square white input cut the four corners off the counting answer box"
+   },
+   "pass": {
+    "commit": "7de202b01",
+    "state": "the input is clear and takes the box's corners"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --slot-frame",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-board-keys",
+   "check": "ws-lesson-player --board-keys: board: the clicker's Next works after a blank, wrong and right Check; Answer clears a verdict and hides again",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F1 / F7",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "a Check left the caret in the box, so Next, Back and Esc were dead"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "board: the clicker's Next works after a blank, wrong and right Check; Answer clears a verdict and hides again"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --board-keys",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-warmup-live",
+   "check": "ws-lesson-player --warmup-live: a Warm-up box is marked by Check only (SP-31)",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F2",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "a Warm-up digit got its tick or cross while it was typed"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "a Warm-up box is marked by Check only (SP-31)"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --warmup-live",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-short-window",
+   "check": "ws-lesson-player --short-window: 1366 x 650: digits >= 85 % of the signed size, words, marks and cell inside the stage, no mark on another box",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F3 / F6",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "We do digits 74 px, marks over the cell border and the next box"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "1366 x 650: digits >= 85 % of the signed size, words, marks and cell inside the stage, no mark on another box"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --short-window",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-every-lesson",
+   "check": "ws-lesson-player --every-lesson: every library lesson: a part is answerable in its own drawing or says coming soon",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F4 / F5",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "white boxes over the digits of every stacked sum; Steps and strip past the stage"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "every library lesson: a part is answerable in its own drawing or says coming soon"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --every-lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-retry",
+   "check": "ws-lesson-player --retry: a wrong answer is put right by a tap, typing over it or Backspace; its verdict goes",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r2 1 / pupil r1 1, 5",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "a full answer box refused the right digit after a wrong Check"
+   },
+   "pass": {
+    "commit": "5720ac745",
+    "state": "a wrong answer is put right by a tap, typing over it or Backspace; its verdict goes"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --retry",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-help-stays",
+   "check": "ws-lesson-player --help-stays: Hint keeps the caret; Show me after two wrong Checks in both parts; the bar keeps its height",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic pupil r1 3, 4, 6, 7",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "Hint dropped the caret; no help after two misses; the bar covered the strip at 820"
+   },
+   "pass": {
+    "commit": "622568965",
+    "state": "Hint keeps the caret; Show me after two wrong Checks in both parts; the bar keeps its height"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-screen-words",
+   "check": "ws-lesson-player --screen-words: BD-11 screen verbs, no lesson code or clicker key for a pupil, ones-first cue, each item its own Steps",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r2 2, 6 / pupil r1 2, 7, 8, 10",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "\"Write the number.\" on screen, lesson codes in pupil words, another sum's numbers in Steps"
+   },
+   "pass": {
+    "commit": "5720ac745",
+    "state": "BD-11 screen verbs, no lesson code or clicker key for a pupil, ones-first cue, each item its own Steps"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --screen-words",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-help-stays-r3",
+   "check": "ws-lesson-player --help-stays: every wrong answer ends in an action, Read aloud keeps the caret and says the question, two misses give the next item more help, one bar height",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r3 1 / pupil r2 D1, D2, 4-7",
+   "browser": true,
+   "fail": {
+    "commit": "ebf3bce31",
+    "state": "Read aloud took the caret; a two-box miss said nothing to do; the item after two misses had the least help"
+   },
+   "pass": {
+    "commit": "622568965",
+    "state": "all of it holds"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-help-stays-r4",
+   "check": "ws-lesson-player --help-stays: Show me over 12 seeds of every library skill hides no given number and states no answer; I do sides <= 35 % blank at 820; a stray digit after Right changes nothing",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic pupil r3 1-3",
+   "browser": true,
+   "fail": {
+    "commit": "b320872bb",
+    "state": "40 % blank right of the I do at 820; a stray digit undid Right; Show me hid the given 3 in 6 = ? + 3"
+   },
+   "pass": {
+    "commit": "622568965",
+    "state": "all of it holds"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "lf-engine-nosteps-steps-band",
    "check": "ws-lesson-pages STEPS-PANEL-EMPTY on the WRM lessons (lead ruling A28, lf-engine nosteps 2026-11-21): a lesson whose skill has no provider worked steps draws NO \"Steps:\" band - never an empty one - pupil and key",
    "kind": "commit-pair",
@@ -16414,6 +16894,186 @@
     "state": "0 findings: the band's growth is counted from the drawn height"
    },
    "command": "node tests/scripts/ws-empty-band.cjs --skill addition:add_sub_10s --sizes M --roles lesson --hosts none --no-baseline --only EB-STRETCH",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-send-what",
+   "check": "SEND-WHAT: each What-to-send choice x Print / Share / Tray / Set receives exactly the stated items with their options; labels and toasts name what goes (1280 clicks, 820 taps)",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-WHAT (lf-wrmsend, owner ruling A34)",
+   "browser": true,
+   "fail": {
+    "commit": "48bca8da2",
+    "state": "master: no What-to-send choice; Print / Share / Add to tray send only the ticked skills, no Add to a set"
+   },
+   "pass": {
+    "commit": "62b4b036b",
+    "state": "the choice, the labels, the four actions and the toasts"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send what",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-set-lesson",
+   "check": "SET-LESSON: a set holding a lesson round-trips (reload, Home, My sets, play, link encode/decode); old sets and old links load unchanged",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SET-LESSON (lf-wrmsend, owner ruling A34)",
+   "browser": true,
+   "fail": {
+    "commit": "48bca8da2",
+    "state": "master: the lesson entry is dropped from the link and not shown in Home / My sets"
+   },
+   "pass": {
+    "commit": "62b4b036b",
+    "state": "entries {kind:'lesson', key} kept, shown and carried by the link field e"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send set",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-tray-source",
+   "check": "TRAY-SOURCE-LABEL: the lesson page's tray bar says its older skills are from earlier, one-tap Clear tray empties it; the What-to-send card stays in view after scrolling at 1280/1366/1024 and is in flow at 820",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm TRAY-SOURCE-LABEL (lf-wrmsend, owner ruling A34)",
+   "browser": true,
+   "fail": {
+    "commit": "48bca8da2",
+    "state": "master: no source label, the button says Clear, the action card scrolls away"
+   },
+   "pass": {
+    "commit": "62b4b036b",
+    "state": "the source label, Clear tray, the card sticky at >= 1024"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send tray",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-uncovered",
+   "check": "SEND-UNCOVERED: while the What-to-send card sticks (1280 / 1366 / 1024) its heading, every choice and every action is what a click on it hits",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-UNCOVERED (lf-wrmsend, merge with the lessons browser)",
+   "browser": true,
+   "fail": {
+    "commit": "7506b350",
+    "state": "merged with the lessons browser: its sticky All lessons bar lies over the choice"
+   },
+   "pass": {
+    "commit": "8e208243",
+    "state": "the card sticks under the bar (--tvw-top-h)"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send tray",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-use",
+   "check": "SEND-USE: the set list is on screen at any scroll with whole rows; a lesson in a set survives Send and Edit > Save and is usable alone; a changed set drops its old link; the tray's source line and Clear tray after a direct load; no control focused under the card",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r1 D1-D14)",
+   "browser": true,
+   "fail": {
+    "commit": "21c16d3e9",
+    "state": "the head critic r1 failed (5 / 4 / 6 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r1 to r4 fixes (the check grew each round, so earlier fixes no longer pass it)"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-held",
+   "check": "SEND-USE (r2 part): TRAY-ADD-KEEPS-LESSON, TRAY-SOURCE-SET, TRAY-TARGETS, SET-RING-CLIP, PRINT-LESSON-ROW, BUILDER-NAMES-LESSON",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r2 N1-N7)",
+   "browser": true,
+   "fail": {
+    "commit": "c197d0f04",
+    "state": "the head critic r2 failed (8 / 6 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r2 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-follows-set",
+   "check": "SEND-USE (r3 part): LESSON-FOLLOWS-SET, SET-BUILDER-LINK, TRAY-SENDS-PRACTICE, RUN-NAMES-LESSON",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r3 M1-M4)",
+   "browser": true,
+   "fail": {
+    "commit": "3ca7d7bc6",
+    "state": "the head critic r3 failed (8 / 6 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r3 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-one-way",
+   "check": "SEND-USE (r4 part): TRAY-SENDS-PRACTICE with a part-held lesson, SET-ONLY-USABLE from the builder's own menu, LESSON-FOLLOWS-SET through the builder's Print and quiz links",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r4 Q1-Q3)",
+   "browser": true,
+   "fail": {
+    "commit": "7b07fd2f2",
+    "state": "the head critic r4 failed (8 / 7 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r4 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-save-right-set",
+   "check": "SEND-USE: SAVE-RIGHT-SET (Save in the tray never offers the set held before), PRACTICE-WEIGHT",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r5 R1 and an older bug it found)",
+   "browser": true,
+   "fail": {
+    "commit": "272f77d40",
+    "state": "the head critic r5 passed, with the older overwrite bug still in"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the bug fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
