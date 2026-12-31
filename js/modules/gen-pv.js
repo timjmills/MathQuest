@@ -1071,13 +1071,15 @@ function genCompare(q, skill, o0) {
     const lvAt = levelIndexAt('placevalue', skill, o0, _at);
     o.band = Array.isArray(o.band) ? o.band[0] : o.band;
     const dp = Array.isArray(o.dp) ? Number(o.dp[0]) || 0 : 0;
-    if (dp > 0) { genCompareDecimal(q, skill, o, dp, lvAt); q.pv.decimals = true; return; }
+    const levelMix = [o0.band, o0.dp].some((l) => Array.isArray(l) && l.length > 1);
+    if (dp > 0) { genCompareDecimal(q, skill, o, dp, lvAt); q.pv.decimals = true; if (levelMix) q.pv.levelMix = true; return; }
     if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][((lvAt % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
     const atAll = _at;
     _at = lvAt;
     try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
     // (a whole-number item of a page that also deals decimals: the page's steps must be true of both)
     if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) q.pv.decimals = true;
+    if (q.pv && levelMix) q.pv.levelMix = true;
 }
 
 function genCompareDecimal(q, skill, o, dp, lvAt) {

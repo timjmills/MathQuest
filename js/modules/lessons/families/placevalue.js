@@ -213,6 +213,7 @@ export const ROUTINES = Object.freeze({
     // lf-placevalue compare round (2026-11-13): compare two numbers with <, > and = (2.NBT.A.4); the card's PV-04 and M6.
     'pv-compare': {
         archetype: 'pv',
+        ruleFromItems: true,   // (a page of decimals has its own steps, Rule and Remember line: providers/pv.js COMPARE_DEC)
         casesPending: 'New with lf-placevalue compare: its cases are declared when the lesson is carded (lessons-first).',
         // (compare r4, critic r2 N6: the Remember line prints the FIRST concept, and "More digits is the bigger number." decided
         // none of the same-length items its page deals; the whole rule first - ws-lesson-unit chant-fit judges the Remember line too)
@@ -244,6 +245,14 @@ export const ROUTINES = Object.freeze({
         // (tightRows), so one 12-item grid left 42-54 % of the page white - ws-print-lint PAGEFILL; 20 in two blocks fill it,
         // DN-1's ceiling at L)
         practiceBlocks: [{ shape: [12, 3] }, { shape: [8, 2], opts: { lengths: 'mixed' } }],
+        practiceBlocksNext: [
+            [{ shape: [8, 2] }, { shape: [8, 2], opts: { lengths: 'mixed' } }],
+            [{ shape: [8, 2] }, { shape: [6, 2], opts: { lengths: 'mixed' } }],
+            [{ shape: [6, 2] }, { shape: [6, 2], opts: { lengths: 'mixed' } }],
+            [{ shape: [5, 1] }, { shape: [3, 1], opts: { lengths: 'mixed' } }],
+            [{ shape: [4, 1] }, { shape: [3, 1], opts: { lengths: 'mixed' } }],
+            [{ shape: [4, 1] }, { shape: [2, 1], opts: { lengths: 'mixed' } }],
+        ],
         practiceShapes: [[12, 3], [9, 3]],
     },
 });
@@ -343,6 +352,17 @@ export const LESSONS = Object.freeze({
             { key: 'placevalue:compare', opts: { band: 99 }, why: 'Two-digit numbers first: tens, then ones.' },
         ],
         mixWith: [{ key: 'placevalue:identify' }, { key: 'placevalue:more_less_10' }],
+    },
+    'skill:placevalue:compare_to_ten_million': {
+        routine: 'pv-compare',
+        practice: { skill: 'placevalue:compare_to_ten_million' },
+        defaultFor: true,
+        prereqsPending: 'New: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:identify', opts: { writeValue: false }, why: 'Comparing reads the digits place by place.' },
+            { key: 'placevalue:compare', opts: { band: 99999 }, why: 'Five-digit numbers first: the same steps, fewer digits.' },
+        ],
+        mixWith: [{ key: 'placevalue:compare', opts: { band: 999999 } }, { key: 'placevalue:identify' }],
     },
     // lf-placevalue w2 (2026-11-12, 2.NBT.A.3 / 1.NBT.B.2): number names to numerals; skill: id.
     'skill:composing:number_word_form': {

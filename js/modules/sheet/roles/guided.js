@@ -241,6 +241,9 @@ const kindOf = (it) => {
     return `${(it && it.template) || ''}:${p.kind || ''}:${missing}:${own.length ? stepsKindOf(it) : generalStepsOf(it).join('|')}`;
 };
 
+/** An item of a page whose teacher ticked several levels of one level-set option (generator flag `pv.levelMix`). */
+const isLevelMix = (it) => !!(it && it.q && it.q.pv && it.q.pv.levelMix);
+
 export function pageSet(items0, ctx, kind = null, input = null, fixedCols = 0, facts = factRows(input)) {
     const wanted = (facts ? FACT_COLS : AUTO_COLS)[ctx.size];
     const options = [wanted, 4, 3, 2, 1].filter((c, i, a) => a.indexOf(c) === i && c <= wanted);
@@ -259,7 +262,8 @@ export function pageSet(items0, ctx, kind = null, input = null, fixedCols = 0, f
     const same = items0.filter((it) => kindOf(it) === top);
     // A div_facts Mix pool keeps every form it deals (critic R2 D-D: the kind cut and the width
     // filter below left a Mix Guided page with no across fact, so 2 Models instead of 3).
-    const mix = items0.length > 0 && items0.every(isMixItem);
+    // (a page of several ticked levels, gen `levelMix`, keeps every level the same way: 4-digit and decimal pairs are wider)
+    const mix = items0.length > 0 && (items0.every(isMixItem) || items0.every(isLevelMix));
     const cut = mix ? false : kind !== null ? kind !== '' : same.length >= MIN_ITEMS && same.length < items0.length;
     const items = cut ? same : items0;
     let cols = bestCols(items, options, ctx);

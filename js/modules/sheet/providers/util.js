@@ -194,6 +194,7 @@ export function strings(def) {
         // roles/lesson.js prints them where the lesson routine asks, `ruleFromItems`)
         if (typeof def.remember === 'string') out.remember = def.remember;
         if (typeof def.lessonRule === 'string') out.lessonRule = def.lessonRule;
+        if (Array.isArray(def.lessonSteps)) out.lessonSteps = def.lessonSteps;   // (the lesson's step list for this kind)
         if (typeof def.sentence === 'function') out.sentence = def.sentence;
         if (typeof def.instructionPlural === 'function') out.instructionPlural = def.instructionPlural;
         return out;

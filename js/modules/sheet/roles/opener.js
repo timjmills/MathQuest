@@ -79,7 +79,9 @@ function geometry(items, input, cap = {}) {
     // and bar, 107-132 mm - takes the full width too (PT-OPN-4: a visual wider than 93 mm is one full-width worked row); in the
     // 93 mm zone it ran off the page's left edge)
     const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && first.template === 'word-work';
-    const modelFull = !twoModels && !!first && ((steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
+    // (a compare line whose true ink is wider than the half-width Model cell - two 7-digit numbers at M, 6-digit at L - as well)
+    const inkOver = !!first && !!first.footprint && !!first.footprint.inkHMm && Number(first.footprint.inkWMm) > 88;
+    const modelFull = !twoModels && !!first && (inkOver || (steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
     const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx);
     // (SPILL: under a full-width word-work Model the Steps print in two columns, 1 2 / 3 4 - the guided Steps band's mq-steps-rows -

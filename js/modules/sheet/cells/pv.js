@@ -1046,12 +1046,13 @@ register('pv', {
             if (p.kind === 'compare') {
                 const em = (Number(ctx.metrics && ctx.metrics.digitPt) || { S: 16, M: 22, L: 28 }[ctx.size] || 22) * 25.4 / 72;
                 const txt = fmt(p.a) + fmt(p.b);
-                const dg = txt.replace(/[^0-9]/g, '').length, cm = txt.replace(/[^,]/g, '').length;
+                const dg = txt.replace(/[^0-9]/g, '').length, cm = txt.replace(/[^,.]/g, '').length;   // (a point is as wide as a comma)
                 const circle = { S: 8, M: 10, L: 12 }[ctx.size] || 10;
                 const inkWMm = Math.round((0.606 * em * dg + 0.324 * em * cm + 8 + circle + 0.5) * 10) / 10;
                 // (`inkHMm`, compare r3, the lead's stretch ruling 2026-11-13: the line is as tall as its sign circle - Chrome, S / M / L - so a row is judged stretched
                 // against the ink, as L-TOPSTART reads it, never against a measured height that holds the tab clearance and the pads)
-                return { wMm: 62, inkWMm, inkHMm: circle, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, keepCols: true, spreadMax: ctx.size === 'L' ? 1.38 : 1.3, ...tight };
+                // (`chartWide`: past two 6-digit numbers - 7 digits, or long decimals - a lesson chart gives the drawing its own full-width line)
+                return { wMm: 62, inkWMm, ...(0.606 * dg + 0.324 * cm > 8.2 ? { chartWide: true } : {}), inkHMm: circle, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, keepCols: true, spreadMax: ctx.size === 'L' ? 1.38 : 1.3, ...tight };
             }
             // (an expanded-form row is one line of boxes: one row a line, the boxes never wrapped below 4 places, so its
             // cell is the full width at every size - two half-width columns held 2 x 8 at S over half-empty cells)

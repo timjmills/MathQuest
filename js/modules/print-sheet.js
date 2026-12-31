@@ -29,7 +29,7 @@ import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
-import { factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
+import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
 import { getSkillGrade, getSkillPrintSize, SKILL_FULL_LABELS, SKILLS, isMixedMetaSkill, getMixedPoolSkills, DOMAINS } from './data.js';
@@ -2881,6 +2881,27 @@ function optionTitle(sk, baseICan) {
     return optionTitleBase(sk, baseICan);
 }
 
+/**
+ * A page of ticked levels (skill-options.js level sets): `levelMix` names a mix on the teacher line, and Compare Numbers takes
+ * the level and standard of what is ticked - a page of decimals is grade 4 / 5 (4.NF.7, 5.NBT.3b), not the host's grade 2.
+ * One whole-number level, as every saved page has, is left as it was.
+ */
+function applyLevelTags(meta, sk) {
+    let mix = '', o = null;
+    try { mix = levelSetLabel(sk.categoryId, sk.skillId, sk.opts || {}); o = normalizeOptions(sk.categoryId, sk.skillId, sk.opts || {}); } catch (e) { return; }
+    if (mix) meta.levelMix = mix;
+    if (sk.categoryId !== 'placevalue' || !Array.isArray(o.dp) || !Array.isArray(o.band)) return;
+    if (!mix && !o.dp.some((d) => Number(d) > 0)) return;
+    const tags = [];
+    if (o.dp.includes(0)) for (const b of o.band) tags.push(b <= 99 ? ['1', '1.NBT.3'] : b <= 999 ? ['2', '2.NBT.4'] : ['4', '4.NBT.2']);
+    if (o.dp.some((d) => d === 1 || d === 2)) tags.push(['4', '4.NF.7']);
+    if (o.dp.includes(3)) tags.push(['5', '5.NBT.3b']);
+    meta.grades = [...new Set(tags.map((t) => t[0]))].sort();
+    meta.grade = meta.grades[0];
+    meta.ccss = [...new Set(tags.map((t) => t[1]))].join(', ');
+    meta.levelTags = { ccss: [...new Set(tags.map((t) => t[1]))], ee: o.dp.includes(0) };   // (the lesson's own tag line)
+}
+
 const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 function skillMeta(sk, q) {
@@ -2900,6 +2921,7 @@ function skillMeta(sk, q) {
     }
     // (Q-A: an item that carries its own standards - a vocabulary page dealt from one lesson's word set - prints them)
     applySheetTags(meta, q);
+    applyLevelTags(meta, sk);
     // Wave 1 lane C2: count_by_tables titles itself from its options (a typed step, counting back, a typed start).
     let titleOpts = {};
     // (lane lf-ops critic r1 D-MP-8: mult_properties' title, Rule and vocabulary follow the property dealt - its `forms` -
@@ -5291,12 +5313,12 @@ async function buildLesson(n, metaOf) {
     let st = { ccss: [], ee: [], approx: false };
     try { if (standardsMod) st = standardsMod.standardsFor(sk.categoryId, sk.skillId); } catch (e) { /* no tags */ }
     // The lesson's tags: the PRIMARY CCSS code (an approximate mapping is no tag) and its EEs.
-    const ccss = !st.approx && st.ccss && st.ccss[0] ? [st.ccss[0].short || st.ccss[0].code] : [];
-    const ee = (st.ee || []).map((r) => r.code).slice(0, 2);
+    const ccss = meta.levelTags ? meta.levelTags.ccss : !st.approx && st.ccss && st.ccss[0] ? [st.ccss[0].short || st.ccss[0].code] : [];
+    const ee = meta.levelTags && !meta.levelTags.ee ? [] : (st.ee || []).map((r) => r.code).slice(0, 2);
     // `tagLine` (the detailed lesson maker): the LESSON's tags, validated against standards.js by
     // the caller, printed on every sheet instead of the skill's own.
     const tagLine = n.tagLine || lessonTagLine({ skillId: sk.skillId, grade: meta.grade, ccss, ee });
-    const header = Object.assign({}, n.header, { footerLeft: tagLine }, Array.isArray(n.packTab) ? { tabStrand: n.packTab[1], tabLevel: n.packTab[0] } : {});
+    const header = Object.assign({}, n.header, { footerLeft: tagLine }, meta.levelMix ? { levelMix: meta.levelMix } : {}, Array.isArray(n.packTab) ? { tabStrand: n.packTab[1], tabLevel: n.packTab[0] } : {});
     // (A chunked detailed lesson numbers its sheets '1a', '1b': V22 Chunked Flow.)
     const lessonNo = /^\d+[a-z]$/.test(String(n.lesson || '')) ? String(n.lesson) : Math.max(1, Number(n.lesson) || 1);
 
@@ -5408,7 +5430,7 @@ async function buildLesson(n, metaOf) {
     // block, in order - the lesson's practice skill with the block's opts merged over its own, the block's own grid
     // shape, the step strip once at the top (sheet/lesson-pages/practice.js practiceBlockSections). Absent: as before.
     const blocks = practiceBlocksOf(data);
-    const practiceReq = (pages, withStrip, shape = stackShapes[stackShapes.length - 1], seed = (n.seed + 7919) >>> 0, sec = section) => practiceRequest({
+    const practiceReq = (pages, withStrip, shape = stackShapes[stackShapes.length - 1], seed = (n.seed + 7919) >>> 0, sec = section, blocks = practiceBlocksOf(data)) => practiceRequest({
         common, size, practiceSize, lessonNo, section: sec, facts, pages, withStrip, shape,
         seed, strip, stripH, stripHtml,
         ...(blocks ? { blocks: practiceBlockSections(blocks, sec.skills[0]) } : {}),
@@ -5493,6 +5515,15 @@ async function buildLesson(n, metaOf) {
     };
     const buildPracticeOwn = async (seed, sec) => {
         let res = null;
+        // (`practiceBlocksNext`, lesson data: the same blocks in fewer columns, tried in order when the numbers are too wide for
+        // the first ones - 4-digit to 7-digit compare lines left four half-empty Practice pages without their Steps)
+        for (const bl of blocks && Array.isArray(data.practiceBlocksNext) ? [data.practiceBlocks, ...data.practiceBlocksNext] : []) {
+            const r = await buildSheetInner(practiceReq(practicePages, true, undefined, seed, sec, practiceBlocksOf({ practiceBlocks: bl })));
+            const cut = ((r.fits && r.fits.sections) || []).some((f) => f && f.clamped === true);
+            practiceTried.push({ blocks: bl.map((b) => b.shape), pages: r.pageCount, clamped: cut });
+            if (r.pageCount <= practicePages && !cut) { res = r; break; }
+        }
+        if (res) return res;
         for (const shape of facts || blocks ? [null] : stackShapes) {
             const r = await buildSheetInner(practiceReq(practicePages, true, shape || undefined, seed, sec));
             const f0 = r.fits && r.fits.sections && r.fits.sections[0];

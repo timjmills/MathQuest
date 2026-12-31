@@ -791,19 +791,28 @@ export function decimalDecision(a, b) {
 }
 const isDecimalItem = (p) => !!p && Number(p.dp) > 0;
 
+const COMPARE_WHOLE = {
+    iCan: 'I Can compare numbers with <, > and =',
+    instructionKey: 'compare',
+    steps: ['Count the digits: more digits is bigger.', 'Same count: find the first different digit from the left.', 'The bigger digit is the bigger number.'],
+    say: '__ is __ __.',
+    sayValues: (q) => { const p = pvOf(q); return p.a !== undefined ? [p.a, q.ans === '>' ? 'greater than' : q.ans === '<' ? 'less than' : 'equal to', p.b] : null; },
+};
+// A page that deals decimals (alone or mixed with whole numbers): "more digits is bigger" is false after the point, so its
+// Steps, and the lesson's step list, Remember line and Rule (roles/lesson.js fitLessonData), start from the whole parts.
+const COMPARE_DEC = Object.assign({}, COMPARE_WHOLE, {
+    sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
+    steps: ['Compare the whole parts: more digits is bigger.', 'Same whole part: find the first different digit after the point.', 'No digit there? It is 0. The bigger digit is the bigger number.'],
+    remember: 'Whole parts first. Then tenths, then hundredths.',
+    lessonRule: 'Whole parts first. Then the first different digit.',
+    lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
+});
+
 registerSkill('placevalue:compare', {
     // (compare r4, critic r2 N1: an item M6 gets right - "=", a pair the ones place decides - names no error on purpose; a True
     // or False? False slot skips it, as Error analysis does, instead of printing it True: 12-33 % false, PT-TOF-1 asks 40-60 %)
     falseNeedsWrong: true,
-    strings: strings({
-        iCan: 'I Can compare numbers with <, > and =',
-        instructionKey: 'compare',
-        steps: ['Count the digits: more digits is bigger.', 'Same count: find the first different digit from the left.', 'The bigger digit is the bigger number.'],
-        // a page that deals decimals (alone or mixed with whole numbers): "more digits is bigger" is false after the point
-        stepsFor: (q) => (pvOf(q).decimals ? ['Compare the whole parts: more digits is bigger.', 'Same whole part: find the first different digit after the point.', 'No digit there? It is 0. The bigger digit is the bigger number.'] : null),
-        say: '__ is __ __.',
-        sayValues: (q) => { const p = pvOf(q); return p.a !== undefined ? [p.a, q.ans === '>' ? 'greater than' : q.ans === '<' ? 'less than' : 'equal to', p.b] : null; },
-    }),
+    strings: stringsBy((q) => (pvOf(q).decimals ? COMPARE_DEC : null), COMPARE_WHOLE),
     misconceptions: ['M-C1', 'M-C2', 'M-C3', 'M-D1', 'M-D2'],
     // HINT-NO-BLANK r3 (critic r2 R2-7): the printed steps write the sign; the screen teaches the order of the checks on the
     // item's two numbers, and the Say line keeps the relation as its one gap
@@ -847,7 +856,7 @@ registerSkill('placevalue:compare', {
             const wDigits = String(dd.wa).length;
             const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
             return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
-                step(`The ${dd.place} differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []),
+                step(`The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []),
                 step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: win }, answer])];
         }
         const d = compareDecision(p.a, p.b);
