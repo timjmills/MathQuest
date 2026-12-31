@@ -392,7 +392,7 @@ const hcf100ModelOk = (r, c) => HCF100_LAYOUT[`${r}${c}`] !== undefined;
  * together print the chart once; `per` the gaps in each row of a grid; `two` the teaching sheet's two-row windows at L (`slots`: in
  * this order). */
 const SHORT_CHART = Object.freeze({
-    20: { R: 2, rows: [0], grids: [[0, 2]], per: 3 },
+    20: { R: 2, rows: [0], grids: [[0, 2]], per: 2 },   // (six columns stay whole: three for '10 more', three for '10 less')
     30: { R: 3, rows: [0], grids: [[0, 3]], per: 3, two: { R: 2, rows: [0, 1], slots: [[0, 0], [1, 5], [0, 5]] } },
     40: { R: 2, rows: [0, 2], grids: [[0, 2], [2, 2]], per: 3 },
     50: { R: 3, rows: [0, 2], shared: 2, grids: [[0, 3], [3, 2]], per: 3, two: { R: 2, rows: [0, 3] } },
@@ -415,6 +415,14 @@ function shortSets([r0, c0], R, want, spec, kept) {
         && !kept.some((k) => k.gaps.length === want && k.gaps.every((n) => { const r = Math.floor((n - 1) / 10) - r0, c = (n - 1) % 10 - c0; return r >= 0 && r < R && c >= 0 && c < 5 && (s[r] & (1 << c)); })));
     const open = sets.filter((s) => s.every((m, r) => r === 0 || !(m & s[r - 1])));
     return open.length ? open : sets;
+}
+/** The worked window of a short chart's lesson: four empty squares, one for each way the Steps read - down in the top row's first
+ * column, left, up - so the chart page works every Step the pupil pages print (critic short r1, page 1). */
+function shortModel(R, rowHi, rng) {
+    const r0 = rng(0, rowHi - R + 1), c0 = rng(0, 5);
+    const sets = shortSets([r0, c0], R, 4, {}, []).filter((s) => (s[0] & 1) && !s.slice(1).some((m) => m & 1));
+    const s = sets[rng(0, sets.length - 1)];
+    return { rows: Array.from({ length: R }, (_, k) => r0 + k), cols: [0, 1, 2, 3, 4].map((k) => c0 + k), idx: s.flatMap((m, r) => [0, 1, 2, 3, 4].filter((c) => m & (1 << c)).map((c) => r * 5 + c)) };
 }
 /** One window of a short chart: {rows, cols, idx}, or null. `then`: the places dealt after it, each of which it must leave a full window. */
 function shortWindow({ slots, R, want, spec, kept, rng, then }) {
@@ -1271,7 +1279,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // (a short chart's five-column pieces: few enough to try every one, so nothing is searched at random - shortWindow)
         if (_short && !_shortGrid) {
             const slots = _lp ? shuffle(shortSlots()) : [[rng(0, rowHi - R + 1), rng(0, 5)]];
-            const win = shortWindow({ slots, R, want, spec: _short, kept: _ownWindows(5), rng,
+            const win = _lp === 'model' ? shortModel(R, rowHi, rng) : shortWindow({ slots, R, want, spec: _short, kept: _ownWindows(5), rng,
                 then: _lp === 'teach' && _short.rows.length === 1 && !_ownWindows(5).length ? [[0, 0], [0, 5]] : null });
             if (!win) throw new Error('hundreds chart lesson: the short chart holds no more windows');
             rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1;
@@ -1450,6 +1458,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         const blanks = pickIdx.sort((x, y) => x - y).map(at);
         const top = (rowHi + 1) * 10;
         q.chartWindow = { rows, cols };
+        if (_short && _lp === 'model') q.chartMoves = true;   // (sheet/providers/k2.js chartSteps: one Step a square)
         q.chartData = { target: blanks[0], targets: blanks.slice() };
         q.text = blanks.length === 1 ? 'What number goes in the empty box?' : 'Write the missing numbers in the empty boxes.';
         q.printText = 'Write the missing numbers.';

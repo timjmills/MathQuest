@@ -636,6 +636,10 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             const cw = [...d.querySelectorAll('.ws-page')].map((p) => p.querySelectorAll('[data-ws-cell="chartwindow"]').length).slice(1);   // (after the chart page)
                             const need = size === 'M' ? [3, 1, 2] : [2, 1, 2];   // (the practice page prints the whole chart in one or two pieces)
                             if (on('LESSON-BANDS')) if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
+                            // BAND-SOLVE (critic short r1): the chart page works every Step the pupil pages print
+                            if (on('BAND-SOLVE')) { const p1 = ((d.querySelector('.ws-page') || {}).textContent || ''); const miss = ['Look left', 'Look up', 'Look down'].filter((w) => !p1.includes(w)); if (miss.length) out.push(`BAND-SOLVE ${key} band ${b} lesson ${size} seed ${s} chart page: "${miss.join('", "')}" is a Step no panel works`); }
+                            // BAND-REASK (critic short r1 F3): "10 + 3 = __" and "10 + __ = 13" are one question; none comes twice, nor a Warm-up's again
+                            const asked = new Map();
                             // PARTNER-RANGE / BAND-REASK / BAND-SOLVE (critic mixed r2 F1, F2): each page of the packet by itself
                             const at = `${key} band ${b} lesson ${size} seed ${s}`;
                             for (const x of (rb.partPlans || [])) if (['teach', 'practice', 'mixed'].includes(x.part)) for (const pl of x.plans || []) for (const pg0 of (pl && pl.pages) || []) {
@@ -643,6 +647,8 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 const ws = pupilWins(its), gaps = ws.flatMap((w) => w.gaps), diff = new Set(gaps), gapSet = diff;
                                 const others = its.filter((it) => !winOf(it.q));
                                 if (on('PARTNER-RANGE')) others.forEach((it) => { const n = (`${it.q.text || ''}`.match(/\d+/g) || []).map(Number).concat(Number(it.q.ans) || 0, /tens/.test(it.q.text || '') ? Number(it.q.ans) * 10 : 0); if (Math.max(...n) > b) out.push(`PARTNER-RANGE ${at} ${x.part}: "${it.q.text}" (${it.q.ans}) goes past the chart to ${b}`); });
+                                if (on('BAND-REASK')) others.forEach((it) => { const t = String(it.q.text || ''); const kd = /tens/.test(t) ? `${it.q.ans} tens` : /^10 \+/.test(t) ? `10 and ${Math.max(Number(it.q.ans), ...(t.match(/\d+/g) || []).map(Number)) - 10}` : ''; if (!kd) return; if (asked.has(kd)) out.push(`BAND-REASK ${at} ${x.part}: "${t}" was asked on the ${asked.get(kd)} page (${kd})`); asked.set(kd, x.part); });
+                                if (on('BAND-SOLVE')) others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) - Number(it.q.ans) === 1) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" - no Step takes away 1`); });
                                 if (on('BAND-REASK')) {
                                     const cnt = (n) => gaps.filter((y) => y === n).length, over = [...diff].filter((n) => cnt(n) > (x.part === 'practice' ? 1 : 2));
                                     if (over.length) out.push(`BAND-REASK ${at} ${x.part}: ${over.map((n) => `${n} asked ${cnt(n)} times`).join(', ')}`);

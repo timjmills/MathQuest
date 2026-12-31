@@ -404,6 +404,17 @@ function chartSteps(q) {
         return out;
     }
     const out = [];
+    // (a short chart's lesson: one Step a square, in the Steps' own words, and every Step worked - critic short r1, page 1)
+    if (q.chartMoves) {
+        const top = Math.min(...parts.map((t) => Math.floor((t - 1) / 10)));
+        const last = parts[parts.length - 1];
+        return parts.map((t, k) => {
+            const down = !shows(t - 1) || (t - 1) % 10 === (win ? Math.min(...win.cols) : -1);
+            const [head, sum] = down && Math.floor((t - 1) / 10) === top ? ['Top row? Look down. Take away\u00a010.', `${t + 10} \u2212 10 = ${t}`]
+                : t === last ? ['Look up. Add 10.', `${t - 10} + 10 = ${t}`] : ['Look left. Add 1.', `${t - 1} + 1 = ${t}`];
+            return Object.assign(step(`${head} ${sum}.`, [{ slot: `b${k}`, value: String(t) }]), { head, sum });
+        });
+    }
     if (parts.length > 3) {
         // A bigger grid (three whole rows, the whole chart: 4 to 24 gaps). Each step works the gaps of one run of rows, in
         // reading order, at most 5 steps, and names every gap it writes; the last step checks the two patterns.

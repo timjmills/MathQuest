@@ -1166,6 +1166,7 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
         // (`sectionLabel` on the ref: the Mixed page names the item's band by it - the detailed lesson maker)
         if (sk.sectionLabel) q = Object.assign({}, q, { sectionLabel: String(sk.sectionLabel) });
         seen.add(signature(q));
+        if (sk.chartTop && !sk.chartUse) { const id = partnerKey(q, sk); if (id) seen.add(id); }
         { const cw = chartOfQ(q); if (cw && !(q.cwExample && _cwModelGaps)) { const k = cwKey(cw, !!q.cwExample || (_cwShowFirst && !_cwAll(seen).size)); seen.add(k); _cwSheet.get(cwRun).add(k); } }
         // (an `lr6Names` ref counts a story person twice on the page as relaxed too, so the next seed is tried)
         if (lr6Run && sk.lr6 && lr6Of(q).op && !refAccepts(sk, q, key, seen, kept, pg, rowK, sk.lr6Names ? 'names' : false)) relaxedAt.push(j);
@@ -5482,6 +5483,7 @@ async function buildLesson(n, metaOf) {
     // (its pages are dealt as pieces of the chart that share no square: gen-counting.js SHORT_CHART. A run or a pattern keeps its own windows)
     const cwPieces = cwShort && _cwb >= 20 && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter';
     _cwOwnOnly = cwPieces;
+    if (cwPieces) setChartPart('model');
     // 1. The anchor chart (always L) and the teaching sheet: Vocabulary, Warm-up, Guided, Independent.
     let chart = await buildRoleSheet(Object.assign({}, nz, {
         size: 'L', role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'chart' }),
@@ -5581,8 +5583,8 @@ async function buildLesson(n, metaOf) {
     // `practiceBlocks` (lesson data, 1-3 blocks [{shape: [count, cols], opts?}]): the Practice page prints one section per
     // block, in order - the lesson's practice skill with the block's opts merged over its own, the block's own grid
     // shape, the step strip once at the top (sheet/lesson-pages/practice.js practiceBlockSections). Absent: as before.
-    // (a lesson on a chart of 20 to 50, critic mixed r2 F2 / F3: the whole chart once, in rows of ten, then the chart's four moves
-    // as sentences - 1 more, 1 less, 10 more, 10 less - which the pupil reads off it, so the page is full and no number is asked twice)
+    // (a lesson on a chart of 20 to 50, critic mixed r2 F2 / F3: the whole chart once, in rows of ten, then the three moves
+    // as sentences - 1 more, 10 more, 10 less - which the pupil reads off it, so the page is full and no number is asked twice)
     // [rows of sentences, across]: what is left of the page under the charts holds
     const useShape = size === 'L' ? { 20: [6, 1], 30: [6, 1], 40: [4, 1], 50: [2, 1] }[_cwb] : { 20: [4, 3], 30: [4, 3], 40: [3, 4], 50: [2, 4] }[_cwb];
     const chartUse = { categoryId: 'placevalue', skillId: 'more_less_10', chartTop: _cwb, chartUse: true, chartCount: useShape ? useShape[0] * useShape[1] : 0, iCan: metaOf(sk).iCan,
@@ -5718,10 +5720,11 @@ async function buildLesson(n, metaOf) {
         if (packNums) packNums.push(...planKeys(res));
     }
 
-    // (a short chart's Mixed page: the chart to 20 has one or two tens to count, so it takes the teen numbers alone)
-    const shortPartners = (list) => (_cwb === 20 ? list.filter((w) => w.skillId !== 'tens_foundation_visual')
-        // (at 30 and L both partners share the page: the loose ones in one row, 11 to 15, or the taller cells drop a partner)
-        : _cwb === 30 && size === 'L' ? list.map((w) => (w.skillId === 'teen_compose' ? Object.assign({}, w, { opts: Object.assign({}, w.opts, { band: 15 }) }) : w)) : list);
+    // (a short chart's Mixed page: a chart to 20 or 30 has two or three tens to count, and the Warm-up counts one of them, so it
+    // takes the teen numbers alone; no question of the Warm-up comes back - critic short r1 F3)
+    const warmAsked = [];
+    if (cwPieces) for (const pl of teach.keyPlans || [teach.plan]) walkItems(pl, (it) => { const id = it.q && !chartOfQ(it.q) && partnerKey(it.q, { skillId: it.q.requestedSkillId || it.q.skillId }); if (id) warmAsked.push(id); });
+    const shortPartners = (list) => (_cwb <= 30 ? list.filter((w) => w.skillId !== 'tens_foundation_visual') : list).map((w) => Object.assign({}, w, { partnerAvoid: warmAsked }));
     // 3. Mixed practice (optional): the lesson skill with EARLIER skills only (lessons r1), each
     // skill its own section, the page filled in one frame per section.
     const buildMixed = (seed, avoid = (r) => r, avoidTexts = practiceTexts) => {
@@ -5733,8 +5736,8 @@ async function buildLesson(n, metaOf) {
             mixedLattice: n.mixedLattice, mixedLeadDrop: n.mixedLeadDrop, seed,
             stripHtml, stripH, packTab: n.packTab, lessonFit: !n.lessonData,
             // (a chart lesson at L: with the Steps strip a second row of windows missed the page by 3 to 8 mm and left a quarter of it empty)
-            // (the chart to 40's windows are two rows tall: there the strip fits; the chart to 30 needs its room for both partners)
-            mixedStrip: (cwPieces && _cwb === 40 ? false : n.size === 'L' || (cwPieces && _cwb === 30)) && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
+            // (the chart to 40's windows are two rows tall: there the strip fits; the charts to 20 and 30 need its room)
+            mixedStrip: (cwPieces && _cwb === 40 ? false : n.size === 'L' || (cwPieces && _cwb <= 30)) && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
             leadDropAlways: CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`),
             // (a chart of 20 or 30 holds two windows that share no square: their 8 to 10 answers are the lesson's half of the page)
             leadHalf: !(cwPieces && _cwb <= 30),
@@ -6866,11 +6869,25 @@ let _cwModelGaps = '';   // (a short chart's lesson: the Model's answers, never 
 /** PARTNER-RANGE: does an item beside a short chart's windows (`sk.chartTop`, the chart's last number) stay on the chart, and print
  * no number a window of the page leaves empty? (`chartUse`, the practice page's 1 / 10 more and less, is planned: sentenceAt.) */
 const shortGaps = (seen) => new Set([..._cwAll(seen, true)].map((k) => cwParse(k.replace(/:x$/, ''))).filter((w) => w && !w.shows).flatMap((w) => w.gaps));
+/** Every grid item a plan prints. */
+function walkItems(plan, fn) {
+    const walk = (x) => { if (!x || typeof x !== 'object') return; if (x.kind === 'grid') (x.items || []).forEach((it) => it && fn(it)); if (x.content) walk(x.content); (x.contents || []).forEach(walk); (x.parts || []).forEach(walk); };
+    for (const pg of (plan && plan.pages) || []) (pg.sections || []).forEach(walk);
+}
+/** What a short chart's partner asks, by its numbers: "10 + 3 = __" and "10 + __ = 13" are one question. */
+function partnerKey(q, sk) {
+    const id = q.skillId || sk.skillId, n = Number(q.ans);
+    if (id === 'tens_foundation_visual' || sk.skillId === 'tens_foundation_visual') return `partner:tens:${n}`;
+    if (sk.skillId === 'teen_compose') return `partner:teen:${Math.max(n, ...(String(q.text || '').match(/\d+/g) || []).map(Number))}`;
+    return null;
+}
 function chartPartnerOk(q, sk, seen) {
     const top = Number(sk.chartTop), ans = Number(q.ans);
     const said = (String(q.text || '').match(/\d+/g) || []).map(Number);
     const value = q.skillId === 'tens_foundation_visual' || sk.skillId === 'tens_foundation_visual' ? ans * 10 : ans;
     if (!(value >= 1 && value <= top) || said.some((v) => v > top)) return false;
+    const id = partnerKey(q, sk);
+    if (id && (seen.has(id) || (sk.partnerAvoid || []).includes(id))) return false;
     const gaps = shortGaps(seen);
     const given = q.pv && q.pv.kind === 'moreless' ? [q.pv.given] : said.filter((v) => v > 10);
     return !given.some((v) => gaps.has(v));
