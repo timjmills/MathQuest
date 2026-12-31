@@ -4775,6 +4775,13 @@ async function buildRoleSheet(n, metaOf) {
     const dealPool = (pool, pi, want, seen0 = null, pageFam = null) => {
         const base = (n.seed + pi * 100003) >>> 0;
         const st = { seen: new Set(seen0 || []), kept: new Map() };
+        // (critic qreview r3, REVIEW-VARIES: a Quick review pool deals ONE item, and a generator puts its edge case at a page's first
+        // place - 12:00, 12:30, one coin, the hundreds digit - so every sheet printed that same case. The pool starts at a seeded
+        // later place of the page, on a freshly opened page deal: itemIndex 0 would have opened it)
+        if (pool.review) {
+            resetPageDeals();
+            for (const sk of pool.skills) { const k = `${sk.categoryId}:${sk.skillId}`; let h = (Number(n.seed) >>> 0) || 1; for (const ch of k) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; st.kept.set(k, 1 + ((h ^ (h >>> 15)) >>> 0) % 6); }
+        }
         const flags = flagsFor(want);
         const out = [];
         let next = 0;

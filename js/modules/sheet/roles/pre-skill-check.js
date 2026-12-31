@@ -94,6 +94,8 @@ export function reviewPromptOf(it, skills) {
 export function onePrompt(text, it) {
     const q = (it && it.q) || {};
     const p = (q.cell && q.cell.payload) || {};
+    // (critic qreview r3: a sign answer names its signs - "Complete the number sentence." left < and > open beside a key of \u2260)
+    if (/= or \u2260/.test(String(q.text || '')) && !/\u2260/.test(text)) return text.replace(/Complete the number sentence\./, 'Write = or \u2260.');
     const slots = q.keyParts || p.blanks || p.chips || [];
     if (!Array.isArray(slots) || slots.length !== 1) return text;
     return text.replace('Write the missing numbers', 'Write the missing number').replace('Mark each number', 'Mark the number');
@@ -832,7 +834,7 @@ export function reviewRows(input, ctx, m, room) {
     const space = room - m.strip;
     const skipT = REVIEW_SKIP_TEMPLATES[ctx.size] || REVIEW_SKIP_TEMPLATES.M;
     const tplOf = (it) => { const c = it && it.q && it.q.cell; return c && c.template && hasCell(c.template) ? c.template : 'legacy'; };
-    const fit = { room: +room.toFixed(1), strip: +m.strip.toFixed(1), cands: cands.map((it) => ({ skill: it.reviewSkill, d: it.reviewDomain, tag: it.reviewTag, tpl: tplOf(it),
+    const fit = { room: +room.toFixed(1), strip: +m.strip.toFixed(1), cands: cands.map((it) => ({ skill: it.reviewSkill, d: it.reviewDomain, tag: it.reviewTag, ans: it.q ? String(it.q.ans) : '', cell: it.q && it.q.cell ? JSON.stringify(it.q.cell.payload || '').slice(0, 200) : '', tpl: tplOf(it),
         h4: fitsAt([it], 4, ctx) ? +hMinAt([it], 4, ctx).toFixed(1) : null, h3: fitsAt([it], 3, ctx) ? +hMinAt([it], 3, ctx).toFixed(1) : null, h2: fitsAt([it], 2, ctx) ? +hMinAt([it], 2, ctx).toFixed(1) : null,
         bot2: it.measured && it.measured[2] && Number.isFinite(it.measured[2].inkBotMm) ? +(hMinAt([it], 2, ctx) + REVIEW_ROW_PAD_MM - it.measured[2].inkBotMm).toFixed(1) : null, top2: it.measured && it.measured[2] && Number.isFinite(it.measured[2].inkTopMm) ? +it.measured[2].inkTopMm.toFixed(1) : null,
         ink3: it.measured && it.measured[3] && it.measured[3].inkMm ? +it.measured[3].inkMm.toFixed(1) : null, ink2: it.measured && it.measured[2] && it.measured[2].inkMm ? +it.measured[2].inkMm.toFixed(1) : null })) };
