@@ -1354,6 +1354,7 @@ export function generateGeometryQuestion(q, mappedSkill, helpers) {
                 </div>`;
                 q.skillLabel = 'Partitions';
                 q.printFormat = 'geometry-partitions';
+                q.dupKey = `partition:${qType}:${shapeKind}:${partCount}:${shadedCount}`;   // the drawing tells two items apart, not the words
                 return;
             }
 

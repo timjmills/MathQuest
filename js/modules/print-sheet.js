@@ -23,7 +23,7 @@
 // app's print branches.
 
 import { generateQuestionFor as _generateQuestionFor, configuredItem } from './generate-question.js';
-import { resetPageDeals, setDealPin } from './page-deal.js';
+import { resetPageDeals, setDealPin, retryPlace } from './page-deal.js';
 import { chartOfQ, cwKey, cwExt, chartGivesAway, setChartSheet, setChartEdge, setChartPageGrid, setChartLesson, setChartPart, setChartAsked } from './chart-giveaway.js';
 import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
@@ -1063,7 +1063,7 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
                 // slot whose choice the page already holds (a number family's block of 6 pairs dealt a second
                 // time: critic r5 D5-1) repeats however the seed moves. After half the retries the item is
                 // asked for at a later page position, which deals from a fresh block.
-                const at = k >= tries / 2 ? itemIndex + 6 * (k - Math.floor(tries / 2) + 1) + (k % 5) : itemIndex;
+                const at = retryPlace(itemIndex, k, tries / 2);
                 // (`pageFresh`, lesson 2 R1 - see dealOne1: each try opens its own page, so a page constant - the story
                 // schema, the story's person and noun walk - is drawn from the try's seed, not held from the slot's first)
                 if (sk.pageFresh && k > 0) resetPageDeals();

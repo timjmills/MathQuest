@@ -471,7 +471,7 @@ function _msc_addWordProblem(rng) {
     const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
     const name = pickName();
     const a = rng(2, 25);
-    const b = rng(2, 25);
+    const b0 = rng(2, 25), b = b0 !== a ? b0 : a < 25 ? a + 1 : a - 1;   // the two numbers are two choices, never alike
     const used = new Set([a, b]);
     const ageD = _pickDistractor(used, 5, 12);
     const blocksD = _pickDistractor(used, 2, 9);
@@ -538,7 +538,7 @@ function _msc_multWordProblem(rng) {
     const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
     const name = pickName();
     const groups = rng(2, 9);
-    const per = rng(2, 9);
+    const per0 = rng(2, 9), per = per0 !== groups ? per0 : groups < 9 ? groups + 1 : groups - 1;   // two choices, never alike
     const used = new Set([groups, per]);
     const ageD = _pickDistractor(used, 5, 12);
     const blocksD = _pickDistractor(used, 2, 10);
@@ -598,7 +598,7 @@ function _msc_multComparison(rng) {
     const namePair = pickTwoNames();
     const item = pickNoun();
     const base = rng(2, 9);
-    const mult = rng(2, 8);
+    const mult0 = rng(2, 8), mult = mult0 !== base ? mult0 : base < 8 ? base + 1 : base - 1;   // two choices, never alike
     const used = new Set([base, mult]);
     const ageD = _pickDistractor(used, 5, 12);
     const distractorMode = Math.floor(Math.random() * 3);
