@@ -106,6 +106,7 @@ answers; every such decision is listed here so the owner can review it and ask f
 
 - 2026-11-20, A23 (lf-builds chart blanks H4): the dealer may choose where the band-100 lesson Model sits so a valid teaching layout exists (kept off rows 11-40 and 61-90 when that is what makes H4 solvable). EDGE-SHARE is not relaxed. Guard: >= 3 distinct Model rows over the 40-seed sweep. Next week: the STEP-COVER-aware search + quiet throw, backtests, re-grade, DEPLOY, then LESSON-MIXED and NEAR-TWIN.
 
+- 2026-12-31, Compare Numbers levels (lf-placevalue): stacked one-line Guided rows are sized to their own line (the twin-row reasoning for cells side by side does not cover stacked rows). A page of the newer levels deals its first "=" at item 3 to 5; older levels deal as they did, so saved codes print the same page.
 - 2026-12-31, OWNER ruling (MIN-PT): the smallest text on an Error Analysis page is 10 pt everywhere, labels inside pictures included (WORKSHEET_DESIGN_STANDARD.md TY-11a). The 43 pinned documents are enlarged as their skills are next worked on.
 
 - 2026-12-31, OWNER ruling (lesson player card D5 amended): pupil mode draws at the board's size at every width, not the smaller card scale (40-56 px digits), which left up to 60 % of a computer screen empty. Picked on a decision card; design/cards/lesson-player re-signed.

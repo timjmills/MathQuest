@@ -55,7 +55,10 @@ export function zoneCapacity(place, size = 'L') {
     return Math.floor(inner / (d + 2)) ** 2;
 }
 
-const fmt = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 6 });
+// (a decimal held as a STRING keeps its own places - "0.50" - the whole part grouped: compare's decimal items, 2026-11-21)
+const fmt = (v) => (typeof v === 'string' && /^\d+\.\d+$/.test(v)
+    ? Number(v.split('.')[0]).toLocaleString('en-US') + '.' + v.split('.')[1]
+    : Number(v).toLocaleString('en-US', { maximumFractionDigits: 6 }));
 
 /** The label point size that fits a disk: zone-label size, shrunk for "1,000", never below 8 pt (TY-11). */
 function labelPt(place, size) {
@@ -808,55 +811,83 @@ function pvRenderBody(p, ctx0) {
                 // until the line spans 46 % of its cell: the problem spread over its row, never enlarged)
                 const cols = Number(ctx.columns) || 0;
                 let gapMm = ctx.size === 'L' && cols >= 3 ? 3 : 4;
+                // (`gapMm`: a host that sizes its own panel - Reason It's A and B - names the gap; never squeezed to a third of the page)
+                const own = Number(p.gapMm) || 0;
                 // (compare r4, critic r2 F9: three across at L the 6-digit line stood 4.5-4.8 mm from the cell rules - the gaps
                 // give way, down to 1.6 mm, until the line keeps 5.2 mm a side inside its 61.5 mm cell; the digits and the circle
                 // keep their size. ws-pv-compare-pages SIDE-PAD)
-                if (ctx.mode !== 'screen' && ctx.size === 'L' && cols >= 3) {
+                if (!own && ctx.mode !== 'screen' && ctx.size === 'L' && cols >= 3) {
                     const em = m.digitPt * 25.4 / 72;
                     const txt = fmt(p.a) + fmt(p.b);
                     const bare = 0.606 * em * txt.replace(/[^0-9]/g, '').length + 0.324 * em * txt.replace(/[^,]/g, '').length + 12;
                     gapMm = Math.max(1.6, Math.min(gapMm, Math.floor(((186 / cols - 0.6 - 2 * 5.2) - bare) / 2 * 10) / 10));
                 }
-                if (ctx.mode !== 'screen' && cols > 0 && cols <= 2) {
+                if (!own && ctx.mode !== 'screen' && cols > 0 && cols <= 2) {
                     const em = m.digitPt * 25.4 / 72;
                     const txt = fmt(p.a) + fmt(p.b);
                     const bare = 0.606 * em * txt.replace(/[^0-9]/g, '').length + 0.324 * em * txt.replace(/[^,]/g, '').length + ({ S: 8, M: 10, L: 12 }[ctx.size] || 10);
                     gapMm = Math.max(gapMm, Math.min(10, Math.round(((0.46 * (186 / cols - 1) - bare) / 2) * 10) / 10));
                 }
+                if (own) gapMm = own;
                 const slot = blank({ id: 'answer', kind: 'sign', shape: 'circle', graded: true, order: 0, scopes: ['full', 'answer-only'] }, ctx, kv);
                 // (lf-placevalue compare r2, critic r1 F2: a step state - stepState below, `_marks` - draws each step's own mark: the
                 // digit count over each number, the two deciding digits boxed, the bigger number underlined; the newest mark grey,
                 // earlier ones black, as every step state is. Every state keeps the room of the last, so the problem stands still)
                 if (p._marks) {
                     const mk = p._marks;
-                    const col = (ink) => (ink === 'trace' ? '#949494' : '#000');
                     const sd = (n) => String(Math.trunc(Math.abs(Number(n))));
+                    // (three across at L the marked line is as wide as its cell: a first or last digit's box needs no room on its
+                    // outer side, and the gaps give way until the line keeps 3 mm a side, 2 at least; critic r9 D2. ws-level-pages EDGE-ROOM)
+                    const snug = ctx.mode !== 'screen' && ctx.size === 'L' && cols >= 3 && !!mk.digits && mk.digits.value !== 'all';
+                    if (snug) {
+                        const em = m.digitPt * 25.4 / 72, txt = fmt(p.a) + fmt(p.b), at = Number(mk.digits.value);
+                        const outer = (at === 0 ? 1 : 0) + (at === sd(p.b).length - 1 ? 1 : 0);
+                        const line = 0.606 * em * txt.replace(/[^0-9]/g, '').length + 0.324 * em * txt.replace(/[0-9]/g, '').length + 12 + 2 + 2 * 2.4 - 0.7 * 2 * outer;
+                        gapMm = Math.max(1, Math.min(gapMm, Math.floor(((186 / cols - 0.6 - 6) - line) / 2 * 10) / 10));
+                    }
+                    const col = (ink) => (ink === 'trace' ? '#949494' : '#000');
                     // (compare r4, critic r2 N2: the box round the deciding digit was that digit's own advance wide, so its rules ran
                     // through the ink of the digits beside it - "4[1]7". A boxed digit stands in 1.6 mm of room each side, and its box
                     // - a drawn frame, 0.5 mm out to the sides and below, 0.12 em above the digit - ends 0.5 mm short of every
                     // character it does not mark (the digit count above stands 2.6 mm over a boxed state, not 1.2). A state that draws no
                     // box keeps the line as it was, so a Guided cell (the counts only) is neither widened nor heightened. An "=" item's "every digit" box is one box round the
                     // whole number. ws-pv-compare-pages MARK-CLEAR)
-                    const boxed = (inner, ink, room) => `<span data-pv-mark="digit" style="position:relative;display:inline-block;line-height:1;${room ? 'margin:0 1.6mm;' : ''}">${inner}`
+                    const boxed = (inner, ink, room, ends = '') => `<span data-pv-mark="digit" style="position:relative;display:inline-block;line-height:1;${room ? `margin:0 ${ends.includes('r') ? '0.5mm' : room === 'comma' ? '1.1mm' : ends ? '1.2mm' : '1.6mm'} 0 ${ends.includes('l') ? '0.5mm' : ends ? '1.2mm' : '1.6mm'};` : ''}">${inner}`
                         + `<span data-pv-box="1" style="position:absolute;left:-0.5mm;right:-0.5mm;top:-0.12em;bottom:-0.5mm;border:1.5pt solid ${ink};border-radius:0.8mm;"></span></span>`;
                     const side = (n, who) => {
                         let di = 0;
+                        const len = sd(n).length;
+                        const words = `${len} digit${len === 1 ? '' : 's'}`;
                         const all = !!mk.digits && mk.digits.value === 'all';
-                        const body0 = [...fmt(n)].map((ch) => {
+                        const chars = [...fmt(n)].map((ch, j, chs) => {
                             if (!/\d/.test(ch)) return esc(ch);
                             const i = di++;
                             const on = !all && !!mk.digits && Number(mk.digits.value) === i;
-                            return on ? boxed(ch, col(mk.digits.ink), true) : ch;
-                        }).join('');
+                            return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true, snug ? 's' + (j === 0 ? 'l' : '') + (j === chs.length - 1 ? 'r' : '') : '') : ch;   // (a comma stays with its digit)
+                        });
+                        // (the missing 0: the digit a step names is not written - 46.5 beside 46.53 - so it is put on in grey, boxed)
+                        const wholeN = chars.includes('.') ? chars.indexOf('.') : chars.length;
+                        if (p.whole && !all && mk.digits && Number(mk.digits.value) >= di) {
+                            const at = Number(mk.digits.value), zero = '<span style="color:#949494">0</span>';
+                            if (!chars.includes('.')) chars.push('<span style="color:#949494">.</span>');
+                            while (di < at) { chars.push(zero); di++; }
+                            chars.push(boxed(zero, col(mk.digits.ink), true, snug ? 'r' : ''));
+                        }
+                        // (a page that deals decimals: the count stands over a bracket on the whole part alone - "2 digits" over the 75
+                        // of 75.8 - since a point's digits are not counted; critic r6 D3)
+                        const up = mk.digits ? 1.6 : 0.3;
+                        const brace = !p.whole || p._noCount || !mk.count ? '' : `<span style="position:absolute;left:0;right:0;top:-${up + 0.9}mm;height:0.9mm;border:1pt solid ${col(mk.count.ink)};border-bottom:0;"></span>`
+                            + `<span data-pv-mark="count" style="position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + ${up + 1.6}mm);white-space:nowrap;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;color:${col(mk.count.ink)};">${words}</span>`;
+                        const end = wholeN;
+                        const body0 = brace ? `<span style="position:relative;display:inline-block;">${chars.slice(0, end).join('')}${brace}</span>${chars.slice(end).join('')}` : chars.join('');
                         const body = all ? boxed(body0, col(mk.digits.ink), false) : body0;
-                        const len = sd(n).length;
-                        const cnt = `<span data-pv-mark="count" style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${mk.digits ? 2.6 : 1.2}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${len} digit${len === 1 ? '' : 's'}</span>`;
+                        const cnt = `<span ${p.whole ? '' : 'data-pv-mark="count" '} style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${(mk.digits ? 2.6 : 1.2) + (p.whole ? (mk.digits ? 0.5 : 0.4) : 0)}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? '&nbsp;' : words}</span>`;
                         const win = mk.win && mk.win.value === who;
-                        return `<span style="display:inline-flex;flex-direction:column;align-items:center;">${cnt}`
+                        return `<span style="display:inline-flex;flex-direction:column;align-items:center;">${p._noCount ? '' : cnt}`
                             + `<span${win ? ' data-pv-mark="win"' : ''} style="line-height:1.1;padding:0 0.5mm 0.3mm;border-bottom:2pt solid ${win ? col(mk.win.ink) : 'transparent'};">${body}</span></span>`;
                     };
-                    return `<div class="pv-cell" style="text-align:center;"><div class="ws-eq pv-compare" style="font-weight:700;display:inline-flex;gap:${gapMm}mm;align-items:flex-end;">`
-                        + `${side(p.a, 'a')}<span style="padding-bottom:1.4mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
+                    return `<div class="pv-cell" style="text-align:center;"><div class="ws-eq pv-compare" style="font-weight:700;display:inline-flex;gap:${gapMm}mm;align-items:flex-end;${p.whole && mk.count && !p._noCount ? 'padding:0 3mm;' : ''}">`   // (the count over a short whole part is wider than it)
+                        + `${side(p.a, 'a')}<span style="display:inline-flex;padding-bottom:${p._noCount ? 0 : 1.4}mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
                 }
                 // (`data-ws-stretchmid`, lead 2026-11-13: the one line is centred down a row that stretches it by 30 % or more -
                 // css/sheet-kit.css, ws-print-lint L-TOPSTART - the white split above and below it, never all under it)
@@ -1043,12 +1074,17 @@ register('pv', {
             if (p.kind === 'compare') {
                 const em = (Number(ctx.metrics && ctx.metrics.digitPt) || { S: 16, M: 22, L: 28 }[ctx.size] || 22) * 25.4 / 72;
                 const txt = fmt(p.a) + fmt(p.b);
-                const dg = txt.replace(/[^0-9]/g, '').length, cm = txt.replace(/[^,]/g, '').length;
+                const dg = txt.replace(/[^0-9]/g, '').length, cm = txt.replace(/[^,.]/g, '').length;   // (a point is as wide as a comma)
                 const circle = { S: 8, M: 10, L: 12 }[ctx.size] || 10;
-                const inkWMm = Math.round((0.606 * em * dg + 0.324 * em * cm + 8 + circle + 0.5) * 10) / 10;
+                const inkOf = (d, c) => Math.round((0.606 * em * d + 0.324 * em * c + 8 + circle + 0.5) * 10) / 10;
+                const inkWMm = inkOf(dg, cm);
+                // (`pageInkWMm`: the widest pair a page of several ticked levels can deal, so a role lays all its pairs out one way)
+                const wt = String(p.widest || '');
+                const pageInk = wt ? { pageInkWMm: inkOf(2 * wt.replace(/[^0-9]/g, '').length, 2 * wt.replace(/[^,.]/g, '').length) } : {};
                 // (`inkHMm`, compare r3, the lead's stretch ruling 2026-11-13: the line is as tall as its sign circle - Chrome, S / M / L - so a row is judged stretched
                 // against the ink, as L-TOPSTART reads it, never against a measured height that holds the tab clearance and the pads)
-                return { wMm: 62, inkWMm, inkHMm: circle, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, keepCols: true, spreadMax: ctx.size === 'L' ? 1.38 : 1.3, ...tight };
+                // (`chartWide`: past two 6-digit numbers - 7 digits, or long decimals - a lesson chart gives the drawing its own full-width line)
+                return { wMm: 62, inkWMm, ...pageInk, ...(0.606 * dg + 0.324 * cm > 8.2 ? { chartWide: true } : {}), inkHMm: circle, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, keepCols: true, spreadMax: ctx.size === 'L' ? 1.38 : 1.3, ...tight };
             }
             // (an expanded-form row is one line of boxes: one row a line, the boxes never wrapped below 4 places, so its
             // cell is the full width at every size - two half-width columns held 2 x 8 at S over half-empty cells)
@@ -1097,6 +1133,12 @@ register('pv', {
             for (const x of (s && s.marks) || []) if (x && x.slot) mk[x.slot] = { value: String(x.value), ink: i < k ? 'solid' : 'trace' };
         });
         return { payload: { _marks: mk }, answer: mk.answer ? mk.answer.ink : null };
+    },
+    /** The Model cell of a Guided page or an Opener: the final state's marks, all grey (PT 2.3; critic r5 D4). `count`: with the counts. */
+    modelPayload(p, steps, count) {
+        const mk = this.statePayload(p, steps, (steps || []).length - 1).payload._marks;
+        for (const x of Object.values(mk)) x.ink = 'trace';
+        return { _marks: mk, _noCount: !count };
     },
     stepState(p, steps, k, ctx) {
         const st = this.statePayload(p, steps, k);

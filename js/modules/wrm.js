@@ -990,8 +990,8 @@ export const SKILL_WRM = {
         { step: 'Y4.B1.S11', note: 'band 9999' },
         { step: 'Y5.B1.S10', note: 'band 99999' },
         { step: 'Y5.B1.S11', note: 'band 999999' },
-        { step: 'Y6.B1.S6', note: 'band 999999' },
     ],
+    'placevalue:compare_to_ten_million': [{ step: 'Y6.B1.S6', partial: 'comparing two whole numbers to 10,000,000 (not ordering, not negative numbers)' }],
     'placevalue:expand': [
         { step: 'Y2.B1.S5', note: 'band 99' },
         { step: 'Y2.B1.S8', note: 'band 99' },
