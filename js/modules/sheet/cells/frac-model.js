@@ -978,7 +978,7 @@ register('frac-model', {
                 // (critic r1 D3: the Opener's Model takes the full width, its Steps in two columns under it - opener.js)
                 ...(p.model === 'bar' && p.form !== 'eq' ? { openerFull: true } : {}),
                 // (a sheet of several skills: these rows on pages of their own - print-sheet.js shareRows)
-                ...(p.form !== 'eq' ? { ownPage: true } : {}),
+                ...(p.form !== 'eq' ? { ownPage: true, exampleShort: true } : {}),
                 // the diagram's own least width, without its bars (reason-it.js draws the bars once and sets A beside B)
                 ...(p.form !== 'eq' ? { pwInkMm: Math.ceil(pwGeom(p.form === 'ones' ? Object.assign({}, p, { _reason: true }) : p, ctx).minW + (p.form === 'ones' ? 0 : 2)) } : {}) };
         }

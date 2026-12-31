@@ -9,6 +9,7 @@
 //   CHECK-FOOT   a Pre-skill check leaves no more than 20 % of its page white under the last band (D7, S3)
 //   EXAMPLE-SHOWN  a page asked for worked examples prints one, or a note says why not (mult_three_missing_factor at L: the page fill used
 //                up the last example and the note still promised it)
+//   EXAMPLE-ONE    a sheet of four skills with examples gives this skill two problems or more after its example
 //
 // Prints a line per finding, then `ws-page-rules: OK` or `FAIL (n)`. Needs pdftoppm (as ws-grade-render does).
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -91,6 +92,19 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
             try { const b = await window.buildSheet({ role: 'independent', sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed: 4242, key: false, anchors }); return { n: ((b.anchors && b.anchors.examples) || []).length, notes: [...(b.notes || []), ...((b.anchors && b.anchors.notes) || [])].join(' ') }; } catch (e) { return { err: String(e.message || e) }; }
         }, { key, size, anchors });
         if (!r.err && !r.n && !/without examples|no worked|no step/i.test(r.notes)) add('EXAMPLE-SHOWN', `${key} independent ${size} ${anchors}`, 'examples asked for, none printed and no note says so');
+    }
+    // EXAMPLE-ONE: on a sheet of four skills with worked examples, a skill whose example is followed by ONE problem only (critic layouts-r2 LY6)
+    if (!ONLY || ONLY.includes('EXAMPLE-ONE')) for (const key of SKILLS) for (const size of SIZES) {
+        const n = await app.page.evaluate(async ({ key, size }) => {
+            const [categoryId, skillId] = key.split(':');
+            const skills = [{ categoryId, skillId }, { categoryId: 'addition', skillId: 'add_facts' }, { categoryId: 'algebra', skillId: 'tape_diagram' }, { categoryId: 'area_perimeter', skillId: 'perimeter_intro' }];
+            try {
+                const b = await window.buildSheet({ role: 'independent', sections: [{ skills }], size, paper: 'A4', seed: 4242, key: false, anchors: 'sections' });
+                return (b.items || []).filter((it) => it.section === 0).length;
+            } catch (e) { return -2; }
+        }, { key, size });
+        if (VERBOSE) console.log(`  (EXAMPLE-ONE ${key} ${size}: ${n})`);
+        if (n >= 0 && n < 2) add('EXAMPLE-ONE', `${key} four skills ${size}`, `${n} problem(s) of the skill on a sheet with worked examples`);
     }
     await Promise.all(Array.from({ length: 4 }, async () => { const tab = await app.browser.newPage(); while (jobs.length) await one(jobs.shift(), tab); await tab.close(); }));
     await app.close();

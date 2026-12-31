@@ -3204,6 +3204,8 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
     let eligible = null;
     let post = null;            // (side by side: measures fresh twins in their pairs, measureSide2)
     const base = ((n.seed ^ 0x2545F491) + si * 65537) >>> 0;
+    const isShort = (a) => !!(a.source.footprint && a.source.footprint.exampleShort);
+    const short = (a) => (isShort(a) ? Math.round(anchorHeightMm(a, 1)) : 0);
     const grow = (want) => {
         const fresh = [];
         while (cands.length < Math.min(want, ANCHOR_MAX) && next < ANCHOR_MAX * 3) {
@@ -3223,9 +3225,12 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
         if (fresh.length) measureItems(fresh, { size: n.size, look: n.look, colsList });
         if (fresh.length && post) post(fresh);
         // Easy numbers first; a stable order, so the same seed reprints the same examples.
-        cands.sort((x, y) => easeScore(x.source.q) - easeScore(y.source.q) || signature(x.source.q).localeCompare(signature(y.source.q)));
+        // (`exampleShort` on a template's footprint, opt-in: a mixed number with more wholes draws more bars, and the band kept the height of
+        // the tallest of its first three while the shortest printed - 30 mm white under it and one problem a page; ws-page-rules EXAMPLE-ONE)
+        cands.sort((x, y) => short(x) - short(y) || easeScore(x.source.q) - easeScore(y.source.q) || signature(x.source.q).localeCompare(signature(y.source.q)));
     };
     grow(ANCHOR_FIRST);
+    if (cands.length && cands.every(isShort)) grow(ANCHOR_FIRST * 3);   // (enough short ones that a pupil problem never takes the last)
     return {
         get eligible() { return !!eligible; },
         get items() { return cands; },
@@ -3235,7 +3240,7 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
         /** The band height every candidate fits in (mm). */
         // The easiest few are the ones a page uses; a later, taller one is never picked into a
         // band that cannot hold it (see `take` callers).
-        heightMm: (cols = 1) => Math.max(0, ...cands.slice(0, 3).map((a) => anchorHeightMm(a, cols))),
+        heightMm: (cols = 1) => Math.max(0, ...(cands.length && cands.every(isShort) ? cands.slice(0, 1) : cands.slice(0, 3)).map((a) => anchorHeightMm(a, cols))),
         /** `count` examples that are none of the pupil items (cycled if the skill runs out). */
         take(pupil, count) {
             const sigs = new Set(pupil.filter((it) => it && it.q).map((it) => signature(it.q)));
@@ -3737,7 +3742,11 @@ async function buildSheetDeal(req = {}) {
         const G = (sec.gridH ? sec.gridH : bodyHeightMm(paper, layoutHeader) - instrMm) - 1;
         const probe = build(si, sec, 4, (n.seed + si * 100003) >>> 0);
         measureItems(probe, { size: n.size, look: n.look, colsList: [1] });
-        const pr = Math.max(0, ...probe.map((it) => (it.measured && it.measured[1] && Number.isFinite(it.measured[1].hMm) ? it.measured[1].hMm + 1 : 0)));
+        // (`exampleShort`: two problems must follow the example - one alone is copying, critic layouts-r2 LY6; at L two do not fit, so the
+        // page prints two problems without it and the note says so)
+        const least = set.items.every((a) => a.source.footprint && a.source.footprint.exampleShort) ? 2 : 1;
+        if (least > 1 && anchorMode === 'side') { bandInstead.push(metaOf(sec.skills[0]).label); return; }   // (its bars and diagram take the full width)
+        const pr = least * Math.max(0, ...probe.map((it) => (it.measured && it.measured[1] && Number.isFinite(it.measured[1].hMm) ? it.measured[1].hMm + 1 : 0)));
         if (!(pr > 0)) return;
         const twinMm = (s) => (anchorMode === 'side' ? Math.min(...s.items.map((a) => anchorHeightMm(a, 1))) : s.heightMm(1));
         if (twinMm(set) + pr <= G) {
