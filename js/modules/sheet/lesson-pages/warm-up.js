@@ -71,8 +71,8 @@ export function warmShape(pools, input) {
         const hMax = Math.max(...ids.map(hOf1));
         for (const id of ids) out[id].rows = hOf1(id) > 0 && hOf1(id) * 2 <= hMax * 1.1 ? 2 : 1;
         // (`warmFill`, lesson data, opt-in - lf-ops sizes, H13: a times-ten fact beside an area model or a long multiplication, 60-90 mm
-        // tall, stood in two rows a third empty; it takes three where the taller half holds them)
-        if (ldata && ldata.warmFill) for (const id of ids) if (hOf1(id) > 0 && Math.max(20, hOf1(id)) * 3 <= hMax * 1.05) out[id].rows = 3;
+        // tall, stood in two rows a third empty; it takes three or four where the taller half holds them)
+        if (ldata && ldata.warmFill) for (const id of ids) if (hOf1(id) > 0 && Math.max(20, hOf1(id)) * 3 <= hMax * 1.05) out[id].rows = Math.max(20, hOf1(id)) * 4 <= hMax * 1.05 ? 4 : 3;
         // Rows sized per item kind (critic SU-C r2 N2, H13; every lesson): a half whose cells would
         // still leave more than WARM_BAND of the shared row empty - an across fact "7 − 3 = ___"
         // beside a column stack or a place-value item - does not share the row. Each skill then
