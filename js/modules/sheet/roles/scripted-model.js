@@ -30,7 +30,10 @@ export const ROLE_ID = 'scripted-model';
 export const sources = (skills) => [{ id: 'main', skills }];
 export const measureCols = () => [1, 2, 3, 4];
 // (a fact page deals a few, so its Model can be chosen unambiguous and a second worked example found: factModel)
-export const counts = (pools, input) => ({ main: factRows(input) ? FACT_DEAL : 1 });
+export const counts = (pools, input) => ({ main: factRows(input) ? FACT_DEAL : isLine((pools.main || [])[0]) ? LINE_DEAL : 1 });
+/** A one-line drawing (compare, "a ( ) b"): its three states take a third of the page, so a second worked example follows when it fits. */
+const LINE_DEAL = 8;
+const isLine = (it) => !!(it && it.footprint && it.footprint.inkHMm);
 
 /**
  * The steps of the example (SCC 3.8): the provider's own `workedSteps(q)` for THIS problem when
@@ -439,6 +442,16 @@ function factModel(input, ctx, frame, m) {
     return null;
 }
 
+/** The second examples a line Model can take, best first: another sign than the first, all its steps, never the "=" when another is there. */
+function secondLine(it, rest) {
+    const n = stepsFor(it).length, a = answerOf(it);
+    const ok = rest.filter((x) => x && stepsFor(x).length === n && providerWorkedSteps(x, 6).length === n && answerOf(x) !== '=');
+    // (whole numbers and decimals ticked: the second example is of the other kind)
+    const dec = (x) => !!(x.q && x.q.pv && Number(x.q.pv.dp) > 0);
+    const score = (x) => (dec(x) !== dec(it) ? 2 : 0) + (answerOf(x) !== a ? 1 : 0);
+    return ok.map((x, i) => [score(x), i, x]).sort((p, r) => r[0] - p[0] || p[1] - r[1]).map((x) => x[2]);
+}
+
 /** PAGE_TYPES 2.2: the page IS the steps; a skill that supplies none cannot be modelled yet. */
 export function supports(items) {
     if (!items.length) return 'no items were generated';
@@ -584,9 +597,15 @@ export function plan(input = {}) {
     // room - hMinAt is the measure + 2 mm and the measure holds a tab keep-out a Model state does not draw (CL-14)
     // (a MEASURED beside state - measuredStates draws every state for the host - is drawn at its measure: only hMinAt's 2 mm come off,
     // not the tab keep-out; taken off too, the word-work state's ink ran 0.8 mm past its rule at L and covered the frame's foot in print)
+    // (a compare state one across draws its step, its count row and the boxed digits: planned at that height, or the winner's
+    // underline met the rule under it at L)
+    const lineState = cols === 1 && !!(it.footprint && it.footprint.inkHMm);
+    // (one-line step texts take a one-line band over the state, not two: the drawing stood 30 % of the cell under its words; critic r5 D10)
+    if (lineState && steps.every((t) => t.length <= 48)) tightTop = true;
+    if (lineState) H = Math.max(tightTop ? 0 : H, it.footprint.inkHMm + 33.5 - (tightTop ? m.textPt * 1.3 * (25.4 / 72) : 0));
     // (a one-column stepState state - stepStatesFor, lf-ops sizes r2 - is drawn at its measure too: the area model's L states ran
     // 1.3 mm past their cells with the keep-out taken off)
-    if (!laid) { const off = (it.statesMeasured && !across && cols !== 2 && stepStatesFor(it, steps)) || (twoAcross && steps.length === 4) ? 1 : 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
+    if (!laid && !lineState) { const off = (it.statesMeasured && !across && cols !== 2 && stepStatesFor(it, steps)) || (twoAcross && steps.length === 4) ? 1 : 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
     const ans = answerOf(it);
     // the sentence story: the step that first writes each place (the provider's worked-step marks)
     const writtenAt = new Map();
@@ -647,9 +666,17 @@ export function plan(input = {}) {
         if (i >= steps.length) sections.push({ kind: 'say', frame: oralFrameOf(it, { fill: true }) });
         pages.push({ sections });
     }
+    // (the page fills with teaching, lead ruling 2026-11-12: a second worked example under the first, on a page that holds both)
+    const seconds = isLine(it) && !input.lineSecond && pages.length === 1 ? secondLine(it, poolItems(input, 'main').slice(1)) : [];
+    for (const x of seconds) {
+        // (its own plan gives its height: a pair of long numbers takes taller, full-width states)
+        const two = plan(Object.assign({}, input, { lineSecond: true, items: [x] }));
+        const hOf = (n, h) => m.strip + m.say + n * h;
+        if (two.pages && two.pages.length === 1 && hOf(steps.length, H) + hOf(two.meta.states, two.meta.stateMm) + 4 <= m.budget) { pages[0].sections.push(...two.pages[0].sections); break; }
+    }
     return assemble(ROLE_ID, input, frame, pages, {
         nothingToAnswer: true, scaffoldLevel: 3,
-        meta: { items: 1, scoreOutOf: 0, states: steps.length, cols,  fits: [{ cols: 2, rows: steps.length, line: `Fits: ${steps.length} states, ${pages.length} page${pages.length > 1 ? 's' : ''}.` }] },
+        meta: { items: 1, scoreOutOf: 0, states: steps.length, stateMm: H, cols,  fits: [{ cols: 2, rows: steps.length, line: `Fits: ${steps.length} states, ${pages.length} page${pages.length > 1 ? 's' : ''}.` }] },
     });
 }
 

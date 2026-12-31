@@ -34,7 +34,8 @@
       "placevalue:ten_times_story",
       "placevalue:compare",
       "placevalue:more_less_10",
-      "placevalue:more_less_100"
+      "placevalue:more_less_100",
+      "placevalue:compare_to_ten_million"
     ]
   },
   "excerptChars": 140,
@@ -260,11 +261,12 @@
           "999",
           "9999",
           "99999",
-          "999999"
+          "999999",
+          "9999999"
         ],
         "d": "offered",
         "source": "skill-options.js",
-        "why": "the size ladder: 2-digit (2.NBT.A.1) to 6-digit (4.NBT.A.2); within N bounds the number itself",
+        "why": "the size ladder: 2-digit (2.NBT.A.1) to 7-digit (4.NBT.A.2; compare_to_ten_million); within N bounds the number itself",
         "proposed": true
       },
       {
@@ -583,21 +585,24 @@
         "why": "compare: far apart, then close (same first digit), both by default",
         "proposed": true,
         "skills": [
-          "placevalue:compare"
+          "placevalue:compare",
+          "placevalue:compare_to_ten_million"
         ]
       },
       {
         "option": "lengths",
         "values": [
           "equal",
-          "mixed"
+          "mixed",
+          "some"
         ],
         "d": "offered",
         "source": "skill-options.js",
         "why": "compare: same digit count, then different counts (more digits is bigger)",
         "proposed": true,
         "skills": [
-          "placevalue:compare"
+          "placevalue:compare",
+          "placevalue:compare_to_ten_million"
         ]
       },
       {
@@ -897,6 +902,32 @@
         "skills": [
           "composing:number_word_form"
         ]
+      },
+      {
+        "option": "dp",
+        "values": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "d": "offered",
+        "source": "skill-options.js",
+        "why": "compare: decimal places, tick one or more (owner request 1, 2026-12-31); 4.NF.C.7 / 5.NBT.A.3b",
+        "skills": [
+          "placevalue:compare",
+          "placevalue:compare_to_ten_million"
+        ]
+      },
+      {
+        "option": "answerAs",
+        "values": [
+          "unit",
+          "value"
+        ],
+        "d": "offered",
+        "source": "skill-options.js",
+        "why": "already offered on master (value answered as units or as a value)"
       }
     ],
     "roles": [

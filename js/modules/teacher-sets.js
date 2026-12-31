@@ -508,6 +508,13 @@ function openOptions(key, anchor) {
                 ui.result = null;
                 renderSet(); renderSend();
             },
+            onSwap(to) {
+                const U = window.UnifiedSkills;
+                if (!U || !U.swap(U.skills.indexOf(item), to)) return false;
+                ui.result = null;
+                renderSet(); renderSend();
+                return true;
+            },
         });
         return;
     }

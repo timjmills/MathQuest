@@ -191,6 +191,14 @@ registerSkillOptionsHost('tvchip', {
         S.example = 0;
         try { S.ctx.changed && S.ctx.changed(); } catch (e) { /* */ }
     },
+    // (one skill's sheet only: a selection's shared settings never change which skills are in it)
+    swap: (i, to) => {
+        if (!S || S.mode !== 'one' || !S.ctx.swap || !S.ctx.swap(to)) return false;
+        S.pairs = [[to.categoryId, to.skillId]];
+        if (S.ctx.draft) S.ctx.item.opts = { ...to.opts };
+        S.example = 0;
+        return true;
+    },
     rerender: () => render(),
 });
 
@@ -199,6 +207,7 @@ function rowsHTML(defs, cur) {
         set: (optId, expr) => `skoEdit('tvchip',0,'set','${optId}',${expr})`,
         toggle: (optId, i) => `skoEdit('tvchip',0,'toggle','${optId}',${i})`,
         all: (optId, all) => `skoEdit('tvchip',0,'all','${optId}',${all})`,
+        open: S.mode === 'one' && S.ctx.swap ? (c, k) => `skoOpen('tvchip',0,'${c}','${k}')` : null,
     };
     return groupedOptionRowsHTML(defs, cur, (def) => {
         const line = optionHelpLine(def);

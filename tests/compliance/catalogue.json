@@ -953,8 +953,7 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "text": 9,
-    "number": 3
+    "text": 12
    },
    "printFormats": {
     "hundreds-chart-fill": 12
@@ -966,7 +965,7 @@
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 3,
+   "numericAns": 0,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -984,19 +983,19 @@
    "samples": [
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "34, 37",
+     "ans": "24, 27, 37, 45, 48",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "17, 25",
+     "ans": "6, 8, 16, 26, 29",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "26, 38, 47",
+     "ans": "28, 36, 39, 45, 48",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     }
@@ -1929,7 +1928,7 @@
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "75, 83",
+     "ans": "63, 67, 74, 77, 87",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
@@ -2001,19 +2000,19 @@
    "samples": [
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "177, 186, 188",
+     "ans": "177, 187, 197",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
      "text": "What number goes in the empty box?",
-     "ans": "177",
+     "ans": "102",
      "fmt": "hundreds-chart-fill",
      "type": "number"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "112, 125",
+     "ans": "120, 140",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     }
@@ -2123,8 +2122,7 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "text": 9,
-    "number": 3
+    "text": 12
    },
    "printFormats": {
     "hundreds-chart-fill": 12
@@ -2136,7 +2134,7 @@
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 3,
+   "numericAns": 0,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -2154,19 +2152,19 @@
    "samples": [
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "105, 107, 117",
+     "ans": "93, 96, 104, 107, 117",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
-     "text": "What number goes in the empty box?",
-     "ans": "106",
+     "text": "Write the missing numbers in the empty boxes.",
+     "ans": "94, 96, 106, 115, 118",
      "fmt": "hundreds-chart-fill",
-     "type": "number"
+     "type": "text"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "105, 111",
+     "ans": "92, 94, 101, 104, 114",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     }
@@ -11916,7 +11914,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 8,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -11927,19 +11925,19 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "___ rows of ___ make ___ in all.",
+     "text": "___ rows of ___, ___ in all.",
      "ans": "12",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
     },
     {
-     "text": "___ groups of ___ make ___ in all.",
+     "text": "___ groups of ___, ___ in all.",
      "ans": "8",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
     },
     {
-     "text": "___ rows of ___ make ___ in all.",
+     "text": "___ rows of ___, ___ in all.",
      "ans": "20",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
@@ -12050,28 +12048,27 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 10,
-    "text": 2
+    "text": 12
    },
    "printFormats": {
     "mult-properties": 12
    },
    "interactiveTypes": {},
    "visual": 12,
-   "colourVisual": 10,
+   "colourVisual": 0,
    "emoji": 0,
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 10,
-   "abop": 2,
+   "numericAns": 0,
+   "abop": 12,
    "maxDigits": 1,
    "maxOperand": 5,
    "ops": {
-    "×": 2
+    "×": 12
    },
-   "story": 3,
-   "maxWords": 16,
+   "story": 0,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -12080,39 +12077,42 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What is 1 × 4?",
-     "ans": "4",
+     "text": "Look at the array. Write two facts.",
+     "ans": "12, 12",
      "fmt": "mult-properties",
-     "type": "number"
+     "type": "text"
     },
     {
-     "text": "7 × 5 = 1 × 5 + ___ × 5. What is the missing number?",
-     "ans": "6",
+     "text": "Look at the array. Write two facts.",
+     "ans": "12, 12",
      "fmt": "mult-properties",
-     "type": "number"
+     "type": "text"
     },
     {
-     "text": "4 × 6 = 2 × 6 + ___ × 6. What is the missing number?",
-     "ans": "2",
+     "text": "Look at the array. Write two facts.",
+     "ans": "10, 10",
      "fmt": "mult-properties",
-     "type": "number"
+     "type": "text"
     }
    ],
-   "distinct": 11,
+   "distinct": 5,
    "printSize": "medium",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
-    "stretch": "basic",
+    "stretch": "author",
     "word": "wrap",
-    "fact": "n/a"
+    "fact": "basic"
    },
    "pages": {
     "host": "visual-grid",
-    "special": [],
+    "special": [
+     "fact-layouts",
+     "flashcards"
+    ],
     "reviewed": true,
     "verdict": "split",
     "mergeInto": ""
@@ -14438,67 +14438,70 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 12
+    "text": 12
    },
    "printFormats": {
     "mult-properties": 12
    },
    "interactiveTypes": {},
    "visual": 12,
-   "colourVisual": 12,
+   "colourVisual": 0,
    "emoji": 0,
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 12,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 12,
-   "maxWords": 16,
+   "numericAns": 0,
+   "abop": 12,
+   "maxDigits": 1,
+   "maxOperand": 6,
+   "ops": {
+    "×": 12
+   },
+   "story": 0,
+   "maxWords": 4,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
-   "solStepsMax": 3,
+   "solStepsMax": 4,
    "payloadKeys": {},
    "stateLeak": false,
    "samples": [
     {
-     "text": "4 × 2 = 1 × 2 + ___ × 2. What is the missing number?",
-     "ans": "3",
+     "text": "Write the missing numbers.",
+     "ans": "4, 4, 8",
      "fmt": "mult-properties",
-     "type": "number"
+     "type": "text"
     },
     {
-     "text": "6 × 7 = 5 × 7 + ___ × 7. What is the missing number?",
-     "ans": "1",
+     "text": "Write the missing numbers.",
+     "ans": "10, 20, 30",
      "fmt": "mult-properties",
-     "type": "number"
+     "type": "text"
     },
     {
-     "text": "5 × 4 = 2 × 4 + ___ × 4. What is the missing number?",
-     "ans": "3",
+     "text": "Write the missing numbers.",
+     "ans": "8, 4, 12",
      "fmt": "mult-properties",
-     "type": "number"
+     "type": "text"
     }
    ],
-   "distinct": 12,
+   "distinct": 10,
    "printSize": "medium",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
-    "stretch": "basic",
-    "word": "basic",
-    "fact": "n/a"
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "basic"
    },
    "pages": {
-    "host": "word-problems",
+    "host": "visual-grid",
     "special": [
-     "schema-story"
+     "fact-layouts",
+     "flashcards"
     ],
     "reviewed": false,
     "verdict": "",
@@ -14687,7 +14690,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 8,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -14698,19 +14701,19 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "___ rows of ___ make ___ in all.",
+     "text": "___ rows of ___, ___ in all.",
      "ans": "6",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
     },
     {
-     "text": "___ rows of ___ make ___ in all.",
+     "text": "___ rows of ___, ___ in all.",
      "ans": "4",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
     },
     {
-     "text": "___ rows of ___ make ___ in all.",
+     "text": "___ rows of ___, ___ in all.",
      "ans": "8",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
@@ -14764,7 +14767,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 8,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -14775,19 +14778,19 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "___ groups of ___ make ___ in all.",
+     "text": "___ groups of ___, ___ in all.",
      "ans": "15",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
     },
     {
-     "text": "___ groups of ___ make ___ in all.",
+     "text": "___ groups of ___, ___ in all.",
      "ans": "20",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
     },
     {
-     "text": "___ groups of ___ make ___ in all.",
+     "text": "___ groups of ___, ___ in all.",
      "ans": "10",
      "fmt": "arrays-groups",
      "type": "inline-blanks"
@@ -18512,7 +18515,7 @@
    "worked": 12,
    "workedMax": 5,
    "solSteps": 12,
-   "solStepsMax": 7,
+   "solStepsMax": 6,
    "payloadKeys": {
     "integerData": 12
    },
@@ -19152,7 +19155,7 @@
    "worked": 12,
    "workedMax": 5,
    "solSteps": 12,
-   "solStepsMax": 7,
+   "solStepsMax": 6,
    "payloadKeys": {
     "integerData": 12
    },
@@ -20763,7 +20766,7 @@
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
-   "solStepsMax": 12,
+   "solStepsMax": 8,
    "payloadKeys": {
     "fractionData": 4
    },
@@ -22439,7 +22442,7 @@
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
-   "solStepsMax": 12,
+   "solStepsMax": 8,
    "payloadKeys": {
     "fractionData": 12
    },
@@ -26085,7 +26088,7 @@
    "worked": 12,
    "workedMax": 5,
    "solSteps": 12,
-   "solStepsMax": 8,
+   "solStepsMax": 6,
    "payloadKeys": {
     "decimalData": 12
    },
@@ -26742,7 +26745,7 @@
    "worked": 12,
    "workedMax": 6,
    "solSteps": 12,
-   "solStepsMax": 8,
+   "solStepsMax": 6,
    "payloadKeys": {
     "decimalData": 3,
     "nlData": 1
@@ -28748,7 +28751,7 @@
    "worked": 12,
    "workedMax": 6,
    "solSteps": 12,
-   "solStepsMax": 8,
+   "solStepsMax": 6,
    "payloadKeys": {
     "decimalData": 7,
     "nlData": 1
@@ -42041,7 +42044,7 @@
    "worked": 12,
    "workedMax": 3,
    "solSteps": 12,
-   "solStepsMax": 5,
+   "solStepsMax": 4,
    "payloadKeys": {
     "patternData": 10
    },
@@ -43196,7 +43199,7 @@
     "text": 12
    },
    "printFormats": {
-    "notice-pattern": 12
+    "notice-pattern-feature": 12
    },
    "interactiveTypes": {},
    "visual": 12,
@@ -43222,19 +43225,19 @@
     {
      "text": "Read the pattern. Which sentence is true?",
      "ans": "The ones digits go 0, 4, 8, 2, 6, then start again.",
-     "fmt": "notice-pattern",
+     "fmt": "notice-pattern-feature",
      "type": "text"
     },
     {
      "text": "Read the pattern. Which sentence is true?",
      "ans": "Every number ends in 7.",
-     "fmt": "notice-pattern",
+     "fmt": "notice-pattern-feature",
      "type": "text"
     },
     {
      "text": "Read the pattern. Which sentence is true?",
      "ans": "The numbers go even, odd, even, odd.",
-     "fmt": "notice-pattern",
+     "fmt": "notice-pattern-feature",
      "type": "text"
     }
    ],
@@ -49368,6 +49371,83 @@
    }
   },
   {
+   "categoryId": "placevalue",
+   "skillId": "compare_to_ten_million",
+   "label": "Compare Numbers to 10,000,000",
+   "retired": false,
+   "grade": "5",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "symbol": 12
+   },
+   "printFormats": {
+    "pv-cell": 12
+   },
+   "interactiveTypes": {},
+   "visual": 12,
+   "colourVisual": 0,
+   "emoji": 0,
+   "options": 12,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 0,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 0,
+   "maxWords": 4,
+   "worked": 12,
+   "workedMax": 2,
+   "solSteps": 12,
+   "solStepsMax": 3,
+   "payloadKeys": {},
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Compare: 8,535,327 ___ 6,334,867",
+     "ans": ">",
+     "fmt": "pv-cell",
+     "type": "symbol"
+    },
+    {
+     "text": "Compare: 4,337,613 ___ 2,996,662",
+     "ans": ">",
+     "fmt": "pv-cell",
+     "type": "symbol"
+    },
+    {
+     "text": "Compare: 7,560,898 ___ 7,560,898",
+     "ans": "=",
+     "fmt": "pv-cell",
+     "type": "symbol"
+    }
+   ],
+   "distinct": 12,
+   "printSize": "compact",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "basic",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "visual-grid",
+    "special": [
+     "todays-number"
+    ],
+    "reviewed": false,
+    "verdict": "",
+    "mergeInto": ""
+   }
+  },
+  {
    "categoryId": "number_sense",
    "skillId": "rounding_visual",
    "label": "Round on a Number Line",
@@ -49404,25 +49484,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 74 to the nearest 10.",
-     "ans": "70",
-     "fmt": "pv-cell",
-     "type": "number"
-    },
-    {
      "text": "Round 57 to the nearest 10.",
      "ans": "60",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 35 to the nearest 10.",
-     "ans": "40",
+     "text": "Round 34 to the nearest 10.",
+     "ans": "30",
+     "fmt": "pv-cell",
+     "type": "number"
+    },
+    {
+     "text": "Round 15 to the nearest 10.",
+     "ans": "20",
      "fmt": "pv-cell",
      "type": "number"
     }
    ],
-   "distinct": 11,
+   "distinct": 12,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -49482,25 +49562,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 57 to the nearest 10.",
-     "ans": "60",
-     "fmt": "pv-cell",
-     "type": "number"
-    },
-    {
-     "text": "Round 34 to the nearest 10.",
-     "ans": "30",
-     "fmt": "pv-cell",
-     "type": "number"
-    },
-    {
-     "text": "Round 15 to the nearest 10.",
+     "text": "Round 17 to the nearest 10.",
      "ans": "20",
+     "fmt": "pv-cell",
+     "type": "number"
+    },
+    {
+     "text": "Round 78 to the nearest 10.",
+     "ans": "80",
+     "fmt": "pv-cell",
+     "type": "number"
+    },
+    {
+     "text": "Round 45 to the nearest 10.",
+     "ans": "50",
      "fmt": "pv-cell",
      "type": "number"
     }
    ],
-   "distinct": 12,
+   "distinct": 10,
    "printSize": "medium",
    "roles": {
     "key": "ready",
@@ -49560,20 +49640,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 108 to the nearest 100.",
-     "ans": "100",
+     "text": "Round 901 to the nearest 100.",
+     "ans": "900",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 429 to the nearest 100.",
+     "text": "Round 894 to the nearest 100.",
+     "ans": "900",
+     "fmt": "pv-cell",
+     "type": "number"
+    },
+    {
+     "text": "Round 350 to the nearest 100.",
      "ans": "400",
-     "fmt": "pv-cell",
-     "type": "number"
-    },
-    {
-     "text": "Round 250 to the nearest 100.",
-     "ans": "300",
      "fmt": "pv-cell",
      "type": "number"
     }
@@ -49638,20 +49718,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 9,007 to the nearest 1,000.",
-     "ans": "9000",
+     "text": "Round 8,027 to the nearest 1,000.",
+     "ans": "8000",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 8,939 to the nearest 1,000.",
-     "ans": "9000",
+     "text": "Round 5,582 to the nearest 1,000.",
+     "ans": "6000",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 3,500 to the nearest 1,000.",
-     "ans": "4000",
+     "text": "Round 6,500 to the nearest 1,000.",
+     "ans": "7000",
      "fmt": "pv-cell",
      "type": "number"
     }
@@ -49716,20 +49796,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 80,271 to the nearest 10,000.",
+     "text": "Round 90,186 to the nearest 10,000.",
+     "ans": "90000",
+     "fmt": "pv-cell",
+     "type": "number"
+    },
+    {
+     "text": "Round 45,303 to the nearest 10,000.",
+     "ans": "50000",
+     "fmt": "pv-cell",
+     "type": "number"
+    },
+    {
+     "text": "Round 75,000 to the nearest 10,000.",
      "ans": "80000",
-     "fmt": "pv-cell",
-     "type": "number"
-    },
-    {
-     "text": "Round 55,817 to the nearest 10,000.",
-     "ans": "60000",
-     "fmt": "pv-cell",
-     "type": "number"
-    },
-    {
-     "text": "Round 65,000 to the nearest 10,000.",
-     "ans": "70000",
      "fmt": "pv-cell",
      "type": "number"
     }
@@ -49794,20 +49874,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 901,861 to the nearest 100,000.",
+     "text": "Round 901,848 to the nearest 100,000.",
      "ans": "900000",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 453,030 to the nearest 100,000.",
+     "text": "Round 531,073 to the nearest 100,000.",
      "ans": "500000",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 750,000 to the nearest 100,000.",
-     "ans": "800000",
+     "text": "Round 950,000 to the nearest 100,000.",
+     "ans": "1000000",
      "fmt": "pv-cell",
      "type": "number"
     }
@@ -49872,20 +49952,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round 9,018,474 to the nearest 1,000,000.",
-     "ans": "9000000",
+     "text": "Round 6,096,301 to the nearest 1,000,000.",
+     "ans": "6000000",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 5,310,726 to the nearest 1,000,000.",
-     "ans": "5000000",
+     "text": "Round 2,885,103 to the nearest 1,000,000.",
+     "ans": "3000000",
      "fmt": "pv-cell",
      "type": "number"
     },
     {
-     "text": "Round 9,500,000 to the nearest 1,000,000.",
-     "ans": "10000000",
+     "text": "Round 6,500,000 to the nearest 1,000,000.",
+     "ans": "7000000",
      "fmt": "pv-cell",
      "type": "number"
     }
@@ -50568,20 +50648,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round each number to the nearest 10. 66 + 29 ≈ ___ + ___ = ___",
-     "ans": "100",
+     "text": "Round each number to the nearest 10. 28 + 94 ≈ ___ + ___ = ___",
+     "ans": "120",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 10. 72 + 62 ≈ ___ + ___ = ___",
+     "text": "Round each number to the nearest 10. 69 + 63 ≈ ___ + ___ = ___",
      "ans": "130",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 10. 35 + 61 ≈ ___ + ___ = ___",
-     "ans": "100",
+     "text": "Round each number to the nearest 10. 15 + 42 ≈ ___ + ___ = ___",
+     "ans": "60",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -50647,8 +50727,8 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round each number to the nearest 10. 94 − 28 ≈ ___ − ___ = ___",
-     "ans": "60",
+     "text": "Round each number to the nearest 10. 98 − 67 ≈ ___ − ___ = ___",
+     "ans": "30",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
@@ -50659,7 +50739,7 @@
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 10. 42 − 15 ≈ ___ − ___ = ___",
+     "text": "Round each number to the nearest 10. 65 − 47 ≈ ___ − ___ = ___",
      "ans": "20",
      "fmt": "pv-cell",
      "type": "inline-blanks"
@@ -50726,20 +50806,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round each number to the nearest 10. 98 − 67 ≈ ___ − ___ = ___",
-     "ans": "30",
+     "text": "Round each number to the nearest 10. 92 − 81 ≈ ___ − ___ = ___",
+     "ans": "10",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 10. 63 + 69 ≈ ___ + ___ = ___",
-     "ans": "130",
+     "text": "Round each number to the nearest 10. 12 + 94 ≈ ___ + ___ = ___",
+     "ans": "100",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 10. 65 − 47 ≈ ___ − ___ = ___",
-     "ans": "20",
+     "text": "Round each number to the nearest 10. 88 − 35 ≈ ___ − ___ = ___",
+     "ans": "50",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -50806,25 +50886,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round the bigger number to the nearest 10. 81 × 9 ≈ ___ × ___ = ___",
-     "ans": "720",
+     "text": "Round the bigger number to the nearest 10. 73 × 5 ≈ ___ × ___ = ___",
+     "ans": "350",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round the bigger number to the nearest 10. 12 × 9 ≈ ___ × ___ = ___",
-     "ans": "90",
+     "text": "Round the bigger number to the nearest 10. 73 × 4 ≈ ___ × ___ = ___",
+     "ans": "280",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round the bigger number to the nearest 10. 34 × 8 ≈ ___ × ___ = ___",
-     "ans": "240",
+     "text": "Round the bigger number to the nearest 10. 96 × 8 ≈ ___ × ___ = ___",
+     "ans": "800",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
    ],
-   "distinct": 12,
+   "distinct": 11,
    "printSize": "standard",
    "roles": {
     "key": "ready",
@@ -50886,20 +50966,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Find a near number that divides easily. 37 ÷ 7 ≈ ___ ÷ ___ = ___",
+     "text": "Find a near number that divides easily. 33 ÷ 8 ≈ ___ ÷ ___ = ___",
+     "ans": "4",
+     "fmt": "pv-cell",
+     "type": "inline-blanks"
+    },
+    {
+     "text": "Find a near number that divides easily. 13 ÷ 7 ≈ ___ ÷ ___ = ___",
+     "ans": "2",
+     "fmt": "pv-cell",
+     "type": "inline-blanks"
+    },
+    {
+     "text": "Find a near number that divides easily. 41 ÷ 8 ≈ ___ ÷ ___ = ___",
      "ans": "5",
-     "fmt": "pv-cell",
-     "type": "inline-blanks"
-    },
-    {
-     "text": "Find a near number that divides easily. 29 ÷ 5 ≈ ___ ÷ ___ = ___",
-     "ans": "6",
-     "fmt": "pv-cell",
-     "type": "inline-blanks"
-    },
-    {
-     "text": "Find a near number that divides easily. 58 ÷ 8 ≈ ___ ÷ ___ = ___",
-     "ans": "7",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -50966,20 +51046,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Round each number to the nearest 100. 209: ___ 815: ___ 638: ___ 345: ___",
-     "ans": "200; 800; 600; 300",
+     "text": "Round each number to the nearest 100. 945: ___ 345: ___ 946: ___ 398: ___",
+     "ans": "900; 300; 900; 400",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 10. 982: ___ 455: ___ 525: ___ 345: ___",
-     "ans": "980; 460; 530; 350",
+     "text": "Round each number to the nearest 10. 255: ___ 358: ___ 645: ___ 817: ___",
+     "ans": "260; 360; 650; 820",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Round each number to the nearest 100. 646: ___ 715: ___ 545: ___ 995: ___",
-     "ans": "600; 700; 500; 1,000",
+     "text": "Round each number to the nearest 100. 585: ___ 866: ___ 445: ___ 857: ___",
+     "ans": "600; 900; 400; 900",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -51044,14 +51124,14 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Use Make a Ten: 9 + 3 = ?",
-     "ans": "12",
+     "text": "Use Make a Ten: 7 + 8 = ?",
+     "ans": "15",
      "fmt": "make-a-ten",
      "type": "number"
     },
     {
-     "text": "Which shows the Make a Ten way to add 9 + 4?",
-     "ans": "9 + 1 + 3",
+     "text": "Which shows the Make a Ten way to add 9 + 5?",
+     "ans": "9 + 1 + 4",
      "fmt": "make-a-ten",
      "type": "multiple-choice"
     },
@@ -51062,7 +51142,7 @@
      "type": "number"
     }
    ],
-   "distinct": 12,
+   "distinct": 11,
    "printSize": "medium",
    "roles": {
     "key": "ready",
@@ -51123,20 +51203,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Double it! 3 + 3 = ?",
-     "ans": "6",
+     "text": "Double it! 1 + 1 = ?",
+     "ans": "2",
      "fmt": "doubles",
      "type": "number"
     },
     {
-     "text": "Use doubles: 7 + 8 = ?",
-     "ans": "15",
+     "text": "Use doubles: 5 + 6 = ?",
+     "ans": "11",
      "fmt": "doubles",
      "type": "number"
     },
     {
-     "text": "Use doubles: 8 + 7 = ?",
-     "ans": "15",
+     "text": "Use doubles: 6 + 5 = ?",
+     "ans": "11",
      "fmt": "doubles",
      "type": "number"
     }
@@ -51202,20 +51282,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Use compensation: 9 + 8 = ?",
-     "ans": "17",
+     "text": "Use compensation: 98 + 3 = ?",
+     "ans": "101",
      "fmt": "compensation",
      "type": "number"
     },
     {
-     "text": "Use compensation: 73 - 48 = ?",
-     "ans": "25",
+     "text": "Use compensation: 76 - 18 = ?",
+     "ans": "58",
      "fmt": "compensation",
      "type": "number"
     },
     {
-     "text": "Use compensation: 29 + 31 = ?",
-     "ans": "60",
+     "text": "Use compensation: 9 + 13 = ?",
+     "ans": "22",
      "fmt": "compensation",
      "type": "number"
     }
@@ -51250,55 +51330,57 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "inline-blanks": 7,
-    "dnd-generic": 5
+    "inline-blanks": 5,
+    "number-line-extended": 2,
+    "number": 3,
+    "dnd-generic": 2
    },
    "printFormats": {
     "pv-cell": 12
    },
    "interactiveTypes": {},
-   "visual": 0,
+   "visual": 3,
    "colourVisual": 0,
    "emoji": 0,
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 3,
+   "numericAns": 9,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 3,
-   "maxWords": 16,
+   "story": 4,
+   "maxWords": 17,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
    "solStepsMax": 3,
    "payloadKeys": {
-    "inlineBlanksData": 7
+    "inlineBlanksData": 5
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "64 is between ___ and ___.",
-     "ans": "60 and 70",
+     "text": "Round the bigger number to the nearest 10. 78 × 4 ≈ ___ × ___ = ___",
+     "ans": "320",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Sort the numbers by what they round to (nearest tenth).",
-     "ans": "[object Object]",
+     "text": "Tap 88 on the number line.",
+     "ans": "88",
      "fmt": "pv-cell",
-     "type": "dnd-generic"
+     "type": "number-line-extended"
     },
     {
-     "text": "51 is between ___ and ___.",
-     "ans": "50 and 60",
+     "text": "61 is between ___ and ___.",
+     "ans": "60 and 70",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
    ],
-   "distinct": 10,
+   "distinct": 11,
    "printSize": "standard",
    "roles": {
     "key": "ready",
@@ -51357,25 +51439,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "72 is between ___ and ___.",
-     "ans": "70 and 80",
-     "fmt": "pv-cell",
-     "type": "inline-blanks"
-    },
-    {
      "text": "78 is between ___ and ___.",
      "ans": "70 and 80",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "39 is between ___ and ___.",
+     "text": "89 is between ___ and ___.",
+     "ans": "80 and 90",
+     "fmt": "pv-cell",
+     "type": "inline-blanks"
+    },
+    {
+     "text": "36 is between ___ and ___.",
      "ans": "30 and 40",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
    ],
-   "distinct": 12,
+   "distinct": 11,
    "printSize": "compact",
    "roles": {
     "key": "ready",
@@ -51434,20 +51516,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Tap 78 on the number line.",
-     "ans": "78",
+     "text": "Tap 69 on the number line.",
+     "ans": "69",
      "fmt": "pv-cell",
      "type": "number-line-extended"
     },
     {
-     "text": "Tap 35 on the number line.",
-     "ans": "35",
+     "text": "Tap 48 on the number line.",
+     "ans": "48",
      "fmt": "pv-cell",
      "type": "number-line-extended"
     },
     {
-     "text": "Tap 15 on the number line.",
-     "ans": "15",
+     "text": "Tap 55 on the number line.",
+     "ans": "55",
      "fmt": "pv-cell",
      "type": "number-line-extended"
     }
@@ -51513,20 +51595,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Tap the line to mark 6,567: ___ Round it to the nearest 1,000: ___",
-     "ans": "7000",
+     "text": "Tap the line to mark 2,004: ___ Round it to the nearest 1,000: ___",
+     "ans": "2000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Tap the line to mark 9,568: ___ Round it to the nearest 1,000: ___",
-     "ans": "10000",
+     "text": "Tap the line to mark 4,272: ___ Round it to the nearest 1,000: ___",
+     "ans": "4000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Tap the line to mark 4,500: ___ Round it to the nearest 1,000: ___",
-     "ans": "5000",
+     "text": "Tap the line to mark 7,500: ___ Round it to the nearest 1,000: ___",
+     "ans": "8000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -51592,20 +51674,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Tap the line to mark 20,043: ___ Round it to the nearest 10,000: ___",
+     "text": "Tap the line to mark 15,550: ___ Round it to the nearest 10,000: ___",
      "ans": "20000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Tap the line to mark 42,728: ___ Round it to the nearest 10,000: ___",
-     "ans": "40000",
+     "text": "Tap the line to mark 93,656: ___ Round it to the nearest 10,000: ___",
+     "ans": "90000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Tap the line to mark 75,000: ___ Round it to the nearest 10,000: ___",
-     "ans": "80000",
+     "text": "Tap the line to mark 85,000: ___ Round it to the nearest 10,000: ___",
+     "ans": "90000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -51671,20 +51753,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Tap the line to mark 155,500: ___ Round it to the nearest 100,000: ___",
+     "text": "Tap the line to mark 189,727: ___ Round it to the nearest 100,000: ___",
      "ans": "200000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Tap the line to mark 936,560: ___ Round it to the nearest 100,000: ___",
-     "ans": "900000",
+     "text": "Tap the line to mark 242,246: ___ Round it to the nearest 100,000: ___",
+     "ans": "200000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     },
     {
-     "text": "Tap the line to mark 850,000: ___ Round it to the nearest 100,000: ___",
-     "ans": "900000",
+     "text": "Tap the line to mark 750,000: ___ Round it to the nearest 100,000: ___",
+     "ans": "800000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
     }
@@ -51748,25 +51830,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Use doubles: 2 + 3 = ?",
-     "ans": "5",
+     "text": "Use doubles: 7 + 8 = ?",
+     "ans": "15",
      "fmt": "doubles",
      "type": "number"
     },
     {
-     "text": "Use doubles: 6 + 5 = ?",
-     "ans": "11",
+     "text": "Use doubles: 10 + 9 = ?",
+     "ans": "19",
      "fmt": "doubles",
      "type": "number"
     },
     {
-     "text": "Use doubles: 3 + 4 = ?",
-     "ans": "7",
+     "text": "Use doubles: 4 + 5 = ?",
+     "ans": "9",
      "fmt": "doubles",
      "type": "number"
     }
    ],
-   "distinct": 9,
+   "distinct": 10,
    "printSize": "medium",
    "roles": {
     "key": "ready",
@@ -51826,19 +51908,19 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Is this answer reasonable? 37 ÷ 7 ≈ 10",
+     "text": "Is this answer reasonable? 13 ÷ 3 ≈ 9",
      "ans": "Not reasonable",
      "fmt": "pv-cell",
      "type": "multiple-choice"
     },
     {
-     "text": "Is this answer reasonable? 47 ÷ 6 ≈ 8",
+     "text": "Is this answer reasonable? 41 ÷ 7 ≈ 6",
      "ans": "Reasonable",
      "fmt": "pv-cell",
      "type": "multiple-choice"
     },
     {
-     "text": "Is this answer reasonable? 17 ÷ 4 ≈ 4",
+     "text": "Is this answer reasonable? 83 ÷ 9 ≈ 9",
      "ans": "Reasonable",
      "fmt": "pv-cell",
      "type": "multiple-choice"
@@ -51876,25 +51958,25 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "dnd-generic": 5,
+    "number": 3,
+    "choice": 4,
     "multi-select-check": 2,
-    "number": 2,
-    "choice": 3
+    "dnd-generic": 3
    },
    "printFormats": {
-    "dnd-generic": 5,
+    "nt-prime-compare": 3,
+    "nt-prime": 4,
     "multi-select": 2,
-    "nt-prime-compare": 2,
-    "nt-prime": 3
+    "dnd-generic": 3
    },
    "interactiveTypes": {},
    "visual": 12,
-   "colourVisual": 5,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 5,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 2,
+   "numericAns": 3,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -51902,34 +51984,34 @@
    "story": 0,
    "maxWords": 9,
    "worked": 12,
-   "workedMax": 12,
+   "workedMax": 11,
    "solSteps": 12,
-   "solStepsMax": 15,
+   "solStepsMax": 12,
    "payloadKeys": {
     "numberTheoryData": 7
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Sort each number into Prime or Composite.",
-     "ans": "[object Object]",
-     "fmt": "dnd-generic",
-     "type": "dnd-generic"
+     "text": "Which number is composite? 60 or 19. Explain why.",
+     "ans": "60",
+     "fmt": "nt-prime-compare",
+     "type": "number"
+    },
+    {
+     "text": "Is 5 prime or composite?",
+     "ans": "Prime",
+     "fmt": "nt-prime",
+     "type": "choice"
     },
     {
      "text": "Click ALL the prime numbers.",
-     "ans": "opt2,opt4,opt5",
+     "ans": "opt2,opt3,opt4",
      "fmt": "multi-select",
      "type": "multi-select-check"
-    },
-    {
-     "text": "Sort these numbers into prime or composite:",
-     "ans": "[object Object]",
-     "fmt": "dnd-generic",
-     "type": "dnd-generic"
     }
    ],
-   "distinct": 9,
+   "distinct": 10,
    "printSize": "compact",
    "roles": {
     "key": "ready",
@@ -51984,8 +52066,8 @@
    "maxWords": 7,
    "worked": 12,
    "workedMax": 8,
-   "solSteps": 0,
-   "solStepsMax": 0,
+   "solSteps": 12,
+   "solStepsMax": 9,
    "payloadKeys": {
     "factorPairData": 12,
     "numberTheoryData": 12
@@ -51993,25 +52075,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Fill in the missing factors of 90:",
-     "ans": "1, 45, 30, 9",
+     "text": "Fill in the missing factors of 18:",
+     "ans": "18, 9, 6",
      "fmt": "factor-pairs",
      "type": "factor-pairs"
     },
     {
-     "text": "Fill in the missing factors of 16:",
-     "ans": "1, 2, 4",
+     "text": "Fill in the missing factors of 80:",
+     "ans": "1, 2, 4, 16",
      "fmt": "factor-pairs",
      "type": "factor-pairs"
     },
     {
-     "text": "Fill in the missing factors of 24:",
-     "ans": "24, 2, 3, 6",
+     "text": "Fill in the missing factors of 12:",
+     "ans": "1, 6, 4",
      "fmt": "factor-pairs",
      "type": "factor-pairs"
     }
    ],
-   "distinct": 11,
+   "distinct": 12,
    "printSize": "medium",
    "roles": {
     "key": "ready",
@@ -52038,83 +52120,6 @@
    "categoryId": "number_theory",
    "skillId": "factor_tchart_easy",
    "label": "Factor T-Chart - Easy (Visual)",
-   "retired": false,
-   "grade": "4",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "tchart-cells": 12
-   },
-   "printFormats": {
-    "nt-factor-tchart-medium": 12
-   },
-   "interactiveTypes": {},
-   "visual": 12,
-   "colourVisual": 12,
-   "emoji": 0,
-   "options": 0,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 0,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 12,
-   "maxWords": 24,
-   "worked": 0,
-   "workedMax": 1,
-   "solSteps": 0,
-   "solStepsMax": 1,
-   "payloadKeys": {
-    "numberTheoryData": 12
-   },
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "Build a Factor T-Chart for 20. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
-     "ans": "1 × 20, 2 × 10, 4 × 5",
-     "fmt": "nt-factor-tchart-medium",
-     "type": "tchart-cells"
-    },
-    {
-     "text": "Build a Factor T-Chart for 18. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
-     "ans": "1 × 18, 2 × 9, 3 × 6",
-     "fmt": "nt-factor-tchart-medium",
-     "type": "tchart-cells"
-    },
-    {
-     "text": "Build a Factor T-Chart for 18. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
-     "ans": "1 × 18, 2 × 9, 3 × 6",
-     "fmt": "nt-factor-tchart-medium",
-     "type": "tchart-cells"
-    }
-   ],
-   "distinct": 5,
-   "printSize": "medium",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "author",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "basic",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "chart-table",
-    "special": [],
-    "reviewed": true,
-    "verdict": "fix",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "number_theory",
-   "skillId": "factor_tchart_medium",
-   "label": "Factor T-Chart - Medium (Visual)",
    "retired": false,
    "grade": "4",
    "n": 12,
@@ -52190,8 +52195,8 @@
   },
   {
    "categoryId": "number_theory",
-   "skillId": "factor_tchart_hard",
-   "label": "Factor T-Chart - Hard (Visual)",
+   "skillId": "factor_tchart_medium",
+   "label": "Factor T-Chart - Medium (Visual)",
    "retired": false,
    "grade": "4",
    "n": 12,
@@ -52267,18 +52272,18 @@
   },
   {
    "categoryId": "number_theory",
-   "skillId": "factor_links_easy",
-   "label": "Factor Links - Easy (Visual)",
+   "skillId": "factor_tchart_hard",
+   "label": "Factor T-Chart - Hard (Visual)",
    "retired": false,
    "grade": "4",
    "n": 12,
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "factor-links": 12
+    "tchart-cells": 12
    },
    "printFormats": {
-    "factor-links-medium": 12
+    "nt-factor-tchart-medium": 12
    },
    "interactiveTypes": {},
    "visual": 12,
@@ -52292,8 +52297,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 10,
+   "story": 12,
+   "maxWords": 24,
    "worked": 0,
    "workedMax": 1,
    "solSteps": 0,
@@ -52304,22 +52309,22 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Complete the factor links for 56. Watch out for non-factors!",
-     "ans": "1×56, 2×28, 4×14, 7×8",
-     "fmt": "factor-links-medium",
-     "type": "factor-links"
+     "text": "Build a Factor T-Chart for 56. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
+     "ans": "1 × 56, 2 × 28, 4 × 14, 7 × 8",
+     "fmt": "nt-factor-tchart-medium",
+     "type": "tchart-cells"
     },
     {
-     "text": "Complete the factor links for 40. Watch out for non-factors!",
-     "ans": "1×40, 2×20, 4×10, 5×8",
-     "fmt": "factor-links-medium",
-     "type": "factor-links"
+     "text": "Build a Factor T-Chart for 40. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
+     "ans": "1 × 40, 2 × 20, 4 × 10, 5 × 8",
+     "fmt": "nt-factor-tchart-medium",
+     "type": "tchart-cells"
     },
     {
-     "text": "Complete the factor links for 36. Watch out for non-factors!",
-     "ans": "1×36, 2×18, 3×12, 4×9, 6×6",
-     "fmt": "factor-links-medium",
-     "type": "factor-links"
+     "text": "Build a Factor T-Chart for 36. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
+     "ans": "1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6",
+     "fmt": "nt-factor-tchart-medium",
+     "type": "tchart-cells"
     }
    ],
    "distinct": 6,
@@ -52331,11 +52336,11 @@
     "error": "author",
     "subskill": "author",
     "stretch": "author",
-    "word": "wrap",
+    "word": "basic",
     "fact": "n/a"
    },
    "pages": {
-    "host": "visual-grid",
+    "host": "chart-table",
     "special": [],
     "reviewed": true,
     "verdict": "fix",
@@ -52344,8 +52349,8 @@
   },
   {
    "categoryId": "number_theory",
-   "skillId": "factor_links_medium",
-   "label": "Factor Links - Medium (Visual)",
+   "skillId": "factor_links_easy",
+   "label": "Factor Links - Easy (Visual)",
    "retired": false,
    "grade": "4",
    "n": 12,
@@ -52421,8 +52426,8 @@
   },
   {
    "categoryId": "number_theory",
-   "skillId": "factor_links_hard",
-   "label": "Factor Links - Hard (Visual)",
+   "skillId": "factor_links_medium",
+   "label": "Factor Links - Medium (Visual)",
    "retired": false,
    "grade": "4",
    "n": 12,
@@ -52498,6 +52503,83 @@
   },
   {
    "categoryId": "number_theory",
+   "skillId": "factor_links_hard",
+   "label": "Factor Links - Hard (Visual)",
+   "retired": false,
+   "grade": "4",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "factor-links": 12
+   },
+   "printFormats": {
+    "factor-links-medium": 12
+   },
+   "interactiveTypes": {},
+   "visual": 12,
+   "colourVisual": 12,
+   "emoji": 0,
+   "options": 0,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 0,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 0,
+   "maxWords": 10,
+   "worked": 0,
+   "workedMax": 1,
+   "solSteps": 0,
+   "solStepsMax": 1,
+   "payloadKeys": {
+    "numberTheoryData": 12
+   },
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Complete the factor links for 18. Watch out for non-factors!",
+     "ans": "1×18, 2×9, 3×6",
+     "fmt": "factor-links-medium",
+     "type": "factor-links"
+    },
+    {
+     "text": "Complete the factor links for 36. Watch out for non-factors!",
+     "ans": "1×36, 2×18, 3×12, 4×9, 6×6",
+     "fmt": "factor-links-medium",
+     "type": "factor-links"
+    },
+    {
+     "text": "Complete the factor links for 36. Watch out for non-factors!",
+     "ans": "1×36, 2×18, 3×12, 4×9, 6×6",
+     "fmt": "factor-links-medium",
+     "type": "factor-links"
+    }
+   ],
+   "distinct": 6,
+   "printSize": "medium",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "author",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "visual-grid",
+    "special": [],
+    "reviewed": true,
+    "verdict": "fix",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "number_theory",
    "skillId": "multiples",
    "label": "Multiples of a Number",
    "retired": false,
@@ -52506,21 +52588,21 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multi-select-check": 6,
-    "text": 4,
-    "multi-select": 2
+    "multi-select": 4,
+    "multi-select-check": 2,
+    "text": 6
    },
    "printFormats": {
-    "multi-select": 6,
-    "nt-multiples-fill": 2,
-    "nt-multiples-identify": 2,
+    "nt-multiples-identify": 4,
+    "multi-select": 2,
+    "nt-multiples-fill": 4,
     "nt-multiples": 2
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 10,
+   "colourVisual": 10,
    "emoji": 0,
-   "options": 6,
+   "options": 2,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -52530,35 +52612,35 @@
    "ops": {},
    "story": 0,
    "maxWords": 7,
-   "worked": 8,
+   "worked": 6,
    "workedMax": 11,
-   "solSteps": 8,
+   "solSteps": 6,
    "solStepsMax": 12,
    "payloadKeys": {
-    "numberTheoryData": 6
+    "numberTheoryData": 10
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Click ALL the multiples of 8.",
-     "ans": "opt0,opt2,opt6,opt7",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
-    },
-    {
-     "text": "Click ALL the multiples of 4.",
-     "ans": "opt0,opt2,opt6",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
+     "text": "Circle all the multiples of 5:",
+     "ans": "5, 10, 15, 20, 25",
+     "fmt": "nt-multiples-identify",
+     "type": "multi-select"
     },
     {
      "text": "Click ALL the multiples of 6.",
-     "ans": "opt3,opt5,opt6,opt8",
+     "ans": "opt0,opt1,opt3",
      "fmt": "multi-select",
      "type": "multi-select-check"
+    },
+    {
+     "text": "Fill in the missing multiples of 4",
+     "ans": "8, 20, 24, 32, 36, 40, 44, 48",
+     "fmt": "nt-multiples-fill",
+     "type": "text"
     }
    ],
-   "distinct": 11,
+   "distinct": 12,
    "printSize": "standard",
    "roles": {
     "key": "ready",
@@ -52586,85 +52668,6 @@
    "categoryId": "number_theory",
    "skillId": "gcf_easy",
    "label": "Greatest Common Factor (Easy)",
-   "retired": false,
-   "grade": "6",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "number": 9,
-    "multi-select-check": 3
-   },
-   "printFormats": {
-    "nt-gcf-easy": 9,
-    "multi-select": 3
-   },
-   "interactiveTypes": {},
-   "visual": 9,
-   "colourVisual": 9,
-   "emoji": 0,
-   "options": 3,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 9,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 0,
-   "maxWords": 9,
-   "worked": 3,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 5,
-   "payloadKeys": {
-    "numberTheoryData": 9
-   },
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "Find the Greatest Common Factor of 16 and 24.",
-     "ans": "8",
-     "fmt": "nt-gcf-easy",
-     "type": "number"
-    },
-    {
-     "text": "Find the Greatest Common Factor of 36 and 48.",
-     "ans": "12",
-     "fmt": "nt-gcf-easy",
-     "type": "number"
-    },
-    {
-     "text": "Find the Greatest Common Factor of 30 and 45.",
-     "ans": "15",
-     "fmt": "nt-gcf-easy",
-     "type": "number"
-    }
-   ],
-   "distinct": 11,
-   "printSize": "standard",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "equation-drill",
-    "special": [],
-    "reviewed": true,
-    "verdict": "fix",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "number_theory",
-   "skillId": "gcf_hard",
-   "label": "Greatest Common Factor (Hard)",
    "retired": false,
    "grade": "6",
    "n": 12,
@@ -52736,6 +52739,85 @@
     "host": "equation-drill",
     "special": [],
     "reviewed": true,
+    "verdict": "fix",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "number_theory",
+   "skillId": "gcf_hard",
+   "label": "Greatest Common Factor (Hard)",
+   "retired": false,
+   "grade": "6",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "number": 7,
+    "multi-select-check": 5
+   },
+   "printFormats": {
+    "nt-gcf-easy": 7,
+    "multi-select": 5
+   },
+   "interactiveTypes": {},
+   "visual": 7,
+   "colourVisual": 7,
+   "emoji": 0,
+   "options": 5,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 7,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 0,
+   "maxWords": 9,
+   "worked": 5,
+   "workedMax": 2,
+   "solSteps": 12,
+   "solStepsMax": 5,
+   "payloadKeys": {
+    "numberTheoryData": 7
+   },
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Find the Greatest Common Factor of 15 and 20.",
+     "ans": "5",
+     "fmt": "nt-gcf-easy",
+     "type": "number"
+    },
+    {
+     "text": "Find the Greatest Common Factor of 20 and 30.",
+     "ans": "10",
+     "fmt": "nt-gcf-easy",
+     "type": "number"
+    },
+    {
+     "text": "Find the Greatest Common Factor of 20 and 30.",
+     "ans": "10",
+     "fmt": "nt-gcf-easy",
+     "type": "number"
+    }
+   ],
+   "distinct": 10,
+   "printSize": "standard",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "equation-drill",
+    "special": [],
+    "reviewed": true,
     "verdict": "merge",
     "mergeInto": "number_theory:gcf_easy"
    }
@@ -52750,21 +52832,21 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 11,
-    "multi-select-check": 1
+    "multi-select-check": 5,
+    "number": 7
    },
    "printFormats": {
-    "nt-lcm": 11,
-    "multi-select": 1
+    "multi-select": 5,
+    "nt-lcm": 7
    },
    "interactiveTypes": {},
-   "visual": 11,
-   "colourVisual": 11,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 1,
+   "options": 5,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 11,
+   "numericAns": 7,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -52776,13 +52858,19 @@
    "solSteps": 12,
    "solStepsMax": 4,
    "payloadKeys": {
-    "numberTheoryData": 11
+    "numberTheoryData": 7
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Find the LCM of 4 and 5",
-     "ans": "20",
+     "text": "Click ALL common multiples of 2 and 5 less than 41.",
+     "ans": "opt1,opt5",
+     "fmt": "multi-select",
+     "type": "multi-select-check"
+    },
+    {
+     "text": "Find the LCM of 6 and 9",
+     "ans": "18",
      "fmt": "nt-lcm",
      "type": "number"
     },
@@ -52791,23 +52879,17 @@
      "ans": "15",
      "fmt": "nt-lcm",
      "type": "number"
-    },
-    {
-     "text": "Click ALL common multiples of 4 and 6 less than 49.",
-     "ans": "opt4,opt5",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
     }
    ],
-   "distinct": 8,
+   "distinct": 11,
    "printSize": "standard",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
-    "stretch": "basic",
+    "stretch": "author",
     "word": "wrap",
     "fact": "n/a"
    },
@@ -52859,20 +52941,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Sort these numbers: Which are divisible by 4?",
-     "ans": "Divisible: 92, 36, 100 | Not: 31",
+     "text": "Sort these numbers: Which are divisible by 7?",
+     "ans": "Divisible: 35, 63 | Not: 80, 76",
      "fmt": "nt-divisibility-sort",
      "type": "divisibility-sort"
     },
     {
      "text": "Sort these numbers: Which are divisible by 11?",
-     "ans": "Divisible: 99, 66 | Not: 60, 79",
+     "ans": "Divisible: 99, 88, 55 | Not: 97",
      "fmt": "nt-divisibility-sort",
      "type": "divisibility-sort"
     },
     {
      "text": "Sort these numbers: Which are divisible by 2?",
-     "ans": "Divisible: 70, 30, 100 | Not: 61",
+     "ans": "Divisible: 88 | Not: 95, 33, 67",
      "fmt": "nt-divisibility-sort",
      "type": "divisibility-sort"
     }
@@ -52910,66 +52992,63 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "factor-links": 6,
-    "tchart-cells": 3,
-    "factor-pairs": 1,
-    "text": 1,
-    "number": 1
+    "factor-links": 4,
+    "tchart-cells": 6,
+    "multi-select-check": 1,
+    "choice": 1
    },
    "printFormats": {
+    "factor-links-hard": 1,
+    "nt-factor-tchart-hard": 5,
     "factor-links-medium": 2,
+    "multi-select": 1,
+    "nt-prime": 1,
     "nt-factor-tchart-medium": 1,
-    "factor-pairs": 1,
-    "nt-multiples": 1,
-    "nt-factor-tchart-easy": 2,
-    "nt-lcm": 1,
-    "factor-links-hard": 3,
     "factor-links-easy": 1
    },
    "interactiveTypes": {},
-   "visual": 12,
+   "visual": 11,
    "colourVisual": 11,
    "emoji": 0,
-   "options": 0,
+   "options": 2,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 1,
+   "numericAns": 0,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 3,
+   "story": 6,
    "maxWords": 24,
    "worked": 2,
-   "workedMax": 7,
-   "solSteps": 1,
+   "workedMax": 4,
+   "solSteps": 2,
    "solStepsMax": 4,
    "payloadKeys": {
-    "numberTheoryData": 12,
-    "factorPairData": 1
+    "numberTheoryData": 11
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Complete the factor links for 30. Watch out for non-factors!",
-     "ans": "1×30, 2×15, 3×10, 5×6",
-     "fmt": "factor-links-medium",
+     "text": "Complete the factor links for 100. Find all factor pairs!",
+     "ans": "1×100, 2×50, 4×25, 5×20, 10×10",
+     "fmt": "factor-links-hard",
      "type": "factor-links"
     },
     {
-     "text": "Build a Factor T-Chart for 60. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
-     "ans": "1 × 60, 2 × 30, 3 × 20, 4 × 15, 5 × 12, 6 × 10",
-     "fmt": "nt-factor-tchart-medium",
+     "text": "Build a Factor T-Chart for 30. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
+     "ans": "1 × 30, 2 × 15, 3 × 10, 5 × 6",
+     "fmt": "nt-factor-tchart-hard",
      "type": "tchart-cells"
     },
     {
-     "text": "Complete the factor links for 36. Watch out for non-factors!",
-     "ans": "1×36, 2×18, 3×12, 4×9, 6×6",
+     "text": "Complete the factor links for 56. Watch out for non-factors!",
+     "ans": "1×56, 2×28, 4×14, 7×8",
      "fmt": "factor-links-medium",
      "type": "factor-links"
     }
    ],
-   "distinct": 11,
+   "distinct": 9,
    "printSize": "standard",
    "roles": {
     "key": "ready",
@@ -52978,7 +53057,7 @@
     "error": "author",
     "subskill": "author",
     "stretch": "author",
-    "word": "wrap",
+    "word": "basic",
     "fact": "n/a"
    },
    "pages": {
@@ -53019,28 +53098,28 @@
    "story": 0,
    "maxWords": 7,
    "worked": 12,
-   "workedMax": 13,
+   "workedMax": 12,
    "solSteps": 12,
-   "solStepsMax": 16,
+   "solStepsMax": 15,
    "payloadKeys": {
-    "numberTheoryData": 6
+    "numberTheoryData": 3
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Sort these numbers into prime or composite:",
-     "ans": "[object Object]",
-     "fmt": "dnd-generic",
-     "type": "dnd-generic"
-    },
-    {
-     "text": "Sort these numbers into prime or composite:",
+     "text": "Sort each number into Prime or Composite.",
      "ans": "[object Object]",
      "fmt": "dnd-generic",
      "type": "dnd-generic"
     },
     {
      "text": "Sort each number into Prime or Composite.",
+     "ans": "[object Object]",
+     "fmt": "dnd-generic",
+     "type": "dnd-generic"
+    },
+    {
+     "text": "Sort these numbers into prime or composite:",
      "ans": "[object Object]",
      "fmt": "dnd-generic",
      "type": "dnd-generic"
@@ -53107,20 +53186,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "List the first 8 multiples of 7",
-     "ans": "7, 14, 21, 28, 35, 42, 49, 56",
+     "text": "List the first 5 multiples of 9",
+     "ans": "9, 18, 27, 36, 45",
+     "fmt": "nt-multiples",
+     "type": "text"
+    },
+    {
+     "text": "List the first 12 multiples of 10",
+     "ans": "10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120",
      "fmt": "nt-multiples",
      "type": "text"
     },
     {
      "text": "List the first 8 multiples of 11",
      "ans": "11, 22, 33, 44, 55, 66, 77, 88",
-     "fmt": "nt-multiples",
-     "type": "text"
-    },
-    {
-     "text": "List the first 5 multiples of 6",
-     "ans": "6, 12, 18, 24, 30",
      "fmt": "nt-multiples",
      "type": "text"
     }
@@ -53184,20 +53263,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Fill in the missing multiples of 11",
-     "ans": "22, 33, 44, 55, 66, 121, 132",
+     "text": "Fill in the missing multiples of 4",
+     "ans": "4, 8, 16, 20, 24, 32, 36",
      "fmt": "nt-multiples-fill",
      "type": "text"
     },
     {
-     "text": "Fill in the missing multiples of 3",
-     "ans": "3, 18, 21, 27, 30, 33",
+     "text": "Fill in the missing multiples of 6",
+     "ans": "6, 18, 24, 30, 42, 60",
      "fmt": "nt-multiples-fill",
      "type": "text"
     },
     {
-     "text": "Fill in the missing multiples of 11",
-     "ans": "11, 44, 55, 66, 99, 110, 121",
+     "text": "Fill in the missing multiples of 7",
+     "ans": "14, 21, 28, 56, 63, 77",
      "fmt": "nt-multiples-fill",
      "type": "text"
     }
@@ -53259,20 +53338,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Click ALL common factors of 18 and 27.",
-     "ans": "opt2,opt3,opt5",
+     "text": "Click ALL common factors of 16 and 24.",
+     "ans": "opt2,opt3,opt4,opt5",
      "fmt": "multi-select",
      "type": "multi-select-check"
     },
     {
-     "text": "Click ALL common factors of 18 and 27.",
-     "ans": "opt0,opt1,opt4",
+     "text": "Click ALL common factors of 12 and 16.",
+     "ans": "opt0,opt2,opt3",
      "fmt": "multi-select",
      "type": "multi-select-check"
     },
     {
-     "text": "Click ALL common factors of 24 and 36.",
-     "ans": "opt0,opt1,opt2,opt3,opt5,opt6",
+     "text": "Click ALL common factors of 15 and 20.",
+     "ans": "opt3,opt4",
      "fmt": "multi-select",
      "type": "multi-select-check"
     }
@@ -53336,20 +53415,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Click ALL common multiples of 5 and 6 less than 61.",
-     "ans": "opt1,opt2",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
-    },
-    {
-     "text": "Click ALL common multiples of 5 and 6 less than 61.",
-     "ans": "opt1,opt5",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
-    },
-    {
      "text": "Click ALL common multiples of 2 and 5 less than 41.",
-     "ans": "opt1,opt2,opt5",
+     "ans": "opt0,opt4",
+     "fmt": "multi-select",
+     "type": "multi-select-check"
+    },
+    {
+     "text": "Click ALL common multiples of 5 and 6 less than 61.",
+     "ans": "opt3,opt4",
+     "fmt": "multi-select",
+     "type": "multi-select-check"
+    },
+    {
+     "text": "Click ALL common multiples of 3 and 4 less than 49.",
+     "ans": "opt1,opt3",
      "fmt": "multi-select",
      "type": "multi-select-check"
     }
@@ -53386,65 +53465,66 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 2,
-    "text": 8,
-    "grid-fill": 1,
-    "dnd-generic": 1
+    "number": 4,
+    "text": 5,
+    "dnd-generic": 2,
+    "grid-fill": 1
    },
    "printFormats": {
     "growing-pattern": 2,
-    "number-pattern": 3,
-    "grid-fill": 1,
+    "count-row": 2,
     "notice-pattern": 1,
-    "count-row": 3,
-    "pattern-count-by-fill": 1,
-    "dnd-generic": 1
+    "dnd-generic": 2,
+    "(none)": 2,
+    "shape-pattern": 1,
+    "grid-fill": 1,
+    "number-pattern": 1
    },
    "interactiveTypes": {},
-   "visual": 10,
+   "visual": 9,
    "colourVisual": 4,
-   "emoji": 1,
-   "options": 1,
+   "emoji": 0,
+   "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 5,
-   "abop": 2,
+   "numericAns": 4,
+   "abop": 1,
    "maxDigits": 2,
    "maxOperand": 12,
    "ops": {
-    "+": 2
+    "+": 1
    },
-   "story": 2,
-   "maxWords": 14,
+   "story": 4,
+   "maxWords": 17,
    "worked": 12,
    "workedMax": 3,
    "solSteps": 12,
    "solStepsMax": 6,
    "payloadKeys": {
-    "patternData": 4
+    "patternData": 2
    },
    "stateLeak": false,
    "samples": [
     {
      "text": "Look at Terms 1, 2 and 3. How many dots does Term 4 have?",
-     "ans": "12",
+     "ans": "17",
      "fmt": "growing-pattern",
      "type": "number"
     },
     {
-     "text": "Count up by 1,000,000s. Fill in the missing numbers.",
-     "ans": "6000000,9000000",
-     "fmt": "number-pattern",
+     "text": "Skip count by 10s. Write the missing numbers.",
+     "ans": "30, 50, 60, 90, 110, 120",
+     "fmt": "count-row",
      "type": "text"
     },
     {
-     "text": "Count up by 100,000s. Fill in the missing numbers.",
-     "ans": "1000000,1200000",
-     "fmt": "number-pattern",
+     "text": "Use the rule. Write the missing numbers.",
+     "ans": "48, 43, 38, 33, 28",
+     "fmt": "count-row",
      "type": "text"
     }
    ],
-   "distinct": 12,
+   "distinct": 11,
    "printSize": "standard",
    "roles": {
     "key": "ready",
@@ -53474,61 +53554,56 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 8,
-    "text": 3,
-    "choice": 1
+    "number": 5,
+    "text": 5,
+    "build-expr": 2
    },
    "printFormats": {
-    "story-work": 2,
-    "tape-diagram": 1,
-    "algebra-solve": 4,
-    "algebra-twostep": 1,
-    "algebra-write-eq": 2,
-    "function-table": 1,
-    "algebra-inequality": 1
+    "algebra-twostep": 3,
+    "function-table": 4,
+    "build-expr": 2,
+    "algebra-solve": 2,
+    "standard": 1
    },
    "interactiveTypes": {},
-   "visual": 12,
-   "colourVisual": 9,
-   "emoji": 2,
-   "options": 1,
+   "visual": 9,
+   "colourVisual": 5,
+   "emoji": 0,
+   "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 8,
-   "abop": 2,
+   "numericAns": 5,
+   "abop": 1,
    "maxDigits": 2,
-   "maxOperand": 34,
+   "maxOperand": 88,
    "ops": {
-    "÷": 1,
-    "−": 1
+    "-": 1
    },
-   "story": 4,
-   "maxWords": 24,
+   "story": 2,
+   "maxWords": 19,
    "worked": 12,
-   "workedMax": 4,
+   "workedMax": 2,
    "solSteps": 12,
-   "solStepsMax": 8,
-   "payloadKeys": {
-    "algebraData": 2
-   },
+   "solStepsMax": 6,
+   "payloadKeys": {},
    "stateLeak": false,
    "samples": [
     {
-     "text": "Leo has 24 buttons. Leo shares them equally among 6 friends. Each friend gets 3 more. How many buttons does each friend have now?",
-     "ans": "7",
-     "fmt": "story-work",
+     "text": "Solve: x ÷ 4 + 9 = 25",
+     "ans": "64",
+     "fmt": "algebra-twostep",
      "type": "number"
     },
     {
-     "text": "Lily has 92 stickers and gets 60 more. How many stickers in all?",
-     "ans": "152",
-     "fmt": "tape-diagram",
-     "type": "number"
+     "text": "Use the rule backward. Write each In number.",
+     "ans": "6, 9, 12, 19",
+     "fmt": "function-table",
+     "type": "text"
     },
     {
-     "text": "Zara has 34 crayons. Zara keeps 6. Zara shares the rest equally among 4 friends. How many crayons does each friend get?",
-     "ans": "7",
-     "fmt": "story-work",
+     "text": "Solve: n ÷ 5 + 7 = 24",
+     "ans": "85",
+     "fmt": "algebra-twostep",
      "type": "number"
     }
    ],
@@ -53562,21 +53637,21 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 11,
-    "dnd-generic": 1
+    "number": 10,
+    "multiple-choice": 2
    },
    "printFormats": {
-    "order-of-ops": 11,
-    "dnd-generic": 1
+    "order-of-ops": 10,
+    "compare-expressions": 2
    },
    "interactiveTypes": {},
    "visual": 0,
    "colourVisual": 0,
-   "emoji": 0,
-   "options": 0,
+   "emoji": 2,
+   "options": 2,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 11,
+   "numericAns": 10,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -53587,24 +53662,26 @@
    "workedMax": 12,
    "solSteps": 12,
    "solStepsMax": 3,
-   "payloadKeys": {},
+   "payloadKeys": {
+    "compareData": 2
+   },
    "stateLeak": false,
    "samples": [
     {
-     "text": "24² + 80 = ?",
-     "ans": "656",
+     "text": "35 × 23 + 42 = ?",
+     "ans": "847",
      "fmt": "order-of-ops",
      "type": "number"
     },
     {
-     "text": "20 × 7 - 56 + 4 = ?",
-     "ans": "88",
+     "text": "12³ = ?",
+     "ans": "1728",
      "fmt": "order-of-ops",
      "type": "number"
     },
     {
-     "text": "4 × [20 + (2 × 4)] ÷ 7 + 11 = ?",
-     "ans": "27",
+     "text": "(18 + 31) × 32 = ?",
+     "ans": "1568",
      "fmt": "order-of-ops",
      "type": "number"
     }
@@ -53639,59 +53716,60 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 2,
-    "inline-blanks": 2,
+    "inline-blanks": 1,
     "number": 4,
+    "symbol": 2,
+    "pv-digit-drag": 1,
     "pv-build": 1,
-    "interactive": 2,
-    "symbol": 1
+    "interactive": 1,
+    "multiple-choice": 2
    },
    "printFormats": {
-    "pv-cell": 10,
-    "(none)": 2
+    "(none)": 1,
+    "pv-cell": 11
    },
    "interactiveTypes": {
-    "ordering": 2
+    "ordering": 1
    },
-   "visual": 8,
+   "visual": 7,
    "colourVisual": 0,
    "emoji": 0,
-   "options": 3,
+   "options": 4,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 9,
+   "numericAns": 8,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
+   "story": 1,
    "maxWords": 27,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
    "solStepsMax": 3,
    "payloadKeys": {
-    "inlineBlanksData": 2
+    "inlineBlanksData": 1
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which is the word name for 505,127?",
-     "ans": "Five hundred five thousand, one hundred twenty-seven.",
-     "fmt": "pv-cell",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Mia has 500 stickers. Leo has 50 stickers. Look at the 5 in each number. Mia has how many times as many? ___ ÷ ___ = ___",
+     "text": "Mia has 800 stickers. Leo has 80 stickers. Look at the 8 in each number. Mia has how many times as many? ___ ÷ ___ = ___",
      "ans": "10",
      "fmt": "",
      "type": "inline-blanks"
     },
     {
-     "text": "200 + 30 = ?",
-     "ans": "230",
+     "text": "What is 1 more than 77?",
+     "ans": "78",
      "fmt": "pv-cell",
      "type": "number"
+    },
+    {
+     "text": "Compare: 8,832,349 ___ 8,836,403",
+     "ans": "<",
+     "fmt": "pv-cell",
+     "type": "symbol"
     }
    ],
    "distinct": 12,
@@ -53724,15 +53802,14 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 7,
     "dnd-generic": 3,
-    "number-line-extended": 1,
-    "inline-blanks": 1
+    "number": 5,
+    "inline-blanks": 4
    },
    "printFormats": {
-    "doubles": 1,
-    "compensation": 1,
-    "pv-cell": 10
+    "pv-cell": 10,
+    "make-a-ten": 1,
+    "doubles": 1
    },
    "interactiveTypes": {},
    "visual": 8,
@@ -53741,39 +53818,39 @@
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 8,
+   "numericAns": 6,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
+   "story": 2,
    "maxWords": 15,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
    "solStepsMax": 3,
    "payloadKeys": {
-    "inlineBlanksData": 1
+    "inlineBlanksData": 4
    },
    "stateLeak": false,
    "samples": [
-    {
-     "text": "Use doubles: 8 + 9 = ?",
-     "ans": "17",
-     "fmt": "doubles",
-     "type": "number"
-    },
-    {
-     "text": "Use compensation: 93 - 47 = ?",
-     "ans": "46",
-     "fmt": "compensation",
-     "type": "number"
-    },
     {
      "text": "Sort the numbers by what they round to (nearest tenth).",
      "ans": "[object Object]",
      "fmt": "pv-cell",
      "type": "dnd-generic"
+    },
+    {
+     "text": "Use Make a Ten: 8 + 5 = ?",
+     "ans": "13",
+     "fmt": "make-a-ten",
+     "type": "number"
+    },
+    {
+     "text": "Round 1,021,723 to the nearest 1,000,000.",
+     "ans": "1000000",
+     "fmt": "pv-cell",
+     "type": "number"
     }
    ],
    "distinct": 12,
@@ -53806,69 +53883,68 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "factor-links": 3,
-    "tchart-cells": 2,
-    "text": 2,
+    "number": 3,
+    "divisibility-sort": 1,
+    "factor-links": 2,
+    "dnd-generic": 3,
+    "text": 1,
     "multi-select-check": 1,
-    "factor-pairs": 1,
-    "dnd-generic": 1,
-    "multi-select": 1,
-    "number": 1
+    "tchart-cells": 1
    },
    "printFormats": {
-    "factor-links-medium": 3,
-    "nt-factor-tchart-medium": 2,
-    "nt-multiples": 2,
+    "nt-gcf-easy": 2,
+    "nt-lcm": 1,
+    "nt-divisibility-sort": 1,
+    "factor-links-medium": 2,
+    "dnd-generic": 3,
+    "nt-multiples-fill": 1,
     "multi-select": 1,
-    "factor-pairs": 1,
-    "dnd-generic": 1,
-    "nt-multiples-identify": 1,
-    "nt-gcf-easy": 1
+    "nt-factor-tchart-medium": 1
    },
    "interactiveTypes": {},
    "visual": 11,
-   "colourVisual": 9,
+   "colourVisual": 8,
    "emoji": 0,
    "options": 1,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 1,
+   "numericAns": 3,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
+   "story": 1,
    "maxWords": 24,
-   "worked": 4,
-   "workedMax": 11,
-   "solSteps": 4,
-   "solStepsMax": 12,
+   "worked": 5,
+   "workedMax": 12,
+   "solSteps": 7,
+   "solStepsMax": 15,
    "payloadKeys": {
-    "numberTheoryData": 10,
-    "factorPairData": 1
+    "numberTheoryData": 9,
+    "divisibilitySortData": 1
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Complete the factor links for 24. Watch out for non-factors!",
-     "ans": "1×24, 2×12, 3×8, 4×6",
-     "fmt": "factor-links-medium",
-     "type": "factor-links"
+     "text": "Find the Greatest Common Factor of 18 and 27.",
+     "ans": "9",
+     "fmt": "nt-gcf-easy",
+     "type": "number"
     },
     {
-     "text": "Build a Factor T-Chart for 20. Type pairs into the rows in any order — both cells turn green when a pair is correct.",
-     "ans": "1 × 20, 2 × 10, 4 × 5",
-     "fmt": "nt-factor-tchart-medium",
-     "type": "tchart-cells"
+     "text": "Find the LCM of 6 and 8",
+     "ans": "24",
+     "fmt": "nt-lcm",
+     "type": "number"
     },
     {
-     "text": "List the first 5 multiples of 6",
-     "ans": "6, 12, 18, 24, 30",
-     "fmt": "nt-multiples",
-     "type": "text"
+     "text": "Find the Greatest Common Factor of 24 and 36.",
+     "ans": "12",
+     "fmt": "nt-gcf-easy",
+     "type": "number"
     }
    ],
-   "distinct": 12,
+   "distinct": 11,
    "printSize": "standard",
    "roles": {
     "key": "ready",
@@ -53899,61 +53975,62 @@
    "empty": 0,
    "answerTypes": {
     "number": 5,
-    "text": 4,
-    "inline-blanks": 1,
+    "inline-blanks": 3,
+    "text": 2,
     "pv-digit-drag": 1,
-    "multi-select-check": 1
+    "tchart-cells": 1
    },
    "printFormats": {
-    "pv-cell": 4,
-    "standard": 2,
-    "tape-diagram": 1,
-    "count-row": 2,
-    "(none)": 1,
     "algebra-solve": 1,
-    "multi-select": 1
+    "pv-cell": 4,
+    "nt-lcm": 1,
+    "function-table": 2,
+    "order-of-ops": 2,
+    "nt-factor-tchart-medium": 1,
+    "story-work": 1
    },
    "interactiveTypes": {},
    "visual": 8,
-   "colourVisual": 2,
+   "colourVisual": 3,
    "emoji": 0,
-   "options": 1,
+   "options": 0,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 7,
-   "abop": 2,
+   "abop": 1,
    "maxDigits": 2,
-   "maxOperand": 12,
+   "maxOperand": 60,
    "ops": {
-    "+": 2
+    "−": 1
    },
-   "story": 2,
-   "maxWords": 27,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
+   "story": 3,
+   "maxWords": 24,
+   "worked": 11,
+   "workedMax": 10,
+   "solSteps": 11,
    "solStepsMax": 6,
    "payloadKeys": {
-    "inlineBlanksData": 1
+    "inlineBlanksData": 3,
+    "numberTheoryData": 2
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "800 + 40 + 3 = ?",
-     "ans": "843",
-     "fmt": "pv-cell",
+     "text": "Solve: a − 7 = 21",
+     "ans": "28",
+     "fmt": "algebra-solve",
      "type": "number"
     },
     {
-     "text": "Factor out the GCF: 10x + 8",
-     "ans": "2(5x + 4)",
-     "fmt": "standard",
-     "type": "text"
+     "text": "The underlined digit is worth ___ × ___.",
+     "ans": "1 × 100",
+     "fmt": "pv-cell",
+     "type": "inline-blanks"
     },
     {
-     "text": "Kai needs 66 books. Kai already has 31. How many more does Kai need?",
-     "ans": "35",
-     "fmt": "tape-diagram",
+     "text": "Find the LCM of 4 and 6",
+     "ans": "12",
+     "fmt": "nt-lcm",
      "type": "number"
     }
    ],
@@ -53987,69 +54064,74 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "area-model": 1,
-    "text": 5,
-    "number": 5,
-    "multiple-choice": 1
+    "text": 3,
+    "number": 4,
+    "choice": 2,
+    "number-family": 1,
+    "image-hotspot": 1,
+    "multi-select-check": 1
    },
    "printFormats": {
-    "area-model-div": 1,
-    "(none)": 4,
-    "div-equation-parts": 1,
+    "tm-clock": 1,
+    "nt-gcf-easy": 1,
+    "vocab-tf": 1,
+    "number-family-mult-div": 1,
+    "seq-strip": 1,
     "count-row": 1,
-    "number-line-visual": 1,
-    "mult-facts-vertical": 1,
-    "column-sub": 1,
-    "inline-cloze": 1,
-    "tm-clock": 1
+    "image-hotspot": 1,
+    "story-work": 2,
+    "geometry-measure-angle": 1,
+    "pv-cell": 1,
+    "multi-select": 1
    },
    "interactiveTypes": {},
-   "visual": 11,
-   "colourVisual": 2,
+   "visual": 9,
+   "colourVisual": 4,
    "emoji": 0,
-   "options": 1,
+   "options": 3,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 6,
-   "abop": 6,
-   "maxDigits": 2,
-   "maxOperand": 63,
+   "numericAns": 4,
+   "abop": 3,
+   "maxDigits": 4,
+   "maxOperand": 9003,
    "ops": {
-    "÷": 1,
-    "+": 3,
     "×": 1,
-    "−": 1
+    "+": 1,
+    "-": 1
    },
-   "story": 1,
-   "maxWords": 17,
+   "story": 3,
+   "maxWords": 21,
    "worked": 10,
-   "workedMax": 5,
-   "solSteps": 12,
+   "workedMax": 2,
+   "solSteps": 11,
    "solStepsMax": 6,
    "payloadKeys": {
-    "areaModelDivData": 1,
-    "areaModelData": 1,
-    "fractionData": 2
+    "numberTheoryData": 1,
+    "numberFamilyData": 1,
+    "seqData": 1,
+    "hotspotData": 1,
+    "geometryData": 1
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Use the area model to find 155 ÷ 5",
-     "ans": "31",
-     "fmt": "area-model-div",
-     "type": "area-model"
-    },
-    {
-     "text": "What fraction does the dot show?",
-     "ans": "1/2",
-     "fmt": "",
+     "text": "Write the missing numbers on the clock.",
+     "ans": "1, 8, 11",
+     "fmt": "tm-clock",
      "type": "text"
     },
     {
-     "text": "In 21 ÷ 3 = 7, which number tells how many there are in all? Write it.",
-     "ans": "21",
-     "fmt": "div-equation-parts",
+     "text": "Find the Greatest Common Factor of 20 and 30.",
+     "ans": "10",
+     "fmt": "nt-gcf-easy",
      "type": "number"
+    },
+    {
+     "text": "True or False: \"Milligram\" means \"A unit to measure liquid. 2 cups = 1 pint.\"",
+     "ans": "False",
+     "fmt": "vocab-tf",
+     "type": "choice"
     }
    ],
    "distinct": 12,
@@ -54067,7 +54149,8 @@
    "pages": {
     "host": "visual-grid",
     "special": [
-     "sub-setup"
+     "fact-family",
+     "hands-find"
     ],
     "reviewed": true,
     "verdict": "keep",
@@ -54084,334 +54167,63 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "col-arith": 1,
     "text": 4,
-    "number": 5,
-    "multiple-choice": 1,
-    "dual": 1
+    "number": 6,
+    "vocab-match": 1,
+    "multi-select-check": 1
    },
    "printFormats": {
-    "unit-conversion-word": 1,
-    "function-table": 1,
-    "tm-clock": 1,
-    "seq-strip": 1,
-    "count-row": 1,
-    "geometry-additive-angles": 1,
-    "story-work": 1,
+    "frac-as-div-nv": 1,
+    "geometry-volume": 1,
+    "vocab-match": 2,
+    "(none)": 2,
+    "inline-cloze": 1,
     "column-add": 1,
-    "mult-facts-vertical": 1,
-    "long-div-kit": 1,
-    "vocab-mc": 1,
-    "geometry-area-perimeter": 1
+    "tm-money-columns": 1,
+    "column-sub": 1,
+    "pv-cell": 1,
+    "multi-select": 1
    },
    "interactiveTypes": {},
-   "visual": 12,
-   "colourVisual": 6,
-   "emoji": 1,
+   "visual": 9,
+   "colourVisual": 2,
+   "emoji": 0,
    "options": 1,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 6,
-   "abop": 5,
-   "maxDigits": 3,
-   "maxOperand": 711,
+   "numericAns": 7,
+   "abop": 3,
+   "maxDigits": 5,
+   "maxOperand": 55489,
    "ops": {
-    "×": 2,
-    "−": 1,
-    "+": 1,
-    "÷": 1
+    "+": 2,
+    "−": 1
    },
-   "story": 2,
-   "maxWords": 22,
+   "story": 1,
+   "maxWords": 16,
    "worked": 12,
    "workedMax": 7,
    "solSteps": 12,
    "solStepsMax": 7,
    "payloadKeys": {
-    "conversionWordData": 1,
-    "seqData": 1,
     "geometryData": 1
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "A class lasted 3 min. How many sec is that?",
-     "ans": "180",
-     "fmt": "unit-conversion-word",
-     "type": "col-arith"
-    },
-    {
-     "text": "Use the rule backward. Write each In number.",
-     "ans": "3, 6, 8, 9",
-     "fmt": "function-table",
+     "text": "Divide 5 sandwiches equally among 3 friends. How much does each get?",
+     "ans": "1 2/3",
+     "fmt": "frac-as-div-nv",
      "type": "text"
     },
     {
-     "text": "Write 1, 2, 3 under the clocks. Start with the latest.",
-     "ans": "2, 3, 1",
-     "fmt": "tm-clock",
-     "type": "text"
-    }
-   ],
-   "distinct": 12,
-   "printSize": "standard",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "visual-grid",
-    "special": [],
-    "reviewed": true,
-    "verdict": "keep",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "all_mixed",
-   "skillId": "grade_k_mixed",
-   "label": "All Kindergarten Skills",
-   "retired": false,
-   "grade": "null",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "number": 9,
-    "multiple-choice": 2,
-    "text": 1
-   },
-   "printFormats": {
-    "story-work": 3,
-    "shape-corners": 1,
-    "(none)": 3,
-    "column-add": 3,
-    "vocab-mc": 2
-   },
-   "interactiveTypes": {},
-   "visual": 12,
-   "colourVisual": 6,
-   "emoji": 0,
-   "options": 2,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 9,
-   "abop": 6,
-   "maxDigits": 1,
-   "maxOperand": 7,
-   "ops": {
-    "+": 4,
-    "-": 2
-   },
-   "story": 3,
-   "maxWords": 19,
-   "worked": 12,
-   "workedMax": 4,
-   "solSteps": 12,
-   "solStepsMax": 5,
-   "payloadKeys": {
-    "shapeData": 1
-   },
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "2 balls are in a box. 7 balls are on the grass. How many balls are there in all?",
-     "ans": "9",
-     "fmt": "story-work",
+     "text": "Find the volume of this rectangular prism: length = 5, width = 3, height = 6.",
+     "ans": "90",
+     "fmt": "geometry-volume",
      "type": "number"
     },
     {
-     "text": "How many corners does this shape have?",
-     "ans": "7",
-     "fmt": "shape-corners",
-     "type": "number"
-    },
-    {
-     "text": "How many triangles are there?",
-     "ans": "19",
-     "fmt": "",
-     "type": "number"
-    }
-   ],
-   "distinct": 12,
-   "printSize": "standard",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "visual-grid",
-    "special": [],
-    "reviewed": true,
-    "verdict": "keep",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "all_mixed",
-   "skillId": "grade_1_mixed",
-   "label": "All Grade 1 Skills",
-   "retired": false,
-   "grade": "null",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "number": 7,
-    "vocab-match": 2,
-    "base10-build": 2,
-    "multiple-choice": 1
-   },
-   "printFormats": {
-    "number-line-visual": 2,
-    "vocab-match": 2,
-    "geometry-partitions": 1,
-    "story-work": 3,
-    "base10-build": 2,
-    "vocab-mc": 1,
-    "(none)": 1
-   },
-   "interactiveTypes": {},
-   "visual": 10,
-   "colourVisual": 3,
-   "emoji": 0,
-   "options": 1,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 9,
-   "abop": 5,
-   "maxDigits": 2,
-   "maxOperand": 45,
-   "ops": {
-    "-": 3,
-    "+": 2
-   },
-   "story": 4,
-   "maxWords": 17,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 6,
-   "payloadKeys": {},
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "11 − ? = 3",
-     "ans": "8",
-     "fmt": "number-line-visual",
-     "type": "number"
-    },
-    {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "? + 10 = 12",
-     "ans": "2",
-     "fmt": "number-line-visual",
-     "type": "number"
-    }
-   ],
-   "distinct": 12,
-   "printSize": "standard",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "visual-grid",
-    "special": [],
-    "reviewed": true,
-    "verdict": "keep",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "all_mixed",
-   "skillId": "grade_2_mixed",
-   "label": "All Grade 2 Skills",
-   "retired": false,
-   "grade": "null",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "symbol": 1,
-    "text": 3,
-    "vocab-match": 1,
-    "number": 2,
-    "base10-build": 2,
-    "multi-select-check": 1,
-    "inline-blanks": 2
-   },
-   "printFormats": {
-    "pv-cell": 3,
-    "tm-notes-coins": 1,
-    "vocab-match": 1,
-    "base10-build": 2,
-    "multi-select": 1,
-    "tm-notes": 1,
-    "tm-coins": 1,
-    "tm-clock": 1,
-    "arrays-groups": 1
-   },
-   "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 0,
-   "emoji": 0,
-   "options": 2,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 6,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 0,
-   "maxWords": 11,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 3,
-   "payloadKeys": {
-    "inlineBlanksData": 2
-   },
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "Compare: 378 ___ 199",
-     "ans": ">",
-     "fmt": "pv-cell",
-     "type": "symbol"
-    },
-    {
-     "text": "Count the notes, then the coins. Write both numbers.",
-     "ans": "30, 6",
-     "fmt": "tm-notes-coins",
-     "type": "text"
-    },
-    {
-     "text": "Match each word to its definition.",
+     "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
@@ -54432,7 +54244,6 @@
    "pages": {
     "host": "visual-grid",
     "special": [
-     "hands-sort",
      "hands-match"
     ],
     "reviewed": true,
@@ -54442,53 +54253,139 @@
   },
   {
    "categoryId": "all_mixed",
-   "skillId": "grade_3_mixed",
-   "label": "All Grade 3 Skills",
+   "skillId": "grade_k_mixed",
+   "label": "All Kindergarten Skills",
    "retired": false,
    "grade": "null",
    "n": 12,
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "number": 8,
-    "multi-select-check": 1,
-    "text": 3
+    "number": 7,
+    "vocab-match": 1,
+    "multiple-choice": 4
    },
    "printFormats": {
-    "measurement-mass-volume": 1,
-    "multi-select": 1,
-    "mult-facts-horizontal": 1,
-    "column-sub": 1,
-    "column-add": 1,
-    "story-work": 1,
-    "tm-clock": 1,
-    "area-unit-squares": 1,
-    "data-pictograph": 1,
-    "fraction-of-set": 1,
-    "tm-timeline": 1,
-    "count-row": 1
+    "column-sub": 3,
+    "vocab-match": 1,
+    "geometry-compose": 2,
+    "(none)": 2,
+    "heavier-lighter": 1,
+    "add-5-pictures": 2,
+    "vocab-mc": 1
    },
    "interactiveTypes": {},
-   "visual": 10,
-   "colourVisual": 4,
+   "visual": 11,
+   "colourVisual": 7,
    "emoji": 1,
+   "options": 4,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 7,
+   "abop": 3,
+   "maxDigits": 1,
+   "maxOperand": 9,
+   "ops": {
+    "−": 3
+   },
+   "story": 0,
+   "maxWords": 12,
+   "worked": 12,
+   "workedMax": 5,
+   "solSteps": 12,
+   "solStepsMax": 5,
+   "payloadKeys": {
+    "weightData": 1
+   },
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "6 − 4 = ?",
+     "ans": "2",
+     "fmt": "column-sub",
+     "type": "number"
+    },
+    {
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "5 − 1 = ?",
+     "ans": "4",
+     "fmt": "column-sub",
+     "type": "number"
+    }
+   ],
+   "distinct": 12,
+   "printSize": "standard",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "visual-grid",
+    "special": [
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "keep",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "all_mixed",
+   "skillId": "grade_1_mixed",
+   "label": "All Grade 1 Skills",
+   "retired": false,
+   "grade": "null",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "number": 6,
+    "base10-build": 1,
+    "text": 3,
+    "multiple-choice": 1,
+    "dnd-generic": 1
+   },
+   "printFormats": {
+    "doubles": 1,
+    "column-add": 1,
+    "story-work": 2,
+    "base10-build": 1,
+    "tm-coins": 1,
+    "tm-clock-hands": 1,
+    "tm-clock": 2,
+    "vocab-mc": 1,
+    "pictograph-intro": 1,
+    "dnd-generic": 1
+   },
+   "interactiveTypes": {},
+   "visual": 12,
+   "colourVisual": 4,
+   "emoji": 0,
    "options": 1,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 8,
-   "abop": 5,
-   "maxDigits": 3,
-   "maxOperand": 546,
+   "numericAns": 7,
+   "abop": 3,
+   "maxDigits": 2,
+   "maxOperand": 14,
    "ops": {
-    "×": 2,
-    "−": 1,
-    "+": 1,
-    "÷": 1
+    "+": 3
    },
-   "story": 1,
-   "maxWords": 18,
+   "story": 2,
+   "maxWords": 16,
    "worked": 11,
-   "workedMax": 5,
+   "workedMax": 4,
    "solSteps": 11,
    "solStepsMax": 6,
    "payloadKeys": {
@@ -54497,21 +54394,21 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Read the graduated cylinder. How many mL of water are there?",
-     "ans": "120",
-     "fmt": "measurement-mass-volume",
+     "text": "Use doubles: 6 + 5 = ?",
+     "ans": "11",
+     "fmt": "doubles",
      "type": "number"
     },
     {
-     "text": "Click 3/5 of the 🐠.",
-     "ans": "opt0,opt1,opt2,opt3,opt4,opt5",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
+     "text": "14 + 2 = ?",
+     "ans": "16",
+     "fmt": "column-add",
+     "type": "number"
     },
     {
-     "text": "90 × 8 = ?",
-     "ans": "720",
-     "fmt": "mult-facts-horizontal",
+     "text": "Leo has 2 stamps. Mia has 6 stamps. How many stamps do they have in all?",
+     "ans": "8",
+     "fmt": "story-work",
      "type": "number"
     }
    ],
@@ -54539,6 +54436,197 @@
   },
   {
    "categoryId": "all_mixed",
+   "skillId": "grade_2_mixed",
+   "label": "All Grade 2 Skills",
+   "retired": false,
+   "grade": "null",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "number": 5,
+    "text": 5,
+    "vocab-match": 1,
+    "base10-build": 1
+   },
+   "printFormats": {
+    "(none)": 2,
+    "tm-clock": 2,
+    "story-work": 1,
+    "pv-cell": 1,
+    "vocab-match": 1,
+    "column-add": 1,
+    "base10-build": 1,
+    "count-row": 2,
+    "tm-coins": 1
+   },
+   "interactiveTypes": {},
+   "visual": 10,
+   "colourVisual": 3,
+   "emoji": 0,
+   "options": 0,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 6,
+   "abop": 4,
+   "maxDigits": 2,
+   "maxOperand": 56,
+   "ops": {
+    "+": 3,
+    "×": 1
+   },
+   "story": 1,
+   "maxWords": 16,
+   "worked": 12,
+   "workedMax": 4,
+   "solSteps": 12,
+   "solStepsMax": 6,
+   "payloadKeys": {},
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Complete: 69, ___, 79, 84",
+     "ans": "74",
+     "fmt": "",
+     "type": "number"
+    },
+    {
+     "text": "Write 1, 2, 3 under the clocks. Start with the earliest.",
+     "ans": "3, 2, 1",
+     "fmt": "tm-clock",
+     "type": "text"
+    },
+    {
+     "text": "Omar has 15 shells. Kofi has 11 shells. How many shells do they have in all?",
+     "ans": "26",
+     "fmt": "story-work",
+     "type": "number"
+    }
+   ],
+   "distinct": 12,
+   "printSize": "standard",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "visual-grid",
+    "special": [
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "keep",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "all_mixed",
+   "skillId": "grade_3_mixed",
+   "label": "All Grade 3 Skills",
+   "retired": false,
+   "grade": "null",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "number": 8,
+    "dnd-generic": 1,
+    "number-family": 1,
+    "text": 1,
+    "inline-blanks": 1
+   },
+   "printFormats": {
+    "story-work": 3,
+    "mult-facts-horizontal": 1,
+    "pv-cell": 2,
+    "number-family-all-four": 1,
+    "column-sub": 1,
+    "fraction-bar-visual": 1,
+    "hop-line": 1,
+    "div-equation-parts": 1,
+    "mult-facts-vertical": 1
+   },
+   "interactiveTypes": {},
+   "visual": 9,
+   "colourVisual": 4,
+   "emoji": 0,
+   "options": 0,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 10,
+   "abop": 8,
+   "maxDigits": 3,
+   "maxOperand": 666,
+   "ops": {
+    "+": 1,
+    "×": 2,
+    "÷": 3,
+    "−": 1,
+    "-": 1
+   },
+   "story": 5,
+   "maxWords": 23,
+   "worked": 12,
+   "workedMax": 5,
+   "solSteps": 12,
+   "solStepsMax": 6,
+   "payloadKeys": {
+    "numberFamilyData": 1,
+    "fractionData": 1,
+    "inlineBlanksData": 1
+   },
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Omar has 10 red stamps and 22 blue stamps. Omar shares them equally among 4 friends. How many stamps does each friend get?",
+     "ans": "8",
+     "fmt": "story-work",
+     "type": "number"
+    },
+    {
+     "text": "4 × 80 = ?",
+     "ans": "320",
+     "fmt": "mult-facts-horizontal",
+     "type": "number"
+    },
+    {
+     "text": "Aya has 48 cards. Aya puts 6 cards in each pack. How many packs does Aya fill?",
+     "ans": "8",
+     "fmt": "story-work",
+     "type": "number"
+    }
+   ],
+   "distinct": 12,
+   "printSize": "standard",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "basic",
+    "subskill": "author",
+    "stretch": "basic",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "visual-grid",
+    "special": [
+     "fact-family",
+     "hands-sort"
+    ],
+    "reviewed": true,
+    "verdict": "keep",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "all_mixed",
    "skillId": "grade_4_mixed",
    "label": "All Grade 4 Skills",
    "retired": false,
@@ -54547,71 +54635,68 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
+    "text": 3,
+    "fraction-input": 2,
     "inline-blanks": 1,
-    "dual": 1,
-    "text": 4,
-    "number": 3,
-    "factor-pairs": 1,
-    "multi-select-check": 1,
-    "dnd-generic": 1
+    "number": 4,
+    "multiple-choice": 1,
+    "area-model": 1
    },
    "printFormats": {
-    "pv-cell": 2,
-    "geometry-area-perimeter": 1,
-    "number-pattern": 1,
-    "(none)": 1,
-    "measurement-conversions": 1,
-    "factor-pairs": 1,
-    "multi-select": 1,
     "function-table": 1,
-    "fraction-round": 1,
+    "(none)": 2,
+    "pv-cell": 1,
+    "order-of-ops": 1,
+    "nt-multiples-fill": 1,
+    "vocab-mc": 1,
+    "word-plain": 2,
+    "standard": 1,
     "geometry-additive-angles": 1,
-    "dnd-generic": 1
+    "area-model-div": 1
    },
    "interactiveTypes": {},
-   "visual": 9,
-   "colourVisual": 5,
+   "visual": 8,
+   "colourVisual": 4,
    "emoji": 0,
    "options": 1,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 5,
+   "numericAns": 6,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
    "story": 2,
    "maxWords": 22,
-   "worked": 12,
-   "workedMax": 7,
+   "worked": 11,
+   "workedMax": 10,
    "solSteps": 11,
-   "solStepsMax": 6,
+   "solStepsMax": 3,
    "payloadKeys": {
     "inlineBlanksData": 1,
-    "geometryData": 1,
-    "patternData": 1,
-    "factorPairData": 1,
-    "numberTheoryData": 1
+    "numberTheoryData": 1,
+    "areaModelDivData": 1,
+    "areaModelData": 1
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Find a near number that divides easily. 38 ÷ 9 ≈ ___ ÷ ___ = ___",
-     "ans": "4",
+     "text": "Use the rule. Fill in the table.",
+     "ans": "6, 9, 10, 11",
+     "fmt": "function-table",
+     "type": "text"
+    },
+    {
+     "text": "Write 1/10 as a fraction with denominator 100.",
+     "ans": "10/100",
+     "fmt": "",
+     "type": "fraction-input"
+    },
+    {
+     "text": "Tap the line to mark 77,357: ___ Round it to the nearest 10,000: ___",
+     "ans": "80000",
      "fmt": "pv-cell",
      "type": "inline-blanks"
-    },
-    {
-     "text": "Find BOTH the perimeter AND area of this shape.",
-     "ans": "P=20, A=25",
-     "fmt": "geometry-area-perimeter",
-     "type": "dual"
-    },
-    {
-     "text": "Find the pattern. Fill in the missing numbers.",
-     "ans": "32, 37, 52",
-     "fmt": "number-pattern",
-     "type": "text"
     }
    ],
    "distinct": 12,
@@ -54644,155 +54729,71 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multi-select-check": 6,
-    "multiple-choice": 2,
+    "number": 5,
+    "multi-select-check": 1,
+    "text": 1,
+    "col-arith": 1,
     "vocab-match": 1,
-    "number": 3
+    "area-model": 1,
+    "coord-plot": 1,
+    "multiple-choice": 1
    },
    "printFormats": {
-    "geo-transform-mc": 3,
-    "vocab-mc": 1,
+    "order-of-ops": 3,
+    "geo-transform-mc": 1,
+    "word-plain": 1,
+    "story-work": 1,
+    "div-unit-frac-nv": 1,
+    "decimal-column-sub": 1,
     "vocab-match": 1,
-    "data-pie": 1,
-    "multi-select": 3,
-    "geometry-volume": 1,
-    "net-identify": 1,
-    "pv-cell": 1
+    "area-model-mult-hard": 1,
+    "geometry-coordinates": 1,
+    "compact": 1
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 7,
+   "visual": 3,
+   "colourVisual": 1,
    "emoji": 0,
-   "options": 8,
+   "options": 2,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 3,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 0,
-   "maxWords": 12,
-   "worked": 8,
-   "workedMax": 4,
-   "solSteps": 8,
+   "numericAns": 8,
+   "abop": 1,
+   "maxDigits": 6,
+   "maxOperand": 216886,
+   "ops": {
+    "+": 1
+   },
+   "story": 2,
+   "maxWords": 25,
+   "worked": 10,
+   "workedMax": 11,
+   "solSteps": 10,
    "solStepsMax": 7,
    "payloadKeys": {
-    "geometryData": 4,
-    "dataData": 1,
-    "netIdentifyData": 1
+    "geometryData": 2,
+    "decimalData": 1,
+    "areaModelData": 1,
+    "coordinateData": 1
    },
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which figure shows this shape translated 3 right and 3 down?",
-     "ans": "opt3",
+     "text": "(3 + 1) ÷ 2 + 2 × 2 = ?",
+     "ans": "6",
+     "fmt": "order-of-ops",
+     "type": "number"
+    },
+    {
+     "text": "Which figure shows this shape rotated 180° around the origin?",
+     "ans": "opt2",
      "fmt": "geo-transform-mc",
      "type": "multi-select-check"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Celsius",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    }
-   ],
-   "distinct": 12,
-   "printSize": "standard",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "author",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "visual-grid",
-    "special": [],
-    "reviewed": true,
-    "verdict": "keep",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "all_mixed",
-   "skillId": "grade_6_mixed",
-   "label": "All Grade 6 Skills",
-   "retired": false,
-   "grade": "null",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "number": 9,
-    "text": 1,
-    "multiple-choice": 1,
-    "dual": 1
-   },
-   "printFormats": {
-    "algebra-twostep": 3,
-    "algebra-write": 1,
-    "number-line-visual": 1,
-    "nt-gcf-easy": 1,
-    "algebra-solve": 3,
-    "vocab-mc": 1,
-    "geometry-composite": 1,
-    "area-triangle": 1
-   },
-   "interactiveTypes": {},
-   "visual": 12,
-   "colourVisual": 11,
-   "emoji": 2,
-   "options": 1,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 9,
-   "abop": 1,
-   "maxDigits": 2,
-   "maxOperand": 14,
-   "ops": {
-    "+": 1
-   },
-   "story": 0,
-   "maxWords": 9,
-   "worked": 11,
-   "workedMax": 5,
-   "solSteps": 12,
-   "solStepsMax": 8,
-   "payloadKeys": {
-    "algebraData": 2,
-    "integerData": 1,
-    "numberTheoryData": 1,
-    "geometryData": 1,
-    "triangleData": 1
-   },
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "Solve: 5x − 2 = 18",
-     "ans": "4",
-     "fmt": "algebra-twostep",
-     "type": "number"
-    },
-    {
-     "text": "Solve: x ÷ 5 + 8 = 21",
-     "ans": "65",
-     "fmt": "algebra-twostep",
-     "type": "number"
-    },
-    {
-     "text": "Write an expression: \"a number times 35\"",
-     "ans": "n × 35",
-     "fmt": "algebra-write",
+     "text": "You have 2 meters of ribbon. You cut it into pieces that are each 1/4 of a meter long. How many pieces do you get?",
+     "ans": "8",
+     "fmt": "word-plain",
      "type": "text"
     }
    ],
@@ -54817,6 +54818,105 @@
    }
   },
   {
+   "categoryId": "all_mixed",
+   "skillId": "grade_6_mixed",
+   "label": "All Grade 6 Skills",
+   "retired": false,
+   "grade": "null",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "number": 5,
+    "multiple-choice": 1,
+    "text": 4,
+    "multi-select-check": 1,
+    "vocab-match": 1
+   },
+   "printFormats": {
+    "order-of-ops": 1,
+    "vocab-mc": 1,
+    "double-num-line": 1,
+    "algebra-solve": 1,
+    "number-line-visual": 1,
+    "(none)": 1,
+    "nl-drag": 1,
+    "multi-select": 1,
+    "standard": 1,
+    "compact": 1,
+    "vocab-match": 1,
+    "algebra-twostep": 1
+   },
+   "interactiveTypes": {},
+   "visual": 7,
+   "colourVisual": 5,
+   "emoji": 0,
+   "options": 3,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 7,
+   "abop": 1,
+   "maxDigits": 1,
+   "maxOperand": 7,
+   "ops": {
+    "+": 1
+   },
+   "story": 0,
+   "maxWords": 12,
+   "worked": 12,
+   "workedMax": 10,
+   "solSteps": 12,
+   "solStepsMax": 4,
+   "payloadKeys": {
+    "doubleNumLineData": 1,
+    "integerData": 1,
+    "nlData": 1
+   },
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "16³ = ?",
+     "ans": "4096",
+     "fmt": "order-of-ops",
+     "type": "number"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Two-Step Equation",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Use the double number line. How many pages correspond to 2.5 minutes?",
+     "ans": "10",
+     "fmt": "double-num-line",
+     "type": "number"
+    }
+   ],
+   "distinct": 12,
+   "printSize": "standard",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "visual-grid",
+    "special": [
+     "hands-sort",
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "keep",
+    "mergeInto": ""
+   }
+  },
+  {
    "categoryId": "vocabulary",
    "skillId": "vocab_grade_K",
    "label": "Math Vocabulary – Kindergarten (Match)",
@@ -54826,20 +54926,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "choice": 3,
-    "vocab-match": 3,
-    "multiple-choice": 6
+    "vocab-match": 5,
+    "multiple-choice": 5,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-tf": 3,
-    "vocab-match": 3,
-    "vocab-mc": 6
+    "vocab-match": 5,
+    "vocab-mc": 5,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 9,
-   "colourVisual": 9,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 9,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -54847,8 +54947,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 14,
+   "story": 2,
+   "maxWords": 15,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -54857,25 +54957,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "True or False: \"In Front Of\" means \"The smallest amount.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    },
-    {
      "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "True or False: \"How Many\" means \"A shape with 3 sides and 3 corners.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
+     "text": "Which word does this picture show?",
+     "ans": "Nine",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Five",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
-   "distinct": 11,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -54909,20 +55009,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 5,
     "multiple-choice": 5,
-    "choice": 2
+    "vocab-match": 6,
+    "choice": 1
    },
    "printFormats": {
-    "vocab-match": 5,
     "vocab-mc": 5,
-    "vocab-tf": 2
+    "vocab-match": 6,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 7,
+   "visual": 6,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 7,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -54930,8 +55030,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 16,
+   "story": 0,
+   "maxWords": 11,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -54940,22 +55040,22 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each word to its definition.",
+     "text": "Which word matches this definition?",
+     "ans": "Difference",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "Which word does this picture show?",
-     "ans": "Base-Ten Blocks",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Plus Sign",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
    "distinct": 9,
@@ -54992,12 +55092,14 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 6,
-    "vocab-match": 6
+    "multiple-choice": 5,
+    "vocab-match": 6,
+    "choice": 1
    },
    "printFormats": {
-    "vocab-mc": 6,
-    "vocab-match": 6
+    "vocab-mc": 5,
+    "vocab-match": 6,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
    "visual": 6,
@@ -55011,8 +55113,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 7,
+   "story": 1,
+   "maxWords": 15,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55027,16 +55129,16 @@
      "type": "multiple-choice"
     },
     {
-     "text": "Match each definition to the correct word.",
+     "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "Which word matches this definition?",
+     "ans": "Compare 3-Digit Numbers",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
    "distinct": 8,
@@ -55073,20 +55175,22 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 7,
-    "vocab-match": 4,
+    "vocab-match": 2,
+    "multiple-choice": 6,
+    "multi-select-check": 3,
     "choice": 1
    },
    "printFormats": {
-    "vocab-mc": 7,
-    "vocab-match": 4,
+    "vocab-match": 2,
+    "vocab-mc": 6,
+    "multi-select": 3,
     "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 8,
+   "options": 10,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55095,7 +55199,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 1,
-   "maxWords": 20,
+   "maxWords": 19,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55104,31 +55208,31 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Multiplication\" mean?",
-     "ans": "A way to add equal groups quickly. Uses the × sign.",
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Which word does this picture show?",
+     "ans": "One Half",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Inverse Operations\" mean?",
-     "ans": "Multiplication and division undo each other.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "What does \"Distributive Property\" mean?",
-     "ans": "Break apart one factor to multiply easier. 3 × (4+2) = 3×4 +",
+     "text": "Which word matches this definition?",
+     "ans": "Pattern",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
    ],
-   "distinct": 9,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "author",
+    "error": "basic",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -55138,6 +55242,7 @@
     "host": "chart-table",
     "special": [
      "flashcards",
+     "hands-sort",
      "hands-match"
     ],
     "reviewed": true,
@@ -55155,22 +55260,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 4,
-    "multi-select-check": 2,
-    "multiple-choice": 5,
-    "choice": 1
+    "vocab-match": 5,
+    "multiple-choice": 3,
+    "choice": 4
    },
    "printFormats": {
-    "vocab-match": 4,
-    "multi-select": 2,
-    "vocab-mc": 5,
-    "vocab-tf": 1
+    "vocab-match": 5,
+    "vocab-mc": 3,
+    "vocab-tf": 4
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 5,
+   "visual": 7,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 8,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55178,7 +55281,7 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
+   "story": 4,
    "maxWords": 16,
    "worked": 12,
    "workedMax": 2,
@@ -55188,25 +55291,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
      "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "Click ALL angle types.",
-     "ans": "opt1,opt2,opt4",
-     "fmt": "multi-select",
-     "type": "multi-select-check"
+     "text": "What does \"Long Division\" mean?",
+     "ans": "A step-by-step way to divide larger numbers.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "True or False: \"Survey\" means \"Asking a group of people the same question to collect data.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
     }
    ],
-   "distinct": 10,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -55241,11 +55344,13 @@
    "empty": 0,
    "answerTypes": {
     "vocab-match": 4,
-    "multiple-choice": 8
+    "multiple-choice": 7,
+    "choice": 1
    },
    "printFormats": {
     "vocab-match": 4,
-    "vocab-mc": 8
+    "vocab-mc": 7,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
    "visual": 8,
@@ -55259,8 +55364,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 7,
+   "story": 1,
+   "maxWords": 18,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55269,20 +55374,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each word to its definition.",
+     "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Powers of 10\" mean?",
-     "ans": "Numbers like 10, 100, 1,000 written as 10 raised to a power.",
+     "text": "Which word matches this definition?",
+     "ans": "Fraction-Percent",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Median\" mean?",
-     "ans": "The middle number when numbers are in order.",
+     "text": "What does \"Base (Exponent)\" mean?",
+     "ans": "The number being multiplied in a power.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
@@ -55321,18 +55426,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 5,
-    "multiple-choice": 7
+    "choice": 1,
+    "vocab-match": 7,
+    "multiple-choice": 4
    },
    "printFormats": {
-    "vocab-match": 5,
-    "vocab-mc": 7
+    "vocab-tf": 1,
+    "vocab-match": 7,
+    "vocab-mc": 4
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 7,
+   "visual": 5,
+   "colourVisual": 5,
    "emoji": 0,
-   "options": 7,
+   "options": 5,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55341,7 +55448,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 7,
+   "maxWords": 11,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55350,25 +55457,25 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "True or False: \"Subtract Integers\" means \"To subtract, add the opposite.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
+    },
+    {
      "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Volume with Fractional Edges\" mean?",
-     "ans": "A box where the sides are fractions. Use V = l × w × h.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Integer Number Line",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 9,
+   "distinct": 7,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -55402,20 +55509,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "choice": 4,
-    "vocab-match": 5,
-    "multiple-choice": 3
+    "choice": 3,
+    "vocab-match": 8,
+    "multiple-choice": 1
    },
    "printFormats": {
-    "vocab-tf": 4,
-    "vocab-match": 5,
-    "vocab-mc": 3
+    "vocab-tf": 3,
+    "vocab-match": 8,
+    "vocab-mc": 1
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 7,
+   "visual": 4,
+   "colourVisual": 4,
    "emoji": 0,
-   "options": 7,
+   "options": 4,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55423,8 +55530,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
-   "maxWords": 16,
+   "story": 0,
+   "maxWords": 12,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55433,7 +55540,7 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "True or False: \"Add\" means \"To put numbers together to find how many in all.\"",
+     "text": "True or False: \"Take Away\" means \"To remove some from a group.\"",
      "ans": "True",
      "fmt": "vocab-tf",
      "type": "choice"
@@ -55451,7 +55558,7 @@
      "type": "vocab-match"
     }
    ],
-   "distinct": 9,
+   "distinct": 6,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -55486,20 +55593,18 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "choice": 1,
-    "vocab-match": 6,
-    "multiple-choice": 5
+    "multiple-choice": 7,
+    "vocab-match": 5
    },
    "printFormats": {
-    "vocab-tf": 1,
-    "vocab-match": 6,
-    "vocab-mc": 5
+    "vocab-mc": 7,
+    "vocab-match": 5
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 6,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55508,7 +55613,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 8,
+   "maxWords": 6,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55517,16 +55622,16 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "True or False: \"Four\" means \"The number 4.\"",
-     "ans": "True",
-     "fmt": "vocab-tf",
-     "type": "choice"
+     "text": "Which word matches this definition?",
+     "ans": "Equal",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     },
     {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "What does \"Nine\" mean?",
+     "ans": "The number 9.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     },
     {
      "text": "Match each word to its definition.",
@@ -55570,19 +55675,17 @@
    "empty": 0,
    "answerTypes": {
     "multiple-choice": 6,
-    "vocab-match": 4,
-    "choice": 2
+    "vocab-match": 6
    },
    "printFormats": {
     "vocab-mc": 6,
-    "vocab-match": 4,
-    "vocab-tf": 2
+    "vocab-match": 6
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 6,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 8,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55591,7 +55694,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 13,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55600,16 +55703,16 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "Cylinder",
+     "text": "What does \"Middle\" mean?",
+     "ans": "The center. Halfway between two ends.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Triangle",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     },
     {
      "text": "Match each definition to the correct word.",
@@ -55618,7 +55721,7 @@
      "type": "vocab-match"
     }
    ],
-   "distinct": 9,
+   "distinct": 7,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -55653,180 +55756,14 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 6,
-    "choice": 2,
-    "vocab-match": 4
-   },
-   "printFormats": {
-    "vocab-mc": 6,
-    "vocab-tf": 2,
-    "vocab-match": 4
-   },
-   "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
-   "emoji": 0,
-   "options": 8,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 0,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 1,
-   "maxWords": 17,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 3,
-   "payloadKeys": {},
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "What does \"Least\" mean?",
-     "ans": "The smallest amount.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "What does \"Most\" mean?",
-     "ans": "The biggest amount.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "True or False: \"Most\" means \"The same in some way.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    }
-   ],
-   "distinct": 8,
-   "printSize": "wide",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "chart-table",
-    "special": [
-     "flashcards",
-     "k-one-page",
-     "hands-match"
-    ],
-    "reviewed": true,
-    "verdict": "redo",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "vocabulary",
-   "skillId": "vocab_grade_K_algebra",
-   "label": "Math Vocabulary – Kindergarten: Algebra (Match)",
-   "retired": false,
-   "grade": "K",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "choice": 2,
-    "vocab-match": 4,
-    "multiple-choice": 6
-   },
-   "printFormats": {
-    "vocab-tf": 2,
-    "vocab-match": 4,
-    "vocab-mc": 6
-   },
-   "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
-   "emoji": 0,
-   "options": 8,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 0,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 0,
-   "maxWords": 11,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 3,
-   "payloadKeys": {},
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "True or False: \"Order\" means \"Comes later.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    },
-    {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Pattern",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    }
-   ],
-   "distinct": 9,
-   "printSize": "wide",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "chart-table",
-    "special": [
-     "flashcards",
-     "k-one-page",
-     "hands-match"
-    ],
-    "reviewed": true,
-    "verdict": "redo",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "vocabulary",
-   "skillId": "vocab_grade_K_measurement",
-   "label": "Math Vocabulary – Kindergarten: Measurement (Match)",
-   "retired": false,
-   "grade": "K",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "multiple-choice": 6,
+    "choice": 3,
     "vocab-match": 5,
-    "choice": 1
+    "multiple-choice": 4
    },
    "printFormats": {
-    "vocab-mc": 6,
+    "vocab-tf": 3,
     "vocab-match": 5,
-    "vocab-tf": 1
+    "vocab-mc": 4
    },
    "interactiveTypes": {},
    "visual": 7,
@@ -55840,8 +55777,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 12,
+   "story": 1,
+   "maxWords": 14,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -55850,10 +55787,10 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Wide\" mean?",
-     "ans": "Big from side to side.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "True or False: \"Least\" means \"The same in some way.\"",
+     "ans": "False",
+     "fmt": "vocab-tf",
+     "type": "choice"
     },
     {
      "text": "Match each definition to the correct word.",
@@ -55888,32 +55825,34 @@
      "hands-match"
     ],
     "reviewed": true,
-    "verdict": "fix",
+    "verdict": "redo",
     "mergeInto": ""
    }
   },
   {
    "categoryId": "vocabulary",
-   "skillId": "vocab_grade_1_operations",
-   "label": "Math Vocabulary – Grade 1: Operations (Match)",
+   "skillId": "vocab_grade_K_algebra",
+   "label": "Math Vocabulary – Kindergarten: Algebra (Match)",
    "retired": false,
-   "grade": "1",
+   "grade": "K",
    "n": 12,
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 8,
-    "vocab-match": 4
+    "multiple-choice": 4,
+    "vocab-match": 7,
+    "choice": 1
    },
    "printFormats": {
-    "vocab-mc": 8,
-    "vocab-match": 4
+    "vocab-mc": 4,
+    "vocab-match": 7,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 5,
+   "colourVisual": 5,
    "emoji": 0,
-   "options": 8,
+   "options": 5,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -55931,20 +55870,184 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "What does \"Order\" mean?",
+     "ans": "How things are lined up. Like 1, 2, 3.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
      "text": "Which word matches this definition?",
-     "ans": "Subtrahend",
+     "ans": "Before",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Difference\" mean?",
-     "ans": "The answer when you subtract.",
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    }
+   ],
+   "distinct": 7,
+   "printSize": "wide",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "chart-table",
+    "special": [
+     "flashcards",
+     "k-one-page",
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "redo",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "vocabulary",
+   "skillId": "vocab_grade_K_measurement",
+   "label": "Math Vocabulary – Kindergarten: Measurement (Match)",
+   "retired": false,
+   "grade": "K",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "multiple-choice": 6,
+    "choice": 3,
+    "vocab-match": 3
+   },
+   "printFormats": {
+    "vocab-mc": 6,
+    "vocab-tf": 3,
+    "vocab-match": 3
+   },
+   "interactiveTypes": {},
+   "visual": 9,
+   "colourVisual": 9,
+   "emoji": 0,
+   "options": 9,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 0,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 1,
+   "maxWords": 16,
+   "worked": 12,
+   "workedMax": 2,
+   "solSteps": 12,
+   "solStepsMax": 3,
+   "payloadKeys": {},
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Time",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Count Back\" mean?",
-     "ans": "To start at one number and count down to subtract.",
+     "text": "True or False: \"Morning\" means \"The early part of the day when the sun comes up.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
+    },
+    {
+     "text": "What does \"Tall\" mean?",
+     "ans": "Reaches up high.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    }
+   ],
+   "distinct": 11,
+   "printSize": "wide",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "chart-table",
+    "special": [
+     "flashcards",
+     "k-one-page",
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "fix",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "vocabulary",
+   "skillId": "vocab_grade_1_operations",
+   "label": "Math Vocabulary – Grade 1: Operations (Match)",
+   "retired": false,
+   "grade": "1",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "vocab-match": 3,
+    "multiple-choice": 9
+   },
+   "printFormats": {
+    "vocab-match": 3,
+    "vocab-mc": 9
+   },
+   "interactiveTypes": {},
+   "visual": 9,
+   "colourVisual": 9,
+   "emoji": 0,
+   "options": 9,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 0,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 0,
+   "maxWords": 7,
+   "worked": 12,
+   "workedMax": 2,
+   "solSteps": 12,
+   "solStepsMax": 3,
+   "payloadKeys": {},
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Missing Addend",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
@@ -55984,20 +56087,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 6,
-    "multiple-choice": 5,
+    "multiple-choice": 7,
+    "vocab-match": 4,
     "choice": 1
    },
    "printFormats": {
-    "vocab-match": 6,
-    "vocab-mc": 5,
+    "vocab-mc": 7,
+    "vocab-match": 4,
     "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 8,
+   "colourVisual": 8,
    "emoji": 0,
-   "options": 6,
+   "options": 8,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56015,25 +56118,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "What does \"Thirty\" mean?",
+     "ans": "The number 30. Three groups of ten.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     },
     {
      "text": "Which word matches this definition?",
-     "ans": "Hundreds Flat",
+     "ans": "Greater Than",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Which word does this picture show?",
+     "ans": "Eighty",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
    ],
-   "distinct": 8,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -56067,20 +56170,18 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 7,
-    "vocab-match": 4,
-    "choice": 1
+    "vocab-match": 6,
+    "multiple-choice": 6
    },
    "printFormats": {
-    "vocab-mc": 7,
-    "vocab-match": 4,
-    "vocab-tf": 1
+    "vocab-match": 6,
+    "vocab-mc": 6
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 6,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 8,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56088,8 +56189,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 14,
+   "story": 0,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56098,20 +56199,20 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Quarter (Shape)\" mean?",
-     "ans": "One of 4 equal parts of a shape.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     },
     {
-     "text": "What does \"Quarter (Shape)\" mean?",
-     "ans": "One of 4 equal parts of a shape.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     },
     {
-     "text": "What does \"Pentagon\" mean?",
-     "ans": "A flat shape with 5 sides.",
+     "text": "Which word does this picture show?",
+     "ans": "Half of a Shape",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
@@ -56151,20 +56252,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 3,
-    "multiple-choice": 6,
-    "choice": 3
+    "vocab-match": 5,
+    "choice": 2,
+    "multiple-choice": 5
    },
    "printFormats": {
-    "vocab-match": 3,
-    "vocab-mc": 6,
-    "vocab-tf": 3
+    "vocab-match": 5,
+    "vocab-tf": 2,
+    "vocab-mc": 5
    },
    "interactiveTypes": {},
-   "visual": 9,
-   "colourVisual": 9,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 9,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56172,7 +56273,7 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
+   "story": 2,
    "maxWords": 18,
    "worked": 12,
    "workedMax": 2,
@@ -56182,25 +56283,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
+     "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Tally Mark\" mean?",
-     "ans": "A small line used to count. Every 5th line crosses the other",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "True or False: \"Data\" means \"Information you collect, like numbers or facts.\"",
-     "ans": "True",
+     "text": "True or False: \"Tally Mark\" means \"A graph that uses bars to show how many of each thing.\"",
+     "ans": "False",
      "fmt": "vocab-tf",
      "type": "choice"
+    },
+    {
+     "text": "What does \"How Many More\" mean?",
+     "ans": "The difference between two amounts in data.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
-   "distinct": 10,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -56234,20 +56335,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 7,
-    "multiple-choice": 4,
-    "choice": 1
+    "vocab-match": 1,
+    "multiple-choice": 9,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-match": 7,
-    "vocab-mc": 4,
-    "vocab-tf": 1
+    "vocab-match": 1,
+    "vocab-mc": 9,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 5,
-   "colourVisual": 5,
+   "visual": 11,
+   "colourVisual": 11,
    "emoji": 0,
-   "options": 5,
+   "options": 11,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56256,7 +56357,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 12,
+   "maxWords": 13,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56265,31 +56366,31 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
      "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Symbol\" mean?",
-     "ans": "A sign that stands for something. Like + or =.",
+     "text": "What does \"Order in Adding\" mean?",
+     "ans": "You can add numbers in any order and get the same answer.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
+    },
+    {
+     "text": "True or False: \"True\" means \"When both sides of an equation are equal.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
     }
    ],
-   "distinct": 7,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "author",
+    "error": "basic",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -56317,18 +56418,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 6,
-    "multiple-choice": 6
+    "multiple-choice": 6,
+    "vocab-match": 5,
+    "choice": 1
    },
    "printFormats": {
-    "vocab-match": 6,
-    "vocab-mc": 6
+    "vocab-mc": 6,
+    "vocab-match": 5,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 6,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56337,7 +56440,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 0,
-   "maxWords": 7,
+   "maxWords": 11,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56346,25 +56449,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "What does \"Ruler\" mean?",
-     "ans": "A tool used to measure length.",
+     "text": "Which word matches this definition?",
+     "ans": "Half Past",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "What does \"Unit\" mean?",
+     "ans": "A standard amount used to measure.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Measure",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
-   "distinct": 8,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -56398,18 +56501,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 9,
-    "vocab-match": 3
+    "multiple-choice": 4,
+    "vocab-match": 6,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-mc": 9,
-    "vocab-match": 3
+    "vocab-mc": 4,
+    "vocab-match": 6,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 9,
-   "colourVisual": 9,
+   "visual": 6,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 9,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56417,8 +56522,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 7,
+   "story": 1,
+   "maxWords": 16,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56427,14 +56532,8 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "More Than",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Array",
+     "text": "What does \"In All\" mean?",
+     "ans": "A clue word for the total. Add to find it.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
@@ -56443,9 +56542,15 @@
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
+    },
+    {
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 10,
+   "distinct": 7,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -56500,8 +56605,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 15,
+   "story": 0,
+   "maxWords": 13,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56516,16 +56621,16 @@
      "type": "multiple-choice"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Expanded Form",
+     "text": "What does \"Odd Number\" mean?",
+     "ans": "A number that ends in 1, 3, 5, 7, or 9. Cannot be split into",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Word Form",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
    "distinct": 10,
@@ -56561,20 +56666,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "choice": 3,
-    "multiple-choice": 7,
-    "vocab-match": 2
+    "vocab-match": 6,
+    "multiple-choice": 5,
+    "choice": 1
    },
    "printFormats": {
-    "vocab-tf": 3,
-    "vocab-mc": 7,
-    "vocab-match": 2
+    "vocab-match": 6,
+    "vocab-mc": 5,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 10,
-   "colourVisual": 10,
+   "visual": 6,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 10,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56582,8 +56687,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 15,
+   "story": 0,
+   "maxWords": 13,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56592,31 +56697,31 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "True or False: \"Whole\" means \"All of something. Not a part.\"",
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Which word does this picture show?",
+     "ans": "Whole",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "True or False: \"Fraction\" means \"A number that names part of a whole.\"",
      "ans": "True",
      "fmt": "vocab-tf",
      "type": "choice"
-    },
-    {
-     "text": "True or False: \"Thirds\" means \"A number that names part of a whole.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    },
-    {
-     "text": "What does \"Fourths\" mean?",
-     "ans": "The 4 equal parts when you split something into 4.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
     }
    ],
-   "distinct": 12,
+   "distinct": 8,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -56643,20 +56748,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 5,
-    "choice": 1,
-    "multiple-choice": 6
+    "choice": 2,
+    "vocab-match": 3,
+    "multiple-choice": 7
    },
    "printFormats": {
-    "vocab-match": 5,
-    "vocab-tf": 1,
-    "vocab-mc": 6
+    "vocab-tf": 2,
+    "vocab-match": 3,
+    "vocab-mc": 7
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 7,
+   "visual": 9,
+   "colourVisual": 9,
    "emoji": 0,
-   "options": 7,
+   "options": 9,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56664,8 +56769,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 15,
+   "story": 2,
+   "maxWords": 20,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56674,14 +56779,8 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "True or False: \"Parallelogram\" means \"A 4-sided shape with both pairs of opposite sides parallel.\"",
-     "ans": "True",
+     "text": "True or False: \"Sphere\" means \"A 3D shape with two round flat ends and a curved side.\"",
+     "ans": "False",
      "fmt": "vocab-tf",
      "type": "choice"
     },
@@ -56690,9 +56789,15 @@
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
+    },
+    {
+     "text": "What does \"Cone\" mean?",
+     "ans": "A 3D shape with a round flat base and a pointy top.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
-   "distinct": 8,
+   "distinct": 10,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -56726,14 +56831,14 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 6,
     "vocab-match": 5,
-    "choice": 1
+    "multiple-choice": 5,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-mc": 6,
     "vocab-match": 5,
-    "vocab-tf": 1
+    "vocab-mc": 5,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
    "visual": 7,
@@ -56757,8 +56862,14 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Key\" mean?",
-     "ans": "A note on a graph that explains what each symbol means.",
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "What does \"Line Plot\" mean?",
+     "ans": "A graph that uses Xs above a number line to show data.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
@@ -56767,12 +56878,6 @@
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Line Plot",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
     }
    ],
    "distinct": 8,
@@ -56808,20 +56913,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 3,
-    "multiple-choice": 8,
+    "vocab-match": 8,
+    "multiple-choice": 3,
     "choice": 1
    },
    "printFormats": {
-    "vocab-match": 3,
-    "vocab-mc": 8,
+    "vocab-match": 8,
+    "vocab-mc": 3,
     "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 9,
-   "colourVisual": 9,
+   "visual": 4,
+   "colourVisual": 4,
    "emoji": 0,
-   "options": 9,
+   "options": 4,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56829,8 +56934,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 15,
+   "story": 0,
+   "maxWords": 12,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -56839,25 +56944,25 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
      "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Symbol\" mean?",
-     "ans": "A sign or letter that stands for a number or operation.",
+     "text": "What does \"Identity Property of Addition\" mean?",
+     "ans": "Adding 0 to any number keeps it the same.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
-    },
-    {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
     }
    ],
-   "distinct": 10,
+   "distinct": 6,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -56890,20 +56995,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 4,
-    "multiple-choice": 7,
-    "choice": 1
+    "choice": 2,
+    "vocab-match": 2,
+    "multiple-choice": 8
    },
    "printFormats": {
-    "vocab-match": 4,
-    "vocab-mc": 7,
-    "vocab-tf": 1
+    "vocab-tf": 2,
+    "vocab-match": 2,
+    "vocab-mc": 8
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 10,
+   "colourVisual": 10,
    "emoji": 0,
-   "options": 8,
+   "options": 10,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56921,31 +57026,31 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
+     "text": "True or False: \"Foot\" means \"A customary unit of length. 1 foot = 12 inches.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
+    },
+    {
+     "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "Which word does this picture show?",
-     "ans": "Quarter",
+     "text": "What does \"Yard\" mean?",
+     "ans": "A unit to measure length. 3 feet = 1 yard.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
    ],
-   "distinct": 8,
+   "distinct": 12,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "author",
+    "error": "basic",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -56972,20 +57077,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 9,
-    "vocab-match": 2,
+    "multiple-choice": 6,
+    "vocab-match": 5,
     "choice": 1
    },
    "printFormats": {
-    "vocab-mc": 9,
-    "vocab-match": 2,
+    "vocab-mc": 6,
+    "vocab-match": 5,
     "vocab-tf": 1
    },
    "interactiveTypes": {},
-   "visual": 10,
-   "colourVisual": 10,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 10,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -56993,8 +57098,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 16,
+   "story": 0,
+   "maxWords": 13,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57003,8 +57108,8 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Times\" mean?",
-     "ans": "Another word for multiplied by.",
+     "text": "Which word matches this definition?",
+     "ans": "Quotient",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
@@ -57015,19 +57120,19 @@
      "type": "vocab-match"
     },
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "What does \"Multiplication\" mean?",
+     "ans": "A way to add equal groups quickly. Uses the × sign.",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
-   "distinct": 10,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -57056,19 +57161,19 @@
    "empty": 0,
    "answerTypes": {
     "multiple-choice": 5,
-    "vocab-match": 4,
-    "choice": 3
+    "vocab-match": 5,
+    "choice": 2
    },
    "printFormats": {
     "vocab-mc": 5,
-    "vocab-match": 4,
-    "vocab-tf": 3
+    "vocab-match": 5,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 8,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57086,25 +57191,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "Equivalent Fractions",
+     "text": "What does \"One Fourth\" mean?",
+     "ans": "One out of four equal parts. Written 1/4.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "Match each picture to the correct word.",
+     "text": "Which word matches this definition?",
+     "ans": "Fraction on a Number Line",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
-    },
-    {
-     "text": "True or False: \"Fraction of a Set\" means \"One out of eight equal parts. Written 1/8.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
     }
    ],
-   "distinct": 11,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -57137,20 +57242,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 5,
-    "choice": 2,
-    "vocab-match": 5
+    "choice": 3,
+    "vocab-match": 3,
+    "multiple-choice": 6
    },
    "printFormats": {
-    "vocab-mc": 5,
-    "vocab-tf": 2,
-    "vocab-match": 5
+    "vocab-tf": 3,
+    "vocab-match": 3,
+    "vocab-mc": 6
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 6,
+   "visual": 9,
+   "colourVisual": 9,
    "emoji": 0,
-   "options": 7,
+   "options": 9,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57159,7 +57264,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 1,
-   "maxWords": 15,
+   "maxWords": 14,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57168,13 +57273,7 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Trapezoid\" mean?",
-     "ans": "A 4-sided shape with at least one pair of parallel sides.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "True or False: \"Plane Figure\" means \"A polygon with 5 sides.\"",
+     "text": "True or False: \"Rectangle\" means \"A 4-sided shape with all sides equal in length.\"",
      "ans": "False",
      "fmt": "vocab-tf",
      "type": "choice"
@@ -57184,9 +57283,15 @@
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
+    },
+    {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 8,
+   "distinct": 10,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -57220,14 +57325,14 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 6,
+    "multiple-choice": 5,
     "vocab-match": 4,
-    "choice": 2
+    "choice": 3
    },
    "printFormats": {
-    "vocab-mc": 6,
+    "vocab-mc": 5,
     "vocab-match": 4,
-    "vocab-tf": 2
+    "vocab-tf": 3
    },
    "interactiveTypes": {},
    "visual": 8,
@@ -57241,7 +57346,7 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
+   "story": 1,
    "maxWords": 23,
    "worked": 12,
    "workedMax": 2,
@@ -57251,25 +57356,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Scaled Graph\" mean?",
-     "ans": "A bar graph where each unit on the scale equals more than 1.",
+     "text": "Which word matches this definition?",
+     "ans": "Scaled Graph",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
-    },
-    {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
     },
     {
      "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
+    },
+    {
+     "text": "True or False: \"Category\" means \"How many times something happens.\"",
+     "ans": "False",
+     "fmt": "vocab-tf",
+     "type": "choice"
     }
    ],
-   "distinct": 9,
+   "distinct": 10,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -57302,20 +57407,18 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 8,
-    "vocab-match": 2,
-    "choice": 2
+    "multiple-choice": 7,
+    "vocab-match": 5
    },
    "printFormats": {
-    "vocab-mc": 8,
-    "vocab-match": 2,
-    "vocab-tf": 2
+    "vocab-mc": 7,
+    "vocab-match": 5
    },
    "interactiveTypes": {},
-   "visual": 10,
-   "colourVisual": 10,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 10,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57323,8 +57426,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
-   "maxWords": 15,
+   "story": 0,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57334,13 +57437,7 @@
    "samples": [
     {
      "text": "Which word matches this definition?",
-     "ans": "Zero Property of Multiplication",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Open Sentence",
+     "ans": "Variable",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
@@ -57349,15 +57446,21 @@
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
+    },
+    {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 12,
+   "distinct": 8,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -57384,14 +57487,14 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 6,
+    "vocab-match": 2,
     "choice": 4,
-    "vocab-match": 2
+    "multiple-choice": 6
    },
    "printFormats": {
-    "vocab-mc": 6,
+    "vocab-match": 2,
     "vocab-tf": 4,
-    "vocab-match": 2
+    "vocab-mc": 6
    },
    "interactiveTypes": {},
    "visual": 10,
@@ -57405,8 +57508,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
-   "maxWords": 15,
+   "story": 1,
+   "maxWords": 17,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57415,25 +57518,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "PM",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Minute Hand",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "True or False: \"Clockwise\" means \"The direction the hands of a clock move.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
     },
     {
-     "text": "True or False: \"PM\" means \"How much something can hold.\"",
+     "text": "True or False: \"Gallon\" means \"How much something can hold.\"",
      "ans": "False",
      "fmt": "vocab-tf",
      "type": "choice"
     }
    ],
-   "distinct": 10,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -57466,18 +57569,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 6,
-    "multiple-choice": 6
+    "multiple-choice": 6,
+    "vocab-match": 4,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-match": 6,
-    "vocab-mc": 6
+    "vocab-mc": 6,
+    "vocab-match": 4,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 8,
+   "colourVisual": 8,
    "emoji": 0,
-   "options": 6,
+   "options": 8,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57485,8 +57590,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 7,
+   "story": 1,
+   "maxWords": 26,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57495,25 +57600,25 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "Which word matches this definition?",
+     "ans": "Product",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
      "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Quotient",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Multiplicative Comparison",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 7,
+   "distinct": 9,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -57547,20 +57652,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 9,
-    "choice": 1,
-    "vocab-match": 2
+    "vocab-match": 5,
+    "multiple-choice": 5,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-mc": 9,
-    "vocab-tf": 1,
-    "vocab-match": 2
+    "vocab-match": 5,
+    "vocab-mc": 5,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 10,
-   "colourVisual": 10,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 10,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57569,7 +57674,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 1,
-   "maxWords": 18,
+   "maxWords": 16,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57578,31 +57683,31 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "Unit Fraction",
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "What does \"Compose Fraction\" mean?",
+     "ans": "To make a fraction by adding smaller fractions.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Mixed to Improper\" mean?",
-     "ans": "To rewrite a mixed number as an improper fraction.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
      "text": "Which word matches this definition?",
-     "ans": "Decimal",
+     "ans": "Decompose Fraction",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
    ],
-   "distinct": 10,
+   "distinct": 8,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "basic",
+    "error": "author",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -57629,22 +57734,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 6,
-    "multiple-choice": 3,
-    "multi-select-check": 2,
-    "choice": 1
+    "multiple-choice": 6,
+    "vocab-match": 2,
+    "choice": 4
    },
    "printFormats": {
-    "vocab-match": 6,
-    "vocab-mc": 3,
-    "multi-select": 2,
-    "vocab-tf": 1
+    "vocab-mc": 6,
+    "vocab-match": 2,
+    "vocab-tf": 4
    },
    "interactiveTypes": {},
-   "visual": 4,
-   "colourVisual": 4,
+   "visual": 10,
+   "colourVisual": 10,
    "emoji": 0,
-   "options": 6,
+   "options": 10,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57652,8 +57755,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 14,
+   "story": 3,
+   "maxWords": 23,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57662,31 +57765,31 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "Which word matches this definition?",
+     "ans": "Line of Symmetry",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
      "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Isosceles Triangle\" mean?",
-     "ans": "A triangle with at least 2 equal sides.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "Which word matches this definition?",
-     "ans": "Point",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 8,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "author",
+    "error": "basic",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -57696,7 +57799,6 @@
     "host": "chart-table",
     "special": [
      "flashcards",
-     "hands-sort",
      "hands-match"
     ],
     "reviewed": true,
@@ -57714,20 +57816,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 3,
-    "vocab-match": 6,
-    "choice": 3
+    "choice": 1,
+    "vocab-match": 5,
+    "multiple-choice": 6
    },
    "printFormats": {
-    "vocab-mc": 3,
-    "vocab-match": 6,
-    "vocab-tf": 3
+    "vocab-tf": 1,
+    "vocab-match": 5,
+    "vocab-mc": 6
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 6,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -57735,8 +57837,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 13,
+   "story": 1,
+   "maxWords": 15,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57745,10 +57847,10 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "Category",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "True or False: \"Category\" means \"The number that appears most often in a data set.\"",
+     "ans": "False",
+     "fmt": "vocab-tf",
+     "type": "choice"
     },
     {
      "text": "Match each word to its definition.",
@@ -57757,10 +57859,10 @@
      "type": "vocab-match"
     },
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "What does \"Range\" mean?",
+     "ans": "The difference between the largest and smallest values in a ",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
    "distinct": 8,
@@ -57796,88 +57898,6 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "choice": 1,
-    "vocab-match": 6,
-    "multiple-choice": 5
-   },
-   "printFormats": {
-    "vocab-tf": 1,
-    "vocab-match": 6,
-    "vocab-mc": 5
-   },
-   "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
-   "emoji": 0,
-   "options": 6,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 0,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 1,
-   "maxWords": 23,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 3,
-   "payloadKeys": {},
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "True or False: \"Composite Number\" means \"The rules for which operation to do first. Parentheses, then × and ÷, then + and -.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    },
-    {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "What does \"Input-Output Table\" mean?",
-     "ans": "A table that uses a rule to turn each input into an output.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    }
-   ],
-   "distinct": 8,
-   "printSize": "wide",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "chart-table",
-    "special": [
-     "flashcards",
-     "hands-match"
-    ],
-    "reviewed": true,
-    "verdict": "fix",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "vocabulary",
-   "skillId": "vocab_grade_4_measurement",
-   "label": "Math Vocabulary – Grade 4: Measurement (Match)",
-   "retired": false,
-   "grade": "4",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
     "choice": 2,
     "vocab-match": 6,
     "multiple-choice": 4
@@ -57899,8 +57919,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
-   "maxWords": 17,
+   "story": 1,
+   "maxWords": 14,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57909,7 +57929,7 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "True or False: \"Quart\" means \"A unit to measure liquid. 2 cups = 1 pint.\"",
+     "text": "True or False: \"Multiple\" means \"Two numbers that multiply together to give a product.\"",
      "ans": "False",
      "fmt": "vocab-tf",
      "type": "choice"
@@ -57952,10 +57972,10 @@
   },
   {
    "categoryId": "vocabulary",
-   "skillId": "vocab_grade_5_operations",
-   "label": "Math Vocabulary – Grade 5: Operations (Match)",
+   "skillId": "vocab_grade_4_measurement",
+   "label": "Math Vocabulary – Grade 4: Measurement (Match)",
    "retired": false,
-   "grade": "5",
+   "grade": "4",
    "n": 12,
    "errors": [],
    "empty": 0,
@@ -57981,8 +58001,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 20,
+   "story": 2,
+   "maxWords": 17,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -57991,8 +58011,8 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "What does \"Distributive Property\" mean?",
-     "ans": "A way to multiply by breaking one factor into parts.",
+     "text": "What does \"Cup\" mean?",
+     "ans": "A unit to measure liquid. 8 ounces = 1 cup.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
@@ -58004,7 +58024,89 @@
     },
     {
      "text": "Which word matches this definition?",
-     "ans": "Evaluate",
+     "ans": "Convert",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    }
+   ],
+   "distinct": 7,
+   "printSize": "wide",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "chart-table",
+    "special": [
+     "flashcards",
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "fix",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "vocabulary",
+   "skillId": "vocab_grade_5_operations",
+   "label": "Math Vocabulary – Grade 5: Operations (Match)",
+   "retired": false,
+   "grade": "5",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "vocab-match": 5,
+    "multiple-choice": 6,
+    "choice": 1
+   },
+   "printFormats": {
+    "vocab-match": 5,
+    "vocab-mc": 6,
+    "vocab-tf": 1
+   },
+   "interactiveTypes": {},
+   "visual": 7,
+   "colourVisual": 7,
+   "emoji": 0,
+   "options": 7,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 0,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 1,
+   "maxWords": 19,
+   "worked": 12,
+   "workedMax": 2,
+   "solSteps": 12,
+   "solStepsMax": 3,
+   "payloadKeys": {},
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Distributive Property",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
@@ -58043,20 +58145,18 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 5,
-    "multiple-choice": 4,
-    "choice": 3
+    "vocab-match": 3,
+    "multiple-choice": 9
    },
    "printFormats": {
-    "vocab-match": 5,
-    "vocab-mc": 4,
-    "vocab-tf": 3
+    "vocab-match": 3,
+    "vocab-mc": 9
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 7,
+   "visual": 9,
+   "colourVisual": 9,
    "emoji": 0,
-   "options": 7,
+   "options": 9,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58064,8 +58164,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
-   "maxWords": 20,
+   "story": 0,
+   "maxWords": 7,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58074,25 +58174,25 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
      "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Add Decimals\" mean?",
-     "ans": "Line up the decimal points and add column by column.",
+     "text": "Which word matches this definition?",
+     "ans": "Common Denominator",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
-    },
-    {
-     "text": "True or False: \"Improper Fraction\" means \"Multiply tops together and bottoms together.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
     }
    ],
-   "distinct": 9,
+   "distinct": 10,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -58125,18 +58225,18 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 6,
-    "multiple-choice": 6
+    "vocab-match": 3,
+    "multiple-choice": 9
    },
    "printFormats": {
-    "vocab-match": 6,
-    "vocab-mc": 6
+    "vocab-match": 3,
+    "vocab-mc": 9
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 9,
+   "colourVisual": 9,
    "emoji": 0,
-   "options": 6,
+   "options": 9,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58154,25 +58254,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
      "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Volume\" mean?",
-     "ans": "The space inside a 3D shape. Measured in cubic units.",
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Origin",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
    ],
-   "distinct": 8,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -58206,20 +58306,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 4,
-    "choice": 2,
-    "multiple-choice": 6
+    "choice": 3,
+    "vocab-match": 5,
+    "multiple-choice": 4
    },
    "printFormats": {
-    "vocab-match": 4,
-    "vocab-tf": 2,
-    "vocab-mc": 6
+    "vocab-tf": 3,
+    "vocab-match": 5,
+    "vocab-mc": 4
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 8,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58227,8 +58327,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 2,
-   "maxWords": 18,
+   "story": 3,
+   "maxWords": 17,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58237,25 +58337,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each word to its definition.",
+     "text": "True or False: \"Line Plot\" means \"Any way to show data, like a graph or table.\"",
+     "ans": "False",
+     "fmt": "vocab-tf",
+     "type": "choice"
+    },
+    {
+     "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
-    },
-    {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
+     "text": "True or False: \"Outlier\" means \"A number much bigger or smaller than the rest of the data.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
     }
    ],
-   "distinct": 9,
+   "distinct": 8,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -58288,20 +58388,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "choice": 3,
-    "vocab-match": 4,
-    "multiple-choice": 5
+    "vocab-match": 6,
+    "multiple-choice": 3,
+    "choice": 3
    },
    "printFormats": {
-    "vocab-tf": 3,
-    "vocab-match": 4,
-    "vocab-mc": 5
+    "vocab-match": 6,
+    "vocab-mc": 3,
+    "vocab-tf": 3
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 6,
+   "colourVisual": 6,
    "emoji": 0,
-   "options": 8,
+   "options": 6,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58309,8 +58409,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 3,
-   "maxWords": 17,
+   "story": 2,
+   "maxWords": 15,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58319,25 +58419,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "True or False: \"Parentheses\" means \"Curly brackets { }. Used to group in nested expressions.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    },
-    {
-     "text": "Match each definition to the correct word.",
+     "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
      "text": "Which word matches this definition?",
-     "ans": "Corresponding Terms",
+     "ans": "Order of Operations",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
+     "text": "Which word matches this definition?",
+     "ans": "Coefficient",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     }
    ],
-   "distinct": 10,
+   "distinct": 8,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -58371,13 +58471,13 @@
    "empty": 0,
    "answerTypes": {
     "vocab-match": 7,
-    "choice": 2,
-    "multiple-choice": 3
+    "multiple-choice": 3,
+    "choice": 2
    },
    "printFormats": {
     "vocab-match": 7,
-    "vocab-tf": 2,
-    "vocab-mc": 3
+    "vocab-mc": 3,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
    "visual": 5,
@@ -58392,7 +58492,7 @@
    "maxOperand": 0,
    "ops": {},
    "story": 2,
-   "maxWords": 18,
+   "maxWords": 16,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58401,7 +58501,7 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each definition to the correct word.",
+     "text": "Match each word to its definition.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
@@ -58413,10 +58513,10 @@
      "type": "vocab-match"
     },
     {
-     "text": "True or False: \"Convert Customary Units\" means \"A temperature scale. Water freezes at 0°C and boils at 100°C.\"",
-     "ans": "False",
-     "fmt": "vocab-tf",
-     "type": "choice"
+     "text": "What does \"Fahrenheit\" mean?",
+     "ans": "A temperature scale. Water freezes at 32°F and boils at 212°",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
     }
    ],
    "distinct": 6,
@@ -58452,18 +58552,18 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "vocab-match": 5,
-    "multiple-choice": 7
+    "multiple-choice": 10,
+    "vocab-match": 2
    },
    "printFormats": {
-    "vocab-match": 5,
-    "vocab-mc": 7
+    "vocab-mc": 10,
+    "vocab-match": 2
    },
    "interactiveTypes": {},
-   "visual": 7,
-   "colourVisual": 7,
+   "visual": 10,
+   "colourVisual": 10,
    "emoji": 0,
-   "options": 7,
+   "options": 10,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58481,31 +58581,31 @@
    "stateLeak": false,
    "samples": [
     {
+     "text": "Which word matches this definition?",
+     "ans": "Negative Number",
+     "fmt": "vocab-mc",
+     "type": "multiple-choice"
+    },
+    {
      "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Negative Number\" mean?",
-     "ans": "A number less than 0. Has a minus sign in front.",
+     "text": "What does \"Reciprocal\" mean?",
+     "ans": "A fraction flipped over. The product of a number and its rec",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
-    },
-    {
-     "text": "Match each word to its definition.",
-     "ans": "[object Object]",
-     "fmt": "vocab-match",
-     "type": "vocab-match"
     }
    ],
-   "distinct": 9,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
     "core": "ready",
     "model": "basic",
-    "error": "author",
+    "error": "basic",
     "subskill": "author",
     "stretch": "author",
     "word": "wrap",
@@ -58533,20 +58633,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 7,
-    "vocab-match": 4,
-    "choice": 1
+    "multiple-choice": 5,
+    "vocab-match": 5,
+    "choice": 2
    },
    "printFormats": {
-    "vocab-mc": 7,
-    "vocab-match": 4,
-    "vocab-tf": 1
+    "vocab-mc": 5,
+    "vocab-match": 5,
+    "vocab-tf": 2
    },
    "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
+   "visual": 7,
+   "colourVisual": 7,
    "emoji": 0,
-   "options": 8,
+   "options": 7,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58554,8 +58654,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 12,
+   "story": 2,
+   "maxWords": 17,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58565,21 +58665,21 @@
    "samples": [
     {
      "text": "Which word matches this definition?",
-     "ans": "Unit Rate",
+     "ans": "Compare Rational Numbers",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Subtract Mixed Numbers\" mean?",
-     "ans": "Subtract the fractions and wholes. Borrow from the whole if ",
+     "text": "What does \"Divide Mixed Numbers\" mean?",
+     "ans": "Change to improper fractions and multiply by the reciprocal.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "What does \"Double Number Line\" mean?",
-     "ans": "Two number lines stacked to show equivalent ratios.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
    "distinct": 9,
@@ -58615,20 +58715,20 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "multiple-choice": 5,
-    "vocab-match": 6,
-    "choice": 1
+    "choice": 5,
+    "multiple-choice": 4,
+    "vocab-match": 3
    },
    "printFormats": {
-    "vocab-mc": 5,
-    "vocab-match": 6,
-    "vocab-tf": 1
+    "vocab-tf": 5,
+    "vocab-mc": 4,
+    "vocab-match": 3
    },
    "interactiveTypes": {},
-   "visual": 6,
-   "colourVisual": 6,
+   "visual": 9,
+   "colourVisual": 9,
    "emoji": 0,
-   "options": 6,
+   "options": 9,
    "hint": 12,
    "keyAns": 12,
    "numericAns": 0,
@@ -58636,8 +58736,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 1,
-   "maxWords": 16,
+   "story": 3,
+   "maxWords": 23,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58646,25 +58746,25 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Which word matches this definition?",
-     "ans": "Image",
+     "text": "True or False: \"Preimage\" means \"The original shape before a transformation.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
+    },
+    {
+     "text": "What does \"Scale Factor\" mean?",
+     "ans": "The number you multiply each side by in a dilation.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Distance on Coordinate Plane",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "What does \"Reflection\" mean?",
-     "ans": "A flip. Mirrors a shape across a line.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 8,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -58692,88 +58792,6 @@
    "categoryId": "vocabulary",
    "skillId": "vocab_grade_6_data",
    "label": "Math Vocabulary – Grade 6: Data (Match)",
-   "retired": false,
-   "grade": "6",
-   "n": 12,
-   "errors": [],
-   "empty": 0,
-   "answerTypes": {
-    "choice": 1,
-    "multiple-choice": 7,
-    "vocab-match": 4
-   },
-   "printFormats": {
-    "vocab-tf": 1,
-    "vocab-mc": 7,
-    "vocab-match": 4
-   },
-   "interactiveTypes": {},
-   "visual": 8,
-   "colourVisual": 8,
-   "emoji": 0,
-   "options": 8,
-   "hint": 12,
-   "keyAns": 12,
-   "numericAns": 0,
-   "abop": 0,
-   "maxDigits": 0,
-   "maxOperand": 0,
-   "ops": {},
-   "story": 1,
-   "maxWords": 15,
-   "worked": 12,
-   "workedMax": 2,
-   "solSteps": 12,
-   "solStepsMax": 3,
-   "payloadKeys": {},
-   "stateLeak": false,
-   "samples": [
-    {
-     "text": "True or False: \"Sample\" means \"A small group used to learn about a bigger group.\"",
-     "ans": "True",
-     "fmt": "vocab-tf",
-     "type": "choice"
-    },
-    {
-     "text": "What does \"Population\" mean?",
-     "ans": "The whole group being studied.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    },
-    {
-     "text": "What does \"Sample\" mean?",
-     "ans": "A small group used to learn about a bigger group.",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
-    }
-   ],
-   "distinct": 10,
-   "printSize": "wide",
-   "roles": {
-    "key": "ready",
-    "core": "ready",
-    "model": "basic",
-    "error": "author",
-    "subskill": "author",
-    "stretch": "author",
-    "word": "wrap",
-    "fact": "n/a"
-   },
-   "pages": {
-    "host": "chart-table",
-    "special": [
-     "flashcards",
-     "hands-match"
-    ],
-    "reviewed": true,
-    "verdict": "fix",
-    "mergeInto": ""
-   }
-  },
-  {
-   "categoryId": "vocabulary",
-   "skillId": "vocab_grade_6_algebra",
-   "label": "Math Vocabulary – Grade 6: Algebra (Match)",
    "retired": false,
    "grade": "6",
    "n": 12,
@@ -58810,7 +58828,7 @@
    "samples": [
     {
      "text": "Which word matches this definition?",
-     "ans": "Function",
+     "ans": "Frequency Table",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
@@ -58852,8 +58870,8 @@
   },
   {
    "categoryId": "vocabulary",
-   "skillId": "vocab_grade_6_measurement",
-   "label": "Math Vocabulary – Grade 6: Measurement (Match)",
+   "skillId": "vocab_grade_6_algebra",
+   "label": "Math Vocabulary – Grade 6: Algebra (Match)",
    "retired": false,
    "grade": "6",
    "n": 12,
@@ -58861,13 +58879,13 @@
    "empty": 0,
    "answerTypes": {
     "vocab-match": 3,
-    "multiple-choice": 7,
-    "choice": 2
+    "multiple-choice": 8,
+    "choice": 1
    },
    "printFormats": {
     "vocab-match": 3,
-    "vocab-mc": 7,
-    "vocab-tf": 2
+    "vocab-mc": 8,
+    "vocab-tf": 1
    },
    "interactiveTypes": {},
    "visual": 9,
@@ -58881,8 +58899,8 @@
    "maxDigits": 0,
    "maxOperand": 0,
    "ops": {},
-   "story": 0,
-   "maxWords": 13,
+   "story": 1,
+   "maxWords": 16,
    "worked": 12,
    "workedMax": 2,
    "solSteps": 12,
@@ -58891,25 +58909,107 @@
    "stateLeak": false,
    "samples": [
     {
-     "text": "Match each word to its definition.",
+     "text": "Match each definition to the correct word.",
      "ans": "[object Object]",
      "fmt": "vocab-match",
      "type": "vocab-match"
     },
     {
-     "text": "What does \"Precision\" mean?",
-     "ans": "How exact a measurement is. More decimal places = more preci",
+     "text": "What does \"Function\" mean?",
+     "ans": "A rule where each input has exactly one output.",
      "fmt": "vocab-mc",
      "type": "multiple-choice"
     },
     {
-     "text": "Which word matches this definition?",
-     "ans": "Scale Drawing",
-     "fmt": "vocab-mc",
-     "type": "multiple-choice"
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
     }
    ],
-   "distinct": 9,
+   "distinct": 10,
+   "printSize": "wide",
+   "roles": {
+    "key": "ready",
+    "core": "ready",
+    "model": "basic",
+    "error": "author",
+    "subskill": "author",
+    "stretch": "author",
+    "word": "wrap",
+    "fact": "n/a"
+   },
+   "pages": {
+    "host": "chart-table",
+    "special": [
+     "flashcards",
+     "hands-match"
+    ],
+    "reviewed": true,
+    "verdict": "fix",
+    "mergeInto": ""
+   }
+  },
+  {
+   "categoryId": "vocabulary",
+   "skillId": "vocab_grade_6_measurement",
+   "label": "Math Vocabulary – Grade 6: Measurement (Match)",
+   "retired": false,
+   "grade": "6",
+   "n": 12,
+   "errors": [],
+   "empty": 0,
+   "answerTypes": {
+    "choice": 2,
+    "vocab-match": 8,
+    "multiple-choice": 2
+   },
+   "printFormats": {
+    "vocab-tf": 2,
+    "vocab-match": 8,
+    "vocab-mc": 2
+   },
+   "interactiveTypes": {},
+   "visual": 4,
+   "colourVisual": 4,
+   "emoji": 0,
+   "options": 4,
+   "hint": 12,
+   "keyAns": 12,
+   "numericAns": 0,
+   "abop": 0,
+   "maxDigits": 0,
+   "maxOperand": 0,
+   "ops": {},
+   "story": 2,
+   "maxWords": 17,
+   "worked": 12,
+   "workedMax": 2,
+   "solSteps": 12,
+   "solStepsMax": 3,
+   "payloadKeys": {},
+   "stateLeak": false,
+   "samples": [
+    {
+     "text": "True or False: \"Formula\" means \"An equation that gives a rule for computing something.\"",
+     "ans": "True",
+     "fmt": "vocab-tf",
+     "type": "choice"
+    },
+    {
+     "text": "Match each definition to the correct word.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    },
+    {
+     "text": "Match each word to its definition.",
+     "ans": "[object Object]",
+     "fmt": "vocab-match",
+     "type": "vocab-match"
+    }
+   ],
+   "distinct": 6,
    "printSize": "wide",
    "roles": {
     "key": "ready",
@@ -58982,7 +59082,7 @@
     },
     {
      "text": "Write the letter of its picture next to each word.",
-     "ans": "B, C, A",
+     "ans": "C, A, B",
      "fmt": "vocab-match",
      "type": "text"
     }
@@ -59047,24 +59147,24 @@
    "samples": [
     {
      "text": "Look at the picture. Tap its word.",
-     "ans": "odd",
+     "ans": "left",
      "fmt": "vocab-match",
      "type": "text"
     },
     {
      "text": "Look at the picture. Tap its word.",
-     "ans": "input",
+     "ans": "distributive",
      "fmt": "vocab-match",
      "type": "text"
     },
     {
      "text": "Look at the picture. Tap its word.",
-     "ans": "identity",
+     "ans": "total",
      "fmt": "vocab-match",
      "type": "text"
     }
    ],
-   "distinct": 9,
+   "distinct": 11,
    "printSize": "wide",
    "roles": {
     "key": "ready",
