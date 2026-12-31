@@ -1746,6 +1746,9 @@ async function keypadTouch() {
             await empty(); await tap(3); await tap(5); await tapBox(page);
             for (let q = 0; q < 2; q++) await tap('del');
             if ((await val()).join('')) no(`${at}: two Deletes from the ones box leave "${(await val()).join('|')}"`);
+            await tap(5); await tap(3);
+            const w1 = await val();
+            if (w1.join('') !== two || (boxes > 1 && w1[boxes - 1] !== '5')) no(`${at}: 5, 3 after Delete emptied the answer writes "${w1.join('|')}"`);
             const g = await page.evaluate(() => { const c = document.querySelector('.mq-lp-check').getBoundingClientRect(), n = document.querySelector('.mq-lp-next').getBoundingClientRect(); return { gap: n.left - c.right, dy: Math.abs(n.top - c.top) }; });
             if (g.gap < 0 || g.gap > 40 || g.dy > 4) no(`${at}: Check is ${Math.round(g.gap)} px from Next, not beside it`);
         } catch (e) { no(`${at}: ${e.message}`); } finally { await h.close(); }

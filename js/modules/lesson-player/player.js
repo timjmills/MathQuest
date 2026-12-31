@@ -1038,6 +1038,8 @@ function padKey(key) {
         try { inp.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
         inp.value = inp.value.slice(0, -1);
         inp.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward' }));
+        // (an emptied answer starts again at the ones box)
+        if (!valueOf()) focusCaret(false);
         return;
     }
     const a = inp.selectionStart, b = inp.selectionEnd;
