@@ -152,7 +152,7 @@ function canonicalHostInPage(selector) {
  * missed a background image, a filter and every ::before): the timer, the streak, the caret and every animation stop, and
  * nothing else changes. The renderer shoots the host once more under it and hashes that picture.
  */
-const STILL_CSS = `*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
+const STILL_CSS = `*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; caret-color: transparent !important; }
 [id*="imer"], [class*="timer"], [class*="Timer"], .xp-display, .streak-display { visibility: hidden !important; }`;
 
 /**

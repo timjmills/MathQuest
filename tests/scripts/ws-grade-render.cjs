@@ -144,6 +144,9 @@ async function lookOf(page, shoot, file) {
             // a rule marked !important keeps its own transition (the focus ring's glow was caught half way): end those by hand
             const end = () => { for (const a of document.getAnimations()) { try { a.finish(); } catch (e) { a.cancel(); } } };
             await two(); end(); await two(); end();
+            // a page still gliding to its first answer box puts the sticky bar at another height each time
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            await two();
         });
         const buf = await shoot({});
         if (process.env.MQ_GOLDEN_DUMP && file) fs.writeFileSync(file.replace(/\.png$/, '') + '.still.png', buf);

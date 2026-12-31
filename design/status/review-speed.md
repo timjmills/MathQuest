@@ -3,10 +3,10 @@ Title: Split, grouped and narrow reviews
 Session: —
 Branch: claude/project-thread-y1l60r
 Owner of files: tests/scripts/ws-review-plan.mjs; the review sections of RUBRIC.md; design/lessons-first/briefs/critic-*.md
-State: fix
+State: critic
 Updated: 2026-12-31
 Builder profile: mq-opus-medium
-Critic rounds: 1, FAIL (lowest 4)
+Critic rounds: 2, FAIL (lowest 5); r3 is the last round (round cap)
 
 ## Now
 - Items 2-4 of the review speed-ups the owner approved on 2026-12-31. Item 1 (missing checks) is another lane.
@@ -38,3 +38,24 @@ Critic rounds: 1, FAIL (lowest 4)
 
 **Automatic checks:** a verdict tool needs planted failures (a lost page, a skipped page, an escalation) before its first critic.
 **Speed-ups:** none lost to waiting; the critic took 12 minutes.
+
+## Critic r2, narrow (e19d93d1): FAIL 7 / 5 / 9 / 8. Root cause, fixes and checks
+**Root cause (a false OK, two rounds running):** the verdict trusted what the render and the import had written down. Now it is
+derived from the PLAN: every page the sample file asks for must be there, with its key, graded in this round's terms. The import,
+re-render and missing rules are pure functions (`ws-golden.cjs` askedOf / missingAfter / carryForward / importScores), and the
+self-test's **harm table** starts from a review that passes and applies 21 ways of harming it; each one must stop the verdict.
+| Finding | Fix |
+|---|---|
+| N1 a failed role the engine then refuses became a note | a role that had pages is never a note |
+| N2 a `--limit` render passed | compared with the plan's sample file, or the list the manifest keeps |
+| N3 `--resume` lost a thrown screen host | one function gives the asked hosts on both paths; `--recheck --resume` is refused |
+| N4 old or other-run grades overwrote a lower score | a round older than the review's is refused; one round keeps the lowest, whoever graded |
+| N5 a re-render dropped the escalation | carried forward |
+| N6 the defect text of the lower grade was lost | caps and defects of both are kept |
+| N7 four briefs cited the wrong RUBRIC section | section 4.1 |
+| N8 the pulse restarted before the page was measured | measured first |
+Found in the trial run, not by the critic: an online worksheet caught while scrolling looked changed; the page is now put at the top first.
+
+**Trial run** (addition:add_wp_10, 19 page types): `--limit 1` with all 9s is refused; the whole render passes (42 pages).
+**Automatic checks:** the harm table is the check a verdict tool needs before its first critic. **Speed-ups:** list the harms once
+and build from the plan, instead of closing the holes a critic happens to find.
