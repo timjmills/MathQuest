@@ -23,7 +23,7 @@
 // app's print branches.
 
 import { generateQuestionFor as _generateQuestionFor, configuredItem } from './generate-question.js';
-import { resetPageDeals, setDealPin, retryPlace } from './page-deal.js';
+import { resetPageDeals, setDealPin, retryPlace, clickAllKey } from './page-deal.js';
 import { chartOfQ, cwKey, cwExt, chartGivesAway, setChartSheet, setChartEdge, setChartPageGrid, setChartLesson, setChartPart, setChartAsked } from './chart-giveaway.js';
 import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
@@ -467,7 +467,8 @@ export function signature(q) {
         if (dk) return `dk|${dk}`;
     } catch (e) { /* fall through to the drawn identity */ }
     const payload = q.cell && q.cell.payload ? JSON.stringify(q.cell.payload) : '';
-    const ans = typeof q.ans === 'object' ? JSON.stringify(q.ans) : String(q.ans);
+    // (a "click ALL" item's answer is the ids of its places: the same choices in another order are the same item)
+    const ans = clickAllKey(q) || (typeof q.ans === 'object' ? JSON.stringify(q.ans) : String(q.ans));
     return `${String(q.text || '').replace(/\s+/g, ' ').trim()}|${ans}|${payload}`;
 }
 

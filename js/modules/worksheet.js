@@ -5,7 +5,7 @@ import { isOrderFreeFamily, familyBoxVerdict } from './number-family-check.js';
 import { updateSkillProgress } from './progress.js';
 import { SKILLS, isMixedMetaSkill } from './data.js';
 import { shuffle, normalizeText } from './utils.js';
-import { retryPlace } from './page-deal.js';
+import { retryPlace, clickAllKey } from './page-deal.js';
 import { isTimeSkill, timeAnswersMatch } from './answer-check.js';
 import { openZoomModal, ZOOM_CLICK_IS_ANSWER_TYPES } from './question-render.js';
 import { generateQuestion, generateQuestionFor } from './generate-question.js';
@@ -841,7 +841,7 @@ export function initWorksheet() {
 function _wsItemKey(q) {
     if (!q) return '';
     if (typeof q.dupKey === 'string' && q.dupKey) return `dup:${q.dupKey}`;   // as print-sheet.js signature()
-    return plainText(q.text) + '\u0001' + String(q.ans) + '\u0001' + plainText(q.visual || '');
+    return plainText(q.text) + '\u0001' + (clickAllKey(q) || String(q.ans)) + '\u0001' + plainText(q.visual || '');
 }
 const WS_K2_POOL_CATS = new Set(['counting', 'comparing', 'composing', 'counting_mixed']);
 // a kit member the SCREEN draws as its kit twin (the paper cell's static twin, or its build model):

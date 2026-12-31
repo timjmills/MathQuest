@@ -20,6 +20,7 @@ import { isTeacher, note, goQuizzes } from './teacher-quiz-ui.js';
 import { quizQuestionData } from './quiz-take.js';
 import { roleOptions } from './sheet/index.js';
 import { dealPastWindows } from './chart-giveaway.js';
+import { clickAllKey } from './page-deal.js';
 
 // ========= MODULE STATE =========
 const qb = {
@@ -881,8 +882,7 @@ export function moveQuestionToSection(fromSIdx, qIdx, toSIdx) {
 /** What tells two questions apart for the pupil: the words, the drawing and the answer (choices in any order). */
 function questionKey(d) {
     const payload = d.cell && d.cell.payload;
-    const labels = (Array.isArray(d.options) ? d.options : []).map((o) => (o && typeof o === 'object' ? o.label : String(o))).sort();
-    return JSON.stringify([d.text, d.answerType === 'multi-select-check' ? labels : d.ans, payload || d.visual || '']).replace(/\bid=\\"[^"\\]*\\"|#[\w-]+/g, '');
+    return JSON.stringify([d.text, clickAllKey(d) || d.ans, payload || d.visual || '']).replace(/\bid=\\"[^"\\]*\\"|#[\w-]+/g, '');
 }
 /** A question the section does not hold yet: up to 24 draws, the last one stands when the skill has no more. */
 function dealNewQuestion(gen, others) {

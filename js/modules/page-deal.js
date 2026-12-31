@@ -189,6 +189,12 @@ export function retryPlace(at, attempt, fixed) {
     return attempt >= fixed ? at + 6 * (attempt - Math.floor(fixed) + 1) + (attempt % 5) : at;
 }
 
+/** What a "click ALL" item offers, in any order (its `ans` is only the ids of the places the right choices landed in); '' for any other item. */
+export function clickAllKey(q) {
+    if (!q || q.answerType !== 'multi-select-check' || !Array.isArray(q.options)) return '';
+    return q.options.map((o) => JSON.stringify(o && typeof o === 'object' ? Object.assign({}, o, { id: 0 }) : o)).sort().join('~');
+}
+
 /** One element of `list`, dealt under `key` (see dealIndex). */
 export function dealPick(key, list, weights = null) {
     if (!Array.isArray(list) || !list.length) return undefined;
