@@ -2,7 +2,7 @@
 
 > **2026-11-07 — current work order: `design/LESSONS_FIRST_PLAN.md`.** The owner made the K–5 short and long lessons of all
 > CCSS lessons, and the skill families they practise, the first priority (STATUS 2026-11-07), unit by unit by time of year,
-> every agent on Opus 5.5 medium, stop near 70 % of the weekly limit. That plan brings §1.6.5 "Lessons" and E4 forward (they
+> every agent on Opus 5.6 medium, stop near 70 % of the weekly limit. That plan brings §1.6.5 "Lessons" and E4 forward (they
 > were "a later wave"), parks E1–E3 for skills no lesson uses, and says which queued lanes move up or wait (its §2.3). The
 > queue is generated: `node tests/scripts/ws-lessons-first-queue.cjs` → `design/lessons-first/QUEUE.md`.
 
@@ -645,8 +645,8 @@ shows less, the next audit says why.
 
 Owner: "did you also decide when to use different opus 5.5 efforts and also when to do mechanical checks vs. other
 types of checks". The rules were spread over §1.2–§1.6; this section sets them out in one place, and S7 writes them
-into CLAUDE.md "Agents" and `design/audit/LESSONS_LEARNED.md`. Every agent is Opus 5.5, called with `model: "opus"` and
-the profile below. The effort comes from the profile, and medium is the ceiling (CLAUDE.md "Agents").
+into CLAUDE.md "Agents" and `design/audit/LESSONS_LEARNED.md`. Every agent is Opus 5.6 (owner, 2026-12-31), called with
+the profile below, which pins the model. The effort comes from the profile, and medium is the ceiling (CLAUDE.md "Agents").
 
 **Which effort**
 
