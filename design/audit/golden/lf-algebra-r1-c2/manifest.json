@@ -4,7 +4,7 @@
  "name": "lf-algebra-r1-c2",
  "template": null,
  "envelope": null,
- "args": "--sample /tmp/rev1/critic-2.sample.json --golden diff --recheck --golden-name lf-algebra-r1-c2 --round 2",
+ "args": "--sample /tmp/rev1/critic-2.sample.json --golden diff --golden-name lf-algebra-r1-c2 --recheck --round 3",
  "ruleSet": "87bd7550687a9ddb",
  "ruleSetFiles": {
   "design/audit/RUBRIC.md": "4e96cfffaedcecae",
@@ -14,7 +14,7 @@
   "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
   "design/PROBLEM_TYPES.md": "5eb4215072665045"
  },
- "round": 2,
+ "round": 3,
  "written": "2026-12-31",
  "renders": "tests/audit-runs/golden-diff/lf-algebra-r1-c2",
  "skills": [
@@ -415,8 +415,8 @@
    "optsKey": null,
    "seed": 86618,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep14/error-analysis-L-key-p1.png",
-   "pixelHash": "853736f913869292",
-   "contentHash": "b3e007cb52f8bfc4",
+   "pixelHash": "6b86fb12e7f48b17",
+   "contentHash": "76c3a75458a2b78c",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -454,11 +454,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "b3e007cb52f8bfc4",
+    "contentHash": "76c3a75458a2b78c",
     "commit": null,
-    "line": 118
+    "line": 71
    },
    "defects": [
     "MN20 · C1 · instruction or step text · two actions in one instruction line, check a box and fix it",
@@ -480,8 +480,8 @@
    "optsKey": null,
    "seed": 86618,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep14/error-analysis-L-p1.png",
-   "pixelHash": "1dae48722adf836c",
-   "contentHash": "c57ae8191d562ce3",
+   "pixelHash": "b2581d2bc5eb05bd",
+   "contentHash": "ad26f7ea88ca9721",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -518,11 +518,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "c57ae8191d562ce3",
+    "contentHash": "ad26f7ea88ca9721",
     "commit": null,
-    "line": 117
+    "line": 70
    },
    "defects": [
     "MN20 · C1 · instruction or step text · two actions in one instruction line, check a box and fix it",
@@ -544,8 +544,8 @@
    "optsKey": null,
    "seed": 86617,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep13/error-analysis-M-key-p1.png",
-   "pixelHash": "ec2adaa9cdcaf12c",
-   "contentHash": "029ad62f76593ce6",
+   "pixelHash": "3b088470fd06521b",
+   "contentHash": "e3a46ad8334571fe",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -583,11 +583,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "029ad62f76593ce6",
+    "contentHash": "e3a46ad8334571fe",
     "commit": null,
-    "line": 116
+    "line": 69
    },
    "defects": [
     "MN20 · C1 · instruction or step text · two actions in one instruction line, check a box and fix it",
@@ -609,8 +609,8 @@
    "optsKey": null,
    "seed": 86617,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep13/error-analysis-M-p1.png",
-   "pixelHash": "f2f6d06bfc39e50f",
-   "contentHash": "60ee387349ee62ff",
+   "pixelHash": "44a4b516599f66f3",
+   "contentHash": "293154cd75c01c21",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -647,11 +647,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "60ee387349ee62ff",
+    "contentHash": "293154cd75c01c21",
     "commit": null,
-    "line": 115
+    "line": 68
    },
    "defects": [
     "MN20 · C1 · instruction or step text · two actions in one instruction line, check a box and fix it",
@@ -673,8 +673,8 @@
    "optsKey": null,
    "seed": 86616,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep12/guided-L-key-p1.png",
-   "pixelHash": "520a48c3a6c4d903",
-   "contentHash": "ed8f7eeade6ee01c",
+   "pixelHash": "debda94fc3928dae",
+   "contentHash": "c3b9762af969512a",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -705,22 +705,23 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 6,
-    "C4": 7
+    "C3": 8,
+    "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "ed8f7eeade6ee01c",
+    "contentHash": "c3b9762af969512a",
     "commit": null,
-    "line": 113
+    "line": 66
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN1 · C3 · foot of the Guided grid, and between the Model and the first item · the grid has no bottom border and there is no line between the Model and the item under it; the side borders stop in white at 1190 of 1403 px. M prints both lines",
-    "MN1c · C4 · Model and first item · two problems stand in one open frame; the standard is one closed cell per problem"
+    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill",
+    "MN-N4 · C2 · grey \"Read the mixed number\" line on the key · its blanks stay empty on the key, so the key does not show what to say"
    ]
   },
   {
@@ -736,8 +737,8 @@
    "optsKey": null,
    "seed": 86616,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep12/guided-L-key-p2.png",
-   "pixelHash": "f6b9f5fc1baef7e1",
-   "contentHash": "ee62034d20c05cd8",
+   "pixelHash": "c44802896670d611",
+   "contentHash": "0576b718b5321572",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -773,17 +774,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "ee62034d20c05cd8",
+    "contentHash": "0576b718b5321572",
     "commit": null,
-    "line": 114
+    "line": 67
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
     "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill",
+    "MN-N4 · C2 · grey \"Read the mixed number\" line on the key · its blanks stay empty on the key, so the key does not show what to say"
    ]
   },
   {
@@ -799,8 +801,8 @@
    "optsKey": null,
    "seed": 86616,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep12/guided-L-p1.png",
-   "pixelHash": "57f36ffcc30f4891",
-   "contentHash": "5248f8496b3b882b",
+   "pixelHash": "07dbfa1df03c0b78",
+   "contentHash": "89f7b9869f4ac293",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -831,22 +833,22 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 6,
-    "C4": 7
+    "C3": 8,
+    "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "5248f8496b3b882b",
+    "contentHash": "89f7b9869f4ac293",
     "commit": null,
-    "line": 111
+    "line": 64
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN1 · C3 · foot of the Guided grid, and between the Model and the first item · the grid has no bottom border and there is no line between the Model and the item under it; the side borders stop in white at 1190 of 1403 px. M prints both lines",
-    "MN1c · C4 · Model and first item · two problems stand in one open frame; the standard is one closed cell per problem"
+    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
   {
@@ -862,8 +864,8 @@
    "optsKey": null,
    "seed": 86616,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep12/guided-L-p2.png",
-   "pixelHash": "8320e95a63b11f56",
-   "contentHash": "71f9c12465cb3ba3",
+   "pixelHash": "416a0d8b3d5f8327",
+   "contentHash": "c0c2a55724fb1249",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -899,11 +901,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "71f9c12465cb3ba3",
+    "contentHash": "c0c2a55724fb1249",
     "commit": null,
-    "line": 112
+    "line": 65
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -925,8 +927,8 @@
    "optsKey": null,
    "seed": 86615,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep11/guided-M-key-p1.png",
-   "pixelHash": "85e4734a3131ea98",
-   "contentHash": "48bb81f77ac55b91",
+   "pixelHash": "96c56c0c3af5999a",
+   "contentHash": "41451783567a349a",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -950,7 +952,7 @@
      "wPct": 3.2,
      "cell": 1
     },
-    "footPct": 11.1,
+    "footPct": 10.4,
     "fits": "1x2",
     "problems": 0
    },
@@ -962,17 +964,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "48bb81f77ac55b91",
+    "contentHash": "41451783567a349a",
     "commit": null,
-    "line": 109
+    "line": 62
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
     "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill",
+    "MN-N4 · C2 · grey \"Read the mixed number\" line on the key · its blanks stay empty on the key, so the key does not show what to say"
    ]
   },
   {
@@ -988,8 +991,8 @@
    "optsKey": null,
    "seed": 86615,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep11/guided-M-key-p2.png",
-   "pixelHash": "7ebb14adbd540957",
-   "contentHash": "b3b5a05a0886d751",
+   "pixelHash": "86fc55abcc78fe6e",
+   "contentHash": "9669d352c6f63b23",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -1025,17 +1028,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "b3b5a05a0886d751",
+    "contentHash": "9669d352c6f63b23",
     "commit": null,
-    "line": 110
+    "line": 63
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
     "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill",
+    "MN-N4 · C2 · grey \"Read the mixed number\" line on the key · its blanks stay empty on the key, so the key does not show what to say"
    ]
   },
   {
@@ -1051,8 +1055,8 @@
    "optsKey": null,
    "seed": 86615,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep11/guided-M-p1.png",
-   "pixelHash": "0c650dd3eaf5bcfe",
-   "contentHash": "5037118ee46a527a",
+   "pixelHash": "8fc3b3403a7f0c2c",
+   "contentHash": "e1ab2db66aba9d7e",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -1076,7 +1080,7 @@
      "wPct": 3.2,
      "cell": 1
     },
-    "footPct": 11.1,
+    "footPct": 10.4,
     "fits": "1x2",
     "problems": 0
    },
@@ -1088,11 +1092,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "5037118ee46a527a",
+    "contentHash": "e1ab2db66aba9d7e",
     "commit": null,
-    "line": 107
+    "line": 60
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1114,8 +1118,8 @@
    "optsKey": null,
    "seed": 86615,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep11/guided-M-p2.png",
-   "pixelHash": "d2fbd5ee257cb2dd",
-   "contentHash": "23edbb0d9947cfda",
+   "pixelHash": "dc5fc2f2f42debf0",
+   "contentHash": "ff4a6f59a1eb0680",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -1151,11 +1155,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "23edbb0d9947cfda",
+    "contentHash": "ff4a6f59a1eb0680",
     "commit": null,
-    "line": 108
+    "line": 61
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1177,8 +1181,8 @@
    "optsKey": null,
    "seed": 86606,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep2/independent-L-key-p1.png",
-   "pixelHash": "15683746b1fa25eb",
-   "contentHash": "3c115b095bcd44ac",
+   "pixelHash": "50bc16b8af61ea1e",
+   "contentHash": "f9e899a78c338605",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -1214,11 +1218,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "3c115b095bcd44ac",
+    "contentHash": "f9e899a78c338605",
     "commit": null,
-    "line": 86
+    "line": 44
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1240,8 +1244,8 @@
    "optsKey": null,
    "seed": 86606,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep2/independent-L-p1.png",
-   "pixelHash": "855f87b53656f3cd",
-   "contentHash": "139f4bc83da487c3",
+   "pixelHash": "9a4badc2a62e4465",
+   "contentHash": "947e4630538bd72b",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -1277,11 +1281,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "139f4bc83da487c3",
+    "contentHash": "947e4630538bd72b",
     "commit": null,
-    "line": 85
+    "line": 43
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1303,8 +1307,8 @@
    "optsKey": null,
    "seed": 86605,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep1/independent-M-key-p1.png",
-   "pixelHash": "663a7e11c0ceae4f",
-   "contentHash": "0750efa368870f6f",
+   "pixelHash": "32d34f03ab3d4ad1",
+   "contentHash": "9baddf2fe924c964",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -1340,11 +1344,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "0750efa368870f6f",
+    "contentHash": "9baddf2fe924c964",
     "commit": null,
-    "line": 84
+    "line": 42
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1368,8 +1372,8 @@
    "optsKey": "1bb3f4c2",
    "seed": 86651,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep47-o1bb3f4c2/independent-M-key-p1.png",
-   "pixelHash": "9804ce0f6162fd25",
-   "contentHash": "6673720f6d35f719",
+   "pixelHash": "42c3231d8b40e404",
+   "contentHash": "d8b03737b75f7382",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -1405,11 +1409,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "6673720f6d35f719",
+    "contentHash": "d8b03737b75f7382",
     "commit": null,
-    "line": 175
+    "line": 114
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1433,8 +1437,8 @@
    "optsKey": "1bb3f4c2",
    "seed": 86651,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep47-o1bb3f4c2/independent-M-p1.png",
-   "pixelHash": "6e3daa8e48ed4f18",
-   "contentHash": "ae0436438ba188ab",
+   "pixelHash": "28fe16755be2f428",
+   "contentHash": "c4bd1aa86ecae99b",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -1470,11 +1474,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "ae0436438ba188ab",
+    "contentHash": "c4bd1aa86ecae99b",
     "commit": null,
-    "line": 174
+    "line": 113
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1498,8 +1502,8 @@
    "optsKey": "3ca8f434",
    "seed": 86641,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep37-o3ca8f434/independent-M-key-p1.png",
-   "pixelHash": "f6a815195e560abe",
-   "contentHash": "66bd316a486526b0",
+   "pixelHash": "adcce577e975aef4",
+   "contentHash": "3de6db67029cd6b6",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -1535,11 +1539,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "66bd316a486526b0",
+    "contentHash": "3de6db67029cd6b6",
     "commit": null,
-    "line": 161
+    "line": 106
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the big box has one boxed part (wholes) and one open fraction line, so the pupil sees two answer styles",
@@ -1563,8 +1567,8 @@
    "optsKey": "3ca8f434",
    "seed": 86641,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep37-o3ca8f434/independent-M-p1.png",
-   "pixelHash": "2192f4b36020826b",
-   "contentHash": "c765dc5104f43d40",
+   "pixelHash": "53f2cee346faade0",
+   "contentHash": "da6b4262f8afd429",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -1600,11 +1604,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "c765dc5104f43d40",
+    "contentHash": "da6b4262f8afd429",
     "commit": null,
-    "line": 160
+    "line": 105
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the big box has one boxed part (wholes) and one open fraction line, so the pupil sees two answer styles",
@@ -1628,8 +1632,8 @@
    "optsKey": "651879bf",
    "seed": 86655,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep51-o651879bf/independent-M-key-p1.png",
-   "pixelHash": "86a5685ade3684f8",
-   "contentHash": "ecacc3439f79bbe7",
+   "pixelHash": "0405d33449716f0d",
+   "contentHash": "1879aa77fed82119",
    "measured": {
     "cells": 12,
     "digitPt": {
@@ -1665,11 +1669,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "ecacc3439f79bbe7",
+    "contentHash": "1879aa77fed82119",
     "commit": null,
-    "line": 180
+    "line": 118
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the parts are not labelled wholes and fraction in the equation form",
@@ -1693,8 +1697,8 @@
    "optsKey": "651879bf",
    "seed": 86655,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep51-o651879bf/independent-M-p1.png",
-   "pixelHash": "8c040e2ef2c16ae5",
-   "contentHash": "84ab73aa2e987df0",
+   "pixelHash": "7fdb8ec510ab226a",
+   "contentHash": "dbb80a29d99d6cc3",
    "measured": {
     "cells": 12,
     "digitPt": {
@@ -1730,11 +1734,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "84ab73aa2e987df0",
+    "contentHash": "dbb80a29d99d6cc3",
     "commit": null,
-    "line": 179
+    "line": 117
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the parts are not labelled wholes and fraction in the equation form",
@@ -1758,8 +1762,8 @@
    "optsKey": "6785324b",
    "seed": 86649,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep45-o6785324b/independent-M-key-p1.png",
-   "pixelHash": "f20eab7e1c79bc8d",
-   "contentHash": "09bba3ad2ebd1f9e",
+   "pixelHash": "cd67e5333f3d7d96",
+   "contentHash": "bc9489478f8b4db0",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -1795,11 +1799,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "09bba3ad2ebd1f9e",
+    "contentHash": "bc9489478f8b4db0",
     "commit": null,
-    "line": 172
+    "line": 112
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1823,8 +1827,8 @@
    "optsKey": "6785324b",
    "seed": 86649,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep45-o6785324b/independent-M-p1.png",
-   "pixelHash": "39609ad0aaae06b6",
-   "contentHash": "5bd3bcd60b4d0456",
+   "pixelHash": "1e1f4358ddd94541",
+   "contentHash": "589195c55053f309",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -1860,11 +1864,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "5bd3bcd60b4d0456",
+    "contentHash": "589195c55053f309",
     "commit": null,
-    "line": 171
+    "line": 111
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1888,8 +1892,8 @@
    "optsKey": "df741855",
    "seed": 86639,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep35-odf741855/independent-M-key-p1.png",
-   "pixelHash": "5fccaf0726f336ff",
-   "contentHash": "b49ff571fffa0a93",
+   "pixelHash": "7ff5b05b38620d21",
+   "contentHash": "e991fa90950b159f",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -1898,19 +1902,19 @@
      "min": 10
     },
     "slots": {
-     "n": 11,
+     "n": 12,
      "minMm": [
       14,
       8
      ],
      "sizes": [
-      "14x8 mm ×6",
-      "18x22 mm ×5"
+      "18x22 mm ×6",
+      "14x8 mm ×6"
      ]
     },
     "band": {
      "hPct": 5.5,
-     "wPct": 12.2,
+     "wPct": 22.4,
      "cell": 3
     },
     "footPct": 1.5,
@@ -1925,11 +1929,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "b49ff571fffa0a93",
+    "contentHash": "e991fa90950b159f",
     "commit": null,
-    "line": 158
+    "line": 104
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -1953,8 +1957,8 @@
    "optsKey": "df741855",
    "seed": 86639,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep35-odf741855/independent-M-p1.png",
-   "pixelHash": "fdf6c08e853fa071",
-   "contentHash": "dbcf5f1b597b1f0e",
+   "pixelHash": "9c23197cbf162fa2",
+   "contentHash": "ca665402444c3f7e",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -1963,19 +1967,19 @@
      "min": 10
     },
     "slots": {
-     "n": 11,
+     "n": 12,
      "minMm": [
       14,
       8
      ],
      "sizes": [
-      "14x8 mm ×6",
-      "18x22 mm ×5"
+      "18x22 mm ×6",
+      "14x8 mm ×6"
      ]
     },
     "band": {
      "hPct": 5.5,
-     "wPct": 12.2,
+     "wPct": 22.4,
      "cell": 3
     },
     "footPct": 1.5,
@@ -1990,11 +1994,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "dbcf5f1b597b1f0e",
+    "contentHash": "ca665402444c3f7e",
     "commit": null,
-    "line": 157
+    "line": 103
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2060,13 +2064,7 @@
     "contentHash": "37a90d3e1f9bf668",
     "commit": null,
     "line": 169
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|independent|M|o:efc609e9|pupil|p1",
@@ -2125,13 +2123,7 @@
     "contentHash": "712cf334dfe27ad2",
     "commit": null,
     "line": 168
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|independent|M|o:fa9696cb|key|p1",
@@ -2148,8 +2140,8 @@
    "optsKey": "fa9696cb",
    "seed": 86643,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep39-ofa9696cb/independent-M-key-p1.png",
-   "pixelHash": "f6328e444dec8f4e",
-   "contentHash": "bd42f850e27fcf09",
+   "pixelHash": "32b4cebb836de510",
+   "contentHash": "24bbf67c2bbfb640",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -2186,11 +2178,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "bd42f850e27fcf09",
+    "contentHash": "24bbf67c2bbfb640",
     "commit": null,
-    "line": 164
+    "line": 108
    },
    "defects": [
     "MN20 · C1 · instruction or step text · two instructions in one line: write the mixed number, then split it",
@@ -2214,8 +2206,8 @@
    "optsKey": "fa9696cb",
    "seed": 86643,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep39-ofa9696cb/independent-M-p1.png",
-   "pixelHash": "83e66c9a11e7eb92",
-   "contentHash": "b7caeee815b17f27",
+   "pixelHash": "4298113814578973",
+   "contentHash": "070ecc834cf83e38",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -2252,11 +2244,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "b7caeee815b17f27",
+    "contentHash": "070ecc834cf83e38",
     "commit": null,
-    "line": 163
+    "line": 107
    },
    "defects": [
     "MN20 · C1 · instruction or step text · two instructions in one line: write the mixed number, then split it",
@@ -2280,8 +2272,8 @@
    "optsKey": "ffc6d4d3",
    "seed": 86653,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep49-offc6d4d3/independent-M-key-p1.png",
-   "pixelHash": "d1e40ce0fa8c57fe",
-   "contentHash": "68f352629be16119",
+   "pixelHash": "7c07afbb3b16756c",
+   "contentHash": "b0be1e52f0dfa21d",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -2317,11 +2309,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "68f352629be16119",
+    "contentHash": "b0be1e52f0dfa21d",
     "commit": null,
-    "line": 178
+    "line": 116
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2345,8 +2337,8 @@
    "optsKey": "ffc6d4d3",
    "seed": 86653,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep49-offc6d4d3/independent-M-p1.png",
-   "pixelHash": "f1b725ac20b50106",
-   "contentHash": "4bb5fdcaae37ba63",
+   "pixelHash": "fff73a70424283fa",
+   "contentHash": "098c22b7ac45aa56",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -2382,11 +2374,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "4bb5fdcaae37ba63",
+    "contentHash": "098c22b7ac45aa56",
     "commit": null,
-    "line": 177
+    "line": 115
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2410,8 +2402,8 @@
    "optsKey": "fffb69d4",
    "seed": 86645,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep41-offfb69d4/independent-M-key-p1.png",
-   "pixelHash": "f45a6f36cffd8944",
-   "contentHash": "77fdaafb603fcfca",
+   "pixelHash": "d60383d9df895764",
+   "contentHash": "01f458ad5c475959",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2447,11 +2439,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "77fdaafb603fcfca",
+    "contentHash": "01f458ad5c475959",
     "commit": null,
-    "line": 167
+    "line": 110
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2475,8 +2467,8 @@
    "optsKey": "fffb69d4",
    "seed": 86645,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep41-offfb69d4/independent-M-p1.png",
-   "pixelHash": "c20abcdc3f26f67b",
-   "contentHash": "d9f0103c49969100",
+   "pixelHash": "7e87b712298ce887",
+   "contentHash": "bdffe9c09b5dadaf",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2512,11 +2504,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "d9f0103c49969100",
+    "contentHash": "bdffe9c09b5dadaf",
     "commit": null,
-    "line": 166
+    "line": 109
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2538,8 +2530,8 @@
    "optsKey": null,
    "seed": 86605,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep1/independent-M-p1.png",
-   "pixelHash": "95a0b3a5d7c20779",
-   "contentHash": "5cf894466c9dc7d8",
+   "pixelHash": "4c183a8267178349",
+   "contentHash": "89898c9fae2d6a1f",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2575,11 +2567,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "5cf894466c9dc7d8",
+    "contentHash": "89898c9fae2d6a1f",
     "commit": null,
-    "line": 83
+    "line": 41
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2601,8 +2593,8 @@
    "optsKey": null,
    "seed": 86632,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep28/lesson-L-key-p1.png",
-   "pixelHash": "a3150d0d1763dd0e",
-   "contentHash": "e187f31c5693fb8a",
+   "pixelHash": "99e619b24cdeac28",
+   "contentHash": "d832cb1fce23f9f1",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2632,16 +2624,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "e187f31c5693fb8a",
+    "contentHash": "d832cb1fce23f9f1",
     "commit": null,
-    "line": 149
+    "line": 95
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the step 3 sentence has two parts and is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN26 · C3 · Rule band at the foot · the rounded rule box touches the line above it while about 5 mm is empty under it",
+    "MN28 · C3 · step rows · about 8 mm empty under the sentence of steps 2 and 3",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -2658,8 +2650,8 @@
    "optsKey": null,
    "seed": 86632,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep28/lesson-L-key-p2.png",
-   "pixelHash": "86dcd00d34fb5f1b",
-   "contentHash": "e34a961381671a9d",
+   "pixelHash": "d69ea536ca39d5fe",
+   "contentHash": "bfd6c973f3f5dde0",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2682,7 +2674,7 @@
     },
     "band": {
      "hPct": 11.5,
-     "wPct": 19.3,
+     "wPct": 10.2,
      "cell": 3
     },
     "footPct": 10.4,
@@ -2697,11 +2689,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "e34a961381671a9d",
+    "contentHash": "bfd6c973f3f5dde0",
     "commit": null,
-    "line": 150
+    "line": 96
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2723,8 +2715,8 @@
    "optsKey": null,
    "seed": 86632,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep28/lesson-L-key-p3.png",
-   "pixelHash": "c33de629fcf1bc7c",
-   "contentHash": "2e1a7857e224da38",
+   "pixelHash": "2b67a05f896e71d5",
+   "contentHash": "8b78219ccdecd293",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -2760,11 +2752,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "2e1a7857e224da38",
+    "contentHash": "8b78219ccdecd293",
     "commit": null,
-    "line": 151
+    "line": 97
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2786,8 +2778,8 @@
    "optsKey": null,
    "seed": 86632,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep28/lesson-L-p1.png",
-   "pixelHash": "dd0e1c33d7b2c8ab",
-   "contentHash": "6b4723a75efed8cd",
+   "pixelHash": "7e756f7009ab2621",
+   "contentHash": "329f7b2718814e0d",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2817,16 +2809,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "6b4723a75efed8cd",
+    "contentHash": "329f7b2718814e0d",
     "commit": null,
-    "line": 146
+    "line": 92
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the step 3 sentence has two parts and is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN26 · C3 · Rule band at the foot · the rounded rule box touches the line above it while about 5 mm is empty under it",
+    "MN28 · C3 · step rows · about 8 mm empty under the sentence of steps 2 and 3",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -2843,8 +2835,8 @@
    "optsKey": null,
    "seed": 86632,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep28/lesson-L-p2.png",
-   "pixelHash": "1fde0b73232105f4",
-   "contentHash": "afb08ef47d9df6e3",
+   "pixelHash": "0c43295cf722e564",
+   "contentHash": "3f3530b79d474ef3",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2867,7 +2859,7 @@
     },
     "band": {
      "hPct": 11.5,
-     "wPct": 19.3,
+     "wPct": 10.2,
      "cell": 3
     },
     "footPct": 10.4,
@@ -2882,11 +2874,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "afb08ef47d9df6e3",
+    "contentHash": "3f3530b79d474ef3",
     "commit": null,
-    "line": 147
+    "line": 93
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2908,8 +2900,8 @@
    "optsKey": null,
    "seed": 86632,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep28/lesson-L-p3.png",
-   "pixelHash": "1b8800de80cb91de",
-   "contentHash": "7ed7f0c52ca71916",
+   "pixelHash": "d5c4539f0c6fdbca",
+   "contentHash": "06a12e9155571c43",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -2945,11 +2937,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "7ed7f0c52ca71916",
+    "contentHash": "06a12e9155571c43",
     "commit": null,
-    "line": 148
+    "line": 94
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -2971,8 +2963,8 @@
    "optsKey": null,
    "seed": 86631,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep27/lesson-M-key-p1.png",
-   "pixelHash": "0aa796ed64965b3c",
-   "contentHash": "132702f7594bafb5",
+   "pixelHash": "6a3dde4e9217e431",
+   "contentHash": "9602aea8258d39a7",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -2987,7 +2979,7 @@
     },
     "band": {
      "hPct": 18.6,
-     "wPct": 17.3,
+     "wPct": 18.2,
      "cell": 1
     },
     "footPct": 10.8,
@@ -3002,16 +2994,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "132702f7594bafb5",
+    "contentHash": "9602aea8258d39a7",
     "commit": null,
-    "line": 143
+    "line": 90
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN26 · C3 · Rule band at the foot · the rounded rule box touches the line above it while about 5 mm is empty under it",
+    "MN28 · C3 · step rows · about 8 mm empty under the sentence of steps 2 and 3",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -3028,8 +3020,8 @@
    "optsKey": null,
    "seed": 86631,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep27/lesson-M-key-p2.png",
-   "pixelHash": "8aef381c22c8de78",
-   "contentHash": "dd4dab1675b76faf",
+   "pixelHash": "3192d72bce876aa1",
+   "contentHash": "cc6cb61966be5db6",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -3055,28 +3047,28 @@
      "wPct": 16.2,
      "cell": 1
     },
-    "footPct": 15.4,
+    "footPct": 14.6,
     "fits": "1x1",
     "problems": 0
    },
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "dd4dab1675b76faf",
+    "contentHash": "cc6cb61966be5db6",
     "commit": null,
-    "line": 144
+    "line": 91
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN-N2 · C3 · \"Warm-up:\" band · the tails of the letters p and y stand on the rule under the band: 0 px clear at 150 dpi, band 31-35 px high for 12.9 pt type; other bands at M have 1-2 px, at L 3-5 px. Same in round 1, where it was not scored",
+    "BAND · C3 · band headings · the tails of p, y and g now clear the rule below, but only by 1 to 6 (Warm-up is the 1) px at 150 dpi (0 px in round 2)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -3135,13 +3127,7 @@
     "contentHash": "ec7aa1e543491049",
     "commit": null,
     "line": 145
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|lesson|M|pupil|p1",
@@ -3156,8 +3142,8 @@
    "optsKey": null,
    "seed": 86631,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep27/lesson-M-p1.png",
-   "pixelHash": "7d4ee7a43ca7ce6a",
-   "contentHash": "8a84281f400defa5",
+   "pixelHash": "482bbafad64b68bc",
+   "contentHash": "db7c6c315f0ad829",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -3172,7 +3158,7 @@
     },
     "band": {
      "hPct": 18.6,
-     "wPct": 17.3,
+     "wPct": 18.2,
      "cell": 1
     },
     "footPct": 10.8,
@@ -3187,16 +3173,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "8a84281f400defa5",
+    "contentHash": "db7c6c315f0ad829",
     "commit": null,
-    "line": 140
+    "line": 88
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN26 · C3 · Rule band at the foot · the rounded rule box touches the line above it while about 5 mm is empty under it",
+    "MN28 · C3 · step rows · about 8 mm empty under the sentence of steps 2 and 3",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -3213,8 +3199,8 @@
    "optsKey": null,
    "seed": 86631,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep27/lesson-M-p2.png",
-   "pixelHash": "d98f6cbb00d0bb72",
-   "contentHash": "efa8c8989361f666",
+   "pixelHash": "80887c48c1da23de",
+   "contentHash": "44e9a8a4b9ce040c",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -3240,28 +3226,28 @@
      "wPct": 16.2,
      "cell": 1
     },
-    "footPct": 15.4,
+    "footPct": 14.6,
     "fits": "1x1",
     "problems": 0
    },
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "efa8c8989361f666",
+    "contentHash": "44e9a8a4b9ce040c",
     "commit": null,
-    "line": 141
+    "line": 89
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
     "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN-N2 · C3 · \"Warm-up:\" band · the tails of the letters p and y stand on the rule under the band: 0 px clear at 150 dpi, band 31-35 px high for 12.9 pt type; other bands at M have 1-2 px, at L 3-5 px. Same in round 1, where it was not scored",
+    "BAND · C3 · band headings · the tails of p, y and g now clear the rule below, but only by 1 to 6 (Warm-up is the 1) px at 150 dpi (0 px in round 2)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -3320,13 +3306,7 @@
     "contentHash": "0562cd20c7bbdce2",
     "commit": null,
     "line": 142
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|mixed-practice|L|key|p1",
@@ -3378,11 +3358,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "9227b1173ea0065a",
     "commit": null,
-    "line": 127
+    "line": 82
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3441,11 +3421,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "42246a2aa279781b",
     "commit": null,
-    "line": 126
+    "line": 81
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3467,8 +3447,8 @@
    "optsKey": null,
    "seed": 86623,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep19/mixed-practice-M-key-p1.png",
-   "pixelHash": "be83a70e964279a6",
-   "contentHash": "950f47eae6f9e3a7",
+   "pixelHash": "8696bb0b6d6ff4fd",
+   "contentHash": "d10986a38d339964",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -3504,11 +3484,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "950f47eae6f9e3a7",
+    "contentHash": "d10986a38d339964",
     "commit": null,
-    "line": 125
+    "line": 80
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3530,8 +3510,8 @@
    "optsKey": null,
    "seed": 86623,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep19/mixed-practice-M-p1.png",
-   "pixelHash": "e83983ba4421913e",
-   "contentHash": "45ffbe5c6be575d2",
+   "pixelHash": "9eab89e9862af484",
+   "contentHash": "d0688f6293a820fc",
    "measured": {
     "cells": 3,
     "digitPt": {
@@ -3567,11 +3547,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "45ffbe5c6be575d2",
+    "contentHash": "d0688f6293a820fc",
     "commit": null,
-    "line": 124
+    "line": 79
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3593,8 +3573,8 @@
    "optsKey": null,
    "seed": 86608,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep4/more-practice-L-key-p1.png",
-   "pixelHash": "ee2a9313bb8ca3ec",
-   "contentHash": "65f521e587af2d4d",
+   "pixelHash": "a4f7c296addb5363",
+   "contentHash": "a50cf0056eef7b7d",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -3630,11 +3610,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "65f521e587af2d4d",
+    "contentHash": "a50cf0056eef7b7d",
     "commit": null,
-    "line": 90
+    "line": 48
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3656,8 +3636,8 @@
    "optsKey": null,
    "seed": 86608,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep4/more-practice-L-p1.png",
-   "pixelHash": "9634cbcf45294969",
-   "contentHash": "f997d8629df041dd",
+   "pixelHash": "89e8a850cc06ac67",
+   "contentHash": "fc094697e2f565bf",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -3693,11 +3673,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "f997d8629df041dd",
+    "contentHash": "fc094697e2f565bf",
     "commit": null,
-    "line": 89
+    "line": 47
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3719,8 +3699,8 @@
    "optsKey": null,
    "seed": 86607,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep3/more-practice-M-key-p1.png",
-   "pixelHash": "694aeb2682db1427",
-   "contentHash": "08f4c646d46ca04e",
+   "pixelHash": "40da87b0a8206921",
+   "contentHash": "5603c851ff1e0e4d",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -3741,7 +3721,7 @@
     },
     "band": {
      "hPct": 6.4,
-     "wPct": 3.2,
+     "wPct": 18.1,
      "cell": 1
     },
     "footPct": 3.7,
@@ -3756,11 +3736,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "08f4c646d46ca04e",
+    "contentHash": "5603c851ff1e0e4d",
     "commit": null,
-    "line": 88
+    "line": 46
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3782,8 +3762,8 @@
    "optsKey": null,
    "seed": 86607,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep3/more-practice-M-p1.png",
-   "pixelHash": "731dc37c8b841c1f",
-   "contentHash": "64f4b227d5e12c9a",
+   "pixelHash": "e9d87117d6ab21b5",
+   "contentHash": "4b5038c8cbe6159e",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -3804,7 +3784,7 @@
     },
     "band": {
      "hPct": 6.4,
-     "wPct": 3.2,
+     "wPct": 18.1,
      "cell": 1
     },
     "footPct": 3.7,
@@ -3819,11 +3799,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "64f4b227d5e12c9a",
+    "contentHash": "4b5038c8cbe6159e",
     "commit": null,
-    "line": 87
+    "line": 45
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -3870,13 +3850,7 @@
     "contentHash": "11b7649e8ba0e601",
     "commit": null,
     "line": 176
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:3ca8f434|screen|card|1280",
@@ -3916,13 +3890,7 @@
     "contentHash": "2c0b7320af888719",
     "commit": null,
     "line": 162
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · three small boxes inside one box with no label of their own",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:651879bf|screen|card|1280",
@@ -3962,13 +3930,7 @@
     "contentHash": "2fd0bf7c907d18c2",
     "commit": null,
     "line": 181
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · the parts are not labelled wholes and fraction in the equation form",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:6785324b|screen|card|1280",
@@ -4008,13 +3970,7 @@
     "contentHash": "bbbc30fede38eb0b",
     "commit": null,
     "line": 173
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:df741855|screen|card|1280",
@@ -4054,13 +4010,7 @@
     "contentHash": "5a3a0f4de5fa375a",
     "commit": null,
     "line": 159
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:efc609e9|screen|card|1280",
@@ -4100,13 +4050,7 @@
     "contentHash": "bbbc30fede38eb0b",
     "commit": null,
     "line": 170
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:fa9696cb|screen|card|1280",
@@ -4146,13 +4090,7 @@
     "contentHash": "324fcfd60e928873",
     "commit": null,
     "line": 165
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · two instructions in one line: write the mixed number, then split it",
-    "MN21 · C2 · items · the split repeats the number the pupil has just written",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|o:ffc6d4d3|screen|card|1280",
@@ -4289,13 +4227,7 @@
     "contentHash": "6be5db6186f265d9",
     "commit": null,
     "line": 98
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|opener|L|pupil|p1",
@@ -4352,13 +4284,7 @@
     "contentHash": "78cc6b23dfe3ac34",
     "commit": null,
     "line": 97
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN9 · C3 · rows with bars, page foot · the bars start at a different place from row to row or leave white beside or under them; white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|opener|M|key|p1",
@@ -4373,7 +4299,7 @@
    "optsKey": null,
    "seed": 86611,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep7/opener-M-key-p1.png",
-   "pixelHash": "6d7b0babf7d359c2",
+   "pixelHash": "5b17dad186b1d4e6",
    "contentHash": "14e954ff5861f2fd",
    "measured": {
     "cells": 2,
@@ -4410,11 +4336,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "14e954ff5861f2fd",
     "commit": null,
-    "line": 96
+    "line": 54
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -4436,7 +4362,7 @@
    "optsKey": null,
    "seed": 86611,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep7/opener-M-p1.png",
-   "pixelHash": "0b0cae230e7c8f77",
+   "pixelHash": "dd6422edaa6ab14e",
    "contentHash": "e6e62361514ebf69",
    "measured": {
     "cells": 2,
@@ -4473,11 +4399,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "e6e62361514ebf69",
     "commit": null,
-    "line": 95
+    "line": 53
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -4595,11 +4521,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "3147e74a1ba8cb84",
     "commit": null,
-    "line": 123
+    "line": 78
    },
    "defects": [
     "MN20 · C1 · title and section heads · two sections share the instruction \"Write the fraction.\" for different pictures; the title wraps and leaves the one word \"fraction\" on line 2",
@@ -4621,7 +4547,7 @@
    "optsKey": null,
    "seed": 86621,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep17/pre-skill-check-M-key-p1.png",
-   "pixelHash": "92c38d8169148558",
+   "pixelHash": "18a5da6edd532544",
    "contentHash": "9495e53ab3ba47d3",
    "measured": {
     "cells": 10,
@@ -4658,12 +4584,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "9495e53ab3ba47d3",
     "commit": null,
-    "line": 152
-   }
+    "line": 77
+   },
+   "defects": [
+    "MN20 · C1 · section heads · two sections share the instruction \"Write the fraction.\" for different pictures",
+    "MN21 · C2 · items · sixths and tenths are checked before a halves-and-quarters skill",
+    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
+   ]
   },
   {
    "id": "fractions:mixed_numbers_intro|pre-skill-check|M|pupil|p1",
@@ -4678,7 +4610,7 @@
    "optsKey": null,
    "seed": 86621,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep17/pre-skill-check-M-p1.png",
-   "pixelHash": "f7ed28b3f20963fd",
+   "pixelHash": "46595062f914f8ac",
    "contentHash": "0c6b846aa21df966",
    "measured": {
     "cells": 10,
@@ -4715,12 +4647,18 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "0c6b846aa21df966",
     "commit": null,
-    "line": 153
-   }
+    "line": 76
+   },
+   "defects": [
+    "MN20 · C1 · section heads · two sections share the instruction \"Write the fraction.\" for different pictures",
+    "MN21 · C2 · items · sixths and tenths are checked before a halves-and-quarters skill",
+    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
+    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
+   ]
   },
   {
    "id": "fractions:mixed_numbers_intro|reason-it|L|key|p1",
@@ -4778,13 +4716,7 @@
     "contentHash": "418470f4c453a462",
     "commit": null,
     "line": 135
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · the instruction says only \"Circle A or B.\"; the boxes to fill are not mentioned",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN16 · C3 · right column · blank under the answer boxes, and white under the grid (accepted)",
-    "MN-N3 · C4 · answer boxes on the key · the filled boxes sit about 1 mm away from their place on the pupil page"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|reason-it|L|pupil|p1",
@@ -4842,13 +4774,7 @@
     "contentHash": "d48141ef1f3d2797",
     "commit": null,
     "line": 134
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · the instruction says only \"Circle A or B.\"; the boxes to fill are not mentioned",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN16 · C3 · right column · blank under the answer boxes, and white under the grid (accepted)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|reason-it|M|key|p1",
@@ -4863,8 +4789,8 @@
    "optsKey": null,
    "seed": 86627,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep23/reason-it-M-key-p1.png",
-   "pixelHash": "5c20cc5c0c038def",
-   "contentHash": "c07cfc97547588d9",
+   "pixelHash": "31220652a0a7f311",
+   "contentHash": "7650934892668486",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -4901,11 +4827,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "c07cfc97547588d9",
+    "contentHash": "7650934892668486",
     "commit": null,
-    "line": 133
+    "line": 86
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the instruction says only \"Circle A or B.\"; the boxes to fill are not mentioned",
@@ -4927,8 +4853,8 @@
    "optsKey": null,
    "seed": 86627,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep23/reason-it-M-p1.png",
-   "pixelHash": "8348d7aee5d8362b",
-   "contentHash": "8fea47cd4f4899db",
+   "pixelHash": "aca79c20740e67df",
+   "contentHash": "3b0f3afce06d5bbc",
    "measured": {
     "cells": 2,
     "digitPt": {
@@ -4965,11 +4891,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "8fea47cd4f4899db",
+    "contentHash": "3b0f3afce06d5bbc",
     "commit": null,
-    "line": 132
+    "line": 85
    },
    "defects": [
     "MN20 · C1 · instruction or step text · the instruction says only \"Circle A or B.\"; the boxes to fill are not mentioned",
@@ -4991,8 +4917,8 @@
    "optsKey": null,
    "seed": 86620,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep16/review-L-key-p1.png",
-   "pixelHash": "073feef0bc0ad6d4",
-   "contentHash": "510b2146c1b440df",
+   "pixelHash": "80e9a9e9e6d89a05",
+   "contentHash": "786d68384ca49310",
    "measured": {
     "cells": 5,
     "digitPt": {
@@ -5029,11 +4955,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "510b2146c1b440df",
+    "contentHash": "786d68384ca49310",
     "commit": null,
-    "line": 122
+    "line": 75
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5055,8 +4981,8 @@
    "optsKey": null,
    "seed": 86620,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep16/review-L-p1.png",
-   "pixelHash": "95700dd070cdc07a",
-   "contentHash": "689e38c26daeefa5",
+   "pixelHash": "77c4c18edc44f033",
+   "contentHash": "4df5a43efa547915",
    "measured": {
     "cells": 5,
     "digitPt": {
@@ -5093,11 +5019,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "689e38c26daeefa5",
+    "contentHash": "4df5a43efa547915",
     "commit": null,
-    "line": 121
+    "line": 74
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5119,8 +5045,8 @@
    "optsKey": null,
    "seed": 86619,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep15/review-M-key-p1.png",
-   "pixelHash": "db92dca5afc66bb4",
-   "contentHash": "2a5afd16f0233b45",
+   "pixelHash": "4c7c5da03c56025e",
+   "contentHash": "59f2d9c16197643d",
    "measured": {
     "cells": 5,
     "digitPt": {
@@ -5157,11 +5083,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "2a5afd16f0233b45",
+    "contentHash": "59f2d9c16197643d",
     "commit": null,
-    "line": 120
+    "line": 73
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5183,8 +5109,8 @@
    "optsKey": null,
    "seed": 86619,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep15/review-M-p1.png",
-   "pixelHash": "f699593d066dc8e8",
-   "contentHash": "01a08f127c061387",
+   "pixelHash": "3d045ba436aca048",
+   "contentHash": "890b1bdc999b65fa",
    "measured": {
     "cells": 5,
     "digitPt": {
@@ -5221,11 +5147,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "01a08f127c061387",
+    "contentHash": "890b1bdc999b65fa",
     "commit": null,
-    "line": 119
+    "line": 72
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5246,8 +5172,8 @@
    "optsKey": null,
    "seed": 86636,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep32/card-1024.png",
-   "pixelHash": "96cb2ce2dfcbcf7e",
-   "contentHash": "fc52a1b159c7af0c",
+   "pixelHash": "e673eb10bd09da41",
+   "contentHash": "bc99876f682377e6",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -5265,11 +5191,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "fc52a1b159c7af0c",
+    "contentHash": "bc99876f682377e6",
     "commit": null,
-    "line": 155
+    "line": 100
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5314,13 +5240,7 @@
     "contentHash": "40ed0b17e0b47704",
     "commit": null,
     "line": 152
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN12 · C3 · cell · blank under the bars or beside the diagram",
-    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|screen|card|1366x768",
@@ -5334,7 +5254,7 @@
    "optsKey": null,
    "seed": 86634,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep30/card-1366x768.png",
-   "pixelHash": "91606bf93ff2b6d1",
+   "pixelHash": "c96fdcd372c26218",
    "contentHash": "93ed56c3c36ba812",
    "measured": {
     "hScroll": 0,
@@ -5353,11 +5273,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "93ed56c3c36ba812",
     "commit": null,
-    "line": 153
+    "line": 98
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5378,8 +5298,8 @@
    "optsKey": null,
    "seed": 86635,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep31/card-820.png",
-   "pixelHash": "15f859a958155d21",
-   "contentHash": "0283e5ed3bc6603b",
+   "pixelHash": "795f3cca71be3e80",
+   "contentHash": "3ad76fe56e72dd9c",
    "measured": {
     "hScroll": 0,
     "smallTargets": 0,
@@ -5397,11 +5317,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "0283e5ed3bc6603b",
+    "contentHash": "3ad76fe56e72dd9c",
     "commit": null,
-    "line": 154
+    "line": 99
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5438,16 +5358,22 @@
     "C1": 8,
     "C2": 8,
     "C3": 8,
-    "C4": 8
+    "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 1,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "207887a9c345e8f6",
     "commit": null,
-    "line": 166
-   }
+    "line": 102
+   },
+   "defects": [
+    "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
+    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
+    "MN12 · C3 · cell · blank under the bars or beside the diagram",
+    "MN11 · C4 · mixed number on the card · the fraction digits are as large as the whole digit; paper prints them at about 70 %"
+   ]
   },
   {
    "id": "fractions:mixed_numbers_intro|screen|worksheet|1280",
@@ -5461,8 +5387,8 @@
    "optsKey": null,
    "seed": 86637,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep33/worksheet-1280.png",
-   "pixelHash": "1cb35c069debe294",
-   "contentHash": "783ff6118faf5608",
+   "pixelHash": "449d6ad1fe92b964",
+   "contentHash": "9ec0c1907917b8d2",
    "measured": {
     "hScroll": 0,
     "smallTargets": 18,
@@ -5480,11 +5406,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "783ff6118faf5608",
+    "contentHash": "9ec0c1907917b8d2",
     "commit": null,
-    "line": 156
+    "line": 101
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Type the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -5548,13 +5474,7 @@
     "contentHash": "1dd0e24d1d6c9663",
     "commit": null,
     "line": 105
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|scripted-model|L|key|p2",
@@ -5606,11 +5526,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5c29c733a2bb180e",
     "commit": null,
-    "line": 106
+    "line": 59
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
@@ -5674,13 +5594,7 @@
     "contentHash": "ada2f7fba918db62",
     "commit": null,
     "line": 103
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|scripted-model|L|pupil|p2",
@@ -5737,13 +5651,7 @@
     "contentHash": "8f1bad181666f4e6",
     "commit": null,
     "line": 104
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|scripted-model|M|key|p1",
@@ -5758,7 +5666,7 @@
    "optsKey": null,
    "seed": 86613,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep9/scripted-model-M-key-p1.png",
-   "pixelHash": "d644ec4bf95cf99b",
+   "pixelHash": "7fa757967ef76ec3",
    "contentHash": "ec2a2726325955f8",
    "measured": {
     "cells": 2,
@@ -5795,11 +5703,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "ec2a2726325955f8",
     "commit": null,
-    "line": 101
+    "line": 57
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
@@ -5821,7 +5729,7 @@
    "optsKey": null,
    "seed": 86613,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep9/scripted-model-M-key-p2.png",
-   "pixelHash": "5dec9fe9128a9443",
+   "pixelHash": "595ded529d18ef41",
    "contentHash": "83d85a01f8aa0c99",
    "measured": {
     "cells": 2,
@@ -5858,11 +5766,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "83d85a01f8aa0c99",
     "commit": null,
-    "line": 102
+    "line": 58
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
@@ -5884,7 +5792,7 @@
    "optsKey": null,
    "seed": 86613,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep9/scripted-model-M-p1.png",
-   "pixelHash": "d644ec4bf95cf99b",
+   "pixelHash": "7fa757967ef76ec3",
    "contentHash": "bc42c36361daacbb",
    "measured": {
     "cells": 2,
@@ -5921,11 +5829,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "bc42c36361daacbb",
     "commit": null,
-    "line": 99
+    "line": 55
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
@@ -5947,7 +5855,7 @@
    "optsKey": null,
    "seed": 86613,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep9/scripted-model-M-p2.png",
-   "pixelHash": "5dec9fe9128a9443",
+   "pixelHash": "595ded529d18ef41",
    "contentHash": "d4e2fdca12b75c00",
    "measured": {
     "cells": 2,
@@ -5984,11 +5892,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "d4e2fdca12b75c00",
     "commit": null,
-    "line": 100
+    "line": 56
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"1 of 2 parts are shaded\" / \"1 of 4 parts are shaded\" is written for one part, and the step 3 sentence is long",
@@ -6053,13 +5961,7 @@
     "contentHash": "5b03e8e367d4a428",
     "commit": null,
     "line": 139
-   },
-   "defects": [
-    "MN20 · C1 · prompt · two sentences plus an instruction line before the table",
-    "MN25 · C2 · table · the page does not say that a swapped pair is the same way, and the empty rows equal the ways left, so a full table gives away \"I found them all\"",
-    "MN27 · C3 · cell · white above the prompt (about 20 mm) and beside the table",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|stretch|L|pupil|p1",
@@ -6117,13 +6019,7 @@
     "contentHash": "8efe1150915d1d8f",
     "commit": null,
     "line": 138
-   },
-   "defects": [
-    "MN20 · C1 · prompt · two sentences plus an instruction line before the table",
-    "MN25 · C2 · table · the page does not say that a swapped pair is the same way, and the empty rows equal the ways left, so a full table gives away \"I found them all\"",
-    "MN27 · C3 · cell · white above the prompt (about 20 mm) and beside the table",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|stretch|M|key|p1",
@@ -6181,13 +6077,7 @@
     "contentHash": "a8bc37e42c55ed38",
     "commit": null,
     "line": 137
-   },
-   "defects": [
-    "MN20 · C1 · prompt · two sentences plus an instruction line before the table",
-    "MN25 · C2 · table · the page does not say that a swapped pair is the same way, and the empty rows equal the ways left, so a full table gives away \"I found them all\"",
-    "MN27 · C3 · cell · white above the prompt (about 34 mm) and beside the table",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|stretch|M|pupil|p1",
@@ -6240,11 +6130,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "0917c23f38b54fec",
     "commit": null,
-    "line": 136
+    "line": 87
    },
    "defects": [
     "MN20 · C1 · prompt · two sentences plus an instruction line before the table",
@@ -6266,8 +6156,8 @@
    "optsKey": null,
    "seed": 86610,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep6/test-L-key-p1.png",
-   "pixelHash": "c8cd37c5a795cf94",
-   "contentHash": "91db9829651a1bbc",
+   "pixelHash": "b8a9a935fd171b43",
+   "contentHash": "19369bda3dd267f2",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -6303,11 +6193,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "91db9829651a1bbc",
+    "contentHash": "19369bda3dd267f2",
     "commit": null,
-    "line": 94
+    "line": 52
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -6329,8 +6219,8 @@
    "optsKey": null,
    "seed": 86610,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep6/test-L-p1.png",
-   "pixelHash": "b8ff5aea9435478f",
-   "contentHash": "0d8388a0ce0e443b",
+   "pixelHash": "a0dc54e5121879aa",
+   "contentHash": "85f3b52ffb7bb59a",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -6366,11 +6256,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "0d8388a0ce0e443b",
+    "contentHash": "85f3b52ffb7bb59a",
     "commit": null,
-    "line": 93
+    "line": 51
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -6392,8 +6282,8 @@
    "optsKey": null,
    "seed": 86609,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep5/test-M-key-p1.png",
-   "pixelHash": "01ad6a6b8648a00f",
-   "contentHash": "66d5097335f1daeb",
+   "pixelHash": "b4a8a17b38c40a18",
+   "contentHash": "1373bd027b8eb8ac",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -6429,11 +6319,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "66d5097335f1daeb",
+    "contentHash": "1373bd027b8eb8ac",
     "commit": null,
-    "line": 92
+    "line": 50
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -6455,8 +6345,8 @@
    "optsKey": null,
    "seed": 86609,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep5/test-M-p1.png",
-   "pixelHash": "0b60bc03df528f9b",
-   "contentHash": "2919ab055b956172",
+   "pixelHash": "599b47c04996109f",
+   "contentHash": "7c5f3b69db7cb08d",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -6492,11 +6382,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "2919ab055b956172",
+    "contentHash": "7c5f3b69db7cb08d",
     "commit": null,
-    "line": 91
+    "line": 49
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Write the mixed number as wholes and a fraction.\" is long for an ELL pupil",
@@ -6561,13 +6451,7 @@
     "contentHash": "62d44df42c0765cd",
     "commit": null,
     "line": 131
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Finish the sentence.\" while the answer is a sum of boxes, not a sentence",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "MN-N3 · C4 · answer boxes on the key · the filled boxes sit about 1 mm away from their place on the pupil page"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|true-false|L|pupil|p1",
@@ -6625,13 +6509,7 @@
     "contentHash": "9fceb0cb928aa080",
     "commit": null,
     "line": 130
-   },
-   "defects": [
-    "MN20 · C1 · instruction or step text · \"Finish the sentence.\" while the answer is a sum of boxes, not a sentence",
-    "MN21 · C2 · items · the split can be done by copying the two parts of the printed number",
-    "MN22 · C3 · page foot · white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "fractions:mixed_numbers_intro|true-false|M|key|p1",
@@ -6646,8 +6524,8 @@
    "optsKey": null,
    "seed": 86625,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep21/true-false-M-key-p1.png",
-   "pixelHash": "0b389934252b3284",
-   "contentHash": "741cdd45eec78cd6",
+   "pixelHash": "c39fecb490c3ae41",
+   "contentHash": "0c10785404a77895",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -6684,11 +6562,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "741cdd45eec78cd6",
+    "contentHash": "0c10785404a77895",
     "commit": null,
-    "line": 129
+    "line": 84
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Finish the sentence.\" while the answer is a sum of boxes, not a sentence",
@@ -6710,8 +6588,8 @@
    "optsKey": null,
    "seed": 86625,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/fractions__mixed_numbers_intro__ep21/true-false-M-p1.png",
-   "pixelHash": "1df9ad3776651f59",
-   "contentHash": "cca85afd6e1a9170",
+   "pixelHash": "8c3da35cd3c6b1b1",
+   "contentHash": "2af4f8c9623e6a4c",
    "measured": {
     "cells": 4,
     "digitPt": {
@@ -6748,11 +6626,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "cca85afd6e1a9170",
+    "contentHash": "2af4f8c9623e6a4c",
     "commit": null,
-    "line": 128
+    "line": 83
    },
    "defects": [
     "MN20 · C1 · instruction or step text · \"Finish the sentence.\" while the answer is a sum of boxes, not a sentence",
@@ -6811,11 +6689,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "25b7e93cc7500fc6",
     "commit": null,
-    "line": 28
+    "line": 9
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -6879,13 +6757,7 @@
     "contentHash": "1c891eacf8383ac9",
     "commit": null,
     "line": 27
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N3 · C3 · check-box column · the boxes start about 3 mm further right in rows with brackets than in rows without",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|error-analysis|M|key|p1",
@@ -6942,13 +6814,7 @@
     "contentHash": "4e82d5e7919ea37c",
     "commit": null,
     "line": 26
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N3 · C3 · check-box column · the boxes start about 3 mm further right in rows with brackets than in rows without",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|error-analysis|M|pupil|p1",
@@ -7005,13 +6871,7 @@
     "contentHash": "2e344dc4a874f823",
     "commit": null,
     "line": 25
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N3 · C3 · check-box column · the boxes start about 3 mm further right in rows with brackets than in rows without",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|guided|L|key|p1",
@@ -7026,8 +6886,8 @@
    "optsKey": null,
    "seed": 85104,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep12/guided-L-key-p1.png",
-   "pixelHash": "e4ccb42640cbd8c3",
-   "contentHash": "f015dfe34e2dc079",
+   "pixelHash": "1b031e19d825baf9",
+   "contentHash": "7a0bd802afb4aa23",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -7046,11 +6906,11 @@
      ]
     },
     "band": {
-     "hPct": 25.8,
+     "hPct": 29,
      "wPct": 14.9,
-     "cell": 6
+     "cell": 1
     },
-    "footPct": 28.3,
+    "footPct": 26.4,
     "fits": "2x3",
     "problems": 0
    },
@@ -7062,16 +6922,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "f015dfe34e2dc079",
+    "contentHash": "7a0bd802afb4aa23",
     "commit": null,
-    "line": 24
+    "line": 8
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
+    "MT9 · C3 · Model cell, row 1 left · 28.7 % of the cell is empty under the working line, just under the 30 % limit",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -7088,8 +6948,8 @@
    "optsKey": null,
    "seed": 85104,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep12/guided-L-p1.png",
-   "pixelHash": "9147a3ec7dbde4eb",
-   "contentHash": "20a7d0b4d082eaf8",
+   "pixelHash": "22d7f85b6c3dbdf0",
+   "contentHash": "b48e9a98e0125701",
    "measured": {
     "cells": 6,
     "digitPt": {
@@ -7108,11 +6968,11 @@
      ]
     },
     "band": {
-     "hPct": 25.8,
+     "hPct": 29,
      "wPct": 14.9,
-     "cell": 6
+     "cell": 1
     },
-    "footPct": 28.3,
+    "footPct": 26.4,
     "fits": "2x3",
     "problems": 0
    },
@@ -7124,16 +6984,16 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "20a7d0b4d082eaf8",
+    "contentHash": "b48e9a98e0125701",
     "commit": null,
-    "line": 23
+    "line": 7
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
+    "MT9 · C3 · Model cell, row 1 left · 28.7 % of the cell is empty under the working line, just under the 30 % limit",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -7150,8 +7010,8 @@
    "optsKey": null,
    "seed": 85103,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep11/guided-M-key-p1.png",
-   "pixelHash": "0218d4351bf7b7d4",
-   "contentHash": "d04ad3dd7999387a",
+   "pixelHash": "b5d37e86ec9018d1",
+   "contentHash": "97a9aa580c212a97",
    "measured": {
     "cells": 8,
     "digitPt": {
@@ -7170,32 +7030,35 @@
      ]
     },
     "band": {
-     "hPct": 27.4,
+     "hPct": 32.5,
      "wPct": 21,
      "cell": 1
     },
-    "footPct": 24.2,
+    "footPct": 22.7,
     "fits": "2x4",
     "problems": 0
    },
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 8,
+    "C3": 6,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "d04ad3dd7999387a",
+    "contentHash": "97a9aa580c212a97",
     "commit": null,
-    "line": 22
+    "line": 6
    },
+   "caps": [
+    "H13"
+   ],
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
+    "MT-N5 · C3 · Model cell, row 1 left · empty band under the working line: 93 of 292 px (15.7 of 49.4 mm, 31.8 %; 32 % of the inside of the cell). The row is sized to the neighbour, which has the grey hint line, and 17 % is empty under that hint too, so the row is also taller than its tallest cell needs",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -7212,8 +7075,8 @@
    "optsKey": null,
    "seed": 85103,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep11/guided-M-p1.png",
-   "pixelHash": "3ba2deceba1c6e9d",
-   "contentHash": "8b55ddac76da667c",
+   "pixelHash": "8896f29d70c58583",
+   "contentHash": "6cf8b9a55dd942b1",
    "measured": {
     "cells": 8,
     "digitPt": {
@@ -7232,32 +7095,35 @@
      ]
     },
     "band": {
-     "hPct": 27.4,
+     "hPct": 32.5,
      "wPct": 21,
      "cell": 1
     },
-    "footPct": 24.2,
+    "footPct": 22.7,
     "fits": "2x4",
     "problems": 0
    },
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 8,
+    "C3": 6,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "8b55ddac76da667c",
+    "contentHash": "6cf8b9a55dd942b1",
     "commit": null,
-    "line": 21
+    "line": 5
    },
+   "caps": [
+    "H13"
+   ],
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
+    "MT-N5 · C3 · Model cell, row 1 left · empty band under the working line: 93 of 292 px (15.7 of 49.4 mm, 31.8 %; 32 % of the inside of the cell). The row is sized to the neighbour, which has the grey hint line, and 17 % is empty under that hint too, so the row is also taller than its tallest cell needs",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -7315,13 +7181,7 @@
     "contentHash": "ea814ac68a584739",
     "commit": null,
     "line": 4
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|L|pupil|p1",
@@ -7377,13 +7237,7 @@
     "contentHash": "c95f44bfde955523",
     "commit": null,
     "line": 3
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|key|p1",
@@ -7439,13 +7293,7 @@
     "contentHash": "78b0400f23de8652",
     "commit": null,
     "line": 2
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|o:130784a1|key|p1",
@@ -7498,11 +7346,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "28f53e835b07f112",
     "commit": null,
-    "line": 81
+    "line": 40
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -7562,11 +7410,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7a95ed20479948a9",
     "commit": null,
-    "line": 80
+    "line": 39
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -7631,13 +7479,7 @@
     "contentHash": "e872d51b8dfc2e0b",
     "commit": null,
     "line": 72
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|o:4d307af4|pupil|p1",
@@ -7695,13 +7537,7 @@
     "contentHash": "4000d20968a58f02",
     "commit": null,
     "line": 71
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|o:7004f595|key|p1",
@@ -7754,11 +7590,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "7acc02798fe2c597",
     "commit": null,
-    "line": 75
+    "line": 36
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -7823,13 +7659,7 @@
     "contentHash": "dd144ab1548be756",
     "commit": null,
     "line": 74
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|o:a1af228f|key|p1",
@@ -7887,13 +7717,7 @@
     "contentHash": "92e54573aaf97094",
     "commit": null,
     "line": 78
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|o:a1af228f|pupil|p1",
@@ -7951,13 +7775,7 @@
     "contentHash": "8248789fcb261939",
     "commit": null,
     "line": 77
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|independent|M|pupil|p1",
@@ -8013,13 +7831,7 @@
     "contentHash": "8a8169aacc178f6f",
     "commit": null,
     "line": 1
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|lesson|L|key|p1",
@@ -8034,7 +7846,7 @@
    "optsKey": null,
    "seed": 85120,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep28/lesson-L-key-p1.png",
-   "pixelHash": "c6e3c21f2540d577",
+   "pixelHash": "7045977fc1b9e554",
    "contentHash": "87aea05514ae67ee",
    "measured": {
     "cells": 4,
@@ -8065,11 +7877,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "87aea05514ae67ee",
     "commit": null,
-    "line": 62
+    "line": 30
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8091,7 +7903,7 @@
    "optsKey": null,
    "seed": 85120,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep28/lesson-L-key-p2.png",
-   "pixelHash": "006d6b9b08bb7260",
+   "pixelHash": "32b8a35d0b6fdcec",
    "contentHash": "426efa62b03873ee",
    "measured": {
     "cells": 7,
@@ -8129,11 +7941,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "426efa62b03873ee",
     "commit": null,
-    "line": 63
+    "line": 31
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8196,13 +8008,7 @@
     "contentHash": "dfeca1ad44d5f243",
     "commit": null,
     "line": 64
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|lesson|L|pupil|p1",
@@ -8217,7 +8023,7 @@
    "optsKey": null,
    "seed": 85120,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep28/lesson-L-p1.png",
-   "pixelHash": "fbceddf24db8284d",
+   "pixelHash": "96b74fb6ae842884",
    "contentHash": "395cc9e6ee2985b7",
    "measured": {
     "cells": 4,
@@ -8248,11 +8054,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "395cc9e6ee2985b7",
     "commit": null,
-    "line": 59
+    "line": 28
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8274,7 +8080,7 @@
    "optsKey": null,
    "seed": 85120,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep28/lesson-L-p2.png",
-   "pixelHash": "f759cec6868e8bd9",
+   "pixelHash": "b2ccc5f239eb87e9",
    "contentHash": "5c0122822406615b",
    "measured": {
     "cells": 7,
@@ -8312,11 +8118,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5c0122822406615b",
     "commit": null,
-    "line": 60
+    "line": 29
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8379,13 +8185,7 @@
     "contentHash": "f38ca94002388b13",
     "commit": null,
     "line": 61
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|lesson|M|key|p1",
@@ -8400,7 +8200,7 @@
    "optsKey": null,
    "seed": 85119,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep27/lesson-M-key-p1.png",
-   "pixelHash": "77fc7a47b9fffdef",
+   "pixelHash": "cbc4eb7410dd6c61",
    "contentHash": "b295673247f8dde3",
    "measured": {
     "cells": 4,
@@ -8431,11 +8231,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "b295673247f8dde3",
     "commit": null,
-    "line": 56
+    "line": 26
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8457,7 +8257,7 @@
    "optsKey": null,
    "seed": 85119,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep27/lesson-M-key-p2.png",
-   "pixelHash": "c7db98ea6cb83d3a",
+   "pixelHash": "553f9ce95cb25470",
    "contentHash": "eb682924f898b6fe",
    "measured": {
     "cells": 9,
@@ -8490,21 +8290,21 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "eb682924f898b6fe",
     "commit": null,
-    "line": 57
+    "line": 27
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N2 · C3 · \"Rule:\", \"Warm-up:\" and \"Guided Practice:\" bands · the tails of the letters p and y stand on the rule under the band: 0 px clear at 150 dpi, band 31-35 px high for 12.9 pt type; other bands at M have 1-2 px, at L 3-5 px. Same in round 1, where it was not scored",
+    "BAND · C3 · band headings · the tails of p, y and g now clear the rule below, but only by 1 to 6 (Warm-up is the 1) px at 150 dpi (0 px in round 2)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -8562,13 +8362,7 @@
     "contentHash": "bde26f950efd70ff",
     "commit": null,
     "line": 58
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|lesson|M|pupil|p1",
@@ -8583,7 +8377,7 @@
    "optsKey": null,
    "seed": 85119,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep27/lesson-M-p1.png",
-   "pixelHash": "6c09fba376f5952f",
+   "pixelHash": "c9bfa7fda73eb9de",
    "contentHash": "69cc373265564b34",
    "measured": {
     "cells": 4,
@@ -8614,11 +8408,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "69cc373265564b34",
     "commit": null,
-    "line": 53
+    "line": 24
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8640,7 +8434,7 @@
    "optsKey": null,
    "seed": 85119,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep27/lesson-M-p2.png",
-   "pixelHash": "d63d784d21785c81",
+   "pixelHash": "be0afe21387a5fe8",
    "contentHash": "86bf2b8d70f3852e",
    "measured": {
     "cells": 9,
@@ -8673,21 +8467,21 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "86bf2b8d70f3852e",
     "commit": null,
-    "line": 54
+    "line": 25
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N2 · C3 · \"Rule:\", \"Warm-up:\" and \"Guided Practice:\" bands · the tails of the letters p and y stand on the rule under the band: 0 px clear at 150 dpi, band 31-35 px high for 12.9 pt type; other bands at M have 1-2 px, at L 3-5 px. Same in round 1, where it was not scored",
+    "BAND · C3 · band headings · the tails of p, y and g now clear the rule below, but only by 1 to 6 (Warm-up is the 1) px at 150 dpi (0 px in round 2)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -8745,13 +8539,7 @@
     "contentHash": "42267f12a1a7e592",
     "commit": null,
     "line": 55
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|mixed-practice|L|key|p1",
@@ -8802,11 +8590,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c9fc6ed0e0610437",
     "commit": null,
-    "line": 40
+    "line": 18
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8869,13 +8657,7 @@
     "contentHash": "1635fbf5b4b5a97b",
     "commit": null,
     "line": 39
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|mixed-practice|M|key|p1",
@@ -8890,7 +8672,7 @@
    "optsKey": null,
    "seed": 85111,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep19/mixed-practice-M-key-p1.png",
-   "pixelHash": "52e6f467d5f1ad66",
+   "pixelHash": "41dedafecad06f9a",
    "contentHash": "699cd1ea5b24f1a7",
    "measured": {
     "cells": 12,
@@ -8926,11 +8708,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "699cd1ea5b24f1a7",
     "commit": null,
-    "line": 38
+    "line": 17
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -8952,7 +8734,7 @@
    "optsKey": null,
    "seed": 85111,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep19/mixed-practice-M-p1.png",
-   "pixelHash": "7a4aee4fd13da6b0",
+   "pixelHash": "9e5cb878ef39d94a",
    "contentHash": "5b0a403421e0f097",
    "measured": {
     "cells": 12,
@@ -8988,11 +8770,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5b0a403421e0f097",
     "commit": null,
-    "line": 37
+    "line": 16
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -9055,13 +8837,7 @@
     "contentHash": "fe7b2a9001e3677d",
     "commit": null,
     "line": 8
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|more-practice|L|pupil|p1",
@@ -9117,13 +8893,7 @@
     "contentHash": "09a62cccad70a10a",
     "commit": null,
     "line": 7
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|more-practice|M|key|p1",
@@ -9179,13 +8949,7 @@
     "contentHash": "775db35e9b1029d5",
     "commit": null,
     "line": 6
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|more-practice|M|pupil|p1",
@@ -9241,13 +9005,7 @@
     "contentHash": "f8ba274bf21e7656",
     "commit": null,
     "line": 5
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|o:130784a1|screen|card|1280",
@@ -9287,13 +9045,7 @@
     "contentHash": "4135f3db683dd81f",
     "commit": null,
     "line": 82
-   },
-   "defects": [
-    "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells · open space beside the short equation",
-    "SCR · C4 · answer box · the focus ring is blue on a black-and-white cell; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|o:4d307af4|screen|card|1280",
@@ -9328,11 +9080,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "86985e3f2e104396",
     "commit": null,
-    "line": 73
+    "line": 35
    },
    "defects": [
     "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
@@ -9374,11 +9126,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c689de380fc7e844",
     "commit": null,
-    "line": 76
+    "line": 37
    },
    "defects": [
     "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
@@ -9420,11 +9172,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "c71c048cc2fad838",
     "commit": null,
-    "line": 79
+    "line": 38
    },
    "defects": [
     "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
@@ -9487,13 +9239,7 @@
     "contentHash": "778eb16b183d765e",
     "commit": null,
     "line": 16
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|opener|L|pupil|p1",
@@ -9549,13 +9295,7 @@
     "contentHash": "036871b8afddc900",
     "commit": null,
     "line": 15
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|opener|M|key|p1",
@@ -9570,7 +9310,7 @@
    "optsKey": null,
    "seed": 85099,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep7/opener-M-key-p1.png",
-   "pixelHash": "c11b70d89473446c",
+   "pixelHash": "33f085cf6e244301",
    "contentHash": "f350543e1aa754e6",
    "measured": {
     "cells": 7,
@@ -9601,21 +9341,21 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "f350543e1aa754e6",
     "commit": null,
-    "line": 14
+    "line": 2
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N2 · C3 · \"Guided Practice:\" and \"Independent Practice:\" bands · the tails of the letters p and y stand on the rule under the band: 0 px clear at 150 dpi, band 31-35 px high for 12.9 pt type; other bands at M have 1-2 px, at L 3-5 px. Same in round 1, where it was not scored",
+    "BAND · C3 · band headings · the tails of p, y and g now clear the rule below, but only by 2 to 3 px at 150 dpi (0 px in round 2)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -9632,7 +9372,7 @@
    "optsKey": null,
    "seed": 85099,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep7/opener-M-p1.png",
-   "pixelHash": "06e2e7cc9eef0f93",
+   "pixelHash": "684445ccaa9eaae9",
    "contentHash": "d2eff8a69bbcb8f3",
    "measured": {
     "cells": 7,
@@ -9663,21 +9403,21 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "d2eff8a69bbcb8f3",
     "commit": null,
-    "line": 13
+    "line": 1
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
     "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N2 · C3 · \"Guided Practice:\" and \"Independent Practice:\" bands · the tails of the letters p and y stand on the rule under the band: 0 px clear at 150 dpi, band 31-35 px high for 12.9 pt type; other bands at M have 1-2 px, at L 3-5 px. Same in round 1, where it was not scored",
+    "BAND · C3 · band headings · the tails of p, y and g now clear the rule below, but only by 2 to 3 px at 150 dpi (0 px in round 2)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -9694,32 +9434,32 @@
    "optsKey": null,
    "seed": 85110,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep18/pre-skill-check-L-key-p1.png",
-   "pixelHash": "6452ddbc9fdeec7b",
-   "contentHash": "19cef88e2e78842c",
+   "pixelHash": "249a85fd28a49f93",
+   "contentHash": "ab54727cdb15adda",
    "measured": {
-    "cells": 10,
+    "cells": 8,
     "digitPt": {
      "max": 28,
      "median": 28,
      "min": 11
     },
     "slots": {
-     "n": 6,
+     "n": 8,
      "minMm": [
       17,
       10
      ],
      "sizes": [
       "21x11 mm ×4",
-      "17x10 mm ×2"
+      "17x10 mm ×4"
      ]
     },
     "band": {
-     "hPct": 16.6,
+     "hPct": 5.6,
      "wPct": 19.1,
-     "cell": 5
+     "cell": 1
     },
-    "footPct": 27.2,
+    "footPct": 17.8,
     "fits": "4x2",
     "problems": 0
    },
@@ -9731,15 +9471,15 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "19cef88e2e78842c",
+    "contentHash": "ab54727cdb15adda",
     "commit": null,
-    "line": 36
+    "line": 15
    },
    "defects": [
     "MT12 · C1 · section heads · instructions are short; nothing marks which section to start with",
-    "MT13 · C2 · items · no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
+    "MT13 · C2 · items · the two sections check facts and three-number chains; no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
     "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
@@ -9757,32 +9497,32 @@
    "optsKey": null,
    "seed": 85110,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep18/pre-skill-check-L-p1.png",
-   "pixelHash": "a5970a90de00bee8",
-   "contentHash": "52c85dc7bc08fab6",
+   "pixelHash": "b1e393f817c303a2",
+   "contentHash": "d47e16b93b30ef0b",
    "measured": {
-    "cells": 10,
+    "cells": 8,
     "digitPt": {
      "max": 28,
      "median": 28,
      "min": 11
     },
     "slots": {
-     "n": 6,
+     "n": 8,
      "minMm": [
       17,
       10
      ],
      "sizes": [
       "21x11 mm ×4",
-      "17x10 mm ×2"
+      "17x10 mm ×4"
      ]
     },
     "band": {
-     "hPct": 16.6,
+     "hPct": 10.6,
      "wPct": 19.1,
-     "cell": 5
+     "cell": 1
     },
-    "footPct": 27.2,
+    "footPct": 17.8,
     "fits": "4x2",
     "problems": 0
    },
@@ -9794,15 +9534,15 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "52c85dc7bc08fab6",
+    "contentHash": "d47e16b93b30ef0b",
     "commit": null,
-    "line": 35
+    "line": 14
    },
    "defects": [
     "MT12 · C1 · section heads · instructions are short; nothing marks which section to start with",
-    "MT13 · C2 · items · no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
+    "MT13 · C2 · items · the two sections check facts and three-number chains; no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
     "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
@@ -9820,8 +9560,8 @@
    "optsKey": null,
    "seed": 85109,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep17/pre-skill-check-M-key-p1.png",
-   "pixelHash": "cb7ae619cf817012",
-   "contentHash": "bc9eb1f365768f7e",
+   "pixelHash": "0366e0e9943d6765",
+   "contentHash": "079becd7c10b3066",
    "measured": {
     "cells": 12,
     "digitPt": {
@@ -9830,22 +9570,22 @@
      "min": 10
     },
     "slots": {
-     "n": 8,
+     "n": 12,
      "minMm": [
       14,
       8
      ],
      "sizes": [
-      "21x11 mm ×4",
+      "21x11 mm ×8",
       "14x8 mm ×4"
      ]
     },
     "band": {
-     "hPct": 17.4,
+     "hPct": 5.9,
      "wPct": 19.4,
-     "cell": 5
+     "cell": 1
     },
-    "footPct": 12.3,
+    "footPct": 12.2,
     "fits": "4x2",
     "problems": 0
    },
@@ -9857,15 +9597,15 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "bc9eb1f365768f7e",
+    "contentHash": "079becd7c10b3066",
     "commit": null,
-    "line": 34
+    "line": 13
    },
    "defects": [
     "MT12 · C1 · section heads · instructions are short; nothing marks which section to start with",
-    "MT13 · C2 · items · no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
+    "MT13 · C2 · items · the two sections check facts and three-number chains; no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
     "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
@@ -9883,8 +9623,8 @@
    "optsKey": null,
    "seed": 85109,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep17/pre-skill-check-M-p1.png",
-   "pixelHash": "550f571b74f8c10a",
-   "contentHash": "78970ef639d85997",
+   "pixelHash": "cf900762e051618b",
+   "contentHash": "d82717b762c4645a",
    "measured": {
     "cells": 12,
     "digitPt": {
@@ -9893,22 +9633,22 @@
      "min": 10
     },
     "slots": {
-     "n": 8,
+     "n": 12,
      "minMm": [
       14,
       8
      ],
      "sizes": [
-      "21x11 mm ×4",
+      "21x11 mm ×8",
       "14x8 mm ×4"
      ]
     },
     "band": {
-     "hPct": 17.4,
+     "hPct": 10.9,
      "wPct": 19.4,
-     "cell": 5
+     "cell": 1
     },
-    "footPct": 12.3,
+    "footPct": 12.2,
     "fits": "4x2",
     "problems": 0
    },
@@ -9920,15 +9660,15 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "78970ef639d85997",
+    "contentHash": "d82717b762c4645a",
     "commit": null,
-    "line": 33
+    "line": 12
    },
    "defects": [
     "MT12 · C1 · section heads · instructions are short; nothing marks which section to start with",
-    "MT13 · C2 · items · no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
+    "MT13 · C2 · items · the two sections check facts and three-number chains; no missing-factor fact (10 x __ = 70) is checked, although the last step needs it",
     "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
@@ -9984,11 +9724,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "e4e50981e05515d7",
     "commit": null,
-    "line": 48
+    "line": 19
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -10053,13 +9793,7 @@
     "contentHash": "2aae674c259ce8da",
     "commit": null,
     "line": 47
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|reason-it|M|key|p1",
@@ -10117,13 +9851,7 @@
     "contentHash": "d16091afb0d036db",
     "commit": null,
     "line": 46
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|reason-it|M|pupil|p1",
@@ -10181,13 +9909,7 @@
     "contentHash": "080b65c3d2e96aa9",
     "commit": null,
     "line": 45
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|review|L|key|p1",
@@ -10244,13 +9966,7 @@
     "contentHash": "4d41f5266dfcaee7",
     "commit": null,
     "line": 32
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|review|L|pupil|p1",
@@ -10307,13 +10023,7 @@
     "contentHash": "c601486178b1e8b6",
     "commit": null,
     "line": 31
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|review|M|key|p1",
@@ -10328,7 +10038,7 @@
    "optsKey": null,
    "seed": 85107,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep15/review-M-key-p1.png",
-   "pixelHash": "829247e1f0786322",
+   "pixelHash": "5b06b7cd7267fcd7",
    "contentHash": "5d05699ea3537170",
    "measured": {
     "cells": 10,
@@ -10365,11 +10075,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "5d05699ea3537170",
     "commit": null,
-    "line": 30
+    "line": 11
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -10391,7 +10101,7 @@
    "optsKey": null,
    "seed": 85107,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep15/review-M-p1.png",
-   "pixelHash": "28e60acb0524dfa0",
+   "pixelHash": "041c7c35faed1cf5",
    "contentHash": "41ac63a435054526",
    "measured": {
     "cells": 10,
@@ -10428,11 +10138,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "41ac63a435054526",
     "commit": null,
-    "line": 29
+    "line": 10
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -10472,11 +10182,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "1ba3f36e3313af6b",
     "commit": null,
-    "line": 68
+    "line": 34
    },
    "defects": [
     "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
@@ -10516,11 +10226,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "a2fb09c6a074fe45",
     "commit": null,
-    "line": 65
+    "line": 32
    },
    "defects": [
     "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
@@ -10541,7 +10251,7 @@
    "optsKey": null,
    "seed": 85122,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep30/card-1366x768.png",
-   "pixelHash": "66d7b67a65dc73e1",
+   "pixelHash": "8cffebb0644182da",
    "contentHash": "93b2472ed0c45c0b",
    "measured": {
     "hScroll": 0,
@@ -10560,11 +10270,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "93b2472ed0c45c0b",
     "commit": null,
-    "line": 66
+    "line": 33
    },
    "defects": [
     "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
@@ -10609,13 +10319,7 @@
     "contentHash": "201228aad432c217",
     "commit": null,
     "line": 67
-   },
-   "defects": [
-    "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells · open space beside the short equation",
-    "SCR · C4 · answer box · the focus ring is blue on a black-and-white cell; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|screen|quiz|1280",
@@ -10654,13 +10358,7 @@
     "contentHash": "991fe5f0da3f58e5",
     "commit": null,
     "line": 70
-   },
-   "defects": [
-    "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells · open space beside the short equation",
-    "SCR · C4 · answer box · the focus ring is blue on a black-and-white cell; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|screen|worksheet|1280",
@@ -10698,13 +10396,7 @@
     "contentHash": "520974085363e7ad",
     "commit": null,
     "line": 69
-   },
-   "defects": [
-    "MT5 · C1 · the question cell · two empty boxes (missing factor, working product) with no label to tell them apart; focus starts on the missing factor although the first step is the working line",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT-N4 · C3 · answer boxes · the focused box has square corners, the working boxes round ones",
-    "SCR · C4 · answer box · the focus ring is blue on a black-and-white cell; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|scripted-model|L|key|p1",
@@ -10760,13 +10452,7 @@
     "contentHash": "0e584cbe87498c88",
     "commit": null,
     "line": 20
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|scripted-model|L|pupil|p1",
@@ -10822,13 +10508,7 @@
     "contentHash": "225ca99ef194fd22",
     "commit": null,
     "line": 19
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|scripted-model|M|key|p1",
@@ -10843,7 +10523,7 @@
    "optsKey": null,
    "seed": 85101,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep9/scripted-model-M-key-p1.png",
-   "pixelHash": "7c008f70c6a31f34",
+   "pixelHash": "104c680b2b5887ce",
    "contentHash": "273aa928afe094a0",
    "measured": {
     "cells": 4,
@@ -10879,11 +10559,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "273aa928afe094a0",
     "commit": null,
-    "line": 18
+    "line": 4
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -10905,7 +10585,7 @@
    "optsKey": null,
    "seed": 85101,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep9/scripted-model-M-p1.png",
-   "pixelHash": "7c008f70c6a31f34",
+   "pixelHash": "104c680b2b5887ce",
    "contentHash": "96972c0dd540e5b0",
    "measured": {
     "cells": 4,
@@ -10941,11 +10621,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
     "contentHash": "96972c0dd540e5b0",
     "commit": null,
-    "line": 17
+    "line": 3
    },
    "defects": [
     "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
@@ -10967,8 +10647,8 @@
    "optsKey": null,
    "seed": 85118,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep26/stretch-L-key-p1.png",
-   "pixelHash": "2fa8df2cd41d8ba8",
-   "contentHash": "27c0674f9df7c505",
+   "pixelHash": "99270ad4ad3c7d8b",
+   "contentHash": "132a4e499322bcde",
    "measured": {
     "cells": 1,
     "digitPt": {
@@ -11000,21 +10680,21 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "27c0674f9df7c505",
+    "contentHash": "132a4e499322bcde",
     "commit": null,
-    "line": 52
+    "line": 23
    },
    "defects": [
     "MT7 · C1 · table · three factor columns and a check column to fill in each row",
     "MT14 · C2 · prompt · the table has exactly as many empty rows as there are ways left, so a full table gives away \"I found them all\"",
-    "MT-N1 · C3 · table header, last column \"Check: product\" · the label wraps to two lines at 12 pt in a one-line header row, and the tail of the p touches the header rule; at M it is one line and clear",
+    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -11031,8 +10711,8 @@
    "optsKey": null,
    "seed": 85118,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep26/stretch-L-p1.png",
-   "pixelHash": "067d9bd7426e5a9b",
-   "contentHash": "e0ca2940db8e13e8",
+   "pixelHash": "148cd36c1127edbb",
+   "contentHash": "a367363c572b8cf7",
    "measured": {
     "cells": 1,
     "digitPt": {
@@ -11064,21 +10744,21 @@
    "scores": {
     "C1": 8,
     "C2": 8,
-    "C3": 7,
+    "C3": 8,
     "C4": 9
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "e0ca2940db8e13e8",
+    "contentHash": "a367363c572b8cf7",
     "commit": null,
-    "line": 51
+    "line": 22
    },
    "defects": [
     "MT7 · C1 · table · three factor columns and a check column to fill in each row",
     "MT14 · C2 · prompt · the table has exactly as many empty rows as there are ways left, so a full table gives away \"I found them all\"",
-    "MT-N1 · C3 · table header, last column \"Check: product\" · the label wraps to two lines at 12 pt in a one-line header row, and the tail of the p touches the header rule; at M it is one line and clear",
+    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
     "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
    ]
   },
@@ -11095,8 +10775,8 @@
    "optsKey": null,
    "seed": 85117,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep25/stretch-M-key-p1.png",
-   "pixelHash": "8943322dc8eae3c1",
-   "contentHash": "d30bc03f1df214bb",
+   "pixelHash": "a9caf8bae7dcdc49",
+   "contentHash": "ffe9e7f379f8949b",
    "measured": {
     "cells": 1,
     "digitPt": {
@@ -11133,11 +10813,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "d30bc03f1df214bb",
+    "contentHash": "ffe9e7f379f8949b",
     "commit": null,
-    "line": 50
+    "line": 21
    },
    "defects": [
     "MT7 · C1 · table · three factor columns and a check column to fill in each row",
@@ -11159,8 +10839,8 @@
    "optsKey": null,
    "seed": 85117,
    "render": "tests/audit-runs/golden-diff/lf-algebra-r1-c2/multiplication__mult_three_missing_factor__ep25/stretch-M-p1.png",
-   "pixelHash": "a61ea636f2896b21",
-   "contentHash": "98df405233a313a0",
+   "pixelHash": "01d6100011425cd1",
+   "contentHash": "c681a76f711de1f0",
    "measured": {
     "cells": 1,
     "digitPt": {
@@ -11197,11 +10877,11 @@
    },
    "scoreSource": {
     "run": "lf-algebra",
-    "round": 2,
+    "round": 3,
     "ruleSet": "87bd7550687a9ddb",
-    "contentHash": "98df405233a313a0",
+    "contentHash": "c681a76f711de1f0",
     "commit": null,
-    "line": 49
+    "line": 20
    },
    "defects": [
     "MT7 · C1 · table · three factor columns and a check column to fill in each row",
@@ -11264,13 +10944,7 @@
     "contentHash": "11cc5835da8bf783",
     "commit": null,
     "line": 12
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|test|L|pupil|p1",
@@ -11326,13 +11000,7 @@
     "contentHash": "cfa446c6ae734acc",
     "commit": null,
     "line": 11
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|test|M|key|p1",
@@ -11388,13 +11056,7 @@
     "contentHash": "388e62674cd17da8",
     "commit": null,
     "line": 10
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|test|M|pupil|p1",
@@ -11450,13 +11112,7 @@
     "contentHash": "a0ca860229d7357f",
     "commit": null,
     "line": 9
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|true-false|L|key|p1",
@@ -11514,13 +11170,7 @@
     "contentHash": "354550d5da39b9f2",
     "commit": null,
     "line": 44
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|true-false|L|pupil|p1",
@@ -11578,13 +11228,7 @@
     "contentHash": "d1d51a421c096732",
     "commit": null,
     "line": 43
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|true-false|M|key|p1",
@@ -11642,13 +11286,7 @@
     "contentHash": "bc013f65e4dbfee7",
     "commit": null,
     "line": 42
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   },
   {
    "id": "multiplication:mult_three_missing_factor|true-false|M|pupil|p1",
@@ -11706,13 +11344,7 @@
     "contentHash": "50d7855db70ac4e5",
     "commit": null,
     "line": 41
-   },
-   "defects": [
-    "MT5 · C1 · every item cell · two empty boxes (missing factor, working product) with no label to tell them apart",
-    "MT15 · C2 · working line · the working line prints the known pair in every item, so choosing the pair is never the pupil's job here",
-    "MT9 · C3 · cells and page foot · open space beside the short equation and white under the grid (accepted at the ceiling)",
-    "INK · C4 · answers on the key, step icons on lesson pages · key answers print in orange and lesson icons in purple; the kit does this on every skill"
-   ]
+   }
   }
  ],
  "recheck": true

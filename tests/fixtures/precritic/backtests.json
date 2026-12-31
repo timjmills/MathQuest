@@ -19862,6 +19862,46 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "mult-three-live-pair",
+   "check": "ws-mult-three-unit MT-LIVE: a card or quiz question holds the pair its option names",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r3 P1",
+   "browser": false,
+   "fail": {
+    "commit": "077775fd2",
+    "state": "a card set to pairs that make 10 deals 7 x 3 x 3"
+   },
+   "pass": {
+    "commit": "1ab190cb2",
+    "state": "2 and 5 on every card"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-say",
+   "check": "ws-page-rules HEAD-CLEAR reads the last line of a wrapped Say band",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r3 T1",
+   "browser": true,
+   "fail": {
+    "commit": "077775fd2",
+    "state": "the q of quarters stands on the rule"
+   },
+   "pass": {
+    "commit": "1ab190cb2",
+    "state": "0.6 mm higher"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:name_mixed_from_model --role lesson --size L --seed 87499 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
