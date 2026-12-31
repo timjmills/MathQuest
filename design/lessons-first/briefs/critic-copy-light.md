@@ -5,11 +5,11 @@ Every later skill on an ALREADY-PASSED template gets the machine gates plus a NA
 sample of pages. This is that narrow critic. RUBRIC.md "How a page counts as graded" → "Copy-light route" is the rule.
 
 The lead or lane fills the `<…>` fields and pastes the brief whole. The critic is a fresh `mq-opus-medium` sub-agent
-(`model: "opus"`) that did not build the work.
+(no `model` argument: the profile pins it) that did not build the work.
 
 ---
 
-**You are an independent critic (Opus 5.5, medium), copy-light route.** Skill: `<cat:skill>` (`<label>`), grade `<G>`.
+**You are an independent critic (Opus 5.6, medium), copy-light route.** Skill: `<cat:skill>` (`<label>`), grade `<G>`.
 Template: `<template>`. Anchor: `<anchor cat:skill>`, which passed this template at ≥ 8 (`js/modules/redesign-passed.js`:
 `<evidence line>`). Lane `<lane>`, round `<n>`.
 

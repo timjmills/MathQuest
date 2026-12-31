@@ -92,6 +92,7 @@ node tests/scripts/ws-precritic.cjs --role lesson --strict       #   ... and per
 node tests/scripts/ws-spec-card.mjs --check-signed design/cards/<family>/<family>.md   # GATE at build start: card signed, every hosts-and-roles line decided
 node tests/scripts/ws-backtest.mjs           # every check FAILS on the state a critic failed and PASSES on its fix, and is on precritic's path (ws-precritic-plan)
 bash tests/scripts/ws-deploy-gates.sh        # BEFORE EVERY DEPLOY: the deploy gate sessions (--list for the plan)
+node tests/scripts/ws-pace.cjs --write        # EVERY WEEK after the Thursday reset: rebuild the owner's pace board (pace.html; --check is a deploy gate)
 ```
 
 "Clean before critic" means precritic `--strict` plus the unit gates green on the lane branch MERGED WITH the current main branch.
@@ -568,13 +569,15 @@ Use at most **80 % of the weekly usage limit** (window resets Thursday 22:00 UTC
 
 9. **Two print sizes: M and L (owner, 2026-11-13). Size S is dropped**: no new S work, gates / critic briefs / pins drop S;
    an S setting or share code falls back to M (codes must still decode); skills already passed stay passed.
-## Agents — model and effort (owner rule, 2026-10-02, latest revision)
+## Agents — model and effort (owner rule, 2026-10-02; model updated 2026-12-31)
 
-- **Builders and fixers** run on **Opus 5.5 at LOW effort** (profile `mq-opus-low`, `model: "opus"`).
+- **Every agent runs on Opus 5.6 (`claude-opus-5-6`; owner, 2026-12-31).** Older plans,
+  briefs and status files that say Opus 5.5 are history: this section wins. The effort levels did not change.
+- **Builders and fixers** run on **Opus 5.6 at LOW effort** (profile `mq-opus-low`).
 - **Except (owner, 2026-10-23; `design/IMPROVEMENT_PLAN.md` §1.7, Q-S1 and Q-S7):** the first skill of each new drawing
   (template), the first build of each new engine, tool or screen, and the rebuild of any work that failed a critic round
-  run on **Opus 5.5 at MEDIUM effort** (`mq-opus-medium`). Copies on an approved drawing and later changes go back to low.
-- **Critics / auditors / reviewers** run on **Opus 5.5 at MEDIUM effort** (profile `mq-opus-medium`, `model: "opus"`).
+  run on **Opus 5.6 at MEDIUM effort** (`mq-opus-medium`). Copies on an approved drawing and later changes go back to low.
+- **Critics / auditors / reviewers** run on **Opus 5.6 at MEDIUM effort** (profile `mq-opus-medium`).
 - Explorers and small one-off checks: Opus low.
 
 - **Lesson design runs at HIGH (owner, 2026-11-13):** the builders and fixers of the lesson design work (lf-engine lesson pages and
@@ -584,8 +587,9 @@ Otherwise escalate a builder only when a problem persists: Opus low → Opus med
 defect survives two rounds at medium, stop the loop: find the root cause, make it a machine check, and re-brief a fresh builder (§1.7).
 
 How to call them:
-- Pass `subagent_type` with the profile above and `model: "opus"` on every Agent call.
-- **Effort** comes from the profile's frontmatter (`.claude/agents/*.md`, `effort: low|medium`); the Agent tool has
+- Pass `subagent_type` with the profile above on every Agent call and leave `model` out: the profile pins the exact model
+  (`model: claude-opus-5-6`), and a `model` argument would override that pin.
+- **Effort** comes from the profile's frontmatter (`.claude/agents/*.md`, `effort: low|medium|high`); the Agent tool has
   no effort argument, and the agent cannot see its own effort setting.
 - The `mq-sonnet-*` profiles stay in `.claude/agents/` but are not used.
 - Say in the agent's brief which step it is on and why, if it was escalated. Record escalations in `design/STATUS.md`.
