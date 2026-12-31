@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T05:01:31.436Z",
- "head": "4431a2244",
+ "generated": "2026-12-31T05:17:21.483Z",
+ "head": "54faf856c",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -564,7 +564,7 @@
    },
    "todoChecks": 24,
    "liveRecorded": true,
-   "ledgerAdded": 157,
+   "ledgerAdded": 166,
    "added": {
     "skills": 6,
     "passed": 1,
@@ -972,7 +972,7 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "4431a2244",
+   "rev": "54faf856c",
    "skills": 742,
    "retired": 10,
    "presets": 130,
@@ -980,8 +980,8 @@
    "corePassed": 29,
    "passed": 33,
    "gates": 178,
-   "backtests": 832,
-   "ledger": 683,
+   "backtests": 856,
+   "ledger": 705,
    "lessons": 57,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1061,12 +1061,12 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 7,
+   "ledgerAdded": 20,
    "added": {
     "skills": 0,
     "passed": 0,
     "gates": 0,
-    "backtests": 11,
+    "backtests": 35,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
@@ -2412,6 +2412,13 @@
   "2026-12-10": [],
   "2026-12-17": [],
   "2026-12-24": [
+   {
+    "date": "2026-12-31",
+    "title": "Deploy lesson player slice 2: Warm-up and We do (board and pupil)",
+    "detail": "The lesson player plays Warm-up and We do, for a class (board) and for one pupil. Independent critics: board PASS, pupil PASS, every criterion >= 8 at 1280 / 1366 x 768 / 1366 x 650 / 820 / 1024 (board also 1920). 7 new checks in ws-lesson-player, each with a backtest row.",
+    "kind": "lesson",
+    "from": "STATUS.md"
+   },
    {
     "date": "2026-12-31",
     "title": "Deploy lf-wrmsend (What to send + Add to a set on lesson pages)",
