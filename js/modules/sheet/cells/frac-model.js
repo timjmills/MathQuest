@@ -608,10 +608,10 @@ const PW = Object.freeze({
     // (scaffold level 2-3); `offDrop`: a practice or test cell without bars; `shownDrop`: a made-up pupil's work, read and never
     // written in, beside its decision boxes (Error Analysis, True or False?); `reasonDrop`: the same on Reason It.
     // Each is the height at which the size's rows fill their page (ws-print-lint PAGEFILL <= 20 % white) and still all fit:
-    // M three practice rows (12) and two states a page (20); L two rows a page (24: the diagram 85 mm, over the 4-bar model's 82,
+    // M three practice rows (12) and two states a page (20); L two rows a page (28: the diagram 89 mm, over the 4-bar model's 82,
     // so a 3-bar row beside a 4-bar row is not stretched past its drawing, EB-STRETCH) and two states a page with their step text (18).
-    M: { topW: 34, topH: 22, drop: 12, modelDrop: 12, teachDrop: 20, offDrop: 12, shownDrop: 9, reasonDrop: 18, reasonBarsDrop: 18, guidedDrop: 20, gap: 22, onesGap: 6, barW: 52, barH: 16, eqRowH: 26 },
-    L: { topW: 40, topH: 26, drop: 14, modelDrop: 24, teachDrop: 18, offDrop: 24, shownDrop: 14, reasonDrop: 14, reasonBarsDrop: 8, guidedDrop: 14, gap: 22, onesGap: 6, barW: 56, barH: 18, eqRowH: 28 },
+    M: { topW: 34, topH: 22, drop: 12, modelDrop: 12, teachDrop: 20, offDrop: 12, shownDrop: 9, reasonDrop: 18, reasonBarsDrop: 18, reviewDrop: 12, guidedDrop: 20, gap: 22, onesGap: 6, barW: 52, barH: 16, eqRowH: 26 },
+    L: { topW: 40, topH: 26, drop: 14, modelDrop: 28, teachDrop: 18, offDrop: 28, shownDrop: 14, reasonDrop: 14, reasonBarsDrop: 8, reviewDrop: 14, guidedDrop: 14, gap: 22, onesGap: 6, barW: 56, barH: 18, eqRowH: 28 },
 });
 const pwSize = (ctx) => (sizeOf(ctx) === 'L' ? 'L' : 'M');
 /** The part boxes' geometry at the ctx size (mm). */
@@ -622,7 +622,7 @@ function pwGeom(p, ctx) {
     // so two panels with their bars fit the chart page, lead ruling 2026-11-21 (2))
     const lvl = Number(ctx.scaffoldLevel), shownWork = ctx.state === 'wrong';
     const drop = isTwin(ctx) ? 8 : p._barsUnder ? 6 : p._reason ? (p.form === 'ones' ? (k === 'L' ? 8 : G0.drop) : p._reason === 'bars' ? G0.reasonBarsDrop : G0.reasonDrop) : shownWork ? G0.shownDrop
-        : ctx.lessonSheet && k === 'L' ? 8 : ctx.guided ? (p.model === 'bar' ? G0.teachDrop : G0.guidedDrop)
+        : ctx.lessonSheet && k === 'L' ? 8 : ctx.reviewSheet && p.model !== 'bar' ? G0.reviewDrop : ctx.guided ? (p.model === 'bar' ? G0.teachDrop : G0.guidedDrop)
         : lvl >= 2 ? (p.model === 'bar' || k === 'M' ? G0.teachDrop : G0.drop) : p.model === 'bar' ? G0.modelDrop : G0.offDrop;
     const G = Object.assign({}, G0, { drop });
     const hw = SZ(ctx).writeMm;
@@ -957,6 +957,8 @@ register('frac-model', {
                 // (hardCap: the card's two across is the author's cap - in a cell of a 2+ column grid the bars draw in a row under the diagram,
                 // so the host measured three across as fitting and the page dealt 6 mm bars, three to a row)
                 hardCap: true,
+                // (a sheet of several skills: these rows on pages of their own - print-sheet.js shareRows)
+                ...(p.form !== 'eq' ? { ownPage: true } : {}),
                 // the diagram's own least width, without its bars (reason-it.js draws the bars once and sets A beside B)
                 ...(p.form !== 'eq' ? { pwInkMm: Math.ceil(pwGeom(p.form === 'ones' ? Object.assign({}, p, { _reason: true }) : p, ctx).minW + (p.form === 'ones' ? 0 : 2)) } : {}) };
         }

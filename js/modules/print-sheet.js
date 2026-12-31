@@ -1886,7 +1886,7 @@ function hostItem(g, sectionIndex, size, { supports: withSupports = true, mix = 
             if (ink === 'trace' && v === answer) st = 'traced';
             else { st = 'wrong'; wrong = { value: v, slots: Object.assign({}, shownSlots || {}) }; }
         }
-        const ctx = Object.assign({}, atL(c), { state: legacy && hasShown ? 'blank' : st, wrong, columns: cols, wrapToCell: !!item.wrapToCell, tightRows: !!item.tightRows, guided: !!item.guided, ...(item.lessonSheet ? { lessonSheet: true } : {}), options: Object.assign({}, c.options || {}, { factColumns: cols }) });
+        const ctx = Object.assign({}, atL(c), { state: legacy && hasShown ? 'blank' : st, wrong, columns: cols, wrapToCell: !!item.wrapToCell, tightRows: !!item.tightRows, guided: !!item.guided, ...(item.lessonSheet ? { lessonSheet: true } : {}), ...(item.reviewSheet ? { reviewSheet: true } : {}), options: Object.assign({}, c.options || {}, { factColumns: cols }) });
         // `payload`: a role asks the template for a variant of this cell (Error analysis asks a drawn
         // model for its redraw zone, `fix: 'draw'`); the item itself is never changed. S2: the
         // item's supports ride in the payload the same way (`supports`), so the pupil page, the key
@@ -2370,9 +2370,9 @@ function measureItems(items, { size, look, colsList, serial = false, noCache = f
         const ctxCache = new Map();
         // (an item's own drawing flags - wrapToCell, tightRows - are part of its context and its key)
         const ctxOf = (state, level, it = null) => {
-            const wrap = !!(it && it.wrapToCell), tight = !!(it && it.tightRows), guided = !!(it && it.guided), sheet = !!(it && it.lessonSheet);
-            const k = `${state}|${level}|${wrap ? 1 : 0}${tight ? 1 : 0}${guided ? 1 : 0}${sheet ? 1 : 0}`;
-            if (!ctxCache.has(k)) ctxCache.set(k, Object.assign(resolveCtx({ mode: 'print', look, size, paper: 'A4', scaffoldLevel: level, state }), wrap ? { wrapToCell: true } : {}, tight ? { tightRows: true } : {}, guided ? { guided: true } : {}, sheet ? { lessonSheet: true } : {}));
+            const wrap = !!(it && it.wrapToCell), tight = !!(it && it.tightRows), guided = !!(it && it.guided), sheet = !!(it && it.lessonSheet), review = !!(it && it.reviewSheet);
+            const k = `${state}|${level}|${wrap ? 1 : 0}${tight ? 1 : 0}${guided ? 1 : 0}${sheet ? 1 : 0}${review ? 1 : 0}`;
+            if (!ctxCache.has(k)) ctxCache.set(k, Object.assign(resolveCtx({ mode: 'print', look, size, paper: 'A4', scaffoldLevel: level, state }), wrap ? { wrapToCell: true } : {}, tight ? { tightRows: true } : {}, guided ? { guided: true } : {}, sheet ? { lessonSheet: true } : {}, review ? { reviewSheet: true } : {}));
             return ctxCache.get(k);
         };
         // every drawing, at every column count and state (string work, no layout)
@@ -3812,11 +3812,22 @@ async function buildSheetDeal(req = {}) {
             if (anchorMode !== 'side') {
                 const least0 = (si) => layouts[si].hMin + 1 + instr + (anchorMode === 'sections' && anchorSets[si] ? n.sections[si].anchorMm || 0 : 0);
                 const kinds0 = new Set(all.map((j) => (n.sections[j].skills || []).map((x) => `${x.categoryId}:${x.skillId}`).join(',')));
-                if (kinds0.size < 2 || all.reduce((a, si) => a + least0(si), 0) <= body) { pageGroups.push({ members: all, body }); continue; }
+                // (`ownPage` on a template's footprint, opt-in so no other template's page changes: rows so tall that two skills' rows and
+                // instruction lines leave a third of a shared page white - a mixed-number partition at M, three rows a page alone and
+                // two shared: print-lint sections L-DENSITY LONE / PAGEFILL)
+                const ownPage = (si) => { const its = probesOf(si) || []; return its.length > 0 && its.every((it) => it && it.footprint && it.footprint.ownPage); };
+                if (kinds0.size < 2 || !all.some(ownPage) && all.reduce((a, si) => a + least0(si), 0) <= body) { pageGroups.push({ members: all, body }); continue; }
                 const bodyCont0 = bodyHeightMm(paper, layoutHeader, { cont: true }) - 1;
                 let cur0 = [], used0 = 0, pb0 = body;
                 for (const si of all) {
                     const nd = least0(si);
+                    // (`ownPage`: the member prints on pages of its own, as a skill printed alone)
+                    if (ownPage(si)) {
+                        if (cur0.length) pageGroups.push({ members: cur0, body: pb0 });
+                        pageGroups.push({ members: [si], body: pageGroups.length || cur0.length ? bodyCont0 : body });
+                        cur0 = []; used0 = 0; pb0 = bodyCont0;
+                        continue;
+                    }
                     if (cur0.length && used0 + nd > pb0) { pageGroups.push({ members: cur0, body: pb0 }); cur0 = []; used0 = 0; pb0 = bodyCont0; }
                     cur0.push(si);
                     used0 += nd;
@@ -3962,6 +3973,13 @@ async function buildSheetDeal(req = {}) {
             // only grows as items are added, so the capacity can only fall; the loop settles.
             const pageCount = () => (shared[si] !== null ? shared[si] : capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, probe.items), n, lctx)));
             let want = sec.count || Math.min(MAX_ITEMS, pageCount() * pagesWanted);
+            // (a hint that fades down the sheet - q.keepDealOrder, a mixed number's bars on its first items: those are full-width rows
+            // and the rest stand two across, so the pages after the first hold twice the count that the full-width rows gave - page 2 of
+            // a two-page sheet held one row, print-lint sections PAGEFILL)
+            const fadeWide = pagesWanted > 1 && !sec.count && anchorMode === 'off' && probe.items.length > 1 && probe.items.every((it) => it && it.q && it.q.keepDealOrder)
+                ? probe.items.filter((it) => it.footprint && Number(it.footprint.maxCols) === 1).length : 0;
+            const fadeWant = fadeWide > 0 && fadeWide < probe.items.length && pageCount() >= fadeWide ? Math.min(MAX_ITEMS, fadeWide + (pageCount() * pagesWanted - fadeWide) * 2) : 0;
+            if (fadeWant) want = fadeWant;
             // (facts card F4: a later stage of a faded packet holds at most twice the first stage's page - every page of
             // the packet at least half used, PG-20 / DN-2 - so the bare last page is not a crowd beside a supported first)
             // (held to the cap, the count is the page's own: its rows are spread down the page, never half of it left bare)
@@ -3980,7 +3998,7 @@ async function buildSheetDeal(req = {}) {
                 if (anchorMode === 'side' && anchorSets[si]) anchorSets[si].grow(items.length + 2);
                 sec.floor = floorWith(si, pool ? items : probe.items.concat(items));
                 if (sec.count) break;
-                const again = shared[si] !== null ? want : Math.min(MAX_ITEMS, sec.fadeCap || MAX_ITEMS, capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, items), n, lctx)) * pagesWanted);
+                const again = shared[si] !== null || fadeWant ? want : Math.min(MAX_ITEMS, sec.fadeCap || MAX_ITEMS, capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, items), n, lctx)) * pagesWanted);
                 if (pool) {
                     if (again >= want) fitBest = Math.max(fitBest, want);
                     if (again === want) break;
@@ -4904,6 +4922,8 @@ async function buildRoleSheet(n, metaOf) {
             if (mod.ROLE_ID === 'guided') prepared.guided = true;
             // (the same for the LESSON sheet, a mixed-number partition only: its Guided row shares page 1 with the Vocabulary and Warm-up)
             if (mod.ROLE_ID === 'lesson' && prepared.template === 'frac-model') prepared.lessonSheet = true;
+            // (and for the Review, which shares its page with the Mixed Review row)
+            if (mod.ROLE_ID === 'review' && prepared.template === 'frac-model') prepared.reviewSheet = true;
             prepared.section = 0;
             if (rk) for (const x of rk) shareSeen.add(x);
             if (xk) for (const x of xk) { shareSeen.add(x); pageSeen.add(x); }

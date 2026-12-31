@@ -169,7 +169,16 @@ export function placeSections(sections, { bodyFirstMm, bodyContMm }) {
         pages.push(cur);
     };
     sections.forEach((s, si) => {
-        (s.chunks || []).forEach((chunk, ci) => {
+        let carry = null;
+        (s.chunks || []).forEach((chunk0, ci) => {
+            let chunk = chunk0;
+            // (`fillRest`, below: the rows its first chunk could not place join the next chunk, where that page holds them all)
+            if (carry) {
+                const cH = (c) => (Number(c.gridMm) > 0 ? Number(c.gridMm) : c.rows * s.layout.cellH);
+                chunk = Object.assign({}, chunk0, { from: carry.from, count: carry.count + chunk0.count, rows: carry.rows + chunk0.rows, gridMm: Math.round((cH(carry) + cH(chunk0)) * 100) / 100,
+                    rowsTpl: carry.rowsTpl && chunk0.rowsTpl ? `${carry.rowsTpl} ${chunk0.rowsTpl}` : '', filledRest: true });
+                carry = null;
+            }
             // S6: a chunk of anchored blocks also carries its anchor bands (anchors.js blockPages).
             // A chunk packed by its rows' own heights (layout.js packByHeight) carries its grid height.
             const gridMm = Number(chunk.gridMm) > 0 ? Number(chunk.gridMm) : chunk.rows * s.layout.cellH;
@@ -189,6 +198,8 @@ export function placeSections(sections, { bodyFirstMm, bodyContMm }) {
                 if (split) {
                     cur.parts.push({ section: si, chunk: split[0], heightMm: split[0].gridMm });
                     cur.usedMm += split[0].gridMm;
+                    const next = s.chunks[ci + 1];
+                    if (next && !next.blocks && !next.anchorMm && split[1].rows + next.rows <= s.layout.rows) { carry = split[1]; return; }
                     open();
                     const h2 = s.instrMm + split[1].gridMm;
                     cur.parts.push({ section: si, chunk: split[1], heightMm: h2 });

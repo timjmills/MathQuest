@@ -2391,6 +2391,9 @@ export const PRESET_HIDE_VALUES = {
     'algebra:two_step_letter_equation': { band: [50] },
     // Lead ruling 2026-11-13 (step 0, round 3b): band 50 on ×/÷-first and +-then-× changes only 5.7 % / 9.3 % of items,
     // under the BAND-BITES 10 % bar, so it is hidden the same way.
+    // (task compose / name reads its bars, and a cell holds the bars of 3 wholes at most: 'up to 5' changes nothing there)
+    'fractions:write_mixed_from_parts': { mnWholes: [5] },
+    'fractions:name_mixed_from_model': { mnWholes: [5] },
     'algebra:two_step_mult_div_first': { band: [50] },
     'algebra:two_step_add_then_mult': { band: [50] },
     // Lead ruling 2026-11-20 (option b): at band 120 "A run along one row" is not offered - the six windows on rows 91-120
@@ -4100,6 +4103,8 @@ const LF_ALGEBRA_MIXED_OPTIONS = {
         {
             id: 'model', label: 'Bar model', type: 'enum', default: 'bar', group: 'support',
             values: [{ v: 'bar', l: 'Bars beside the first items (a full bar for each whole)' }, { v: 'none', l: 'No bars: the part-whole diagram only' }],
+            // (compose / name read the bars, so they stay on every item)
+            appliesTo: (cur) => cur.mnTask !== 'compose' && cur.mnTask !== 'name', appliesBase: { mnTask: 'partition' },
             addsDrawingValues: ['bar'],
             helpShort: 'A hint that fades: one shaded bar for each whole and one part-shaded bar, beside the first two items of a page.',
             help: 'The bar model is a hint. On paper the first two items of a page draw it beside the part-whole diagram; the rest stand two '
