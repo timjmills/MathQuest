@@ -1015,6 +1015,8 @@ function buildPlan(ctx) {
         const extras = cats.length === 1 ? [] : (ctx.live || []).filter((s) => ids.includes(s.id) && !keys.includes(s.key)).map((s) => s.key);
         const extraNote = extras.length ? `also audits ${extras.length} skill(s) of other categories that share an id (bare ids; --category takes one): ${listShort(extras, 4)}` : '';
         const nodeLintJson = path.join(ctx.logs, 'node-lint.json');
+        // maths first (2026-12-31): the run stops here on FAIL, before a page is drawn
+        add(gate('maths-first', 'ws-maths-first (thousands of problems a skill: every printed sum worked out again, choices, "within N", wrong answers, repeats)', scope, 'node', 'ws-maths-first', ['--skill', keys.join(',')], { missingMsg: 'ws-maths-first is not in this tree' }));
         add(gate('node-lint', 'ws-node-lint', scope, 'node', 'ws-node-lint', ['--skill', keys.join(','), '--json', nodeLintJson], { parse: PARSE.nodeLint, jsonOut: nodeLintJson, expect: { skills: keys.length } }));
         // COPY-LIGHT (owner rule 2026-11-13, CLAUDE.md "Fastest-implementation plan" 2-3): every --skill run says whether each skill
         // may take the narrow critic (an anchor in redesign-passed.js passed its template with its roles and hosts) - a report;
@@ -2229,6 +2231,19 @@ async function main() {
         process.stderr.write(`  ${p.result.padEnd(15)} ${g.name} (${Math.round(r.ms / 1000)} s${r.wait ? `, waited ${r.wait} s for a slot` : ''})\n`);
         finishOf.get(g.id)();
     };
+    // MATHS FIRST: wrong maths makes every page check worthless, so nothing is drawn until it is right (--report-only and --only go on)
+    const first = only.length || has('report-only') ? null : runnable.find((g) => g.id === 'maths-first');
+    if (first && browserPlanned) {
+        await doRun(first);
+        const r = results.get(first.id);
+        if (/^FAIL/.test(r.result)) {
+            for (const l of String(r.out).split('\n').filter((x) => /^  (FAIL|  +\S)/.test(x)).slice(0, 40)) say(l);
+            if (has('json')) fs.writeFileSync(path.resolve(arg('json')), JSON.stringify({ tool: TOOL, commit, dirty, started, verdict: 'FAIL (maths first)', rows: [] }, null, 1) + '\n');
+            say(`${TOOL}: FAIL (maths first: ${r.findings}; the other ${runnable.length - 1} gates did not run, nothing was drawn. Fix the generator, then run this again)`);
+            process.exit(1);
+        }
+    }
+    const rest = runnable.filter((g) => !results.has(g.id));
     // a gate with `after` reads another gate's output: it starts when that gate has finished, outside the pools (so it
     // never holds a pool worker while it waits), in a chain of its own
     const deferred = runnable.filter((g) => g.after);
@@ -2239,8 +2254,8 @@ async function main() {
         }
     })();
     await Promise.all([
-        pool(runnable.filter((g) => g.kind === 'node' && !g.after), +arg('node-jobs', '3'), doRun),
-        pool(runnable.filter((g) => g.kind === 'browser' && !g.after), +arg('browser-jobs', '2'), doRun),
+        pool(rest.filter((g) => g.kind === 'node' && !g.after), +arg('node-jobs', '3'), doRun),
+        pool(rest.filter((g) => g.kind === 'browser' && !g.after), +arg('browser-jobs', '2'), doRun),
         chain,
     ]);
     // rule 0b: a coverage-matrix row that failed ONLY on RED rows (no ERROR row, nothing else wrong) is engine red when the

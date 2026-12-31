@@ -996,6 +996,8 @@ build_list() {
   node_gate 1 "ws-envelope --self-test" "$(first_of ws-envelope.mjs ws-envelope.cjs)" --self-test
   node_gate 1 "ws-precritic --self-test" ws-precritic.cjs --self-test   # its gate verdict reader (a mode line "tool --mode: OK"), mention matcher, copy-light and drawing-key cases (lf-ops 2026-11-13)
   node_gate 1 "ws-affected --self-test" ws-affected.cjs --self-test   # what `ws-precritic --between` may carry between review rounds (owner 2026-12-31)
+  node_gate 1 ws-maths-first ws-maths-first.mjs   # 240 problems of every live skill: keys worked out again, choices, ranges, wrong answers (2026-12-31)
+  node_gate 1 "ws-build-sheet --check" ws-build-sheet.mjs --check   # every spec card has its one-page builder sheet
   node_gate 1 "ws-merge-master --self-test" ws-merge-master.mjs --self-test   # the lanes' merge helper: backtests by row id, ledger / status union (lead 2026-11-14)
   node_gate 1 ws-text-vs-gen ws-text-vs-gen.mjs
   node_gate 1 "ws-backtest --kind fixture" ws-backtest.mjs --kind fixture

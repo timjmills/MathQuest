@@ -4,6 +4,11 @@
 //   node tests/scripts/ws-backtest.mjs                     # every row, then ws-precritic-plan (each check on the lane's path)
 //   node tests/scripts/ws-backtest.mjs --row notation      # one row (repeatable or comma list)
 //   node tests/scripts/ws-backtest.mjs --kind fixture      # only the fixture rows (or commit-pair)
+//   node tests/scripts/ws-backtest.mjs --affected          # DURING REVIEW ROUNDS: only the rows whose check changed on this branch
+//                                                          # (since it left origin/master, uncommitted work included): the row
+//                                                          # itself, a script or library its command loads, or a fixture it
+//                                                          # names. --since <commit> compares with another point; with --list
+//                                                          # it only shows them. No row affected is OK. Not the deploy run.
 //   node tests/scripts/ws-backtest.mjs --list              # the table, with pending rows marked
 //   node tests/scripts/ws-backtest.mjs --table other.json  # another table (same shape)
 //   node tests/scripts/ws-backtest.mjs --keep              # keep the commit-pair worktrees (debugging)
@@ -115,6 +120,22 @@ if (onlyRows.length) {
     rows = rows.filter((r) => onlyRows.includes(r.id));
 }
 if (onlyKind) rows = rows.filter((r) => r.kind === onlyKind);
+
+if (has('--affected')) {
+    const { affectedRows } = createRequire(import.meta.url)('../lib/ws-affected.cjs');
+    const git = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 << 20 });
+    const since = arg('--since', null) || git('merge-base', 'HEAD', 'origin/master').stdout.trim();
+    if (!since || git('cat-file', '-e', `${since}^{commit}`).status !== 0) { console.log(`ws-backtest: --affected cannot find ${since || 'where this branch left origin/master'} (git fetch origin master, or give --since <commit>)`); process.exit(2); }
+    const changed = [...new Set([git('diff', '--name-only', since).stdout, git('ls-files', '--others', '--exclude-standard').stdout].join('\n').split('\n').filter(Boolean))];
+    const rel = tableFile.slice(ROOT.length + 1), old = git('show', `${since}:${rel}`);
+    const before = old.status === 0 ? JSON.parse(old.stdout).rows || [] : [];
+    const picked = affectedRows({ rows, before, changed, root: ROOT });
+    const why = {}; for (const p of picked) (why[p.why] = why[p.why] || []).push(p.row.id);
+    for (const w of Object.keys(why)) console.log(`  ${why[w].length} row(s): ${w}`);
+    console.log(`ws-backtest --affected: ${picked.length} of ${rows.length} row(s), ${changed.length} file(s) changed since ${since.slice(0, 9)}`);
+    rows = picked.map((p) => p.row);
+    if (!rows.length) { console.log('ws-backtest: OK (no row whose check changed)'); process.exit(0); }
+}
 
 const pad = (s, w) => { const t = String(s); return t.length >= w ? t.slice(0, w - 1) + ' ' : t.padEnd(w); };
 const stateName = (s) => (s && (s.fixture || s.commit)) || '-';
@@ -340,7 +361,7 @@ console.log(`\n${nOf('PASS')} PASS, ${nOf('FAIL')} FAIL, ${pending} PENDING, ${n
 // ws-precritic-plan asserts that ws-precritic --skill <the row's skills> plans each row's tool (and role). --no-plan skips.
 let planBad = 0;
 if (!has('--no-plan') && !arg('--table', null) && !argAll('--row').length && !arg('--kind', null)) {
-    const pr = spawnSync(process.execPath, [join(ROOT, 'tests/scripts/ws-precritic-plan.mjs')], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 << 20 });
+    const pr = spawnSync(process.execPath, [join(ROOT, 'tests/scripts/ws-precritic-plan.mjs'), ...(has('--affected') ? ['--row', rows.map((r) => r.id).join(',')] : [])], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 << 20 });
     const last = String(pr.stdout || '').trim().split('\n').filter((l) => /^ {2}(FAIL|\S+: )|^ws-precritic-plan:/.test(l));
     console.log(`\n${last.join('\n')}`);
     if (pr.status !== 0) planBad = 1;

@@ -123,9 +123,37 @@ function closure(root, file) {
     }
     return seen;
 }
+/**
+ * The old-fault rows (tests/fixtures/precritic/backtests.json) a branch must run again during its review rounds: the row is new or
+ * edited, or a script, library or fixture its command reads changed. A commit-pair row runs today's check on two old commits, so a
+ * change to the app or to a card cannot move it; a fixture row draws its fixture with today's kit, and an app change alone does not pick it either
+ * (the deploy run holds those). -> [{row, why}]
+ */
+function affectedRows({ rows, before, changed, root }) {
+    const old = new Map((before || []).map((r) => [r.id, JSON.stringify(r)]));
+    const tests = changed.filter((f) => /^tests\/|^design\/audit\/baselines\//.test(f) && !/precritic\/backtests\.json$/.test(f));
+    const memo = new Map();
+    const load = (f) => { if (!memo.has(f)) memo.set(f, closure(root, path.join(root, f))); return memo.get(f); };
+    const out = [];
+    for (const row of rows) {
+        if (old.get(row.id) !== JSON.stringify(row)) { out.push({ row, why: 'the row is new or edited' }); continue; }
+        const text = JSON.stringify([row.command, row.fail, row.pass]);
+        const direct = tests.find((f) => text.includes(f));
+        if (direct) { out.push({ row, why: direct }); continue; }
+        let hit = null;
+        for (const m of new Set(text.match(/tests\/scripts\/[\w-]+\.\w+/g) || [])) {
+            const src = load(m);
+            hit = tests.find((f) => src.has(f)) || tests.find((f) => names([...src.values()].join('\n'), f));
+            if (hit) break;
+        }
+        if (hit) out.push({ row, why: hit });
+    }
+    return out;
+}
 /** Does the code of a check name data file `f` (by its name, or by a folder of its own)? Scripts are followed by closure(), not here. Pure. */
 function names(code, f) {
     if (/^tests\/(scripts|lib)\//.test(f)) return false;
+    if (/\/ONE_PAGE\.md$/.test(f)) return false;      // the builder's page: no check reads it
     if (/^design\/cards\//.test(f)) return /ws-card-plan|ws-spec-card|design\/cards|'cards'/.test(code);
     const stem = path.basename(f).replace(/\.\w+$/, ''), dir = path.basename(path.dirname(f));
     return code.includes(stem) || (!['fixtures', 'precritic', 'baselines', 'matrix'].includes(dir) && code.includes(dir));
@@ -236,4 +264,4 @@ function mustRun({ entry, prev, now, cmd, reads, own, mentions, pages }) {
     return null;
 }
 
-module.exports = { names, changedRanges, hunksOf, unseen, snapshot, snapshotOf, changedFiles, Ledger, toolOf, familyOf, commandKey, closure, readsOf, jsonFor, mustRun, stateId, splitCmd, READS, APP, DRAWS, ELSEWHERE };
+module.exports = { affectedRows, names, changedRanges, hunksOf, unseen, snapshot, snapshotOf, changedFiles, Ledger, toolOf, familyOf, commandKey, closure, readsOf, jsonFor, mustRun, stateId, splitCmd, READS, APP, DRAWS, ELSEWHERE };
