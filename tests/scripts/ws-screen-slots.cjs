@@ -197,6 +197,131 @@ function digitVerdict(m, width, bold = true, host = 'card', minPx = 0) {
 // overflow - no element in it scrolls sideways (scrollWidth > clientWidth: the old swipe row) and no ink runs past its cell's edge.
 // Runs with --screen-digit (beside it) or --train-fit alone; a page with no count-row train is not judged.
 const TRAIN_FIT = has('train-fit') || SCREEN_DIGIT;
+// ---- SCREEN-CLIP (lf-ops sizes r2, critic r1 F6: area_model_4by1's 4th part was cut off in the quiz at 820 / 1024 / 1280 and on
+// the 820 card): on the same renders, every kit cell's INK - each drawn element of nonzero size inside [data-ws-cell] - lies inside
+// the box that shows it: no ancestor between the cell and the host root (both included) that clips (overflow not visible)
+// hides any of it sideways. A miss is "host@width:clip". Runs with --screen-digit or --screen-clip alone.
+const SCREEN_CLIP = has('screen-clip') || SCREEN_DIGIT;
+// ---- SCREEN-CARET (lf-ops sizes critic r2 N6; runs with SCREEN-CLIP): a focused EMPTY answer box of an area model looks like its
+// unfocused neighbours inside its ring - its caret, a black line as tall as the box standing in the middle, read as a divider. A
+// miss is "host@width:caret": an area-model box whose caret is drawn.
+/** In the page: the area-model answer inputs under `rootSel` that draw a caret while empty. */
+function MEASURE_CARET(rootSel) {
+    const root = document.querySelector(rootSel);
+    return root ? [...root.querySelectorAll('input.area-model-input, input.area-model-total')].filter((e) => {
+        if (e.value || !e.getBoundingClientRect().width || getComputedStyle(e).textAlign !== 'center') return false;
+        const c = getComputedStyle(e).caretColor;
+        return !(c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c));
+    }).map((e) => e.getAttribute('data-ws-slot')) : [];
+}
+// ---- SCREEN-WORK (lf-ops sizes critic r3 F10 / F11 / F13; runs with SCREEN-CLIP). A long-multiplication cell: the first focus is
+// the ones box of the first partial row and Tab visits every box in the order it is written (SP-20) - a place, the carry into
+// the next place, that place, row by row, the answer last ("host@width:order"); the line above the cell is an instruction, never
+// the sum again (":line"). A stack's carry strip is one strip: its boxes touch and each fills its track (SL-12, ":strip").
+/** In the page: the long-multiplication boxes in written order, tagged data-mq-chk="k", and the prompt line; null when none. */
+function MARK_WORK(rootSel) {
+    const root = document.querySelector(rootSel);
+    const g = root && root.querySelector('.ws-ops-longmult');
+    if (!g) return null;
+    const key = (el) => {
+        const l = el.getAttribute('aria-label') || '';
+        const pl = Number((/place (\d+)/.exec(l) || [])[1]);
+        const row = (/row (\d+)/.exec(l) || [])[1];
+        if (el.classList.contains('mq-opswork')) return (row ? Number(row) : 90) * 1000 + pl * 10 + (/^carry/.test(l) ? 0 : 1);
+        const slots = [...g.querySelectorAll('[data-ws-slot^="t-"]')].length;
+        const i = Number(String(el.closest('[data-ws-slot]').getAttribute('data-ws-slot')).slice(2));
+        return 90000 + (slots - 1 - i) * 10 + 1;
+    };
+    const boxes = [...g.querySelectorAll('input')].filter((e) => e.getBoundingClientRect().width).sort((a, b) => key(a) - key(b));
+    boxes.forEach((b, k) => { b.dataset.mqChk = String(k); });
+    const cell = g.closest('.mq-qtpaper, .mq-wspaper, #questionPaper, .problem-card') || root;
+    const line = [...cell.querySelectorAll('.mq-instr-text, .mq-instr, #questionText, .qt-question-text, .ws-card-text')].concat([...root.querySelectorAll('#questionText')])
+        .filter((e) => e.getBoundingClientRect().width && !g.contains(e)).map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.mq-sr').forEach((x) => x.remove()); return c.textContent.trim(); }).filter(Boolean);
+    return { n: boxes.length, line: line[0] || '', first: document.activeElement ? document.activeElement.dataset.mqChk || '' : '' };
+}
+/** In the page: the carry strips under `rootSel` that are not one strip - [px of the widest gap]. */
+function MEASURE_STRIP(rootSel) {
+    const root = document.querySelector(rootSel);
+    return root ? [...root.querySelectorAll('.ws-stack')].map((s) => {
+        const b = [...s.querySelectorAll('.rg[data-ws-seg] > input.mq-carry')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
+        return b.reduce((m, r, i) => (i ? Math.max(m, r.left - b[i - 1].right) : m), 0);
+    }).filter((x) => x > 1).map((x) => Math.round(x * 10) / 10) : [];
+}
+// ---- SCREEN-BOX-GAP (lf-ops sizes r3 area, critic F14 / F15; runs with SCREEN-CLIP): on an area model, an answer box stands clear of
+// the lines round it - at least 4 px to its part's own rules (the worksheet's 48 px boxes sat 1 px from the grid lines and read as
+// double lines) - and the model stands at least 8 px inside its cell's border (the quiz at 820 px: the 4th part lay on it).
+/** In the page: the area models under `rootSel` with a box or a side too close to a line - [{what, px}]. */
+function MEASURE_BOX_GAP(rootSel) {
+    const root = document.querySelector(rootSel);
+    const out = [];
+    for (const m of root ? root.querySelectorAll('.ws-ops-area-model') : []) {
+        const parts = [...m.querySelectorAll('input[data-ws-slot^="part-"]')].filter((e) => e.getBoundingClientRect().width > 0);
+        if (!parts.length) continue;
+        let box = Infinity, side = Infinity;
+        for (const e of parts) {
+            const r = e.getBoundingClientRect(), b = e.parentElement.getBoundingClientRect();
+            box = Math.min(box, r.left - b.left, b.right - r.right, r.top - b.top, b.bottom - r.bottom);
+        }
+        let frame = m;
+        while (frame && frame !== root && !(parseFloat(getComputedStyle(frame).borderRightWidth) > 0)) frame = frame.parentElement;
+        if (frame && frame !== root) {
+            const f = frame.getBoundingClientRect(), w = parseFloat(getComputedStyle(frame).borderRightWidth);
+            for (const e of parts) side = Math.min(side, f.right - w - e.parentElement.getBoundingClientRect().right);
+        }
+        // (critic sizes r4 N1: the side factor stood 1 to 2 px from the model's left line on the worksheet)
+        const rail = parts[0].parentElement.parentElement, lab = rail.previousElementSibling;
+        if (lab && lab.textContent.trim()) {
+            const rg = document.createRange(); rg.selectNodeContents(lab);
+            const gap = rail.getBoundingClientRect().left - rg.getBoundingClientRect().right;
+            if (gap < 4) out.push({ what: 'the side number to the grid line', px: Math.round(gap * 10) / 10 });
+        }
+        if (box < 4) out.push({ what: 'an answer box to its grid line', px: Math.round(box * 10) / 10 });
+        if (side < 8) out.push({ what: 'the model to the cell border', px: Math.round(side * 10) / 10 });
+    }
+    return out;
+}
+/** In the page: the cells under `rootSel` whose ink a clipping box (or the root) cuts - [{tmpl, by, mm}] (empty when none). */
+function MEASURE_CLIP(rootSel) {
+    const root = document.querySelector(rootSel);
+    if (!root) return [];
+    const out = [];
+    const px2mm = 25.4 / 96;
+    // (a box that clips - overflow other than visible - between an ink element and the host root; a scroller the pupil pans,
+    // [data-mq-scroll], is not a clip; the host VIEW itself - #gameView, #worksheetView - is not judged: it re-lays out for a
+    // beat after a viewport change. The cell's own box is a bound too: ink outside the frame reads as cut off.)
+    const clipsCache = new Map();
+    const clipsOf = (el, cell) => {
+        if (clipsCache.has(el)) return clipsCache.get(el);
+        let r;
+        if (!el || el === root) r = [];
+        else {
+            const cs = getComputedStyle(el);
+            const own = el !== cell && !el.classList.contains('view') && !el.hasAttribute('data-mq-scroll') && !el.closest('[data-mq-scroll]') && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible');
+            r = (own ? [el] : []).concat(el === cell ? [] : clipsOf(el.parentElement, cell));
+        }
+        clipsCache.set(el, r);
+        return r;
+    };
+    const name = (c) => `${c.tagName.toLowerCase()}${c.id ? '#' + c.id : ''}${c.classList[0] ? '.' + c.classList[0] : ''}`;
+    for (const cell of [...root.querySelectorAll('[data-ws-cell]')].filter((c) => c.getBoundingClientRect().width > 0 && !c.parentElement.closest('[data-ws-cell]'))) {
+        let worst = null;
+        const above = clipsOf(cell.parentElement, null);
+        for (const e of cell.querySelectorAll('*')) {
+            if (e.closest('[data-mq-scroll]')) continue;
+            const r = e.getBoundingClientRect();
+            if (r.width < 1 || r.height < 1) continue;
+            const cs = getComputedStyle(e);
+            if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) continue;
+            for (const c of [cell].concat(clipsOf(e.parentElement, cell), above)) {
+                const b = c.getBoundingClientRect();
+                const over = Math.max(b.left - r.left, r.right - b.right);
+                if (over > 2 && (!worst || over > worst.over)) worst = { over, by: name(c), el: name(e) };
+            }
+        }
+        if (worst) out.push({ tmpl: cell.getAttribute('data-ws-cell'), by: worst.by, el: worst.el, mm: Math.round(worst.over * px2mm * 10) / 10 });
+    }
+    return out;
+}
 // ---- ARRAY-ORIENT (owner 2026-11-13 "arrays landscape so they can be bigger"; lead ruling for arrays_groups, lf-ops-props r5; the
 // same rule id and semantics as the -divarray branch's ws-screen-support-eq): every dot array of 2 or more rows a kit cell draws is
 // LANDSCAPE (its dots span at least as wide as high) on the card at 390 / 820 / 1280, the online worksheet, the quiz, and the paper
@@ -605,6 +730,7 @@ if (arg('digit-fixture', null)) {
     const findings = [];   // {key, id: "host:kind", line}
     let mapOn = false;
     let checked = 0;
+    let workN = 0;         // SCREEN-WORK: long-multiplication cells read
     for (const role of ROLES) {
         const tagOf = (host) => (MODE ? `${MODE}${role ? '-' + role : ''}:` : '') + host;
         // MAP turns the whole page into its session (body.map-immersive): it runs as its own pass,
@@ -755,7 +881,7 @@ if (arg('digit-fixture', null)) {
         }
     }
     // ---- SCREEN-DIGIT (opt-in): the item's numeral on the card, the worksheet's first card and the quiz, at three widths
-    if ((SCREEN_DIGIT || TRAIN_FIT || ARRAY_ORIENT) && !SWEEP) {
+    if ((SCREEN_DIGIT || TRAIN_FIT || ARRAY_ORIENT || SCREEN_CLIP) && !SWEEP) {
         const judged = skills.filter((s) => !RULE_SKILLS.length || RULE_SKILLS.includes(`${s.categoryId}:${s.skillId}`));
         for (const vp of DIGIT_VIEWPORTS) {
             await page.setViewport({ width: vp.w, height: vp.h, deviceScaleFactor: 1 });
@@ -775,7 +901,26 @@ if (arg('digit-fixture', null)) {
                         if (v) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} ARRAY-ORIENT ${v}`; findings.push({ key, id: `${host}@${vp.w}:orient`, line: l }); console.log(l); }
                     }
                 };
+                const judgeClip = async (host, sel) => {
+                    if (!SCREEN_CLIP) return;
+                    const caret = await page.evaluate(MEASURE_CARET, sel);
+                    if (caret.length) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-CARET ${caret.length} empty area-model box(es) draw a caret down their middle (${caret[0]})`; findings.push({ key, id: `${host}@${vp.w}:caret`, line: l }); console.log(l); }
+                    const hit = (kind, text) => { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} ${text}`; findings.push({ key, id: `${host}@${vp.w}:${kind}`, line: l }); console.log(l); };
+                    const gaps = await page.evaluate(MEASURE_STRIP, sel);
+                    if (gaps.length) hit('strip', `SCREEN-WORK the carry strip of ${gaps.length} stack(s) is broken into boxes ${gaps[0]} px apart (SL-12)`);
+                    const wk = await page.evaluate(MARK_WORK, sel);
+                    if (wk) {
+                        workN++;
+                        if (/=\s*\?/.test(wk.line) || !wk.line) hit('line', `SCREEN-WORK the line above the cell reads "${wk.line}", not an instruction`);
+                        const seen = [wk.first];
+                        for (let i = 1; i < wk.n && seen[i - 1] === String(i - 1); i++) { await page.keyboard.press('Tab'); seen.push(await page.evaluate(() => (document.activeElement && document.activeElement.dataset.mqChk) || '')); }
+                        if (seen.length !== wk.n || seen[wk.n - 1] !== String(wk.n - 1)) hit('order', `SCREEN-WORK box ${seen.length} of ${wk.n} in written order is not where ${seen.length === 1 ? 'the focus starts' : 'Tab goes'} (it is at ${seen[seen.length - 1] === '' ? 'no box of the cell' : `box ${Number(seen[seen.length - 1]) + 1}`}; SP-20)`);
+                    }
+                    for (const m of await page.evaluate(MEASURE_BOX_GAP, sel)) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-BOX-GAP ${m.what}: ${m.px} px`; findings.push({ key, id: `${host}@${vp.w}:boxgap`, line: l }); console.log(l); }
+                    for (const m of await page.evaluate(MEASURE_CLIP, sel)) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-CLIP the ${m.tmpl} cell's ${m.el} runs ${m.mm} mm past ${m.by} (cut off)`; findings.push({ key, id: `${host}@${vp.w}:clip`, line: l }); console.log(l); }
+                };
                 const judgeTrain = async (host, sel) => {
+                    await judgeClip(host, sel);
                     await judgeOrient(host, sel);
                     if (!TRAIN_FIT) return;
                     const v = trainVerdict(await page.evaluate(MEASURE_TRAIN, sel), vp.w, host);
@@ -836,6 +981,10 @@ if (arg('digit-fixture', null)) {
             }
             console.log(`ARRAY-ORIENT: ${findings.filter((f) => /:orient$/.test(f.id)).length} miss(es)`);
         }
+        if (SCREEN_CLIP) console.log(`SCREEN-CARET: ${findings.filter((f) => /:caret$/.test(f.id)).length} miss(es)`);
+        if (SCREEN_CLIP) console.log(`SCREEN-WORK: ${findings.filter((f) => /:(order|line|strip)$/.test(f.id)).length} miss(es), ${workN} long-multiplication cell(s) read`);
+        if (SCREEN_CLIP) console.log(`SCREEN-CLIP: ${findings.filter((f) => /:clip$/.test(f.id)).length} miss(es)`);
+        if (SCREEN_CLIP) console.log(`SCREEN-BOX-GAP: ${findings.filter((f) => /:boxgap$/.test(f.id)).length} miss(es)`);
         if (TRAIN_FIT) console.log(`TRAIN-FIT: ${findings.filter((f) => /:train$/.test(f.id)).length} miss(es)`);
         console.log(`SCREEN-DIGIT: ${judged.length} skill(s) x card, quiz x ${DIGIT_VIEWPORTS.map((v) => `${v.w} (>= ${v.px} px)`).join(', ')}, worksheet (>= ${WORKSHEET_DIGIT_PX} px): ${findings.filter((f) => /:digit$/.test(f.id)).length} miss(es)`);
     }

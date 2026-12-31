@@ -43,7 +43,7 @@
 import { LESSONS as LIBRARY_LESSONS, engineRecord, lessonData, lessonIdOf } from './library.js';
 
 /** The action icons a step may use (drawn by sheet/lesson-icons.js). */
-export const STEP_ICONS = Object.freeze(['look', 'start', 'count', 'write', 'regroup', 'subtract', 'subOnes', 'subTens', 'ends', 'decide', 'check', 'say']);
+export const STEP_ICONS = Object.freeze(['look', 'start', 'count', 'write', 'regroup', 'subtract', 'subOnes', 'subTens', 'ends', 'decide', 'check', 'say', 'part1', 'part2', 'part3', 'part4', 'row1', 'row2', 'add']);
 
 /**
  * The lesson data by practice skill: each skill's default lesson (library defaultLessonForSkill: the
@@ -67,7 +67,9 @@ export function optionLesson(data, opts) {
     let out = data;
     for (const [id, table] of Object.entries(data.byOption)) {
         let v = opts[id];
-        if (v === undefined || v === null) continue;
+        // (lane lf-ops sizes fix 2026-11-20: a null value - `tiles: null`, the tables facts - picks the table's 'null' entry;
+        // a table with none takes no entry, as before)
+        if (v === undefined || (v === null && !table.null)) continue;
         const list = Array.isArray(v) ? [...new Set(v.map(String))] : [String(v)];
         const hit = list.length === 1 && table[list[0]] ? table[list[0]]
             : table.unit && list.length && list.every((x) => x === '2' || x === '3') ? table.unit

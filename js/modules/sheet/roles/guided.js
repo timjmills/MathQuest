@@ -35,7 +35,7 @@
 import {
     ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, bestCols, fitsAt, planItem, gridPart, instructionKeyOf,
     instructionText, stepsHtml, assemble, poolItems, answerOf, stringsOf, labelStyleOf, opOf, operandsOf,
-    providerWorkedSteps, esc, stripExtraMm, factRows, stepsKindOf,
+    providerWorkedSteps, esc, stripExtraMm, factRows, stepsKindOf, runningText,
 } from './compose.js';
 import { getProvider } from '../index.js';
 import { stepTemplateOf } from '../anchors.js';
@@ -165,6 +165,17 @@ const cueRowFits = (pool, c) => ordered(pool, c).slice(0, c).every((it) => {
     const mm = it.measured && it.measured[c];
     return !(mm && Number.isFinite(mm.slackMm)) || 2 * mm.slackMm >= CUE_W_MM + CUE_EDGE_MM;
 });
+/**
+ * GUIDED-PAIR (lf-ops sizes r3 area, critic F4): a two-row area model at L stood alone on each of three Guided pages, two millimetres too
+ * tall for a second one. On this page it is drawn `tight` - the white between its rows and lines, never its type or its boxes - and two
+ * lie on a page.
+ */
+function tightPair(it, info) {
+    const p = (it && it.template === 'area-model' && it.q && it.q.cell && it.q.cell.payload) || null;
+    if (!p || info.size !== 'L' || !Array.isArray(p.rows) || p.rows.length < 2 || typeof it.render !== 'function') return it;
+    return Object.assign({}, it, { measured: null, render: (c, o = {}) => it.render(c, Object.assign({}, o, { payload: Object.assign({}, o.payload || {}, { tight: true }) })) });
+}
+
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
 export const MEASURE_LEVEL = 3;
 /**
@@ -203,6 +214,11 @@ const ceilOf = (ctx) => CEILING[ctx.size] + 1;
 const AUTO_COLS = { S: 4, M: 3, L: 3 };
 
 export const sources = (skills) => [{ id: 'main', skills }];
+/** The Model (the first item dealt) of a long-multiplication page is never an item marked `noModel` (critic sizes r3 F7: 47 × 90
+ *  was the only worked example); the host deals the next one. Other templates pick their Model in `ordered`. */
+export function prepare(it, info = {}) {
+    return it && it.template === 'long-multiplication' && it.q && it.q.noModel && !(info && info.index) ? null : tightPair(it, info || {});
+}
 // (S also measures 5 columns: a fact page's grid at S, FACT_COLS, judged by its measured side band - lead ruling option b,
 // div_facts_long's one-digit dividends kept in a narrower column)
 export const measureCols = (ctx) => (ctx && ctx.size === 'S' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
@@ -652,9 +668,12 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
         // share the drawn room. A page whose row count the reserve already gives is unchanged. One-column pages only (a count row,
         // a story): on a grid the extra room changed pageSet's column choice - two-step stories went from 1 x 6 tries on two pages
         // to 2 x 2 on one, fewer tries (r10 hash diff).
+        // (critic sizes r3 F5: and a long-multiplication page - three narrow grids a row at every size, so its columns never move: at L
+        // its second row missed the reserve by a few mm and the five tries stood on two half-empty pages)
+        const longMul = items.every((it) => it.template === 'long-multiplication');
         let availP = avail;
         const availPD = isFirst ? first.availD : availCD;
-        if (cols === 1 && r < maxR && availPD > avail && rowsH(r + 1) + (isFirst ? extra : 0) <= availPD) { r += 1; availP = availPD; }
+        if ((cols === 1 || longMul) && r < maxR && availPD > avail && rowsH(r + 1) + (isFirst ? extra : 0) <= availPD) { r += 1; availP = availPD; }
         const cap = r * cols - (isFirst ? lead : 0);
         pages.push({ rows: r, avail: availP, h: hOf(total, r * cols), extra: isFirst ? extra : 0, cap, rowsR: availP === avail ? r : r - 1, availR: avail });
         total += cap;
@@ -665,7 +684,10 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
     // ceiling): trimming its last row to the ceiling left a page 2 one row tall and half blank
     // (round-4 re-grade), so the sheet may run up to one row past the ceiling there.
     // `limit`: the items there are (a pool cut to the Model's kind); never a page of empty cells.
-    const slack = pages.length > 1 ? cols - 1 : 0;
+    // (lane lf-ops sizes fix 2026-11-20, EB-GDPCAP: the continuation page's whole rows used to run up to one row past the ceiling -
+    // mult_2by2_standard Guided L printed 8 tries against §12.1's 6. The ceiling now holds on every page set: the last page keeps
+    // the whole rows that stay within it. A sheet already within the ceiling is unchanged.)
+    const slack = 0;
     const most = () => Math.min(ceil + (pages.length > 1 ? slack : 0), limit);
     let over = total - most();
     while (over > 0 && pages.length) {
@@ -782,12 +804,22 @@ export function hintGivesAnswer(text, it) {
     return answerTokens(it).some((a) => (/\d/.test(a) ? nums.has(a) && !given.has(a) : words.includes(a))) || placeLeak(t, it, given);
 }
 
+/**
+ * HINT-WHOLE (lf-ops sizes r3 area, critic F5): the numbers an area model prints round its edges - the split of each factor - are on the
+ * try already, so a hint names them all; masked where one also stood in a part box, "Split 21 into 20 + 1. Split 85 into ___ + ___."
+ * was half filled. None when the pupil writes the edges (`edges: 'blank'`): every part of the split is then a gap, filled on the key.
+ */
+const edgeNumbers = (it) => {
+    const p = (it && it.template === 'area-model' && it.q && it.q.cell && it.q.cell.payload) || null;
+    return p && p.edges !== 'blank' ? [...(p.parts || []), ...(Array.isArray(p.rows) ? p.rows : [p.multiplier])].map(String) : [];
+};
+
 /** The numbers the problem itself prints: naming one gives nothing away ("Circle groups of 4." on 16 ÷ 4 = 4). */
 function givenNumbers(it) {
     const q = (it && it.q) || {};
     let ops = [];
     try { ops = operandsOf(q) || []; } catch (e) { ops = []; }
-    return new Set([...(String(q.text || '').replace(/,(?=\d{3}\b)/g, '').match(/\d+(?:\.\d+)?/g) || []), ...ops.map(String)]
+    return new Set([...(String(q.text || '').replace(/,(?=\d{3}\b)/g, '').match(/\d+(?:\.\d+)?/g) || []), ...ops.map(String), ...edgeNumbers(it)]
         .flatMap((n) => [n, String(Number(n))]));
 }
 
@@ -799,8 +831,12 @@ function givenNumbers(it) {
  * one in B."). Never a step holding the answer (critic guided-r1: "387 to the nearest 100 is 400",
  * "The hour is 1" on a 1:00 clock). A stack traces its first column instead; a fact its dot cue.
  */
-export function hintOf(it, { raw = false } = {}) {
-    if (!it || it.template === 'stack' || countCueOf(it) || thinkCueOf(it)) return '';
+export function hintOf(it, o = {}) {
+    // (NUM-FMT, lf-ops-sizes critic r1 F14: the comparisons below read numbers without commas; a provider's `groupText` page prints them)
+    return it ? runningText(it)(hintAt(it, o)) : '';
+}
+function hintAt(it, { raw = false } = {}) {
+    if (!it || it.template === 'stack' || partialStepOf(it) || countCueOf(it) || thinkCueOf(it)) return '';
     // (GUIDED-HINT-STEP, lead 2026-11-20: a provider step may carry its own Guided hint - the two-step stories' "Step 1: circle +.
     // Add." - when its text, shown in full on the Model and the chart, would give the try's boxes away)
     const own0 = providerWorkedSteps(it, 6).find((st) => st.hint);
@@ -834,7 +870,7 @@ export function hintOf(it, { raw = false } = {}) {
     // stays whole; "22 + 14 = 36." keeps 22 and 14 and gaps the Step 1 result. ws-guided-cellfit HINT-OVERMASK.)
     const pn = wp.n;
     const asked = new Set([...(String(q.text || '').replace(/,(?=\d{3}\b)/g, '').match(/\d+(?:\.\d+)?/g) || []),
-        ...(pn != null && pn !== '' && Number.isFinite(Number(pn)) ? [String(pn), ...String(pn).replace(/\D/g, '').split('')] : [])]
+        ...(pn != null && pn !== '' && Number.isFinite(Number(pn)) ? [String(pn), ...String(pn).replace(/\D/g, '').split('')] : []), ...edgeNumbers(it)]
         .flatMap((n) => [n, String(Number(n))]));
     for (const n of asked) boxToks.delete(n);
     const maskBoxes = (t) => {
@@ -863,6 +899,15 @@ export function hintOf(it, { raw = false } = {}) {
     // One sentence of it: the first with a gap ("The short hand has passed ___.").
     const frame = masked.split(/(?<=[.!?])\s+/).find((s) => s.includes('___')) || '';
     return frame && !hintGivesAnswer(frame, it) ? frame : '';
+}
+
+/** The first worked step drawn grey in the cell's own boxes, for a template that opts in with `guidedPartial`; else null. */
+export function partialStepOf(it) {
+    const t = it && it.q && it.q.cell ? stepTemplateOf(it) : null;
+    if (!t || !t.guidedPartial) return null;
+    const steps = providerWorkedSteps(it, 6);
+    if (steps.length < 2) return null;
+    return (c) => t.stepState(Object.assign({}, it.q.cell.payload), steps.map((s) => ({ marks: s.marks || [] })), 0, c);
 }
 
 /** The Model tab's clearance over a model cell's top pad (tab + 1.5 mm, less the 3 mm pad). */
@@ -1207,11 +1252,12 @@ function fadeRender(it, stage, ans, { hint = true, hintMm = 0, lines = true, sid
     // underscore characters (SL-6).
     const hintHtml = gluePlaces(esc(hintLine).replace(/_{3}/g, '<span class="mq-hintgap" aria-label="gap"></span>'), it);
     // (a compare hint keeps the room its row was given - two lines three across - so the row's circles stand level; critic r7 D4, r8 D1)
-    const withHint = (html, o) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o ? ` style="min-height:${o.cols >= 3 ? '2.5em' : `${Math.max(0, hintMm - 2).toFixed(1)}mm`}"` : ''}>${hintHtml}</div></div>`;
+    const withHint = (html, o, text = hintHtml) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o ? ` style="min-height:${o.cols >= 3 ? '2.5em' : `${Math.max(0, hintMm - 2).toFixed(1)}mm`}"` : ''}>${text}</div></div>`;
     return (c, o) => {
         if (c.state !== 'blank') {
             const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
-            if (hintLine) return withHint(cue(html), o);
+            // (HINT-WHOLE: an area model's key writes the numbers its hint left as gaps)
+            if (hintLine) return withHint(cue(html), o, it.template === 'area-model' ? esc(hintOf(it, { raw: true })) : hintHtml);
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'model') {
@@ -1230,6 +1276,9 @@ function fadeRender(it, stage, ans, { hint = true, hintMm = 0, lines = true, sid
             } catch (e) { part = null; }
             if (part) return traceCarries(part, it, 1);
         }
+        // (a template with `guidedPartial` - the long-multiplication grid: its first step, the ones row, written in grey in its own
+        // boxes; critic sizes r3 F8, PT-OPN-6)
+        if (stage === 'partial' && partialStepOf(it)) return partialStepOf(it)(c, o);
         if (hintLine) return withHint(cue(it.render(c, o)), o);
         return cue(it.render(c, o));
     };
@@ -1493,4 +1542,4 @@ export function plan(input = {}) {
     });
 }
 
-export default { ROLE_ID, sources, measureCols, counts, plan, stepsOf, workLinesOf, modelMarks, partialTrace, traceCarries, dotTile, countCueOf, thinkCueOf };
+export default { ROLE_ID, sources, prepare, measureCols, counts, plan, stepsOf, workLinesOf, modelMarks, partialTrace, traceCarries, dotTile, countCueOf, thinkCueOf };

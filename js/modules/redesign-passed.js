@@ -83,5 +83,14 @@ const CBT = 'Lane lf-ops, multiplication:count_by_tables (signed count-row card)
 const CBT_IDS = [
     'multiplication:count_by_tables',
 ];
-export const REDESIGN_PASSED = new Set([...IDS, ...LD_IDS, ...VQ_IDS, ...VQ5_IDS, ...PV_IDS, ...PV3C_IDS, ...PV4_IDS, ...VOC_IDS, ...OPS_DF_IDS, ...PVW_IDS, ...PVC_IDS, ...PVCM_IDS, ...C120_IDS, ...CBT_IDS]);
-export const REDESIGN_EVIDENCE = Object.fromEntries([...IDS.map((id) => [id, S3]), ...VQ_IDS.map((id) => [id, VQ]), ...VQ5_IDS.map((id) => [id, VQ5]), ...LD_IDS.map((id) => [id, LD]), ...PV_IDS.map((id) => [id, PV]), ...PV3C_IDS.map((id) => [id, PV3C]), ...PV4_IDS.map((id) => [id, PV4]), ...VOC_IDS.map((id) => [id, VOC]), ...OPS_DF_IDS.map((id) => [id, OPS_DF]), ...PVW_IDS.map((id) => [id, PVW]), ...PVC_IDS.map((id) => [id, PVC]), ...PVCM_IDS.map((id) => [id, PVCM]), ...C120_IDS.map((id) => [id, C120]), ...CBT_IDS.map((id) => [id, CBT])]);
+const SZ = 'Lane lf-ops, multiplication sizes (signed card mult-sizes): critic r1-r3 FAIL (round-cap root cause: checks first), r4 area_model_2by2 / area_model_3by2 PASS and the three column skills PASS on their own content, r5 narrow PASS on what was left (independent critics, medium; every page type at M / L, card / worksheet / quiz 820-1280); design/audit/runs/lf-ops/critic-sizes-r3-*.md, critic-sizes-r4-*.md, critic-sizes-r5.md, 2026-12-31';
+const SZ_IDS = [
+    'multiplication:mult_4by1_column',
+    'multiplication:mult_3by2_standard',
+    'multiplication:mult_2by2_standard',
+    'multiplication:area_model_4by1',
+    'multiplication:area_model_2by2',
+    'multiplication:area_model_3by2',
+];
+export const REDESIGN_PASSED = new Set([...IDS, ...LD_IDS, ...VQ_IDS, ...VQ5_IDS, ...PV_IDS, ...PV3C_IDS, ...PV4_IDS, ...VOC_IDS, ...OPS_DF_IDS, ...PVW_IDS, ...PVC_IDS, ...PVCM_IDS, ...C120_IDS, ...CBT_IDS, ...SZ_IDS]);
+export const REDESIGN_EVIDENCE = Object.fromEntries([...IDS.map((id) => [id, S3]), ...VQ_IDS.map((id) => [id, VQ]), ...VQ5_IDS.map((id) => [id, VQ5]), ...LD_IDS.map((id) => [id, LD]), ...PV_IDS.map((id) => [id, PV]), ...PV3C_IDS.map((id) => [id, PV3C]), ...PV4_IDS.map((id) => [id, PV4]), ...VOC_IDS.map((id) => [id, VOC]), ...OPS_DF_IDS.map((id) => [id, OPS_DF]), ...PVW_IDS.map((id) => [id, PVW]), ...PVC_IDS.map((id) => [id, PVC]), ...PVCM_IDS.map((id) => [id, PVCM]), ...C120_IDS.map((id) => [id, C120]), ...CBT_IDS.map((id) => [id, CBT]), ...SZ_IDS.map((id) => [id, SZ])]);

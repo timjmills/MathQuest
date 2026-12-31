@@ -17,7 +17,7 @@ import {
     ctxOf, frameOf, layoutHeader, planItem, gridPart, instructionPart, assemble, poolItems,
     labelStyleOf, resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, wrongOf, wrongPattern,
     checkLine, writeLine, slotKey, judgeGroup, answerPlace, answerPlaceHtml, answerFrameCls,
-    esc, equationStemOf,
+    esc, equationStemOf, runningText, pickWrong,
 } from './compose.js';
 
 import { getProvider } from '../index.js';
@@ -34,7 +34,9 @@ export const measureCols = () => [1, 2];
 export function prepare(it, info = {}) {
     const correct = answerOf(it);
     if (!correct) return null;
-    const wrong = wrongOf(it);
+    // (`wrongPick`, critic r2 N4: this role and Error analysis start with one kind of error, Reason It with the other)
+    const wrong = wrongOf(pickWrong(it, info.wrongAt || 0));
+    const run = runningText(it);
     // (opt-in, lf-placevalue compare r4 / critic r2 N1: a provider declaring `falseNeedsWrong` skips an item with no named error
     // in a False slot - the host deals the next - so PT-TOF-1's 40-60 % false holds; every other skill prints it True, as before)
     if (info.wrong && !wrong && falseNeedsWrongOf(it)) return null;
@@ -45,20 +47,25 @@ export function prepare(it, info = {}) {
     const place = answerPlace('tf-ans', correct, it, wrong ? [wrong.value] : []);
     // PT-TOF-2: a True statement needs no correction, so its key leaves the frame empty (critic r1/r2 R5: the key filled it,
     // telling the teacher to expect writing a pupil was never asked for); a False one writes the true answer there
+    // (the frame is a sentence: its number carries the comma of the page's text, NUM-FMT)
+    if (place.kind === 'one') place.slots['tf-ans'] = run(place.slots['tf-ans']);
     const frameKey = isFalse ? place.slots : Object.fromEntries(Object.keys(place.slots).map((k) => [k, '']));
     const key = slotKey(Object.assign({ 'tf-true': isFalse ? '' : '✓', 'tf-false': isFalse ? '✓' : '' }, frameKey), correct);
     // the short key's line (critic r1, B2): the judgement, then the answer the frame asks for
-    key.short = `${isFalse ? 'False' : 'True'}; ${correct}`;
+    key.short = `${isFalse ? 'False' : 'True'}; ${run(correct)}`;
     // 09-A mock-up: the frame restates the problem ("6 x 7 = ____."), so the pupil writes the
     // true answer beside its own question; a skill with no operation says "The answer is ____."
     // (TOF-STEM: the equation stem only when it is TRUE of the answer - one number equal to the operands combined; a list, a
     // missing part or a third addend takes the plain stem, never "3 x 12 = 12, 18, 24")
-    const eq = place.kind === 'one' ? equationStemOf(it.q || {}, correct) : '';
+    const eq = place.kind === 'one' ? run(equationStemOf(it.q || {}, correct)) : '';
     // a list's lines keep their handwriting width, so its stem is the short "Answer:" - "The answer is" wrapped a 5-part list
     // at L and cost the page an item (lf-roles critic r1 R3: follow_given_rule True or False? L 4 -> 3)
     const stem = eq || (place.kind === 'list' ? 'Answer: ' : 'The answer is ');
     const render = (c, o = {}) => {
-        const work = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false }));
+        // (EA-WORK-COHERENT, lf-ops sizes r2 / critic r1 F12: a False statement whose error names SEVERAL boxes - an area model's
+        // parts and total - draws every box it names, so the work shows the error it claims, not the right part beside a short total)
+        const multi = isFalse && wrong.slots && Object.keys(wrong.slots).length >= 2 ? { shownSlots: wrong.slots } : {};
+        const work = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false }, multi));
         // no frame row (a sentence answer, PT-TOF-4): the True / False boxes stand BESIDE the statement (10 mm off any box column
         // the statement draws itself, critic r3 D7), one over the other, so
         // the cell is as tall as its statement (critic r2 R2: under it, the cell kept a frame row's height and L printed 3 of 4)
@@ -76,7 +83,7 @@ export function prepare(it, info = {}) {
         // The judgement column sits beside the work, so a cell is at most half the page wide; a
         // word problem or a wide picture keeps its own single column (PT-WPR-1).
         footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(2, (it.footprint && it.footprint.maxCols) || 2) }),
-        fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong: isFalse, frame: place.kind },
+        fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong: isFalse, frame: place.kind, misconception: isFalse ? wrong.misconception || '' : '' },
         cellCls: [it.cellCls || '', 'mq-thinkcell'].join(' ').trim(),
     });
 }

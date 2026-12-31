@@ -1230,6 +1230,12 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 ## Per-round findings: review-speed (2026-12-31)
 - r1, r2, r3 (FAIL, lowest 4, 5, 6): details in `design/status/review-speed.md`. A verdict tool is derived from the plan, tied to the picture graded, and tested with a table of harms before its first critic. Three rounds went to routes to a false OK that one harm table lists at once.
 
+### Multiplication sizes, critic rounds r3 to r5 (lane `lf-ops-sizes`, 2026-12-31)
+- 28 checks came out of r3 to r5 and are on precritic's path (`sizes-c-*`, `sizes-r3a-*`, `sizes-p-*`, `sizes-r4-side-gap`, `sizes-r5-psc-foot`).
+- Lost rounds: a fix of one host moved another (the quiz's 820 px fix put the side number on the worksheet's grid line). A geometry fix
+  is measured on all three screen hosts before it goes back to a critic.
+- Speed-up: a merge that brings a new shared band (Quick review) is looked at on the lane's own pages at once: it showed the "+53" footer.
+
 ### lf-placevalue Compare Numbers levels, critic r1 .. r11 PASS (2026-12-31)
 - Lost time: eleven rounds, most of them for one 7 on one page type. The critics measured white, edge room and strip clearance in millimetres; the gates did not, on lesson Guided rows and band strips.
 - Checks that would have caught it, now landed: CIRCLE-LEVEL, LENGTHS-LIVE, EDGE-ROOM, ROW-PULLED, ROW-LOOSE, RULE-MID, STRIP-CLEAR, EQ-EARLY.

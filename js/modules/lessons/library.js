@@ -175,6 +175,16 @@ export function defaultLessonForSkill(categoryId, skillId) {
     return all.find((l) => l.defaultFor) || all[0] || null;
 }
 
+/**
+ * The skills the PRE-SKILL CHECK page of a skill tests, nearest first ([{categoryId, skillId, opts?}]), when its lesson names
+ * them (`preSkills`, schema.js); null when it does not (the role then takes its own list). Only that page reads it: Review and
+ * Mixed practice keep their earlier skills.
+ */
+export function lessonPreSkills(categoryId, skillId) {
+    const l = defaultLessonForSkill(categoryId, skillId);
+    return l && Array.isArray(l.preSkills) && l.preSkills.length ? l.preSkills.map(refOf) : null;
+}
+
 /** The words a derived fallback reason prints ("ccss 1.NBT.2" -> "CCSS 1.NBT.2, the grade before"). */
 function fallbackWhy(why) {
     const [kind, code] = String(why || '').split(' ');

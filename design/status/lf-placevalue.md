@@ -589,6 +589,6 @@ the WIP - check it reads "10,000,000" to the teacher and that "within N" holds.
 ### 2026-12-31 — Compare Numbers levels: BUILT, critic r11 PASS (both skills), evidence in js/modules/redesign-passed.js
 "Numbers to" (100 .. 10,000,000) and "Decimals" (whole, 1, 2, 3 places) are tick-one-or-more; a page mixes every level ticked and its
 foot names the mix. "Digit counts": same / different / mixed. One level ticked that has its own skill switches to that skill. New
-preset `placevalue:compare_to_ten_million` (code ZK). Decimals alone link to `decimals:compare_decimal`; no duplicate.
+preset `placevalue:compare_to_ten_million` (code ZQ). Decimals alone link to `decimals:compare_decimal`; no duplicate.
 Checks: ws-level-sets (deal, codes), ws-level-pages (printed pages). Critic record: design/audit/runs/lf-placevalue/critic-compare-levels.md.
 Shared changes: lesson strips and the Rule box (lesson-css.js), layout.js spreadLevels / stallsLevels / crowdsLevels.

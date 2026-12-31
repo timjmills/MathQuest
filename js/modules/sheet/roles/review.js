@@ -131,9 +131,12 @@ function reviewTitle(input, topic) {
     // is shortened at a phrase break ("of", "in", "with", "to", "from", "for") until it fits, never dropped (critic r3 D4)
     const fits = (t) => typeof input.titleLinesOf !== 'function' || input.titleLinesOf(t, 'L') <= 1;
     let tp = topic;
+    // (critic sizes r3 F2, H17: a closing "(standard algorithm)" is dropped before a phrase is cut, and "3-digit by 2-digit numbers" is
+    // one phrase - a title never stops at "N-digit", which names no problem; with no whole phrase short enough it is "Review")
+    if (!fits(`Review: ${tp}`)) tp = tp.replace(/\s*\([^()]*\)\s*$/, '') || tp;
     while (!fits(`Review: ${tp}`)) {
         const m = /^(.*\S)\s+(?:of|in|with|to|from|for|on|by)\s+.*$/.exec(tp);
-        if (!m || m[1] === tp) break;
+        if (!m || m[1] === tp || /-digit$/i.test(m[1])) break;
         tp = m[1];
     }
     return fits(`Review: ${tp}`) ? `Review: ${tp}` : 'Review';

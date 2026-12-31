@@ -14,7 +14,7 @@
 // multiset difference of whole-number tokens, the hint's own text left out). The circled sign may stay (the designed Step-1 trace):
 // "Step 1: circle +. ___ + ___ = ___." passes, "22 + 14 = 36" and "22 + 14 = ___" fail. --skills widens it (passed-skill sweep);
 // --fixture judges recorded rows [{key, hint, boxes}]. A number printed in the try's own question text (the pupil cell's text
-// outside the hint) is GIVEN, not a secret, and is exempt (lead ruling 2026-11-20, lf-roles r18: "932 and 932" on compare).
+// outside the hint; an area model's part numbers round its edges too) is GIVEN, not a secret, and is exempt (lead ruling 2026-11-20, lf-roles r18: "932 and 932" on compare).
 // HINT-OVERMASK (--only HINT-OVERMASK; lead ruling 2026-11-20, lf-roles r18): a Guided hint may not show a gap "___" where its
 // unmasked source (hintOf(it, {raw: true}), the same pick) had a number printed in the try's question text (q.text): the W2
 // mask blanked given story numbers ("The numbers are 4 and 9." -> "The numbers are ___ and ___."). Default sweep: the two-step
@@ -200,10 +200,14 @@ if (FIXTURE) {
                 const pp = [...P1.querySelectorAll('.ws-page')], kp = [...K1.querySelectorAll('.ws-page')];
                 pp.forEach((pg, pi) => { const kc = kp[pi] ? top(kp[pi]) : []; top(pg).forEach((c, ci) => {
                     const h = c.querySelector('.mq-hintline'); if (!h || !kc[ci]) return;
-                    const hint = h.textContent.trim();
-                    const pupil = nums(c.textContent.replace(h.textContent, ''));
+                    // (an area model prints its numbers side by side - "1,000" "300" - so its text is read one printed number at a time,
+                    // commas out: joined, "1000300" hid the edge numbers the try PRINTS, which are given; lf-ops sizes r3 area F5)
+                    const amod = c.matches('[data-ws-cell="area-model"]') || !!c.querySelector('.ws-ops-area-model');
+                    const apart = (el) => { const o = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let t = w.nextNode(); t; t = w.nextNode()) if (!t.parentElement.closest('.mq-hintline, style')) o.push(...nums(t.data.replace(/(\d),(?=\d{3})/g, '$1'))); return o; };
+                    const hint = amod ? h.textContent.trim().replace(/(\d),(?=\d{3})/g, '$1') : h.textContent.trim();
+                    const pupil = amod ? apart(c) : nums(c.textContent.replace(h.textContent, ''));
                     const kh = kc[ci].querySelector('.mq-hintline');
-                    const boxes = nums(kh ? kc[ci].textContent.replace(kh.textContent, '') : kc[ci].textContent).slice();
+                    const boxes = amod ? apart(kc[ci]) : nums(kh ? kc[ci].textContent.replace(kh.textContent, '') : kc[ci].textContent).slice();
                     for (const n of pupil) { const i = boxes.indexOf(n); if (i > -1) boxes.splice(i, 1); }
                     out.push({ key: `${k} guided ${size} seed ${seed} p${pi + 1} cell ${ci + 1}`, hint, boxes: [...new Set(boxes)], given: [...new Set(pupil)] });
                 }); });

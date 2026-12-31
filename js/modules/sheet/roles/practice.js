@@ -238,6 +238,8 @@ export const SHEET_ENGINE_CSS = `
 :is(.ws-page,.ws-sheet) .mq-wp2.mq-wpunder>.mq-wpanswer{grid-column:1;grid-row:3;flex-direction:row;align-items:flex-end}
 :is(.ws-page,.ws-sheet) .mq-wpspace.mq-wpmodel{align-items:stretch;justify-content:center;padding:6mm 2mm 2mm}
 :is(.ws-page,.ws-sheet) .mq-wpspace.mq-wpmodel>div{width:100%;display:flex;flex-direction:column;align-items:center}
+:is(.ws-page,.ws-sheet) .mq-wp2.mq-wparea.mq-wpunder{grid-template-rows:auto 1fr auto}
+:is(.ws-page,.ws-sheet) .mq-wp2.mq-wparea .mq-wpsentence{margin-top:1.5mm}
 :is(.ws-page,.ws-sheet) .mq-wppics{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center;align-items:center;padding:2mm}
 /* ---- Error analysis, critic round 3 (2026-09-25): the fix copies the item's own answer shape ---- */
 :is(.ws-page,.ws-sheet) .mq-fixpat{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:1.5mm}

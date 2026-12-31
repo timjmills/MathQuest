@@ -176,6 +176,12 @@ function layoutBase(items, input, count) {
         }
         return Lt;
     }
+    // (critic sizes r3 F4: a long multiplication is a procedure too, but narrow: two rows of its Independent page's columns)
+    const longMul = !long && items.length > 0 && items.every((it) => it.template === 'long-multiplication');
+    if (longMul) return resolveSectionLayout({
+        role: 'test', columns: input.columns || 'auto', count: count || items.length, target: { cols: 3, rows: { S: 2, M: 2, L: 2 } },
+        ceiling: { S: 6, M: 6, L: 6 }, floor: (input.floors || {}).main, dense: { S: 6, M: 6, L: 6 },
+    }, items, ctx.paper, LIVE_W_MM, { size: ctx.size, look: ctx.look, header: layoutHeader(frame.header) });
     const sec = (columns) => ({
         role: 'test', columns, count: count || items.length,
         target: long ? { cols: 2, rows: { S: 3, M: 2, L: 2 } } : { cols: 4, rows: { S: 5, M: 4, L: 4 }, rowsByCols: { 3: 4, 2: 4, 1: 4 } },

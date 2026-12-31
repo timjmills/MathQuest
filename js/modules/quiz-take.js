@@ -854,11 +854,13 @@ function recordAnswer(flatIdx, studentAnswer, { ladder = true } = {}) {
             partial = boxes.some((b) => {
                 // the ROW of digit boxes (each .mq-wwans wraps one box): "[_|8|1|_]" with the ones box empty is partial
                 const box = b.closest('.mq-wwans');
-                const row = box && (box.closest('.mq-wwcols') || box.parentElement);
+                // (a long multiplication's answer strip has a spare box on the left when the product is short, as a digit row does)
+                const row = box ? (box.closest('.mq-wwcols') || box.parentElement) : b.closest('.ws-ops-longmult');
                 if (row) { if (!rows.has(row)) rows.set(row, []); rows.get(row).push(b); return false; }
                 return !filled(b);
             });
-            if (!partial) rows.forEach((rb) => {
+            if (!partial) rows.forEach((rb, row) => {
+                if (row.matches('.ws-ops-longmult')) rb.reverse();   // listed ones first; read left to right
                 const first = rb.findIndex(filled);
                 if (first >= 0 && rb.slice(first).some((b) => !filled(b))) partial = true;
             });

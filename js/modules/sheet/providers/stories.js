@@ -63,6 +63,11 @@ const CHILD = { one: 'child', many: 'children' };
 const TEAM = { one: 'team', many: 'teams' };
 const VASE = { one: 'vase', many: 'vases' };
 const CAR = { one: 'car', many: 'cars' };
+const TRUCK = { one: 'truck', many: 'trucks' };
+const SCHOOL = { one: 'school', many: 'schools' };
+const FIELD = { one: 'field', many: 'fields' };
+const TREE = { one: 'tree', many: 'trees' };
+const SHOP = { one: 'shop', many: 'shops' };
 const JAR = { one: 'jar', many: 'jars' };
 
 export const nounFor = (unit, n) => (n === 1 ? unit.one : unit.many);
@@ -142,6 +147,38 @@ export const STORY_TEMPLATES = Object.freeze({
             unit: FLOWER,
             lines: [`${n1} plants ${count(ROW, a)} of flowers.`, `Each row has ${count(FLOWER, b)}.`],
             question: `How many flowers does ${n1} plant?`,
+        }),
+    ],
+    // a groups of b where b is in the hundreds or thousands (`bigGroups`, lf-ops-sizes critic r1 F13): groups that really hold that
+    // many - never "3,725 plates" or a plate of 1,245 cards.
+    'x-big': [
+        ({ a, b, unit }) => ({
+            schema: 'groups',
+            lines: [`There ${be(a)} ${count(TRUCK, a)}.`, `Each truck carries ${count(unit, b)}.`],
+            question: `How many ${unit.many} are on the trucks?`,
+        }),
+        ({ a, b }) => ({
+            schema: 'groups',
+            unit: { one: 'book', many: 'books' },
+            lines: [`There ${be(a)} ${count(SCHOOL, a)}.`, `Each school has ${count({ one: 'book', many: 'books' }, b)}.`],
+            question: 'How many books are there in all?',
+        }),
+        ({ a, b, n1 }) => ({
+            schema: 'groups',
+            unit: { one: 'bead', many: 'beads' },
+            lines: [`${n1} packs ${count(BOX, a)}.`, `Each box holds ${count({ one: 'bead', many: 'beads' }, b)}.`],
+            question: 'How many beads are in the boxes?',
+        }),
+        ({ a, b }) => ({
+            schema: 'groups',
+            unit: TREE,
+            lines: [`A farm has ${count(FIELD, a)}.`, `Each field has ${count(TREE, b)}.`],
+            question: 'How many trees are on the farm?',
+        }),
+        ({ a, b, unit }) => ({
+            schema: 'groups',
+            lines: [`There ${be(a)} ${count(SHOP, a)}.`, `Each shop sells ${count(unit, b)}.`],
+            question: `How many ${unit.many} do the shops sell?`,
         }),
     ],
     // a ÷ b, MEASUREMENT (grouping): b in each group, how many groups. The label is the group noun.
@@ -244,9 +281,10 @@ function templatesFor(op, cfg, rem) {
 /**
  * Build a `stories` member for one operation.
  * @param {'+'|'-'|'x'|'÷'} op
- * @param {{remainder?: boolean, grouping?: boolean, k?: boolean}} [cfg]
+ * @param {{remainder?: boolean, grouping?: boolean, k?: boolean, bigGroups?: boolean}} [cfg]
  *        remainder: division stories interpret the left-over (how many left, round up, full groups)
  *        grouping:  measurement division only - "N in each bag, how many bags" (share_into_groups)
+ *        bigGroups: x stories of a 4-digit by 1-digit or 3-digit by 2-digit item: the smaller factor counts the groups
  *        k:         Kindergarten stories: short lines about the picture's own objects (`opts.unit`)
  *
  * `opts` = {seed, index, unit}. With `index` (the item's place on the page) the template and the
@@ -255,7 +293,11 @@ function templatesFor(op, cfg, rem) {
  */
 export function storiesFor(op, cfg = {}) {
     const fn = (q = {}, opts = {}) => {
-        const [a, b] = operands(q);
+        let [a, b] = operands(q);
+        // `bigGroups` (x only): a 4-digit by 1-digit or 3-digit by 2-digit item counts the SMALLER factor as the groups and the
+        // larger as the size of one (STORY-ROLE); every other size keeps its own order and templates.
+        const big = !!cfg.bigGroups && op === 'x' && (Math.max(a, b) >= 1000 || (Math.max(a, b) >= 100 && Math.min(a, b) >= 10));
+        if (big && a > b) [a, b] = [b, a];
         if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return null;
         let ans;
         let rem = 0;
@@ -277,7 +319,7 @@ export function storiesFor(op, cfg = {}) {
         const r = rng(seed);
         const names = shuffle(r, STORY_NAMES);
         const nouns = shuffle(r, STORY_NOUNS);
-        const templates = templatesFor(op, cfg, rem);
+        const templates = big ? STORY_TEMPLATES['x-big'] : templatesFor(op, cfg, rem);
         if (!templates.length) return null;
         const start = Math.floor(r() * templates.length);
         const k = placed ? opts.index : 0;

@@ -49,8 +49,8 @@ export const STRIP_SCORE_PAD = 8;
 export const REVIEW_DOMAINS = Object.freeze(['CC', 'OA', 'NBT', 'NF', 'MD-m', 'MD-d', 'G']);
 export const REVIEW_INSTRUCTION_KEY = 'quick-review';
 const REVIEW_POOL = /^rv\|/;
-export function sources(skills, { earlier, review } = {}) {
-    const checks = checkSources(skills, { earlier });
+export function sources(skills, { earlier, review, preSkillsOf } = {}) {
+    const checks = checkSources(skills, { earlier, preSkillsOf });
     // (the Quick review: one pool of one item per candidate skill, per domain - the bridge's `review` lists them, passed skills
     // first, never the lesson skill nor a prerequisite; a lesson's routed check takes none)
     if (typeof review !== 'function' || skills.length !== 1) return checks;
@@ -61,14 +61,17 @@ export function sources(skills, { earlier, review } = {}) {
     }
     return out;
 }
-function checkSources(skills, { earlier }) {
+function checkSources(skills, { earlier, preSkillsOf }) {
     let list;
     if (skills.length >= 2) list = skills.slice(0, 4);
     else {
-        // (a provider may name the skills to check - `preSkills`, nearest first; lf-vocab r9 - else the earlier skills)
+        // (a provider may name the skills to check - `preSkills`, nearest first; lf-vocab r9 - else the skill's lesson
+        // names them - `preSkillsOf`, lessons/library.js lessonPreSkills: critic sizes F9, a size preset checks the size below - else
+        // the earlier skills)
         const sk = skills[0] || {};
         let own = null;
         try { const pv = getProvider(sk.categoryId || '', sk.skillId || ''); own = typeof pv.preSkills === 'function' ? pv.preSkills(sk) : null; } catch (e) { own = null; }
+        if (!(Array.isArray(own) && own.length) && typeof preSkillsOf === 'function') own = preSkillsOf(sk);
         const prev = Array.isArray(own) && own.length ? own.slice(0, 4) : earlier(skills[0], 4);
         list = prev.length ? prev.slice().reverse() : [skills[0]];
     }
@@ -527,7 +530,11 @@ function planCheck(input, cut) {
         const t = `${PREREQ_CHECK_TITLE}: ${topicOf(target)}`;
         return estimateTitleLines(t, ctx.size) <= 1 ? t : PREREQ_CHECK_TITLE;
     };
-    const skillsOn = (input.skills || []).filter((s) => all.some((it) => it.q && it.q.skillId === s.skillId && (!it.q.categoryId || it.q.categoryId === s.categoryId)));
+    const skillsDealt = (input.skills || []).filter((s) => all.some((it) => it.q && it.q.skillId === s.skillId && (!it.q.categoryId || it.q.categoryId === s.categoryId)));
+    // (PSC-FOOT-SKILLS, critic sizes r5: a preset's items name their host skill, so a page of presets - area models - matched none and
+    // fell back on EVERY pool, the Quick review's candidates too: "+53" in a three-line footer. The fallback is the pools dealt here.)
+    const from = new Set((input.pools || []).filter((p) => p && !p.review && all.some((it) => it.pool === p.id)).flatMap((p) => p.of || []));
+    const skillsOn = skillsDealt.length ? skillsDealt : (input.skills || []).filter((s) => from.has(`${s.categoryId}:${s.skillId}`));
     const frame = frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form }),
         tabId: `Check ${form}`, title: titleOf(), score: slotScore(all), twoLine: false });
     const m = bandMetrics(ctx, layoutHeader(frame.header));

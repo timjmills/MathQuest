@@ -392,7 +392,7 @@ function planOnce(input = {}) {
     /* ---- the sheet's bands, in the registry's order (lesson-pages/index.js): Vocabulary + Remember,
        Warm-up (the prerequisite skills side by side), Guided Practice ("we do") beside the Steps */
     const env = {
-        input, ctx, m, data, labels, main, example, example2, example3, example4, exSteps, extrasList, vocab, stepsZone,
+        input, ctx, m, mCont, data, labels, main, example, example2, example3, example4, exSteps, extrasList, vocab, stepsZone,
         groups: [], letter: 1, warmCount: 0, weDo: [], warm: { halves: [], shape: {} },
     };
     for (const b of sheetBands()) b.build(env);

@@ -57,6 +57,10 @@
 //                   names >= 3 live skills (PT-PRE-1: four quadrants; count_by_tables drew one, ~75 % of the page empty).
 //                   A provider that checks fewer on purpose says why in `preSkillsWhy`; the category-order fallback is
 //                   not judged (skipped, counted). Kinds: too-few, dead-ref.
+//   PRE-SIZE-BELOW  (critic sizes F9; opt-in) the Pre-skill check of a size preset (<family>_<N>by<M>) names its skills (the
+//                   provider's preSkills, else its lesson's - lessons/library.js lessonPreSkills), one of them the same family
+//                   one digit smaller, and none of them as many digits or more. The category-order fallback fails: it tested
+//                   4 x 1 before 2 x 2 because the category lists it there. Kinds: unnamed, not-below, too-big.
 //   CHART-PANELS    (critic cbt r2 E7, P-1; opt-in) the lesson's anchor chart draws ONE panel per worked step under every
 //                   option value its lesson data names (byOption): a `chartMaxStates` below the step count less the tail
 //                   line (`tailLast`) and the head line (`headFirst`, lead ruling 2026-11-14 cbt r3 E7) folds two steps into
@@ -109,7 +113,7 @@ const argAll = (f) => args.flatMap((a, i) => (a === f && i + 1 < args.length ? S
 const ALL_RULES = ['NOTATION', 'L1', 'L3', 'L6', 'L10', 'REPEATS'];
 // Lane S1 rules: OPT-IN (run only when --rules names them), so the default sweep and its pinned baseline are unchanged;
 // ws-precritic runs them per skill against tests/fixtures/precritic/node-lint-s1.baseline.json.
-const EXTRA_RULES = ['LESSON-DATA', 'OPTION-HELP', 'WRONG-FITS', 'WRONG-FITS-SLOTS', 'WRONG-FILL', 'PRE-QUADRANTS', 'ROLE-SCOPE', 'CHART-PANELS', 'STEPS-FOLLOW-PRESET'];
+const EXTRA_RULES = ['LESSON-DATA', 'OPTION-HELP', 'WRONG-FITS', 'WRONG-FITS-SLOTS', 'WRONG-FILL', 'PRE-QUADRANTS', 'ROLE-SCOPE', 'CHART-PANELS', 'STEPS-FOLLOW-PRESET', 'PRE-SIZE-BELOW'];
 const RULE_CITES = {
     NOTATION: 'C4; WORKSHEET_DESIGN_STANDARD TY-6, TY-7; PEDAGOGY_STANDARD 10.1 (P-14)',
     L1: 'LESSONS_LEARNED L1; WORKSHEET_DESIGN_STANDARD DN-1a',
@@ -124,6 +128,7 @@ const RULE_CITES = {
     'WRONG-FILL': 'critic lf-placevalue r1 F3 (H2): True or False? / Reason It write one wrong value per slot, never the whole statement in each box',
     'CHART-PANELS': 'critic cbt r2 E7 (P-1): times each / given and 15 jumps merged chart steps 1 and 2 into one panel - one panel per worked step',
     'ROLE-SCOPE': 'critic cbt r2 E8: an option whose help names its page types (onePage: Independent, More practice and Test) leaked into the lesson chart and Guided',
+    'PRE-SIZE-BELOW': 'critic sizes F9: the Pre-skill check of a size preset (4-digit x 1-digit ...) tests the size just below it, never a size as big or bigger',
     'PRE-QUADRANTS': 'critic cbt r2 E2 (H5, PT-PRE-1): a Pre-skill check of one quadrant left ~75 % of the page empty; a hand-named prerequisite list fills >= 3 quadrants',
 };
 const RETRIES = 12;                 // print-sheet.js generateRun: duplicate retries per item
@@ -764,7 +769,12 @@ const rules = wantRules.length ? wantRules : fixtures.length && subjects[0].fixt
 
 // Lane S1: the lesson data and the option panel, loaded only for the rules that read them (an old tree may lack one:
 // LESSON-DATA then finds every skill falling back, which is what that tree's lesson page does).
-let prereqs = null, skillOptions = null;
+let prereqs = null, skillOptions = null, lessonLib = null;
+if (rules.includes('PRE-SIZE-BELOW') || rules.includes('PRE-QUADRANTS')) {
+    mute();
+    try { lessonLib = await import(M('lessons/library.js')); } catch (e) { lessonLib = null; }
+    unmute();
+}
 if (rules.includes('LESSON-DATA') || rules.includes('OPTION-HELP') || rules.includes('ROLE-SCOPE') || rules.includes('CHART-PANELS')) {
     mute();
     try { prereqs = await import(M('lessons/prereqs.js')); } catch (e) { prereqs = { loadError: String(e && e.message || e) }; }
@@ -1192,11 +1202,28 @@ function earlierPins() {
     } catch (e) { /* no print-sheet.js in this tree */ }
     return _earlierPins;
 }
+/** The skills a lesson names for the Pre-skill check page (lessons/library.js lessonPreSkills), or null (none, or an older tree). */
+const lessonPre = (cat, skill) => { try { return lessonLib && typeof lessonLib.lessonPreSkills === 'function' ? lessonLib.lessonPreSkills(cat, skill) : null; } catch (e) { return null; } };
+/** A size preset's [family, top digits, bottom digits] ("area_model_4by1", "mult_2by2_standard"), or null. */
+const sizeOf = (skill) => { const m = /^([a-z_]+?)_(\d)by(\d)(?:_[a-z]+)?$/.exec(skill); return m ? [m[1], +m[2], +m[3]] : null; };
+function rulePreSizeBelow(key, cat, skill) {
+    const own = sizeOf(skill);
+    if (!own) { skip('PRE-SIZE-BELOW', 'not a size preset (skills)'); return; }
+    tick('PRE-SIZE-BELOW', 1);
+    let pv = null; try { pv = kit.getProvider(cat, skill); } catch (e) { pv = null; }
+    let list = null; if (pv && typeof pv.preSkills === 'function') { try { list = pv.preSkills({ categoryId: cat, skillId: skill, opts: {} }); } catch (e) { list = null; } }
+    list = Array.isArray(list) && list.length ? list : lessonPre(cat, skill);
+    if (!list) { find(key, 'PRE-SIZE-BELOW', 0, 'unnamed', `no Pre-skill check list is named for ${key}: the page tests the skills listed before it in its category, whatever their size`, key); return; }
+    const sizes = list.map((r) => [r.skillId, sizeOf(r.skillId)]).filter((x) => x[1]);
+    if (!sizes.some(([, z]) => z[0] === own[0] && z[1] + z[2] === own[1] + own[2] - 1)) find(key, 'PRE-SIZE-BELOW', 0, 'not-below', `none of ${list.map((r) => r.skillId).join(', ')} is the size just below ${skill} (one digit fewer)`, key);
+    for (const [id, z] of sizes) if (z[1] + z[2] >= own[1] + own[2]) find(key, 'PRE-SIZE-BELOW', 0, 'too-big', `the Pre-skill check of ${skill} tests ${id}, as big or bigger`, id);
+}
 function rulePreQuadrants(key, cat, skill) {
     let pv = null;
     try { pv = kit.getProvider(cat, skill); } catch (e) { pv = null; }
     let list = null, from = '';
     if (pv && typeof pv.preSkills === 'function') { try { list = pv.preSkills({ categoryId: cat, skillId: skill, opts: {} }); from = 'provider preSkills'; } catch (e) { list = []; from = 'provider preSkills (threw)'; } }
+    else if (lessonPre(cat, skill)) { list = lessonPre(cat, skill); from = "its lesson's preSkills"; }
     else if (earlierPins()[key]) { list = earlierPins()[key]; from = 'print-sheet EARLIER_STEPS'; }
     if (!Array.isArray(list)) { skip('PRE-QUADRANTS', 'category-order fallback (skills)'); return; }
     tick('PRE-QUADRANTS', 1);
@@ -1447,6 +1474,7 @@ for (const subject of subjects) {
     if (rules.includes('WRONG-FITS')) ruleWrongFits(subject.key, cat, skill, cells);
     if (rules.includes('CHART-PANELS')) { if (subject.fixture) skip('CHART-PANELS', 'fixture (skills)'); else ruleChartPanels(subject.key, cat, skill); }
     if (rules.includes('ROLE-SCOPE')) { if (subject.fixture) skip('ROLE-SCOPE', 'fixture (skills)'); else ruleRoleScope(subject.key, cat, skill); }
+    if (rules.includes('PRE-SIZE-BELOW')) { if (subject.fixture) skip('PRE-SIZE-BELOW', 'fixture (skills)'); else rulePreSizeBelow(subject.key, cat, skill); }
     if (rules.includes('PRE-QUADRANTS')) { if (subject.fixture) skip('PRE-QUADRANTS', 'fixture (skills)'); else rulePreQuadrants(subject.key, cat, skill); }
     // --rule-skills a:b,c:d: the lf-placevalue opt-in rules judge only these skills (ws-precritic passes the lane's own)
     const ruleSkillOk = !RULE_SKILLS.length || RULE_SKILLS.includes(subject.key);

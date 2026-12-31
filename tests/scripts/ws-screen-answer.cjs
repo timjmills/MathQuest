@@ -225,6 +225,8 @@ function PLAN(rootSel, which) {
     // is answered too: the pupil writes each of its boxes (the box's own expected value), then the answer
     all('[data-mq-part] input').forEach(c => tag(c, { type: 'text', value: c.getAttribute('data-mq-expect') || '' }));
     const slots = all('input.mq-cellslot, input.cloze-cell').filter(c => !c.closest('[data-mq-part]'));
+    // (a long multiplication lists its boxes in the order they are written, ones first: read them left to right)
+    if (slots.length && slots[0].closest('.ws-ops-longmult')) slots.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
     if (slots.length) {
         const sets = q.inlineBlanksData && q.inlineBlanksData.acceptedSets;
         const joinEl = slots[0].closest('[data-mq-join]');
