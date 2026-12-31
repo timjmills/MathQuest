@@ -5,7 +5,7 @@ lessons of all our CCSS lessons first 8/10 and work on the skill families/skills
 "across all grades by time of year", method "using our automatic mechanical checks first, then testing, then adding our
 findings to the next checks to get to 8/10 faster each time", "lets get as many agents/sessions going to get this done …
 stop around 70%" of the weekly usage limit. Planned at high effort; **every agent and session that does the work runs on
-Opus 5.5 at MEDIUM effort** (this replaces CLAUDE.md "Agents"' low-effort builder rule for this program only).
+Opus 5.6 at MEDIUM effort** (this replaces CLAUDE.md "Agents"' low-effort builder rule for this program only).
 
 This plan is the work order for that decision. It does not change the bar: every lesson page, skill page and screen host
 still passes only at ≥ 8 on every criterion of `design/audit/RUBRIC.md`, graded by an independent critic.

@@ -1,6 +1,6 @@
 ---
 name: mq-sonnet-medium
-description: MathQuest worker on sonnet at medium effort (owner rule, CLAUDE.md "Agents"). Use mq-sonnet-low by default; escalate to mq-sonnet-medium, then mq-opus-low, then mq-opus-medium only for a persistent unsolved issue.
+description: NOT USED (owner rule, CLAUDE.md "Agents"; every MathQuest agent runs on Opus 5.6). Use mq-opus-medium instead.
 model: sonnet
 effort: medium
 ---
