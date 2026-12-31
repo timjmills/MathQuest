@@ -105,3 +105,5 @@ answers; every such decision is listed here so the owner can review it and ask f
 - 2026-11-20, A13 (lf-builds chart blanks G1): (a). On band 100 the lesson practice rows-of-ten grids print the teaching sheet's gaps as given numbers (styled like every printed number; the key shows them as given), never as re-asks. ANSWER-REUSE stays at <= 1/3 and counts real re-asks only. Check plus a backtest on seeds 1 and 777. Next week's item 3; parked until then.
 
 - 2026-11-20, A23 (lf-builds chart blanks H4): the dealer may choose where the band-100 lesson Model sits so a valid teaching layout exists (kept off rows 11-40 and 61-90 when that is what makes H4 solvable). EDGE-SHARE is not relaxed. Guard: >= 3 distinct Model rows over the 40-seed sweep. Next week: the STEP-COVER-aware search + quiet throw, backtests, re-grade, DEPLOY, then LESSON-MIXED and NEAR-TWIN.
+
+- 2026-12-31, OWNER ruling (MIN-PT): the smallest text on an Error Analysis page is 10 pt everywhere, labels inside pictures included (WORKSHEET_DESIGN_STANDARD.md TY-11a). The 43 pinned documents are enlarged as their skills are next worked on.

@@ -1206,7 +1206,7 @@ Taken off 2026-12-31 (lf-checks): CODE-TAIL, GATE-LINE, DEPLOY-BT, LESSON-OPENER
 LINE-ORPHAN, GUIDED-TAB, STATE-PROGRESS-MODEL, MIN-PT, SAVE-LATE (N2), the online top bar height (N1), STUDENT-OPTS-WORDS over
 `members` and SOL-DROPPED are live; THUMB-NO-FREEZE was already on master (owner waiver 2026-11-21). Known findings they pin,
 shrink-only, for their lanes: LINE-ORPHAN 60 pages (lf-roles), GUIDED-TAB 83 pages (lf-engine), STATE-PROGRESS-MODEL / STEP-CASE on
-vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (needs a ruling: TY-11 allows 8 pt labels, table 3.2 says 10), SOL-DROPPED 25 skills
+vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, TY-11a: 10 pt everywhere on Error Analysis; each lane enlarges its pages when it next works on the skill), SOL-DROPPED 25 skills
 (lf-placevalue), LESSON-OPENER-SAME Y4.B14.S4 / S5 (lf-builds).
 
 ### Top speed-ups for the week of 2026-11-26
