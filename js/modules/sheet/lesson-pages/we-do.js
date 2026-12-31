@@ -8,7 +8,7 @@
 
 import { planItem, gridPart, instructionText, instructionKeyOf, answerOf, operandsOf, opOf, esc, oneKindFirst } from '../roles/compose.js';
 import { resolveCtx } from '../index.js';
-import { NO_STRETCH_ROOM } from '../layout.js';
+import { NO_STRETCH_ROOM, drawnRowMm, rowCapMm } from '../layout.js';
 import { workedStepsOf, stepTemplateOf } from '../anchors.js';
 import { dotTile, countCueOf, countCueRow } from '../roles/guided.js';
 import { stepIcon } from '../lesson-icons.js';
@@ -329,7 +329,12 @@ function weDoBandOwn(env) {
         // prediction for it; its width is judged by weDoSideOk)
         env.weDoCells = { grid, items: weDo.filter((it) => !isRound(it)), cols: top.rows ? 1 : top.cols };
     } else if (weDo.length) {
-        groups.push(band(m.strip + weH, weBand, { h: weH, grid: [guidedPart.content], box: stepsPart || undefined, cap: weNoSt ? 0 : 0.1, capIfEmpty: weNoSt ? 0 : weInPlace ? 0.1 : 0.35, tmpls: weDo.map((it) => it.template || '') }));
+        // (no Steps beside it: the row is held to its problems' DRAWN height + writing room like any grid row, layout.rowCapMm - the
+        // band's 20 mm floor already spends that room on a one-line fact, add_sub_10s M: 21.5 mm for a 16 mm fact, EB-STRETCH)
+        const room = noSteps ? rowCapMm(drawnRowMm(weDo, gcols), weDo) - weH : Infinity;
+        const grow = { h: weH, grid: [guidedPart.content], box: stepsPart || undefined, cap: weNoSt ? 0 : 0.1, capIfEmpty: weNoSt ? 0 : weInPlace ? 0.1 : 0.35, tmpls: weDo.map((it) => it.template || '') };
+        if (Number.isFinite(room)) grow.maxAdd = Math.max(0, room);
+        groups.push(band(m.strip + weH, weBand, grow));
         env.weDoCells = { grid: guidedPart.content, items: weDo.filter((it) => !isRound(it)), cols: gcols };
     }
     env.weDo = weDo;
