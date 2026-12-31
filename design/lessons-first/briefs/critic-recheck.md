@@ -7,7 +7,7 @@ it and did not grade the last round.
 
 **Before the critic starts, the lane:**
 1. imports the last round's grades: `node tests/scripts/ws-grade-render.cjs --golden-name <name> --scores <last jsonl> --run <run> --round <n>`;
-2. makes the fix, with its machine check first, and gets `ws-precritic --strict` green on the merged tree;
+2. makes the fix, with its machine check first, and commits it and gets `ws-precritic --between` green (only the checks the fix affects; process rule 0d);
 3. finds the pages: `tests/scripts/mq-browser-run.sh node tests/scripts/ws-grade-render.cjs --sample <the round's critic-N.sample.json>
    --golden diff --recheck --golden-name <name> --round <n+1>`. It writes `recheck-brief.md` and renders every page.
 
