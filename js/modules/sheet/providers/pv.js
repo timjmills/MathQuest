@@ -805,7 +805,7 @@ const COMPARE_WHOLE = {
 // `wholes`: whole numbers of different lengths are on it too, so step 1 says how to compare those (716 and 79).
 const compareDec = (missing, most, wholes) => Object.assign({}, COMPARE_WHOLE, {
     sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
-    steps: [wholes ? 'Compare the whole parts: more digits is bigger.' : 'Compare the whole parts. The bigger whole part wins.', 'Same whole part: find the first different digit after the point.', missing ? 'No digit there? It is 0. The bigger digit is the bigger number.' : 'The bigger digit is the bigger number.'],
+    steps: [wholes ? 'The bigger whole part wins. Count its digits first.' : 'Compare the whole parts. The bigger whole part wins.', 'Same whole part: find the first different digit after the point.', missing ? 'No digit there? It is 0. The bigger digit is the bigger number.' : 'The bigger digit is the bigger number.'],
     remember: missing ? 'Whole parts first. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
     lessonRule: missing ? 'No digit there? It is 0. So 4.5 = 4.50.' : 'Whole parts first. Then the first different digit.',
     lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
@@ -845,7 +845,7 @@ function compareSteps(q) {
     const answer = { slot: 'answer', value: String(q.ans) };
     if (d.kind === 'length') {
         return [step(`${A} has ${COUNT_WORD[d.la] || d.la} digits. ${B} has ${COUNT_WORD[d.lb] || d.lb}.`, [count]),
-            step(`More digits is bigger: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
+            step(`${p.decimals ? 'Bigger whole part' : 'More digits is bigger'}: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
             step(`Write ${rel(A, q.ans, B)}.`, [answer])];
     }
     if (d.kind === 'equal') {

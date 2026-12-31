@@ -220,9 +220,10 @@ export const stallsLevels = (out, it) => {   // (nothing new on it while a tick 
     const parts = String(lm.key).split('|');
     const open = (lm.axes || []).map((n, i) => {
         const seen = new Set(out.map(levelMixOf).filter(Boolean).map((m) => String(m.key).split('|')[i]));
-        return n > 1 && seen.size < n ? !seen.has(parts[i]) : null;
-    }).filter((x) => x !== null);
-    return open.length > 0 && !open.includes(true);
+        return n > 1 && seen.size < n ? { left: n - seen.size, isNew: !seen.has(parts[i]) } : null;
+    }).filter(Boolean);
+    const top = Math.max(0, ...open.map((x) => x.left));   // (the option with the most ticks still missing leads: 4 sizes fit on 4 problems)
+    return open.some((x) => x.left === top && !x.isNew);
 };
 export const crowdsLevels = (out, it, want) => {
     const lm = levelMixOf(it);
@@ -239,7 +240,9 @@ export const spreadLevels = (items) => {
     const ticks = (it) => { const m = levelMixOf(it); return m ? String(m.key).split('|').map((v, i) => `${i}=${v}`) : []; };
     const out = [items[0]], left = items.slice(1), seen = new Set(ticks(items[0]));
     while (left.length) {
-        const n = left.map((it) => ticks(it).filter((t) => !seen.has(t)).length), top = Math.max(...n);
+        const has = (it, i) => !seen.has(ticks(it)[i]);
+        const axes = (levelMixOf(items[0]) || {}).axes || [], open = axes.map((k, i) => k - [...seen].filter((t) => t.startsWith(`${i}=`)).length);
+        const n = left.map((it) => open.reduce((s, k, i) => s + (k > 0 && has(it, i) ? 10 ** Math.min(k, 9) + 1 : 0), 0)), top = Math.max(...n);
         const it = left.splice(top ? n.indexOf(top) : 0, 1)[0];
         ticks(it).forEach((t) => seen.add(t));
         out.push(it);

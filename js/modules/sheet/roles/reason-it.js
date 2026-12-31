@@ -139,6 +139,9 @@ export function prepare(it, info = {}) {
     // UNDER - never the short numbers beside their answer and the long ones over it)
     // (and where the widest pair its ticks can deal is too wide for half a cell, every pair is stacked: A over B)
     const stackAll = line && Math.max(workW, Number(fp.pageInkWMm) || 0) > halfCell;
+    // (and one wider than the panel beside the answer column - 172,928.38 ( ) 789,428.12 at L - takes the full width: the answer row
+    // goes under both panels, on every problem of the page)
+    const stackWide = stackAll && Math.max(workW, Number(fp.pageInkWMm) || 0) > LIVE_W_MM - 52 - 10 - 10;
     const lineUnder = line && !stackAll && (workW + 6 > halfBeside || !!(it.q && it.q.pv && it.q.pv.levelMix));
     const under = !legacy && !twoCol && !stackAll && (story1 ? true : lineUnder || (workW > halfBeside && workW <= halfCell));
     const wide = legacy || twoCol || stackAll || (!under && workW > halfBeside);
@@ -147,9 +150,10 @@ export function prepare(it, info = {}) {
     // height): the white splits above and below, never one band under short work (critic r1/r2 R11; owner CL-4b, 2026-11-12)
     const abStyle = under ? 'margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:4mm'
         : twoCol ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
+        : stackWide ? 'margin-top:auto;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : wide ? `${legacy ? 'margin-top:auto;margin-bottom:auto' : 'margin-top:0;margin-bottom:auto'};grid-template-columns:1fr ${!legacy && place.kind !== 'one' ? 'auto' : 'minmax(52mm,auto)'};row-gap:3mm`
             : 'margin-top:auto;margin-bottom:auto';
-    const respStyle = under ? 'grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:10mm'
+    const respStyle = under || stackWide ? 'grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:10mm'
         : wide ? 'grid-column:2;grid-row:1 / 3;justify-content:flex-start' : 'justify-content:flex-start';
     // (UNDER, the response row centres under the pair - critic r6d N1. A column STORY puts the response BESIDE the story instead:
     // the story takes two thirds of the line, and the row under the panels held a Grade 2 story to one item a page at L, critic

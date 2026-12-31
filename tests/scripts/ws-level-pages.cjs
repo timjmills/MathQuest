@@ -18,6 +18,11 @@
 // (MIX-ON-PAGE runs six seeds on Error analysis and Reason It, whose few problems missed a level on half the seeds, r1 D6)
 // ZERO-RULE     a page prints "No digit there? It is 0." when, and only when, it can deal pairs with different numbers of places
 //               (critic r2 N1: a lesson asked 76.6 ( ) 76.60 and never taught it; N3: the step on a page with no such pair).
+// PANEL-FITS    on Reason It no number crosses its panel's border (172,928.38 ( ) 789,428.12 at L; critic r4 D1).
+// STEP-MODEL    a page whose Steps say "after the point" models a decimal pair with the same whole part (Guided, Opener; r4 D3).
+// STEP-COVERS   its Steps also say how a pair with different whole parts is decided: "bigger whole part wins" (r4 D2).
+// MODEL-FULL    a Scripted Model of states that leave room for a second example prints it: never 60 % white (r4 D4).
+// BODY-FITS     no band or grid of a page reaches its foot (a second worked example of 7-digit numbers ran over it).
 // FOOT-CLEAR    nothing at the foot of a page overlaps: a three-line teacher line pushed the page number onto the copyright (N2).
 // SKIP-CLEAR    in a quiz at 1366 the Skip button covers neither the question number nor the skill tag (M1).
 // Prints `ws-level-pages: OK` / `FAIL (n)` last; exits 1 on FAIL.
@@ -52,7 +57,7 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
     await sheet.setViewport({ width: 900, height: 1200 });
     await sheet.goto(page.url(), { waitUntil: 'domcontentloaded' });
     let built = 0;
-    for (const [tag, skillId, opts] of CASES) for (const role of ROLES) for (const size of SIZES) for (const seed of (/^(error-analysis|reason-it)$/.test(role) && [].concat(opts.band || [], opts.dp || []).length > 1 ? [4242, 5041, 5042, 5043, 5044, 5045] : [4242])) {
+    for (const [tag, skillId, opts] of CASES) for (const role of ROLES) for (const size of SIZES) for (const seed of (/^(error-analysis|reason-it|guided|opener|scripted-model)$/.test(role) && [].concat(opts.band || [], opts.dp || []).length > 1 ? [4242, 5041, 5042, 5043, 5044, 5045] : [4242])) {
         const r = await page.evaluate(async ({ role, size, skillId, opts, seed }) => {
             try {
                 const r = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId, opts }], columns: 'auto' }], size, look: 'auto', paper: 'A4', seed, form: 'A', key: true, anchors: 'off' });
@@ -96,6 +101,11 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 shapes.add(B && B.top > A.top + 4 ? 'A over B' : 'A beside B' + (ab.querySelector('.mq-abresp') && box(ab.querySelector('.mq-abresp')).top > A.bottom - 2 ? ', answer under' : ''));
                 ab.querySelectorAll('.pv-compare').forEach((l) => { const [a, s, z] = [...l.children].map(box); const gap = Math.min(s.left - a.right, z.left - s.right) / mm; if (gap < 2.4) tight.push(`${l.innerText.replace(/\s+/g, ' ')} ${gap.toFixed(1)} mm`); });
             });
+            const panel = [];
+            document.querySelectorAll('.mq-abbox').forEach((b) => { const r = box(b); b.querySelectorAll('.pv-compare > *').forEach((k) => { const q = box(k); if (q.left < r.left + 1 * mm || q.right > r.right - 1 * mm) panel.push(k.innerText.trim()); }); });
+            const blocks = [...document.querySelectorAll('.ws-page .ws-grid')], lastG = blocks[blocks.length - 1], foot0 = document.querySelector('.ws-foot') || document.querySelector('footer');
+            const white = lastG && foot0 ? (box(foot0).top - box(lastG).bottom) / box(document.querySelector('.ws-page')).height : 0;
+            const model = ((document.querySelector('.pv-compare') || { innerText: '' }).innerText.replace(/\d+ digits?/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2);
             const foot = [];
             document.querySelectorAll('.ws-page').forEach((p) => {
                 const f = p.querySelector('.ws-foot') || p.querySelector('footer'); if (!f) { foot.push('no foot found'); return; }
@@ -104,8 +114,17 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 for (const [a, x] of rs) for (const [b, y] of rs) if (x !== y && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 3 && b.top < a.bottom - 3) foot.push(`"${x.textContent.trim().slice(0, 24)}" on "${y.textContent.trim().slice(0, 24)}"`);
             });
             const plain = [...document.querySelectorAll('.pv-compare')].filter((el) => !el.querySelector('[data-pv-box]')).map((el) => (el.innerText.replace(/\d+ digits?/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).slice(0, 2));   // (a worked model's boxed digit splits its number)
-            return { plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const low = [...document.querySelectorAll('.ws-page')].filter((p) => { const f = p.querySelector('.ws-foot') || p.querySelector('footer'), b = p.querySelector('.ws-body'); if (!f || !b) return true; return [...b.querySelectorAll('.ws-grid, .ws-say, .ws-band, .ws-cell')].some((x) => box(x).bottom > box(f).top + 1); }).length;
+            return { low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
+        if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
+        if (on('PANEL-FITS') && got.panel.length) bad.push(`PANEL-FITS ${at}: ${got.panel[0]} crosses its panel`);
+        if (/^(guided|opener)$/.test(role) && /after the point/.test(got.text)) {
+            if (on('STEP-MODEL') && !(got.model.length === 2 && got.model.some((x) => x.includes('.')) && got.model[0].split('.')[0] === got.model[1].split('.')[0])) bad.push(`STEP-MODEL ${at}: the Model is ${got.model.join(' and ')}`);
+            if (on('STEP-COVERS') && !/bigger whole part wins/i.test(got.text)) bad.push(`STEP-COVERS ${at}: no step for different whole parts`);
+        }
+        if (on('MODEL-FULL') && role === 'scripted-model' && got.pairs.length > 3 && new Set(got.pairs.map((p) => p.join('|'))).size < 2) bad.push(`MODEL-FULL ${at}: both examples are ${got.model.join(' and ')}`);
+        if (on('MODEL-FULL') && role === 'scripted-model' && got.white > 0.5) bad.push(`MODEL-FULL ${at}: ${(got.white * 100).toFixed(0)} % of the page is white`);
         if (on('FOOT-CLEAR') && got.foot.length) bad.push(`FOOT-CLEAR ${at}: ${got.foot[0]}`);
         if (on('ZERO-RULE') && /^(lesson|guided|opener)$/.test(role)) {
             const says = /It is 0\./.test(got.text), can = (opts.dp || []).some((d) => d > 0) && !!opts.lengths && opts.lengths !== 'equal';
@@ -131,7 +150,7 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 if (uniq.length >= Math.max(opts.band.length, opts.dp.length) && lost.length) bad.push(`MIX-ON-PAGE ${at}: ${uniq.length} problems, none with ${lost.join(' / ')}`);
             } else if (uniq.length >= want.length && miss.length) bad.push(`MIX-ON-PAGE ${at}: ${uniq.length} problems, none with ${miss.map(([d, b]) => `${d} places to ${b}`).join(' / ')}`);
         }
-        if (on('TRUE-WORDS') && dec && (/More digits wins/i.test(got.text) || /(?<!whole parts: )more digits is bigger/i.test(got.text))) bad.push(`TRUE-WORDS ${at}: "${(got.text.match(/.{0,30}more digits (?:wins|is bigger).{0,20}/i) || [''])[0]}"`);
+        if (on('TRUE-WORDS') && dec && (/More digits wins/i.test(got.text) || /more digits is bigger/i.test(got.text))) bad.push(`TRUE-WORDS ${at}: "${(got.text.match(/.{0,30}more digits (?:wins|is bigger).{0,20}/i) || [''])[0]}"`);
         const mixed = Object.values(opts).some((v) => Array.isArray(v) && v.length > 1);
         if (on('SAYS-MIX') && (role !== 'scripted-model' || !mixed) && mixed !== /Mixed: /.test(got.text))   // (one worked example names its own level)
             bad.push(`SAYS-MIX ${at}: the foot ${mixed ? 'does not name the mix' : 'names a mix on a one-level page'}`);

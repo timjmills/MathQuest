@@ -29,7 +29,10 @@ export const ROLE_ID = 'scripted-model';
 export const sources = (skills) => [{ id: 'main', skills }];
 export const measureCols = () => [1, 2, 3, 4];
 // (a fact page deals a few, so its Model can be chosen unambiguous and a second worked example found: factModel)
-export const counts = (pools, input) => ({ main: factRows(input) ? FACT_DEAL : 1 });
+export const counts = (pools, input) => ({ main: factRows(input) ? FACT_DEAL : isLine((pools.main || [])[0]) ? LINE_DEAL : 1 });
+/** A one-line drawing (compare, "a ( ) b"): its three states take a third of the page, so a second worked example follows when it fits. */
+const LINE_DEAL = 8;
+const isLine = (it) => !!(it && it.footprint && it.footprint.inkHMm);
 
 /**
  * The steps of the example (SCC 3.8): the provider's own `workedSteps(q)` for THIS problem when
@@ -370,6 +373,16 @@ function factModel(input, ctx, frame, m) {
     return null;
 }
 
+/** The second examples a line Model can take, best first: another sign than the first, all its steps, never the "=" when another is there. */
+function secondLine(it, rest) {
+    const n = stepsFor(it).length, a = answerOf(it);
+    const ok = rest.filter((x) => x && stepsFor(x).length === n && providerWorkedSteps(x, 6).length === n && answerOf(x) !== '=');
+    // (whole numbers and decimals ticked: the second example is of the other kind)
+    const dec = (x) => !!(x.q && x.q.pv && Number(x.q.pv.dp) > 0);
+    const score = (x) => (dec(x) !== dec(it) ? 2 : 0) + (answerOf(x) !== a ? 1 : 0);
+    return ok.map((x, i) => [score(x), i, x]).sort((p, r) => r[0] - p[0] || p[1] - r[1]).map((x) => x[2]);
+}
+
 /** PAGE_TYPES 2.2: the page IS the steps; a skill that supplies none cannot be modelled yet. */
 export function supports(items) {
     if (!items.length) return 'no items were generated';
@@ -563,9 +576,17 @@ export function plan(input = {}) {
         if (i >= steps.length) sections.push({ kind: 'say', frame: oralFrameOf(it, { fill: true }) });
         pages.push({ sections });
     }
+    // (the page fills with teaching, lead ruling 2026-11-12: a second worked example under the first, on a page that holds both)
+    const seconds = isLine(it) && !input.lineSecond && pages.length === 1 ? secondLine(it, poolItems(input, 'main').slice(1)) : [];
+    for (const x of seconds) {
+        // (its own plan gives its height: a pair of long numbers takes taller, full-width states)
+        const two = plan(Object.assign({}, input, { lineSecond: true, items: [x] }));
+        const hOf = (n, h) => m.strip + m.say + n * h;
+        if (two.pages && two.pages.length === 1 && hOf(steps.length, H) + hOf(two.meta.states, two.meta.stateMm) + 4 <= m.budget) { pages[0].sections.push(...two.pages[0].sections); break; }
+    }
     return assemble(ROLE_ID, input, frame, pages, {
         nothingToAnswer: true, scaffoldLevel: 3,
-        meta: { items: 1, scoreOutOf: 0, states: steps.length, cols,  fits: [{ cols: 2, rows: steps.length, line: `Fits: ${steps.length} states, ${pages.length} page${pages.length > 1 ? 's' : ''}.` }] },
+        meta: { items: 1, scoreOutOf: 0, states: steps.length, stateMm: H, cols,  fits: [{ cols: 2, rows: steps.length, line: `Fits: ${steps.length} states, ${pages.length} page${pages.length > 1 ? 's' : ''}.` }] },
     });
 }
 

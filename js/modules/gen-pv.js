@@ -1077,7 +1077,7 @@ function genCompare(q, skill, o0) {
     // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
     const decPage = { decimals: true, missing: o0.lengths !== 'equal', wholes: o0.lengths !== 'equal' && [].concat(o0.dp || 0).includes(0), most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
     if (dp > 0) {
-        genCompareDecimal(q, skill, o, dp, lvAt);
+        genCompareDecimal(q, skill, o, dp, lvAt, nLevels > 1 ? 1 + Math.max(0, [].concat(o0.band).indexOf(o.band)) + Math.max(0, [].concat(o0.dp).indexOf(dp)) : 0);
         Object.assign(q.pv, decPage);
         if (String(q.pv.a).split('.')[0] !== String(q.pv.b).split('.')[0]) q.noModel = true;   // (the Model shows every step: same whole part)
         if (levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
@@ -1101,11 +1101,12 @@ function markWidest(q, o0) {
     q.cell.payload.widest = all.reduce((m, t) => (t.length > m.length ? t : m), '');
 }
 
-function genCompareDecimal(q, skill, o, dp, lvAt) {
+function genCompareDecimal(q, skill, o, dp, lvAt, shift = 0) {
     const cap = capOf('placevalue', skill, o, 999);
     const P = comparePlan();
     const eq = planEq(P, _at);
-    const loc = ((lvAt % 6) + 6) % 6;
+    // (levels mixed: each level starts its block at its own place, so a page with one item a level still has same-whole-part pairs)
+    const loc = (((lvAt + shift) % 6) + 6) % 6;
     const ord = eq ? 5 : [1, 3, 0, 2, 4, 1][loc];
     const close = o.closeness === 'close' || (o.closeness === 'some' && [0, 1, 1, 0, 1, 0][loc] === 1);
     const mixedLen = o.lengths === 'mixed' || (o.lengths === 'some' && [0, 1, 1, 0, 0, 1][loc] === 1);
