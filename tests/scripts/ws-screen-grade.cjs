@@ -136,6 +136,8 @@ function typeInPage({ sel, answer, parts }) {
     if (!root) return { error: `no ${sel}` };
     const put = (el, v) => { el.focus(); el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
     const ans = [...root.querySelectorAll('input.mq-cellslot')].filter((el) => !el.closest('[data-mq-part]'));
+    // (a long multiplication lists its boxes in the order they are written, ones first: read them left to right)
+    if (ans.length && ans[0].closest('.ws-ops-longmult')) ans.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
     if (!ans.length) return { error: 'no answer box in the cell' };
     if (ans.length === 1) put(ans[0], answer);
     else { const d = String(answer).padStart(ans.length, ' '); ans.forEach((el, i) => put(el, d[i] === ' ' ? '' : d[i])); }

@@ -161,7 +161,8 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                     return `${tpl}|${rows.length}x${C}@${base}`;
                 }
                 const x = c.cloneNode(true);
-                x.querySelectorAll('[data-ws-slot]').forEach((e) => { e.innerHTML = ''; });
+                // (a column stack is one slot as a whole: only its answer and carry boxes are emptied, its two numbers are the picture)
+                x.querySelectorAll('[data-ws-slot]').forEach((e) => { if (e.matches('.ws-stack')) e.querySelectorAll('.ab, .rg').forEach((b) => { b.innerHTML = ''; }); else e.innerHTML = ''; });
                 x.querySelectorAll('.ws-modeltab, [data-ws-label], .ws-letter').forEach((e) => e.remove());
                 return `${tpl}|${x.innerHTML.replace(/\sdata-ws-ink="[^"]*"/g, '').replace(/\s+/g, ' ')}`;
             };

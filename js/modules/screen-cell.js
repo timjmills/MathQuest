@@ -1481,6 +1481,8 @@ export function wireLiveCorrect(root, { q = null, kind = null, single = null } =
     }
     // 2. several boxes in one drawing (a time, an amount, a strip, a sentence's boxes)
     const cellslots = Array.from(root.querySelectorAll('input.mq-cellslot:not(.cloze-cell)'));
+    // (a long multiplication lists its answer boxes ones first; the answer is read left to right, as wireCellSlots does)
+    if (cellslots.length && cellslots[0].closest('.ws-ops-longmult')) cellslots.sort((a, b) => slotNo(a.parentElement) - slotNo(b.parentElement));
     const ibs = cellslots.length ? [] : Array.from(root.querySelectorAll('input.ib-cell'));
     const boxes = cellslots.length ? cellslots : ibs;
     if (boxes.length) {
