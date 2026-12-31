@@ -2,6 +2,7 @@ import { state } from './state.js';
 import { DOMAINS, SKILLS, getDomainByCategory, getSkillGrade, gradeCircleHTML, GRADE_COLORS } from './data.js';
 import { setCookie, getCookie } from './storage.js';
 import { splitOptionSuffix, decodeOptionPayload } from './skill-option-codec.js';
+import { skillIndexEntry } from './skill-search.js';
 import { describeOptions, describePupilOptions } from './skill-options.js';
 import { getSetOptions } from './skill-option-store.js';
 import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, escHTML } from './skill-options-ui.js';
@@ -68,6 +69,16 @@ registerSkillOptionsHost('qs', {
         if (Object.keys(packed).length) c.opts = packed; else delete c.opts;
         delete c.linkOpts;          // the teacher has now chosen these on this device
         saveQuickSkills();
+    },
+    swap: (i, to) => {
+        const c = window.customQuickSkills[i];
+        const info = skillIndexEntry(to.categoryId, to.skillId);
+        if (!c || !info || _cardFor(to.categoryId, to.skillId)) return false;
+        Object.assign(c, { categoryId: to.categoryId, skillId: to.skillId, skillLabel: info.skillLabel, categoryIcon: info.categoryIcon, categoryName: info.categoryName });
+        if (Object.keys(to.opts || {}).length) c.opts = { ...to.opts }; else delete c.opts;
+        delete c.linkOpts;
+        saveQuickSkills();
+        return true;
     },
     rerender: () => renderQuickSkillsGrid(),
 });

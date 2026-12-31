@@ -799,6 +799,8 @@ registerSkill('placevalue:compare', {
         iCan: 'I Can compare numbers with <, > and =',
         instructionKey: 'compare',
         steps: ['Count the digits: more digits is bigger.', 'Same count: find the first different digit from the left.', 'The bigger digit is the bigger number.'],
+        // a page that deals decimals (alone or mixed with whole numbers): "more digits is bigger" is false after the point
+        stepsFor: (q) => (pvOf(q).decimals ? ['Compare the whole parts: more digits is bigger.', 'Same whole part: find the first different digit after the point.', 'No digit there? It is 0. The bigger digit is the bigger number.'] : null),
         say: '__ is __ __.',
         sayValues: (q) => { const p = pvOf(q); return p.a !== undefined ? [p.a, q.ans === '>' ? 'greater than' : q.ans === '<' ? 'less than' : 'equal to', p.b] : null; },
     }),
@@ -834,17 +836,17 @@ registerSkill('placevalue:compare', {
             const answer = { slot: 'answer', value: String(q.ans) };
             const win = Number(p.a) > Number(p.b) ? 'a' : 'b';
             if (dd.kind === 'whole') {
-                return [step(`The whole parts differ: ${dd.wa}\u00a0${dd.wa > dd.wb ? '>' : '<'}\u00a0${dd.wb}.`, [{ slot: 'win', value: win }]),
+                return [step(`The whole parts differ: ${rel(fmt(dd.wa), dd.wa > dd.wb ? '>' : '<', fmt(dd.wb))}.`, [{ slot: 'win', value: win }]),
                     step(`Write ${rel(A, q.ans, B)}.`, [answer])];
             }
             if (dd.kind === 'equal') {
-                return [step(`Same whole part: ${dd.wa}.`, []),
-                    step(`Put a 0 on: ${dd.wa}.${dd.fa.padEnd(dd.n, '0')} and ${dd.wb}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
+                return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
+                    step(`Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
                     step(`Write ${rel(A, '=', B)}.`, [answer])];
             }
             const wDigits = String(dd.wa).length;
             const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
-            return [step(`Same whole part: ${dd.wa}.`, []),
+            return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
                 step(`The ${dd.place} differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []),
                 step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: win }, answer])];
         }
@@ -879,9 +881,14 @@ registerSkill('placevalue:compare', {
             // the decimal errors on purpose: LONGER IS BIGGER (0.45 > 0.5, the digits after the point read as a whole number)
             // and 0.50 > 0.5 (a zero on the end read as more)
             const dd = decimalDecision(p.a, p.b);
-            if (dd.kind === 'whole') return null;
             const cmp = (x, y) => (x > y ? '>' : x < y ? '<' : '=');
-            const fa = dd.fa || '', fb = dd.fb || '';
+            const [, fa = ''] = String(p.a).split('.'), [, fb = ''] = String(p.b).split('.');
+            // the same number of places: the last digits compared (4.56 > 4.61 because 6 > 1), the host's own M-C2
+            if (fa.length === fb.length) {
+                const last = cmp(Number(fa.slice(-1)), Number(fb.slice(-1)));
+                return last === '=' || last === String(q.ans) || dd.kind === 'equal' ? null
+                    : choose(q, [{ value: last, misconception: 'M-C2', explain: 'Compared the last digits, not the biggest place.' }]);
+            }
             const wrong = fa.length !== fb.length ? cmp(fa.length, fb.length) : cmp(Number(fa), Number(fb));
             if (wrong === String(q.ans)) return null;
             return choose(q, [dd.kind === 'equal'

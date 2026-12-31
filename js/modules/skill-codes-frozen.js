@@ -384,6 +384,8 @@ export const FROZEN_SKILL_CODES = {
     // ---- 2026-11-14 lane lf-ops t15 presets (mult_facts / div_facts at "Tables to 15 x 15"). ZH and ZJ (no I or O in a code), the next free codes
     // after ZG. APPEND ONLY. ----
     "multiplication:mult_facts_15": "ZH", "division:div_facts_15": "ZJ",
+    // ---- 2026-12-31 preset (placevalue:compare, "Numbers to" 10,000,000 alone). ZK, the next free code after ZJ. APPEND ONLY. ----
+    "placevalue:compare_to_ten_million": "ZK",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

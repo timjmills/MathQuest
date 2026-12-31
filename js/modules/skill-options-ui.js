@@ -18,7 +18,7 @@
 // change made in the mixed settings shows up in the share panel and in the next link. A host may
 // instead keep the values on its own rows (a Quick Start card carries its `opts` in localStorage)
 // by supplying read / write.
-import { offeredOptionsFor, normalizeOptions, packOptions, describeOptions, isPlayOption, isMoreOption, playSummary, isNumberLineOption, numberLineSummary, optionGroup } from './skill-options.js';
+import { offeredOptionsFor, normalizeOptions, packOptions, describeOptions, isPlayOption, isMoreOption, playSummary, isNumberLineOption, numberLineSummary, optionGroup, isLevelSet, levelSwitch } from './skill-options.js';
 import { normalizeRows, downStart, onePagePlan, ROW_MAX, STEP_MAX, AT_MAX } from './count-rows.js';
 import { getSetOptions, setSetOptions, onSetOptionsChanged } from './skill-option-store.js';
 import { SKILLS } from './data.js';
@@ -220,6 +220,7 @@ export function skillHasOfferedOptions(categoryId, skillId) {
  *   h.set(optId, valueExpr)     enum index / bool / int input value
  *   h.toggle(optId, i)          tick / untick value i of a set
  *   h.all(optId, bool)          tick all / none of a set
+ *   h.open(cat, skill)          optional: open another skill in this one's place (a level set's See also links)
  *   h.extra(def)                optional extra HTML under a control (the print dialog's
  *                               "Sheet will be titled" line)
  */
@@ -300,16 +301,23 @@ export function optionControlHTML(def, cur, color, h) {
             const x = vals.find((y) => String(y.v) === String(v));
             return x ? `<div class="sko-set-locknote" style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;">${escHTML(x.l)}: ${escHTML(why)}</div>` : '';
         }).join('');
+        // A LEVEL SET (skill-options.js levelSetOption): the last tick stays, so there is no None; the line under the list says
+        // what the page will mix, and the skills that already teach one of its levels are one tap away (`seeAlso`).
+        const level = isLevelSet(def);
+        const mix = level ? `<div class="sko-level-note" style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;">${chosen.length > 1 ? `The page mixes all ${chosen.length} sizes ticked.` : 'Tick more than one to mix them.'}</div>` : '';
+        const also = level && h.open && typeof def.seeAlso === 'function' ? def.seeAlso(chosen) : [];
+        const see = also.length ? `<div class="sko-see-also" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:0.76rem;margin-top:6px;">See also: ${also.map((x) =>
+            `<button type="button" onclick="${h.open(x.categoryId, x.skillId)}" title="Open this skill instead" style="min-height:32px;padding:2px 4px;border:none;background:transparent;color:var(--text);text-decoration:underline;font-size:0.76rem;cursor:pointer;">${escHTML(_skillName(x.categoryId, x.skillId))}</button>`).join('')}</div>` : '';
         return `<div${tip} style="font-size:0.82rem;color:var(--text);">
             <div class="sko-set-head" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
                 <span style="flex:1 1 8em;min-width:0;font-weight:600;overflow-wrap:anywhere;">${escHTML(def.label)}</span>
                 <button type="button" onclick="${h.all(id, true)}"
                     style="padding:2px 8px;font-size:0.7rem;border:1px solid var(--border);background:transparent;color:var(--text-dim);border-radius:5px;cursor:pointer;">All</button>
-                <button type="button" onclick="${h.all(id, false)}"
-                    style="padding:2px 8px;font-size:0.7rem;border:1px solid var(--border);background:transparent;color:var(--text-dim);border-radius:5px;cursor:pointer;">None</button>
+                ${level ? '' : `<button type="button" onclick="${h.all(id, false)}"
+                    style="padding:2px 8px;font-size:0.7rem;border:1px solid var(--border);background:transparent;color:var(--text-dim);border-radius:5px;cursor:pointer;">None</button>`}
             </div>
             <div style="${rowsWrap}">${rows}</div>
-            ${none}
+            ${none}${mix}${see}
             ${lockNote}
             ${extra}
         </div>`;
@@ -985,12 +993,14 @@ export function applyOptionEdit(next, defs, action, optId, raw) {
         if (!hit) return next;
         const cur = Array.isArray(next[optId]) ? next[optId].slice() : [];
         const at = cur.indexOf(hit.v);
-        if (at === -1) cur.push(hit.v); else cur.splice(at, 1);
+        if (at === -1) cur.push(hit.v);
+        else if (isLevelSet(def) && cur.length < 2) return next;   // a level set keeps its last tick
+        else cur.splice(at, 1);
         const order = def.values.map(x => x.v);
         cur.sort((a, b) => order.indexOf(a) - order.indexOf(b));
         next[optId] = cur;
     } else if (action === 'all' && def.type === 'set') {
-        next[optId] = raw ? def.values.map(x => x.v) : [];
+        next[optId] = raw ? def.values.map(x => x.v) : isLevelSet(def) ? def.default.slice() : [];
     }
     return next;
 }
@@ -1008,12 +1018,25 @@ let _open = null;   // `${host}|${cat}:${skill}` — one panel open at a time, a
  * @param {()=>void} host.rerender
  * @param {(idx:number)=>object} [host.read]    own storage (default: the set's option store)
  * @param {(idx:number, packed:object)=>void} [host.write]
+ * @param {(idx:number, to:{categoryId:string, skillId:string, opts:object})=>boolean} [host.swap]  put another skill in the
+ *        row's place, with these packed options; false when it cannot (the list already holds that skill)
  */
 export function registerSkillOptionsHost(hostId, host) { _hosts.set(hostId, host); }
 
 function _read(host, idx, e) { return host.read ? (host.read(idx) || {}) : getSetOptions(e.categoryId, e.skillId); }
-function _write(host, idx, e, opts) {
+/** Swap the row's skill and keep its panel open on the new one. */
+function _swap(hostId, host, idx, to) {
+    const e = host.entry(idx);
+    const was = e && `${hostId}|${e.categoryId}:${e.skillId}`;
+    if (!host.swap(idx, to)) return false;
+    if (was && _open === was) _open = `${hostId}|${to.categoryId}:${to.skillId}`;
+    return true;
+}
+function _write(hostId, host, idx, e, opts) {
     const packed = packOptions(e.categoryId, e.skillId, opts);
+    // exactly one level ticked that is a skill of its own: the row becomes that skill (and back again when more are ticked)
+    const to = host.swap ? levelSwitch(e.categoryId, e.skillId, opts) : null;
+    if (to && _swap(hostId, host, idx, { categoryId: e.categoryId, ...to })) return;
     if (host.write) host.write(idx, packed);
     else setSetOptions(e.categoryId, e.skillId, packed);   // the store notifies every listener
 }
@@ -1055,6 +1078,7 @@ export function skillOptionsPanelHTML(hostId, idx, categoryId, skillId, color = 
         set: (optId, expr) => `skoEdit('${hq}',${idx},'set','${optId}',${expr})`,
         toggle: (optId, i) => `skoEdit('${hq}',${idx},'toggle','${optId}',${i})`,
         all: (optId, all) => `skoEdit('${hq}',${idx},'all','${optId}',${all})`,
+        open: host.swap ? (c, k) => `skoOpen('${hq}',${idx},'${c}','${k}')` : null,
     };
     const rows = groupedOptionRowsHTML(defs, cur, def => {
         const line = optionHelpLine(def);
@@ -1079,6 +1103,16 @@ export function skillOptionsPanelHTML(hostId, idx, categoryId, skillId, color = 
 // ---------------------------------------------------------------------------
 // Handlers (attached to window in globals.js)
 // ---------------------------------------------------------------------------
+/** `swap` for a host whose list is an array of {type: 'skill', id, categoryId, label ...} rows (Add Skills, Mixed settings). */
+export function swapListRow(list, idx, to, info) {
+    const it = list && list[idx];
+    if (!it || !info || list.some((x) => x.type === 'skill' && x.id === to.skillId && x.categoryId === to.categoryId)) return false;
+    const plain = String(info.skillLabel || to.skillId);
+    Object.assign(it, { id: to.skillId, categoryId: to.categoryId, domainId: info.domainId, label: plain, fullLabel: plain, icon: info.categoryIcon, categoryName: info.categoryName });
+    setSetOptions(to.categoryId, to.skillId, to.opts || {}, { silent: true });
+    return true;
+}
+
 export function skoToggle(hostId, idx) {
     const host = _hosts.get(hostId);
     const e = host && host.entry(idx);
@@ -1095,16 +1129,25 @@ export function skoEdit(hostId, idx, action, optId, raw) {
     if (!e) return;
     const defs = nameFitOptions(e.categoryId, e.skillId, offeredOptionsFor(e.categoryId, e.skillId));
     const next = applyOptionEdit({ ...normalizeOptions(e.categoryId, e.skillId, _read(host, idx, e)) }, defs, action, optId, raw);
-    _write(host, idx, e, next);
+    _write(hostId, host, idx, e, next);
     host.rerender();
     _revealSoon();
+}
+
+/** A See also link: the row opens that skill, at its own defaults. */
+export function skoOpen(hostId, idx, categoryId, skillId) {
+    const host = _hosts.get(hostId);
+    if (!host || !host.swap || !host.entry(idx)) return;
+    if (_swap(hostId, host, idx, { categoryId, skillId, opts: {} })) { host.rerender(); _revealSoon(); }
+    else if (typeof window !== 'undefined' && typeof window.showToast === 'function') window.showToast(`${_skillName(categoryId, skillId)} is already in this list.`);
 }
 
 export function skoReset(hostId, idx) {
     const host = _hosts.get(hostId);
     const e = host && host.entry(idx);
     if (!e) return;
-    _write(host, idx, e, {});
+    // (a preset opened by one tick resets to that skill's own standard settings)
+    if (host.write) host.write(idx, {}); else setSetOptions(e.categoryId, e.skillId, {});
     host.rerender();
 }
 
@@ -1126,6 +1169,15 @@ function _popHostRegister() {
             _pop.opts = packed;
             try { if (typeof _pop.onChange === 'function') _pop.onChange(Object.keys(packed).length ? { ...packed } : null); }
             catch (e) { console.error('[skill-options] onChange failed', e); }
+        },
+        // (a caller that gave no onSwap keeps its skill: the tick is stored as an option)
+        swap: (i, to) => {
+            if (!_pop || typeof _pop.onSwap !== 'function') return false;
+            let ok = false;
+            try { ok = _pop.onSwap({ ...to, opts: Object.keys(to.opts).length ? { ...to.opts } : null }) !== false; }
+            catch (e) { console.error('[skill-options] onSwap failed', e); }
+            if (ok) { _pop.categoryId = to.categoryId; _pop.skillId = to.skillId; _pop.opts = { ...to.opts }; }
+            return ok;
         },
         rerender: () => _renderPopover(),
     });
@@ -1172,6 +1224,7 @@ function _renderTeacherPopover(el) {
         set: (optId, expr) => `skoEdit('popover',0,'set','${optId}',${expr})`,
         toggle: (optId, i) => `skoEdit('popover',0,'toggle','${optId}',${i})`,
         all: (optId, all) => `skoEdit('popover',0,'all','${optId}',${all})`,
+        open: _pop.onSwap ? (c, k) => `skoOpen('popover',0,'${c}','${k}')` : null,
     };
     const rows = groupedOptionRowsHTML(defs, cur, def => {
         const line = optionHelpLine(def);
@@ -1378,6 +1431,7 @@ function _renderPopoverBody() {
         set: (optId, expr) => `skoEdit('popover',0,'set','${optId}',${expr})`,
         toggle: (optId, i) => `skoEdit('popover',0,'toggle','${optId}',${i})`,
         all: (optId, all) => `skoEdit('popover',0,'all','${optId}',${all})`,
+        open: _pop.onSwap ? (c, k) => `skoOpen('popover',0,'${c}','${k}')` : null,
     };
     const rows = defs.length ? groupedOptionRowsHTML(defs, cur, def => {
         const line = optionHelpLine(def);
@@ -1472,14 +1526,15 @@ function _popFirstControl() {
  * @param {Element} [anchorEl]
  * @param {{opts?: object|null, onChange?: (next: object|null) => void}} [ctx]
  *        `opts` the skill's current values (packed or full); `onChange` receives the new PACKED
- *        values after every change (null when back at the defaults).
+ *        values after every change (null when back at the defaults). `ctx.onSwap({categoryId, skillId, opts})` puts another
+ *        skill in this one's place (one level ticked that is its own skill, or a See also link); it returns false to refuse.
  */
 export function openSkillOptionsPanel(categoryId, skillId, anchorEl, ctx = {}) {
     if (!categoryId || !skillId) return;
     const same = _pop && _pop.categoryId === categoryId && _pop.skillId === skillId && _pop.anchor === anchorEl;
     if (same) { closeSkillOptionsPanel(); return; }   // the same button toggles it shut
     const rect = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
-    _pop = { categoryId, skillId, anchor: anchorEl || null, rect, onChange: ctx.onChange, opts: packOptions(categoryId, skillId, ctx.opts || {}) };
+    _pop = { categoryId, skillId, anchor: anchorEl || null, rect, onChange: ctx.onChange, onSwap: ctx.onSwap, opts: packOptions(categoryId, skillId, ctx.opts || {}) };
     _renderPopover();
     // Keyboard users land in the editor in every view (ui3 check D2: the pupil's print dialog too); Done / Esc hand
     // focus back to the Options button.

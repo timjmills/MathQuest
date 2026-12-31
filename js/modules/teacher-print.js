@@ -1008,6 +1008,12 @@ function openOptions(si, idx, anchor) {
         window.openSkillOptionsPanel(k.categoryId, k.skillId, anchor, {
             opts: k.opts || null,
             onChange(next) { k.opts = next && typeof next === 'object' ? next : undefined; renderWhat(); renderSetup(); scheduleBuild(); },
+            onSwap(to) {
+                if (s.skills.some((x) => x !== k && x.categoryId === to.categoryId && x.skillId === to.skillId)) return false;
+                k.categoryId = to.categoryId; k.skillId = to.skillId; k.opts = to.opts || undefined;
+                renderWhat(); renderSetup(); scheduleBuild();
+                return true;
+            },
         });
         return;
     }

@@ -177,6 +177,10 @@
      "opts": {
       "band": 999999
      }
+    },
+    {
+     "key": "placevalue:compare_to_ten_million",
+     "why": "compare 7-digit numbers from the millions place (Y6.B1.S6)"
     }
    ],
    "note": "Partial, not gap: the method (chart, partition) is taught to 999,999; only the millions period is missing.",
@@ -265,6 +269,10 @@
     {
      "key": "number_sense:nearest_million",
      "why": "reads and rounds 7-digit numbers (Y6.B1.S7)"
+    },
+    {
+     "key": "placevalue:compare_to_ten_million",
+     "why": "compare the 7-digit numbers read here (Y6.B1.S6)"
     }
    ],
    "note": "number_word_names is choose-the-word-name (multiple choice); writing the numeral from words lives on pv_digit_drag source \"word\".",
@@ -435,6 +443,10 @@
      "opts": {
       "band": 10000000
      }
+    },
+    {
+     "key": "placevalue:compare_to_ten_million",
+     "why": "the further along the line, the greater: the same two numbers compared by place (Y6.B1.S6)"
     }
    ],
    "note": "",
@@ -462,11 +474,8 @@
    "direct": [],
    "partial": [
     {
-     "key": "placevalue:compare",
-     "missing": "7-digit numbers (the band stops at 999,999)",
-     "opts": {
-      "band": 999999
-     }
+     "key": "placevalue:compare_to_ten_million",
+     "missing": "ordering three or more numbers, and negative numbers (it compares two whole numbers to 10,000,000)"
     },
     {
      "key": "placevalue:order_least_to_greatest",
@@ -492,11 +501,18 @@
     }
    ],
    "verdict": "partial",
-   "missing": "comparing and ordering whole numbers to 10,000,000",
+   "missing": "ordering whole numbers to 10,000,000",
    "build": [
     "big_numbers"
    ],
    "pre": [
+    {
+     "key": "placevalue:compare",
+     "why": "Y5.B1.S11 Compare and order numbers to 1,000,000: the same check from the greatest place, one place smaller",
+     "opts": {
+      "band": 999999
+     }
+    },
     {
      "key": "number_sense:place_on_number_line",
      "why": "Y4.B1.S9 Number line to 10,000 (prior learning wk W02): the further along the line, the greater the number",
@@ -525,7 +541,7 @@
      "why": "sort 7-digit numbers by their nearest million: a first ordering of large numbers"
     }
    ],
-   "note": "\"Any integers\" = large whole numbers AND negatives. compare_int and order_negatives deal integers through zero (−100 to 100) in full, so the negative half is taught; the place-value compare and order skills deal 6-digit numbers at band 999,999, so the 7-digit half is missing. Every skill is a partial cover; big_numbers closes it.",
+   "note": "\"Any integers\" = large whole numbers AND negatives. compare_int and order_negatives deal integers through zero (−100 to 100) in full, so the negative half is taught; the place-value order skills deal 6-digit numbers at band 999,999, and compare_to_ten_million compares two 7-digit numbers, so ordering 7-digit numbers is missing. Every skill is a partial cover; big_numbers closes it.",
    "envision": [
     {
      "proposal": "big_numbers",

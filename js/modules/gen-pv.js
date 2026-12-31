@@ -1016,32 +1016,33 @@ const fmtDec = (s) => { const [w, d] = String(s).split('.'); return Number(w).to
 /** `dp` random decimal digits, the last never 0 (so the number really has `dp` places). */
 const fracDigits = (dp) => Array.from({ length: dp }, (_, i) => randInt(i === dp - 1 ? 1 : 0, 9)).join('');
 /**
- * A decimal pair, as strings with their own places (0.50 keeps its zero). The whole part has two fewer digits than the band
- * allows (at least one: 0-9 at 99 and 999), so every number stays within the band. `ord` is the item's place in its block of
+ * A decimal pair, as strings with their own places (0.50 keeps its zero). The whole part has one digit fewer than the band
+ * allows (0-9 at 99, 10-99 at 999), so every number stays within the band. `ord` is the item's place in its block of
  * six; `lengths` here reads the decimal places: equal (both `dp` places), mixed (one has fewer places), some (in turn).
- *  - ord 5 ("=", the plan's): the trailing-zero item, 0.5 = 0.50 (the shorter one written without the zero);
- *  - the LONGER-IS-NOT-BIGGER trap (0.5 > 0.45): one item a block always (ord 0), and every unequal item when the places
- *    differ: the number with fewer places is the bigger one (but ord 4, drawn freely);
+ *  - ord 5 ("=", the plan's): when the places differ, the trailing-zero item 0.5 = 0.50; else the same number twice;
+ *  - the LONGER-IS-NOT-BIGGER trap (0.5 > 0.45): every unequal item when the places differ - the number with fewer places is
+ *    the bigger one (but ord 4, drawn freely). "Same number of digits" deals no such item: the option does what it says;
  *  - close: the same whole part (the decimals decide); far: different whole parts.
  */
 function compareDecimalPair(cap, dp, o, ord, close, mixedLen) {
     const [, hi] = digitSpan(cap);
-    const wd = Math.max(1, String(hi).length - 2);
+    const wd = Math.max(1, String(hi).length - 1);
     const whole = () => (wd === 1 ? randInt(0, 9) : randInt(10 ** (wd - 1), 10 ** wd - 1));
     const val = (s) => Number(s);
     for (let t = 0; t < 80; t++) {
         const w = whole();
         if (ord === 5) {
+            // (same digit counts asked for: 4.56 = 4.56, never 4.5 = 4.50)
+            if (!mixedLen) { const s = `${w}.${fracDigits(dp)}`; return [s, s]; }
             const short = dp === 1 ? String(w) : `${w}.${fracDigits(dp - 1)}`;
             return [short, dp === 1 ? `${w}.0` : `${short}0`];
         }
-        const trap = mixedLen || ord === 0;
-        if (trap && ord !== 4) {
+        if (mixedLen && ord !== 4) {
             // fewer places, the bigger number: 4.6 against 4.56 (w2 the same whole part when close)
-            const w2 = close || ord === 0 ? w : whole();
-            const longF = fracDigits(dp);
+            // (one place against a whole number: 4 and 3.7 - the next whole number is the close one)
             const shortLen = dp === 1 ? 0 : randInt(1, dp - 1);
-            if (shortLen === 0) { if (w2 === w) continue; }
+            const w2 = close ? (shortLen ? w : w + 1) : whole();
+            const longF = fracDigits(dp);
             const shortF = shortLen ? fracDigits(shortLen) : '';
             const a = `${w}.${longF}`, b = shortLen ? `${w2}.${shortF}` : String(w2);
             if (val(b) <= val(a) || val(a) > hi || val(b) > hi) continue;
@@ -1070,11 +1071,13 @@ function genCompare(q, skill, o0) {
     const lvAt = levelIndexAt('placevalue', skill, o0, _at);
     o.band = Array.isArray(o.band) ? o.band[0] : o.band;
     const dp = Array.isArray(o.dp) ? Number(o.dp[0]) || 0 : 0;
-    if (dp > 0) return genCompareDecimal(q, skill, o, dp, lvAt);
+    if (dp > 0) { genCompareDecimal(q, skill, o, dp, lvAt); q.pv.decimals = true; return; }
     if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][((lvAt % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
     const atAll = _at;
     _at = lvAt;
-    try { return genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
+    try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
+    // (a whole-number item of a page that also deals decimals: the page's steps must be true of both)
+    if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) q.pv.decimals = true;
 }
 
 function genCompareDecimal(q, skill, o, dp, lvAt) {
