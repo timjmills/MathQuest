@@ -2075,7 +2075,8 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     }
     await page.setViewport({ width: 1366, height: 768, deviceScaleFactor: 1 });
 
-    await sendWhatChecks();
+    // these name the shipped link files' own skills and options, so they run on the shipped data (the plain run), not on the emptied files of --fallback
+    if (FALLBACK) console.log("  SEND-*: not run with --fallback (they check the shipped link data; the plain run has them)"); else await sendWhatChecks();
     }
     if (app.problems.length) failures.push(`console/page errors: ${app.problems.slice(0, 5).map((p) => `[${p.type}] ${p.text}`).join(' | ')}`);
   } catch (e) {
