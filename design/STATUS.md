@@ -1069,4 +1069,4 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 
 ## 2026-12-31 - Deploy: Quick review on the Pre-skill check (lf-roles)
 - A Pre-skill check whose items leave room now ends in a "Quick review" band: up to four items from other domains, the pupil's grade down to two below, with its own score, and each item's skill named on the key. Critic r5 PASS (M 8 / 9 / 8 / 9, L 8 / 9 / 8 / 9). Findings and queue: design/status/lf-roles.md.
-- Gates: sessions 1 to 4 on the branch merged with f2601c894, every red compared with master and none new (cdn.jsdelivr.net is blocked in the container). After db03519f8 landed (teacher screens only, no shared code): node gates, boot, detailed lessons and ws-psc-review again on the merged head.
+- Gates: sessions 1 to 4 on the branch merged with f2601c894, every red compared with master and none new (cdn.jsdelivr.net is blocked in the container). After db03519f8 landed (teacher screens only, no shared code): node gates, boot, detailed lessons and ws-psc-review again on the merged head. ws-screen-ink-size --passed did not finish in 15 minutes there (no screen code changed).
