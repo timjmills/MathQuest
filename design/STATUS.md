@@ -1066,3 +1066,7 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 - Independent critic: r1 5/4/6/8, r2 8/6/8/8, r3 8/6/8/8, r4 8/7/8/8, r5 PASS 8/8/8/8 (design/wrm-send/).
 - Bug fixed on the way (older, live before): after opening another set from Home, Save in the tray wrote its skills over the set held before.
 - Left: R3 (a set holding only a lesson with no skills; no real lesson can reach it). Known on master, not from this deploy: the "..." menu of a left-hand card in My sets opens under the side menu.
+
+## 2026-12-31 - Deploy: Quick review on the Pre-skill check (lf-roles)
+- A Pre-skill check whose items leave room now ends in a "Quick review" band: up to four items from other domains, the pupil's grade down to two below, with its own score, and each item's skill named on the key. Critic r5 PASS (M 8 / 9 / 8 / 9, L 8 / 9 / 8 / 9). Findings and queue: design/status/lf-roles.md.
+- Gates: sessions 1 to 4 on the branch merged with f2601c894, every red compared with master and none new (cdn.jsdelivr.net is blocked in the container). After db03519f8 landed (teacher screens only, no shared code): node gates, boot, detailed lessons and ws-psc-review again on the merged head.
