@@ -2041,7 +2041,12 @@ function _wsSyncSaveButton() {
         b.style.minWidth = '48px';
         b.addEventListener('click', () => {
             if (!document.body.classList.contains('teacher-mode')) return;
-            Promise.resolve(_wsDealing).then(() => import('./my-worksheets.js')).then((m) => m.openSaveDialog(playerSaveDraft())).catch((e) => console.warn('[worksheet] save failed', e));
+            Promise.resolve(_wsDealing).then(() => import('./my-worksheets.js')).then((m) => {
+                // (critic r2 N2) the sheet's own deal failed, or came after the first answer: Save keeps a sheet of the
+                // same skills, not these problems, and the dialog says so
+                const other = !(state.worksheetSheet && state.worksheetSheet.req);
+                return m.openSaveDialog(playerSaveDraft(), { note: other ? 'The saved worksheet will have new problems, not the ones on screen. The skills stay the same.' : '' });
+            }).catch((e) => console.warn('[worksheet] save failed', e));
         });
         bar.insertBefore(b, bar.firstChild);
     }
