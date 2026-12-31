@@ -163,6 +163,14 @@ const EBLAST_BLOCKING_ROLES = [
 ];
 // EBLAST-BLOCKING-END
 const BLOCKING = new Set(EBLAST_BLOCKING_ROLES);
+// EB-PAGE-LAST (lf-roles PSC layout, lead 2026-11-20 item 1): a Pre-skill Check is ONE short page (PT-PRE-1), so its last / only
+// page is held to EB-PAGE's 30 % too - EB-LASTPAGE excuses a page AT its ceiling (add_facts M: 12 items, 3 rows of 4, ~40 % white),
+// but a short check at its ceiling must still lay its items over the page. Roles listed here: EB-PAGE judges every page. Pure.
+const EBPAGE_ALL_PAGES_ROLES = new Set(['pre-skill-check']);
+// EB-PSCCAP (lf-roles PSC layout item 2, lead 2026-11-20): a Pre-skill Check page never holds more items than its declared
+// ceiling (role-capacity.js, 12 M / 8 L) - the fill only adds, so a base of 4 a prerequisite kept 16 on one page. Pure.
+const pscCapBad = (role, size, items, table) => { if (String(role || '').split(' ')[0] !== 'pre-skill-check' || !table) return null; const c = table['pre-skill-check']; const cap = c && (c[size] || c.M); return cap && Number(items) > cap ? cap : null; };
+const pageAllBad = (role, pct) => EBPAGE_ALL_PAGES_ROLES.has(String(role || '').split(' ')[0]) && Number(pct) >= 30;
 /** 'finding' or 'advisory': an EB-LASTPAGE / CAP-PARITY red on `role` (blockAll: --eblast-block). Pure. */
 const eblastMode = (role, blockAll, list = BLOCKING) => (blockAll || list.has(String(role || '').split(' ')[0]) ? 'finding' : 'advisory');
 /** The allow-list read from a source text (between the markers), or null. Pure. */
@@ -245,6 +253,8 @@ function capacityCheck() {
     return { ids, roles: [...roles], gaps: CAPK ? [...CAPK.capacityGaps([...roles]), ...capacityDrift(CAPK.ROLE_CAPACITY, roleSrcFile)] : ['js/modules/sheet/role-capacity.js: no declared capacity table'] };
 }
 // the page-fill measure of every page in scope (browser side): {pct, whiteMm, rowMm, gapMm, rows, items, size}
+// (`checkItems`: the cells outside a Pre-skill Check's Quick review band, [data-psc-review] - EB-PSCCAP counts the CHECK against its
+// ceiling; the review's earlier-skill rows are not check items, card design/cards/psc-review)
 const measurePageFill = (scope) => [...document.querySelectorAll(scope)].map((pg) => {
     const MM = 96 / 25.4; const size = pg.getAttribute('data-eb-size') || null;
     const gapOf = (el) => { const g = el ? parseFloat(getComputedStyle(el).rowGap) : NaN; return Number.isFinite(g) ? g / MM : 0; };
@@ -265,7 +275,7 @@ const measurePageFill = (scope) => [...document.querySelectorAll(scope)].map((pg
     // (the next row is a ROW - as tall as its tallest cell - not the median cell: on a mixed page the two differ, critic eblast r1 F1;
     // the TALLEST row drawn, so "another row fits" is claimed only when any row of the page would fit again - no false red)
     const rh = rows.map((r) => r.bottom - r.top).sort((a, b) => a - b);
-    return { pct: Math.round(Math.max(0, br.bottom - last) / br.height * 100), whiteMm: Math.max(0, br.bottom - last) / MM, rowMm: rh.length ? rh[rh.length - 1] / MM : hs.length ? hs[Math.floor(hs.length / 2)] / MM : NaN, gapMm, rows: rows.length, items: tops.length, size };
+    return { pct: Math.round(Math.max(0, br.bottom - last) / br.height * 100), whiteMm: Math.max(0, br.bottom - last) / MM, rowMm: rh.length ? rh[rh.length - 1] / MM : hs.length ? hs[Math.floor(hs.length / 2)] / MM : NaN, gapMm, rows: rows.length, items: tops.length, checkItems: tops.filter((c) => !c.closest('[data-psc-review]')).length, size };
 });
 // EB-GRIDFOOT (opt-in --grid-foot): the verdict on one Test / Review render (null = fine). pages: its page count; whiteMm: the white
 // under the grid on its page; rowMm: one row's height (the median cell); cols / indCols: its columns and the Independent page's.
@@ -618,6 +628,12 @@ if (argv.includes('--self-test')) {
             ['blocking: an unlisted role red is advisory', eblastMode('not-a-role', false), 'advisory'],
             ['blocking: --eblast-block makes every red a finding', eblastMode('not-a-role', true), 'finding'],
             ['blocking: a role key with columns reads its role', eblastMode('review cols 3', false), 'finding'],
+            ['EB-PSCCAP: PSC M 16 items (ceiling 12): FAIL', pscCapBad('pre-skill-check', 'M', 16, { 'pre-skill-check': { M: 12, L: 8 } }), 12],
+            ['EB-PSCCAP: PSC L 8 items: OK', pscCapBad('pre-skill-check', 'L', 8, { 'pre-skill-check': { M: 12, L: 8 } }), null],
+            ['EB-PSCCAP: test M 16: not judged', pscCapBad('test', 'M', 16, { 'pre-skill-check': { M: 12, L: 8 } }), null],
+            ['EB-PAGE-LAST: PSC last page 40 % (add_facts M at its 12 ceiling): FAIL', pageAllBad('pre-skill-check', 40), true],
+            ['EB-PAGE-LAST: PSC last page 25 %: OK', pageAllBad('pre-skill-check', 25), false],
+            ['EB-PAGE-LAST: independent last page 60 % (teacher count): not judged', pageAllBad('independent', 60), false],
             ['blocking: pre-skill-check is listed (lf-roles PSC fill)', BLOCKING.has('pre-skill-check'), true],
             ['pin: the list reads from its markers', JSON.stringify(blockingOf("// EBLAST-BLOCKING-BEGIN\nconst X = ['test', 'review'];\n// EBLAST-BLOCKING-END")), '["test","review"]'],
             ['pin: removing an entry FAILs', pinLost(['test', 'review'], ['test']).join(), 'review'],
@@ -1422,7 +1438,12 @@ async function main() {
                         //   FACT_MODEL_FILL  the one-example-a-page fact Scripted Model under ruling B's fill rows (.mq-factmodel-fill)
                         const shapes = await sh.evaluate((sel) => [...document.querySelectorAll(sel)].map((pg) => (pg.querySelector('.ws-grid.mq-model-nolone') ? 'NO-LONE-STATE' : pg.querySelector('.ws-grid.mq-factmodel-fill') ? 'FACT_MODEL_FILL' : '')), 'body > section.ws-page, body > .ws-page');
                         pf.slice(0, -1).forEach((v, i) => { if (v.pct >= 30 && j.role === 'scripted-model' && EB_PAGE_EXEMPT[shapes[i]]) console.log(`  note: EB-PAGE ${shapes[i]} (not a finding) ${key} ${j.tag} p${i + 1}: ${v.pct} % empty - ${EB_PAGE_EXEMPT[shapes[i]]}`); });
+                        // (a Pre-skill Check prints every page's white, so a lane reports it before and after - lead A24 item 1)
+                        if (j.role === 'pre-skill-check') console.log(`  note: EB-PAGE fill ${key} ${j.tag}: ${pf.map((v, i) => `p${i + 1} ${v.pct} %`).join(', ')} empty`);
                         pf.slice(0, -1).forEach((v, i) => { if (v.pct >= 30 && !(j.role === 'scripted-model' && EB_PAGE_EXEMPT[shapes[i]])) F('EB-PAGE', `${key} ${j.tag} p${i + 1}`, `${v.pct} % of the page body is empty under its last block (not the last page; limit 30 %)`); });
+                        // (EB-PSCCAP is PARKED until the PSC-QUADRANT-16 trim, lead ruling A32-5: opt-in --psccap only, not in RULES)
+                        if (has('psccap')) pf.forEach((v, i) => { const nCk = v.checkItems === undefined ? v.items : v.checkItems; const cap = pscCapBad(j.role, j.size, nCk, CAPK && CAPK.ROLE_CAPACITY); if (cap) F('EB-PSCCAP', `${key} ${j.tag} p${i + 1}`, `${nCk} check items on the page, above its declared ${j.size} ceiling of ${cap} (role-capacity.js)`); });
+                        if (pf.length && pageAllBad(j.role, pf[pf.length - 1].pct)) F('EB-PAGE', `${key} ${j.tag} p${pf.length}`, `${pf[pf.length - 1].pct} % of the last page body is empty under its last block (a Pre-skill Check is one short page: every page judged, at its ceiling too; limit 30 %)`);
                         // EB-LASTPAGE (critic cbt r3 F1): the last (or only) page is measured too - judged on a fixed-capacity role
                         if (pf.length) {
                             const lp = pf[pf.length - 1]; const why = lastPageBad(j.role, lp, pf.length, pf[0].rows, j.size);

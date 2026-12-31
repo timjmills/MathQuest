@@ -1221,6 +1221,13 @@ Verified by grep on tests/scripts at master 4d7c09f63: 0 hits unless noted.
 2. **Rulings and codes are checked against what already exists.** A layout ruling states its cap allowance. A share code is taken from the live tail at merge. A ruling that removes an output greps for the gates that assert it.
 3. **Deploy claims are pasted, never asserted.** Each claim is the gate's last line on the exact head. A shared-engine deploy runs the dependent lanes' backtests first. A new* red is the branch's own.
 
+### Quick review on the Pre-skill check, critic rounds r2 to r4 (lane `lf-roles`, 2026-12-31)
+- Seven automatic checks came out of three rounds; all are built and on precritic's path (REVIEW-BANK, -GIVEAWAY, -PLURAL, -PROMPT-TOP,
+  -VARIES, -FORM, KEYLABEL-FOOT), plus REVIEW-REPEAT.
+- Lost rounds: r3 and r4 each found ONE odd item among sampled sheets. A band that draws from the whole catalogue is checked over the
+  whole pool from the first round; REVIEW-FORM does so in about 10 seconds and found 17 prompts where the critics had found one.
+- Speed-up: critics split by two or three skills came back in minutes, and the re-check covered only the failed skills plus a sample.
+
 ### lf-builds chart lessons "+ mixed", critic r1 FAIL -> r2 (2026-12-31)
 - Lost time: the parked work had never been built outside the default chart, so the short charts (practice page empty) and the build time (up to 49 s) were found by hand.
 - Checks that would have caught it, now landed: LESSON-BANDS, BUILD-TIME, LESSON-L-SCORE, NOT-COMPOSED (a run of 0 pages printed OK).
