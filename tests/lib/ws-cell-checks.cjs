@@ -285,6 +285,16 @@ function cellChecksInPage(opts) {
             });
         });
     }
+    // ---- WAYS-GAP: two worked ways of one problem, one under the other (critic lf-algebra r1 D8: read as one six-line chain)
+    document.querySelectorAll('[data-ws-chain="both"]').forEach(function (el) {
+        var ch = el.querySelectorAll('.ws-mt-chain');
+        if (ch.length < 2) return;
+        var ys = Array.prototype.map.call(ch, function (c) { return Array.prototype.map.call(c.querySelectorAll('.ws-mt-expr'), function (e) { return e.getBoundingClientRect().bottom; }); });
+        if (ys[0].length < 2 || !ys[1].length || ys[1][0] <= ys[0][ys[0].length - 1]) return;   // side by side
+        var inside = Math.max.apply(null, ys[0].slice(1).map(function (y, k) { return y - ys[0][k]; }));
+        var between = ys[1][0] - ys[0][ys[0].length - 1];
+        if (between < 1.5 * inside - 0.5) out.findings.push({ rule: 'WAYS-GAP', page: 1, cell: 0, msg: 'the second way starts ' + mm(between) + ' mm under the first, whose own lines stand ' + mm(inside) + ' mm apart: under 1.5 times, the two read as one chain' });
+    });
     return out;
 }
 

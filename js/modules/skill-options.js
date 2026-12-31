@@ -4087,7 +4087,7 @@ SKILL_OPTIONS['multiplication:multiply_three_numbers'] = [
     {
         id: 'mtPair', label: 'Easy pair', type: 'enum', default: 'ten', group: 'difficulty',
         values: [{ v: 'ten', l: 'A pair that makes 10 (2 and 5)' }, { v: 'any', l: 'Any fact I know' }],
-        help: 'The pair multiplied first. A pair that makes 10 comes first; when it sits apart the chain turns it round on a line of its own.',
+        help: 'The pair multiplied first. A pair that makes 10 comes first; when it sits apart the chain turns it round on a line of its own. A page that uses up the sets with 2 and 5 goes on with pairs that make 20, 30 or 40, then with other facts, so no problem repeats.',
     },
     {
         id: 'mtBand', label: 'Products within', type: 'enum', default: 100, group: 'difficulty',

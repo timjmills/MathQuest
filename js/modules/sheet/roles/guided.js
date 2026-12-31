@@ -1251,6 +1251,10 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
         if (c.state !== 'blank') {
             const html = it.render(c, o);
             // (HINT-WHOLE: an area model's key writes the numbers its hint left as gaps)
+            // (the same for a three-factor chain's "First pair: 5 x 2 = ___.": its step's own pair product, critic lf-algebra r1 D12)
+            const chainGap = it.template === 'equation' && /_{3}/.test(hintLine) && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.chain
+                ? (providerWorkedSteps(it, 1)[0] || {}).marks : null;
+            if (chainGap && chainGap[0]) return withHint(cue(html), gluePlaces(esc(hintLine.replace(/_{3}/, chainGap[0].value)), it));
             if (hintLine) return withHint(cue(html), it.template === 'area-model' ? esc(hintOf(it, { raw: true })) : hintHtml);
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }

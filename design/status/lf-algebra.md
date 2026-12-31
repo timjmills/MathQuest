@@ -10,6 +10,14 @@ Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill p
 
 ## Now
 
+- **2026-12-31 multiply three numbers (branch w-fixA), critic round 1 fixed, ready for round 2.** `multiplication:multiply_three_numbers`,
+  `mult_three_two_ways`, `mult_three_missing_factor`: dealer guards on every band (no needless turn line, no set twice on a page, two ways never
+  the same first product), the two ways stacked with a rule and a 1.5 times gap (M 4, L 4), the bracket on the easier / known pair, stacked steps on
+  the missing-factor Scripted Model, open problems inside the band. New checks: `ws-mult-three-unit`, ws-cell-checks WAYS-GAP (both backtested).
+  Shared, opt-in: `statesRow` (scripted-model), `wide` / `ask` (stretch), `chainSide` (true-false), `chainGap` (guided), `noTurnaround`
+  (print-sheet, prereqs), `dealTiered` (page-deal). Card `multiply-three` regenerated and UNSIGNED: capacity, dealing, routine and Stretch lines
+  changed; it needs signing again. Open: Review L of two ways has no Mixed Review row (no room); the three lessons' baseline pins change on purpose.
+
 - **2026-12-31 mixed numbers (branch w-mixed), ready for its first critic.** `fractions:mixed_numbers_intro` and its presets
   `write_mixed_from_parts`, `name_mixed_from_model`: frac-model `partition` cells fill M and L on every role and option value; compose / name
   print 2 by 2 at full bar size (M three full-width rows, L two). Last fixes: screen help steps; a printed wrong answer fills every box

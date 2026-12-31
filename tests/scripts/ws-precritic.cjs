@@ -1384,6 +1384,12 @@ function buildPlan(ctx) {
         // ---- SOL-TEXT (lf-placevalue 2026-11-20; HINT-NO-BLANK r3 R3-3 / R3-4): the Show Solution popup prints readable text:
         // no "[object" / undefined / NaN (SOL-OBJECT), and its "Problem:" line restates the question (SOL-PROBLEM)
         add(gate('solution-text', 'ws-solution-text (SOL-OBJECT: no [object / undefined / NaN in Show Solution; SOL-PROBLEM: the Problem line restates the question, no "? + ___"; SOL-DROPPED: broken branch lines the wrapper repairs, pinned)', `${scope} × 4 seeds`, 'browser', 'ws-solution-text', ['--skill', keys.join(',')], { missingMsg: 'ws-solution-text is not in this tree' }));
+        // ---- lane lf-algebra (2026-12-31, critic round 1 D1-D13): the item rules of "multiply three numbers" and its two presets
+        // (turn line only when it helps, no set twice on a page, products inside the band, two ways with different first products,
+        // the bracket on the easier / known pair, wrong work and open problems inside the skill). Default parse: its last line.
+        if (keys.some((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k))) {
+            add(gate('mult-three-unit', 'ws-mult-three-unit (multiply three numbers: item guards, bracket, words, warm-up, stretch)', scope, 'node', 'ws-mult-three-unit', []));
+        }
         // ---- lane lf-vocab (2026-11-07; design/cards/vocabulary): the picture vocabulary rules V1-V7 (every word drawn, one
         // right answer an item, no word twice on a page, every lesson set splits into two clash-free trios) whenever a picture
         // vocabulary skill is in scope. Default parse: its last "ws-vocab-unit: OK|FAIL" line and its exit code.

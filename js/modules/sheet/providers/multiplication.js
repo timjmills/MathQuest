@@ -787,7 +787,7 @@ const mtOf = (q) => {
     const pr = p.turn ? { x: f[0], y: f[2], rest: f[1] } : p.group === 'R' ? { x: f[1], y: f[2], rest: f[0] } : { x: f[0], y: f[1], rest: f[2] };
     return { f, P, ...pr, inner: pr.x * pr.y, form: p.form || 'solve', at: Number(p.at) || 0, turn: !!p.turn, group: p.group === 'R' ? 'R' : 'L' };
 };
-const MT_STEPS = ['Find the easy pair.', 'Multiply the pair.', 'Multiply by the last one.', 'Say it.'];
+const MT_STEPS = ['Find the easy pair.', 'Multiply the pair.', 'Multiply by the number left.', 'Say it.'];
 const MT_STRINGS = {
     solve: strings({
         iCan: 'I Can multiply three numbers',
@@ -814,7 +814,7 @@ const MT_STRINGS = {
         vocabulary: ['factor', 'product', 'grouping'],
     }),
     missing: strings({
-        iCan: 'I Can find a missing factor',
+        iCan: 'I Can find a missing factor in three numbers',
         instructionKey: 'mult3-missing',
         steps: ['Multiply what you know.', 'Think: times what?', 'Write the missing factor.'],
         say: 'The missing factor is __.',
@@ -840,11 +840,10 @@ function mtSteps(q) {
         ];
     }
     if (m.form === 'both') {
-        const br = q.cell.payload.bracket !== false;
         return [
-            step(mtNb(!br ? `First pair: ${a} × ${b} = ${a * b}.` : `(${a} × ${b}) × ${c}: ${a} × ${b} = ${a * b}.`), [{ slot: 'inner', value: String(a * b) }]),
+            step(mtNb(`First pair: ${a} × ${b} = ${a * b}.`), [{ slot: 'inner', value: String(a * b) }]),
             step(mtNb(`${a * b} × ${c} = ${m.P}.`), [{ slot: 'answer', value: String(m.P) }]),
-            step(mtNb(!br ? `Last pair: ${b} × ${c} = ${b * c}.` : `${a} × (${b} × ${c}): ${b} × ${c} = ${b * c}.`), [{ slot: 'inner2', value: String(b * c) }]),
+            step(mtNb(`Last pair: ${b} × ${c} = ${b * c}.`), [{ slot: 'inner2', value: String(b * c) }]),
             step(mtNb(`${a} × ${b * c} = ${m.P}. Same product.`), [{ slot: 'answer2', value: String(m.P) }]),
         ];
     }
@@ -870,11 +869,19 @@ function mtWrong(q) {
         ]);
     }
     if (m.form === 'both') {
-        const off = m.P + m.f[1];
+        // (the error stands in either way, and each way has its own: a pupil who learns "the bottom one is wrong" reads nothing)
+        const [a, b, c] = m.f;
+        const [i1, i2] = [a * b, b * c];
+        const one = (way, v, misconception, explain) => ({
+            value: way === 1 ? `${v}, ${m.P}` : `${m.P}, ${v}`, misconception, slot: way === 1 ? 'answer' : 'answer2', explain,
+            slots: { inner: String(i1), answer: String(way === 1 ? v : m.P), inner2: String(i2), answer2: String(way === 1 ? m.P : v) },
+        });
         return chooseWrong(q, [
-            { value: `${m.P}, ${off}`, misconception: 'mt-grouping-changes', slot: 'answer2', slots: { inner: String(m.f[0] * m.f[1]), answer: String(m.P), inner2: String(m.f[1] * m.f[2]), answer2: String(off) },
-                explain: `Thought the second grouping makes a different product. Both ways make ${m.P}.` },
-        ], { rotate: false });
+            one(1, i1 + c, 'mt-add-last', `Added ${c} at the end: ${i1} + ${c}. Multiply: ${i1} × ${c} = ${m.P}.`),
+            one(2, m.P + b, 'mt-grouping-changes', `Thought the second grouping makes a different product. Both ways make ${m.P}.`),
+            one(1, i1 * b, 'mt-reuse', `Multiplied ${i1} by ${b} again. The number left is ${c}: ${i1} × ${c} = ${m.P}.`),
+            one(2, i2 + a, 'mt-add-last', `Added ${a} at the end: ${a} + ${i2}. Multiply: ${a} × ${i2} = ${m.P}.`),
+        ].filter((w) => w.value !== `${m.P}, ${m.P}`));
     }
     const slots = (inner, ans) => Object.assign({ inner: String(inner), answer: String(ans) }, m.form === 'choose' ? { rest: String(m.rest) } : {});
     return chooseWrong(q, [
@@ -888,52 +895,76 @@ function mtWrong(q) {
 }
 
 /**
- * Stretch (card section 7, role:stretch): FOUR factors. The item's three factors and one more small factor k (2 to 9, the
- * one that gives the product N the most ways, four or more) make the worked row; the pupil writes N as four numbers multiplied
- * (no 1s) in other ways, the check column is the product. No k works (a factor of 1, a product with too few ways): null, and
- * the role deals another item.
+ * Stretch (card section 7, role:stretch), one open problem for each task. Solve: FOUR factors - the item's three and one more small
+ * number k (the one that gives the product N the most ways, four to seven). Two ways: three numbers that make N, and what each pair
+ * makes. Missing factor: two numbers of the pupil's own, what they make, and the factor that is missing. N of the last two stays
+ * within the page's band. A way is a set of numbers, 1 left out (the prompt says so) unless the band is 30, whose items use 1.
  */
-const mtWays = (N) => {
-    const ways = [];
-    for (let a = 2; a ** 4 <= N; a++) {
-        if (N % a) continue;
-        for (let b = a; a * b ** 3 <= N; b++) {
-            if ((N / a) % b) continue;
-            for (let c = b; a * b * c * c <= N; c++) {
-                const d = N / (a * b * c);
-                if (Number.isInteger(d) && d >= c) ways.push([a, b, c, d]);
-            }
-        }
-    }
-    return ways;
+const mtWays = (N, k, lo = 2, from = lo) => {
+    if (k === 1) return N >= from ? [[N]] : [];
+    const out = [];
+    for (let a = from; a ** k <= N; a++) if (N % a === 0) for (const w of mtWays(N / a, k - 1, lo, a)) out.push([a, ...w]);
+    return out;
+};
+const MT_ORDER = 'A new order is not a new way.';
+const mtAsk = (w) => {
+    const pairs = w.flatMap((x, i) => w.slice(i + 1).map((y) => [x, y])).sort((p, r) => Math.abs(p[0] * p[1] - 10) - Math.abs(r[0] * r[1] - 10));
+    return pairs[0];
 };
 function mtOpen(q) {
     const m = mtOf(q);
-    if (!m || m.f.some((v) => v < 2)) return null;
-    // (the k, 2 to 9, whose N has the most ways - up to the seven a page's table holds with its worked row - so the table fills
-    // its cell; N stays a 3-digit number)
-    let best = null;
-    for (let k = 2; k <= 9; k++) {
-        const N = m.P * k;
-        if (N > 999) break;
-        const n = Math.min(7, mtWays(N).length);
-        if (n >= 4 && (!best || n > best.n)) best = { k, n };
-    }
-    for (const k of best ? [best.k] : []) {
-        const N = m.P * k;
-        const ways = mtWays(N);
-        const ex = [...m.f, k];
+    if (!m) return null;
+    const shared = { basic: false, wide: true };
+    if (m.form !== 'both' && m.form !== 'missing') {
+        if (m.f.some((v) => v < 2)) return null;
+        let best = null;
+        for (let k = 2; k <= 9 && m.P * k <= 999; k++) {
+            const n = mtWays(m.P * k, 4).length;
+            if (n >= 4 && n <= 7 && (!best || n > best.n)) best = { k, n };
+        }
+        if (!best) return null;
+        const N = m.P * best.k;
+        const ex = [...m.f, best.k];
         const exKey = ex.slice().sort((x, y) => x - y).join(',');
-        const rest = ways.filter((w) => w.join(',') !== exKey);
-        return {
-            prompt: [`${m.f.join(' × ')} × ${k} = ${N}.`, `Find other ways to make ${N} with four numbers.`],
+        const all = mtWays(N, 4);
+        const [x, y] = mtAsk(ex);
+        return Object.assign({
+            prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with four numbers.`, `No 1s. ${MT_ORDER}`],
             columns: ['Number', 'Number', 'Number', 'Number', 'Check: product'],
-            example: [...ex, N],
-            keyRows: rest.map((w) => [...w, N]),
-            rule: `× = ${N}`, total: ways.length, basic: false,
-        };
+            example: [...ex, N], keyRows: all.filter((w) => w.join(',') !== exKey).map((w) => [...w, N]),
+            rule: `× = ${N}`, total: all.length, ask: 'Which pair do you multiply first in one of your ways? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
+        }, shared);
     }
-    return null;
+    const band = Number(q.mtBand) || 100;
+    const lo = band <= 30 ? 1 : 2;
+    // (the item's own product when it has four to seven ways; else the one of the band nearest above it, then below)
+    const good = Array.from({ length: band }, (_, i) => i + 1).filter((N) => { const n = mtWays(N, 3, lo).length; return n >= 4 && n <= 7; });
+    const N = good.find((v) => v >= m.P) || good[good.length - 1];
+    if (!N) return null;
+    const all = mtWays(N, 3, lo);
+    // (the worked row: the item's own factors, else the way whose pair is nearest to 10)
+    const own = m.f.slice().sort((x, y) => x - y).join(',');
+    const near = (w) => { const p = mtAsk(w); return Math.abs(p[0] * p[1] - 10); };
+    const ex = all.find((w) => w.join(',') === own) || all.slice().sort((x, y) => near(x) - near(y))[0];
+    const rest = all.filter((w) => w !== ex);
+    const [x, y] = mtAsk(ex);
+    const rules = `${lo === 2 ? 'No 1s.' : 'You can use 1.'} ${MT_ORDER}`;
+    if (m.form === 'missing') {
+        const row = ([a, b, c]) => [a, b, a * b, c, N];
+        return Object.assign({
+            prompt: [`${ex[0]} × ${ex[1]} × ? = ${N}. The missing factor is ${ex[2]}.`, `Pick two other numbers to make ${N}. Find the missing factor.`, rules],
+            columns: ['Number', 'Number', 'They make', 'Missing factor', 'Check: product'],
+            example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
+            ask: 'How do you find a missing factor?', askKey: `Example: ${ex[0]} × ${ex[1]} = ${ex[0] * ex[1]}. Then ${ex[0] * ex[1]} times what makes ${N}?`,
+        }, shared);
+    }
+    const row = ([a, b, c]) => [a, b, c, a * b, b * c, N];
+    return Object.assign({
+        prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers.`, 'Write what each pair makes.', rules],
+        columns: ['Number', 'Number', 'Number', 'First pair', 'Last pair', 'Check: product'],
+        example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
+        ask: 'Which pair is easier to multiply first? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
+    }, shared);
 }
 
 /** The task a page carries: the item's own, else the option (a page with no item yet). */
@@ -956,13 +987,14 @@ registerSkill('multiplication:multiply_three_numbers', {
     // chain itself.
     preSkills: (sk = {}) => {
         const later = /^mult_three_/.test(String(sk.skillId || '')) || (sk.opts && sk.opts.mtForm && sk.opts.mtForm !== 'solve');
-        return [
-            later ? { categoryId: 'multiplication', skillId: 'multiply_three_numbers', opts: {} } : { categoryId: 'addition', skillId: 'add_three', opts: {} },
-            { categoryId: 'multiplication', skillId: 'mult_zeros', opts: { forms: [0] } },
-            { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } },
-        ];
+        const facts = { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } };
+        // (two for the easy-pair task, four of each: with times 10 between them L printed ten small items and 29 % white, critic D7)
+        return later
+            ? [{ categoryId: 'multiplication', skillId: 'multiply_three_numbers', opts: {} }, { categoryId: 'multiplication', skillId: 'mult_zeros', opts: { forms: [0] } }, facts]
+            : [{ categoryId: 'addition', skillId: 'add_three', opts: {} }, facts];
     },
-    // (card section 3, Q8: solve / choose M 8 / L 6, two across; both M 6 / L 4, its two chains stacked; missing M 10 / L 8)
+    preSkillsWhy: 'Two for the easy-pair task: the times facts to 10 x 10 (times 10 among them) and three numbers added, easy pair first.',
+    // (card section 3, Q8: solve / choose M 8 / L 6, two across; both M 4 / L 4, its two chains stacked; missing M 10 / L 8)
     footprint: { kind: 'equation', factLike: false, maxCols: 2, measure: true },
     // (card section 7a: the Test is unaided - no printed bracket)
     // (the bracket is a hint on Test: it goes - but the two groupings ARE the two-ways task, so there it stays)
