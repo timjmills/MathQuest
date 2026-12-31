@@ -122,12 +122,12 @@ function reshape(L, items, input) {
 
 function layout(items, input, count) {
     const L = reshape(layoutBase(items, input, count), items, input);
-    // (one-line compare rows one across - two 7-digit numbers - take every whole row the page holds, up to the ceiling, as their
+    // (one-line compare rows one or two across take every whole row the page holds, up to the ceiling, as their
     // Independent page does: the 2 x 5 target left more than a row of white at M; WHITE-ROW)
-    if (L && L.cols === 1 && !L.split && !count && L.cellH > 0 && (!input.columns || input.columns === 'auto') && items.length && items.every((it) => it.footprint && it.footprint.tightRows && it.footprint.inkHMm)) {
+    if (L && L.cols <= 2 && !L.split && !count && L.cellH > 0 && (!input.columns || input.columns === 'auto') && items.length && items.every((it) => it.footprint && it.footprint.tightRows && it.footprint.inkHMm)) {
         const free = L.gridH - SAFETY_H_MM;
-        const rows = Math.min(CEILING[ctxOf(input).size] || CEILING.L, Math.floor(free / (L.hMin || L.cellH) + 1e-9));
-        if (rows > L.rows) return Object.assign({}, L, { rows, perPage: rows, cellH: Math.round(Math.min(L.cellH, free / rows) * 1000) / 1000 });
+        const rows = Math.min(Math.floor((CEILING[ctxOf(input).size] || CEILING.L) / L.cols), Math.floor(free / (L.hMin || L.cellH) + 1e-9));
+        if (rows > L.rows) return Object.assign({}, L, { rows, perPage: rows * L.cols, cellH: Math.round(Math.min(L.cellH, free / rows) * 1000) / 1000 });
     }
     return L;
 }
