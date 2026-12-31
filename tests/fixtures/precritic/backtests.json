@@ -16678,6 +16678,86 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "lesson-player-s2-board-keys",
+   "check": "ws-lesson-player --board-keys: board: the clicker's Next works after a blank, wrong and right Check; Answer clears a verdict and hides again",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F1 / F7",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "a Check left the caret in the box, so Next, Back and Esc were dead"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "board: the clicker's Next works after a blank, wrong and right Check; Answer clears a verdict and hides again"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --board-keys",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-warmup-live",
+   "check": "ws-lesson-player --warmup-live: a Warm-up box is marked by Check only (SP-31)",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F2",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "a Warm-up digit got its tick or cross while it was typed"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "a Warm-up box is marked by Check only (SP-31)"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --warmup-live",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-short-window",
+   "check": "ws-lesson-player --short-window: 1366 x 650: digits >= 85 % of the signed size, words, marks and cell inside the stage, no mark on another box",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F3 / F6",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "We do digits 74 px, marks over the cell border and the next box"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "1366 x 650: digits >= 85 % of the signed size, words, marks and cell inside the stage, no mark on another box"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --short-window",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-every-lesson",
+   "check": "ws-lesson-player --every-lesson: every library lesson: a part is answerable in its own drawing or says coming soon",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic r2 F4 / F5",
+   "browser": true,
+   "fail": {
+    "commit": "0598a05d4",
+    "state": "white boxes over the digits of every stacked sum; Steps and strip past the stage"
+   },
+   "pass": {
+    "commit": "5b48b57d3",
+    "state": "every library lesson: a part is answerable in its own drawing or says coming soon"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --every-lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
