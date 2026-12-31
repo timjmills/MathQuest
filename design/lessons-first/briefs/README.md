@@ -10,9 +10,9 @@ behind master and 0 ahead), so every lane starts from the live tree.
 
 ## Model and effort
 
-**Opus 5.5 at MEDIUM effort for every agent and session in this program** — builders, fixers, critics, auditors
+**Opus 5.6 at MEDIUM effort for every agent and session in this program** — builders, fixers, critics, auditors
 (owner 2026-11-07, `design/STATUS.md:712`; it replaces CLAUDE.md "Agents"' low-effort builder rule for this program). Agent
-calls pass `subagent_type: "mq-opus-medium"` and `model: "opus"`. Say in each sub-agent's brief which step it is on.
+calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it). Say in each sub-agent's brief which step it is on.
 
 ## Rules every lane keeps (from CLAUDE.md and `design/audit/LESSONS_LEARNED.md`)
 
