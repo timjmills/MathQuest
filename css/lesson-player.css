@@ -436,4 +436,6 @@ body.mq-lp-open .floating-timer { display: none !important; }
 /* the words of a Check sit on that row, so they are read without scrolling */
 .mq-lp-stage-card #questionCard > #feedbackArea { position: sticky; bottom: var(--lp-row, 60px); z-index: 29; }
 .mq-lp-stage-card #questionCard > #feedbackArea:not(.correct):not(.incorrect) { background: #fff; }
-.mq-lp-stage-card #questionCard.correct-bg > .mq-qactions, .mq-lp-stage-card #questionCard.correct-bg > .next-btn-container { background: inherit; }
+.mq-lp-stage-card #questionCard.correct-bg > .mq-qactions, .mq-lp-stage-card #questionCard.correct-bg > .next-btn-container { background: inherit !important; }
+/* (the strip runs down to the row: no stub of the question's frame between them) */
+.mq-lp-stage-card #questionCard:not(.correct-bg) > #feedbackArea:not(:empty) { box-shadow: 0 10px 0 #fff; }

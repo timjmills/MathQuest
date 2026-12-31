@@ -2293,6 +2293,23 @@ async function cardInLesson() {
         } finally { await h.close(); }
     };
     await Promise.all([jobs.slice(0, 3), jobs.slice(3)].map(async (l) => { for (const j of l) await one(j); }));
+    // r3 R3-1: a right answer's card is one colour, its Next row too
+    {
+        const h = await openPlayer(1280, 'youdo', '&lesson=skill:placevalue:expand&mode=pupil');
+        try {
+            const { page } = h;
+            await wait(600);
+            const c = await page.evaluate(async () => {
+                const n = String(window.state.currentQ.text + ' ' + (document.getElementById('questionPaper').textContent)).match(/\d{2,}/)[0], xs = [...document.querySelectorAll('#questionPaper input:not([type=hidden])')].filter((e) => e.offsetParent);
+                xs.forEach((x, i) => { x.value = String(Number(n[i]) * 10 ** (n.length - 1 - i)); x.dispatchEvent(new Event('input', { bubbles: true })); });
+                document.getElementById('qcCheckBtn').click();
+                await new Promise((r) => setTimeout(r, 500));
+                const card = document.getElementById('questionCard'), bg = (e) => getComputedStyle(e).backgroundColor;
+                return { right: card.classList.contains('correct-bg'), card: bg(card), rows: [...card.querySelectorAll(':scope > .next-btn-container, :scope > .mq-qactions')].filter((e) => e.offsetParent).map(bg) };
+            });
+            if (!c.right || c.rows.some((b) => b !== c.card && b !== 'rgba(0, 0, 0, 0)')) no(`expand 1280x800, right answer: a block of another colour on the card (${JSON.stringify(c)})`);
+        } finally { await h.close(); }
+    }
     // r2 R2-2: a box that takes the caret is never under the pinned buttons
     {
         const h = await openPlayer(1280, 'youdo', '&lesson=skill:algebra:two_step_mult_div_first&mode=pupil');
