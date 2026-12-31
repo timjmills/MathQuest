@@ -130,7 +130,7 @@ export function verdictOfReviews(reviews, planned = []) {
             if (!own.length) why.push('no page rendered');
             for (const p of own) {
                 const v = p.scores ? ['C1', 'C2', 'C3', 'C4'].map((c) => Number(p.scores[c])) : null;
-                if (!v || v.some((x) => !(x >= 1 && x <= 10))) why.push(`${p.id}: ${p.scores ? 'a score is missing' : 'never graded'}`);
+                if (!v || v.some((x) => !(x >= 1 && x <= 10))) why.push(`${p.id}: ${p.scores ? 'a score is missing (correct the line, then import the file again with --replace)' : 'never graded'}`);
                 else if (Math.min(...v) < 8) why.push(`${p.id}: lowest ${Math.min(...v)}`);
                 else if (p.scoreSource && p.scoreSource.contentHash && p.scoreSource.contentHash !== p.contentHash) why.push(`${p.id}: graded on another render`);
                 else if ((p.caps || []).length) why.push(`${p.id}: hard cap ${p.caps.join(' ')}`);
@@ -185,7 +185,8 @@ export function briefOf(c, { lane, round, run, dir, verdicts, infos = [] }) {
     L.push('', '## The bar', '', '8 or more on C1 Ease of use, C2 Educational value, C3 Spacing and layout and C4 Standard fidelity, on every page, with no hard cap. One 7 fails that skill, and only that skill.', '',
         '## Output', '',
         `Write \`design/audit/runs/${run}/critic-${c.n}-r${round}.jsonl\`, one line per page, and append after EACH SKILL so that a stopped review keeps what it graded:`, '',
-        '`{"page":"<page id>","scores":{"C1":9,"C2":8,"C3":8,"C4":9},"caps":[],"defects":[{"id":"D1","criterion":"C3","where":"cell 4","what":"observed vs expected, measured","fix":"what to change, where"}]}`', '',
+        `Start from the lines of \`design/audit/golden/${c.golden}/renders/grade-sheet.jsonl\` and complete them. Copy \`page\` and \`render\` exactly: \`render\` names the picture you looked at, and a grade for another picture is refused.`, '',
+        '`{"page":"<page id>","render":"<from the sheet>","scores":{"C1":9,"C2":8,"C3":8,"C4":9},"caps":[],"defects":[{"id":"D1","criterion":"C3","where":"cell 4","what":"observed vs expected, measured","fix":"what to change, where"}]}`', '',
         ...(c.kind === 'full' ? [] : ['For a skill you ESCALATE, add this line too (without it the verdict tool cannot know):', '', '`{"skill":"<cat:skill>","escalate":"full critic: <different drawing or layout defect>"}`', '']),
         `Then \`design/audit/runs/${run}/critic-${c.n}-r${round}.md\`: a verdict per skill (PASS / FAIL${c.kind === 'full' ? '' : ' / ESCALATE: full critic'}), its lowest score per criterion, the numbered defects, and the two rule-00 lists.`,
         '', 'If you have worked 40 minutes, finish the skill you are on, write what you have and say which skills are left. The lead gives those to a fresh critic.', '');
@@ -236,7 +237,8 @@ function selfTest() {
         const asked = G.askedOf(sample);
         const recs = () => asked.flatMap((x) => (/screen/.test(x.id) ? [x.id] : [`${x.id}|pupil|p1`, `${x.id}|key|p1`]).map((id) => ({ id, skill: 'a:1', contentHash: 'h', pixelHash: 'p' })));
         eq('asked: ids as the renderer names them', asked.map((x) => x.id), ['a:1|test|M', `a:1|guided|L|o:${G.contentHash('{"band":20}').slice(0, 8)}`, 'a:1|screen|quiz|1280', 'a:1|screen|card|1366x768']);
-        const line = (id, sc, o = {}) => JSON.stringify({ page: id, scores: sc, ...o });
+        const key = (id, h = {}) => G.renderKeyOf({ contentHash: 'h', pixelHash: 'p', ...h });
+        const line = (id, sc, o = {}) => JSON.stringify({ page: id, render: key(id), scores: sc, ...o });
         const nine = S(9, 9, 9, 9), seven = S(9, 7, 9, 9);
         const fresh = () => { const m = { skills: ['a:1'], round: 1, missing: [], asked, pages: recs() }; G.importScores(m, m.pages.map((p) => line(p.id, nine)), { run: 'r', round: 1 }); return m; };
         const next = (m, now, miss = []) => {   // --golden diff --recheck, as recheckDiff writes manifest.next.json
@@ -269,11 +271,18 @@ function selfTest() {
             'a changed page the re-check critic skipped': () => say(next(fresh(), recs().map((p) => (p.id === quiz ? { ...p, contentHash: 'h2' } : p)))),
             'a restyled page the re-check critic skipped': () => say(next(fresh(), recs().map((p) => (p.id === quiz ? { ...p, pixelHash: 'p2' } : p)))),
             'round 1 grades imported again over round 2': () => say(imp(imp(next(imp(fresh(), [line(quiz, seven)], R1), recs()), [line(quiz, seven)], R2), [line(quiz, nine)], R1)),
+            'a page changed after grading, the same file imported again': () => { const m = fresh(); const c = G.carryForward(m, recs().map((p) => (p.id === quiz ? { ...p, pixelHash: 'p2' } : p))); return say(imp({ ...m, pages: c.pages }, [line(quiz, nine)], R1)); },
+            'a re-check rendered twice, the first file imported': () => { const m = imp(fresh(), [line(quiz, seven)], R1); return say(imp(next(m, recs().map((p) => (p.id === quiz ? { ...p, contentHash: 'h3' } : p))), [line(quiz, nine, { render: key(quiz, { contentHash: 'h2' }) })], R2)); },
+            'grades without the key of their picture': () => { const m = fresh(); delete m.pages.find((p) => p.id === quiz).scores; return say(imp(m, [JSON.stringify({ page: quiz, scores: nine })], R1)); },
+            'a cap written as a word': () => say(imp(fresh(), [line(quiz, nine, { caps: 'H5' })], R1)),
             'a grade given to another render': () => { const m = fresh(); m.pages[0].contentHash = 'h9'; return say(m); },
             'a re-check still open': () => say(fresh(), { open: true }),
         };
         for (const [name, f] of Object.entries(harms)) eq(`harm table: ${name}`, f(), false);
         const kept = imp(fresh(), [line(quiz, seven, { defects: ['D1 too small'] }), line(quiz, nine)], R1).pages.find((p) => p.id === quiz);
+        eq('a line that says FAIL with four 9s is sent back', G.importScores(fresh(), [line(quiz, nine, { verdict: 'FAIL' })], R1).matched, 0);
+        eq('a changed page, graded again from its new sheet, passes', say(imp(next(fresh(), recs().map((p) => (p.id === quiz ? { ...p, contentHash: 'h2' } : p))), [line(quiz, nine, { render: key(quiz, { contentHash: 'h2' }) })], R2)), true);
+        eq('a review with no sample file still takes lines without a key', (() => { const m = fresh(); m.asked = null; return G.importScores(m, [JSON.stringify({ page: quiz, scores: nine })], R1).matched; })(), 1);
         eq('the defect text of the lower grade is kept', kept.defects, ['D1 too small']);
         eq('a role the engine never offered stays a note', say({ ...fresh(), pages: recs().filter((p) => !/test/.test(p.id)).map((p) => ({ ...p, scores: nine })), missing: [{ id: 'a:1|test|M', why: 'unsupported', note: true }] }), true);
     }

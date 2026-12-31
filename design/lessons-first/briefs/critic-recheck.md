@@ -47,7 +47,8 @@ Do not grade other pages. Do not re-open a skill that passed last round and has 
 
 ## Report
 
-`design/audit/runs/<run>/<review>-r<n+1>.jsonl`, one line per page (`{"page":"<page id>","scores":{...},"caps":[],"defects":[...]}`),
+`design/audit/runs/<run>/<review>-r<n+1>.jsonl`, one line per page of `<out>/grade-sheet.jsonl`, completed (copy `page` and
+`render` exactly; a grade for another picture is refused: `{"page":"<page id>","render":"<from the sheet>","scores":{...},"caps":[],"defects":[...]}`),
 appended after each skill, then a short `.md`: FIXED / NOT FIXED per old defect, new defects, a verdict per skill, and the two
 rule-00 lists. The lane imports the grades with `--golden-name <name> --scores <jsonl> --run <run> --round <n+1> --recheck` (the
 same command again for a second critic's file), and the round passes when

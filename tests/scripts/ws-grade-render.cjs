@@ -909,6 +909,7 @@ function goldenWrite(records, ctx) {
     };
     writeManifest(m);
     if (fs.existsSync(nextManifestPath())) fs.unlinkSync(nextManifestPath());   // a whole new render ends any open re-check
+    if (m.asked) { fs.writeFileSync(path.join(OUT, 'grade-sheet.jsonl'), G.gradeSheet(pages.filter((p) => !p.scores))); console.log(`  grade sheet for the critic: ${relRepo(path.join(OUT, 'grade-sheet.jsonl'))}`); }
     console.log(`ws-grade-render golden write: ${pages.length} pages -> ${relRepo(manifestPath())} (scores kept ${kept}, dropped on a changed hash ${dropped}; rule set ${rs.version}, round ${m.round})`);
 }
 
@@ -961,6 +962,7 @@ function recheckDiff(records, missingNow) {
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, 'recheck-brief.md'), L.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'recheck-pages.json'), JSON.stringify({ name: GOLDEN_NAME, round, seed, total: records.length, failed: s.failed.map((p) => p.id), changed: moved.map((p) => p.id), sample: sample.map((p) => p.id), standing: s.standing.map((p) => p.id), removed: s.removed.map((p) => p.id) }, null, 1) + '\n');
+    fs.writeFileSync(path.join(OUT, 'grade-sheet.jsonl'), G.gradeSheet(all));
     // the manifest the re-check's grades land in (`--scores ... --recheck` makes it live): this render's pages, every page above
     // with its old score cleared, so a page the critic skips reads "never graded" and cannot ride on it (ws-review-plan --verdict)
     const toGrade = new Set(all.map((p) => p.id));
@@ -968,7 +970,7 @@ function recheckDiff(records, missingNow) {
     const next = { ...m, args: process.argv.slice(2).join(' '), ruleSet: rs.version, ruleSetFiles: rs.files, round, recheck: true, missing, written: new Date().toISOString().slice(0, 10), renders: relRepo(OUT), pages: records.map((p) => (toGrade.has(p.id) ? p : { ...p, scores: standing.get(p.id).scores, scoreSource: standing.get(p.id).scoreSource })) };
     fs.writeFileSync(nextManifestPath(), JSON.stringify(next, null, 1) + '\n');
     console.log(`ws-grade-render recheck: ${records.length} pages, grade ${all.length} (${s.failed.length} failed last round, ${moved.length} changed / new / stale / ungraded, ${sample.length} of ${s.standing.length} standing sampled)`);
-    console.log(`  brief: ${relRepo(path.join(OUT, 'recheck-brief.md'))}`);
+    console.log(`  brief: ${relRepo(path.join(OUT, 'recheck-brief.md'))}, grade sheet: ${relRepo(path.join(OUT, 'grade-sheet.jsonl'))}`);
     for (const x of lost.slice(0, 12)) console.log(`  MISSING ${x.id}: ${x.why}`);
     if (nothingGraded) console.log('  NO SCORES: import the last round first (--golden-name <name> --scores grades.jsonl --run <run> --round <n>), or this is a full review');
     return (nothingGraded ? 1 : 0) + lost.length;
@@ -1155,7 +1157,7 @@ td{padding:3px 0;word-break:break-word}`;
             else if (!live || !live.recheck || Number(live.round) !== Number(arg('round', live.round))) throw new Error(`--scores --recheck: no re-check of ${GOLDEN_NAME} is open: run --golden diff --recheck first`);
         }
         const bad = goldenImportScores();
-        console.log(bad && !REPORT_ONLY ? `ws-grade-render: FAIL - ${bad} grade record(s) matched no page` : 'ws-grade-render: OK');
+        console.log(bad && !REPORT_ONLY ? `ws-grade-render: FAIL - ${bad} grade record(s) not taken (listed above)` : 'ws-grade-render: OK');
         process.exit(bad && !REPORT_ONLY ? 1 : 0);
     }
     if (has('recheck') && RESUME) throw new Error('--recheck renders every page again: --resume would compare the pictures from before the fix');

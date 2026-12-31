@@ -374,7 +374,7 @@ function missingAfter(old, records, missingNow) {
     for (const x of (old && old.missing) || []) if (!x.note) had.add(x.id);
     const out = missingNow.map((x) => (x.note && had.has(x.id) ? { id: x.id, why: `${x.why} (it rendered before)` } : x));
     const seen = new Set([...records.map((p) => unitKeyOf(p.id)), ...out.map((x) => x.id)]);
-    for (const id of had) if (!seen.has(id)) out.push({ id, why: 'rendered or asked for before, not in this render (is the sample file the same?)' });
+    for (const id of had) if (!seen.has(id)) out.push({ id, why: 'rendered or asked for before, not in this render. Render the same sample file; if the page was meant to go, plan a new round' });
     return out;
 }
 
@@ -395,7 +395,8 @@ function carryForward(old, records) {
 /**
  * A critic's grades into a manifest `m` (changed in place). A line is a page's scores, or {"skill", "escalate"}. A page graded
  * twice in one round keeps the lowest score of each criterion and every cap and defect, whoever graded it; `replace` takes the
- * new file instead. A round older than the manifest's is refused: those grades were given to other pictures (r2 N4). Pure.
+ * new file instead. In a review rendered from a sample file (`m.asked`) every line carries the `render` key of the picture that was
+ * graded, and a line for another picture is refused (r3 R1: old grades were stamped onto a page drawn again). A round older than the manifest's is refused: those grades were given to other pictures (r2 N4). Pure.
  * -> {matched, unmatched: [..], lower}
  */
 function importScores(m, lines, { run: run0 = null, round: round0 = null, replace = false, ruleSet = null } = {}) {
@@ -418,17 +419,25 @@ function importScores(m, lines, { run: run0 = null, round: round0 = null, replac
             if (!rec.scores) continue;
         }
         if (!rec.scores) { no('no scores'); continue; }
+        const list = (v) => (Array.isArray(v) ? v : [v]).filter((x) => x !== null && x !== undefined && x !== '');
+        const recCaps = [...list(rec.caps), ...list(rec.cap)].map(String), recDefects = list(rec.defects);
+        if (/^FAIL/i.test(String(rec.verdict || '')) && !recCaps.length && ['C1', 'C2', 'C3', 'C4'].every((k) => Number(rec.scores[k]) >= 8)) { no('says FAIL but has no score under 8 and no cap: ask the critic which it is'); continue; }
         if (!run || round === null) { no('no run / round (give --run and --round)'); continue; }
         const hits = matchGrade(rec, m.pages);
         if (!hits.length) { no(`${rec.page || [rec.skill, rec.version, rec.size].filter(Boolean).join(' ')} matches no page`); continue; }
-        const said = (rec.defects || []).map((d) => (typeof d === 'string' ? d : [d.id, d.criterion, d.where, d.what].filter(Boolean).join(' · '))).filter(Boolean);
+        if (m.asked) {
+            if (!rec.render) { no(`${rec.page || rec.skill}: no "render" key. The critic copies it from the grade sheet the render wrote (grade-sheet.jsonl), one line per page`); continue; }
+            const other = hits.find((p) => renderKeyOf(p) !== rec.render);
+            if (other) { no(`${other.id}: graded on another render (${rec.render}, now ${renderKeyOf(other)}): a critic grades this page again`); continue; }
+        }
+        const said = recDefects.map((d) => (typeof d === 'string' ? d : [d.id, d.criterion, d.where, d.what].filter(Boolean).join(' · '))).filter(Boolean);
         for (const p of hits) {
             const again = p.scores && p.scoreSource && Number(p.scoreSource.round) === round && !(replace && !seen.has(p.id));
             const K = ['C1', 'C2', 'C3', 'C4'];
             const next = Object.fromEntries(K.map((k) => [k, again ? Math.min(Number(p.scores[k]), Number(rec.scores[k])) : rec.scores[k]]));
             if (again && K.some((k) => next[k] !== Number(rec.scores[k]))) lower++;
             const all = (a, b) => [...new Set([...(again ? a || [] : []), ...b])];
-            const caps = all(p.caps, (rec.caps || []).map(String)), defects = all(p.defects, said).slice(0, 8);
+            const caps = all(p.caps, recCaps), defects = all(p.defects, said).slice(0, 8);
             seen.add(p.id);
             p.scores = next;
             p.scoreSource = { run, round, ruleSet: rec.ruleSet || ruleSet, contentHash: p.contentHash, commit: rec.commit || null, line: i + 1 };
@@ -441,4 +450,10 @@ function importScores(m, lines, { run: run0 = null, round: round0 = null, replac
     return { matched, unmatched, lower };
 }
 
-module.exports = { askedOf, missingAfter, carryForward, importScores, unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
+/** Names one drawing of one page. The critic copies it from the grade sheet, so a grade can only land on the picture it was given to. */
+const renderKeyOf = (p) => contentHash(`${p.contentHash}|${p.pixelHash || ''}`).slice(0, 8);
+
+/** The grade sheet a render hands its critic: one line per page to grade, to be completed. Pure. */
+const gradeSheet = (pages) => pages.map((p) => JSON.stringify({ page: p.id, render: renderKeyOf(p), png: p.render, scores: null, caps: [], defects: [] })).join('\n') + '\n';
+
+module.exports = { renderKeyOf, gradeSheet, askedOf, missingAfter, carryForward, importScores, unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };

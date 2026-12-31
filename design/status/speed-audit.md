@@ -1221,3 +1221,6 @@ Verified by grep on tests/scripts at master 4d7c09f63: 0 hits unless noted.
 1. **Checks before builds, and they cover the whole surface.** The critic should never be the first to find a class: the freeze, keyboard traps, every width, every skill. Most round-cap lanes lost their rounds this way.
 2. **Rulings and codes are checked against what already exists.** A layout ruling states its cap allowance. A share code is taken from the live tail at merge. A ruling that removes an output greps for the gates that assert it.
 3. **Deploy claims are pasted, never asserted.** Each claim is the gate's last line on the exact head. A shared-engine deploy runs the dependent lanes' backtests first. A new* red is the branch's own.
+
+## Per-round findings: review-speed (2026-12-31)
+- r1, r2, r3 (FAIL, lowest 4, 5, 6): details in `design/status/review-speed.md`. A verdict tool is derived from the plan, tied to the picture graded, and tested with a table of harms before its first critic. Three rounds went to routes to a false OK that one harm table lists at once.

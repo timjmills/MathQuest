@@ -6,7 +6,7 @@ Owner of files: tests/scripts/ws-review-plan.mjs; the review sections of RUBRIC.
 State: critic
 Updated: 2026-12-31
 Builder profile: mq-opus-medium
-Critic rounds: 2, FAIL (lowest 5); r3 is the last round (round cap)
+Critic rounds: 3, FAIL (lowest 6, one finding); root cause fixed with its check, see r3
 
 ## Now
 - Items 2-4 of the review speed-ups the owner approved on 2026-12-31. Item 1 (missing checks) is another lane.
@@ -59,3 +59,15 @@ Found in the trial run, not by the critic: an online worksheet caught while scro
 **Trial run** (addition:add_wp_10, 19 page types): `--limit 1` with all 9s is refused; the whole render passes (42 pages).
 **Automatic checks:** the harm table is the check a verdict tool needs before its first critic. **Speed-ups:** list the harms once
 and build from the plan, instead of closing the holes a critic happens to find.
+
+## Critic r3, narrow (949b9a9c): FAIL 9 / 6 / 9 / 8. N1-N8 all fixed; one false OK left
+| Finding | Fix | Check |
+|---|---|---|
+| R1 a grade file imported again landed on a page drawn since | every grade names its picture: the render writes a grade sheet (`grade-sheet.jsonl`) with a key per page, the critic copies it, the import refuses another picture's key. Only for reviews rendered from a sample file; other goldens import as before | 3 harm-table rows; both routes run in a browser |
+| R2 a cap written as a word crashed the import | read as one cap | harm-table row |
+| R3 the message for a page removed on purpose did not say what to do | it says: plan a new round | - |
+| R4 `--replace` was named nowhere; a FAIL line with four 9s passed | named in the message; the line is sent back | self-test case |
+
+**Root cause of the class (D2, N4, R1):** a grade was tied to a page's name and a round number, never to the picture the critic saw.
+**Automatic checks:** a harm must be applied BEFORE the step it attacks; the old row changed the page after the import and tested nothing.
+**Speed-ups:** three rounds went to one class because each fix closed the reported route; the key closes the class.

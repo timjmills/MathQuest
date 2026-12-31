@@ -292,6 +292,8 @@ look-alike review holds 3-6. All of a round's critics start in one message and r
   graded, every score 8 or more, no cap, no skill escalated. Each skill has its own verdict, so one failure holds up only itself.
 - A skill a critic ESCALATES is planned again with `--full <skill>`; it passes only when that full review passes.
 - A page graded twice in one round keeps the lowest score of each criterion.
+- Every grade carries the `render` key of the picture it was given to (from the render's `grade-sheet.jsonl`). A page drawn again
+  since then needs a fresh grade; importing the old file again is refused.
 - Work that is not a skill (a tool, a screen, a lesson) is split the same way when it has more than one independent part.
 
 ## Narrow re-check (owner, 2026-12-31; it replaces the near-miss-only rule Q-S2)
