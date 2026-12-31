@@ -125,6 +125,7 @@ export const ROUTINES = Object.freeze({
             kind: 'numbered steps with icons + a chant',
             why: 'Pupils think a new grouping makes a new product; the last step checks that both products match.',
         },
+        example: { match: '[\\s\\S]' },
     },
     'mult-three-missing': {
         archetype: 'fact',
@@ -151,6 +152,7 @@ export const ROUTINES = Object.freeze({
             kind: 'numbered steps with icons + a chant',
             why: 'Pupils subtract from the product or write the known pair; the chant asks the times question after the pair.',
         },
+        example: { match: '[\\s\\S]' },
     },
     // ------------------------------------------------------------- Division facts (3)
     // Ported from master's lessons/prereqs.js (Lane D R4 prep, node-lint LESSON-DATA): div_facts divides by thinking

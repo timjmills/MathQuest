@@ -19554,6 +19554,46 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "mt-item-guards",
+   "check": "ws-mult-three-unit: turn line only when it helps, no set twice on a page, products in the band, two ways with different first products, the bracket on the easier / known pair, wrong work, words, warm-up and open problems inside the skill",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 D1 D3-D7 D9-D13, MT1-MT4",
+   "browser": false,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "eleven rules fail on the first build"
+   },
+   "pass": {
+    "commit": "797983cf2",
+    "state": "the dealer guards every band; the bracket and texts follow the payload"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --skills multiplication:multiply_three_numbers,multiplication:mult_three_two_ways,multiplication:mult_three_missing_factor",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mt-ways-gap",
+   "check": "ws-cell-checks WAYS-GAP: the second way of one problem starts at least 1.5 line pitches under the first",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 D8 (six even lines read as one chain)",
+   "browser": true,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "two ways six even lines"
+   },
+   "pass": {
+    "commit": "797983cf2",
+    "state": "a rule and a 1.5 times gap between the ways"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_three_two_ways --roles independent,test --size M,L --rules WAYS-GAP",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
