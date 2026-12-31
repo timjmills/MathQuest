@@ -67,7 +67,7 @@
 //   GUIDED-COUNT-TIGHT continuation-page count rows are held to their measured height (lf-roles r11 X1, EB-BAND).
 //   NON-LIVE-ID  (critic d2d5 r2: "Pre-skill check: subtracting sub 50" printed for subtraction:sub_50, not a skill) print-sheet.js
 //                buildSheet refuses an id that is not in SKILLS, by name, on every kind of reference a request carries (sections,
-//                mixedSkills, practiceSheets); a live, a retired and an aliased id are not refused; and every id the lesson library,
+//                mixedSkills, practiceSheets); a live, a retired, an aliased and an other-category id are not refused; and every id the lesson library,
 //                the detailed lessons, the prerequisite lists, the providers' preSkills, the presets and SKILL_WRM can hand it is known.
 //   node tests/scripts/ws-roles-unit.mjs [--only KEYJOIN-ROLE,REVIEW-TITLE,MOD-ACROSS,INSTR-FOLLOWS,REVIEW-MIXED,KEY-TRUE-BLANK,GUIDED-MODEL-SPAN,GUIDED-STACK-SIDE,GUIDED-MODEL-ROW,ONE-ROW-CAP]
 // Last line `ws-roles-unit: OK (...)` / `ws-roles-unit: FAIL - n finding(s)`; exit 1 on FAIL.
@@ -741,10 +741,11 @@ if (on('NON-LIVE-ID')) {
     }
     const retired = Object.entries(data.SKILLS).flatMap(([c, l]) => l.filter((s) => s.retired).map((s) => `${c}:${s.v}`));
     const alias = Object.keys(AL.SKILL_ALIASES).filter((k) => k.includes(':'));
-    for (const k of new Set([LIVE, ...retired, ...alias])) {
+    // (addition:sub_facts: a live skill queued under another category, which the simple print names and prints)
+    for (const k of new Set([LIVE, 'addition:sub_facts', ...retired, ...alias])) {
         checks++;
         const e = await ask({ role: 'independent', sections: [{ skills: [ref(k)] }] });
-        if (refusal(e)) findings.push(`NON-LIVE-ID ${k}: a live, retired or aliased id was refused`);
+        if (refusal(e)) findings.push(`NON-LIVE-ID ${k}: a live, retired, aliased or other-category id was refused`);
     }
     // the ids the app's own tables can hand to buildSheet
     const known = (k) => (data.SKILLS[ref(k).categoryId] || []).some((s) => s.v === ref(k).skillId) || AL.mergedSkillFor(ref(k).categoryId, ref(k).skillId).aliased;

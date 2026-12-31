@@ -6603,9 +6603,10 @@ try{if(d.fonts&&d.fonts.ready){d.fonts.ready.then(done,done);}else{done();}}catc
  * The result carries `stats`: the build's time, deals, page checks and cell measurements.
  */
 let buildQueue = Promise.resolve();
-/** True when a skill id is in SKILLS (a retired id keeps its place there) or an alias of one that is. */
+/** True when a skill id is in SKILLS (a retired id keeps its place there), is an alias of one that is, or is a skill queued
+ *  under another category (simple-print.js labelOf names those; an old saved set must still print). */
 const skillIdKnown = (k) => (Array.isArray(SKILLS[k.categoryId]) && SKILLS[k.categoryId].some((s) => s && s.v === k.skillId))
-    || mergedSkillFor(k.categoryId, k.skillId).aliased;
+    || mergedSkillFor(k.categoryId, k.skillId).aliased || Object.values(SKILLS).some((l) => Array.isArray(l) && l.some((s) => s && s.v === k.skillId));
 /**
  * NON-LIVE-ID (critic d2d5 r2, design/status/lf-roles.md; ws-roles-unit): a skill id that is not in SKILLS is refused by name. It
  * used to build anyway - subtraction:sub_50 printed a page titled "Pre-skill check: subtracting sub 50".
