@@ -273,3 +273,5 @@ presets, mixed_addition, mult_3by1_column - the same comma defect). Nothing else
 - Other lessons: every lesson master prints, M / L, seed 4242, page markup with style text taken out: 948 of 948 pages identical; the six
   lessons are new pages. The added lesson CSS uses new class names only; one sheet rule draws the line round area-model cells.
 - Not found out: why ws-empty-band EB-BAND did not flag the 31.6 % Guided cell (a lesson-page Guided cell is a gap in its cover).
+- Deploy checks found ws-content-audit red for every skill, on master too: the signed lesson-player card has an empty rulings block and
+  ws-card-rulings called that a usage error. An empty block is skipped now; the audit reads the skills again.
