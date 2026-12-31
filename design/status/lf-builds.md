@@ -9,6 +9,13 @@ Builder profile: mq-opus-medium (first card on the chartwindow template)
 Critic rounds: chart_120 r1 FAIL, r2 FAIL, r3 PASS; word-stories r1 FAIL
 
 ## Now
+- 2026-12-31: LESSON-MIXED fixed and H4 / F1 confirmed, on master-ready branch claude/project-thread-ndudph.
+  - F1: hcf lesson seeds 1-40 M / L and c120 14 seeds M / L OK on the merged head.
+  - Mixed page: four different windows and one earlier skill on one full page; no answer asked twice (charts to 100 and 120).
+  - Build time of a chart lesson 9-49 s -> 1-3 s (chartFits rules out windows that cannot be dealt).
+  - Critic r1 FAIL; r2 (independent, fresh seeds 5 / 11 / 4242): charts to 100 and 120, practice and Mixed pages, M / L, 24 of 24 PASS. Report: design/audit/runs/lf-builds/chart120/critic-mixed-r2.md.
+  - OPEN, short charts (band 20-50 option), r2 0 of 10 at 8: Tens partner past the chart (also live), repeated numbers on 40 / 50, part-empty practice page on 20. No worse than the live pages and no window prints another's answer now. Round cap reached: build PARTNER-RANGE and BAND-REASK first, then the fix, then one more round.
+  - Routed: c120 Guided asks 95 / 105 / 115 on every seed and practice re-asks them (LR-5); Guided has no grey first step.
 - 2026-11-21 09:10Z: STOPPED (lead: weekly budget nearly used; no new agents, no critic, no LESSON-MIXED this week). HEAD = F1 commits.
   - H4 PASSED critic r8 (9919a4b57).
   - F1 (SKELETON-TWIN row shift, check + dealer) is 150a92181, with its backtest proven in 8d56ea4ad. F1's lesson sweeps were not confirmed before the stop.

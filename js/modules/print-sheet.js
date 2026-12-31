@@ -5366,7 +5366,7 @@ async function buildLesson(n, metaOf) {
     // the practice page came out with no window on it. There each PAGE is its own sheet: no window gives another on its page away)
     const _cwb = Number(sk.opts && sk.opts.band);
     const cwShort = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && _cwb > 0 && _cwb < 100;
-    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? 3 : 0; }
+    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? (_cwb === 20 ? 4 : 3) : 0; }
     // 1. The anchor chart (always L) and the teaching sheet: Vocabulary, Warm-up, Guided, Independent.
     let chart = await buildRoleSheet(Object.assign({}, nz, {
         size: 'L', role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'chart' }),
