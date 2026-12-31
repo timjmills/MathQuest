@@ -36,7 +36,13 @@ export function pickExample(items, data, opt = {}) {
     // (an item its generator marks `noModel` is never the worked example while another can be - the compare "=" and a pair
     // the ones place decides, which the M6 error also gets right: lf-placevalue compare r4, critic r2 N4; as the Guided,
     // Opener and Scripted Model pages read it)
-    const all1 = all0.some((x) => !(x.it.q && x.it.q.noModel)) ? all0.filter((x) => !(x.it.q && x.it.q.noModel)) : all0;
+    // (a page of ticked levels with decimals models a decimal pair: the step list is written for the point)
+    const isDecP = (x) => !!(x.it.q && x.it.q.pv && Number(x.it.q.pv.dp) > 0);
+    const isDec = (x) => !!(x.it.q && x.it.q.pv && x.it.q.pv.levelMix && Number(x.it.q.pv.dp) > 0);
+    // (and one the missing 0 decides - 46.5 and 46.53 - when the lesson teaches "No digit there? It is 0."; critic r8 D2)
+    const isPad = (x) => isDecP(x) && !!x.it.q.pv.pad;
+    const allL = all0.some(isPad) ? all0.filter(isPad) : all0.some(isDec) ? all0.filter(isDec) : all0;
+    const all1 = allL.some((x) => !(x.it.q && x.it.q.noModel)) ? allL.filter((x) => !(x.it.q && x.it.q.noModel)) : allL;
     // PT 2.3 (round-cap r3, lf-placevalue critic live1 r2 N6): the Guided cells are the example's kind (we-do.js), so the example
     // is of a kind the pool deals enough of for a Guided set - the example and three more (or the most any kind has): a lone
     // "fifty" among two-word names left its Guided cells to another kind. A one-kind pool is unchanged.

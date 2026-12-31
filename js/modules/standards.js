@@ -812,6 +812,7 @@ export const SKILL_STANDARDS = {
     'placevalue:digit_value_unit_form': { ccss: ['2.NBT.A.1', '4.NBT.A.1'], ee: ['M.EE.2.NBT.1'] }, // Value of a Digit in Unit Form (7 Hundreds)
     'placevalue:digit_value_notation': { ccss: ['4.NBT.A.2', '2.NBT.A.1'], ee: ['M.EE.4.NBT.2'] }, // Value of a Digit in Expanded Notation (7 × 100)
     // (2026-10-30 presets of value form "times", detailed lesson 6: Wisconsin files 4.NBT.1 as "use M.EE.5.NBT.1")
+    'placevalue:compare_to_ten_million': { ccss: ['4.NBT.A.2'], ee: ['M.EE.4.NBT.2'] }, // Compare Numbers to 10,000,000 (past the grade 4 limit of 1,000,000)
     'placevalue:ten_times_value': { ccss: ['4.NBT.A.1'], ee: ['M.EE.5.NBT.1'] }, // 10 Times and One Tenth: the Same Digit One Place Apart
     'placevalue:one_tenth_value': { ccss: ['4.NBT.A.1'], ee: ['M.EE.5.NBT.1'] }, // One Tenth of a Digit's Value (One Place Right)
     'placevalue:ten_times_story': { ccss: ['4.NBT.A.1'], ee: ['M.EE.5.NBT.1'] }, // How Many Times as Many? (700 ÷ 70 = 10)

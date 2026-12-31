@@ -40,6 +40,11 @@ export function getSkillIndex() {
     return skillIndex;
 }
 
+/** One skill's index entry (domain, category and label), or null. */
+export function skillIndexEntry(categoryId, skillId) {
+    return getSkillIndex().find((it) => it.categoryId === categoryId && it.skillId === skillId) || null;
+}
+
 /**
  * The index entries that match a query, best first, through the shared thesaurus search
  * (search-terms.js via skill-finder.js): every word must match a label word, a concept term

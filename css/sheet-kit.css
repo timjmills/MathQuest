@@ -659,6 +659,13 @@
 .ws-page .ws-grid > .ws-cell.ws-rowstretch[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) > [data-ws-stretchmid] { margin-top: 1.5mm !important; margin-bottom: -1.5mm !important; }
 .ws-page .ws-grid > .ws-cell.ws-rowstretch[data-ws-cell]:has(> :is(.ws-tab, .ws-letter)):not([data-ws-writeabove]):not(.blankrun) > [data-ws-stretchmid]:not(.pv-nospacer):has(> .ws-eq:first-child) {
     margin-top: calc(1.5mm - max(0mm, calc(var(--ws-tab, 5mm) - 2mm)) / 2) !important; margin-bottom: calc(max(0mm, calc(var(--ws-tab, 5mm) - 2mm)) / 2 - 1.5mm) !important; }
+/* (a lesson's stacked Guided rows, each sized to its own line - lesson-pages/we-do.js stackSplit: the line stands in the middle of its row; critic r10 D1. Additive.) */
+.ws-page .ws-grid > .ws-cell.ws-rowstretch.ws-rowmid.ws-rowmid[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) { justify-content: safe center !important; }
+.ws-page .ws-grid > .ws-cell.ws-rowstretch.ws-rowmid[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) > .pv-cell { margin-top: 0 !important; margin-bottom: 0 !important; }
+/* (a lesson's bands: the Rule box stands in the middle of its band, not on the line above it; the text of a strip stands 0.65 mm higher,
+   its descenders clear of the rule under it; critic r11 D1 / D2. ws-level-pages RULE-MID, STRIP-CLEAR. Additive.) */
+:is(.ws-page, .ws-sheet) .ws-band.mq-cchantband { justify-content: center; }
+:is(.ws-page, .ws-sheet):has(:is(.mq-lwedotop, .mq-lwedorow, .mq-lwarmcol)) .ws-band:not(.ws-band--say) > .ws-strip:not(.ws-strip--say) > :is(b, span) { position: relative; top: -0.65mm; }
 /* Quick review (Pre-skill Check, critic qreview r2 F4): a review cell's prompt stands at the cell's top, right of the number tab and
    level with its row's other prompts; the drawing follows it and the spare height is the foot, where the key prints its label. The
    prompt clears the tab, so the cell takes no tab spacer above it. Only the review band prints .mq-revcell. */

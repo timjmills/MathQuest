@@ -1,9 +1,9 @@
 import { state } from './state.js';
 import { DOMAINS, SKILLS, SKILL_CODES, CODE_TO_SKILL, getSkillGrade, gradeCircleHTML, gradeCircleText, sortByGrade, isMixedMetaSkill, getPositionalSkills } from './data.js';
-import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, skillOptionsSummaryHTML } from './skill-options-ui.js';
+import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, skillOptionsSummaryHTML, swapListRow } from './skill-options-ui.js';
 import { snapshotSetOptions } from './skill-option-store.js';
 import { buildMixedCode } from './skill-codes.js';
-import { searchSkillIndex } from './skill-search.js';
+import { searchSkillIndex, skillIndexEntry } from './skill-search.js';
 
 // The mixed settings' skill list is an options host: a skill row gets the ⚙ Options panel (a
 // category or domain row does not — it stands for many skills). The values live in the set's
@@ -12,6 +12,11 @@ registerSkillOptionsHost('mixed', {
     entry: (i) => {
         const it = window.mixedSkillsList && window.mixedSkillsList[i];
         return it && it.type === 'skill' ? { categoryId: it.categoryId, skillId: it.id } : null;
+    },
+    swap: (i, to) => {
+        if (!swapListRow(window.mixedSkillsList, i, to, skillIndexEntry(to.categoryId, to.skillId))) return false;
+        syncMixedSkillsListToGlobal();
+        return true;
     },
     rerender: () => renderMixedSkillsList(),
 });

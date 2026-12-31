@@ -1226,3 +1226,8 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Checks that would have caught it, now landed: LESSON-BANDS, BUILD-TIME, LESSON-L-SCORE, NOT-COMPOSED (a run of 0 pages printed OK).
 - Speed-up: time the sheet build in the same run that judges it; run every value of the skill's own size option before the first critic.
 - r2 left the short charts open: PARTNER-RANGE and BAND-REASK come before that fix.
+
+### lf-placevalue Compare Numbers levels, critic r1 .. r11 PASS (2026-12-31)
+- Lost time: eleven rounds, most of them for one 7 on one page type. The critics measured white, edge room and strip clearance in millimetres; the gates did not, on lesson Guided rows and band strips.
+- Checks that would have caught it, now landed: CIRCLE-LEVEL, LENGTHS-LIVE, EDGE-ROOM, ROW-PULLED, ROW-LOOSE, RULE-MID, STRIP-CLEAR, EQ-EARLY.
+- Speed-up: RULE-MID and STRIP-CLEAR faults sit on every lesson page, so one shared rule clears them for the lessons that follow. Rendering the sample in two halves took about 95 s; a narrow critic took 2 to 4 minutes.

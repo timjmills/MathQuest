@@ -313,6 +313,7 @@ digit and zeros, `tenWrite` one worth box, `tenChoice` four words to choose from
 | placevalue:ten_times_value | 10 Times and One Tenth: the Same Digit One Place Apart | value `form: 'times', band: 9999` | Y7 | 4 | 4.NBT.A.1 | M.EE.5.NBT.1 | Y5.B1.S6, Y4.B5.S3 (partial) |
 | placevalue:one_tenth_value | One Tenth of a Digit's Value (One Place Right) | value `form: 'times', band: 9999, tenDir: 'tenth'` | Y8 | 4 | 4.NBT.A.1 | M.EE.5.NBT.1 | Y4.B5.S5 (partial) |
 | placevalue:ten_times_story | How Many Times as Many? (700 ÷ 70 = 10) | value `form: 'times', band: 9999, tenTask: 'story'` | Y9 | 4 | 4.NBT.A.1 | M.EE.5.NBT.1 | Y5.B1.S6 (partial) |
+| placevalue:compare_to_ten_million | Compare Numbers to 10,000,000 | compare `band: [9999999]` | ZK | 5 | 4.NBT.A.2 | M.EE.4.NBT.2 | Y6.B1.S6 (partial) |
 
 ### Plain options (no preset)
 

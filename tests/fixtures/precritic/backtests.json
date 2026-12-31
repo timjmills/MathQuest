@@ -18374,6 +18374,174 @@
    "skills": [
     "number_sense:mixed_number_sense"
    ]
+  },
+  {
+   "id": "level-guided-circles",
+   "check": "ws-level-pages CIRCLE-LEVEL: the circles of the first Guided row, the Model's too, stand level (lf-placevalue Compare Numbers levels critic)",
+   "kind": "commit-pair",
+   "rule": "ws-level-pages CIRCLE-LEVEL",
+   "browser": true,
+   "fail": {
+    "commit": "784c7a9bc",
+    "state": "2.8-3.9 mm apart"
+   },
+   "pass": {
+    "commit": "fd8baef24",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds guided --sizes L --only CIRCLE-LEVEL --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
+  },
+  {
+   "id": "level-lesson-counts",
+   "check": "ws-level-pages LENGTHS-LIVE: a lesson with different digit counts says that more is bigger (lf-placevalue Compare Numbers levels critic)",
+   "kind": "commit-pair",
+   "rule": "ws-level-pages LENGTHS-LIVE",
+   "browser": true,
+   "fail": {
+    "commit": "784c7a9bc",
+    "state": "no line for two different digit counts"
+   },
+   "pass": {
+    "commit": "fd8baef24",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds lesson --only LENGTHS-LIVE --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
+  },
+  {
+   "id": "level-guided-edge",
+   "check": "ws-level-pages EDGE-ROOM: the Guided Model's marked line, underline too, keeps 1.9 mm from its cell's rules (lf-placevalue Compare Numbers levels critic)",
+   "kind": "commit-pair",
+   "rule": "ws-level-pages EDGE-ROOM",
+   "browser": true,
+   "fail": {
+    "commit": "42c94bcda",
+    "state": "1.1 mm"
+   },
+   "pass": {
+    "commit": "fd8baef24",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds guided --sizes L --only EDGE-ROOM --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
+  },
+  {
+   "id": "level-lesson-rows",
+   "check": "ws-level-pages ROW-PULLED, ROW-LOOSE: a lesson's one-line Guided rows are not pulled tall, and are under 30 % empty on each side (lf-placevalue Compare Numbers levels critic)",
+   "kind": "commit-pair",
+   "rule": "ws-level-pages ROW-PULLED ROW-LOOSE",
+   "browser": true,
+   "fail": {
+    "commit": "42c94bcda",
+    "state": "34 mm rows; 34-37 % empty"
+   },
+   "pass": {
+    "commit": "fd8baef24",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds lesson --only ROW-PULLED,ROW-LOOSE --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
+  },
+  {
+   "id": "level-lesson-strips",
+   "check": "ws-level-pages RULE-MID, STRIP-CLEAR: the lesson's Rule box stands mid-band and strip text clears the rule under it (lf-placevalue Compare Numbers levels critic)",
+   "kind": "commit-pair",
+   "rule": "ws-level-pages RULE-MID STRIP-CLEAR",
+   "browser": true,
+   "fail": {
+    "commit": "f9f0e152c",
+    "state": "box 0 mm from the line above; descenders on the rule"
+   },
+   "pass": {
+    "commit": "fd8baef24",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds lesson --only RULE-MID,STRIP-CLEAR --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
+  },
+  {
+   "id": "level-eq-early",
+   "check": "ws-level-sets EQ-EARLY: a page of the newer Compare Numbers levels deals an equal pair within its first five items",
+   "kind": "commit-pair",
+   "rule": "ws-level-sets EQ-EARLY",
+   "browser": false,
+   "fail": {
+    "commit": "f9f0e152c",
+    "state": "pages with no equal pair"
+   },
+   "pass": {
+    "commit": "fd8baef24",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-sets.mjs --only EQ-EARLY --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
+  },
+  {
+   "id": "level-example-fits",
+   "check": "ws-level-pages EXAMPLE-FITS: with examples on the page, a wide example's line stays inside its own column",
+   "kind": "commit-pair",
+   "rule": "ws-level-pages EXAMPLE-FITS",
+   "browser": true,
+   "fail": {
+    "commit": "fd8baef24",
+    "state": "12 mm past its column"
+   },
+   "pass": {
+    "commit": "b47ed3c69",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-level-pages.cjs --kinds anchors --only EXAMPLE-FITS --skills placevalue:compare",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "placevalue:compare",
+    "placevalue:compare_to_ten_million"
+   ]
   }
  ]
 }

@@ -362,6 +362,7 @@ function soRefreshSelected() {
 // the set's option store, so they follow the skill into Play, Print, Share and the code.
 registerSkillOptionsHost('so', {
     entry: (i) => UnifiedSkills.getAll()[i] || null,
+    swap: (i, to) => UnifiedSkills.swap(i, to),
     rerender: () => soRenderQueuePanel(),
 });
 

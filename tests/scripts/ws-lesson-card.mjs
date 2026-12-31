@@ -286,7 +286,8 @@ function optionProblems(ref) {
         const vals = valuesOf(d).map(String);
         const inVals = (x) => !vals.length || vals.includes(String(x));
         if (d.type === 'enum' && !inVals(v)) bad.push(`option ${k}=${JSON.stringify(v)} is not one of ${vals.join(', ')}`);
-        if (d.type === 'set' && (!Array.isArray(v) || !v.every(inVals))) bad.push(`option ${k}=${JSON.stringify(v)} is not a subset of ${vals.join(', ')}`);
+        const vs = d.levelSet && !Array.isArray(v) ? [v] : v;   // (a level set reads one saved value as one tick)
+        if (d.type === 'set' && (!Array.isArray(vs) || !vs.every(inVals))) bad.push(`option ${k}=${JSON.stringify(v)} is not a subset of ${vals.join(', ')}`);
         if (d.type === 'bool' && typeof v !== 'boolean') bad.push(`option ${k}=${JSON.stringify(v)} is not true / false`);
         if (d.type === 'int' && (!Number.isFinite(Number(v)) || (d.min !== undefined && v < d.min) || (d.max !== undefined && v > d.max))) bad.push(`option ${k}=${v} is outside ${d.min}..${d.max}`);
         if (d.type === 'rows' && !Array.isArray(v)) bad.push(`option ${k} is not a list of rows`);
