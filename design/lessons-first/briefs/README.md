@@ -51,8 +51,7 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
 
 > **Legibility is scored.** Anything you notice that is small, hard to read, cramped, faint or thin (dots, digits, labels,
 > strokes, a tall narrow drawing in a wide cell) is a numbered defect with its criterion and hard cap, never an "unscored note".
-> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC "How a page counts as
-> graded".)
+> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC section 4.1.)
 
 > **Screen hosts.** Grade the practice card at 1280 (computer), 1366 × 768 (Chromebook), 820 and 1024 (tablets), the online
 > worksheet at 1280 and the quiz at 1280. There is no phone width: do not render, grade or cite 390 px. Answer boxes are 48 px
@@ -72,11 +71,24 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
 **Sizes (owner, 2026-11-13).** Every brief grades the print sizes **M and L**. Size S is dropped: no brief asks for it, and
 `ws-no-size-s` fails a picker or a gate default that still offers it (RUBRIC "Every size").
 
-## Critic brief templates (owner rule 2026-11-13, fastest plan 2-3)
+## How a round is reviewed (owner, 2026-12-31): split, together, narrow
+
+1. **Split and group.** `node tests/scripts/ws-review-plan.mjs --lane <lane> --round <n> --skills <every clean skill>`: 2-3 skills to
+   a full critic, look-alikes 3-6 together. It writes each critic's pages and brief. Never hand one critic the whole round.
+2. **Render first, then start every critic in ONE message**, side by side, each a fresh `mq-opus-medium` sub-agent.
+3. **Import the grades and read the verdict** (`ws-review-plan --verdict --plan <plan.json>`). Every page 8 or more on all four, or
+   that skill fails.
+4. **After a fix, re-check narrowly** (`critic-recheck.md`): what failed, what changed, a fresh 20 % sample. Not the whole round.
+
+A round already running under its old brief finishes under it; its next round follows this. Lessons, tools and screens that
+have no skill list follow the same four steps by hand: one critic per 2-3 independent parts, and narrow re-checks.
+
+## Critic brief templates (owner rules 2026-11-13, fastest plan 2-3, and 2026-12-31)
 
 | Brief | When |
 |---|---|
-| `critic-copy-light.md` | a later skill on an already-passed template (`ws-precritic --skill X --copy-light`: ELIGIBLE, anchor named) — narrow critic on its own content, on the run's page sample |
+| `critic-recheck.md` | after ANY failed round and its fix: what failed, what changed, a fresh 20 % sample |
+| `critic-copy-light.md` | one or two later skills on an already-passed template (`ws-precritic --skill X --copy-light`: ELIGIBLE, anchor named) — "same drawing?" first, then a narrow critic on its own content, on the run's page sample |
 | `critic-batch.md` | 3–6 copy-light skills on ONE passed template (`ws-precritic --batch k1,k2,…`) — one run, per-skill verdicts, one shared sample |
 
-Neither applies to a template's FIRST skill (full critic); any layout defect they find escalates to a full critic.
+Copy-light and batch never apply to a template's FIRST skill or a new drawing (full critic); any layout defect they find escalates to a full critic.

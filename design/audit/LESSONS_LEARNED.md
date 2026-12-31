@@ -209,6 +209,12 @@ These rules come from `design/IMPROVEMENT_PLAN.md` (§1.3 – §1.7, §4.3). The
    round.** *Why:* the HINT-NO-BLANK "no box" choice contradicted ws-support-ladder (time_quarter, compare_groups) and cost a
    round. A layout search that proves a layout exists under every check together comes before any deal redesign. lf-builds
    chart blanks found the constraint set infeasible only at r8.
+21. **A review is split, look-alikes are grouped, and a re-check is narrow (owner, 2026-12-31).** 2-3 skills to a full critic, all
+   critics side by side; 3-6 look-alikes to one, "same drawing?" first; after a fix only what failed, what changed and a fresh
+   20 % sample. *Why:* work took about 4 rounds to pass. One full-matrix critic timed out at 50 minutes and finished once it was
+   split by skill; narrow re-checks took about 5-10 minutes. The 8/10 bar is unchanged.
+   *Check:* `ws-review-plan` (split, page lists, briefs; `--verdict` fails on any page ungraded, below 8 or capped) and
+   `ws-grade-render --golden diff --recheck` (finds a style-only change too, which the content hash alone misses).
 
 ### Teacher-site preview screens (pdf-preview lane, 2026-10-31)
 - **A hidden element is not an open dialog.** A guard that tests `getElementById(overlay)` breaks the moment the overlay

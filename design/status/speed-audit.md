@@ -1227,6 +1227,9 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Speed-up: time the sheet build in the same run that judges it; run every value of the skill's own size option before the first critic.
 - r2 left the short charts open: PARTNER-RANGE and BAND-REASK come before that fix.
 
+## Per-round findings: review-speed (2026-12-31)
+- r1, r2, r3 (FAIL, lowest 4, 5, 6): details in `design/status/review-speed.md`. A verdict tool is derived from the plan, tied to the picture graded, and tested with a table of harms before its first critic. Three rounds went to routes to a false OK that one harm table lists at once.
+
 ### lf-placevalue Compare Numbers levels, critic r1 .. r11 PASS (2026-12-31)
 - Lost time: eleven rounds, most of them for one 7 on one page type. The critics measured white, edge room and strip clearance in millimetres; the gates did not, on lesson Guided rows and band strips.
 - Checks that would have caught it, now landed: CIRCLE-LEVEL, LENGTHS-LIVE, EDGE-ROOM, ROW-PULLED, ROW-LOOSE, RULE-MID, STRIP-CLEAR, EQ-EARLY.
