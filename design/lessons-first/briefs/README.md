@@ -21,7 +21,8 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
 2. **Checks first.** Write the machine check for each known defect, prove it FAILS on the current head, then fix; each check
    gets a backtest row in `tests/fixtures/precritic/backtests.json` and must be on precritic's path (`ws-precritic-plan`).
 3. **Clean before critic** (rule 0b): `ws-precritic … --strict` and the unit gates green on the lane branch MERGED WITH the
-   current integration branch. A critic never sees a red page. The builder's report is the precritic table.
+   current integration branch. From round 2 on, `--between` replaces `--strict`: only the checks the fix affects. The full
+   `--strict` set runs once more, before going live (process rule 0d). A critic never sees a red page. The builder's report is the precritic table.
 4. **Browser gates one at a time** in the lane container, always through `/tmp/mq-browser-run.sh`. Never run
    `ws-chromebook-perf` in a lane.
 5. **Two rounds at medium, then stop** (rule 7): if the same defect survives two rounds, stop, write the root cause as a
@@ -78,7 +79,7 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
 2. **Render first, then start every critic in ONE message**, side by side, each a fresh `mq-opus-medium` sub-agent.
 3. **Import the grades and read the verdict** (`ws-review-plan --verdict --plan <plan.json>`). Every page 8 or more on all four, or
    that skill fails.
-4. **After a fix, re-check narrowly** (`critic-recheck.md`): what failed, what changed, a fresh 20 % sample. Not the whole round.
+4. **After a fix, run `ws-precritic … --between`, then re-check narrowly** (`critic-recheck.md`): what failed, what changed, a fresh 20 % sample. Not the whole round.
 
 A round already running under its old brief finishes under it; its next round follows this. Lessons, tools and screens that
 have no skill list follow the same four steps by hand: one critic per 2-3 independent parts, and narrow re-checks.
