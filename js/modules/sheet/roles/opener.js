@@ -56,6 +56,14 @@ export function prepare(it, info = {}) {
     return it && it.q && it.q.noModel && !(info && info.index) ? null : it;
 }
 
+/** The Steps box: the skill's own Opener steps where its provider has them (`openerSteps(q)`: they read the Model's picture), else its general steps. */
+function openerStepsOf(it) {
+    const q = it.q || {};
+    let own = null;
+    try { const p = getProvider(q.categoryId || '', q.skillId || ''); own = p && typeof p.openerSteps === 'function' ? p.openerSteps(q) : null; } catch (e) { own = null; }
+    return (Array.isArray(own) && own.length ? own : generalSteps(it)).slice(0, 6);
+}
+
 /** Lines a list of steps takes in the 93 mm Steps zone, from an Andika width estimate. */
 function stepLines(list, textPt, zoneMm = 93) {
     const perLine = Math.max(12, Math.floor((zoneMm - 16) / (0.5 * textPt * 25.4 / 72)));
@@ -73,7 +81,7 @@ function geometry(items, input, cap = {}) {
     const first = items[0];
     const str = first ? stringsOf(first) : {};
     const whatsNew = String(str.whatsNew || '').trim();
-    const steps = first ? generalSteps(first).slice(0, 6) : [];
+    const steps = first ? openerStepsOf(first) : [];
     const twoModels = items.length >= 2 && fitsAt(items.slice(0, 2), 4, ctx);
     // Item 7 (LESSONS_LEARNED L11): a count row too wide for the half-width Model cell even wrapped (1,000,000 by 100,000)
     // takes the whole width, with the Steps band underneath; every other Model keeps the Model | Steps row.
@@ -81,14 +89,17 @@ function geometry(items, input, cap = {}) {
     // and bar, 107-132 mm - takes the full width too (PT-OPN-4: a visual wider than 93 mm is one full-width worked row); in the
     // 93 mm zone it ran off the page's left edge)
     const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && (first.template === 'word-work' || first.template === 'area-model');
-    const modelFull = !twoModels && !!first && ((steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
+    // (`openerFull`, a footprint's opt-in: a picture beside its diagram is one full-width row, the Steps in two columns under it - in the half
+    // pane the Steps stood over an empty half, critic lf-algebra r1 D3)
+    const ownFull = !!(first && first.footprint && first.footprint.openerFull);
+    const modelFull = !twoModels && !!first && (ownFull || (steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
     const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx);
     // (SPILL: under a full-width word-work Model the Steps print in two columns, 1 2 / 3 4 - the guided Steps band's mq-steps-rows -
     // so the Model, its Steps and the Say band share page 1: one column of four steps cost 45 mm and ran page 1 over at L)
-    const stepPairs = halfOver && steps.length > 2;
+    const stepPairs = (halfOver || ownFull) && steps.length > 2;
     const stepsH = stepPairs
-        ? Array.from({ length: Math.ceil(steps.length / 2) }, (_, i) => Math.max(stepLines([steps[2 * i]], m.textPt), steps[2 * i + 1] ? stepLines([steps[2 * i + 1]], m.textPt) : 1)).reduce((a, b) => a + b, 0) * (m.pitch + 1.2) + Math.ceil(steps.length / 2) * 2.2 + 4
+        ? Array.from({ length: Math.ceil(steps.length / 2) }, (_, i) => Math.max(stepLines([steps[2 * i]], m.textPt), steps[2 * i + 1] ? stepLines([steps[2 * i + 1]], m.textPt) : 1)).reduce((a, b) => a + b, 0) * (m.pitch + 1.2) + Math.ceil(steps.length / 2) * 2.2 + 4 + (ownFull ? 2.5 : 0)
         : stepLines(steps, m.textPt, modelFull ? 186 : 93) * (m.pitch + 1.2) + steps.length * 2.2 + 4;
     const modelBand = modelFull ? m.strip + modelH + (steps.length ? m.strip + stepsH : 0) : m.strip + Math.max(modelH, stepsH);
     const gcWanted = AUTO_COLS[ctx.size];
@@ -164,7 +175,7 @@ function geometry(items, input, cap = {}) {
     const rowItems = practice.slice(0, gc * rowsThatGrow);
     const grow = Math.min(8, spare / rowsThatGrow, GROWCAP(first));
     const rowMm = Math.min(gH + grow, rowCapMm(drawnRowMm(rowItems, gc) || gH, rowItems));
-    return { ctx, m, whatsNew, steps, twoModels, modelFull, mc, modelH, stepsH, modelBand, gc, gH, gRows, iRows, grow, rowMm, overBudget: used > m.budget, used, stepPairs };
+    return { ctx, m, whatsNew, steps, twoModels, modelFull, mc, modelH, stepsH, modelBand, gc, gH, gRows, iRows, grow, rowMm, overBudget: used > m.budget, used, stepPairs, ownFull };
 }
 
 /**
@@ -294,7 +305,7 @@ export function plan(input = {}) {
         sections.push({ kind: 'band', label: 'Steps:', instr: '', html: g.stepPairs
             // (critic r9 D1: the two-column Steps under a full-width Model take their PRINTED height - the estimate (stepLines, 0.5 em a
             // character) drew a 50 mm band round 27 mm of text at L; the page budget keeps the estimate, so the spare stays under Say)
-            ? `<div class="mq-stepszone">${stepsHtml(g.steps, { cls: 'mq-steps-rows' })}</div>`
+            ? `<div class="mq-stepszone"${g.ownFull ? ' style="padding-bottom:2.5mm"' : ''}>${stepsHtml(g.steps, { cls: 'mq-steps-rows' })}</div>`
             : `<div class="mq-stepszone" style="height:${g.stepsH.toFixed(2)}mm">${stepsHtml(g.steps)}</div>` });
     } else if (g.steps.length) {
         sections.push({

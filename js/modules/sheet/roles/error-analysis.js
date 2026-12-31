@@ -173,7 +173,10 @@ export function answerParts(it, correct) {
     // slashed three-box slot on the next).
     if (['w', 'n', 'd'].every((id) => id in slots) && ids.length >= 1 && ids.every((id) => ['w', 'n', 'd'].includes(id))) {
         const v = (id) => String(slots[id].value === undefined || slots[id].value === null ? '' : slots[id].value);
-        return { parts: ['w', 'n', 'd'].map((id) => ({ id, value: v(id) })), display, glue: ['', ' ', '/', ''] };
+        // (a mixed-number partition that asks for its two parts - "3 + 1/2" - is fixed as the two parts: the mixed number is printed in the
+        // cell already, critic lf-algebra r1 MN5)
+        const pw = it.template === 'frac-model' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'partition' ? it.q.cell.payload : null;
+        return { parts: ['w', 'n', 'd'].map((id) => ({ id, value: v(id) })), display, glue: ['', pw && (pw.form === 'two' || pw.form === 'eq') ? ' + ' : ' ', '/', ''] };
     }
     if (ids.length > 1) return { parts: ids.map((id) => ({ id, value: String(slots[id].value) })), display };
     if (/;\s/.test(correct) && correct.split(/;\s*/).every((v) => /\d/.test(v))) return { parts: correct.split(/;\s*/).map((v, i) => ({ id: `t${i}`, value: v })), display: correct };
@@ -734,7 +737,13 @@ export function prepare(it, info = {}) {
         // arrays-turn and Reason It fixes are; the work and the cell height do not move.)
         const tagLeft = kind === 'redo' && it.template === 'count-row' ? 'max(0mm, calc(var(--ws-koin, 0mm) + 0.5mm))' : '0';
         // (rowcap-s2 F3: every tag starts past the number tab, TAB_CLEAR_LEFT; master's REDO count-row inset kept - the larger wins)
-        const shownWork = `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
+        // (a partition's bars are printed, its diagram is what the pupil wrote: the tag stands over the diagram, not over the gap between them -
+        // critic lf-algebra r1 D11)
+        const overDiagram = partitionFix && !story && kind !== 'draw' && /<span class="fm-pw" /.test(body);
+        const tagAt = (html) => (overDiagram ? html.replace(/(<(?:span|div)[^<>]*? style=")([^"]*"[^<>]*>)(?=<span class="fm-pw" )/, `$1position:relative;$2<span class="mq-pupiltag" style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:50%;transform:translateX(-50%)">${esc(who)} ${verb}:</span>`) : html);
+        const shownWork = overDiagram ? `<div class="mq-judge-work" style="position:relative${workW}">${task}${tagAt(noLeadMargin(pupilInk(body)))}`
+            + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>'
+            : `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
             + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>';
         const box = (id, w, text) => blank({ id, kind: 'number', shape: 'box', widthMm: w, graded: false }, c, slotOnly(key, id)) + (text ? '' : '');
         let fix = '';

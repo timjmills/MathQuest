@@ -43,6 +43,8 @@ export const ROUTINES = {
         // one row of two diagrams under them (sheet/paginate.js fillRest); six problems ran to a second page that held one row)
         // (at L the two bar rows fill the page with the step strip: a row of diagrams no longer fits under them)
         practiceShapesBySize: { M: [[4, 2]], L: [[2, 1]] },
+        // (critic r1 MN3: page 1 TEACHES the bars, so every panel is a full-width row, the bars under the diagram - as compose / name below)
+        chartWide: true, chartRow: false, guidedRows: 1, headFirst: true,
     },
 };
 // (mnTask compose / name - A18: every chart panel is a full-width row, the step's words over the drawing; the bars stand in one
@@ -51,7 +53,7 @@ export const ROUTINES = {
 // Their own four steps, the provider's worked steps)
 ROUTINES['mixed-partition'].byOption = {
     // (no bars on the page: two diagrams a row from the first problem, so three rows fill the M page)
-    model: { none: { practiceShapesBySize: { M: [[6, 2]], L: [[4, 2]] } } },
+    model: { none: { chartWide: false, headFirst: false, practiceShapesBySize: { M: [[6, 2]], L: [[4, 2]] } } },
     mnTask: {
         // (a part box for every whole: each problem is a full-width row)
         ones: { practiceShapesBySize: { M: [[3, 1]], L: [[2, 1]] } },
@@ -77,11 +79,12 @@ for (const [id, task] of [['mixed-compose', 'compose'], ['mixed-name', 'name']])
 Object.freeze(ROUTINES);
 
 const MN_WARMUP = [
-    { key: 'fractions:write_fraction', opts: { model: ['bar'] }, why: 'The part bar is a fraction: the shaded parts of the parts in one whole.' },
+    // (halves, quarters and eighths beside thirds and fifths: the two cells never show the same bar - critic r1 MN4)
+    { key: 'fractions:write_fraction', opts: { model: ['bar'], denoms: [2] }, why: 'The part bar is a fraction: the shaded parts of the parts in one whole.' },
     // (two cells of one height: a shade-it bar beside a write-it bar left a 35 % band under the shorter one at L)
     // ('What fraction is shaded?' only (forms [0]): the pick-a-model form's fraction stood 0.1 mm from the cell's number tab
     // in the half-width Warm-up cell at L - ws-empty-band TAB-CLEAR - and the part's instruction named two tasks)
-    { key: 'fractions:identify', opts: { model: ['bar'], forms: [0] }, why: 'A bar cut into equal parts: count the parts in one whole.' },
+    { key: 'fractions:identify', opts: { model: ['bar'], forms: [0], denoms: [3, 5] }, why: 'A bar cut into equal parts: count the parts in one whole.' },
 ];
 const MN_MIX = [{ key: 'fractions:write_fraction', opts: { model: ['bar'] } }, { key: 'fractions:shade_fraction', opts: { model: ['bar'] } }];
 

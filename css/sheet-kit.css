@@ -673,6 +673,17 @@
 /* (the five-column rows 2 mm taller than the three-column table's: a 6-row table with the frames under it filled 66 % of the
    one-cell page at M, a 31 % band under the frames - ws-empty-band EB-BAND) */
 :is(.ws-page,.ws-sheet) .mq-table.mq-cols5 td{height:calc(var(--ws-hw) + 5mm)}
+/* Stretch over fractions (lf-algebra critic r1 D8 / D9): two equal columns a mixed number is written in, rows two writing lines tall,
+   the numbers beside their stacked fraction. Additive: only a task that declares `fractions` carries the class. */
+:is(.ws-page,.ws-sheet) .mq-table.mq-stfrac{table-layout:fixed;width:104mm}
+:is(.ws-page,.ws-sheet) .mq-table.mq-stfrac td,:is(.ws-page,.ws-sheet) .mq-table.mq-stfrac td:first-child{width:52mm;height:calc(2 * var(--ws-hw) + 1mm)}
+:is(.ws-page,.ws-sheet) .mq-stfrac .mq-stnum{font-style:normal;display:inline-flex;align-items:center;gap:1mm;font-size:calc(var(--ws-digit) * .8)}
+
+/* The boxes a judged mixed number is written in (True or False?, Reason It): Error Analysis' fix boxes, its digits (lf-algebra critic
+   r1 D5 / MN6). Additive: only `.mq-boxans`, drawn by roles/compose.js for a mixed-number partition. */
+:is(.ws-page,.ws-sheet) .mq-boxans .ws-box{height:calc(var(--ws-hw) + 4mm);min-height:calc(var(--ws-hw) + 4mm);display:inline-flex;align-items:center;justify-content:center;font-size:var(--ws-digit);font-weight:700;line-height:1}
+:is(.ws-page,.ws-sheet) .mq-boxeq .mq-boxans{row-gap:2mm !important}
+:is(.ws-page,.ws-sheet) .mq-boxeq .mq-boxans .ws-box{height:calc(var(--ws-hw) + 2mm);min-height:calc(var(--ws-hw) + 2mm)}
 
 /* Quick review (Pre-skill Check, critic qreview r2 F4): a review cell's prompt stands at the cell's top, right of the number tab and
    level with its row's other prompts; the drawing follows it and the spare height is the foot, where the key prints its label. The

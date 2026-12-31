@@ -35,7 +35,7 @@
 
 import {
     ctxOf, frameOf, layoutHeader, bandMetrics, planItem, gridPart, instructionPart, assemble, poolItems,
-    answerOf, opOf, operandsOf, esc, blank, writeLine, checkLine, slotKey,    judgeGroup,
+    answerOf, opOf, operandsOf, esc, blank, writeLine, checkLine, slotKey,    judgeGroup, stackSlashFracs,
 } from './compose.js';
 import { getProvider, renderCell } from '../index.js';
 
@@ -66,6 +66,9 @@ function providerTask(q, size) {
         // (optional, multiply_three_numbers 2026-12-31: the table as wide as the cell with taller rows, and one question to answer
         // in words under it - `ask`, its example answer `askKey` on the key - so the one-problem page is filled with work)
         wide: !!t.wide, ask: t.ask ? String(t.ask) : '', askKey: t.askKey ? String(t.askKey) : '',
+        // (optional, lf-algebra critic r1 D8 / D9: the table holds fractions - "1 1/4" - stacked over their bar, its columns equal and wide
+        // enough to write a mixed number in, its rows two writing lines tall; `minRows` when the number has fewer than three other ways)
+        fractions: !!t.fractions, minRows: Number(t.minRows) > 0 ? Number(t.minRows) : 3,
     };
 }
 
@@ -156,7 +159,7 @@ export function prepare(it, info = {}) {
     // PT-STC-1: 3 to 6 empty rows, and never more rows than the key can fill (a key row per
     // empty row, AK-2). A number with fewer than three other answers (0 x n, a prime product,
     // a sum of 2) is no open problem: the host deals another.
-    if (!task.basic && task.keyRows.length < 3) return null;
+    if (!task.basic && task.keyRows.length < (task.minRows || 3)) return null;
     const nRows = task.basic ? (EMPTY_ROWS[size] || 5) : Math.min(EMPTY_ROWS[size] || 5, task.keyRows.length);
     const slots = {};
     task.keyRows.slice(0, nRows).forEach((row, r) => row.forEach((v, c) => { slots[`st-${r}-${c}`] = v; }));
@@ -176,22 +179,25 @@ export function prepare(it, info = {}) {
     const wideCss = task.wide ? `<style>:is(.ws-page,.ws-sheet) .mq-table.mq-stwide{width:100%;table-layout:fixed}:is(.ws-page,.ws-sheet) .mq-table.mq-stwide td{height:${rowMm}mm;width:auto;min-width:0}:is(.ws-page,.ws-sheet) .mq-stretch-main:has(>.mq-stwide)>.mq-closing{width:100%}</style>` : '';
     const lineMm = size === 'L' ? 14 : 12;
     const askHtml = (c) => (task.ask ? `<div class="mq-stask" style="width:100%;margin-top:2mm"><div>${esc(task.ask)}</div>${[0, 1].map((k) => `<div class="mq-askline" style="height:${lineMm}mm;border-bottom:0.75pt solid #000;display:flex;align-items:flex-end">${!k && c.state === 'answered' && task.askKey ? `<b data-ws-ink="solid">${esc(task.askKey)}</b>` : ''}</div>`).join('')}</div>` : '');
+    // (fraction tables: a mixed number as it is written - its whole beside a stacked fraction, TY-7)
+    const F = !!task.fractions;
+    const cellTxt = (v) => (F ? stackSlashFracs(`<i class="mq-stnum">${esc(String(v))}</i>`).replace(/font-size:\.7em/g, 'font-size:.85em') : esc(String(v)));
     const render = (c) => {
         const head = `<tr>${task.columns.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>`;
-        const ex = `<tr class="mq-ex">${task.example.map((v) => `<td><span class="ws-trace" data-ws-ink="trace">${esc(String(v))}</span></td>`).join('')}</tr>`;
+        const ex = `<tr class="mq-ex">${task.example.map((v) => `<td><span class="ws-trace" data-ws-ink="trace">${cellTxt(v)}</span></td>`).join('')}</tr>`;
         let body = '';
         for (let r = 0; r < nRows; r++) {
             body += `<tr>${task.columns.map((_, col) => {
                 const v = c.state === 'answered' ? slots[`st-${r}-${col}`] : undefined;
                 // A "problems like this one" table (basic) has no single right entry: its cells and
                 // count are open answers, drawn but not graded, and the key says "Answers vary".
-                return `<td data-ws-slot="st-${r}-${col}" data-ws-shape="open"${task.basic ? ' data-ws-graded="0"' : ''}>${v !== undefined && v !== '' ? `<b data-ws-ink="solid">${esc(String(v))}</b>` : ''}</td>`;
+                return `<td data-ws-slot="st-${r}-${col}" data-ws-shape="open"${task.basic ? ' data-ws-graded="0"' : ''}>${v !== undefined && v !== '' ? `<b data-ws-ink="solid">${cellTxt(v)}</b>` : ''}</td>`;
             }).join('')}</tr>`;
         }
         return `${wideCss}<div class="mq-stretch">`
-            + `<div class="ws-story mq-prompt">${task.prompt.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`
+            + `<div class="ws-story mq-prompt">${task.prompt.map((l) => (F ? stackSlashFracs(`<div>${esc(l)}</div>`).replace(/font-size:\.7em/g, 'font-size:1em') : `<div>${esc(l)}</div>`)).join('')}</div>`
             + (task.figure ? `<div class="mq-stfig" style="display:block;width:100%">${figureHtml(task.figure, c)}</div>` : '')
-            + `<div class="mq-stretch-main"${task.closingUnder ? ` style="flex-direction:column;${task.wide ? 'flex-wrap:nowrap;' : ''}align-items:flex-start;gap:6mm"` : ''}><table class="mq-table mq-cols${task.columns.length}${task.wide ? ' mq-stwide' : ''}">${head}${ex}${body}</table>`
+            + `<div class="mq-stretch-main"${task.closingUnder ? ` style="flex-direction:column;${task.wide ? 'flex-wrap:nowrap;' : ''}align-items:flex-start;gap:6mm"` : ''}><table class="mq-table mq-cols${task.columns.length}${task.wide ? ' mq-stwide' : ''}${F ? ' mq-stfrac' : ''}">${head}${ex}${body}</table>`
             + `<div class="mq-closing"><div class="mq-frame">I found ${writeLine('st-found', c, key, 2, { graded: !task.basic })} answers.</div>`
             + judgeGroup('st-judge', `${checkLine('st-more', 'There are more.', c, key, { graded: false })}${checkLine('st-all', 'I found them all.', c, key, { graded: false })}`, 'mq-stjudge')
             + `</div>${askHtml(c)}</div></div>`;

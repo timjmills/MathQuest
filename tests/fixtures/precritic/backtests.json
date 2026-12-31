@@ -19556,6 +19556,26 @@
    }
   },
   {
+   "id": "mixed-page-r1",
+   "check": "NEW ws-mixed-page: WHOLE-BOX, BOXED-ANSWER, TEACH-BARS, STRETCH-COUNT, STRETCH-TABLE, FRACTION-ONCE, TAG-OVER, EA-TWO, EA-FIX, TITLE-FORM, WARM-DIFFER, PANELS, LABEL-PT, HINT-P1, CHECK-SEEN (each fires on the failed state)",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 MN1-MN8, D1-D13 (WDS 6, H1, H5, H9, H13)",
+   "browser": true,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "no whole box, answers on lines, no bars on the teaching pages, the example counted twice on Stretch"
+   },
+   "pass": {
+    "commit": "c3a4a34fb",
+    "state": "boxed answers, bars taught, distinct ways counted, two items on every judging page"
+   },
+   "command": "node tests/scripts/ws-mixed-page.cjs 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "mt-item-guards",
    "check": "ws-mult-three-unit: turn line only when it helps, no set twice on a page, products in the band, two ways with different first products, the bracket on the easier / known pair, wrong work, words, warm-up and open problems inside the skill",
    "kind": "commit-pair",

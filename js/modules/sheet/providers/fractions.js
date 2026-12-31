@@ -579,14 +579,16 @@ const mxw = (w, n, d) => (Number(n) ? (Number(w) ? `${w} and ${frw(n, d)}` : frw
 const whl = (n) => `${n} ${Number(n) === 1 ? 'whole' : 'wholes'}`;
 const partitionOf = (q) => { const p = payloadOf(q); return p && p.task === 'partition' ? p : null; };
 const MN_SAY = '__ is __ wholes and __.';
+// (critic r1 D4: compose MAKES the mixed number, so its frame says so; "whole" when the Model has one)
+const MN_SAY_COMPOSE = '__ wholes and __ make __.';
 const MN_BY_FORM = {
     two: { iCan: 'I Can split a mixed number into wholes and a fraction', instructionKey: 'mixed-partition',
         steps: ['Read the mixed number.', 'Write the whole number in the wholes box.', 'Write the fraction in the fraction box.', 'Say it.'] },
     ones: { iCan: 'I Can split a mixed number into ones and a fraction', instructionKey: 'mixed-ones',
         steps: ['Read the mixed number.', 'Write 1 in a box for each whole.', 'Write the fraction in the fraction box.', 'Say it.'] },
-    compose: { iCan: 'I Can write a mixed number from wholes and a fraction', instructionKey: 'mixed-compose',
+    compose: { iCan: 'I Can write a mixed number from wholes and a fraction', instructionKey: 'mixed-compose', say: MN_SAY_COMPOSE,
         steps: ['Read the wholes and the fraction.', 'Write the wholes first.', 'Write the fraction beside them.', 'Say it.'] },
-    name: { iCan: 'I Can name a mixed number from a model and split it', instructionKey: 'mixed-name',
+    name: { iCan: 'I Can name a mixed number from a model', instructionKey: 'mixed-name',
         steps: ['Count the full bars.', 'Write the mixed number.', 'Write the wholes and the fraction.', 'Say it.'] },
     eq: { iCan: 'I Can split a mixed number into wholes and a fraction', instructionKey: 'mixed-eq',
         steps: ['Read the mixed number.', 'Write the whole number after the equals sign.', 'Write the fraction after the plus sign.', 'Say it.'] },
@@ -601,7 +603,7 @@ const mnSayValues = (q) => {
     // (the frame says "wholes": one whole has its own sentence)
     return Number(p.w) === 1 ? `${mixed} is 1 whole and ${frac}.` : [mixed, p.w, frac];
 };
-const MN_STRINGS = Object.fromEntries(Object.entries(MN_BY_FORM).map(([k, d]) => [k, strings({ ...d, say: MN_SAY, sayValues: mnSayValues,
+const MN_STRINGS = Object.fromEntries(Object.entries(MN_BY_FORM).map(([k, d]) => [k, strings({ say: MN_SAY, ...d, sayValues: mnSayValues,
     vocabulary: ['mixed number', 'wholes', 'fraction', 'part-whole'], remember: 'Wholes first. Then the part.', lessonRule: 'Wholes first. Then the part.' })]));
 const mnFormOf = (p, opts) => {
     if (p) return p.form === 'eq' ? 'eq' : MN_BY_FORM[p.form] ? p.form : 'two';
@@ -609,9 +611,20 @@ const mnFormOf = (p, opts) => {
     return o.mnForm === 'eq' && o.mnTask !== 'compose' && o.mnTask !== 'name' ? 'eq' : o.mnTask === 'ones' ? 'ones' : o.mnTask === 'compose' ? 'compose' : o.mnTask === 'name' ? 'name' : 'two';
 };
 function mnStrings(ref = {}) {
-    return MN_STRINGS[mnFormOf(partitionOf(ref && ref.q), ref && ref.opts)](ref);
+    const p = partitionOf(ref && ref.q);
+    const s = MN_STRINGS[mnFormOf(p, ref && ref.opts)](ref);
+    return p && Number(p.w) === 1 && s && typeof s.say === 'string' ? Object.assign({}, s, { say: s.say.replace('wholes', 'whole') }) : s;
 }
 mnStrings.def = MN_STRINGS.two.def;
+
+/** The Opener's Steps when its Model draws the bars (card section 3, the lesson routine): they count the bars (critic r1 MN2). */
+const MN_OPENER_STEPS = {
+    two: ['Read the mixed number.', 'Count the full bars. Write the wholes.', 'Look at the last bar. Write the fraction.', 'Say it.'],
+    ones: ['Read the mixed number.', 'Count the full bars. Write 1 for each bar.', 'Look at the last bar. Write the fraction.', 'Say it.'],
+    compose: ['Read the wholes and the fraction.', 'Count the full bars. Write the wholes.', 'Look at the last bar. Write the fraction.', 'Say it.'],
+    name: ['Count the full bars. Write the wholes.', 'Look at the last bar. Write the fraction.', 'Write the wholes and the fraction in the boxes.', 'Say it.'],
+};
+const mnOpenerSteps = (q) => { const p = partitionOf(q); return p && p.model === 'bar' ? MN_OPENER_STEPS[mnFormOf(p)] || null : null; };
 
 function mnSteps(q) {
     const p = partitionOf(q);
@@ -711,48 +724,58 @@ const mnScreen = (q) => {
     return { steps: MN_SCREEN_STEPS[p.ones ? 'ones' : mnFormOf(p)].map((s) => s.replace('{parts}', parts).replace(/Write them/, one ? 'Write it' : 'Write them')) };
 };
 
+/**
+ * Every way to break w n/d into two parts, counted in d-ths and unordered: T = w x d + n parts, the pairs (a, T - a) with
+ * 1 <= a <= T / 2, so floor(T / 2) ways, the example (the wholes and the fraction) among them. Critic r1 MN7 / D7: "4 quarters and
+ * 2 quarters" repeated the example 1 + 2/4 under another name, and the count and the tick followed it. The rows a pupil finds first
+ * come first: a whole and the rest, the fraction shared, then the others.
+ */
+export function mixedSplits(w, n, d) {
+    const T = w * d + n;
+    const say = (k) => { const ww = Math.floor(k / d), nn = k % d; return nn ? `${ww ? `${ww} ` : ''}${nn}/${d}` : String(ww); };
+    const ways = [];
+    for (let a = 1; a <= T / 2; a++) if (a !== Math.min(n, T - n)) ways.push(a);
+    const rank = (a) => (a % d === 0 || (T - a) % d === 0 ? 0 : a < n ? 1 : 2);
+    ways.sort((x, y) => rank(x) - rank(y) || x - y);
+    return { total: Math.floor(T / 2), example: [String(w), say(n)], rows: ways.map((a) => [say(T - a), say(a)]) };
+}
+function mnOpen(q, info = {}) {
+    const p = partitionOf(q);
+    if (!p) return null;
+    const { w, n, d } = p;
+    const { total, example, rows } = mixedSplits(w, n, d);
+    // (PT-STC-1 wants 3 rows; with "Most wholes" at 1 in halves and quarters the most there are is 2, so that page prints 2)
+    const few = Number(p.most) === 1 && p.dens === 'halves-quarters';
+    if (rows.length < (few ? 2 : 3)) return null;
+    const units = (FRAC_NAME[d] || [])[1] || 'equal parts';
+    return {
+        prompt: [`Break ${w} ${n}/${d} into two parts in different ways.`, `Use wholes and ${units}. Write one way in each row.`],
+        columns: ['part', 'part'], example, keyRows: rows, total, fractions: true, minRows: few ? 2 : 3,
+        // the number's bars in one row over the table: the pupil shares them out (none past 3 wholes, as on every page)
+        figure: w <= 3 ? { template: 'frac-model', payload: { task: 'partition', w, n, d, form: 'bars', _barsRow: 170, _barTall: true, answer: { w, n, d } } } : null,
+    };
+}
+
 registerSkill('fractions:mixed_numbers_intro', {
     strings: mnStrings,
     misconceptions: ['concat-digits', 'all-parts-denominator', 'shaded-as-wholes', 'swapped-parts', 'counted-part-bar'],
     workedSteps: mnSteps,
+    openerSteps: mnOpenerSteps,
     screenHelp: mnScreen,
     wrongAnswer: mnWrong,
     wrongAnswers: (q) => mnWrongs(q).map((c) => chooseWrong(q, [c], { rotate: false })).filter(Boolean),
-    // Stretch (card Q8): the flexible partitions of the item's mixed number - a whole number and a mixed number (2 3/4 =
-    // 1 + 1 3/4), or a mixed number and a fraction (2 3/4 = 2 1/4 + 2/4); the standard partition is the example row
-    open: (q, info = {}) => {
-        const p = partitionOf(q);
-        if (!p) return null;
-        const { w, n, d } = p;
-        const rows = [];
-        for (let k = 1; k < w; k++) rows.push([String(k), mxw(w - k, n, d)]);
-        for (let a = 1; a < n; a++) rows.push([mxw(w, a, d), frw(n - a, d)]);
-        for (let k = 1; k < w; k++) for (let a = 1; a < n; a++) rows.push([mxw(k, a, d), mxw(w - k, n - a, d)]);
-        // (one whole has few of those: its two-fraction sums count too, 1 1/4 = 4/4 + 1/4 = 3/4 + 2/4 - 4.NF.B.3b)
-        if (w === 1) for (let a = d; a >= (d + n) / 2; a--) rows.push([frw(a, d), frw(d + n - a, d)]);
-        if (rows.length < (w === 1 ? 2 : 3)) return null;
-        return {
-            prompt: [`Write ${mxw(w, n, d)} as two parts in different ways.`, 'Write one way in each row.'],
-            columns: ['part', 'part'], example: [String(w), frw(n, d)], keyRows: rows, total: rows.length + 1,
-            // the number's picture over the table (stretch.js `figure`): its bars beside the part-whole of the standard partition,
-            // printed - the pupil reads the wholes and parts off it to find the other ways (and the page is not a lone table in a
-            // 230 mm cell: ws-empty-band EB-BAND 42-50 %)
-            figure: { template: 'frac-model', payload: { task: 'partition', w, n, d, form: 'shown', model: w <= 3 ? 'bar' : 'none', answer: { w, n, d } } },
-            // (a table of three or four ways at M: the closing frames under it, so the cell is not a 30 % band; at L the figure and
-            // the larger rows fill it, and the frames under it would run past the cell)
-            closingUnder: info.size !== 'L' && rows.length <= 4,
-        };
-    },
+    // Stretch (card Q8): the ways to break the item's mixed number into two parts of its own unit (2 3/4 = 1 + 1 3/4 = 2 1/4 + 2/4)
+    open: mnOpen,
     // capacity (card Q9, measured by ws-empty-band): a model row is a full-width row (M 3 / L 2 a page), a model-off
     // diagram half a row (M 6 / L 4); the template's footprint sizes each item from its own payload
     footprint: { kind: 'frac-model', factLike: false, maxCols: 2, measure: true },
     // no bar model where the page judges or tests: the Test is unaided (card 7a role:test), and Error analysis, True or False?
     // and Reason It judge a WRITTEN partition of a printed mixed number (their A / B panels hold the diagram, not the bars)
-    // (the opener's Model pane is half the page: the bars stood over the diagram and ran the page over - ws-cell-checks OVERFLOW;
-    // its Steps and the Scripted Model teach the bars. compose / name draw their bars whatever this says)
+    // (critic r1 MN2 / MN3: the Opener and lesson page 1 TEACH the bars, so they draw them - the Opener's Model is a full-width row.
+    // compose / name draw their bars whatever this says)
     // (null on every other role: contract.roleOptions then keeps the request's own opts - returning the copy it was handed turned an
     // absent opts into {}, so a lesson asked for by its skill alone never dealt its record's practice opts, dealPracticeOpts)
-    roleOpts: (role, opts) => (/^(test|error-analysis|check-it|true-false|reason|opener|lesson-opener)/.test(String(role)) ? Object.assign({}, opts, { model: 'none' }) : null),
+    roleOpts: (role, opts) => (/^(test|error-analysis|check-it|true-false|reason)/.test(String(role)) ? Object.assign({}, opts, { model: 'none' }) : null),
     // the Pre-skill check: the fraction and whole-number skills this one stands on (data.js order would give the presets
     // appended before it); nearest first
     // (on bars, the model this skill draws: a page of one picture)
