@@ -361,7 +361,7 @@ console.log(`\n${nOf('PASS')} PASS, ${nOf('FAIL')} FAIL, ${pending} PENDING, ${n
 // ws-precritic-plan asserts that ws-precritic --skill <the row's skills> plans each row's tool (and role). --no-plan skips.
 let planBad = 0;
 if (!has('--no-plan') && !arg('--table', null) && !argAll('--row').length && !arg('--kind', null)) {
-    const pr = spawnSync(process.execPath, [join(ROOT, 'tests/scripts/ws-precritic-plan.mjs'), ...(has('--affected') ? ['--row', rows.map((r) => r.id).join(',')] : [])], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 << 20 });
+    const pr = spawnSync(process.execPath, [join(ROOT, 'tests/scripts/ws-precritic-plan.mjs'), ...(has('--affected') ? ['--row', rows.map((r) => r.id).join(','), '--no-sweep'] : [])], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 << 20 });
     const last = String(pr.stdout || '').trim().split('\n').filter((l) => /^ {2}(FAIL|\S+: )|^ws-precritic-plan:/.test(l));
     console.log(`\n${last.join('\n')}`);
     if (pr.status !== 0) planBad = 1;

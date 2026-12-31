@@ -1251,5 +1251,5 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 ### Cheap checks first: maths, one-page sheets, widest numbers, affected old faults (2026-12-31)
 - Maths first: 740 skills, 453,744 problems, 112,814 keys worked out again in 70 s; no wrong key. It found 91 smaller faults on live skills (pinned),
   among them "Tap every multiple of 11" on charts that hold none. Two skills take 2 s. Stories and pictures are not judged.
-- `ws-backtest --affected` picked 17 of 986 rows on this branch (5 min). `ws-build-sheet --widest`: 26 page sets of Compare Numbers in 2.5 min.
+- `ws-backtest --affected` picked 10 of 986 rows on this branch (86 s). `ws-build-sheet --widest`: 26 page sets of Compare Numbers in 2.5 min.
 - Found on the way: a full `ws-precritic-plan` takes over 9 minutes and is red on master at `sizes-area4-L-overflow`.
