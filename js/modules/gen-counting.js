@@ -39,7 +39,7 @@ import { k2Twin, K2_SHAPES } from './sheet/index.js';
 import { optionsFor } from './skill-options.js';
 import { fadeRung } from './sheet/index.js';
 import { onNewPage } from './page-deal.js';
-import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartPiece, chartSentences, chartPageGridMax, chartAsked, chartLesson, chartPart } from './chart-giveaway.js';
+import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartPiece, sentencePlan, chartPageGridMax, chartAsked, chartLesson, chartPart } from './chart-giveaway.js';
 
 /* ================================================= P11 · the teacher's options (skill-options.js) */
 // The K-2 options P11_K2_OPTIONS declares (count to, objects, arrangement, support level, compare
@@ -1390,7 +1390,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                     // (the chart to 20 leaves printed the squares its page's twelve sentences start from and land on, no answer twice)
                     if (band === 20 && t < 250) {
                         const g = new Set(cand.map(atW));
-                        if (!chartSentences({ top: 20, gaps: g, count: 12, rnd: () => 0.5 }).every((x) => x && !g.has(x.dir === 'more' ? x.n + x.step : x.n - x.step))) continue;
+                        if (!sentencePlan({ top: 20, gaps: g, count: 12, rnd: () => 0.5 }).every((x) => x && !g.has(x.dir === 'more' ? x.n + x.step : x.n - x.step))) continue;
                     }
                 }
                 if (_lessonRows && Array.from({ length: C }, (_, c) => c).filter((c) => Array.from({ length: R }, (_, r) => r).every((r) => set.has(r * C + c))).length > 1) continue;

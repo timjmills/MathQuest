@@ -650,6 +650,9 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                     if (b >= 40) ws.forEach((w, i) => ws.slice(i + 1).forEach((v) => { const sh = w.gaps.filter((n) => v.gaps.includes(n)); if (sh.length > 2) out.push(`BAND-REASK ${at} ${x.part}: two windows both ask ${sh.join(', ')}`); }));
                                     const use = others.filter((it) => /more_less/.test(it.q.skillId || it.q.requestedSkillId || '')).map((it) => Number(it.q.ans)), twice = use.filter((n, i) => use.indexOf(n) !== i || gapSet.has(n));
                                     if (twice.length) out.push(`BAND-REASK ${at} ${x.part}: a sentence asks ${twice.join(', ')} again`);
+                                    // (found on 50 at L: "10 more than 23", then "10 less than 33" - the second line prints the first one's answer)
+                                    const sents = others.filter((it) => /more_less/.test(it.q.skillId || '')).map((it) => [Number(it.q.pv && it.q.pv.given), Number(it.q.ans)]), undo = sents.filter(([n, a], i) => sents.slice(i + 1).some(([m, c]) => m === a && c === n));
+                                    if (undo.length > sents.length / 6) out.push(`BAND-REASK ${at} ${x.part}: ${undo.length} of ${sents.length} sentences are undone by another (${undo.map(([n, a]) => `${n} and ${a}`).join(', ')})`);
                                 }
                                 if (on('BAND-SOLVE')) {
                                     const inW = (w, n) => w.rows.includes(Math.floor((n - 1) / 10)) && w.cols.includes((n - 1) % 10), pr = (w, n) => inW(w, n) && !w.gaps.includes(n);

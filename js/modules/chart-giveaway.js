@@ -115,15 +115,28 @@ export const chartPiece = () => PIECE;
 let SENTENCE = null;
 export const setChartSentence = (v) => { SENTENCE = v || null; };
 export const chartSentence = () => SENTENCE;
+/* The best of 300 plans (1-4 ms): no sentence undoes another ("10 more than 23", then "10 less than 33"), and as few start numbers
+ * twice as the chart allows. */
+export function chartSentences(o) {
+    let best = null, low = Infinity;
+    for (let t = 0; t < 300 && low > 0; t++) {
+        const plan = sentencePlan(o), xs = plan.filter(Boolean);
+        const undo = xs.filter((x) => x.dir === 'more' && xs.some((y) => y.dir === 'less' && y.step === x.step && y.n === x.n + x.step)).length;
+        const bad = (plan.length - xs.length) * 100 + undo * 10 + xs.length - new Set(xs.map((x) => x.n)).size;
+        if (bad < low) { low = bad; best = plan; }
+    }
+    return best;
+}
 /**
  * The `count` sentences read off a chart of 1 to `top` whose `gaps` are empty: 1 more, 1 less, 10 more, 10 less in turn (`steps`
  * names one step alone). Each starts on a printed number; no two have one answer, and none asks a number the chart asks, while the
  * chart holds enough (a matching of sentences to squares, `rnd` 0..1 seeded by the caller, so a page is the same page every time).
  */
-export function chartSentences({ top, gaps, count, step = 0, rnd }) {
+export function sentencePlan({ top, gaps, count, step = 0, rnd }) {
     const moves = step ? [[step, 'more'], [step, 'less']] : [[1, 'more'], [1, 'less'], [10, 'more'], [10, 'less']];
     const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const given = mix(Array.from({ length: top }, (_, i) => i + 1).filter((n) => !gaps.has(n)));
+    const given = Array.from({ length: top }, (_, i) => i + 1).filter((n) => !gaps.has(n));
+    const orders = Array.from({ length: count }, () => mix([...given]));
     const taken = new Map();   // (answer -> sentence)
     const out = new Array(count).fill(null);
     const ansOf = ([s, d], n) => (d === 'more' ? n + s : n - s);
@@ -132,7 +145,7 @@ export function chartSentences({ top, gaps, count, step = 0, rnd }) {
         const tried = new Set();
         const place = (k) => {
             const mv = moves[k % moves.length];
-            for (const n of given) {
+            for (const n of orders[k]) {
                 const a = ansOf(mv, n);
                 if (a < 1 || a > top || tried.has(a) || (!open && gaps.has(a))) continue;
                 tried.add(a);
