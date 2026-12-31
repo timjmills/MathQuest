@@ -24,6 +24,8 @@
 // KEY-SAME      the key's worked example and first lesson try carry the pupil page's marks in the same places (r6 D2).
 // LENGTHS-LIVE  "different digit counts" ticked deals such a pair, and the missing-0 step has a pair that needs it (r7 D5).
 // EDGE-ROOM     the Guided Model's marked line, its grey underline too, keeps 1.9 mm from its cell's rules (r9 D2).
+// EXAMPLE-FITS  with examples on the page (role `anchors`: independent, anchors sections) every example's line stands inside its
+//               own column (ws-slot-clip ex-group, 2026-12-31: two 7-digit numbers printed over the next state).
 // RULE-MID      a lesson's Rule box stands in the middle of its band, 1 mm clear of its rules (r11 D2).
 // STRIP-CLEAR   a lesson strip's descenders end 0.4 mm or more over the rule under it (r11 D1).
 // EQ-PRINTED    a lesson that teaches "=" prints an equal pair (r11 D3).
@@ -43,7 +45,7 @@ const arg = (k, d) => { const i = argv.indexOf('--' + k); return i > -1 ? argv[i
 const list = (v) => String(v || '').split(',').filter(Boolean);
 const ONLY = arg('only', '') ? list(arg('only')) : null;
 const on = (id) => !ONLY || ONLY.includes(id);
-const ROLES = list(arg('roles', 'independent,more-practice,guided,scripted-model,opener,lesson,test,review,error-analysis,true-false,reason-it,stretch,mixed-practice'));
+const ROLES = list(arg('roles', 'independent,more-practice,guided,scripted-model,opener,lesson,test,review,error-analysis,true-false,reason-it,stretch,mixed-practice,anchors'));
 const SIZES = list(arg('sizes', 'M,L'));
 const CASES = [
     ['three sizes', 'compare', { band: [99, 999, 9999] }],
@@ -74,7 +76,7 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
     for (const [tag, skillId, opts] of CASES) for (const role of ROLES) for (const size of SIZES) for (const seed of (/^(error-analysis|reason-it|guided|opener|scripted-model)$/.test(role) && [].concat(opts.band || [], opts.dp || []).length > 1 ? [4242, 5041, 5042, 5043, 5044, 5045] : [4242])) {
         const r = await page.evaluate(async ({ role, size, skillId, opts, seed }) => {
             try {
-                const r = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId, opts }], columns: 'auto' }], size, look: 'auto', paper: 'A4', seed, form: 'A', key: true, anchors: 'off' });
+                const r = await window.buildSheet({ role: role === 'anchors' ? 'independent' : role, sections: [{ skills: [{ categoryId: 'placevalue', skillId, opts }], columns: 'auto' }], size, look: role === 'anchors' ? 'ican' : 'auto', paper: 'A4', seed, form: 'A', key: true, anchors: role === 'anchors' ? 'sections' : 'off' });
                 return { html: window.sheetDocument(r.pupilHtml, 't', { paper: 'A4' }), key: /^(guided|opener|lesson)$/.test(role) ? window.sheetDocument(r.keyHtml, 't', { paper: 'A4' }) : '' };
             } catch (e) { return { error: String((e && e.message) || e).slice(0, 160) }; }
         }, { role, size, skillId, opts, seed });
@@ -152,7 +154,8 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             const cx = document.createElement('canvas').getContext('2d');
             const strip = [...document.querySelectorAll('.ws-band > .ws-strip:not(.ws-strip--say)')].map((st) => { const sp = st.querySelector('b'); const cs = getComputedStyle(sp); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const z = document.createElement('i'); z.style.cssText = 'display:inline-block;width:0;height:0'; sp.appendChild(z); const base = z.getBoundingClientRect().bottom; z.remove(); return (box(st).bottom - base - cx.measureText('gpqy').actualBoundingBoxDescent) / mm; }).filter((g) => g < 0.4).map((g) => `strip text ${g.toFixed(2)} mm from the rule under it`)[0] || '';
             const eq = [...document.querySelectorAll('.pv-compare')].some((e) => { const c = e.closest('.ws-cell').cloneNode(true); c.querySelectorAll('[data-ws-label]').forEach((x) => x.remove()); const k = [...c.querySelector('.pv-compare').children].filter((x) => !x.matches('[data-ws-slot]')).map((x) => x.textContent.trim()); return k.length === 2 && parseFloat(k[0].replace(/,/g, '')) === parseFloat(k[1].replace(/,/g, '')); });
-            return { ruleMid, strip, eq, loose, edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const exOut = [...document.querySelectorAll('.mq-anchor-state .pv-compare, .mq-anchor-one .pv-compare')].map((e) => { const h = box(e.closest('.mq-anchor-state, .mq-anchor')), l = box(e); return Math.max(h.left - l.left, l.right - h.right) / mm; }).filter((x) => x > -0.5).map((x) => `a worked example's line runs ${x.toFixed(1)} mm past its column`)[0] || '';
+            return { exOut, ruleMid, strip, eq, loose, edge, pulled, uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
         const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
@@ -171,6 +174,7 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             if (/It is 0\./.test(got.text) && !two.some(needs) && !/0/.test(got.model.join(''))) bad.push(`LENGTHS-LIVE ${at}: the missing-0 step and no pair that needs it`);
         }
         if (on('EDGE-ROOM') && got.edge && got.edge < 1.9) bad.push(`EDGE-ROOM ${at}: the Model's line stands ${got.edge.toFixed(1)} mm from its cell rule`);
+        if (on('EXAMPLE-FITS') && got.exOut) bad.push(`EXAMPLE-FITS ${at}: ${got.exOut}`);
         if (on('RULE-MID') && role === 'lesson' && got.ruleMid) bad.push(`RULE-MID ${at}: ${got.ruleMid}`);
         if (on('STRIP-CLEAR') && role === 'lesson' && got.strip) bad.push(`STRIP-CLEAR ${at}: ${got.strip}`);
         if (on('EQ-PRINTED') && role === 'lesson' && !got.eq) bad.push(`EQ-PRINTED ${at}: the page teaches "=" and prints no equal pair`);
