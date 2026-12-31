@@ -148,11 +148,13 @@ function _mnItem(q) {
     // compose and name read the number from the bars (A18): the bars are always drawn, so at most 3 wholes (four bars)
     const reads = o.task === 'compose' || o.task === 'name';
     const most = reads ? Math.min(3, o.wholes) : o.wholes;
-    const [w, n, d] = freshDeal(`mn:${o.denoms}:${most}`, () => {
-        const ww = randInt(1, most);
+    // (the fraction first, none twice until the set is used up - critic r1 D10 / MN17: every item of a page had 1/2 - then the wholes)
+    const pool = dens.flatMap((dd) => Array.from({ length: dd - 1 }, (_, i) => [i + 1, dd]));
+    const [n, d] = freshDeal(`mnf:${o.denoms}`, () => {
         const dd = dens[Math.floor(Math.random() * dens.length)];
-        return [ww, randInt(1, dd - 1), dd];
-    }, { sig: (v) => v.join(':'), window: 12 });
+        return [randInt(1, dd - 1), dd];
+    }, { sig: (v) => v.join(':'), window: Math.min(12, pool.length - 1), tries: 200 });
+    const [w] = freshDeal(`mn:${o.denoms}:${most}`, () => [randInt(1, most), n, d], { sig: (v) => v.join(':'), window: 12 });
     const onPage = Number.isFinite(state.itemIndex);
     // (the online worksheet is a screen: every card keeps the bars, as the practice card does - a page of cards with and
     // without them left short cards in tall rows, ws-empty-band)
@@ -162,6 +164,11 @@ function _mnItem(q) {
     const ones = o.task === 'ones';
     const payload = { task: 'partition', w, n, d, form, model, answer: { w, n, d } };
     if (o.form === 'eq' && o.task === 'ones') payload.ones = true;
+    // (the Stretch reads the band the page deals from: providers/fractions.js mnOpen)
+    payload.most = most; payload.dens = o.denoms;
+    // (the bars are on, but this place of the page prints without them, the hint fading: the lesson sheet - page 1 teaches the bars -
+    // draws them again, print-sheet.js, critic r1 MN3)
+    if (model === 'none' && !reads && o.model === 'bar' && o.form !== 'eq' && w <= 3) payload.faded = true;
     // ('ones' to 3 wholes or more: four part boxes need the full row, so every item of the page takes one - a page never mixes widths)
     if (o.form !== 'eq' && o.task === 'ones' && most >= 3) payload.fullRow = true;
     // (a page whose numbers reach 3 wholes: its bar models share one 2 x 2 area at M, frac-model.js pwGrid)

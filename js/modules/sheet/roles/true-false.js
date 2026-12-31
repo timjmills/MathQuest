@@ -48,7 +48,7 @@ export function prepare(it, info = {}) {
     // PT-TOF-2: a True statement needs no correction, so its key leaves the frame empty (critic r1/r2 R5: the key filled it,
     // telling the teacher to expect writing a pupil was never asked for); a False one writes the true answer there
     // (the frame is a sentence: its number carries the comma of the page's text, NUM-FMT)
-    if (place.kind === 'one') place.slots['tf-ans'] = run(place.slots['tf-ans']);
+    if (place.kind === 'one' && !place.boxes) place.slots['tf-ans'] = run(place.slots['tf-ans']);
     const frameKey = isFalse ? place.slots : Object.fromEntries(Object.keys(place.slots).map((k) => [k, '']));
     const key = slotKey(Object.assign({ 'tf-true': isFalse ? '' : '✓', 'tf-false': isFalse ? '✓' : '' }, frameKey), correct);
     // the short key's line (critic r1, B2): the judgement, then the answer the frame asks for
@@ -66,7 +66,22 @@ export function prepare(it, info = {}) {
     // page held one item and stood half white, PAGEFILL 48 %)
     const pw = it.q && it.q.cell && it.q.cell.template === 'frac-model' ? it.q.cell.payload || {} : {};
     const pwSide = pw.task === 'partition' && pw.model === 'bar' && pw.form !== 'eq' && place.kind === 'one';
+    // (critic r1 D5 / MN6: its answer is boxes 31 mm tall, so True / False stand one over the other and the frame beside them - under them
+    // the row cost the page its second row)
+    const judge = (c, st) => judgeGroup('tf-judge', `${checkLine('tf-true', 'True', c, key, { graded: false })}${checkLine('tf-false', 'False', c, key, { graded: false })}`, st ? `" style="${st}` : '');
+    const boxFrame = (c, stack) => `<div class="${isFalse ? '' : 'mq-tofblank '}${answerFrameCls(place)}" style="align-items:${stack ? 'flex-start' : 'center'};flex-direction:${stack ? 'column' : 'row'};gap:2mm 3mm;padding:0">`
+        + `<span>The answer is</span>${answerPlaceHtml(place, 'tf-ans', c, key)}</div>`;
     const render = (c, o = {}) => {
+        if (place.boxes) {
+            const side = c.size === 'L' && pw.form !== 'eq';
+            const full = Number(o.cols) <= 1 || !Number(o.cols);
+            const wMm = pwSide ? 112 : 96;
+            const work = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false, ...(isFalse && wrong.slots ? { shownSlots: wrong.slots } : {}), payload: Object.assign({}, o.payload || {}, side && pwSide ? { _barsRow: 112 } : {}) }));
+            if (side && full) return `<div class="mq-judge mq-tf" style="grid-template-columns:${wMm}mm minmax(0,1fr);column-gap:4mm;align-items:center"><div class="mq-judge-work">${work}</div>`
+                + `<div style="display:flex;flex-direction:column;gap:6mm;min-width:0">${judge(c, 'flex-direction:row;gap:8mm;padding:0')}${boxFrame(c, true)}</div></div>`;
+            return `<div class="mq-judge mq-tf"><div class="mq-judge-work">${work}</div>`
+                + `<div style="display:flex;align-items:center;gap:${full ? 14 : 7}mm;padding-left:${full ? 8 : 2}mm">${judge(c, 'flex-direction:column;gap:4mm;padding:0')}${boxFrame(c, !full)}</div></div>`;
+        }
         if (pwSide && c.size === 'L') {
             const w = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false, payload: Object.assign({}, o.payload || {}, { _barsRow: 112 }) }));
             return `<div class="mq-judge mq-tf" style="grid-template-columns:112mm minmax(0,1fr);column-gap:6mm;align-items:center">`

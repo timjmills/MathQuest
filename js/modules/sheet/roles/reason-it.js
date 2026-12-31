@@ -64,7 +64,7 @@ export function prepare(it, info = {}) {
     const place = place0.kind === 'list' && !place0.words ? { kind: 'none', slots: {}, parts: null } : place0;
     // (the frame is a sentence: its number carries the comma of the page's text, lf-ops-sizes critic r1 F14, NUM-FMT)
     const run = runningText(it);
-    if (place.kind === 'one') place.slots['ri-ans'] = run(place.slots['ri-ans']);
+    if (place.kind === 'one' && !place.boxes) place.slots['ri-ans'] = run(place.slots['ri-ans']);
     // (lead ruling F8, 2026-11-13: the pupil circles A or B and writes the answer ONCE - "__ is correct." asked the same choice a
     // second time; PT-RSN-4 "Circle A or B. The answer is __.")
     const key = slotKey(Object.assign({ 'ri-a': aRight ? 'A' : '', 'ri-b': aRight ? '' : 'B' }, place.slots), `${right}: ${run(correct)}`);
@@ -182,7 +182,9 @@ export function prepare(it, info = {}) {
     const resp = (c) => `<div class="mq-abresp" style="${topResp ? 'flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3mm' : respStyle}">`
         + `<div class="mq-abchoice"${ringsBeside ? ' style="gap:1mm;padding-left:0"' : ''}>${blank({ id: 'ri-a', kind: 'choice', shape: 'choice', text: 'A' }, c, key)}${blank({ id: 'ri-b', kind: 'choice', shape: 'choice', text: 'B' }, c, key)}</div>`
         // (a partition's answer line - "3 1/2 = 3 + 1/2" - goes under its words: in one line it took 80 mm and squeezed A and B at L)
-        + (place.kind !== 'one' ? '' : `<div class="${answerFrameCls(place, 56)}"${partition && !under ? ' style="flex-wrap:wrap;row-gap:5mm;white-space:normal;max-width:58mm"' : ''}>${partition ? '<span>The answer is</span><span style="white-space:nowrap">' : 'The answer is '}${answerPlaceHtml(place, 'ri-ans', c, key)}.${partition ? '</span>' : ''}</div>`)
+        // (critic r1 D5 / D6 / MN6: a partition's answer is written in boxes under its words, the same two lines on every item)
+        + (place.boxes ? `<div class="mq-frame" style="flex-direction:${under ? 'row' : 'column'};align-items:${under ? 'center' : 'flex-start'};gap:2mm"><span>The answer is</span>${answerPlaceHtml(place, 'ri-ans', c, key)}</div>`
+            : place.kind !== 'one' ? '' : `<div class="${answerFrameCls(place, 56)}"${partition && !under ? ' style="flex-wrap:wrap;row-gap:5mm;white-space:normal;max-width:58mm"' : ''}>${partition ? '<span>The answer is</span><span style="white-space:nowrap">' : 'The answer is '}${answerPlaceHtml(place, 'ri-ans', c, key)}.${partition ? '</span>' : ''}</div>`)
         + `</div>`;
     const head = (c) => (topResp ? `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin-bottom:3mm"><div style="flex:1 1 auto;min-width:0">${story(c).replace('margin-bottom:3mm;', '')}</div>${resp(c)}</div>` : story(c));
     // (STACKED, new layout only: the A / B tag stands in a left gutter beside the work, not in a 10 mm band over it - npr's two
