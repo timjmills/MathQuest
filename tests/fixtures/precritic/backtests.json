@@ -7154,8 +7154,8 @@
     "state": "115 fields on 38 templates change the skeleton but not the key (stack.op '+' -> '-', stack.unknown, stack.regroup, ...)"
    },
    "pass": {
-    "commit": "fdc35fb99",
-    "state": "the key is template + the skeleton hash: 0 findings on 46 judged templates"
+    "commit": "895f31b1",
+    "state": "the key is template + the skeleton hash, and the skeleton keeps the signs: 0 findings (fdc35fb99, the pass state until review-speed, read x and ÷ as letters, so 6 fields such as fact.op changed the drawing but not its key)"
    },
    "command": "node tests/scripts/ws-drawing-key.mjs --root {root}",
    "expect": {

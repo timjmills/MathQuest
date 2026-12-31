@@ -80,3 +80,7 @@ and build from the plan, instead of closing the holes a critic happens to find.
 | W3 the 1366 x 768 card of multiplication:multiply once gave two pictures | open: two states with `notation: across`; six renders of the card alone were identical; costs one extra page to grade, never a false OK | - |
 
 **Final confirmation (3008aa22): PASS 9 / 8 / 9 / 8**, by the r3 critic, on the fixes since r3 only. W3 stays open (one extra page to grade at most).
+
+**Deploy checks (PR 54, on master f2601c89):** every session 1 node gate compared with master. Found by them: the backtest row
+`drawing-key-complete` turned red, because its pass state (fdc35fb99) has the x / ÷ fault this lane fixed; its pass state is now
+895f31b1. A stricter shared check can turn an old row's PASS state red: run every row that uses a changed tool before the PR.
