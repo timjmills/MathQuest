@@ -31,6 +31,13 @@
 //   prompt ([data-review-prompt], a print verb first or a question) - "Quick review. Solve each one." does not say what to do.
 // PSC-REVIEW-ORDER: every review item's number is after every check item's number (a review band on page 1 of a two-page
 //   check was numbered 9-10 with the check's 11-16 on page 2).
+// (lf-roles critic qreview r2, 2026-12-31 - each check first:)
+// REVIEW-BANK: a review story cell prints no word bank holding a word the story never says ("boxes · days" beside a story of beads).
+// REVIEW-GIVEAWAY: a "how many tens" review cell never asks for ONE ("One rod is one ten." over one rod says the answer; "1 tens").
+// REVIEW-PLURAL: a prompt that says "numbers" / "each number" has two or more answers to write ("Write the missing numbers." over one box).
+// REVIEW-PROMPT-TOP: the prompts of one review row start at one height (within 1 mm).
+// KEYLABEL-FOOT: every key label stands in its cell's foot, one place on the whole key.
+// The R1 exemption: a page may stay without a band only while it is under 30 % white AND no whole row can be drawn (meta.reviewFit.rows).
 import { createRequire } from 'module';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -68,7 +75,9 @@ export function judge(b, own, grade) {
     const fitR = b.reviewFit || null;
     // (a review row is whole - at least two cells across - so the shortest row is the SECOND-shortest candidate at one column count)
     const shortest = fitR ? Math.min(Infinity, ...['h4', 'h3', 'h2'].map((k) => (fitR.cands || []).map((c) => c[k]).filter((h) => Number.isFinite(h)).sort((a, b) => a - b)[1]).filter((h) => Number.isFinite(h))) + 1 : Infinity;
-    const noRoom = !(rev && rev.length) && !!fitR && fitR.room - fitR.strip < shortest;
+    // (critic qreview r2 F3: or no whole row of cells the band may draw exists, on a page EB-PAGE accepts - under 30 % white)
+    const noRow = !!fitR && fitR.rows === 0 && fitR.room < 0.3 * (Number(fitR.body) || 0);
+    const noRoom = !(rev && rev.length) && !!fitR && (fitR.room - fitR.strip < shortest || noRow);
     const strips = (b.bands || []).filter((x) => !x.shared && x.instr && x.instr !== 'Quick review. Solve each one.').length;
     if (noRoom) return out.concat(b.again !== b.pupil ? [{ rule: 'PSC-REVIEW-DOMAINS', msg: 'R4 two builds with the same seed differ' }] : []);
     if (!/Quick review\. Solve each one\./.test(b.pupil || '') || !Array.isArray(rev) || !rev.length) F('PSC-REVIEW-DOMAINS', `R1 no "Quick review" band (instruction "Quick review. Solve each one." and plan.meta.review) on a page with room left under the check${fitR ? ` (room ${fitR.room} mm, strip ${fitR.strip}, shortest cell ${shortest.toFixed(1)} mm)` : ''}`);
@@ -157,7 +166,8 @@ function measureKeyLabels() {
                 if (wt.size > 1) split.push(w[0]);
             }
         }
-        out.push({ text: lab.textContent.trim(), label: box(lab.getBoundingClientRect()), cell: box(cell.getBoundingClientRect()), ink: ink ? { l: ink.l / mm, t: ink.t / mm, r: ink.r / mm, b: ink.b / mm } : null,
+        const pr = cell.querySelector('[data-review-prompt]');
+        out.push({ promptT: pr ? pr.getBoundingClientRect().top / mm : NaN, cellT: cell.getBoundingClientRect().top / mm, text: lab.textContent.trim(), label: box(lab.getBoundingClientRect()), cell: box(cell.getBoundingClientRect()), ink: ink ? { l: ink.l / mm, t: ink.t / mm, r: ink.r / mm, b: ink.b / mm } : null,
             color: getComputedStyle(lab).color, grey, keyAns: !!lab.closest('[data-ws-key-ans]'), lines: tops.size, split });
     }
     return out.map((c, i) => Object.assign(c, { n: i + 1 }));
@@ -222,6 +232,30 @@ export function reviewOrderBad(checkNs, reviewNs, where = '') {
     const early = reviewNs.filter((x) => x <= top);
     return early.length ? [{ rule: 'PSC-REVIEW-ORDER', msg: `${where}review item(s) ${early.join(', ')} are numbered inside the check (its last item is ${top})` }] : [];
 }
+/** REVIEW-BANK / -GIVEAWAY / -PLURAL over review cells' own data [{n, prompt, lines, bank, tens, answers}]. Pure. */
+export function reviewContentBad(cells, where = '') {
+    const out = [];
+    for (const c of cells || []) {
+        const story = (c.lines || []).join(' ').toLowerCase();
+        const stray = (c.bank || []).filter((w) => !new RegExp(`\\b${String(w).toLowerCase().replace(/s$/, '')}`).test(story));
+        if (stray.length) out.push({ rule: 'REVIEW-BANK', msg: `${where}review item ${c.n}: the word bank prints "${stray.join('", "')}", never said in the story` });
+        if (c.tens === 1) out.push({ rule: 'REVIEW-GIVEAWAY', msg: `${where}review item ${c.n}: one ten under "is one ten." gives the answer away and reads "1 tens"` });
+        if (/\b(?:numbers|each number)\b/i.test(c.plural || '') && c.answers === 1) out.push({ rule: 'REVIEW-PLURAL', msg: `${where}review item ${c.n}: "${c.plural}" with one answer` });
+    }
+    return out;
+}
+/** REVIEW-PROMPT-TOP over measured cells [{n, cellT, promptT}] in mm: cells of one row share cellT. Pure. */
+export function promptTopBad(cells, where = '') {
+    const rows = new Map();
+    for (const c of cells.filter((x) => Number.isFinite(x.promptT))) { const k = Math.round(c.cellT); (rows.get(k) || rows.set(k, []).get(k)).push(c); }
+    return [...rows.values()].filter((r) => Math.max(...r.map((c) => c.promptT)) - Math.min(...r.map((c) => c.promptT)) > 1)
+        .map((r) => ({ rule: 'REVIEW-PROMPT-TOP', msg: `${where}the prompts of review labels ${r.map((c) => c.n).join(', ')} start ${r.map((c) => (c.promptT - c.cellT).toFixed(1)).join(' / ')} mm under the cell top` }));
+}
+/** KEYLABEL-FOOT over measured labels [{n, label, cell}] in mm: the label's middle lies in the cell's last 8 mm. Pure. */
+export function keyLabelFootBad(cells, where = '') {
+    return cells.filter((c) => c.label && c.cell && c.cell.b - (c.label.t + c.label.b) / 2 > 8)
+        .map((c) => ({ rule: 'KEYLABEL-FOOT', msg: `${where}review answer ${c.n}: the key label "${c.text || ''}" is not in the cell's foot` }));
+}
 function selfTest() {
     const ok = { plan: { meta: { items: 12, review: [{ skill: 'placevalue:identify', domain: 'NBT' }, { skill: 'geometry:x', domain: 'G' }] } },
         pupil: 'Quick review. Solve each one. Check __/12 Review __/2', key: '<i data-review-label>Base Ten · Place value<i data-review-label>Geometry · Shapes<', again: null };
@@ -256,6 +290,15 @@ function selfTest() {
         ['INSTR prompt with a verb passes', reviewInstrBad([{ n: 9, choice: true, prompt: 'Shade 1/3.' }, { n: 10, choice: true, prompt: 'Is it a fact family?' }, { n: 11, choice: false, prompt: null }]).length, 0],
         ['ORDER review inside the check fails', reviewOrderBad([1, 2, 11, 12], [9, 10]).length, 1],
         ['ORDER review after the check passes', reviewOrderBad([1, 2, 3], [4, 5]).length, 0],
+        ['BANK filler words fail', reviewContentBad([{ n: 9, lines: ['Aya has 70 beads.'], bank: ['beads', 'boxes', 'days'] }]).length, 1],
+        ['BANK story words pass', reviewContentBad([{ n: 9, lines: ['3 cats and 2 dogs.'], bank: ['cats', 'dogs'] }]).length, 0],
+        ['GIVEAWAY one rod fails', reviewContentBad([{ n: 9, tens: 1 }, { n: 10, tens: 4 }]).length, 1],
+        ['PLURAL one box fails', reviewContentBad([{ n: 9, plural: 'Write the missing numbers.', answers: 1 }, { n: 10, plural: 'Write the missing numbers.', answers: 2 }, { n: 11, plural: 'Mark the number on the line.', answers: 1 }]).length, 1],
+        ['PROMPT-TOP uneven row fails', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 10, promptT: 18 }]).length, 1],
+        ['PROMPT-TOP two rows pass', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 60, promptT: 63 }]).length, 0],
+        ['KEYLABEL-FOOT top label fails', keyLabelFootBad([{ n: 1, label: { t: 1, b: 4 }, cell: { b: 50 } }, { n: 2, label: { t: 45, b: 49 }, cell: { b: 50 } }]).length, 1],
+        ['no drawable row under 30 % white: no fault', judge({ plan: { meta: { items: 8 } }, pupil: '__/8', key: '', again: '__/8', reviewFit: { room: 60, body: 230, rows: 0, strip: 9, cands: [{ h2: 25 }, { h2: 25 }] } }, [], 1).length, 0],
+        ['no drawable row over 30 % white: a fault', judge({ plan: { meta: { items: 8 } }, pupil: '__/8', key: '', again: '__/8', reviewFit: { room: 90, body: 230, rows: 0, strip: 9, cands: [{ h2: 25 }, { h2: 25 }] } }, [], 1).length > 0, true],
         ['KEYLABEL beside the ink passes', keyLabelBad([{ n: 1, label: { l: 41, t: 1, r: 45, b: 4 }, ink: { l: 5, t: 0, r: 40, b: 40 } }]).length, 0],
     ];
     const bad = t.filter(([, got, want]) => got !== want);
@@ -272,7 +315,10 @@ async function main() {
             // (lead A24: the L fact pages the 3-column / side rule filled, and the grade-3 window)
             { k: 'division:div_facts', size: 'L' }, { k: 'multiplication:mult_facts', size: 'M' }, { k: 'multiplication:mult_facts', size: 'L' },
             // (critic qreview r1 PSC-REVIEW-ORDER: a two-page check whose page 1 takes review rows - lead A24 item 1b)
-            { k: 'subtraction:sub_wp_20', size: 'L' }];
+            { k: 'subtraction:sub_wp_20', size: 'L' },
+            // (critic qreview r2: the filler bank, the one rod, the one-gap chart, and three pages with little room at L)
+            { k: 'decimals:add_decimal', size: 'M', seed: 724556 }, { k: 'decimals:add_decimal', size: 'L' }, { k: 'subtraction:sub_facts', size: 'M' }, { k: 'subtraction:sub_facts', size: 'L', seed: 683953 },
+            { k: 'conversions:f_to_d', size: 'L' }, { k: 'area_perimeter:perimeter_intro', size: 'L' }, { k: 'fractions:identify', size: 'L' }];
     // (--only R1,R2: the rules to judge - an older backtest row pins the rules it was written for)
     const only = arg('only', null) ? new Set(arg('only').split(',')) : null;
     const seed = Number(arg('seed', '7'));
@@ -290,12 +336,17 @@ async function main() {
                 // (REVIEW-TAG-ID: each review skill's own label, from SKILLS by category AND id, cleaned as SKILL_FULL_LABELS cleans it)
                 labels: (meta.review || []).concat(((meta.reviewFit || {}).cands || []).filter((x) => x.tag)).map((x) => { const [c2, s2] = x.skill.split(':'); const e = ((window.SKILLS || {})[c2] || []).find((y) => y && y.v === s2);
                     return e ? String(e.l || '').replace(/\s*\(Visual\)\s*$/i, '').replace(/\s*\(No Visuals?\)\s*$/i, '').replace(/^[\u{1F7E2}\u{1F7E1}\u{1F7E0}\u{1F534}\u{1F3B2}\u{1F522}\u{1F967}\u{1F4D0}\u{1F4CA}\u{1F524}\u{1F4CF}\u{1F500}\u{1F3AF}\u{1F52C}\u{1F9EE}\u{1F4CD}\u{1F4C8}\u2B1C\u{1F537}\u00BD]+\s*/u, '') : ''; }),
+                // (critic qreview r2: each review item's own cell data - the plan's items, by the review's skills)
+                content: (() => { const got = []; const seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o); if ((o.reviewSkill || o.keyTag) && (o.q || (o.item && o.item.q))) { got.push(o.item && !o.q ? Object.assign({}, o.item, { keyTag: o.keyTag }) : o); return; } for (const v of Object.values(o)) walk(v); }; walk(r.plan.pages);
+                    return got.map((it, i) => { const p = (it.q.cell && it.q.cell.payload) || {}; const tpl = it.q.cell && it.q.cell.template; const one = (it.q.keyParts || p.blanks || p.targets || p.marks || p.chips || []);
+                        return { n: i + 1, skill: it.reviewSkill, plural: it.reviewPrompt || '', lines: p.lines, bank: tpl === 'word-work' && !p.layout ? p.bank : [], tens: p.kind === 'tens' ? Number(p.ans) : null, answers: Array.isArray(one) && one.length ? one.length : null }; }); })(),
                 reviewGrades: (meta.review || []).map((x) => { const [c2, s2] = x.skill.split(':'); return { skill: x.skill, grade: String((window.getSkillGrade && window.getSkillGrade(s2, c2)) || '') }; }),
                 grade: (window.getSkillGrade && window.getSkillGrade(a.s)) || '' };
-        }, { c: categoryId, s: skillId, size: j.size, seed });
+        }, { c: categoryId, s: skillId, size: j.size, seed: j.seed || seed });
         const own = [j.k].concat(b.plan.meta.prereqs || []);
         const out = judge(b, own, b.grade);
         out.push(...gradeWindowBad(b.reviewGrades, b.grade));
+        if ((b.plan.meta.review || []).length && !(b.content || []).length) out.push({ rule: 'REVIEW-BANK', msg: 'the plan lists no review item (the content checks read nothing)' });
         const candTags = ((b.reviewFit || {}).cands || []).filter((x) => x.tag);
         const labelBy = new Map((b.plan.meta.review || []).concat(candTags).map((r, i) => [r.skill, b.labels[i]]));
         let printed = [];
@@ -310,7 +361,7 @@ async function main() {
                 await kp.emulateMediaType('print');
                 const kl = await kp.evaluate(measureKeyLabels);
                 out.push(...keyLabelBad(kl, ''));
-                out.push(...keyLabelGreyBad(kl), ...keyLabelWordsBad(kl));
+                out.push(...keyLabelGreyBad(kl), ...keyLabelWordsBad(kl), ...promptTopBad(kl), ...keyLabelFootBad(kl));
                 printed = kl.map((x) => x.text);
                 // (the pupil page: the printed numbers and the review cells' own prompts - read as markup, no layout needed)
                 const pp = await app.browser.newPage();
@@ -323,8 +374,10 @@ async function main() {
                 } finally { await pp.close(); }
                 out.push(...reviewOrderBad(cells.filter((c) => !c.review).map((c) => c.n), cells.filter((c) => c.review).map((c) => c.n)));
                 out.push(...reviewInstrBad(cells.filter((c) => c.review)));
+                for (const [i, c] of cells.filter((x) => x.review).sort((x, y) => x.n - y.n).entries()) if ((b.content || [])[i]) { b.content[i].plural = c.prompt || ''; b.content[i].n = c.n; }
             } finally { await kp.close(); }
         }
+        out.push(...reviewContentBad(b.content));
         out.push(...tagIdBad(b.plan.meta.review, (c, id) => labelBy.get(`${c}:${id}`), printed));
         // (and every candidate the band chose from - meta.reviewFit.cands carries each one's tag)
         out.push(...tagIdBad(candTags, (c, id) => labelBy.get(`${c}:${id}`), [], 'candidate: '));
