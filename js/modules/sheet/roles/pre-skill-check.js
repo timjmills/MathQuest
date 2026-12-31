@@ -90,11 +90,31 @@ export function reviewPromptOf(it, skills) {
     try { text = String(instructionText(instructionKeyOf([it], skills || []), [it]) || '').trim(); } catch (e) { text = ''; }
     return !text || REVIEW_PROMPT_PLAIN.test(text) ? '' : text;
 }
+/** One answer, one number: a prompt that says "numbers" / "each number" over a single gap is said in the singular (critic qreview r2 F6). Pure. */
+export function onePrompt(text, it) {
+    const q = (it && it.q) || {};
+    const p = (q.cell && q.cell.payload) || {};
+    const slots = q.keyParts || p.blanks || p.chips || [];
+    if (!Array.isArray(slots) || slots.length !== 1) return text;
+    return text.replace('Write the missing numbers', 'Write the missing number').replace('Mark each number', 'Mark the number');
+}
+/**
+ * A review item the band never prints (critic qreview r2; the band deals ANY live skill, so a cell's own fault lands on this page):
+ * a column story with its unit-word bank (filler words the story never says, VQ-3, and a write line no prompt explains), and one ten
+ * under "One rod is one ten." (the rule says the answer, over "1 tens"). Pure.
+ */
+export function reviewBarred(q) {
+    const c = (q && q.cell) || {};
+    const p = c.payload || {};
+    if (c.template === 'word-work' && !p.layout && Array.isArray(p.bank) && p.bank.length) return true;
+    return p.kind === 'tens' && Number(p.ans) === 1;
+}
 const promptEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** The bridge's per-item hook: a review pool's item (info.review) takes its prompt; every other item is returned untouched. */
 export function prepare(it, info = {}) {
     if (!info || !info.review || !it || typeof it.render !== 'function') return it;
-    const text = reviewPromptOf(it, info.skills);
+    if (reviewBarred(it.q)) return null;
+    const text = onePrompt(reviewPromptOf(it, info.skills), it);
     if (!text) return it;
     const r0 = it.render;
     it.render = (c, o) => {
@@ -106,6 +126,7 @@ export function prepare(it, info = {}) {
         return `<div class="ws-revprompt" data-review-prompt style="align-self:stretch;margin:0 0 1.5mm ${(2 * tab - 1).toFixed(1)}mm;font-size:${mt.textPt || 13}pt;line-height:1.25;text-align:left;color:#000;"><span>${promptEsc(words)}</span></div>${r0(c, o)}`;
     };
     it.reviewPrompt = text;
+    it.cellCls = [it.cellCls || '', 'mq-revcell'].join(' ').trim();
     return it;
 }
 // (lead ruling A24 item 1a, 2026-11-21: a 3-column choice for the stacked check bands and the Quick review rows)
@@ -718,7 +739,7 @@ export const REVIEW_ROW_SPREAD = 1.25;
 export const REVIEW_PAGE_WHITE = 0.3;
 /** A review row's room over its measure (hMinAt is the measure + 2 mm): 1 mm more keeps the ink off the row's rule (EB-CLIP) and
  *  stays within the row-stretch cap (drawn + 3 mm). */
-export const REVIEW_ROW_PAD_MM = 2.6;
+export const REVIEW_ROW_PAD_MM = 1;
 /** A review cell's ink fills at least this share of its cell's inner width at the band's columns (EB-SIDE: no side band of 30 %),
  *  when the bridge did not read the ink's side room (slackMm). */
 export const REVIEW_INK_MIN = 0.72;
@@ -740,11 +761,10 @@ const REVIEW_SKIP_TEMPLATES = { M: new Set(['legacy', 'frac-wall']), L: new Set(
 const REVIEW_SKIP_SKILLS = new Set(['composing:fraction_number_line']);
 const REVIEW_KEEP_PER_SET = 3;
 /**
- * KEYLABEL-CLEAR (lead A24 item 5, 2026-11-21): where a review answer's grey key label lies - in the clear strip ABOVE the ink
- * (right of the number tab) or UNDER it (the cell's foot), whichever holds the label's lines with REVIEW_LABEL_GAP_MM to spare
- * on each side - from the bridge's measure of the ink's top and bottom in the blank and the answered cell (measured[cols]
- * .inkTopMm / inkBotMm) in a cell `h` mm tall. {at: 'top'|'bottom', off} (mm from that edge, inside the border), or null when
- * neither strip holds it (the review passes the item over: the cell's content is never moved for its label). An item the bridge
+ * KEYLABEL-CLEAR (lead A24 item 5, 2026-11-21): where a review answer's grey key label lies - in the clear strip UNDER the ink
+ * (the cell's foot, critic qreview r2 F5: one place on the whole key), with REVIEW_LABEL_GAP_MM to spare - from the bridge's measure of the ink's top and bottom in the blank and the answered cell (measured[cols]
+ * .inkTopMm / inkBotMm) in a cell `h` mm tall. {at: 'bottom', off} (mm from that edge, inside the border), or null when
+ * the foot does not hold it (the review passes the item over: the cell's content is never moved for its label). An item the bridge
  * did not measure keeps the foot. The label's width is estimated at REVIEW_LABEL_EM of its letter size a character. Pure.
  */
 export const REVIEW_LABEL_GAP_MM = 0.2;
@@ -755,10 +775,21 @@ export const REVIEW_LABEL_DRAW_MM = 1.6;
 export const REVIEW_LABEL_TAIL_EM = 0.28;
 export const REVIEW_LABEL_SIDE_MM = 3;
 export const REVIEW_BAND_MAX = 0.27;
+// the letters' tails hang below a line-height 1 box (Andika's descent): the box stands 0.28 em above the cell's border
+const labelFootOff = (lineMm) => +Math.max(0.3, REVIEW_LABEL_TAIL_EM * lineMm).toFixed(2);
+/** The room a review cell takes over its measured minimum so that its key label's one line fits under the ink (critic qreview r2 F5:
+ *  every label in the foot, one place on the whole key), never under REVIEW_ROW_PAD_MM. Pure. */
+export function reviewPadMm(it, cols, hMin, ctx) {
+    const me = it && it.measured && it.measured[cols];
+    if (!me || !Number.isFinite(me.inkBotMm)) return REVIEW_ROW_PAD_MM;
+    const lineMm = (((ctx && ctx.s) || {}).letterPt || 9) * PT_MM;
+    const need = REVIEW_LABEL_DRAW_MM + lineMm + labelFootOff(lineMm) + REVIEW_LABEL_GAP_MM + 0.05;
+    return Math.max(REVIEW_ROW_PAD_MM, need - (hMin - me.inkBotMm));
+}
 export function keyTagPlace(it, cols, h, ctx) {
-    // (lf-roles critic qreview r1 KEYLABEL-WORDS, lead ruling A32-2: the label is ONE line in the foot strip, or the top strip right
-    // of the tab - never a side column, where 11-12 mm widths broke "Operat/ions"; the full "<domain> · <skill>" first, then the
-    // short tag (the domain name alone); an item neither holds is passed over. Widths on Andika's advance widths (textEm) + 5 %.)
+    // (lf-roles critic qreview r1 KEYLABEL-WORDS, lead ruling A32-2: the label is ONE line in the foot strip
+    // - never a side column, where 11-12 mm widths broke "Operat/ions"; the full "<domain> · <skill>" first, then the
+    // short tag (the domain name alone); an item the foot cannot hold is passed over. Widths on Andika's advance widths (textEm) + 5 %.)
     const me = it && it.measured && it.measured[cols];
     const s = (ctx && ctx.s) || {};
     const pt = s.letterPt || 9;
@@ -768,14 +799,11 @@ export function keyTagPlace(it, cols, h, ctx) {
     const nominal = cellWidthMm(cols, LIVE_W_MM, ctx && ctx.look).nominal;
     const border = 0.3;
     const G = REVIEW_LABEL_GAP_MM;
-    // the letters' tails hang below a line-height 1 box (Andika's descent): the box stands 0.28 em above the cell's border
-    const footOff = +Math.max(border, REVIEW_LABEL_TAIL_EM * lineMm).toFixed(2);
+    const footOff = labelFootOff(lineMm);
     const footW = nominal - 3 - 2 * border;
-    const topW = footW - (2 * (s.tabMm || 5) + 1);
     // (the drawn cell stands up to 0.5 mm shorter than its row and its content up to 0.8 mm lower than the measure read it -
-    // measured on div_facts L, Analog and Digital Time: REVIEW_LABEL_DRAW_MM comes off the foot's strip, 0.3 mm off the top's)
+    // measured on div_facts L, Analog and Digital Time: REVIEW_LABEL_DRAW_MM comes off the foot's strip)
     const footFree = me && Number.isFinite(me.inkBotMm) ? h - me.inkBotMm - REVIEW_LABEL_DRAW_MM : null;
-    const topFree = me && Number.isFinite(me.inkTopMm) ? me.inkTopMm - 0.3 : null;
     for (const text of texts) {
         const w = wOf(text);
         // (an item the bridge did not measure keeps the foot, on one line where it fits the width)
@@ -783,7 +811,6 @@ export function keyTagPlace(it, cols, h, ctx) {
         // (the foot's label stands `footOff` above the cell's bottom edge, so the strip under the ink less that and the gap holds it)
         // (at 0.3 mm the letters' tails sat on the cell's border and ws-cell-checks read OVERFLOW on every key)
         if (w <= footW && footFree - lineMm - footOff >= G) return { at: 'bottom', off: footOff, text };
-        if (topFree !== null && w <= topW && topFree - lineMm >= 2 * G) return { at: 'top', off: +Math.max(border, (topFree - lineMm) / 2 - border).toFixed(2), text };
     }
     return null;
 }
@@ -812,7 +839,7 @@ export function reviewRows(input, ctx, m, room) {
     const rowsBySet = new Map();
     for (const cols of [4, 3, 2]) {
         const { inner, nominal } = cellWidthMm(cols, LIVE_W_MM, ctx.look);
-        const hOf = (it) => hMinAt([it], cols, ctx) + REVIEW_ROW_PAD_MM;
+        const hOf = (it) => { const h0 = hMinAt([it], cols, ctx); return h0 + reviewPadMm(it, cols, h0, ctx); };
         const ok = cands.filter((it) => {
             if (skipT.has(tplOf(it)) || REVIEW_SKIP_SKILLS.has(it.reviewSkill) || !fitsAt([it], cols, ctx) || hOf(it) > space) return false;
             // (KEYLABEL-CLEAR: its key label must have a clear strip at its own height - a taller row only adds room at the foot)
@@ -828,7 +855,7 @@ export function reviewRows(input, ctx, m, room) {
             if (acc.length === k) {
                 const hs = acc.map(hOf);
                 if (Math.max(...hs) > Math.min(...hs) * REVIEW_ROW_SPREAD) return;
-                const h = hMinAt(acc, cols, ctx) + REVIEW_ROW_PAD_MM;
+                const h = Math.max(hMinAt(acc, cols, ctx) + REVIEW_ROW_PAD_MM, ...hs);
                 if (h > space) return;
                 // (EB-BAND, measured 2026-11-21 on mult_facts M: a 20.5 mm equation cell under a 3 mm row room left 33.9 % empty under its
                 // ink - every cell of the row keeps its empty band under REVIEW_BAND_MAX of the row, from the measured ink bottom)
@@ -854,6 +881,8 @@ export function reviewRows(input, ctx, m, room) {
         for (const r of list) if (kept.length < REVIEW_KEEP_PER_SET && !kept.some((k) => Math.abs(k.h - r.h) < 2)) kept.push(r);
         rows.push(...kept);
     }
+    fit.rows = rows.length;
+    fit.body = +Number(m.budget).toFixed(1);
     // 2. the best set of rows with no domain twice: most items, then the most room filled, then the earliest candidates
     let best = null;
     const better = (a, b) => (!b || a.n > b.n || (a.n === b.n && (a.used > b.used + 0.05 || (Math.abs(a.used - b.used) <= 0.05 && a.rank < b.rank))));
@@ -871,7 +900,7 @@ export function reviewRows(input, ctx, m, room) {
     dfs(0, [], 0, 0, 0, new Set());
     if (!best) return null;
     const ordered = best.rows.slice().sort((a, b) => REVIEW_DOMAINS.indexOf(a.domains[0]) - REVIEW_DOMAINS.indexOf(b.domains[0]))
-        .map((r) => Object.assign({}, r, { its: r.its.map((it) => Object.assign({}, it, { keyTagAt: Object.assign({ cols: r.cols, h: +r.h.toFixed(1), inkTop: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkTopMm : null, inkBot: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkBotMm : null, inkR: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkRightMm : null }, keyTagPlace(it, r.cols, hMinAt([it], r.cols, ctx) + REVIEW_ROW_PAD_MM, ctx) || { at: 'bottom', off: 0.8, text: it.reviewShort || it.reviewTag }) })) }));
+        .map((r) => Object.assign({}, r, { its: r.its.map((it) => Object.assign({}, it, { keyTagAt: Object.assign({ cols: r.cols, h: +r.h.toFixed(1), inkTop: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkTopMm : null, inkBot: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkBotMm : null, inkR: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkRightMm : null }, keyTagPlace(it, r.cols, r.h, ctx) || { at: 'bottom', off: 0.8, text: it.reviewShort || it.reviewTag }) })) }));
     return { rows: ordered, n: best.n, used: best.used + m.strip, items: ordered.flatMap((r) => r.its) };
 }
 
