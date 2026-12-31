@@ -10,6 +10,12 @@ Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill p
 
 ## Now
 
+- **2026-12-31 - mixed-number partition, fixes of critic round 1 (three skills; w-fixB c3a4a34fb).** Whole box drawn on paper; True or False? and
+  Reason It answered in boxes; bars and bar-counting steps on the Opener and lesson page 1; Stretch counts distinct unordered ways (the example is
+  one of the count); no fraction twice on a page until the set is used; two items on every Error Analysis and Reason It page; task "ones" shows its
+  bars in one row on screen. New gate `ws-mixed-page` (backtest `mixed-page-r1`). Next: the lead's precritic, then critic round 2.
+
+
 - **2026-12-31 mixed numbers (branch w-mixed), ready for its first critic.** `fractions:mixed_numbers_intro` and its presets
   `write_mixed_from_parts`, `name_mixed_from_model`: frac-model `partition` cells fill M and L on every role and option value; compose / name
   print 2 by 2 at full bar size (M three full-width rows, L two). Last fixes: screen help steps; a printed wrong answer fills every box
