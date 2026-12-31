@@ -154,7 +154,7 @@ function geometry(items, input, cap = {}) {
     // critic r2 N4 (PT-OPN-6: one Guided column gives 2 rows): a page of count rows - each a full-width line - takes a second
     // Guided row where the page would otherwise end in a blank band; the Independent rows are fitted first, so none is lost
     let gRows = 1;
-    if (first && first.template === 'count-row' && gc === 1 && (cap.gMax === undefined || cap.gMax >= 2) && used + gH + held <= m.budget) { gRows = 2; used += gH; }
+    if (first && (first.template === 'count-row' || (first.footprint && first.footprint.inkHMm)) && gc === 1 && (cap.gMax === undefined || cap.gMax >= 2) && used + gH + held <= m.budget) { gRows = 2; used += gH; }
     const spare = Math.max(0, m.budget - used - held);
     const rowsThatGrow = gRows + iRows;
     // (ROW-STRETCH CAP, layout.rowCapMm: a row of declared templates grows at most their writing room past its drawn height;
@@ -269,7 +269,7 @@ export function plan(input = {}) {
     const lesson = Math.max(1, Number(input.lesson) || 1);
     const frame = frameOf({ skills: input.skills || [], input, tabId: `Lesson ${lesson}`, score: slotScore(indep) });
     const key = instructionKeyOf(guided.length ? guided : items, input.skills);
-    const traced = (it) => (c, o) => it.render(c, Object.assign({}, o, c.state === 'blank' && answerOf(it) ? { shown: answerOf(it), ink: 'trace' } : {}, c.state === 'blank' ? modelPayloadOf(it, o, true) : {}));
+    const traced = (it) => (c, o) => it.render(c, Object.assign({}, o, c.state === 'blank' && answerOf(it) ? { shown: answerOf(it), ink: 'trace' } : {}, modelPayloadOf(it, o, true)));   // (the key's Model is the pupil page's, AK-1)
     // keyList (critic r2, R2-2): the second Model cell is the pupil's to write - the short key lists it
     const modelItems = models.map((it, i) => Object.assign(planItem(it, { cols: g.mc, level: i === 0 ? 3 : 2, nolabel: true, model: ctx.look === 'daily', render: i === 0 ? traced(it) : undefined }), i > 0 ? { keyList: 'Model' } : {}));
     const sections = [];

@@ -1209,7 +1209,7 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
     const withHint = (html) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace">${hintHtml}</div></div>`;
     return (c, o) => {
         if (c.state !== 'blank') {
-            const html = it.render(c, o);
+            const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
             if (hintLine) return withHint(cue(html));
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }

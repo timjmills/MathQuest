@@ -437,6 +437,12 @@ export function weDoRender(it, i, liveMm) {
             const steps = workedStepsOf(it);
             if (t && t.guidedStepOne && steps.length > 1) return t.stepState(Object.assign({}, it.q.cell.payload), steps.map((s) => ({ marks: s.marks || [] })), 0, c);
         }
+        // (the key's first compare try keeps the pupil page's step 1 marks, the sign written in: AK-1, critic r6 D2)
+        if (answered && i === 0) {
+            const t = stepTemplateOf(it);
+            const steps = workedStepsOf(it);
+            if (t && t.guidedStepOne && t.modelPayload && steps.length > 1) return t.render(Object.assign({}, it.q.cell.payload, t.statePayload(it.q.cell.payload, steps, 0).payload), c);
+        }
         // An array-and-turn Guided cell 1 (the detailed lesson maker, lesson 3a): step 2 done in grey - the
         // first product traced; the turned fact stays the pupil's (the Critical Atom).
         if (!answered && i === 0 && it.q && it.q.cell && it.q.cell.template === 'arrays-turn' && it.q.cell.payload && it.q.cell.payload.type === 'both') {

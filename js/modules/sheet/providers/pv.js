@@ -794,7 +794,7 @@ const isDecimalItem = (p) => !!p && Number(p.dp) > 0;
 const COMPARE_WHOLE = {
     iCan: 'I Can compare numbers with <, > and =',
     instructionKey: 'compare',
-    steps: ['Count the digits: more digits is bigger.', 'Same count: find the first different digit from the left.', 'The bigger digit is the bigger number.'],
+    steps: ['Count the digits: more digits is bigger.', 'Same count: find the first different digit from the left.', 'Bigger digit, bigger number. All the same? Write =.'],
     say: '__ is __ __.',
     sayBank: 'less than · greater than · equal to',   // (the Opener's blank frame carries its relation words; critic r5 D6)
     sayValues: (q) => { const p = pvOf(q); return p.a !== undefined ? [p.a, q.ans === '>' ? 'greater than' : q.ans === '<' ? 'less than' : 'equal to', p.b] : null; },
@@ -806,10 +806,10 @@ const COMPARE_WHOLE = {
 const compareDec = (missing, most) => Object.assign({}, COMPARE_WHOLE, {
     sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
     // (one routine that decides every pair of the page - 576 and 595, 16.5 and 30.4, 75.8 and 75.03 - critic r5 D2)
-    steps: ['Count the whole-part digits: more is bigger.', 'Same count: find the first different digit from the left.', missing ? 'No digit there? It is 0. Bigger digit, bigger number.' : 'Bigger digit, bigger number. All the same? Write =.'],
+    steps: ['Count the whole-part digits: more is bigger.', 'Same count: find the first different digit from the left.', ...(missing ? ['No digit there? It is 0.'] : []), 'Bigger digit, bigger number. All the same? Write =.'],
     remember: missing ? 'Whole parts first. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
     lessonRule: missing ? 'No digit there? It is 0. So 4.5 = 4.50.' : 'Whole parts first. Then the first different digit.',
-    lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
+    lessonSteps: ['Count the whole-part digits.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
 });
 
 /** A step's own Guided hint: where to look, never the sign (PT 2.3 "holds none of its answer"; critic r5 D3). */
@@ -820,7 +820,7 @@ function compareSteps(q) {
     const p = pvOf(q);
     if (p.a === undefined) return [];
     // (a page that deals decimals counts the WHOLE-PART digits, whole numbers and decimals alike: "more digits" is false after the point)
-    const w = p.decimals ? 'whole ' : '';
+    const w = p.decimals ? 'whole-part ' : '';
     const digitsOf = (n, bare) => `${COUNT_WORD[n] || n}${bare ? '' : ` ${w}digit${n === 1 ? '' : 's'}`}`;
     if (isDecimalItem(p) && decimalDecision(p.a, p.b).kind !== 'whole') {
         const dd = decimalDecision(p.a, p.b);
@@ -831,7 +831,7 @@ function compareSteps(q) {
         const first = step(`Both have ${digitsOf(wDigits)}.`, [{ slot: 'count', value: `${wDigits},${wDigits}` }]);
         if (dd.kind === 'equal') {
             return [first,
-                step(dd.fa === dd.fb ? `Every digit is the same: ${A} and ${B}.` : `Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
+                Object.assign(step(dd.fa === dd.fb ? `Every digit is the same: ${A} and ${B}.` : `Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]), { hint: 'Look at every digit.' }),
                 step(`Write ${rel(A, '=', B)}.`, [answer])];
         }
         const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
@@ -855,7 +855,7 @@ function compareSteps(q) {
         return [step(`Both have ${digitsOf(d.la)}.`, [count]),
             // (critic r2 N7: the step names the digits it judges, so the Guided cue - hintOf, the first step that names a number
             // - is this step, the one that decides "=", never "Both have three digits.")
-            step(`Every digit is the same: ${A} and ${B}.`, [{ slot: 'digits', value: 'all' }]),
+            Object.assign(step(`Every digit is the same: ${A} and ${B}.`, [{ slot: 'digits', value: 'all' }]), { hint: 'Look at every digit.' }),
             step(`Write ${rel(A, '=', B)}.`, [answer])];
     }
     return [step(`Both have ${digitsOf(d.la)}.`, [count]),

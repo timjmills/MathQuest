@@ -847,21 +847,29 @@ function pvRenderBody(p, ctx0) {
                         + `<span data-pv-box="1" style="position:absolute;left:-0.5mm;right:-0.5mm;top:-0.12em;bottom:-0.5mm;border:1.5pt solid ${ink};border-radius:0.8mm;"></span></span>`;
                     const side = (n, who) => {
                         let di = 0;
+                        const len = sd(n).length;
+                        const words = `${len} digit${len === 1 ? '' : 's'}`;
                         const all = !!mk.digits && mk.digits.value === 'all';
-                        const body0 = [...fmt(n)].map((ch, j, chs) => {
+                        const chars = [...fmt(n)].map((ch, j, chs) => {
                             if (!/\d/.test(ch)) return esc(ch);
                             const i = di++;
                             const on = !all && !!mk.digits && Number(mk.digits.value) === i;
                             return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true) : ch;   // (a comma stays with its digit)
-                        }).join('');
+                        });
+                        // (a page that deals decimals: the count stands over a bracket on the whole part alone - "2 digits" over the 75
+                        // of 75.8 - since a point's digits are not counted; critic r6 D3)
+                        const up = mk.digits ? 1.6 : 0.3;
+                        const brace = !p.whole || p._noCount || !mk.count ? '' : `<span style="position:absolute;left:0;right:0;top:-${up + 0.9}mm;height:0.9mm;border:1pt solid ${col(mk.count.ink)};border-bottom:0;"></span>`
+                            + `<span data-pv-mark="count" style="position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + ${up + 1.6}mm);white-space:nowrap;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;color:${col(mk.count.ink)};">${words}</span>`;
+                        const dot = brace ? chars.indexOf('.') : -1, end = dot < 0 ? chars.length : dot;
+                        const body0 = brace ? `<span style="position:relative;display:inline-block;">${chars.slice(0, end).join('')}${brace}</span>${chars.slice(end).join('')}` : chars.join('');
                         const body = all ? boxed(body0, col(mk.digits.ink), false) : body0;
-                        const len = sd(n).length;
-                        const cnt = `<span data-pv-mark="count" style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${mk.digits ? 2.6 : 1.2}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? `whole: ${len}` : `${len} digit${len === 1 ? '' : 's'}`}</span>`;
+                        const cnt = `<span ${p.whole ? '' : 'data-pv-mark="count" '} style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${(mk.digits ? 2.6 : 1.2) + (p.whole ? (mk.digits ? 0.8 : 0.5) : 0)}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? '&nbsp;' : words}</span>`;
                         const win = mk.win && mk.win.value === who;
                         return `<span style="display:inline-flex;flex-direction:column;align-items:center;">${p._noCount ? '' : cnt}`
                             + `<span${win ? ' data-pv-mark="win"' : ''} style="line-height:1.1;padding:0 0.5mm 0.3mm;border-bottom:2pt solid ${win ? col(mk.win.ink) : 'transparent'};">${body}</span></span>`;
                     };
-                    return `<div class="pv-cell" style="text-align:center;"><div class="ws-eq pv-compare" style="font-weight:700;display:inline-flex;gap:${gapMm}mm;align-items:flex-end;">`
+                    return `<div class="pv-cell" style="text-align:center;"><div class="ws-eq pv-compare" style="font-weight:700;display:inline-flex;gap:${gapMm}mm;align-items:flex-end;${p.whole && mk.count && !p._noCount ? 'padding:0 3mm;' : ''}">`   // (the count over a short whole part is wider than it)
                         + `${side(p.a, 'a')}<span style="padding-bottom:${p._noCount ? 0 : 1.4}mm;">${slot}</span>${side(p.b, 'b')}</div></div>`;
                 }
                 // (`data-ws-stretchmid`, lead 2026-11-13: the one line is centred down a row that stretches it by 30 % or more -

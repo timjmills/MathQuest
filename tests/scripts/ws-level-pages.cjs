@@ -21,6 +21,7 @@
 // PANEL-FITS    on Reason It no number crosses its panel's border (172,928.38 ( ) 789,428.12 at L; critic r4 D1).
 // STEP-MODEL    a page that deals decimals models a decimal pair with the same whole part (Guided, Opener; r4 D3).
 // STEP-COVERS   its Steps decide every pair, 576 and 595 too: the first different digit from the left (r4 D2, r5 D2).
+// KEY-SAME      the key's worked example and first lesson try carry the pupil page's marks in the same places (r6 D2).
 // MODEL-MARKS   the Guided and Opener Model draws its working, and the first try's hint never shows the sign (r5 D3, D4).
 // MODEL-FULL    a Scripted Model of states that leave room for a second example prints it: never 60 % white (r4 D4).
 // BODY-FITS     no band or grid of a page reaches its foot (a second worked example of 7-digit numbers ran over it).
@@ -48,6 +49,8 @@ const CASES = [
     ['both, with gaps', 'compare', { band: [99, 999, 99999, 9999999], dp: [0, 2, 3] }],
     ['one size', 'compare', { band: [9999] }],
 ];
+// (the marks of the worked example and the first try: which, and where on the page to 0.5 mm)
+const MARKS_IN = "(() => { const mm = 96 / 25.4, p = document.querySelector('.ws-page').getBoundingClientRect(), all = []; document.querySelectorAll('.ws-page').forEach((pg) => { const o = pg.getBoundingClientRect(); pg.querySelectorAll('.pv-compare [data-pv-mark]').forEach((m) => { const b = m.getBoundingClientRect(); all.push(m.dataset.pvMark + '@' + Math.round((b.left - o.left) / mm) + ',' + Math.round((b.top - o.top) / mm)); }); }); return all.join(' '); })()";
 const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: d, n: s.split('.')[0].replace(/,/g, '').length }; };
 
 (async () => {
@@ -62,13 +65,14 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         const r = await page.evaluate(async ({ role, size, skillId, opts, seed }) => {
             try {
                 const r = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId, opts }], columns: 'auto' }], size, look: 'auto', paper: 'A4', seed, form: 'A', key: true, anchors: 'off' });
-                return { html: window.sheetDocument(r.pupilHtml, 't', { paper: 'A4' }) };
+                return { html: window.sheetDocument(r.pupilHtml, 't', { paper: 'A4' }), key: /^(guided|opener|lesson)$/.test(role) ? window.sheetDocument(r.keyHtml, 't', { paper: 'A4' }) : '' };
             } catch (e) { return { error: String((e && e.message) || e).slice(0, 160) }; }
         }, { role, size, skillId, opts, seed });
         const at = `${tag} ${role} ${size}${seed === 4242 ? '' : ' seed ' + seed}`;
         if (r.error) { if (!/No Stretch for this skill yet/i.test(r.error)) bad.push(`BUILD ${at}: ${r.error}`); continue; }
         built++;
         await sheet.setContent(r.html, { waitUntil: 'load', timeout: 60000 });
+        const marks = await sheet.evaluate(MARKS_IN);
         const got = await sheet.evaluate(async () => {
             await document.fonts.ready;
             // (the two numbers as written: the count over a number is not one, and a boxed digit is part of its number)
@@ -127,13 +131,21 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
         if (on('PANEL-FITS') && got.panel.length) bad.push(`PANEL-FITS ${at}: ${got.panel[0]} crosses its panel`);
+        got.marks = marks;
         if (on('MODEL-MARKS') && /^(guided|opener)$/.test(role)) {
             if (!got.marked) bad.push(`MODEL-MARKS ${at}: the Model shows its sign and no working`);
             if (/[<>=]|bigger/i.test(got.hint)) bad.push(`MODEL-MARKS ${at}: the hint gives the sign away: ${got.hint}`);
         }
+        if (on('STEP-COVERS') && /^(guided|opener)$/.test(role) && !/Write =/.test(got.text)) bad.push(`STEP-COVERS ${at}: no step for two equal numbers`);
+        if (on('KEY-SAME') && got.marks && r.key) {
+            await sheet.setContent(r.key, { waitUntil: 'load', timeout: 60000 });
+            const k = await sheet.evaluate(MARKS_IN);
+            if (k !== got.marks) bad.push(`KEY-SAME ${at}: the key's worked marks are not the pupil page's (${got.marks.split(' ').filter((x) => !k.split(' ').includes(x)).slice(0, 4).join(' ')} / ${k.split(' ').filter((x) => !got.marks.split(' ').includes(x)).slice(0, 4).join(' ')})`);
+        }
         if (on('PANEL-FITS') && got.off.length) bad.push(`PANEL-FITS ${at}: ${got.off[0]} stands to one side of its panel`);
         if (/^(guided|opener)$/.test(role) && dec) {
             if (on('STEP-MODEL') && !(got.model.length === 2 && got.model.some((x) => x.includes('.')) && got.model[0].split('.')[0] === got.model[1].split('.')[0])) bad.push(`STEP-MODEL ${at}: the Model is ${got.model.join(' and ')}`);
+            if (on('STEP-COVERS') && /whole: \d/.test(got.text)) bad.push(`STEP-COVERS ${at}: a count label with no "digits"`);
             if (on('STEP-COVERS') && !/first different digit from the left/i.test(got.text)) bad.push(`STEP-COVERS ${at}: no step for different whole parts`);
         }
         if (on('MODEL-FULL') && role === 'scripted-model' && got.pairs.length > 3 && new Set(got.pairs.map((p) => p.join('|'))).size < 2) bad.push(`MODEL-FULL ${at}: both examples are ${got.model.join(' and ')}`);
