@@ -71,6 +71,8 @@
 //                      packet leaves free, judged by the other blank rules, not the 3 of the windows.
 //   STRIP-NUMBERS      a lesson sheet's Steps zone and strip name no number (11 and up) that is not printed in, or a key of, a
 //                      cell on its page (F5: "The number before is 109 ... Write 110." beside windows with no 109 or 110).
+//   LESSON-BANDS       a chart lesson to 20 / 30 / 40 / 50 prints its teaching, practice and Mixed windows (2026-12-31: the packet-wide
+//                      rules, met on the charts to 100 and 120, left the short charts a practice page with no problem on it).
 //   BUILD-TIME         no chart sheet takes over 8 s to build (2026-12-31: the dealer searched a full sheet 24 x 60 times a try, and
 //                      the 120-chart lesson took 27 s where the live one took 1 s; no page check could see it).
 //   LESSON-MIXED       (lead ruling A11) the chart lesson is ALSO built with mixed:true (the optional "+ mixed" Mixed practice
@@ -116,7 +118,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const tilesWant = tilesOpt || 5;
             const variantsOnly = vBand !== null;
             const on = (id) => !only || only.includes(id);
-            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'BLANK-COUNT', 'LESSON-EMPTY-PAGE', 'GUIDED-TRY-COUNT', 'OPTION-ITEMS', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'LESSON-TWIN', 'ANSWER-VARIETY', 'CROSSING-IN-PLAY', 'STEP-COVER', 'SHEET-ANSWER-SET', 'ANSWER-REUSE', 'NEAR-TWIN', 'PRACTICE-FILL', 'LESSON-SECTIONS', 'SHEET-REASK', 'GRID-BLANK-FLOOR', 'COL-RUN', 'EDGE-SHARE', 'PAGE-COL-RUN', 'SKELETON-TWIN', 'MODEL-ROWS', 'LESSON-MIXED', 'BUILD-TIME'].some(on);
+            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'BLANK-COUNT', 'LESSON-EMPTY-PAGE', 'GUIDED-TRY-COUNT', 'OPTION-ITEMS', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'LESSON-TWIN', 'ANSWER-VARIETY', 'CROSSING-IN-PLAY', 'STEP-COVER', 'SHEET-ANSWER-SET', 'ANSWER-REUSE', 'NEAR-TWIN', 'PRACTICE-FILL', 'LESSON-SECTIONS', 'SHEET-REASK', 'GRID-BLANK-FLOOR', 'COL-RUN', 'EDGE-SHARE', 'PAGE-COL-RUN', 'SKELETON-TWIN', 'MODEL-ROWS', 'LESSON-MIXED', 'LESSON-BANDS', 'BUILD-TIME'].some(on);
             // (the templates whose Model states draw their marks; absent on a tree without the export - every template then)
             let TRACE = null;
             try { const SMm = await import(new URL('js/modules/sheet/roles/scripted-model.js', location.href).href); TRACE = SMm.TRACE_TEMPLATES || null; } catch (e) { TRACE = null; }
@@ -217,8 +219,9 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             // BLANK-COUNT (lead ruling 2026-11-14, "Numbers to fill in"): every dealt window holds exactly the chosen number of
             // blanks - capped, silently, at the most its R x C squares can legally hold - spread across its rows (row counts differ
             // by at most 1), no whole row blank, never more than half its squares, every blank a printed neighbour in the window.
-            // (band 120's 3 x 5 window - rows 91-120 - shares one pattern every five columns: at most 2 a row, 6 a window; critic blanks B3)
-            const capOf = (R, C, rows) => Math.max(1, Math.min(Math.floor(R * C / 2), R * Math.min(Math.ceil(C / 2), Math.max(1, C - 2)), rows && rows.join() === '9,10,11' && C === 5 ? 6 : Infinity));
+            // (band 120's 3 x 5 window - rows 91-120 - shares one pattern every five columns: at most 2 a row, 6 a window; critic blanks B3;
+            // band 20's 2 x 5 windows, all on rows 1-20, the same way: 4 a window)
+            const capOf = (R, C, rows) => Math.max(1, Math.min(Math.floor(R * C / 2), R * Math.min(Math.ceil(C / 2), Math.max(1, C - 2)), rows && C === 5 && rows.join() === '9,10,11' ? 6 : rows && C === 5 && rows.join() === '0,1' ? 4 : Infinity));
             const judgeBlanks = (label, items, want) => {
                 if (/number_chart_fill/.test(label)) return;
                 items.forEach((it, k) => {
@@ -508,6 +511,15 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             if (Number(r.pageCount) > packet.length) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: ${r.pageCount} pupil page(s) printed, ${packet.length} with a plan (an empty page)`);
                             if (Number(r.keyPageCount) > 0 && Number(r.pageCount) !== Number(r.keyPageCount)) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: ${r.pageCount} pupil page(s), ${r.keyPageCount} key page(s)`);
                         }
+                        // LESSON-BANDS: every shorter chart's lesson still prints its windows (first seed; band 10 has one window)
+                        if (role === 'lesson' && on('LESSON-BANDS') && skillId === 'hundreds_chart_fill' && s === seedFrom) for (const b of [20, 30, 40, 50]) {
+                            let rb = null;
+                            try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: { band: b } }] }], size, paper: 'A4', seed: s, key: false }); } catch (e) { out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
+                            const d = document.createElement('div'); d.innerHTML = rb.pupilHtml;
+                            const cw = [...d.querySelectorAll('.ws-page')].map((p) => p.querySelectorAll('[data-ws-cell="chartwindow"]').length).slice(1);   // (after the chart page)
+                            const need = size === 'M' ? [3, 4, 2] : [2, 3, 2];
+                            if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
+                        }
                         // LESSON-MIXED (lead ruling A11): the same lesson built with mixed:true; its Mixed practice page judged by the lesson rules
                         // (hundreds_chart_fill is also built at band 100 - the critic's hcf100 packet - unless --mixed-band names one band)
                         if (role === 'lesson' && !noMixed && on('LESSON-MIXED') && /chart/.test(skillId)) for (const mBand of (mixedBand ? [mixedBand] : skillId === 'hundreds_chart_fill' ? [0, 100] : [0])) {
@@ -670,7 +682,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
       res.out = res.out.filter((f) => !/^MODEL-AT /.test(f));
       for (const [k, rows] of at) { const d = [...new Set(rows)].sort((x, y) => x - y); res.out.push(`MODEL-ROWS-INFO ${k}: ${rows.length} seeds, Model rows ${d.join(', ')}`); if (rows.length >= 10 && d.length < 3) res.out.push(`MODEL-ROWS ${k}: the Model sits on ${d.length} distinct row(s) over ${rows.length} seeds (at least 3)`); } }
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|BLANK-COUNT|LESSON-EMPTY-PAGE|GUIDED-TRY-COUNT|OPTION-ITEMS|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|LESSON-TWIN|ANSWER-VARIETY|CROSSING-IN-PLAY|STEP-COVER|SHEET-ANSWER-SET|ANSWER-REUSE|NEAR-TWIN|PRACTICE-FILL|LESSON-SECTIONS|SHEET-REASK|GRID-BLANK-FLOOR|COL-RUN|EDGE-SHARE|PAGE-COL-RUN|SKELETON-TWIN|MODEL-ROWS|LESSON-MIXED|BUILD-TIME) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|BLANK-COUNT|LESSON-EMPTY-PAGE|GUIDED-TRY-COUNT|OPTION-ITEMS|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|LESSON-TWIN|ANSWER-VARIETY|CROSSING-IN-PLAY|STEP-COVER|SHEET-ANSWER-SET|ANSWER-REUSE|NEAR-TWIN|PRACTICE-FILL|LESSON-SECTIONS|SHEET-REASK|GRID-BLANK-FLOOR|COL-RUN|EDGE-SHARE|PAGE-COL-RUN|SKELETON-TWIN|MODEL-ROWS|LESSON-MIXED|LESSON-BANDS|BUILD-TIME) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     // (a run that composed no page judged nothing: never OK)
     if (!res.pages && notComposed) bad.push(`NOT-COMPOSED: ${notComposed} sheet(s), 0 pages judged`);

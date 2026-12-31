@@ -1141,8 +1141,9 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         const _hcWant = [1, 2, 3, 4, 5, 6, 7, 8].includes(_hcRaw) ? _hcRaw : big ? [1, 2, 2, 3][_kDeal(4)] : CHART_TILES_DEFAULT;   // (number_chart_fill keeps its own "1 to 3, dealt")
         // (every window of the band on the same three rows - band 120's rows 91-120, and band 30, whose windows are the whole
         // band's rows: six windows side by side, so the sheet's gaps repeat every five columns - chart blanks r3, ws-empty-band
-        // on hundreds_chart_fill {band: 30}: without the shared pattern four windows were dealt and stretched to the page)
-        const _sameRows = !big && _grid === 'window' && C === 5 && R === 3 && (_to120 || rowHi - rowLo + 1 === R);
+        // on hundreds_chart_fill {band: 30}: without the shared pattern four windows were dealt and stretched to the page;
+        // and band 20, two rows: three windows on a page that holds six)
+        const _sameRows = !big && _grid === 'window' && C === 5 && (R === 2 || R === 3) && (_to120 || rowHi - rowLo + 1 === R);
         let want = Math.min(chartGapCap(R, C, _sameRows && _gaps === 'scatter'), _hcWant);
         // (the lesson's rows grid: as many gaps as the packet leaves free, up to 9 - three a row - tried from the most down)
         if (_lessonRows) want = 9;
@@ -1186,7 +1187,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // deals to learn it - a chart lesson took 10-27 s to build. The rules are exact, so the answer is worked out once a sheet;
         // when no window can be dealt the search is skipped, and what it can deal is dealt exactly as before)
         const _fits = !big && kept.length && _gaps === 'scatter' && !_lessonRows && (R === 2 || R === 3) && C === 5
-            ? chartFits({ R, kept, want, rowHi, per5: _sameRows, edge: _to120 && chartEdge(), lesson: chartLesson(), step: chartLesson() || (_to120 && chartEdge()), lay: _lay100, top: _to120 && _lp !== 'teach' && _lp !== 'mixed' ? 9 : 0 }) : null;
+            ? chartFits({ R, kept, want, rowHi, per5: _sameRows, edge: _to120 && chartEdge(), lesson: chartLesson() === true, step: !!chartLesson() || (_to120 && chartEdge()), lay: _lay100, top: _to120 && _lp !== 'teach' && _lp !== 'mixed' ? 9 : 0 }) : null;
         const _dead = !!_fits && !_fits.any();
         if (_dead) { const win = pickWin(); rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1; }
         for (let _cp = 0; !_dead && _cp < 2 && !pickIdx.length; _cp++) {
@@ -1208,7 +1209,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
             const inWin = (n) => rows.includes(Math.floor((n - 1) / 10)) && cols.includes((n - 1) % 10);
             const idxOf = (n) => rows.indexOf(Math.floor((n - 1) / 10)) * C + cols.indexOf((n - 1) % 10);
             // (a window of the same squares: never on the same run or a shown one; on another page it repeats with the same gaps)
-            if (kept.some((k) => k.rows.join() === rows.join() && k.cols.join() === cols.join() && (!k.ext || k.shows || (chartLesson() && !_lessonRows)))) continue;
+            if (kept.some((k) => k.rows.join() === rows.join() && k.cols.join() === cols.join() && (!k.ext || k.shows || (chartLesson() === true && !_lessonRows)))) continue;
             const forced = new Set(), barred = new Set();
             for (const k of kept) {
                 // (lead ruling A13: the band-100 lesson practice rows grid prints the teaching sheet's gaps as GIVEN numbers - the pupil
@@ -1315,7 +1316,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                 }
                 // (critic blanks r4 F1 / F2: in a lesson packet no pupil window repeats a kept one's answer set, nor shares 60 % of
                 // the larger one's squares with the same gaps there - NEAR-TWIN, SHEET-ANSWER-SET)
-                if (chartLesson()) {
+                if (chartLesson() === true) {
                     const gs = cand.map(atW).sort((a, b) => a - b);
                     const mine = new Set(); for (const r of rows) for (const c of cols) mine.add(r * 10 + c + 1);
                     if (kept.some((k) => {

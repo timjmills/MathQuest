@@ -105,7 +105,8 @@ export const chartPageGrid = () => PAGE_GRID;
  * (left +1, up +10, top row: down -10), so every gap keeps a neighbour one of those steps reads, and no pupil window repeats
  * another window's squares on any page. Set by buildSheet for role 'lesson', `false` elsewhere. */
 let LESSON = false;
-export const setChartLesson = (v) => { LESSON = !!v; };
+// ('page': a lesson on a chart of 10 to 50 - the Steps still solve every gap, but each page is a sheet of its own)
+export const setChartLesson = (v) => { LESSON = v === 'page' ? 'page' : !!v; };
 export const chartLesson = () => LESSON;
 /* Which part of a LESSON packet is being dealt - 'teach' (the teaching sheet) or 'practice' - else null (lead ruling 2026-11-20,
  * critic blanks r4 F1 / F2): band 120's Independent windows review 1-25 in disjoint columns (every 3 x 5 window on 91-120 beside

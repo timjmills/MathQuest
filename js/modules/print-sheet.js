@@ -5361,6 +5361,11 @@ async function buildLesson(n, metaOf) {
     const built = partsMode ? PART_IDS.slice(0, lastAt + 1) : printed;
     const practicePages = partsMode ? Math.max(1, n.practicePages) : n.practicePages;
 
+    // (LESSON-BANDS, 2026-12-31: a chart of 10 to 50 has too few squares for one packet that never prints an earlier page's answer -
+    // the practice page came out with no window on it. There each PAGE is its own sheet: no window gives another on its page away)
+    const _cwb = Number(sk.opts && sk.opts.band);
+    const cwShort = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && _cwb > 0 && _cwb < 100;
+    if (cwShort) setChartLesson('page');
     // 1. The anchor chart (always L) and the teaching sheet: Vocabulary, Warm-up, Guided, Independent.
     let chart = await buildRoleSheet(Object.assign({}, nz, {
         size: 'L', role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'chart' }),
@@ -5369,10 +5374,10 @@ async function buildLesson(n, metaOf) {
     // other dealt items, are its windows, and they are SHOWN: every later window keeps its gaps off their squares)
     for (const k of [..._cwSheet.keys()]) if (String(k).startsWith('chart|')) _cwSheet.delete(k);
     const chartEx = (chart.plan && chart.plan.meta && chart.plan.meta.exampleQs) || [];
-    { const ex = chartEx.map(chartOfQ).filter(Boolean); if (ex.length) _cwSheet.set('lesson-examples', new Set(ex.map((c) => cwKey(c, true)))); }
+    { const ex = chartEx.map(chartOfQ).filter(Boolean); if (cwShort) _cwSheet.clear(); else if (ex.length) _cwSheet.set('lesson-examples', new Set(ex.map((c) => cwKey(c, true)))); }
     // (B2: the teaching sheet works the chart page's own example - one shown window for the packet, dealt before any pupil
     // window of the sheet, so none of them leaves a square of it empty; band 120's 30 squares cannot spare two shown windows)
-    _cwForceFirst = chartEx[0] && chartOfQ(chartEx[0]) && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? { key: `${sk.categoryId}:${sk.skillId}`, q: chartEx[0] } : null;
+    _cwForceFirst = !cwShort && chartEx[0] && chartOfQ(chartEx[0]) && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? { key: `${sk.categoryId}:${sk.skillId}`, q: chartEx[0] } : null;
     _cwEdge = !!_cwForceFirst && _cw120(sk); setChartEdge(_cwEdge);
     let teach;
     setChartPart('teach');
@@ -5382,7 +5387,7 @@ async function buildLesson(n, metaOf) {
         }), metaOf);
     } finally { _cwForceFirst = null; setChartPart(null); }
     // (critic blanks B2: the teaching sheet's worked examples are SHOWN windows too, registered before the practice pages deal)
-    { const ex = ((teach.plan && teach.plan.meta && teach.plan.meta.exampleQs) || []).map(chartOfQ).filter(Boolean); if (ex.length) _cwSheet.set('lesson-examples-sheet', new Set(ex.map((c) => cwKey(c, true)))); }
+    { const ex = ((teach.plan && teach.plan.meta && teach.plan.meta.exampleQs) || []).map(chartOfQ).filter(Boolean); if (cwShort) _cwSheet.clear(); else if (ex.length) _cwSheet.set('lesson-examples-sheet', new Set(ex.map((c) => cwKey(c, true)))); }
     // LESSON-EMPTY-FIRST (lf-engine, owner's grade-3 review 2026-11-19): a lesson with no anchor-chart states (no lesson
     // record, or an example with no worked steps) plans NO chart page - roles/lesson.js draws the chart only from states -
     // and its chart part printed a header over an empty body as the packet's first page. That part is dropped: the lesson
@@ -5614,7 +5619,7 @@ async function buildLesson(n, metaOf) {
             const walk = (x) => { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) { x.forEach(walk); return; } if (x.kind === 'grid') (x.items || []).forEach((it) => { const c = it && it.q && !(it.anchor || it.model) ? chartOfQ(it.q) : null; if (c) priorW.push(c); }); for (const k of ['sections', 'parts', 'content', 'contents']) if (x[k]) walk(x[k]); };
             walk(pg);
         }
-        _cwMixPrior = priorW.concat([..._cwAll(new Set())].map(cwParse).filter((w) => w && !w.shows));
+        _cwMixPrior = cwShort ? null : priorW.concat([..._cwAll(new Set())].map(cwParse).filter((w) => w && !w.shows));
         _cwSheet.clear();
         _cwEdge = false; setChartEdge(false); setChartPart('mixed');
         let res;
