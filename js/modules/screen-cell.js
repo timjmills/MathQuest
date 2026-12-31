@@ -3869,7 +3869,9 @@ export function fitTwinRows(root) {
         });
         rows.forEach((row) => {
             if (row.dataset.mqWrapped === '1' || !_rowOverflows(row, box)) return;
-            row.style.setProperty('flex-wrap', 'wrap', 'important');
+            // (a row may name its stacking order, `data-mq-stack-dir`: a mixed-number partition puts its diagram first and its bars
+            // under it, as its narrow print cells do, so the diagrams of one worksheet row stand level whatever the bars)
+            row.style.setProperty('flex-wrap', row.dataset.mqStackDir === 'column-reverse' ? 'wrap-reverse' : 'wrap', 'important');
             row.style.setProperty('white-space', 'normal', 'important');
             row.style.setProperty('justify-content', 'center', 'important');
             if (!row.style.rowGap) row.style.rowGap = 'calc(var(--mq-k2, 3.4px) * 3)';
@@ -3942,7 +3944,7 @@ export function fitTwinRows(root) {
             if (kFloor > 0 && cur * (avail / need) < kFloor - 0.01) {
                 rows.forEach((row) => {
                     if (row.dataset.mqStacked === '1' || !_rowOverflows(row, box)) return;
-                    row.style.setProperty('flex-direction', 'column', 'important');
+                    row.style.setProperty('flex-direction', row.dataset.mqStackDir === 'column-reverse' ? 'column-reverse' : 'column', 'important');
                     row.style.setProperty('align-items', 'center', 'important');
                     row.dataset.mqStacked = '1';
                     changed = true;

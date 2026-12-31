@@ -159,11 +159,14 @@ function _mnItem(q) {
     const paper = onPage && state.gameMode !== 'worksheet';
     const model = reads || (o.model === 'bar' && o.form !== 'eq' && w <= 3 && (!paper || state.itemIndex < 2)) ? 'bar' : 'none';
     const form = o.form === 'eq' ? 'eq' : o.task === 'ones' ? 'ones' : o.task === 'compose' ? 'compose' : o.task === 'name' ? 'name' : 'two';
+    const ones = o.task === 'ones';
     const payload = { task: 'partition', w, n, d, form, model, answer: { w, n, d } };
     if (o.form === 'eq' && o.task === 'ones') payload.ones = true;
+    // ('ones' to 3 wholes or more: four part boxes need the full row, so every item of the page takes one - a page never mixes widths)
+    if (o.form !== 'eq' && o.task === 'ones' && most >= 3) payload.fullRow = true;
     // (a page whose numbers reach 3 wholes: its bar models share one 2 x 2 area at M, frac-model.js pwGrid)
-    if (model === 'bar' && most >= 3) payload.barGrid = true;
-    const ones = o.task === 'ones';
+    // ('ones' has a part box for every whole: beside a 2 x 2 area they do not fit, so its bars stay stacked)
+    if (model === 'bar' && most >= 3 && !ones) payload.barGrid = true;
     const frac = `${n}/${d}`;
     q.skillLabel = 'Partition a Mixed Number';
     q.answerType = 'text';

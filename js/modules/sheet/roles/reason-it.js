@@ -157,7 +157,7 @@ export function prepare(it, info = {}) {
     const resp = (c) => `<div class="mq-abresp" style="${topResp ? 'flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3mm' : respStyle}">`
         + `<div class="mq-abchoice">${blank({ id: 'ri-a', kind: 'choice', shape: 'choice', text: 'A' }, c, key)}${blank({ id: 'ri-b', kind: 'choice', shape: 'choice', text: 'B' }, c, key)}</div>`
         // (a partition's answer line - "3 1/2 = 3 + 1/2" - goes under its words: in one line it took 80 mm and squeezed A and B at L)
-        + (place.kind !== 'one' ? '' : `<div class="${answerFrameCls(place, 56)}"${partition ? ' style="flex-wrap:wrap;row-gap:5mm;white-space:normal;max-width:58mm"' : ''}>${partition ? '<span>The answer is</span><span style="white-space:nowrap">' : 'The answer is '}${answerPlaceHtml(place, 'ri-ans', c, key)}.${partition ? '</span>' : ''}</div>`)
+        + (place.kind !== 'one' ? '' : `<div class="${answerFrameCls(place, 56)}"${partition && !under ? ' style="flex-wrap:wrap;row-gap:5mm;white-space:normal;max-width:58mm"' : ''}>${partition ? '<span>The answer is</span><span style="white-space:nowrap">' : 'The answer is '}${answerPlaceHtml(place, 'ri-ans', c, key)}.${partition ? '</span>' : ''}</div>`)
         + `</div>`;
     const head = (c) => (topResp ? `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin-bottom:3mm"><div style="flex:1 1 auto;min-width:0">${story(c).replace('margin-bottom:3mm;', '')}</div>${resp(c)}</div>` : story(c));
     // (STACKED, new layout only: the A / B tag stands in a left gutter beside the work, not in a 10 mm band over it - npr's two
@@ -190,7 +190,7 @@ export function prepare(it, info = {}) {
     // 3 mm across, 5 mm down at M / L; r3b's --ws-koin start was lost in the merge of master's three layouts)
     // (a mixed-number partition's A / B panels too: beside their response column the A panel's corner stood 0.7 mm under the cell's
     // number tab at L - ws-empty-band TAB-CLEAR, lf-algebra mixed_numbers_intro)
-    const koTop = it.template === 'count-row' || (partition && !pwBarsOnce) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
+    const koTop = it.template === 'count-row' || (it.q && it.q.cell && it.q.cell.template === 'frac-model' && it.q.cell.payload && it.q.cell.payload.task === 'partition' && !pwBarsOnce) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
     const render = (c, o = {}) => head(c) + `<div class="mq-ab" style="${abStyle}${koTop}">`
         + `<div class="mq-abbox"${boxAt(c, 1, 1)}><span class="mq-abtag">A</span>${work(c, o, aRight ? correct : wrong.value, aRight ? null : wrongSlots)}</div>`
         + `<div class="mq-abbox"${boxAt(c, 1, 2)}><span class="mq-abtag">B</span>${work(c, o, aRight ? wrong.value : correct, aRight ? wrongSlots : null)}</div>`

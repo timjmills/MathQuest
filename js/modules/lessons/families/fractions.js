@@ -50,7 +50,11 @@ export const ROUTINES = {
 // step writes nothing, so it is the numbered line over the two panels (chart.js) - two drawings fit the chart page at zoom 1.
 // Their own four steps, the provider's worked steps)
 ROUTINES['mixed-partition'].byOption = {
+    // (no bars on the page: two diagrams a row from the first problem, so three rows fill the M page)
+    model: { none: { practiceShapesBySize: { M: [[6, 2]], L: [[4, 2]] } } },
     mnTask: {
+        // (a part box for every whole: each problem is a full-width row)
+        ones: { practiceShapesBySize: { M: [[3, 1]], L: [[2, 1]] } },
         compose: {
             // (every compose / name problem is a full-width bar-model row: the Practice page holds three at M, two at L, on one page)
             chartWide: true, chartRow: false, guidedRows: 1, headFirst: true, practiceShapesBySize: { M: [[3, 1]], L: [[2, 1]] },

@@ -610,8 +610,8 @@ const PW = Object.freeze({
     // Each is the height at which the size's rows fill their page (ws-print-lint PAGEFILL <= 20 % white) and still all fit:
     // M three practice rows (12) and two states a page (20); L two rows a page (24: the diagram 85 mm, over the 4-bar model's 82,
     // so a 3-bar row beside a 4-bar row is not stretched past its drawing, EB-STRETCH) and two states a page with their step text (18).
-    M: { topW: 34, topH: 22, drop: 12, modelDrop: 12, teachDrop: 20, offDrop: 12, shownDrop: 9, reasonDrop: 18, reasonBarsDrop: 18, guidedDrop: 20, gap: 22, onesGap: 6, barW: 52, barH: 16 },
-    L: { topW: 40, topH: 26, drop: 14, modelDrop: 24, teachDrop: 18, offDrop: 24, shownDrop: 14, reasonDrop: 14, reasonBarsDrop: 8, guidedDrop: 14, gap: 22, onesGap: 6, barW: 56, barH: 18 },
+    M: { topW: 34, topH: 22, drop: 12, modelDrop: 12, teachDrop: 20, offDrop: 12, shownDrop: 9, reasonDrop: 18, reasonBarsDrop: 18, guidedDrop: 20, gap: 22, onesGap: 6, barW: 52, barH: 16, eqRowH: 26 },
+    L: { topW: 40, topH: 26, drop: 14, modelDrop: 24, teachDrop: 18, offDrop: 24, shownDrop: 14, reasonDrop: 14, reasonBarsDrop: 8, guidedDrop: 14, gap: 22, onesGap: 6, barW: 56, barH: 18, eqRowH: 28 },
 });
 const pwSize = (ctx) => (sizeOf(ctx) === 'L' ? 'L' : 'M');
 /** The part boxes' geometry at the ctx size (mm). */
@@ -621,12 +621,15 @@ function pwGeom(p, ctx) {
     // (a lesson chart panel, `_barsUnder`: an anchor chart read, not written in - 6 mm joins and boxes 2 mm over their digits,
     // so two panels with their bars fit the chart page, lead ruling 2026-11-21 (2))
     const lvl = Number(ctx.scaffoldLevel), shownWork = ctx.state === 'wrong';
-    const drop = isTwin(ctx) ? 8 : p._barsUnder ? 6 : p._reason ? (p._reason === 'bars' ? G0.reasonBarsDrop : G0.reasonDrop) : shownWork ? G0.shownDrop
+    const drop = isTwin(ctx) ? 8 : p._barsUnder ? 6 : p._reason ? (p.form === 'ones' ? (k === 'L' ? 8 : G0.drop) : p._reason === 'bars' ? G0.reasonBarsDrop : G0.reasonDrop) : shownWork ? G0.shownDrop
         : ctx.lessonSheet && k === 'L' ? 8 : ctx.guided ? (p.model === 'bar' ? G0.teachDrop : G0.guidedDrop)
         : lvl >= 2 ? (p.model === 'bar' || k === 'M' ? G0.teachDrop : G0.drop) : p.model === 'bar' ? G0.modelDrop : G0.offDrop;
     const G = Object.assign({}, G0, { drop });
     const hw = SZ(ctx).writeMm;
-    const wholeW = blankWidth(1, k) + 6, fracBar = blankWidth(2, k), fracW = fracBar + 6;
+    // (Reason It's 'ones' panels, read and never written in: the part boxes 4 / 3 mm narrower, so four stand in half a cell and A
+    // sits beside B - stacked, the page held one pair)
+    const tight = !!p._reason && p.form === 'ones';
+    const wholeW = blankWidth(1, k) + (tight ? 2 : 6), fracBar = blankWidth(2, k), fracW = fracBar + (tight ? 3 : 6);
     const partH = 2 * hw + (p._barsUnder ? 2 : 8);
     const ones = p.form === 'ones' ? Math.max(1, Math.round(Number(p.w) || 1)) : 1;
     const gap = ones > 1 ? G.onesGap : 16;
@@ -638,7 +641,7 @@ function pwGeom(p, ctx) {
     const rowW = colW * parts.length;
     const maxW = Math.max(rowW, parts.length > 2 ? parts.length * (Math.max(wholeW, fracW) + 14) : 140);
     // the least width: the boxes 4 mm apart (a narrow lesson panel or Model pane); the top box never narrower than itself
-    const minW = Math.max(parts.length * Math.max(wholeW, fracW) + (parts.length - 1) * 4, 0);
+    const minW = Math.max(parts.length * Math.max(wholeW, fracW) + (parts.length - 1) * (tight ? 1.5 : 4), 0);
     // compose: the whole box is the writing place - a wholes zone beside the fraction slot
     const writeTop = p.form === 'compose' || p.form === 'name';
     const topW = writeTop ? Math.max(G.topW, wholeW + 2 + fracW) : G.topW;
@@ -721,16 +724,23 @@ function pwMixed(ctx, w, n, d) {
         + `<span>${esc(n)}</span><span aria-hidden="true" style="display:block;align-self:stretch;min-width:0.8em;border-top:${B(ctx, 1.5)} solid ${INK.ink};margin:${L(ctx, 0.6)} 0;"></span><span>${esc(d)}</span></span>` : '';
     return `<span class="fm-mixed" style="display:inline-flex;align-items:center;gap:${L(ctx, 1.2)};${KEY_FEATURES}">${whole}${frac}</span>`;
 }
+/** The least height of an equation row (six rows of two fill an M page; the lesson's five rows too). */
+const pwEqRowH = (ctx) => PW[pwSize(ctx)].eqRowH;
+/** An equation-form cell that teaches (scaffold level 2-3, on paper) shows its bars, where a cell holds them (up to 3 wholes). */
+// (so does the Guided page's faded exercise and a lesson's page-1 practice: full-width rows, where the sentence alone left 32 % beside it)
+const pwEqBars = (p, ctx) => !isTwin(ctx) && p.form === 'eq' && Number(p.w) <= 3
+    && (Number(ctx.scaffoldLevel) >= 2 || !!ctx.guided || (!!ctx.lessonSheet && Number(ctx.columns) === 1));
 /** The mixed number's bar model: one bar per whole and the part bar, stacked 3 mm apart (WRM R50). */
 function pwBars(p, ctx, rowMm = 0) {
     const g = PW[pwSize(ctx)];
     // `rowMm` (a lesson chart panel, lead ruling 2026-11-21 (2)): the bars in ONE ROW across that width under the diagram
     // (RP-92's row of wholes, 3 mm apart), each whole as wide as the row allows up to the bar's own width, a part >= 5 mm
     const k = Math.round(Number(p.w) || 0) + 1;
-    const rowWhole = rowMm ? Math.min(g.barW, Math.max(Number(p.d) * 5, (rowMm - (k - 1) * GAP_MM - 1) / k)) : 0;
+    // (`_barsUnder`, the chart: a whole up to 60 mm, so a one-whole panel is not a narrow drawing in a full-width row - EB-SIDE)
+    const rowWhole = rowMm ? Math.min(p._barsUnder ? 60 : g.barW, Math.max(Number(p.d) * 5, (rowMm - (k - 1) * GAP_MM - 1) / k)) : 0;
     // (in the row the bars are read, never shaded: a slim strip, 10 mm tall at M / L - fracModelGeom `barH`)
     const geom = fracModelGeom({ kind: 'bar', n: p.n, d: p.d, w: p.w, size: pwSize(ctx), wholeMm: rowMm ? rowWhole / (WHOLE_K[pwSize(ctx)] || 1) : null,
-        perRow: rowMm ? k : pwGrid(p, ctx) && k > 3 ? 2 : 1, hatch: !!ctx.photocopySafe, ...(rowMm ? { barH: 10 / (WHOLE_K[pwSize(ctx)] || 1) } : {}) });
+        perRow: rowMm ? k : pwGrid(p, ctx) && k > 3 ? 2 : 1, hatch: !!ctx.photocopySafe, ...(rowMm ? { barH: (p.form === 'eq' ? g.barH : 10) / (WHOLE_K[pwSize(ctx)] || 1) } : {}) });
     return `<svg class="fm-svg fm-pw-bars" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f2(geom.wMm)} ${f2(geom.hMm)}" role="img" aria-label="${esc(geom.aria)}" `
         + `data-frac-model="bar"${rowMm ? ' data-fm-bars="row"' : ''} style="display:block;width:${L(ctx, rowMm ? geom.wMm : Math.max(g.barW, geom.wMm))};height:auto;max-width:100%;overflow:visible;flex:none;">${geom.body}</svg>`;
 }
@@ -768,7 +778,8 @@ function pwDiagram(p, ctx) {
     // the part boxes and their labels
     const lab = (t) => `<span class="fm-pw-label" style="display:block;font-size:${P(ctx, zonePt(ctx))};line-height:1.3;margin-top:${L(ctx, 1)};white-space:nowrap;">${t}</span>`;
     const partBox = (inner, w, printed) => `<span class="fm-pw-part" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:${L(ctx, w)};`
-        + `min-height:${L(ctx, g.partH)};border:${B(ctx, 0.75)} solid ${INK.ink};${printed ? '' : `border-radius:${L(ctx, SLOT.slotRadiusMm[g.k])};`}background:#fff;">${inner}</span>`;
+        // (on screen the fraction's two 52 px inputs and its bar stand 4 px clear of the part box: at the worksheet's scale they touched it)
+        + `min-height:${twin ? `max(128px, ${L(ctx, g.partH)})` : L(ctx, g.partH)};border:${B(ctx, 0.75)} solid ${INK.ink};${printed ? '' : `border-radius:${L(ctx, SLOT.slotRadiusMm[g.k])};`}background:#fff;">${inner}</span>`;
     const cols = [];
     // 'shown' (the Stretch's picture of its number, lf-algebra 2026-11-21): the mixed number AND its parts printed - the
     // standard partition the open task starts from; nothing to write
@@ -799,7 +810,7 @@ function pwEquation(p, ctx) {
     const parts = [];
     for (let i = 0; i < k; i++) {
         const id = p.ones ? `w${i + 1}` : 'w';
-        parts.push(pwSlot(ctx, id, pwVal(p, ctx, id), { marks: p._marks, w: g.wholeW - 6, h: 2 * g.hw + 2, pt: digitPt(ctx) }));
+        parts.push(pwSlot(ctx, id, pwVal(p, ctx, id), { marks: p._marks, w: g.wholeW - 6, h: 2 * g.hw + (twin ? 2 : 5), pt: digitPt(ctx) }));
     }
     parts.push(pwFracSlot(p, ctx, g));
     const join = twin ? ` data-mq-join="parts" data-mq-sep=" + "` : '';
@@ -809,7 +820,12 @@ function pwEquation(p, ctx) {
 /** The whole partition row: bars beside the diagram (model on), the diagram alone, or the equation. */
 function partitionRow(p, ctx) {
     if (p.form === 'eq') {
-        return `<div class="fm-row fm-pw-row"${isTwin(ctx) ? ' data-mq-wrapped="1"' : ''} style="display:flex;align-items:center;justify-content:center;">${pwEquation(p, ctx)}</div>`;
+        // (a Model / Guided / Opener state draws the number's bars over its sentence: the state teaches from them, and the short sentence
+        // alone left 41-61 % of those cells white - EB-BAND; a practice row is the sentence with writing room, 6 rows a page at M)
+        const eqBars = pwEqBars(p, ctx);
+        const cols = Math.max(1, Math.floor(Number(ctx.columns)) || 1);
+        return `<div class="fm-row fm-pw-row"${isTwin(ctx) ? ' data-mq-wrapped="1"' : ` data-fm-eq="1"`} style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${L(ctx, 3)};${isTwin(ctx) ? '' : `min-height:${L(ctx, pwEqRowH(ctx))};`}">`
+            + `${eqBars ? pwBars(p, ctx, Math.max(60, Math.min(186 / cols - 14, 178))) : ''}${pwEquation(p, ctx)}</div>`;
     }
     // the bars alone, in one row (Reason It: the bars once over its two panels - reason-it.js)
     if (p.form === 'bars') {
@@ -837,7 +853,7 @@ function partitionRow(p, ctx) {
     // screen card the bars stand above the diagram (flex-wrap)
     const grid = pwGrid(p, ctx);
     const bars = grid ? `<span style="display:flex;align-items:center;align-self:stretch;justify-content:center;width:${L(ctx, pwGridW(ctx))};flex:none;">${pwBars(p, ctx)}</span>` : pwBars(p, ctx);
-    return `<div class="fm-row fm-pw-row" data-fm-model="bar"${grid ? ' data-fm-bars-grid="1"' : ''} style="display:flex;flex-wrap:${isTwin(ctx) ? 'nowrap' : 'wrap'};align-items:flex-start;row-gap:${L(ctx, 4)};justify-content:${isTwin(ctx) ? 'center' : 'flex-start'};width:100%;box-sizing:border-box;gap:${L(ctx, 6)};`
+    return `<div class="fm-row fm-pw-row" data-fm-model="bar"${grid ? ' data-fm-bars-grid="1"' : ''}${isTwin(ctx) ? ' data-mq-stack-dir="column-reverse"' : ''} style="display:flex;flex-wrap:${isTwin(ctx) ? 'nowrap' : 'wrap'};align-items:flex-start;row-gap:${L(ctx, 4)};justify-content:${isTwin(ctx) ? 'center' : 'flex-start'};width:100%;box-sizing:border-box;gap:${L(ctx, 6)};`
         // the tab keep-out on paper: the bars start after the item's tab
         + `${isTwin(ctx) ? '' : `padding-left:${L(ctx, grid && pwSize(ctx) === 'L' ? 1 : SZ(ctx).tabMm + 3)};`}">`
         + `${bars}<span style="flex:1 1 0;min-width:min-content;display:flex;justify-content:center;">${diagram}</span></div>`;
@@ -849,7 +865,7 @@ function partitionSize(p, ctx) {
         const dig = digitPt(ctx) * PT_MM;
         const k = p.ones ? Math.max(1, Math.round(Number(p.w) || 1)) : 1;
         // the printed mixed number, '=', k wholes boxes each with its '+', the fraction slot (2 Hw and the bar)
-        return { w: dig * 1.8 + 3 + dig * 0.7 + 3 + k * (g.wholeW - 6 + 3 + dig * 0.7 + 3) + g.fracBar, h: 2 * g.hw + 4 };
+        return { w: dig * 1.8 + 3 + dig * 0.7 + 3 + k * (g.wholeW - 6 + 3 + dig * 0.7 + 3) + g.fracBar, h: pwEqBars(p, ctx) ? 2 * g.hw + 5 + 3 + PW[pwSize(ctx)].barH : pwEqRowH(ctx), full: pwEqBars(p, ctx) };
     }
     const g = pwGeom(p, ctx);
     // (`ink`: the least width the diagram draws at - its boxes 4 mm apart; Reason It sets A and B beside their response column
@@ -937,12 +953,12 @@ register('frac-model', {
             // (noStretch, lead ruling 2026-11-12 (b): answered in place in its own boxes, so a row is its measured height and
             // room, never stretched to the page - ws-empty-band EB-BAND at L)
             // inkWMm: the drawing's true width (Reason It / Error analysis choose their panel layout from it)
-            return { wMm, hMm, measure: true, factLike: false, maxCols: z.full ? 1 : wMm <= 88 ? 2 : 1, noStretch: true, inkWMm: Math.ceil(z.ink || z.w),
+            return { wMm, hMm, measure: true, factLike: false, maxCols: z.full || p.fullRow ? 1 : wMm <= 88 ? 2 : 1, noStretch: true, inkWMm: Math.ceil(z.ink || z.w),
                 // (hardCap: the card's two across is the author's cap - in a cell of a 2+ column grid the bars draw in a row under the diagram,
                 // so the host measured three across as fitting and the page dealt 6 mm bars, three to a row)
                 hardCap: true,
                 // the diagram's own least width, without its bars (reason-it.js draws the bars once and sets A beside B)
-                ...(p.form !== 'eq' ? { pwInkMm: Math.ceil(pwGeom(p, ctx).minW + 2) } : {}) };
+                ...(p.form !== 'eq' ? { pwInkMm: Math.ceil(pwGeom(p.form === 'ones' ? Object.assign({}, p, { _reason: true }) : p, ctx).minW + (p.form === 'ones' ? 0 : 2)) } : {}) };
         }
         const { w, h } = rowSize(p, ctx);
         const wMm = Math.ceil(w + 8), hMm = Math.ceil(h + 8);

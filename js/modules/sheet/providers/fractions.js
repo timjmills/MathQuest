@@ -642,7 +642,7 @@ function mnSteps(q) {
         step(bars ? `Count the full bars: ${p.w}. ${ones ? `Write 1 for each whole.` : `Write ${p.w} in the wholes box.`}`
             : `The whole number is ${p.w}. ${ones ? `Write 1 for each whole.` : `Write ${p.w} in the wholes box.`}`, wholeMarks),
         step(bars ? `Look at the last bar: ${p.n} of ${p.d} parts are shaded. Write ${frac}.` : `The fraction is ${frac}. Write ${frac}.`, fracMarks),
-        step(ones ? `Say: ${mixed} is ${Array.from({ length: p.w }, () => '1').join(' + ')} + ${frac}.` : `Say: ${mixed} is ${whl(p.w)} and ${frac}.`),
+        step(ones ? `Say: ${mixed} equals ${Array.from({ length: p.w }, () => '1').join(' + ')} + ${frac}.` : `Say: ${mixed} is ${whl(p.w)} and ${frac}.`),
     ]);
 }
 
@@ -708,7 +708,9 @@ registerSkill('fractions:mixed_numbers_intro', {
         for (let k = 1; k < w; k++) rows.push([String(k), mxw(w - k, n, d)]);
         for (let a = 1; a < n; a++) rows.push([mxw(w, a, d), frw(n - a, d)]);
         for (let k = 1; k < w; k++) for (let a = 1; a < n; a++) rows.push([mxw(k, a, d), mxw(w - k, n - a, d)]);
-        if (rows.length < 3) return null;
+        // (one whole has few of those: its two-fraction sums count too, 1 1/4 = 4/4 + 1/4 = 3/4 + 2/4 - 4.NF.B.3b)
+        if (w === 1) for (let a = d; a >= (d + n) / 2; a--) rows.push([frw(a, d), frw(d + n - a, d)]);
+        if (rows.length < (w === 1 ? 2 : 3)) return null;
         return {
             prompt: [`Write ${mxw(w, n, d)} as two parts in different ways.`, 'Write one way in each row.'],
             columns: ['part', 'part'], example: [String(w), frw(n, d)], keyRows: rows, total: rows.length + 1,
