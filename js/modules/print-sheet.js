@@ -7459,11 +7459,15 @@ async function buildSheetFill0(req = {}) {
             // dealt 22 from a pool of 20 facts): the fill stops at the skill's distinct problems.
             const dup = (x) => { const m = new Set(); return (x.items || []).some((it) => { const k = it.sig || it.text; if (m.has(k)) return true; m.add(k); return false; }); };
             const noStretchPage = (x) => (x.items || []).length > 0 && x.items.every((it) => it && it.noStretch);
+            const exampleCount = (x) => ((x.anchors && x.anchors.examples) || []).length;
             const tried = [r];
             for (let k = 0; k < 4 && best.items.length < 40 && best.items.length + 1 <= ceil() * wanted; k++) {
                 const more = await buildSheetOnce(Object.assign({}, req, { sections: [Object.assign({}, s, { count: best.items.length + 1 })] }));
                 if (!(more.pageCount <= wanted) || more.items.length <= best.items.length) break;
                 if (dup(more) && !dup(best)) break;
+                // (examples asked for: a problem more never uses up the last one left to show - mult_three_missing_factor at L printed
+                // 8 problems and no example, and the note still said the example stands above them)
+                if (exampleCount(best) && !exampleCount(more)) break;
                 // (critic r8 D8-4) one problem more never trades a filled page for a strip (missing_add_sub
                 // M: 16 in 2 x 8 at 93 % grew to 18 in 3 x 6 at 72 %)
                 if (fillOf(best) >= 0.85 && fillOf(more) < 0.85) break;

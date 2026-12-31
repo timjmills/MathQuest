@@ -7,6 +7,8 @@
 //                tall painted its white over both, in print only)
 //   HEAD-CLEAR   no letter tail of a band or table heading stands on the rule under it: 1 px clear or more at 150 dpi (MT-N1, MT-N2, MN-N2)
 //   CHECK-FOOT   a Pre-skill check leaves no more than 20 % of its page white under the last band (D7, S3)
+//   EXAMPLE-SHOWN  a page asked for worked examples prints one, or a note says why not (mult_three_missing_factor at L: the page fill used
+//                up the last example and the note still promised it)
 //
 // Prints a line per finding, then `ws-page-rules: OK` or `FAIL (n)`. Needs pdftoppm (as ws-grade-render does).
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -83,6 +85,13 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
         for (const f of files) fs.unlinkSync(path.join(dir, f));
         fs.unlinkSync(stem + '.pdf');
     };
+    if (!ONLY || ONLY.includes('EXAMPLE-SHOWN')) for (const key of SKILLS) for (const size of SIZES) for (const anchors of ['side', 'sections']) {
+        const r = await app.page.evaluate(async ({ key, size, anchors }) => {
+            const [categoryId, skillId] = key.split(':');
+            try { const b = await window.buildSheet({ role: 'independent', sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed: 4242, key: false, anchors }); return { n: ((b.anchors && b.anchors.examples) || []).length, notes: [...(b.notes || []), ...((b.anchors && b.anchors.notes) || [])].join(' ') }; } catch (e) { return { err: String(e.message || e) }; }
+        }, { key, size, anchors });
+        if (!r.err && !r.n && !/without examples|no worked|no step/i.test(r.notes)) add('EXAMPLE-SHOWN', `${key} independent ${size} ${anchors}`, 'examples asked for, none printed and no note says so');
+    }
     await Promise.all(Array.from({ length: 4 }, async () => { const tab = await app.browser.newPage(); while (jobs.length) await one(jobs.shift(), tab); await tab.close(); }));
     await app.close();
     fs.rmSync(dir, { recursive: true, force: true });
