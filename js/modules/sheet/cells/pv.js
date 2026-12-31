@@ -864,7 +864,7 @@ function pvRenderBody(p, ctx0) {
                         const dot = brace ? chars.indexOf('.') : -1, end = dot < 0 ? chars.length : dot;
                         const body0 = brace ? `<span style="position:relative;display:inline-block;">${chars.slice(0, end).join('')}${brace}</span>${chars.slice(end).join('')}` : chars.join('');
                         const body = all ? boxed(body0, col(mk.digits.ink), false) : body0;
-                        const cnt = `<span ${p.whole ? '' : 'data-pv-mark="count" '} style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${(mk.digits ? 2.6 : 1.2) + (p.whole ? (mk.digits ? 0.8 : 0.5) : 0)}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? '&nbsp;' : words}</span>`;
+                        const cnt = `<span ${p.whole ? '' : 'data-pv-mark="count" '} style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${(mk.digits ? 2.6 : 1.2) + (p.whole ? (mk.digits ? 0.5 : 0.4) : 0)}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? '&nbsp;' : words}</span>`;
                         const win = mk.win && mk.win.value === who;
                         return `<span style="display:inline-flex;flex-direction:column;align-items:center;">${p._noCount ? '' : cnt}`
                             + `<span${win ? ' data-pv-mark="win"' : ''} style="line-height:1.1;padding:0 0.5mm 0.3mm;border-bottom:2pt solid ${win ? col(mk.win.ink) : 'transparent'};">${body}</span></span>`;
