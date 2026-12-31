@@ -16093,17 +16093,17 @@
   },
   {
    "id": "lesson-player-s2-rung1-marks",
-   "check": "ws-lesson-player --rung1-marks F4: every We do item at rung 1 draws only the chart's state-1 grey marks (I do step 1), never step 2's dot card",
+   "check": "ws-lesson-player --rung1-marks: rung 1 keeps every grey kind rung 2 drew and adds the chart's state-1 marks",
    "kind": "commit-pair",
-   "rule": "lf-hosts player s2 critic r1",
+   "rule": "lf-hosts player s2 critic board r2 (replaces critic r1 F4)",
    "browser": true,
    "fail": {
-    "commit": "7c18dbafa",
-    "state": "rung 1 drew the dot card (step 2's cue) in grey"
+    "commit": "94b13d3fc",
+    "state": "the last hint took the dot card away"
    },
    "pass": {
-    "commit": "c261c290c",
-    "state": "the dot card keeps its room at rung 1 but is not drawn"
+    "commit": "5720ac745",
+    "state": "rung 1 keeps rung 2's dot card and adds step 1's marks"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --rung1-marks",
    "expect": {
@@ -16754,6 +16754,66 @@
     "state": "every library lesson: a part is answerable in its own drawing or says coming soon"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --every-lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-retry",
+   "check": "ws-lesson-player --retry: a wrong answer is put right by a tap, typing over it or Backspace; its verdict goes",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r2 1 / pupil r1 1, 5",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "a full answer box refused the right digit after a wrong Check"
+   },
+   "pass": {
+    "commit": "5720ac745",
+    "state": "a wrong answer is put right by a tap, typing over it or Backspace; its verdict goes"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --retry",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-help-stays",
+   "check": "ws-lesson-player --help-stays: Hint keeps the caret; Show me after two wrong Checks in both parts; the bar keeps its height",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic pupil r1 3, 4, 6, 7",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "Hint dropped the caret; no help after two misses; the bar covered the strip at 820"
+   },
+   "pass": {
+    "commit": "5720ac745",
+    "state": "Hint keeps the caret; Show me after two wrong Checks in both parts; the bar keeps its height"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-s2-screen-words",
+   "check": "ws-lesson-player --screen-words: BD-11 screen verbs, no lesson code or clicker key for a pupil, ones-first cue, each item its own Steps",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic board r2 2, 6 / pupil r1 2, 7, 8, 10",
+   "browser": true,
+   "fail": {
+    "commit": "94b13d3fc",
+    "state": "\"Write the number.\" on screen, lesson codes in pupil words, another sum's numbers in Steps"
+   },
+   "pass": {
+    "commit": "5720ac745",
+    "state": "BD-11 screen verbs, no lesson code or clicker key for a pupil, ones-first cue, each item its own Steps"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --screen-words",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
