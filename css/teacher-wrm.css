@@ -711,5 +711,5 @@ body.teacher-mode:has(#teacherMain .tv-screen.is-active[data-screen="wrm"]) .tv-
 #teacherApp #tvTray:has(.tt-src-label) .tt-btn { min-height: 48px; }
 #teacherApp .tvw-setpop .tvw-setpop-list { padding: 4px; margin: -4px; }
 #teacherApp .tvs-row.tvw-lp-own { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
-#teacherApp .tvw-lp-own .tvs-btn { white-space: normal; text-align: left; }
+#teacherApp .tvw-lp-own .tvs-btn { min-height: 48px; white-space: normal; text-align: left; }
 #teacherApp .tvw-lp-own .tvs-btn svg { flex: none; }

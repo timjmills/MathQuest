@@ -342,9 +342,16 @@ export function removeFromCurrentSet(categoryId, skillId) {
     if (i >= 0) UnifiedSkills.removeByIndex(i);
 }
 
-/** Replace the current set with a saved one (skills, weights, options). */
+/** The lessons the current set holds as lessons (lf-wrmsend): the ONE place the tray, the set builder and Send read. */
+export function currentLessons() { return setLessonEntries({ entries: UnifiedSkills.lessons }); }
+export function setCurrentLessons(list) { UnifiedSkills.lessons = setLessonEntries({ entries: list }); }
+
+/** Replace the current set with a saved one (skills, weights, options). A set that names its lessons (`entries`) brings
+ *  them; without the field the call only borrows the queue (play, preview, put it back), and the lessons stay. */
 export function loadSetIntoQueue(set) {
+    const held = currentLessons();
     UnifiedSkills.clear();
+    setCurrentLessons('entries' in set ? set.entries : held);
     for (const sk of set.skills || []) addToCurrentSet(sk.categoryId, sk.skillId, { weight: sk.weight, opts: sk.opts });
     window.skillQueue = [...UnifiedSkills.skills];
 }

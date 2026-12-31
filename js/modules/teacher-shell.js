@@ -26,7 +26,7 @@ import { listTests, loadTest, deleteTest, exportTestJSON, importTestJSON, compre
 import { populateVoicePicker, setSelectedVoiceURI, testSelectedVoice, getSelectedVoiceURI } from './voice-picker.js';
 import { isSfxEnabled } from './sfx.js';
 import {
-    icon, esc, toast, copyText, fmtDay, savedSets, setWhatText, setLessonEntries, findSkill, levelText, levelsSummary, currentSet,
+    icon, esc, toast, copyText, fmtDay, savedSets, setWhatText, setLessonEntries, currentLessons, findSkill, levelText, levelsSummary, currentSet,
     loadSetIntoQueue, skillCatalogue, optionsSummary, readStore, writeStore, PRINT_DEFAULTS_KEY, printDefaults, pupilCode, hideToast, toastAction,
 } from './teacher-ui.js';
 import { renderSetsScreen, openSavedSet, startNewSet, currentSetName } from './teacher-sets.js';
@@ -605,6 +605,7 @@ function renderRun(el) {
     const sets = savedSets();
     if (run.setId !== '__current' && !sets.some((s) => s.id === run.setId)) run.setId = '__current';
     const skills = runSkills();
+    const holds = run.setId === '__current' ? currentLessons() : setLessonEntries(sets.find((s) => s.id === run.setId));
     const setChoice = `
     <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;">
       <div><label class="tv-label" for="tvRunSet">Skill set</label><select id="tvRunSet" class="tv-select" data-run-set>
@@ -618,7 +619,7 @@ function renderRun(el) {
         const sum = optionsSummary(k.categoryId, k.skillId, k.opts);
         const label = hit ? hit.label : k.skillId;
         return `<span class="tv-pill" role="listitem" tabindex="0"${tvpAttrs(k.categoryId, k.skillId, k.opts)}>${esc(label)}${sum ? `<small>· ${esc(sum)}</small>` : ''}${k.weight > 1 ? `<strong>×${k.weight}</strong>` : ''}${infoButtonHTML(label)}</span>`;
-    }).join('')}</div>` : `<p class="tv-empty">${setLessonEntries(sets.find((s) => s.id === run.setId)).length ? 'This set holds a lesson and no skills. Press Edit set to add its practice skills.' : 'This set has no skills yet. Build one in “Send a skill set”.'}</p>`}`;
+    }).join('')}</div>${holds.length ? `<p class="tv-cap" data-run-holds="${holds.length}">Also in this set: ${holds.map((x) => esc(x.name)).join(', ')}. Practice here plays the skills above.</p>` : ''}` : `<p class="tv-empty">${holds.length ? 'This set holds a lesson and no skills. Press Edit set to add its practice skills.' : 'This set has no skills yet. Build one in “Send a skill set”.'}</p>`}`;
     const oneChoice = `
     <div><label class="tv-label" for="tvRunOne">Skill</label>
       <div class="tv-search">${icon('search', 18)}<input id="tvRunOne" class="tv-input" type="search" placeholder="Search, e.g. Subtract Across Zeros" autocomplete="off" value="${esc(run.oneQuery)}"></div></div>

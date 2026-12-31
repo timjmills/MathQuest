@@ -30,6 +30,8 @@ const SHOTS = process.argv.includes('--shots');
 const SEND_ONLY = process.argv.includes('--send');
 // --send what | set | tray: only that one (the backtest rows prove each check alone)
 const SEND_PART = ((i) => (i > 0 && /^(what|set|tray|use)$/.test(process.argv[i + 1] || '') ? process.argv[i + 1] : ''))(process.argv.indexOf('--send'));
+// --at 1280 | 1366 | 1024 | 820: SEND-USE at that width only (the widths can then run side by side)
+const USE_AT = ((i) => (i > 0 ? Number(process.argv[i + 1]) : 0))(process.argv.indexOf('--at'));
 const sendRuns = (part) => !SEND_PART || SEND_PART === part;
 const CUR_AT = process.argv.indexOf('--curated');
 const CUR_DIR = CUR_AT > 0 ? path.resolve(process.argv[CUR_AT + 1]) : '';
@@ -560,7 +562,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
         if (/^#wrm/.test(hash)) await waitFor(p, () => !!document.querySelector('[data-screen="wrm"].is-active #tvwBar'), 20000, `load ${hash}`);
         await sleep(400);
       };
-      for (const [W, H, touch] of [[1280, 720, false], [1366, 768, false], [1024, 768, false], [820, 1180, true]]) {
+      for (const [W, H, touch] of [[1280, 720, false], [1366, 768, false], [1024, 768, false], [820, 1180, true]].filter((x) => !USE_AT || x[0] === USE_AT)) {
         const tag = `SEND-USE @${W}`;
         const a = await fresh(W, H, touch);
         const p = a.page;
@@ -644,8 +646,49 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
           await press(p, '#tvTray [data-act="tray-print"]', touch);
           await waitFor(p, () => !!document.querySelector('[data-act="x-lesson"]'), 10000, 'print sheet lesson button').catch(() => {});
           const ps = await p.evaluate(() => { const b = document.querySelector('[data-act="x-lesson"]'); if (!b) return null; const i = b.querySelector('svg').getBoundingClientRect(); return { icon: Math.round(i.width), h: Math.round(b.getBoundingClientRect().height), rows: document.querySelectorAll('[data-w-lp-own], [data-w-lp]').length }; });
-          check(ps && ps.icon >= 16 && ps.h <= 104 && ps.rows === 1, `${tag}: PRINT-LESSON-ROW ${JSON.stringify(ps)}`);
+          check(ps && ps.icon >= 16 && ps.h >= 48 && ps.h <= 104 && ps.rows === 1, `${tag}: PRINT-LESSON-ROW ${JSON.stringify(ps)}`);
           await p.evaluate(() => window.tvCloseSheet?.());
+          // (critic r3) the lesson belongs to the CURRENT SET: every way to replace, clear or send that set takes it along or drops it
+          const PLAIN = { id: 'set_plain', name: 'Plain', createdAt: 5, lastUsed: 5, skills: [sk('compare_objects')] };
+          await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [MIX, PLAIN]);
+          const load = (st) => p.evaluate(async (u, x) => { const m = await import(u); m.trayLoadSet(x, true); }, trayUrl, st);
+          const homeOpen = async (q) => { await p.evaluate(() => window.tvGo('home')); await p.waitForSelector(q, { timeout: 10000 }).catch(() => {}); await sleep(150); await p.evaluate((x) => document.querySelector(x).click(), q); await sleep(500); };
+          const codeOf = () => p.evaluate(() => { const t = [...document.querySelectorAll('input, a, code, p')].map((e) => e.value || e.href || e.textContent || '').find((x) => /[?&]c=/.test(x)); return t ? new URL(t.trim()).searchParams.get('c').split('|')[0] : ''; });
+          const nIn = (c) => (c ? c.split('~')[0].split('-').length : 0);
+          await load(MIX);
+          await homeOpen('[data-open-set="set_plain"]');
+          const f1 = await held();
+          check(!f1.ents.length && f1.n === 1, `${tag}: LESSON-FOLLOWS-SET a plain set opened from Home keeps the old lesson ${JSON.stringify(f1)}`);
+          await homeOpen('[data-open-set="set_mix"]');
+          const f2 = await held();
+          check(f2.ents.join() === sendLesson.key && f2.n === 2, `${tag}: LESSON-FOLLOWS-SET a set opened from Home brings its lesson ${JSON.stringify(f2)}`);
+          await p.evaluate(() => document.querySelector('[data-screen="sets"] [data-act="save"], .tv-screen.is-active [data-act="save"]').click());
+          const f3 = await stored(p, 'set_mix');
+          check(f3 && f3.entries && f3.entries.length === 1, `${tag}: LESSON-FOLLOWS-SET Save set in the builder ${JSON.stringify(f3)}`);
+          await p.evaluate(() => document.querySelector('.tv-screen.is-active [data-act="create"]').click());
+          await sleep(900);
+          const cB = await codeOf();
+          const f4 = await stored(p, 'set_mix');
+          check(nIn(cB) === 3 && f4 && f4.skills.length === 2 && f4.code, `${tag}: SET-BUILDER-LINK the link holds ${nIn(cB)} skills (${cB}), the set ${f4 && f4.skills.length}: it leaves out the lesson's practice`);
+          check((await p.$eval('[data-set-holds]', (e) => e.textContent).catch(() => '')).includes('practice'), `${tag}: SET-BUILDER-LINK the builder does not say the link carries the lesson's practice`);
+          await homeOpen('[data-home-new]');
+          const f5 = await held();
+          check(!f5.ents.length && f5.n === 0, `${tag}: LESSON-FOLLOWS-SET New set keeps the old lesson ${JSON.stringify(f5)}`);
+          for (const kind of ['share', 'quiz']) {
+            await load(MIX);
+            await p.evaluate(() => window.tvGo('skills')); await sleep(200);
+            await p.evaluate((k) => document.querySelector(`#tvTray [data-act="tray-${k}"]`).click(), kind);
+            await sleep(900);
+            const n = (await held()).n;
+            const c = kind === 'share' ? nIn(await codeOf()) : 3;
+            check(n === 3 && c === 3, `${tag}: TRAY-SENDS-PRACTICE ${kind} from the tray: ${n} skills in the tray, ${c} in the code, not the 2 + the lesson's 1`);
+            await p.evaluate(() => window.tvCloseSheet?.());
+          }
+          await p.evaluate(() => window.tvGo('run')); await sleep(400);
+          await p.evaluate(() => { const x = document.querySelector('#tvRunSet'); if (x) { x.value = 'set_mix'; x.dispatchEvent(new Event('change', { bubbles: true })); } });
+          await sleep(200);
+          check(await p.evaluate((n) => ((document.querySelector('[data-run-holds]') || {}).textContent || '').includes(n), lname), `${tag}: RUN-NAMES-LESSON Run practice does not name the set's lesson`);
+          await p.evaluate(() => window.UnifiedSkills.clear());
           await reload(p, SEND_HASH);
           await seed(p);
           if (W === 1280) {
