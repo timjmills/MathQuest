@@ -319,8 +319,8 @@ export function equationColumns(sampleWMm, availableWMm = 186, maxCols = 4) {
 
 /** The white of a 'missing' cell (em): between its two lines, and under them. Generous, so the card's 10 at M and 8 at L (Q8) fill
  *  their page; no single band passes 28 % of the cell (ws-empty-band EB-BAND). A panel that already fills its frame stays close. */
-const MISSING_WHITE = { M: { gap: 1.28, foot: 0.3 }, L: { gap: 1.24, foot: 0.52 }, guided: { gap: 1.13, foot: 0.04 }, close: { gap: 1.14, foot: 0.2 } };
-const missingWhite = (ctx) => (ctx.wrong ? MISSING_WHITE.close : ctx.guided ? MISSING_WHITE.guided : MISSING_WHITE[ctx.size] || MISSING_WHITE.M);
+const MISSING_WHITE = { M: { gap: 1.28, foot: 0.3 }, L: { gap: 1.24, foot: 0.52 }, guided: { gap: 1.13, foot: 0.04 }, guidedL: { gap: 1.05, foot: 0.04 }, close: { gap: 1.14, foot: 0.2 } };
+const missingWhite = (ctx) => (ctx.wrong ? MISSING_WHITE.close : ctx.guided ? (ctx.size === 'L' ? MISSING_WHITE.guidedL : MISSING_WHITE.guided) : MISSING_WHITE[ctx.size] || MISSING_WHITE.M);
 const chainProduct = (p) => p.f.reduce((x, y) => x * y, 1);
 /** The pair the chain multiplies first and the factor left: from the group, or the turned pair (a and c). */
 function chainPair(p, group = p.group) {
@@ -409,7 +409,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
     // chains (L), fill the page a sheet's later pages open - no title there, 22-25 % stood white (ws-sibling-compare PAGEFILL).
     // Where a panel or a step already fills its frame (a worked wrong answer, a step mark) the lines keep the close gap.
     const roomy = !marks && !ctx.wrong && !p.half;
-    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.23) : roomy ? 0.5 : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
+    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.23) : roomy ? (p.form === 'choose' || p.bracket === false ? 0.62 : 0.5) : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
     const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${gapEm}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
         ? [...(bracket ? [op('(')] : []), n(a), X, n(b), ...(bracket ? [op(')')] : []), X, n(c)]
