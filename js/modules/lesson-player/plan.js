@@ -151,7 +151,16 @@ const ansStep = (s) => (s.marks || []).some((m) => m && /^(ans|answer)/.test(Str
 /** A worked step's words for the screen: the only box is the answer's, so working that paper writes is said here. */
 const said = (s, t = s.text) => (ansStep(s) ? String(t || '') : String(t || '').replace(/(^|[.:] )Write\b/g, '$1Say'));
 // (a step that ends in the answer asks for it: "10 − 4 = ?")
-const showOf = (steps, from = 0, ans = '') => (steps || []).slice(from).filter((s) => !ansStep(s) && s.text).slice(0, 2).map((s) => said(s).replace(new RegExp(`((?:=|\\bis|\\bare)\\s*)${String(ans).replace(/\W/g, '') || '#'}(?!\\d)`, 'g'), '$1?').replace(/\?\./g, '?')).join(' ');
+function showOf(steps, from = 0, q = {}) {
+    const ans = String(q.ans === undefined ? '' : q.ans).replace(/\W/g, '');
+    // (a number the question itself gives is never hidden, though it may equal the answer: 6 = ? + 3)
+    const given = (String(q.text || '').replace(/<[^>]*>/g, ' ').match(/\d+/g) || []).includes(ans);
+    const hide = ans ? new RegExp(`(${given ? '=' : '(?:=|\\bis|\\bare)'}\\s*)${ans}(?!\\d)`, 'g') : null;
+    return (steps || []).slice(from).filter((s) => !ansStep(s) && s.text).slice(0, 2)
+        .map((s) => (hide ? said(s).replace(hide, '$1?').replace(/\?\./g, '?') : said(s))).join(' ');
+}
+
+export { showOf };
 
 export function planWarmup(warmQs = [], data = null, instr = [], stepsOf = () => []) {
     const pre = (data && Array.isArray(data.prereqs) ? data.prereqs : []);
@@ -163,7 +172,7 @@ export function planWarmup(warmQs = [], data = null, instr = [], stepsOf = () =>
         const keyOf = (p) => p.key || (p.ref ? `${p.ref.categoryId}:${p.ref.skillId}` : '');
         const route = pre.find((p) => p && keyOf(p) === key && p.lesson) || null;
         const why = ((data && data.skills) || []).find((s) => s && s.key === key);
-        items.push(Object.assign(qRef(q), { instr: String(instr[k] || ''), why: (why && why.why) || '', ifMissed: route ? { lesson: route.lesson, title: route.title || '' } : null, show: showOf(stepsOf(q), 0, q.ans) || (route && route.title ? `Ask your teacher for help with “${route.title}”.` : 'Ask your teacher for help.') }));
+        items.push(Object.assign(qRef(q), { instr: String(instr[k] || ''), why: (why && why.why) || '', ifMissed: route ? { lesson: route.lesson, title: route.title || '' } : null, show: showOf(stepsOf(q), 0, q) || (route && route.title ? `Ask your teacher for help with “${route.title}”.` : 'Ask your teacher for help.') }));
     });
     return { part: 'warmup', items };
 }
@@ -192,7 +201,7 @@ export function planWeDo(weDoQs = [], stepsOf = () => [], instr = '', data = nul
         const steps = stepsOf(q) || [];
         let h = steps.findIndex((s) => !ansStep(s));
         if (h < 0) h = 0;
-        return Object.assign(qRef(q), { rung: Math.min(3, i + 1), hintStep: h, sentence: steps[h] ? said(steps[h]) : '', steps: steps.length, show: showOf(steps, h + 1, q.ans) || (steps[h] ? said(steps[h]) : ''), names: namesOf(q, steps, data) });
+        return Object.assign(qRef(q), { rung: Math.min(3, i + 1), hintStep: h, sentence: steps[h] ? said(steps[h]) : '', steps: steps.length, show: showOf(steps, h + 1, q) || (steps[h] ? said(steps[h]) : ''), names: namesOf(q, steps, data) });
     });
     return { part: 'wedo', items, instr: String(instr || '') };
 }

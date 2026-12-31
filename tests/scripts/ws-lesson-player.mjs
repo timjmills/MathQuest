@@ -1615,8 +1615,61 @@ async function wrongWordsAct(no) {
         for (const v of [['', bad1], [ans, ''], [bad1, bad1], ['1', ans]]) for (let k = 0; k < 3; k++) {
             await setBoxes(page, v); await act(page, 'check');
             const t = (await boxLook(page)).fb;
-            if (!/(Try again|Type|Clear|Fill|press Show me|ask for a hint)[^.]*\.$/.test(t)) no(`board wedo: "${v.join('|')}" miss ${k + 1} ends with nothing to do ("${t}")`);
+            if (!/(Try again|Type|Or press Show me|Clear|Fill|press Show me|ask for a hint)[^.]*\.$/.test(t)) no(`board wedo: "${v.join('|')}" miss ${k + 1} ends with nothing to do ("${t}")`);
         }
+    } finally { await h.close(); }
+}
+
+/**
+ * Pupil r3: over many seeds, a Warm-up's / We do's Show me never hides a number the question gives, nor states the answer;
+ * the I do at 820 leaves no side of the cell over 35 % blank (H13 "or width"); after Right a stray digit changes nothing.
+ */
+async function pupilR3(no) {
+    const h = await openPlayer(820, 'ido', '&mode=pupil');
+    try {
+        const { page } = h;
+        const n = (await state(page)).steps;
+        for (let k = 0; k < n; k++) {
+            const b = await page.evaluate(() => {
+                const c = document.querySelector('.mq-lp-cell').getBoundingClientRect();
+                let l = Infinity, r = 0;
+                for (const e of document.querySelectorAll('.mq-lp-work *')) {
+                    if (getComputedStyle(e).visibility === 'hidden') continue;
+                    if (![...e.childNodes].some((x) => x.nodeType === 3 && x.nodeValue.trim())) continue;
+                    const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect();
+                    if (q.width) { l = Math.min(l, q.left); r = Math.max(r, q.right); }
+                }
+                return { left: (l - c.left) / c.width, right: (c.right - r) / c.width };
+            });
+            if (Math.max(b.left, b.right) > 0.35) no(`pupil 820 I do step ${k + 1}: ${Math.round(b.left * 100)} % blank on the left, ${Math.round(b.right * 100)} % on the right (H13, 35 %)`);
+            await act(page, 'next');
+        }
+        await gotoPart(page, 'wedo');
+        const ans = String((await state(page)).itemAns);
+        await tapBox(page); await typeAns(page, ans); await act(page, 'check'); await page.keyboard.type('4');
+        if ((await state(page)).checked !== 'right') no('pupil: a stray digit after Right undoes the answer');
+        const bad = await page.evaluate(async () => {
+            const { showOf } = await import('/js/modules/lesson-player/plan.js');
+            if (!showOf) return ['no showOf'];
+            const { generateQuestionFor: gen } = await import('/js/modules/generate-question.js');
+            const { workedStepsOf } = await import('/js/modules/sheet/anchors.js');
+            const { LESSONS, lessonData, practiceRef } = await import('/js/modules/lessons/library.js');
+            const refs = new Map();
+            for (const id of Object.keys(LESSONS)) for (const x of [...((lessonData(id) || {}).skills || []), practiceRef(id)]) if (x) { const key = x.key || `${x.categoryId}:${x.skillId}`; refs.set(key, x.opts || {}); }
+            const out = [];
+            for (const [key, opts] of refs) for (let s = 1; s <= 12; s++) {
+                const [category, skill] = key.split(':');
+                let q; try { q = gen({ category, skill, opts, seed: s }); } catch (e) { continue; }
+                if (!q || !/^\d+$/.test(String(q.ans))) continue;
+                const text = String(q.text).replace(/<[^>]*>/g, ' '), nums = text.match(/\d+/g) || [];
+                const steps = workedStepsOf({ q: Object.assign(q, { categoryId: category, skillId: skill }) }) || [];
+                const t = showOf(steps, 0, q);
+                if (new RegExp(`=\\s*${q.ans}(?!\\d)`).test(t)) out.push(`${key} seed ${s} states ${q.ans}: ${t}`);
+                if (nums.includes(String(q.ans)) && /\b(is|are) \?/.test(t) && !/\b(is|are) \?/.test(steps.map((x) => x.text).join(' '))) out.push(`${key} seed ${s} hides a given number: ${t}`);
+            }
+            return out;
+        });
+        bad.slice(0, 5).forEach((x) => no(`Show me: ${x}`));
     } finally { await h.close(); }
 }
 
@@ -1670,6 +1723,7 @@ async function helpStays() {
         } catch (e) { no(`${w} ${part}: ${e.message}`); } finally { await h.close(); }
     }));
     await wrongWordsAct(no);
+    await pupilR3(no);
     if (!bad) ok(M, 'Every wrong answer ends in an action; Hint and Read aloud keep the caret; Show me comes after two wrong Checks in both parts; the bar keeps its height');
 }
 

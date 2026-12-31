@@ -657,6 +657,10 @@ function applyFit(r, f) {
     wbx.style.minHeight = `${Math.ceil(f.wordsH)}px`;
     // (A26: stacked, the side box dissolves (display: contents), so the words carry its width and the hops their drop)
     wbx.style.width = f.lay.stack ? `${Math.ceil(f.sideW)}px` : '';
+    // (pupil, stacked: a cue card still to come leaves the drawing's right side blank, so the group stands a little to the right)
+    const grp = r.querySelector('.mq-lp-group'), ido = idoPart(), lastSt = ido.steps[ido.steps.length - 1];
+    const late = S.launch.mode === 'pupil' && f.lay.stack && lastSt && /mq-cue/.test(statePieces(lastSt.group).draw);
+    grp.style.transform = late ? `translateX(${Math.round(Math.max(0, cell.clientWidth - f.groupW) * 0.13)}px)` : '';
     const hops = r.querySelector('.mq-lp-hops');
     if (hops) {
         hops.style.marginTop = f.lay.stack ? `${Math.ceil(hopsDrop(f.z, kOf(r)))}px` : '';
@@ -843,7 +847,7 @@ function wrongWords(wrongs) {
     // (what is wrong, then what to DO: every message ends in an action)
     const out = [];
     if (bad.length) out.push(`The ${list(bad)} ${bad.length > 1 ? 'digits are' : 'digit is'} not right.`);
-    if (empty.length && extra.length && !bad.length) out.push(`Type the number in the ${list(empty)} ${empty.length > 1 ? 'boxes' : 'box'}.`);
+    if (empty.length && extra.length && !bad.length) out.push(`Type the answer in the ${list(empty)} ${empty.length > 1 ? 'boxes' : 'box'}.`);
     else if (empty.length) out.push(bad.length ? `Fill the ${list(empty)} box.` : `The ${list(empty)} ${empty.length > 1 ? 'boxes are' : 'box is'} empty. Type a digit there.`);
     else if (extra.length) out.push(`Clear the ${list(extra)} ${extra.length > 1 ? 'boxes' : 'box'}.`);
     return out.join(' ');
@@ -853,7 +857,7 @@ function wrongWords(wrongs) {
 function wrongMsg(wrongs, part, it, canHint = true, missed2 = false) {
     // (the lesson code is for the teacher: board only)
     const miss = part === 'warmup' && S.launch.mode === 'board' && it && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
-    return `Not yet. ${wrongWords(wrongs)}${wrongs.length > 1 ? (wrongs.every((w) => w.why === 'digit') ? RETRY_TAIL : '') : wrongs.length && wrongs[0].why !== 'digit' ? '' : missed2 && it && it.show ? SHOW_TAIL : part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`.replace('.  ', '. ');
+    return `Not yet. ${wrongWords(wrongs)}${wrongs.length > 1 ? (missed2 && it && it.show ? ' Or press Show me.' : wrongs.every((w) => w.why === 'digit') ? RETRY_TAIL : '') : wrongs.length && wrongs[0].why !== 'digit' ? '' : missed2 && it && it.show ? SHOW_TAIL : part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`.replace('.  ', '. ');
 }
 
 /** SP-32: the caret's box - after a wrong Check the right-most wrong box, else the ones box (the right-most). */
@@ -894,7 +898,8 @@ function checkItem() {
     if (cell) cell.closest('.mq-lp-cellwrap').dataset.verdict = S.checked[k];
     feedback(right ? 'Right!' : wrongMsg(jd.wrongs, S.part, it, S.part === 'wedo' && rungOf(i) > 1, S.wrongs[k] >= 2), right ? 'right' : 'wrong');
     syncButtons(rootEl());
-    if (!right && S.launch.mode === 'pupil') focusCaret(true);
+    // (a right answer lets go of the caret, so a stray digit cannot undo it)
+    if (S.launch.mode === 'pupil') { if (right) releaseBox(); else focusCaret(true); }
 }
 
 /** Show answer (A, board only): the teacher's reveal - the answer written in the boxes, marked as shown; again hides it. */
