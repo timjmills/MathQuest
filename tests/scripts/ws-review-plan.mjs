@@ -273,6 +273,13 @@ function selfTest() {
             'round 1 grades imported again over round 2': () => say(imp(imp(next(imp(fresh(), [line(quiz, seven)], R1), recs()), [line(quiz, seven)], R2), [line(quiz, nine)], R1)),
             'a page changed after grading, the same file imported again': () => { const m = fresh(); const c = G.carryForward(m, recs().map((p) => (p.id === quiz ? { ...p, pixelHash: 'p2' } : p))); return say(imp({ ...m, pages: c.pages }, [line(quiz, nine)], R1)); },
             'a re-check rendered twice, the first file imported': () => { const m = imp(fresh(), [line(quiz, seven)], R1); return say(imp(next(m, recs().map((p) => (p.id === quiz ? { ...p, contentHash: 'h3' } : p))), [line(quiz, nine, { render: key(quiz, { contentHash: 'h2' }) })], R2)); },
+            'a re-check that widened: a standing page scores 6, and the next round is clean': () => {
+                const m = next(fresh(), recs());
+                const rest = G.recheckSheets(recs(), new Set([test])).rest.trim().split('\n').map((l) => JSON.parse(l)).find((x) => x.page === quiz);
+                imp(m, [JSON.stringify({ ...rest, scores: S(9, 6, 9, 9) })], R2);
+                return say(next(m, recs()));
+            },
+            'a key from another picture, in a review with no sample file': () => { const m = fresh(); m.asked = null; delete m.pages.find((p) => p.id === quiz).scores; return say(imp(m, [line(quiz, nine, { render: 'other' })], R1)); },
             'grades without the key of their picture': () => { const m = fresh(); delete m.pages.find((p) => p.id === quiz).scores; return say(imp(m, [JSON.stringify({ page: quiz, scores: nine })], R1)); },
             'a cap written as a word': () => say(imp(fresh(), [line(quiz, nine, { caps: 'H5' })], R1)),
             'a grade given to another render': () => { const m = fresh(); m.pages[0].contentHash = 'h9'; return say(m); },
@@ -280,6 +287,7 @@ function selfTest() {
         };
         for (const [name, f] of Object.entries(harms)) eq(`harm table: ${name}`, f(), false);
         const kept = imp(fresh(), [line(quiz, seven, { defects: ['D1 too small'] }), line(quiz, nine)], R1).pages.find((p) => p.id === quiz);
+        { const t = G.recheckSheets(recs(), new Set([test])); eq('the two sheets of a re-check hold every page once', (t.grade + t.rest).trim().split('\n').map((l) => JSON.parse(l).page).sort(), recs().map((p) => p.id).sort()); }
         eq('a line that says FAIL with four 9s is sent back', G.importScores(fresh(), [line(quiz, nine, { verdict: 'FAIL' })], R1).matched, 0);
         eq('a changed page, graded again from its new sheet, passes', say(imp(next(fresh(), recs().map((p) => (p.id === quiz ? { ...p, contentHash: 'h2' } : p))), [line(quiz, nine, { render: key(quiz, { contentHash: 'h2' }) })], R2)), true);
         eq('a review with no sample file still takes lines without a key', (() => { const m = fresh(); m.asked = null; return G.importScores(m, [JSON.stringify({ page: quiz, scores: nine })], R1).matched; })(), 1);

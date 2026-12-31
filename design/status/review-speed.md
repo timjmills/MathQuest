@@ -71,3 +71,10 @@ and build from the plan, instead of closing the holes a critic happens to find.
 **Root cause of the class (D2, N4, R1):** a grade was tied to a page's name and a round number, never to the picture the critic saw.
 **Automatic checks:** a harm must be applied BEFORE the step it attacks; the old row changed the page after the import and tested nothing.
 **Speed-ups:** three rounds went to one class because each fix closed the reported route; the key closes the class.
+
+### r3 confirmation (501d2e17): R1-R4 fixed; 9 / 7 / 8 / 8 on one side effect
+| Finding | Fix | Check |
+|---|---|---|
+| W1 a re-check that widens could not record its extra pages, so a 6 was lost | the render also writes `grade-sheet-rest.jsonl` with the standing pages' keys; named in the brief | harm-table row; the two sheets hold every page once |
+| W2 a wrong key was ignored in a review with no sample file | a key that is given is always compared | harm-table row |
+| W3 the 1366 x 768 card of multiplication:multiply once gave two pictures | open: six fresh renders were identical; costs one extra page to grade, never a false OK | - |

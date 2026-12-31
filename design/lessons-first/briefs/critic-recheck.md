@@ -41,7 +41,7 @@ Do not grade other pages. Do not re-open a skill that passed last round and has 
 ## When it widens
 
 - **A sampled page (section 3) below 8:** the last round missed it. Grade every page of that skill now, from the same render
-  folder, and say so at the top of the report.
+  folder (the lines of its other pages are in `<out>/grade-sheet-rest.jsonl`), and say so at the top of the report.
 - **The same defect class failed last round and fails again:** say `ROUND CAP: <class>`. The lead stops the loop, finds the root
   cause and adds a machine check before any further round.
 

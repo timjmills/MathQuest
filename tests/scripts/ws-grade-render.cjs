@@ -956,13 +956,15 @@ function recheckDiff(records, missingNow) {
     const said = s.failed.filter((p) => (p.defects || []).length);
     if (said.length) { L.push('', 'What the last critic said (check each one is gone):', ''); for (const p of said) for (const d of p.defects) L.push(`- \`${p.id}\`: ${d}`); }
     L.push('', `## 2. Changed since it was graded (${moved.length})`, '', '| page | why | last C1 / C2 / C3 / C4 | render |', '|---|---|---|---|', ...moved.map(row));
-    L.push('', `## 3. Fresh ${pct} % sample of the pages that stand (${sample.length} of ${s.standing.length})`, '', `A page here below 8 means last round missed it: grade every page of that skill now.`, '', '| page | why | last C1 / C2 / C3 / C4 | render |', '|---|---|---|---|', ...sample.map(row));
+    L.push('', `## 3. Fresh ${pct} % sample of the pages that stand (${sample.length} of ${s.standing.length})`, '', `A page here below 8 means last round missed it: grade every page of that skill now (the lines of its other pages are in \`${relRepo(path.join(OUT, 'grade-sheet-rest.jsonl'))}\`).`, '', '| page | why | last C1 / C2 / C3 / C4 | render |', '|---|---|---|---|', ...sample.map(row));
     if (lost.length) L.push('', `## MISSING (${lost.length}): the lane renders these before the review can pass`, '', ...lost.map((x) => `- \`${x.id}\`: ${x.why}`));
     if (s.removed.length) L.push('', `## 4. No longer rendered (${s.removed.length}): say whether each was meant to go`, '', ...s.removed.map((p) => `- \`${p.id}\` (last ${fmtScores(p.scores)})`));
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, 'recheck-brief.md'), L.join('\n') + '\n');
     fs.writeFileSync(path.join(OUT, 'recheck-pages.json'), JSON.stringify({ name: GOLDEN_NAME, round, seed, total: records.length, failed: s.failed.map((p) => p.id), changed: moved.map((p) => p.id), sample: sample.map((p) => p.id), standing: s.standing.map((p) => p.id), removed: s.removed.map((p) => p.id) }, null, 1) + '\n');
-    fs.writeFileSync(path.join(OUT, 'grade-sheet.jsonl'), G.gradeSheet(all));
+    const sheets = G.recheckSheets(records, new Set(all.map((p) => p.id)));
+    fs.writeFileSync(path.join(OUT, 'grade-sheet.jsonl'), sheets.grade);
+    fs.writeFileSync(path.join(OUT, 'grade-sheet-rest.jsonl'), sheets.rest);
     // the manifest the re-check's grades land in (`--scores ... --recheck` makes it live): this render's pages, every page above
     // with its old score cleared, so a page the critic skips reads "never graded" and cannot ride on it (ws-review-plan --verdict)
     const toGrade = new Set(all.map((p) => p.id));

@@ -425,7 +425,7 @@ function importScores(m, lines, { run: run0 = null, round: round0 = null, replac
         if (!run || round === null) { no('no run / round (give --run and --round)'); continue; }
         const hits = matchGrade(rec, m.pages);
         if (!hits.length) { no(`${rec.page || [rec.skill, rec.version, rec.size].filter(Boolean).join(' ')} matches no page`); continue; }
-        if (m.asked) {
+        if (m.asked || rec.render) {
             if (!rec.render) { no(`${rec.page || rec.skill}: no "render" key. The critic copies it from the grade sheet the render wrote (grade-sheet.jsonl), one line per page`); continue; }
             const other = hits.find((p) => renderKeyOf(p) !== rec.render);
             if (other) { no(`${other.id}: graded on another render (${rec.render}, now ${renderKeyOf(other)}): a critic grades this page again`); continue; }
@@ -456,4 +456,7 @@ const renderKeyOf = (p) => contentHash(`${p.contentHash}|${p.pixelHash || ''}`).
 /** The grade sheet a render hands its critic: one line per page to grade, to be completed. Pure. */
 const gradeSheet = (pages) => pages.map((p) => JSON.stringify({ page: p.id, render: renderKeyOf(p), png: p.render, scores: null, caps: [], defects: [] })).join('\n') + '\n';
 
-module.exports = { renderKeyOf, gradeSheet, askedOf, missingAfter, carryForward, importScores, unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
+/** A re-check's two sheets: the pages to grade, and the pages that stand (graded only when the re-check widens, r3 W1). Pure. */
+const recheckSheets = (records, toGrade) => ({ grade: gradeSheet(records.filter((p) => toGrade.has(p.id))), rest: gradeSheet(records.filter((p) => !toGrade.has(p.id))) });
+
+module.exports = { recheckSheets, renderKeyOf, gradeSheet, askedOf, missingAfter, carryForward, importScores, unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
