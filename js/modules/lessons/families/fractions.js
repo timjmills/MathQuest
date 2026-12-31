@@ -23,7 +23,7 @@ export const ROUTINES = {
             { id: 'part', text: 'The last bar is the fraction: the parts shaded of the parts in one whole.' },
         ],
         vocab: [
-            { word: 'mixed number', meaning: 'wholes and a fraction together', picture: { kind: 'text', text: '2 and 3 quarters' } },
+            { word: 'mixed number', meaning: 'wholes and a fraction together', picture: { kind: 'text', text: '2 and a half' } },
             { word: 'wholes', meaning: 'the full bars', picture: { kind: 'text', text: '2 wholes' } },
             { word: 'fraction', meaning: 'the part of one whole', picture: { kind: 'text', text: '3 of 4 parts' } },
         ],
@@ -64,7 +64,22 @@ ROUTINES['mixed-partition'].byOption = {
     // (the equation form draws no bars: its short rows fill the Practice page, the most that fit first)
     mnForm: { eq: { practiceShapesBySize: { M: [[12, 2], [10, 2], [8, 2]], L: [[12, 2], [10, 2], [8, 2]] } } },
 };
+// (the presets write_mixed_from_parts / name_mixed_from_model ARE those tasks: each its own routine, so its lesson page teaches it - with
+// no record the page fell back to the skills listed before it for its Warm-up and drew the default chart, whose third panel was cut)
+for (const [id, task] of [['mixed-compose', 'compose'], ['mixed-name', 'name']]) {
+    const { byOption, ...base } = ROUTINES['mixed-partition'];
+    ROUTINES[id] = { ...base, ...byOption.mnTask[task] };
+}
 Object.freeze(ROUTINES);
+
+const MN_WARMUP = [
+    { key: 'fractions:write_fraction', opts: { model: ['bar'] }, why: 'The part bar is a fraction: the shaded parts of the parts in one whole.' },
+    // (two cells of one height: a shade-it bar beside a write-it bar left a 35 % band under the shorter one at L)
+    // ('What fraction is shaded?' only (forms [0]): the pick-a-model form's fraction stood 0.1 mm from the cell's number tab
+    // in the half-width Warm-up cell at L - ws-empty-band TAB-CLEAR - and the part's instruction named two tasks)
+    { key: 'fractions:identify', opts: { model: ['bar'], forms: [0] }, why: 'A bar cut into equal parts: count the parts in one whole.' },
+];
+const MN_MIX = [{ key: 'fractions:write_fraction', opts: { model: ['bar'] } }, { key: 'fractions:shade_fraction', opts: { model: ['bar'] } }];
 
 export const LESSONS = Object.freeze({
     'Y4.B7.S3': {
@@ -72,14 +87,24 @@ export const LESSONS = Object.freeze({
         practice: { skill: 'fractions:mixed_numbers_intro' },
         defaultFor: true,
         prereqsPending: MN_CHECK,
-        warmup: [
-            { key: 'fractions:write_fraction', opts: { model: ['bar'] }, why: 'The part bar is a fraction: the shaded parts of the parts in one whole.' },
-            // (two cells of one height: a shade-it bar beside a write-it bar left a 35 % band under the shorter one at L)
-            // ('What fraction is shaded?' only (forms [0]): the pick-a-model form's fraction stood 0.1 mm from the cell's number tab
-            // in the half-width Warm-up cell at L - ws-empty-band TAB-CLEAR - and the part's instruction named two tasks)
-            { key: 'fractions:identify', opts: { model: ['bar'], forms: [0] }, why: 'A bar cut into equal parts: count the parts in one whole.' },
-        ],
-        mixWith: [{ key: 'fractions:write_fraction', opts: { model: ['bar'] } }, { key: 'fractions:shade_fraction', opts: { model: ['bar'] } }],
+        warmup: MN_WARMUP,
+        mixWith: MN_MIX,
+    },
+    'skill:fractions:write_mixed_from_parts': {
+        routine: 'mixed-compose',
+        practice: { skill: 'fractions:write_mixed_from_parts' },
+        defaultFor: true,
+        prereqsPending: MN_CHECK,
+        warmup: MN_WARMUP,
+        mixWith: MN_MIX,
+    },
+    'skill:fractions:name_mixed_from_model': {
+        routine: 'mixed-name',
+        practice: { skill: 'fractions:name_mixed_from_model' },
+        defaultFor: true,
+        prereqsPending: MN_CHECK,
+        warmup: MN_WARMUP,
+        mixWith: MN_MIX,
     },
 });
 

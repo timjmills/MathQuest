@@ -161,6 +161,8 @@ function _mnItem(q) {
     const form = o.form === 'eq' ? 'eq' : o.task === 'ones' ? 'ones' : o.task === 'compose' ? 'compose' : o.task === 'name' ? 'name' : 'two';
     const payload = { task: 'partition', w, n, d, form, model, answer: { w, n, d } };
     if (o.form === 'eq' && o.task === 'ones') payload.ones = true;
+    // (a page whose numbers reach 3 wholes: its bar models share one 2 x 2 area at M, frac-model.js pwGrid)
+    if (model === 'bar' && most >= 3) payload.barGrid = true;
     const ones = o.task === 'ones';
     const frac = `${n}/${d}`;
     q.skillLabel = 'Partition a Mixed Number';
@@ -5008,6 +5010,10 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 const idVariant = window.pickVariant
                     ? window.pickVariant('identify', ['standard', 'pickModel', 'partLabel'], state)
                     : pick(['standard', 'pickModel', 'partLabel']);
+                // (a page dealt from `forms` 0 alone holds write items only: its instruction names that one task, never
+                // "..., or circle the model that shows it." over nothing to circle - lf-algebra, mixed_numbers_intro Warm-up)
+                const idForms = (state.skillOptions || {}).forms;
+                if (Array.isArray(idForms) && idForms.length === 1 && Number(idForms[0]) === 0) q.instructionKey = 'write-fraction';
                 if (idVariant === 'pickModel') {
                     // Pick the model that shows a target fraction
                     const tDen = pick([2, 3, 4, 5, 6, 8]);

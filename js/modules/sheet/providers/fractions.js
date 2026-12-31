@@ -575,6 +575,8 @@ const FRAC_NAME = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter'
     7: ['seventh', 'sevenths'], 8: ['eighth', 'eighths'], 9: ['ninth', 'ninths'], 10: ['tenth', 'tenths'], 12: ['twelfth', 'twelfths'] };
 const frw = (n, d) => { const nm = FRAC_NAME[d]; return nm ? `${n} ${Number(n) === 1 ? nm[0] : nm[1]}` : `${n} over ${d}`; };
 const mxw = (w, n, d) => (Number(n) ? (Number(w) ? `${w} and ${frw(n, d)}` : frw(n, d)) : String(w));
+// "1 whole", "2 wholes"
+const whl = (n) => `${n} ${Number(n) === 1 ? 'whole' : 'wholes'}`;
 const partitionOf = (q) => { const p = payloadOf(q); return p && p.task === 'partition' ? p : null; };
 const MN_SAY = '__ is __ wholes and __.';
 const MN_BY_FORM = {
@@ -593,10 +595,11 @@ const mnSayValues = (q) => {
     const p = partitionOf(q);
     if (!p) return null;
     const mixed = mxw(p.w, p.n, p.d), frac = frw(p.n, p.d);
-    if (p.form === 'compose') return `${p.w} wholes and ${frac} make ${mixed}.`;
-    if (p.form === 'name') return `The bars show ${mixed}. ${mixed} is ${p.w} wholes and ${frac}.`;
+    if (p.form === 'compose') return `${whl(p.w)} and ${frac} make ${mixed}.`;
+    if (p.form === 'name') return `The bars show ${mixed}. ${mixed} is ${whl(p.w)} and ${frac}.`;
     if (p.form === 'ones' || p.ones) return `${mixed} is ${Array.from({ length: p.w }, () => '1').join(' + ')} + ${frac}.`;
-    return [mixed, p.w, frac];
+    // (the frame says "wholes": one whole has its own sentence)
+    return Number(p.w) === 1 ? `${mixed} is 1 whole and ${frac}.` : [mixed, p.w, frac];
 };
 const MN_STRINGS = Object.fromEntries(Object.entries(MN_BY_FORM).map(([k, d]) => [k, strings({ ...d, say: MN_SAY, sayValues: mnSayValues,
     vocabulary: ['mixed number', 'wholes', 'fraction', 'part-whole'], remember: 'Wholes first. Then the part.', lessonRule: 'Wholes first. Then the part.' })]));
@@ -621,15 +624,15 @@ function mnSteps(q) {
             step(`Count the full bars: ${p.w}. Look at the last bar: ${p.n} of ${p.d} parts are shaded.`),
             step(`Write the mixed number: ${mixed}.`, [{ slot: 'mw', value: String(p.w) }, { slot: 'mn', value: String(p.n) }, { slot: 'md', value: String(p.d) }]),
             step(`Write ${p.w} in the wholes box and ${frac} in the fraction box.`, [{ slot: 'w', value: String(p.w) }, ...fracMarks]),
-            step(`Say: ${mixed} is ${p.w} wholes and ${frac}.`),
+            step(`Say: ${mixed} is ${whl(p.w)} and ${frac}.`),
         ]);
     }
     if (p.form === 'compose') {
         return clampSteps([
-            step(`Read the parts: ${p.w} wholes and ${frac}.`),
+            step(`Read the parts: ${whl(p.w)} and ${frac}.`),
             step(`Write the wholes: ${p.w}.`, [{ slot: 'w', value: String(p.w) }]),
             step(`Write the fraction ${frac} beside the ${p.w}: ${mixed}.`, fracMarks),
-            step(`Say: ${p.w} wholes and ${frac} make ${mixed}.`),
+            step(`Say: ${whl(p.w)} and ${frac} make ${mixed}.`),
         ]);
     }
     const ones = p.form === 'ones' || !!p.ones;
@@ -639,7 +642,7 @@ function mnSteps(q) {
         step(bars ? `Count the full bars: ${p.w}. ${ones ? `Write 1 for each whole.` : `Write ${p.w} in the wholes box.`}`
             : `The whole number is ${p.w}. ${ones ? `Write 1 for each whole.` : `Write ${p.w} in the wholes box.`}`, wholeMarks),
         step(bars ? `Look at the last bar: ${p.n} of ${p.d} parts are shaded. Write ${frac}.` : `The fraction is ${frac}. Write ${frac}.`, fracMarks),
-        step(ones ? `Say: ${mixed} is ${Array.from({ length: p.w }, () => '1').join(' + ')} + ${frac}.` : `Say: ${mixed} is ${p.w} wholes and ${frac}.`),
+        step(ones ? `Say: ${mixed} is ${Array.from({ length: p.w }, () => '1').join(' + ')} + ${frac}.` : `Say: ${mixed} is ${whl(p.w)} and ${frac}.`),
     ]);
 }
 
@@ -666,7 +669,7 @@ function mnWrongs(q) {
         c.push({ value: `${w} ${n}/${d * (w + 1)} = ${w} + ${n}/${d * (w + 1)}`, misconception: 'all-parts-denominator', slot: 'md', slots: { ...top(w, n, d * (w + 1)), w: String(w), n: String(n), d: String(d * (w + 1)) },
             explain: `Counted every part of every bar (${d * (w + 1)}) as the denominator. One whole has ${d} parts.` });
         if (n !== w && w < d) c.push({ value: `${w} ${n}/${d} = ${n} + ${w}/${d}`, misconception: 'swapped-parts', slot: 'w', slots: { ...top(w, n, d), w: String(n), n: String(w), d: String(d) },
-            explain: `Swapped the parts: ${n} wholes and ${frw(w, d)}. The wholes of ${mxw(w, n, d)} are ${w}.` });
+            explain: `Swapped the parts: ${whl(n)} and ${frw(w, d)}. The wholes of ${mxw(w, n, d)} are ${w}.` });
         return c;
     }
     const ones = p.form === 'ones' || !!p.ones;
@@ -676,7 +679,7 @@ function mnWrongs(q) {
         explain: `Counted every part of every bar (${d * (w + 1)}) as the denominator. The fraction is part of ONE whole: ${d} parts.` });
     if (!ones) {
         if (n !== w && w < d) c.push({ value: `${n} + ${w}/${d}`, misconception: 'swapped-parts', slot: 'w', slots: { w: String(n), n: String(w), d: String(d) },
-            explain: `Swapped the parts: ${n} wholes and ${frw(w, d)}. The big number is the wholes: ${w}.` });
+            explain: `Swapped the parts: ${whl(n)} and ${frw(w, d)}. The big number is the wholes: ${w}.` });
         c.push({ value: `${w * d + n} + ${n}/${d}`, misconception: 'shaded-as-wholes', slot: 'w', slots: { w: String(w * d + n), n: String(n), d: String(d) },
             explain: `Counted the shaded parts (${w * d + n}) as wholes. Count the FULL bars: ${w}.` });
         c.push({ value: `${w}${n} + ${n}/${d}`, misconception: 'concat-digits', slot: 'w', slots: { w: `${w}${n}`, n: String(n), d: String(d) },

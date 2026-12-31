@@ -57,7 +57,19 @@ export function prepare(it, info = {}) {
     // a list's lines keep their handwriting width, so its stem is the short "Answer:" - "The answer is" wrapped a 5-part list
     // at L and cost the page an item (lf-roles critic r1 R3: follow_given_rule True or False? L 4 -> 3)
     const stem = eq || (place.kind === 'list' ? 'Answer: ' : 'The answer is ');
+    // (a mixed-number partition that reads its bars - frac-model task 'partition', compose / name, lf-algebra - at L: the diagram with
+    // its bars in one row under it on the left, the judgement and the frame beside it; with the frame under a stacked bar model an L
+    // page held one item and stood half white, PAGEFILL 48 %)
+    const pw = it.q && it.q.cell && it.q.cell.template === 'frac-model' ? it.q.cell.payload || {} : {};
+    const pwSide = pw.task === 'partition' && pw.model === 'bar' && pw.form !== 'eq' && place.kind === 'one';
     const render = (c, o = {}) => {
+        if (pwSide && c.size === 'L') {
+            const w = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false, payload: Object.assign({}, o.payload || {}, { _barsRow: 112 }) }));
+            return `<div class="mq-judge mq-tf" style="grid-template-columns:112mm minmax(0,1fr);column-gap:6mm;align-items:center">`
+                + `<div class="mq-judge-work">${w}</div><div style="display:flex;flex-direction:column;gap:8mm;min-width:0">`
+                + judgeGroup('tf-judge', `${checkLine('tf-true', 'True', c, key, { graded: false })}${checkLine('tf-false', 'False', c, key, { graded: false })}`)
+                + `<div class="${isFalse ? '' : 'mq-tofblank '}${answerFrameCls(place, 56)}">${esc(stem)}${answerPlaceHtml(place, 'tf-ans', c, key)}.</div></div></div>`;
+        }
         const work = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false }));
         // no frame row (a sentence answer, PT-TOF-4): the True / False boxes stand BESIDE the statement (10 mm off any box column
         // the statement draws itself, critic r3 D7), one over the other, so
