@@ -702,7 +702,11 @@ registerSkill('multiplication:multiply_three_numbers', {
     // (card section 3, Q8: solve / choose M 8 / L 6, two across; both M 6 / L 4, its two chains stacked; missing M 10 / L 8)
     footprint: { kind: 'equation', factLike: false, maxCols: 2, measure: true },
     // (card section 7a: the Test is unaided - no printed bracket)
-    roleOpts: (role, opts) => (/^test/.test(String(role)) && (!opts || !opts.mtForm || opts.mtForm === 'solve') ? Object.assign({}, opts, { mtBracket: false }) : opts),
+    // (the bracket is a hint on Test: it goes - but the two groupings ARE the two-ways task, so there it stays)
+    roleOpts: (role, opts, sk = {}) => {
+        const form = (opts && opts.mtForm) || (sk.skillId === 'mult_three_two_ways' ? 'both' : 'solve');
+        return /^test/.test(String(role)) && form !== 'both' ? Object.assign({}, opts, { mtBracket: false }) : opts;
+    },
 });
 
 /* ============================================== multiply: the column (stack) algorithm, n-digit x 1-digit */

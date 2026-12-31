@@ -559,7 +559,8 @@ export function roleOptions(role, categoryId, skillId, opts) {
     let p = null;
     try { p = getProvider(categoryId, skillId); } catch (e) { p = null; }   // (a preset answers with its host's)
     if (!p || typeof p.roleOpts !== 'function') return opts;
-    try { return p.roleOpts(String(role || ''), Object.assign({}, opts || {})) || opts; } catch (e) { return opts; }
+    // (the third argument: the skill asked for, so a preset's own task is known where its opts do not name it)
+    try { return p.roleOpts(String(role || ''), Object.assign({}, opts || {}), { categoryId, skillId }) || opts; } catch (e) { return opts; }
 }
 
 export function registerSkill(key, provider) {
