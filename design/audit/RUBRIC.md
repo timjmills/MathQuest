@@ -299,7 +299,8 @@ look-alike review holds 3-6. All of a round's critics start in one message and r
 ## Narrow re-check (owner, 2026-12-31; it replaces the near-miss-only rule Q-S2)
 
 After a fix, a fresh critic grades only what the fix can have touched. It applies after ANY failed round, whatever the lowest
-score was. The bar does not change. The re-check (`design/lessons-first/briefs/critic-recheck.md`) grades:
+score was. The bar does not change. The machine checks before it are narrow
+too: `ws-precritic … --between` runs only what the fix affects (LESSONS_LEARNED process rule 0d). The re-check (`design/lessons-first/briefs/critic-recheck.md`) grades:
 - every page that failed, by score or by hard cap, changed or not;
 - every page that changed, in content or only in how it looks, and every page without a score that still stands;
 - a fresh 20 % sample of the rest, for new faults.
