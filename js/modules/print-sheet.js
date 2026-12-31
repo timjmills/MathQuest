@@ -4607,6 +4607,9 @@ const EARLIER_STEPS = Object.freeze({
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
     // (critic lf-algebra r1 D6: listed before it are the count-by strips, each printing the next one's answers)
     'multiplication:multiply_three_numbers': [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }, { categoryId: 'multiplication', skillId: 'mult_properties', opts: { forms: [0] } }],
+    // (the two later tasks: a row of facts fits under their tall cells, a row of chains does not)
+    'multiplication:mult_three_missing_factor': [{ categoryId: 'multiplication', skillId: 'multiply_three_numbers' }, { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }],
+    'multiplication:mult_three_two_ways': [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }, { categoryId: 'multiplication', skillId: 'multiply_three_numbers' }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
@@ -4945,7 +4948,7 @@ async function buildRoleSheet(n, metaOf) {
             // (the same for the LESSON sheet, a mixed-number partition only: its Guided row shares page 1 with the Vocabulary and Warm-up)
             if (mod.ROLE_ID === 'lesson' && prepared.template === 'frac-model') prepared.lessonSheet = true;
             // (and for the Review, which shares its page with the Mixed Review row)
-            if (mod.ROLE_ID === 'review' && prepared.template === 'frac-model') prepared.reviewSheet = true;
+            if (mod.ROLE_ID === 'review' && (prepared.template === 'frac-model' || (prepared.template === 'equation' && prepared.q && prepared.q.cell && prepared.q.cell.payload && prepared.q.cell.payload.chain))) prepared.reviewSheet = true;
             prepared.section = 0;
             if (rk) for (const x of rk) shareSeen.add(x);
             if (xk) for (const x of xk) { shareSeen.add(x); pageSeen.add(x); }

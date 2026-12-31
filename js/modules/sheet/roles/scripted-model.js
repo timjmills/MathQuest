@@ -647,7 +647,15 @@ export function plan(input = {}) {
         const cap = caps[pages.length];
         const take = steps.slice(i, i + cap).map((_, k) => i + k);
         const cells = [];
-        for (const k of take) { cells.push(stateItem(k)); if (cols === 2 && !across) cells.push(textItem(k)); }
+        // (`statesRow`, a footprint's opt-in: one full-width cell a state, the step's text and then its drawing, no rule between them -
+        // a two-line missing-factor sentence beside a cell of its own for one text line left that cell 70 % empty, EB-BAND)
+        const statesRow = cols === 2 && !across && !!(it.footprint && it.footprint.statesRow);
+        for (const k of take) {
+            const st = stateItem(k);
+            if (statesRow) { const draw = st.render; st.render = (c, o) => `<div style="display:grid;grid-template-columns:76mm minmax(0,1fr);align-items:center;justify-items:start"><div>${stepText(k)}</div><div>${draw(c, o)}</div></div>`; }
+            cells.push(st);
+            if (cols === 2 && !across && !statesRow) cells.push(textItem(k));
+        }
         const split = across && take.length % across !== 0;
         // NO-LONE-STATE (lead ruling 2026-11-20): a page before the last that holds FEWER states than fit it, because the deal split the
         // states evenly so no page holds a lone one (critic r2 D8: 4 states, 3 fit -> 2 + 2), says so on its grid; ws-empty-band
@@ -655,7 +663,7 @@ export function plan(input = {}) {
         const fitsHere = Math.max(1, Math.floor((pages.length ? roomC : room1) / H));
         const evenTwo = caps.length === 2 && caps[0] === 2 && caps[1] === 2;   // (the honest 2 + 2 split: four states, two a page)
         const noLone = !across && i + take.length < steps.length && (take.length < fitsHere || evenTwo) && steps.length - i - take.length >= 2 ? 'mq-model-nolone' : '';
-        const grid = split ? null : across ? gridPart(cells, { cols: across, rows: acrossRows, cellH: H, labels: 'none' }) : gridPart(cells, { cols, rows: take.length, cellH: H, labels: 'none', cls: noLone });
+        const grid = split ? null : across ? gridPart(cells, { cols: across, rows: acrossRows, cellH: H, labels: 'none' }) : gridPart(cells, { cols: statesRow ? 1 : cols, rows: take.length, cellH: H, labels: 'none', cls: noLone });
         // (the last state alone draws its writing lines: its row is taller, each other row its own drawing's height)
         if (lastH && grid && i + take.length >= steps.length) {
             grid.height = `${Math.round(((take.length - 1) * H + lastH) * 100) / 100}mm`;

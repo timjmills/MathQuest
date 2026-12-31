@@ -960,7 +960,7 @@ function mtOpen(q) {
     }
     const row = ([a, b, c]) => [a, b, c, a * b, b * c, N];
     return Object.assign({
-        prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers. Write what each pair makes.`, rules],
+        prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers.`, 'Write what each pair makes.', rules],
         columns: ['Number', 'Number', 'Number', 'First pair', 'Last pair', 'Check: product'],
         example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
         ask: 'Which pair is easier to multiply first? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,

@@ -18,7 +18,7 @@
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ROOT = path.resolve(process.env.MQ_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'));
 globalThis.localStorage = globalThis.localStorage || { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.window = globalThis;
 globalThis.addEventListener = globalThis.addEventListener || (() => {});

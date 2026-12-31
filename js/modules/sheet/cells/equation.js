@@ -319,11 +319,12 @@ export function equationColumns(sampleWMm, availableWMm = 186, maxCols = 4) {
 
 /** The white of a 'missing' cell (em): between its two lines, and under them. Generous, so the card's 10 at M and 8 at L (Q8) fill
  *  their page; no single band passes 28 % of the cell (ws-empty-band EB-BAND). A panel that already fills its frame stays close. */
-const MISSING_WHITE = { M: { gap: 1.28, foot: 0.3 }, L: { gap: 1.24, foot: 0.52 }, guided: { gap: 1.13, foot: 0.04 }, guidedL: { gap: 1.05, foot: 0.04 }, close: { gap: 1.14, foot: 0.2 } };
-const missingWhite = (ctx) => (ctx.wrong ? MISSING_WHITE.close : ctx.guided ? (ctx.size === 'L' ? MISSING_WHITE.guidedL : MISSING_WHITE.guided) : MISSING_WHITE[ctx.size] || MISSING_WHITE.M);
+const MISSING_WHITE = { M: { gap: 1.28, foot: 0.3 }, L: { gap: 1.24, foot: 0.52 }, guided: { gap: 1.13, foot: 0.04 }, guidedL: { gap: 1.05, foot: 0.04 }, close: { gap: 1.14, foot: 0.2 }, model: { gap: 1.62, foot: 0.42 } };
+const missingWhite = (ctx, marks = null) => (marks && ctx.size !== 'L' && !ctx.guided ? MISSING_WHITE.model : ctx.wrong ? MISSING_WHITE.close : ctx.guided ? (ctx.size === 'L' ? MISSING_WHITE.guidedL : MISSING_WHITE.guided) : MISSING_WHITE[ctx.size] || MISSING_WHITE.M);
 /** Two ways, in em: the white between the lines of one way, and on each side of the rule between the ways. Practice cells take generous
- *  rows (M and L two a column, card Q8); a panel, a Guided cell or a step state stays close. */
-const BOTH_GAP = { M: { line: 0.68, way: 0.98 }, L: { line: 0.42, way: 0.82 }, close: { line: 0.23, way: 0.62 }, closeL: { line: 0.15, way: 0.56 } };
+ *  rows (M and L two a column, card Q8); a panel, a Guided cell or a step state stays close;
+ *  a Review at M keeps the room of its Mixed Review row (at L none fits). */
+const BOTH_GAP = { M: { line: 0.62, way: 1.27 }, L: { line: 0.34, way: 1.02 }, review: { line: 0.35, way: 0.95 }, close: { line: 0.18, way: 0.82 }, closeL: { line: 0.08, way: 0.73 } };
 const chainProduct = (p) => p.f.reduce((x, y) => x * y, 1);
 /** The pair the chain multiplies first and the factor left: from the group, or the turned pair (a and c). */
 function chainPair(p, group = p.group) {
@@ -412,7 +413,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
     // chains (L), fill the page a sheet's later pages open - no title there, 22-25 % stood white (ws-sibling-compare PAGEFILL).
     // Where a panel or a step already fills its frame (a worked wrong answer, a step mark) the lines keep the close gap.
     const roomy = !marks && !ctx.wrong && !p.half;
-    const both = roomy && !ctx.guided ? BOTH_GAP[ctx.size] || BOTH_GAP.M : BOTH_GAP[ctx.size === 'L' ? 'closeL' : 'close'];
+    const both = roomy && !ctx.guided ? (ctx.reviewSheet && ctx.size === 'M' ? BOTH_GAP.review : BOTH_GAP[ctx.size] || BOTH_GAP.M) : BOTH_GAP[ctx.size === 'L' ? 'closeL' : 'close'];
     const gapEm = p.half ? 0.9 : p.form === 'both' ? both.line : roomy ? (ctx.size === 'M' && (p.form === 'choose' || p.bracket === false) ? 0.62 : 0.5) : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
     const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${gapEm}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
@@ -432,7 +433,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
         const k = chainKnown(p);
         const line = (bits) => `<span class="ws-mt-expr" style="display:inline-flex;align-items:flex-end;white-space:nowrap">${bits.join('')}</span>`;
         const eq = '<span class="o">=</span>';
-        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="flex-direction:column;align-items:center;gap:${missingWhite(ctx).gap}em;padding:0 0 ${missingWhite(ctx).foot}em 2mm">`
+        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="flex-direction:column;align-items:center;gap:${missingWhite(ctx, p.marks).gap}em;padding:0 0 ${missingWhite(ctx, p.marks).foot}em 2mm">`
             + `${line([...bits, eq, n(chainProduct(p))])}${line([n(k[0]), X, n(k[1]), eq, S.inner])}</div>`;
     }
     if (p.form === 'both') {
@@ -473,7 +474,7 @@ function chainFootprint(p, ctx) {
     // (`measure`: a row is the height the host MEASURED, never this estimate - read as a floor, it sized Test and Guided rows 2-3 mm
     // over what they draw, ws-empty-band EB-STRETCH; `hardCap`: two across at most, card Q8;
     // `guidedTight` / `guidedFitMax`: the Guided Model and the hinted try stand side by side, so their row needs the taller, never the
-    // sum; `statesAcross`: the Scripted Model's four states stand 2 x 2, never beside a cell of one text line; `noTabRoom`: the
+    // sum; `statesAcross`: the Scripted Model's four states stand 2 x 2, never beside a cell of one text line - `statesRow` (missing factor): one full-width row a state, step text then drawing; `noTabRoom`: the
     // measure holds no number-tab keep-out, so none comes off a row that draws no tab)
     const em = (ctx.metrics.digitPt / 72) * 25.4;
     const d = chainDigits(p);
@@ -481,7 +482,7 @@ function chainFootprint(p, ctx) {
     if (p.form === 'missing') {
         // (the sentence: 2 factors and the product, 3 operator slots, 2 brackets, the box; two box-high lines and their gap)
         const w = em * (0.58 * (2 + String(chainProduct(p)).length) + 3 + 0.8) + blankWidth(1, ctx.size) + 12;
-        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (missingWhite(ctx).gap + missingWhite(ctx).foot) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
+        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (missingWhite(ctx).gap + missingWhite(ctx).foot) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesRow: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
     }
     const lines = p.form === 'both' ? 6 : (p.form === 'choose' || p.bracket === false) ? 3 : 4;
     // the widest line: '(a × b) × c' (3 digits, two × tracks, two brackets), or '= [ ] × [ ]' (two boxes)
