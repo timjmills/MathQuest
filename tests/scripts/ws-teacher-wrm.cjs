@@ -509,7 +509,7 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
     const pupil = await ctx.newPage();
     const pupilErrors = [];
     pupil.on('pageerror', (e) => pupilErrors.push(e.message));
-    pupil.on('console', (m) => { if (m.type() === 'error') pupilErrors.push(m.text()); });
+    pupil.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL_CONNECTION_FAILED/.test(m.text())) pupilErrors.push(m.text()); });
     await pupil.evaluateOnNewDocument(() => { try { localStorage.setItem('mathquest_onboarded', '1'); } catch (e) {} });
     await pupil.goto(base + link.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle2', timeout: 60000 });
     await waitFor(pupil, () => typeof window.generateQuestion === 'function', 30000, 'pupil boot');
