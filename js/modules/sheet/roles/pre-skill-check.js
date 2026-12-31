@@ -142,7 +142,8 @@ const promptEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 export function prepare(it, info = {}) {
     if (!info || !info.review || !it || typeof it.render !== 'function') return it;
     if (reviewBarred(it.q)) return null;
-    const text = onePrompt(reviewPromptOf(it, info.skills), it);
+    // (a two-way choice never parts at a line end: "yes or / no", critic qreview r5 F1)
+    const text = onePrompt(reviewPromptOf(it, info.skills), it).replace(/\b(yes) or (no)\b|(a\.m\.) or (p\.m\.)/gi, (m) => m.replace(/ /g, '\u00a0'));
     if (!text) return it;
     const r0 = it.render;
     it.render = (c, o) => {

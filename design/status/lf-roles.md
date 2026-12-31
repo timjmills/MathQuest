@@ -623,3 +623,18 @@ commit each; backtest rows PASS (FAIL bd27ee70d -> OK fix).
   word skills: EB-PAGE 1 (add_wp_20 M p1 32 %, QUEUED by A32; master 3), EB-STRETCH 4 / TAB-CLEAR 10 word-work (same on master,
   lf-builds), EB-SIDE / EB-BAND / EB-LASTPAGE PASS.
 - Still red, by ruling: add_wp_20 M p1 32 % (queued). Fewer review items can be chosen now that a label needs one line in a strip.
+
+### Quick review: critic rounds r2 to r4 and the root cause (2026-12-31)
+- r2 FAIL (C1 7, C2 7, C3 6), r3 three critics: two PASS, one FAIL (C2 7), r4 FAIL (C1 6 at L). No wrong key in any round.
+- Root cause of the repeats: the band deals ONE item of ANY live skill, and three things were written for a whole page of one skill: its
+  page deal (item 0 is the edge case), its instruction (one string for every task form) and its spare-room layout. Fixed at the band:
+  a seeded deal place (print-sheet dealPool), a prompt per task form (formPrompt), the prompt at the cell top (mq-revcell).
+- REVIEW-FORM reads the WHOLE pool (134 skills, ten deals each), not the sampled sheets, so the next odd prompt is found by the gate.
+- REVIEW-REPEAT: two items of one band never share a fact (pupil saw 14, 4, 10 and then 10 + __ = 14). It has no backtest row: no pinned
+  seed reproduced the case; its self-test holds the critic's two items.
+- Ruling kept: a page under 30 % white may stay without a band when no whole row fits (f_to_d, perimeter_intro, identify at L take a band
+  only at some seeds). add_wp_20 M page 1 stays 32 % white, as on master (queued by A32).
+- Queued, in the check part and not the band: add_decimal's title and doubled answer places; add_100_regroup's footer wraps onto the
+  standard's line; story-item number ranges have no score; the fact-family non-example can pass 20 (16, 20, 23).
+- r5 (fresh critic, abf8ebb1, 4 skills, M and L): PASS, M 8 / 9 / 8 / 9, L 8 / 9 / 8 / 9, no wrong key. Its F1 ("yes or / no" parted at a line end) is
+  fixed with no-break spaces. Queued: the gap over the line of a one-number nl-place item (F2); RP-101's minute hand length against tmkit (F3).

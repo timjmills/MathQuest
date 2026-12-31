@@ -16698,6 +16698,26 @@
     "state": "a review pool starts at a seeded place 1-6 of a fresh page deal"
    },
    "browser": true
+  },
+  {
+   "id": "psc-review-form",
+   "kind": "commit-pair",
+   "check": "REVIEW-FORM (critic qreview r4 F1, F3): over every skill the band can deal, the prompt says what this item asks",
+   "rule": "ws-psc-review REVIEW-FORM",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-FORM --skills multiplication:mult_facts --sizes L",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "273be5627",
+    "state": "fractions:identify \"Write the fraction, or circle the model that shows it.\" over one bar; 17 mismatches over 134 pool skills"
+   },
+   "pass": {
+    "commit": "abf8ebb17",
+    "state": "formPrompt gives each item the prompt of its own task form"
+   },
+   "browser": true
   }
  ]
 }
