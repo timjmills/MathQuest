@@ -4,7 +4,7 @@
 // changes the drawing - this file says which values those are, in node, in seconds).
 //
 //   node tests/lib/ws-drawing-variants.mjs --skill multiplication:count_by_tables [--root <tree>] [--items 6]
-//     -> [{skill, roles, rolesFrom, variants: [{option, value, opts, why}], same: [{option, value, as}], all: N}]
+//     -> [{skill, roles, rolesFrom, variants: [{option, value, opts, why}], same: [{option, value, as, opts}], all: N}]
 //
 // The candidate values are ws-copy-light's: the signed card's offered option values (tests/lib/ws-card-plan.mjs) or, with no
 // card, every non-default value of the skill's own set / enum / bool options (the universal number line and play controls
@@ -55,8 +55,8 @@ export function pickDrawingVariants(candidates, sig, pageOption = () => false) {
             const k2 = `page:${v.option}=${v.value}`;
             variants.push({ ...v, why: 'page option (layout group)' }); seen.set(k2, `${v.option}=${v.value}`); continue;
         }
-        if (base && key === base.join('|')) { same.push({ option: v.option, value: v.value, as: 'defaults' }); continue; }
-        if (seen.has(key)) { same.push({ option: v.option, value: v.value, as: seen.get(key) }); continue; }
+        if (base && key === base.join('|')) { same.push({ option: v.option, value: v.value, as: 'defaults', opts: v.opts }); continue; }
+        if (seen.has(key)) { same.push({ option: v.option, value: v.value, as: seen.get(key), opts: v.opts }); continue; }
         seen.set(key, `${v.option}=${v.value}`);
         const add = base ? s.filter((x) => !base.includes(x)).length : s.length, gone = base ? base.filter((x) => !s.includes(x)).length : 0;
         variants.push({ ...v, why: `draws ${add} element kind(s) the defaults do not${gone ? `, drops ${gone}` : ''}` });

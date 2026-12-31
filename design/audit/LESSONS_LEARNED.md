@@ -82,6 +82,20 @@ These rules come from `design/IMPROVEMENT_PLAN.md` (§1.3 – §1.7, §4.3). The
    **Lead ruling 2026-10-31 (shared-roles r1):** "at or below base" never covers a page role, template or host the lane
    CHANGED: any red row there blocks the critic, even when the same row is red on main. Main-red rows may pass only on
    roles / templates / hosts the lane did not touch.
+0d. **Between rounds only the affected checks, the full set once before going live (owner, 2026-12-31).** Round 1 starts after a
+   full `ws-precritic --strict`. After a fix, commit and run the same command with `--between`; its green is rule 0b's "clean" for
+   the next round. After the last review passes, run the full `--strict` once on the tree merged with master, then the deploy gates;
+   a fault found there is fixed and re-checked with `--between`. *Why:* a full run is about 100 checks and up to 2 hours, and lanes
+   repeated it after every fix, while many fixes change one page type (a Compare Numbers fix changed only its Guided pages).
+   *How it decides* (`tests/lib/ws-affected.cjs`): a result stands only while the check's script, libraries, pins and command, the
+   styles, and the skill's own pages and screens are all the same. `ws-page-prints` compares every page role and the
+   screens at both states. A red check nothing touched stays red. When the tool cannot tell, the check runs.
+   *Limit:* the comparison deals fixed sets of problems, so a fault on a set it did not deal shows only in the full run. That is
+   why the full run before going live is never skipped; when part of a change shows on no compared page the run says so.
+   *Measured* (Compare Numbers and its 10-million partner, 2026-12-31, the Guided fix b2f09a5d4 undone on purpose): full run 52 min,
+   `--between` 30 min 29 s with 30 checks carried; it caught the put-back fault (ws-level-pages EDGE-ROOM, 6 lines) and no other
+   verdict differed. 28 checks were red on that tree, so a clean lane, with no sibling pages to draw (703 s), gains more. A fix
+   that changes every page (fd8baef24) still runs nearly everything. *Check:* `ws-affected --self-test` (deploy gate); `--strict` refuses `--between`.
 0c. **Every engine change is proved against master before hand-over (lead, lf-engine landing, 2026-11-09).** A change to the
    lesson engine (sheet/roles/lesson.js, sheet/lesson-pages/*, print-sheet.js buildLesson, lessons/library.js or the lesson
    records) runs `node tests/scripts/ws-lesson-baseline.cjs --all-lessons --sizes M,L --seeds 4242,1 --per-lesson --check
