@@ -109,15 +109,16 @@ const exOf = (tr, g) => (g && g.twin ? tr * EX_W : Math.max(tr * EX_W, EX_MIN_MM
 // the operator gutter ("×", "+") of the multiplication grid, in tracks: the sign stands clear of the digits
 const GUTTER = 1.6;
 
-/** A scratch input for the screen twin: typed, never graded, outside the tab order. */
-function scratch(labelText, small = false, touch = false) {
+/** A scratch input for the screen twin: typed, never graded. `kind` '' keeps it outside the tab order (short division);
+ *  'row' / 'carry' (the long-multiplication grid, critic sizes r3 F10) is reached by Tab in the order the pupil writes. */
+function scratch(labelText, small = false, touch = false, kind = '') {
     // `touch` (critic r3 D8, H6): the input is a 44 px touch target centred over its small drawn
     // box, transparent, so the box keeps its size and its column; the drawn box stays the outline
     const size = touch
         // (touch === 48: the long-multiplication twin's carry boxes, H6 48 px; short division keeps 44)
         ? `position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,${touch === 48 ? 48 : 44}px)!important;height:max(100%,${touch === 48 ? 48 : 44}px)!important;`
         : 'display:block!important;width:100%!important;height:100%!important;';
-    return `<input type="text" class="mq-work mq-opswork${touch ? ' mq-opswork-touch' : ''}" inputmode="numeric" maxlength="1" autocomplete="off" spellcheck="false" tabindex="-1" `
+    return `<input type="text" class="mq-work mq-opswork${touch ? ' mq-opswork-touch' : ''}${kind ? ` mq-opswork-${kind}` : ''}" inputmode="numeric" maxlength="1" autocomplete="off" spellcheck="false"${kind ? '' : ' tabindex="-1"'} `
         // inline !important: the hosts' generic input rules (a 44-50 px minimum, a white fill) would
         // otherwise overflow the grid cell and paint over its walls; the CELL is the target here
         + `data-ws-graded="0" aria-label="${esc(labelText)}" style="${size}min-height:0!important;`
@@ -177,10 +178,11 @@ register('long-multiplication', {
         // the newest row grey and the earlier ones black (P-LC-9); stepUpto > the row count writes the sum and the answer.
         const upto = Number.isInteger(p.stepUpto) ? p.stepUpto : null;
         const nRows = w.rows.length;
-        const inkAt = (idx) => (upto === null ? ink : idx >= upto ? null : idx === upto - 1 ? 'trace' : 'solid');
-        const sumInk = upto === null ? ink : upto > nRows ? 'trace' : null;
+                const sumInk = upto === null ? ink : upto > nRows ? 'trace' : null;
         // (`stepZero`: the row whose placeholder 0 alone is written, grey - the step before that row is multiplied)
         const zeroRow = Number.isInteger(p.stepZero) ? p.stepZero : -1;
+        // (the placeholder 0 is then the newest mark, so the rows before it are black: P-LC-9 / PT-MOD-1, critic sizes r3 F6)
+        const inkAt = (idx) => (upto === null ? ink : idx >= upto ? null : idx === upto - 1 && zeroRow < 0 ? 'trace' : 'solid');
         // a one-digit multiplier is SHORT multiplication (Y5.B5.S1): its one row is the answer, so
         // there is no partial row, no sum and no row names - the carries sit over the answer strip
         const single = w.B.length === 1;
@@ -191,6 +193,13 @@ register('long-multiplication', {
         const slimH = g.em(slimOf(g));
         let html = '';
         let row = 0;
+        // (SP-20, critic sizes r3 F10: on screen the cells of a written row and its carries come in the order they are written - the
+        // ones place, the carry into the tens, the tens place ... - so Tab and the next-box hand-on follow the method. Every cell
+        // names its own column and row, so the drawing is the same; paper keeps its order.)
+        let inOrder = null;
+        const put = (place, isCarry, cell) => { if (inOrder) inOrder.push([place * 2 + (isCarry ? 0 : 1), cell]); else html += cell; };
+        const openRow = () => { if (g.twin) inOrder = inOrder || []; };
+        const closeRow = () => { if (inOrder) html += inOrder.sort((x, y) => x[0] - y[0]).map((x) => x[1]).join(''); inOrder = null; };
         const digitsRow = (str, r, extra = '') => {
             const s = str.padStart(n, ' ');
             for (let i = 0; i < n; i++) html += at(s[i] === ' ' ? '' : esc(s[i]), 2 + i, r, extra);
@@ -206,10 +215,10 @@ register('long-multiplication', {
             for (const pl of places) {
                 const v = cInk !== null && carries[pl] ? String(carries[pl]) : '';
                 // fix r1 (H6): on screen the carry box carries a transparent touch input over it, >= 48 px (screen-cell.css)
-                const inner = g.twin ? scratch(`carry, ${id}, place ${pl}`, true, 48)
+                const inner = g.twin ? scratch(`carry, ${id}, place ${pl}`, true, 48, 'carry')
                     : (v ? `<span style="font-size:0.6em;line-height:1">${inked(v, cInk)}</span>` : '');
-                html += at(inner, colOf(pl), r, `${g.twin ? 'position:relative;' : ''}box-sizing:border-box;height:${slimH};width:${g.em(tr * 0.62)};justify-self:center;`
-                    + `border:${HAIR} solid ${INK.ink};border-radius:${g.em(g.rMm * 0.7)};background:#fff;`);
+                put(pl, true, at(inner, colOf(pl), r, `${g.twin ? 'position:relative;' : ''}box-sizing:border-box;height:${slimH};width:${g.em(tr * 0.62)};justify-self:center;`
+                    + `border:${HAIR} solid ${INK.ink};border-radius:${g.em(g.rMm * 0.7)};background:#fff;`));
             }
         };
         const workRow = (rw, r, rowIdx, wInk = ink) => {
@@ -226,9 +235,9 @@ register('long-multiplication', {
                     inner = `<span class="ws-trace" data-ws-ink="trace" style="color:${INK.grey}">0</span>`;
                 } else if (wInk !== null && ch) inner = inked(ch, wInk);
                 else if (isPh && rowIdx === zeroRow) inner = inked('0', 'trace');
-                else if (g.twin) inner = scratch(`row ${rowIdx + 1}, place ${place}`);
+                else if (g.twin) inner = scratch(`row ${rowIdx + 1}, place ${place}`, false, false, 'row');
                 const ph = isPh && lvl === 1 ? `outline:${HAIR} solid ${INK.ink};outline-offset:-0.12em;border-radius:${g.em(g.rMm)};` : '';
-                html += at(inner, 2 + i, r, grid + ph);
+                put(place, false, at(inner, 2 + i, r, grid + ph));
             }
             if (notes) {
                 const mult = Number(rw.m) * 10 ** rw.k;
@@ -236,6 +245,7 @@ register('long-multiplication', {
             }
         };
         if (single && lvl >= 1) {
+            openRow();
             row++;
             const places = [];
             for (let pl = 1; pl < w.A.length; pl++) places.push(pl);
@@ -253,6 +263,7 @@ register('long-multiplication', {
             sumCarries: {},
         });
         if (!single) w.rows.forEach((rw, idx) => {
+            openRow();
             if (lvl >= 1) {
                 row++;
                 const places = [];
@@ -262,7 +273,9 @@ register('long-multiplication', {
             row++;
             if (idx === w.rows.length - 1 && w.rows.length > 1) html += at('<span style="font-weight:700">+</span>', 1, row);
             workRow(rw, row, idx, inkAt(idx));
+            closeRow();
         });
+        openRow();
         if (lvl >= 1 && !single) {
             row++;
             const places = [];
@@ -273,11 +286,12 @@ register('long-multiplication', {
         row++;
         for (let i = 0; i < n; i++) {
             const id = `t-${i}`;
-            html += at(box(g, id, {
+            put(n - 1 - i, false, at(box(g, id, {
                 wMm: tr, hMm: g.stripMm, value: upto !== null && !sumInk ? '' : (vals[id] || ''), ink: upto === null ? ink : sumInk, mark: 'cell', seg: stripPos(i, n),
                 graded: keySlots[id] !== '',
-            }), 2 + i, row, `border-top:${HEAVY} solid ${INK.ink};padding-top:${g.em(1.2)};`);
+            }), 2 + i, row, `border-top:${HEAVY} solid ${INK.ink};padding-top:${g.em(1.2)};`));
         }
+        closeRow();
         const rowsTpl = [];
         rowsTpl.push('auto', 'auto');
         if (single) { if (lvl >= 1) rowsTpl.push(slimH); } else {
@@ -290,6 +304,10 @@ register('long-multiplication', {
             + `row-gap:${g.em(0.6)};align-items:stretch;margin:0 auto">${html}</div>`,
             'text-align:center;', lmFootprint(p, ctx).wMm);
     },
+    /** PT-OPN-6 (card §7a, critic sizes r3 F8): the first tries of a lesson, Opener or Guided page have the ones row written in
+     *  grey - stepState 0 (lesson-pages/we-do.js weDoRender, roles/guided.js fadeRender). */
+    guidedStepOne: true,
+    guidedPartial: true,
     /**
      * P-LC-9 (lane lf-ops sizes): the grid as it looks after step k of a provider's workedSteps (providers/multiplication.js
      * longMultSteps): a `row1` / `row2` mark writes that partial row and its carries, `row2zero` only row 2's placeholder 0,
@@ -325,12 +343,14 @@ register('long-multiplication', {
         // (`noStretch`, lane lf-ops sizes fix 2026-11-20: the grid is answered in place, top-started; a Guided page trimmed to the
         // §12.1 ceiling left ONE row of tries that stretched 1.3 x to 130 mm, 44 mm white under its ink - EB-BAND. The row keeps its
         // measured height; the spare stays under the grid, as the arrays and count rows do)
-        return Object.assign(f, { measure: true, factLike: false, maxCols: f.wMm <= 58 ? 3 : 2, noStretch: true });
+        // (critic sizes r3 F4 / F7: three to a row at every size where the measurement fits, never four - two left 30 % beside a
+        // 2-digit grid - and `denseRoom` 1: the grid's boxes are its writing room, so a row that fits is taken)
+        return Object.assign(f, { measure: true, factLike: false, maxCols: 3, hardCap: true, denseRoom: 1, noStretch: true });
     },
     inputs(p) {
         const { n } = lmKey(p);
         return Array.from({ length: n }, (_, i) => ({
-            id: `t-${i}`, kind: 'digit', shape: 'box', graded: true, order: i, maxLength: 1, inputmode: 'numeric', scopes: ['full', 'answer-only'],
+            id: `t-${i}`, kind: 'digit', shape: 'box', graded: true, order: n - 1 - i, maxLength: 1, inputmode: 'numeric', scopes: ['full', 'answer-only'],
         }));
     },
     layout() { return { card: 'card-division', checker: 'value', requiresVisual: true }; },

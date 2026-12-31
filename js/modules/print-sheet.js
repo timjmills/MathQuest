@@ -1244,7 +1244,9 @@ function footprintClass(q, template, size) {
     }
     const operands = (q.cell && q.cell.payload && q.cell.payload.operands) || [q.a, q.b];
     if (/long-div|long_div/.test(f) || template === 'division') return 'long';
-    if (/^column-mult/.test(f) && Number(operands[1]) >= 10) return 'long';
+    // (critic sizes r3 F3 / F4, H13: the long-multiplication grid draws its own partial rows, so its row's spare height is no
+    // working space - only the legacy column-mult format, worked on blank paper, is a long procedure)
+    if (/^column-mult/.test(f) && template !== 'long-multiplication' && Number(operands[1]) >= 10) return 'long';
     const stacked = template === 'stack' || template === 'fact' || /column|stack|facts|division/.test(f) || FACT_FORMAT_RE.test(f);
     const ans = String(typeof q.ans === 'object' ? '' : q.ans).trim();
     const oneSymbol = /^(?:\d{1,2}|[<>=]|[A-Za-z]|yes|no|true|false)$/i.test(ans);
