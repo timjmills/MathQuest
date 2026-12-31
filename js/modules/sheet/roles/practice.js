@@ -568,7 +568,7 @@ export function frameWords(role, input, skills, { tabId }) {
     const codes = [...new Set(skills.flatMap((s) => String(s.ccss || '').split(/[,;]\s*/)).map((c) => c.trim()).filter(Boolean))];
     const ccss = codes.length > 9 ? `${codes.slice(0, 9).join(', ')} +${codes.length - 9}` : codes.join(', ');
     // A lesson packet prints its own tags on every sheet (header.footerLeft, roles/lesson.js).
-    const left = (typeof header.footerLeft === 'string' && header.footerLeft) || [idText, gradeWords(skills.flatMap((s) => s.grades || [s.grade])), ccss].filter(Boolean).join(' · ') + mixNote(skills, header.levelMix);
+    const left = ((typeof header.footerLeft === 'string' && header.footerLeft) || [idText, gradeWords(skills.flatMap((s) => s.grades || [s.grade])), ccss].filter(Boolean).join(' · ')) + mixNote(skills, header.levelMix);
     return { title, tabLines, left, words };
 }
 

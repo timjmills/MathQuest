@@ -4785,6 +4785,10 @@ async function buildRoleSheet(n, metaOf) {
                 if (kind === 'unique' && rung < R('answers') && rk.some((x) => x.startsWith('ans:') && shareSeen.has(x))) return false;
             }
             const k = out.length;
+            // (a page of several ticked levels: a role that turns items down - Reason It needs a named wrong sign - still takes
+            // each level its even share, so a short page never holds one level only)
+            const lm = pass < 3 && g.q && g.q.pv && g.q.pv.levelMix;
+            if (lm && lm.of > 1 && out.filter((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key === lm.key).length >= Math.ceil(want / lm.of)) return false;
             const prepared = typeof mod.prepare === 'function'
                 ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look })
                 : it;
@@ -5317,7 +5321,7 @@ async function buildLesson(n, metaOf) {
     const ee = meta.levelTags && !meta.levelTags.ee ? [] : (st.ee || []).map((r) => r.code).slice(0, 2);
     // `tagLine` (the detailed lesson maker): the LESSON's tags, validated against standards.js by
     // the caller, printed on every sheet instead of the skill's own.
-    const tagLine = n.tagLine || lessonTagLine({ skillId: sk.skillId, grade: meta.grade, ccss, ee });
+    const tagLine = n.tagLine || lessonTagLine({ skillId: sk.skillId, grade: meta.levelTags && meta.grades.length > 1 ? `${meta.grades[0]}-${meta.grades[meta.grades.length - 1]}` : meta.grade, ccss, ee });
     const header = Object.assign({}, n.header, { footerLeft: tagLine }, meta.levelMix ? { levelMix: meta.levelMix } : {}, Array.isArray(n.packTab) ? { tabStrand: n.packTab[1], tabLevel: n.packTab[0] } : {});
     // (A chunked detailed lesson numbers its sheets '1a', '1b': V22 Chunked Flow.)
     const lessonNo = /^\d+[a-z]$/.test(String(n.lesson || '')) ? String(n.lesson) : Math.max(1, Number(n.lesson) || 1);
