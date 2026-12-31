@@ -16470,8 +16470,28 @@
     "state": "the head critic r1 failed (5 / 4 / 6 / 8)"
    },
    "pass": {
-    "commit": "db34b1f3e",
-    "state": "the critic r1 fixes"
+    "commit": "a7e03d5ee",
+    "state": "the critic r1 and r2 fixes (the check grew in r2, so db34b1f3e no longer passes it)"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-held",
+   "check": "SEND-USE (r2 part): TRAY-ADD-KEEPS-LESSON, TRAY-SOURCE-SET, TRAY-TARGETS, SET-RING-CLIP, PRINT-LESSON-ROW, BUILDER-NAMES-LESSON",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r2 N1-N7)",
+   "browser": true,
+   "fail": {
+    "commit": "c197d0f04",
+    "state": "the head critic r2 failed (8 / 6 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "a7e03d5ee",
+    "state": "the critic r2 fixes"
    },
    "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
    "expect": {
