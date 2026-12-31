@@ -577,10 +577,11 @@ function mtSteps(q) {
         ];
     }
     if (m.form === 'both') {
+        const br = q.cell.payload.bracket !== false;
         return [
-            step(mtNb(`(${a} × ${b}) × ${c}: ${a} × ${b} = ${a * b}.`), [{ slot: 'inner', value: String(a * b) }]),
+            step(mtNb(!br ? `First pair: ${a} × ${b} = ${a * b}.` : `(${a} × ${b}) × ${c}: ${a} × ${b} = ${a * b}.`), [{ slot: 'inner', value: String(a * b) }]),
             step(mtNb(`${a * b} × ${c} = ${m.P}.`), [{ slot: 'answer', value: String(m.P) }]),
-            step(mtNb(`${a} × (${b} × ${c}): ${b} × ${c} = ${b * c}.`), [{ slot: 'inner2', value: String(b * c) }]),
+            step(mtNb(!br ? `Last pair: ${b} × ${c} = ${b * c}.` : `${a} × (${b} × ${c}): ${b} × ${c} = ${b * c}.`), [{ slot: 'inner2', value: String(b * c) }]),
             step(mtNb(`${a} × ${b * c} = ${m.P}. Same product.`), [{ slot: 'answer2', value: String(m.P) }]),
         ];
     }

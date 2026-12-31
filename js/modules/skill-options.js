@@ -2398,19 +2398,13 @@ export const PRESET_HIDE_VALUES = {
     // and the generator deals Scattered there (ws-chart-offer is the gate).
     'composing:chart_to_120': { gaps: ['row'] },
 };
-// A whole control a preset does not offer: on the preset's own task it changes nothing. The two groupings are told apart by
-// their brackets, so "Print the bracket" cannot be off there (ws-options-verify, 2026-12-31). Codes decode as before.
-export const PRESET_HIDE_OPTIONS = {
-    'multiplication:mult_three_two_ways': ['mtBracket'],
-};
 // A PRESET skill (skill-presets.js) shows its HOST's controls with the preset values as their
 // defaults: "preset values under any explicit opts", and a share code packs only the changes.
 function _presetDefs(categoryId, skillId, fn) {
     const p = presetOf(categoryId, skillId);
     if (!p) return null;
     const hide = PRESET_HIDE_VALUES[`${categoryId}:${skillId}`] || null;
-    const drop = PRESET_HIDE_OPTIONS[`${categoryId}:${skillId}`] || [];
-    return fn(categoryId, p.skillId).filter((o) => !(o && drop.includes(o.id))).map((o) => (o && o.id in p.opts
+    return fn(categoryId, p.skillId).map((o) => (o && o.id in p.opts
         ? { ...o, default: JSON.parse(JSON.stringify(p.opts[o.id])), presetValue: true } : o))
         .map((o) => (o && hide && hide[o.id] && Array.isArray(o.values)
             ? { ...o, values: o.values.filter((v) => !hide[o.id].includes(v.v)) } : o));
@@ -4077,8 +4071,9 @@ SKILL_OPTIONS['multiplication:multiply_three_numbers'] = [
             { v: 'both', l: 'Both ways: two groupings, one product' },
             { v: 'missing', l: 'Missing factor' },
         ],
-        // (the two-ways task draws two chains a cell, the missing factor two lines)
-        addsDrawingValues: ['both'],
+        // (the two-ways task draws two chains a cell; the easy-pair chain four lines where the missing factor, a preset's default,
+        // draws two - ws-options-verify --render, 2026-12-31)
+        addsDrawingValues: ['both', 'solve'],
         helpShort: 'Multiply three numbers; show both groupings give one product; or find a missing factor.',
         help: 'One task a page. Multiply: the pair is multiplied first, then the last number; one answer, the product. '
             + 'Both ways: the two groupings one under the other, a product for each. Missing factor: one box in the fact.',
@@ -4096,7 +4091,7 @@ SKILL_OPTIONS['multiplication:multiply_three_numbers'] = [
     {
         id: 'mtBracket', label: 'Print the bracket', type: 'bool', default: true, group: 'support',
         helpShort: 'On: the easy pair is bracketed. Off: the pupil picks the pair and writes it.',
-        help: 'A hint that fades. On, the easy pair is in brackets. Off, the chain reads "= [ ] × [ ]": the pupil writes the pair\'s product and the number left.',
+        help: 'A hint that fades. On, the easy pair is in brackets. Off, the chain reads "= [ ] × [ ]": the pupil writes the pair\'s product and the number left. Both ways: each chain starts with no bracket, and its box shows the pair.',
     },
 ];
 

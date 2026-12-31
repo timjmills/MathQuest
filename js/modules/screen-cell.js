@@ -4325,6 +4325,23 @@ function wordsTwin(q, categoryId) {
  * in place and never graded (`mq-work`); the one product takes the host's answer box; two groupings take one box each,
  * joined "60, 60" as the key reads. Returns null when the item is not a chain.
  */
+let _chainKeys = false;
+/** Enter in a chain's working box goes on to the chain's next empty box; it never checks an answer that is not written yet. */
+function _wireChainKeys() {
+    if (_chainKeys || typeof document === 'undefined') return;
+    _chainKeys = true;
+    document.addEventListener('keydown', (e) => {
+        const el = e.target;
+        if (e.key !== 'Enter' || !el || !el.classList || !el.classList.contains('mq-chainwork')) return;
+        const twin = el.closest('.mq-chaintwin');
+        const boxes = twin ? Array.from(twin.querySelectorAll('input:not(:disabled)')) : [];
+        const next = boxes.slice(boxes.indexOf(el) + 1).concat(boxes).find((b) => b !== el && !String(b.value || '').trim());
+        e.preventDefault();
+        e.stopPropagation();
+        if (next) next.focus();
+    }, true);
+}
+
 function chainTwin(q, categoryId = '') {
     const c = q && q.cell;
     const p = c && c.template === 'equation' ? c.payload : null;
@@ -4337,6 +4354,7 @@ function chainTwin(q, categoryId = '') {
         html = renderCell(Object.assign({}, q, { cell: { template: 'equation', payload: p, v: 1 } }), ctx);
     } catch (e) { return null; }
     if (!html || /data-ws-refused/.test(html)) return null;
+    _wireChainKeys();
     const tpl = document.createElement('template');
     tpl.innerHTML = _screenSizes(html, digitPt);
     const all = Array.from(tpl.content.querySelectorAll('[data-ws-slot]'));

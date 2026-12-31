@@ -60,6 +60,30 @@ export const ROUTINES = Object.freeze({
         ],
         practiceShapes: [[6, 2], [4, 2]],
         chant: 'Brackets first. Two ways, one product.',
+        // (the bracket off: the page prints none, so its lesson names none - prereqs.js optionLesson)
+        byOption: {
+            mtBracket: {
+                false: {
+                    concepts: [
+                        { id: 'first', text: 'Multiply the first pair, then the last number.' },
+                        { id: 'move', text: 'Multiply the last pair, then the first number.' },
+                        { id: 'same', text: 'Both ways make the same product.' },
+                    ],
+                    vocab: [
+                        { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4' } },
+                        { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '24' } },
+                        { word: 'pair', meaning: 'two numbers together', picture: { kind: 'text', text: '2 × 3' } },
+                    ],
+                    steps: [
+                        { icon: 'look', text: 'Multiply the first pair.' },
+                        { icon: 'write', text: 'Multiply by the last number.' },
+                        { icon: 'turn', text: 'Start again. Multiply the last pair.' },
+                        { icon: 'check', text: 'Multiply. Same product?' },
+                    ],
+                    chant: 'Two ways, one product.',
+                },
+            },
+        },
         format: {
             kind: 'numbered steps with icons + a chant',
             why: 'Pupils think a new grouping makes a new product; the last step checks that both products match.',

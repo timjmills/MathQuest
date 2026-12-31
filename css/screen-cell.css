@@ -2296,7 +2296,10 @@ html .mq-scell .mq-chaintwin input.mq-chainwork {
 }
 html .mq-scell .mq-chaintwin input.mq-chainwork:focus { box-shadow: inset 0 0 0 2px #000 !important; outline: none !important; }
 .mq-scell .mq-chaintwin { display: flex; justify-content: center; }
-html body .mq-scell .mq-chaintwin :is(input.mq-slot, input.mq-cellslot) { height: max(48px, 1.3em) !important; min-height: 48px !important; box-sizing: border-box; }
+html body .mq-scell .mq-chaintwin input.mq-slot { height: max(48px, 1.3em) !important; min-height: 48px !important; box-sizing: border-box; }
+/* (a product slot of two: the frame takes the height and the box fills it, so no edge of the box is outside its frame - TOUCH-HIT) */
+html body .mq-scell .mq-chaintwin .mq-cellbox { height: max(50px, 1.3em) !important; box-sizing: border-box; }
+html body .mq-scell .mq-chaintwin .mq-cellbox > input.mq-cellslot { height: 100% !important; min-height: 0 !important; box-sizing: border-box; }
 .mq-scell .mq-chaintwin .ws-mt-chain { row-gap: 0.3em !important; }
 .mq-scell .mq-chaintwin .ws-mt-missing { gap: 0.8em !important; padding: 0 !important; }
 /* two groupings: side by side where the cell is wide enough (a Chromebook card needs no scroll), else one under the other */

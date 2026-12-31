@@ -432,7 +432,8 @@ function chainRender(p, ctx, marks = p.marks || null) {
     }
     if (p.form === 'both') {
         const one = (L, inner, ans) => grid([
-            row(false, grouped(L, true)),
+            // (mtBracket off: the bracket fades, the box still stands where the pair was)
+            row(false, grouped(L, p.bracket !== false)),
             row(true, L ? [inner, X, n(c)] : [n(a), X, inner]),
             row(true, [ans]),
         ]);
