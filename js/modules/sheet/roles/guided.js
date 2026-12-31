@@ -1425,7 +1425,8 @@ export function plan(input = {}) {
         const tightAdd = guidedTight(use.slice(at, at + chunk.length));
         // (the hinted try beside the Model starts under the Model's tab line too - cellStyle: tab + 1.5 mm of top pad, not 3 mm - so its
         // row holds that as well: planned without it, the cell ran 2 mm over the rule under it and the printed grid lost it)
-        const hintTabMm = !facts && !fit.span && cols > 1 ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
+        // (a `guidedFitMax` row's hint already holds that clearance, fitRows: counted twice, the Model stood over a 32 % band, critic r3 MT-N5)
+        const hintTabMm = !facts && !fit.span && cols > 1 && !(host.length && host.every((it) => it && it.footprint && it.footprint.guidedFitMax)) ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
         const add = (r) => (pi === 0 && nModels > 1 ? mixRowAdd(r, cols, nModels, partialEnd, pg.extra || 0, fit.hint)
             : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint + hintTabMm)
             : (r === 0 ? Math.max(pg.extra || 0, pi === 0 && inkRow(0) ? Number((ctx.s && ctx.s.tabMm) || 6) - 1.5 : 0) : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));

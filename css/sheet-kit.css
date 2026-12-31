@@ -205,6 +205,8 @@
 /* (HEAD-CLEAR, lf-algebra critic r2 MT-N2 / MN-N2: at M the tails of p, y and g stood on the rule under a band heading. The words
    move up 0.4 mm inside the strip, which has the room above them; nothing else on the page moves) */
 .ws-page.ws-M .ws-strip > :is(b, span), .ws-M .ws-page .ws-strip > :is(b, span) { position: relative; top: -0.4mm; }
+/* (the Say band at L as well: its sentence wraps to a second line that fills the strip to the rule, critic r3 T1) */
+.ws-page .ws-band--say > .ws-strip--say > :is(b, span) { position: relative; top: -0.6mm; }
 :is(.ws-page, .ws-sheet) .ws-band > .ws-grid { border-width: var(--ws-heavy) 0 0 0; }
 :is(.ws-page, .ws-sheet) .ws-daytab { align-self: stretch; margin-left: -3mm; padding: 0 2.5mm; background: var(--ws-ink); color: var(--ws-paper); font-weight: 700; font-size: var(--ws-tabtext); display: flex; align-items: center; }
 :is(.ws-page, .ws-sheet) .ws-strip .ws-field { margin-left: auto; height: auto; font-weight: 700; }

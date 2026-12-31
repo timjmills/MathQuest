@@ -9,6 +9,7 @@
 //   MT-PRINTED        the answer is not a number the cell prints
 //   MT-WRONG    (N5)  two ways: the printed error is not always in the same line
 //   MT-WORDS    (D3)  no step or chant sends the pupil to "the last one" (the number left may stand first)
+//   MT-LIVE     (r3 P1) with no place on a page (practice card, quiz) the default pair is 2 and 5 on every question
 //   MT-VOCAB    (D4)  the picture for "factor" rings one number
 //   MT-WARM     (D5)  no fact twice in a Warm-up of two sources (the `noTurnaround` refs)
 //   MT-STRETCH  (D14, MT3) every row and N in the band and with the skill's own count of factors; the key's count is the true count of
@@ -96,6 +97,14 @@ for (const form of ['solve', 'both', 'missing']) for (const band of [30, 60, 100
             ok(t.total === real, 'MT-STRETCH', `${at}: ${N} has ${real} ways of ${k} numbers${no1 ? '' : ' (1 is not excluded)'}, the key counts ${t.total}`);
             ok(new Set([t.example, ...t.keyRows].map((r) => (form === 'missing' ? [r[0], r[1], r[3]] : r.slice(0, k)).slice().sort((x, y) => x - y).join())).size === t.keyRows.length + 1, 'MT-STRETCH', `${at}: a way is listed twice (${rows})`);
         }
+    }
+}
+// MT-LIVE (critic r3 P1): a practice card or a quiz (no place on a page) keeps the pair its option names
+for (const band of [60, 100]) for (const form of ['solve', 'both', 'missing']) {
+    resetPageDeals();
+    for (let i = 0; i < 30; i++) {
+        const f = generateQuestionFor({ category: 'multiplication', skill: 'multiply_three_numbers', range: 100, decimals: 0, opts: { mtForm: form, mtBand: band, mtPair: 'ten' }, seed: 101 + 13 * i }).cell.payload.f;
+        ok(f.includes(2) && f.includes(5), 'MT-LIVE', `${form} band ${band} card ${i + 1}: ${f.join(' × ')} holds no 2 and 5`);
     }
 }
 ok(Math.min(wrongLines.top, wrongLines.bottom) >= 0.25 * (wrongLines.top + wrongLines.bottom), 'MT-WRONG', `the error stands in the top way ${wrongLines.top} times, in the bottom way ${wrongLines.bottom}`);

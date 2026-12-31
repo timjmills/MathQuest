@@ -164,16 +164,24 @@ export function dealIndex(key, n, weights = null) {
     return dealAt(key, n, at, weights);
 }
 
+const _LIVE_MIN = 4;   // the fewest items a live deal goes round on
 /**
  * An index into a list whose parts are used UP in order (multiply_three_numbers, 2026-12-31): `sizes` = [n1, n2, ...]. A page takes
  * every item of the first part before any of the second, so a small pool never repeats an item while a later part still has one. With
- * no page position (live play) or on a redraw it is a plain deal over the whole list.
+ * no page position (a practice card, a quiz) the first part is what the option promises, so it is dealt round and round (critic r3
+ * P1: "pairs that make 10" dealt 7 x 3 x 3); a first part under `_LIVE_MIN` items runs on through the later parts, as a page does.
+ * A redraw on a page is a plain deal over the whole list.
  */
 export function dealTiered(key, sizes) {
     const n = sizes.reduce((a, b) => a + b, 0);
-    if (_redraw || !Number.isFinite(state.itemIndex)) return dealIndex(key, n);
-    const block = Math.floor(state.itemIndex / n);
-    let at = state.itemIndex % n, base = 0;
+    let pos = state.itemIndex;
+    if (!Number.isFinite(pos)) {
+        if (_redraw || sizes[0] >= _LIVE_MIN) return dealIndex(key, sizes[0]);
+        pos = _cursors.get(key) || 0;
+        _cursors.set(key, pos + 1);
+    } else if (_redraw) return dealIndex(key, n);
+    const block = Math.floor(pos / n);
+    let at = pos % n, base = 0;
     for (const [t, size] of sizes.entries()) {
         if (at < size) return base + blockPermutation(`${key}:${t}`, size, block)[at];
         at -= size; base += size;

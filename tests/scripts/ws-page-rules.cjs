@@ -1,6 +1,6 @@
 // The rules of a page AS PRINTED (PDF, not the screen): lane lf-algebra, critic round 2, 2026-12-31.
 //
-//   node tests/scripts/ws-page-rules.cjs --skill cat:skill,... [--role guided,...] [--size M,L] [--only RULE] [--verbose]
+//   node tests/scripts/ws-page-rules.cjs --skill cat:skill,... [--role guided,...] [--size M,L] [--seed 32886,...] [--only RULE] [--verbose]
 //   MQ_ROOT=<tree> ... serves another checkout (ws-backtest commit-pair)
 //
 //   FOOT-RULE    every band and every grid ends on a printed rule, and a rule stands between two one-column rows (D2: a cell a hair too
@@ -18,6 +18,7 @@ const SKILLS = arg('skill', arg('skills', '')).split(',').filter(Boolean);
 const ROLES = arg('role', 'pre-skill-check,opener,scripted-model,guided,independent,stretch,lesson').split(',');
 const SIZES = arg('size', 'M,L').split(',');
 const ONLY = arg('only', '') ? arg('only', '').split(',') : null;
+const SEEDS = arg('seed', '32886').split(',').map(Number);
 const VERBOSE = process.argv.includes('--verbose');
 const DPI = 150, PX = DPI / 25.4;
 const finds = [];
@@ -29,14 +30,14 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
     if (!SKILLS.length) { console.log('ws-page-rules: name the skills (--skill cat:skill,...)'); return 1; }
     const app = await open({ viewport: { width: 1000, height: 1200, deviceScaleFactor: 1 } });
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pagerules-'));
-    const jobs = SKILLS.flatMap((key) => ROLES.flatMap((role) => SIZES.map((size) => ({ key, role, size }))));
+    const jobs = SKILLS.flatMap((key) => ROLES.flatMap((role) => SIZES.flatMap((size) => SEEDS.map((seed) => ({ key, role, size, seed })))));
     let pages = 0, n = 0;
-    const one = async ({ key, role, size }, tab) => {
-        const at = `${key} ${role} ${size}`;
-        const html = await app.page.evaluate(async ({ key, role, size }) => {
+    const one = async ({ key, role, size, seed }, tab) => {
+        const at = `${key} ${role} ${size}${SEEDS.length > 1 ? ` seed ${seed}` : ''}`;
+        const html = await app.page.evaluate(async ({ key, role, size, seed }) => {
             const [categoryId, skillId] = key.split(':');
-            try { const b = await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed: 32886, key: false }); return window.sheetDocument(b.pupilHtml, 'x'); } catch (e) { return { none: String(e.message || e) }; }
-        }, { key, role, size });
+            try { const b = await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed, key: false }); return window.sheetDocument(b.pupilHtml, 'x'); } catch (e) { return { none: String(e.message || e) }; }
+        }, { key, role, size, seed });
         if (html.none) { if (VERBOSE) console.log(`  (${at}: ${html.none.slice(0, 90)})`); return; }
         await tab.goto(app.page.url(), { waitUntil: 'domcontentloaded' });   // same origin: the page's fonts and styles resolve
         await tab.setContent(html, { waitUntil: 'load' });
@@ -73,7 +74,7 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
                 let y = Math.round((q.b - 1.5) * PX); const end = (q.b + 2) * PX;
                 while (y < end && !ruleAt(q.l - 0.5, q.r + 0.5, y)) y++;
                 if (y >= end) continue;
-                let ink = 0; for (let x = Math.ceil(q.l * PX); x < q.r * PX; x++) if (im.at(x, y - 1) < 110 && im.at(x, y - 2) < 110) ink++;
+                let ink = 0; for (let x = Math.ceil(q.l * PX); x < q.r * PX; x++) if (im.at(x, y - 1) < 150 && im.at(x, y - 2) < 150) ink++;
                 if (ink) add('HEAD-CLEAR', w, `"${q.text}" stands on the rule under it`);
             }
             if (process.env.PR_WHITE) console.log('  white', w, g.white.toFixed(2));
