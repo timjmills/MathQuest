@@ -38,7 +38,7 @@ import {
     labelStyleOf, resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, wrongOf, wrongPattern,
     checkLine, slotKey, slotOnly, JUDGE_LABELS, esc, blank, judgeGroup, opOf, opGlyphOf, operandsOf, isProseAnswer, equationStemOf, runningText, pickWrong,
 } from './compose.js';
-import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk } from '../layout.js';
+import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk, crowdsLevels, levelMixOf } from '../layout.js';
 import { scorePoints } from '../paginate.js';
 import { coinSVG } from '../cells/tmkit.js';
 import { gridSlots } from '../cells/mult-grid.js';
@@ -993,6 +993,15 @@ const sigOf = (it) => String(it.fixSig || (it.thinking && it.thinking.kind) || '
  * right) still has room. null when fewer than n fit.
  */
 function pick(items, cols, rows, G, mode) {
+    // (every ticked level on the page: where the first pick runs out - four sizes and half the answers wrong - it starts further on)
+    if (items.some((it) => levelMixOf(it))) {
+        for (let i = 0; i < items.length; i++) { const got = pickOf(items.slice(i).concat(items.slice(0, i)), cols, rows, G, mode, true); if (got) return got; }
+    }
+    return pickOf(items, cols, rows, G, mode, false);
+}
+
+/** (`levels`: on a page of several ticked levels the last places are kept for the levels not picked yet) */
+function pickOf(items, cols, rows, G, mode, levels) {
     const n = cols * rows;
     const h = (G - SAFETY_H_MM) / rows;
     const wantWrong = Math.max(1, Math.round(n / 2));
@@ -1003,6 +1012,7 @@ function pick(items, cols, rows, G, mode) {
         if (heightAt(it, cols, mode) > h) continue;
         const bad = !!(it.thinking && it.thinking.isWrong);
         if (bad ? w >= wantWrong : out.length - w >= n - wantWrong) continue;
+        if (levels && crowdsLevels(out, it, n)) continue;
         out.push(it);
         if (bad) w++;
     }

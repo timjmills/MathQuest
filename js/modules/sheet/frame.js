@@ -153,9 +153,9 @@ export const band = (labelText, instr, content, { grow = false, extra = '' } = {
  * unlabelled, unscored and carries no instruction line.
  *
  * @param {string} frame  an oral frame using `__` for each blank, e.g. '__ plus __ equals __.'
- * @param {{size?: string, digits?: number}} [opts]
+ * @param {{size?: string, digits?: number, bank?: string}} [opts]  bank: the words a blank takes, after the closing quote
  */
-export function sayBand(frame, { size = DEFAULT_SIZE, digits = 2 } = {}) {
+export function sayBand(frame, { size = DEFAULT_SIZE, digits = 2, bank = '' } = {}) {
     const w = blankWidth(digits, size);
     const parts = String(frame).split('__');
     let inner = '';
@@ -164,7 +164,7 @@ export function sayBand(frame, { size = DEFAULT_SIZE, digits = 2 } = {}) {
         if (part) inner += `<span>${esc(part)}</span>`;
     });
     return `<div class="ws-band ws-band--say" data-ws-band="say"><div class="ws-strip ws-strip--say">`
-        + `<b>Say:</b><span class="ws-sayframe"><span class="ws-q">“</span>${inner}<span class="ws-q">”</span></span>`
+        + `<b>Say:</b><span class="ws-sayframe"><span class="ws-q">“</span>${inner}<span class="ws-q">”</span></span>${bank ? `<span class="ws-saybank" style="margin-left:6mm">${esc(bank)}</span>` : ''}`
         + `</div></div>`;
 }
 

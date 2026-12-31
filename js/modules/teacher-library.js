@@ -36,7 +36,7 @@ import { GRADE_ORDER, sortGrades, gradeWord as gradeChipWord, gradeLong } from '
 import { primaryStandard } from './standards.js';
 import { mapTaskList, mapStrandNames } from './teacher-map-tasks.js';
 import {
-    trayHas, trayToggle, trayAddMany, trayAddWithOpts, trayLoadSet, onTrayChange, renderBar, restoreTray, syncTray, setThumbDrawer,
+    trayHas, trayToggle, trayAddMany, trayAddWithOpts, traySwap, trayLoadSet, onTrayChange, renderBar, restoreTray, syncTray, setThumbDrawer,
     gbadge, gradeName, shortName, trayItems, TRAY_SET_ID, openTrayPopup,
 } from './teacher-tray.js';
 import { mountCropped, refitCropped, croppedReady, openChipSheet } from './teacher-chip.js';
@@ -476,6 +476,14 @@ function openOptions(s, anchor) {
                 lib.example = 0;
                 renderDetail();
             },
+            onSwap: (to) => {
+                delete lib.opts[k];
+                lib.opts[`${to.categoryId}|${to.skillId}`] = to.opts || {};
+                lib.sel = `${to.categoryId}|${to.skillId}`;
+                lib.example = 0;
+                renderResults(); renderDetail();
+                return true;
+            },
         });
         return;
     }
@@ -888,9 +896,9 @@ function gCard(s) {
 }
 
 /** Card body: the skill's options sheet; Add to tray (or Update in tray) puts it in with those options. */
-function openSkillOptions(k, anchor) {
-    const i = k.indexOf(':');
-    const c = k.slice(0, i), sk = k.slice(i + 1);
+function openSkillOptions(k0, anchor) {
+    let k = k0, i = k.indexOf(':');
+    let c = k.slice(0, i), sk = k.slice(i + 1);
     const inTray = trayHas(k);
     const cur = trayOpts(c, sk);
     openChipSheet(c, sk, {
@@ -898,7 +906,10 @@ function openSkillOptions(k, anchor) {
         anchor,
         item: { opts: cur ? JSON.parse(JSON.stringify(cur)) : {} },
         primary: inTray ? 'Update in tray' : 'Add to tray',
+        // one level ticked that is a skill of its own (or a See also link): the sheet, and what it adds, is that skill
+        swap: (to) => { c = to.categoryId; sk = to.skillId; k = `${c}:${sk}`; return true; },
         onPrimary: (opts) => {
+            if (inTray && k !== k0 && !trayHas(k)) traySwap(k0, { categoryId: c, skillId: sk, opts });
             const r = trayAddWithOpts(k, opts);
             // the card's thumbnail and hover preview now draw the skill at its chosen options (check nit 1)
             groot?.querySelectorAll(`[data-ts-thumb="${CSS.escape(`${c}|${sk}`)}"]`).forEach((h) => {

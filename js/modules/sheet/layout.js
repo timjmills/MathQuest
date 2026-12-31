@@ -207,6 +207,48 @@ export const IN_PLACE_FILL = 1.12;
  */
 export const tightRows = (infos) => Array.isArray(infos) && infos.length > 0
     && infos.every((i) => !!i && !!((i.fp || i.footprint || {}).tightRows));
+
+/** The ticked levels an item was dealt for (gen `pv.levelMix`: {of, key 'size|places', axes [sizes ticked, kinds ticked]}), or null. */
+export const levelMixOf = (it) => (it && it.q && it.q.pv && it.q.pv.levelMix) || null;
+/**
+ * A page of several ticked levels: is `it` one too many of a level while the places left (`want` in all, `out` taken) are
+ * only just enough for the ticks not on the page yet? Judged per option, so 4 sizes x 3 kinds need four places, not twelve.
+ */
+export const stallsLevels = (out, it) => {   // (nothing new on it while a tick is still missing: a page trimmed later keeps every tick)
+    const lm = levelMixOf(it);
+    if (!lm || !(lm.of > 1)) return false;
+    const parts = String(lm.key).split('|');
+    const open = (lm.axes || []).map((n, i) => {
+        const seen = new Set(out.map(levelMixOf).filter(Boolean).map((m) => String(m.key).split('|')[i]));
+        return n > 1 && seen.size < n ? { left: n - seen.size, isNew: !seen.has(parts[i]) } : null;
+    }).filter(Boolean);
+    const top = Math.max(0, ...open.map((x) => x.left));   // (the option with the most ticks still missing leads: 4 sizes fit on 4 problems)
+    return open.some((x) => x.left === top && !x.isNew);
+};
+export const crowdsLevels = (out, it, want) => {
+    const lm = levelMixOf(it);
+    if (!lm || !(lm.of > 1)) return false;
+    const parts = String(lm.key).split('|');
+    return (lm.axes || []).some((n, i) => {
+        const seen = new Set(out.map(levelMixOf).filter(Boolean).map((m) => String(m.key).split('|')[i]));
+        return n > 1 && seen.has(parts[i]) && n - seen.size > 0 && n - seen.size >= want - out.length;
+    });
+};
+/** The items with the first (the Model) kept first and then one of each tick not seen yet, so a page cut short still shows every tick. */
+export const spreadLevels = (items) => {
+    if (!items.length || !items.some((it) => (levelMixOf(it) || {}).of > 1)) return items;
+    const ticks = (it) => { const m = levelMixOf(it); return m ? String(m.key).split('|').map((v, i) => `${i}=${v}`) : []; };
+    const out = [items[0]], left = items.slice(1), seen = new Set(ticks(items[0]));
+    while (left.length) {
+        const has = (it, i) => !seen.has(ticks(it)[i]);
+        const axes = (levelMixOf(items[0]) || {}).axes || [], open = axes.map((k, i) => k - [...seen].filter((t) => t.startsWith(`${i}=`)).length);
+        const n = left.map((it) => open.reduce((s, k, i) => s + (k > 0 && has(it, i) ? 10 ** Math.min(k, 9) + 1 : 0), 0)), top = Math.max(...n);
+        const it = left.splice(top ? n.indexOf(top) : 0, 1)[0];
+        ticks(it).forEach((t) => seen.add(t));
+        out.push(it);
+    }
+    return out;
+};
 /**
  * CL-4d (lead, delegated approval, 2026-11-13; lf-placevalue compare r3): does a row of `rowMm` stretch this item by 30 % or more?
  * The room inside the cell's pads (CL-8: 3 mm a side) against the item's one-line ink (`footprint.inkHMm`, the compare line's
@@ -844,7 +886,10 @@ function resolveSectionLayoutCore(section = {}, items = [], paper = DEFAULT_PAPE
         const dCeil = section.ceiling !== undefined && section.ceiling !== null ? Math.min(dCeil1, ceiling) : dCeil1;
         // (an in-place cell - footprint `inPlace` - may also pack FEWER columns: a K picture story beside its story at full
         // width is far shorter than stacked in a column, so one column can hold more; visual-quality r2, L1 at S)
-        const c0 = requested === 'auto' && infos.length && infos.every((i) => i.fp && i.fp.inPlace) ? 1 : cols;
+        // (not where each cell names its true ink width - `inkWMm`, the compare line - and the widest fits the columns the page
+        // already has: at L "54 ( ) 16" won 1 x 10 on the tie with 2 x 5 and stood in a full-width row, 35 % empty each side)
+        const inkFits = infos.length > 0 && cols > 1 && infos.every((i) => i.fp && Number(i.fp.inkWMm) > 0 && Number(i.fp.inkWMm) <= cellWidthMm(cols, W, look).inner);
+        const c0 = requested === 'auto' && infos.length && infos.every((i) => i.fp && i.fp.inPlace) && !inkFits ? 1 : cols;
         const colOpts = requested === 'auto'
             ? Array.from({ length: Math.max(0, Math.min(Number(section.denseMaxCols) > 0 ? Number(section.denseMaxCols) : DENSE_MAX_COLS_AT[size] || DENSE_MAX_COLS, hardCap) - c0 + 1) }, (_, k) => c0 + k)
             : [cols];

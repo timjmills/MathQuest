@@ -250,7 +250,10 @@ export function anchorHtml(it, c, { variant = 'band', twinCols = 2, level = 3, g
         const scale = SIZES[stateSize(pageSize, 2)].digitPt / SIZES[pageSize].digitPt;
         const estW = (Number(fp.wMm) > 0 ? Number(fp.wMm) : 60) * scale;
         const colW = (n) => (BAND_W_MM - 13) / n - 5;
-        while (groups.length > 2 && estW > colW(groups.length)) {
+        // (a template that draws every state whole - `anchorStates: false`, the compare line - and says how wide its ink is: two
+        // 6 or 7-digit numbers ran over the next state, so the problem is drawn once with its steps beside it; ws-slot-clip ex-group)
+        if (stepTemplateOf(it).anchorStates === false && Number(fp.inkWMm) > 0 && (Number(fp.inkWMm) + 12) * scale > colW(groups.length) - 6) variant = 'compact';
+        while (variant === 'band' && groups.length > 2 && estW > colW(groups.length)) {
             let best = 0;
             for (let i = 1; i < groups.length - 1; i++) if (groups[i].steps.length + groups[i + 1].steps.length < groups[best].steps.length + groups[best + 1].steps.length) best = i;
             groups.splice(best, 2, { steps: groups[best].steps.concat(groups[best + 1].steps), marks: groups[best].marks.concat(groups[best + 1].marks) });

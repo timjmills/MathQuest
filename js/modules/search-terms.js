@@ -638,6 +638,7 @@ export const SKILL_TERMS = {
     'number_sense:reasonable_quotients': ['is the quotient reasonable', 'reasonableness division', 'check a quotient with an estimate', 'reasonable quotient', 'estimate to check division', 'is the answer reasonable'],
     'placevalue:digit_value_unit_form': ['value of a digit unit form', 'digit value in words', '7 hundreds', 'how many tens', 'unit form value', 'place value unit form'],
     'placevalue:digit_value_notation': ['value of a digit expanded notation', '7 x 100', 'digit times place value', 'value as a multiplication', 'expanded notation digit', 'place value times'],
+    'placevalue:compare_to_ten_million': ['compare numbers to 10 million', 'compare to ten million', 'compare 7-digit numbers', 'compare millions', 'greater than less than millions', 'bigger number millions'],
     'placevalue:ten_times_value': ['10 times the value', 'ten times as much', 'one tenth of the value', 'digit one place to the left', 'same digit two places', '10 times and one tenth', 'value of a digit 10 times'],
     'placevalue:one_tenth_value': ['one tenth of', 'a tenth of the value', 'one tenth as much', 'digit one place to the right', '10 times smaller value', 'one tenth of a digit'],
     'placevalue:ten_times_story': ['how many times as many', 'how many times more', '700 divided by 70', 'times as many word problem', 'ten times as many story', 'how many times bigger'],

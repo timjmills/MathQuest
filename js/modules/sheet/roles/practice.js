@@ -548,6 +548,21 @@ export function skillRows(input, items) {
     return rows;
 }
 
+/** " · Mixed: numbers to 100 and 1,000" on the teacher line of a page of several ticked levels (`skills[].levelMix`), else ''. */
+export const mixNote = (skills = [], own = '') => {
+    const m = [...new Set([own, ...skills.map((s) => s.levelMix)].filter(Boolean))];
+    return m.length ? ` · Mixed: ${m.join(' / ')}` : '';
+};
+
+/** The teacher line with its mix words in the two lines the foot has: the longest lists give up their standards, never the mix. */
+const TWO_LINES = 132;
+export const withMix = (left, note) => {
+    if (!note || (left + note).length <= TWO_LINES) return left + note;
+    const noEe = left.replace(/ · EE [^·]*/, '').trim();
+    if ((noEe + note).length <= TWO_LINES) return noEe + note;
+    return noEe.replace(/ · (?:CCSS )?(?:K|\d)\.[A-Z][^·]*/, '').trim() + note;
+};
+
 /** The frame words for one sheet: title, tab lines, footer left. */
 export function frameWords(role, input, skills, { tabId }) {
     const header = input.header || {};
@@ -564,7 +579,7 @@ export function frameWords(role, input, skills, { tabId }) {
     const codes = [...new Set(skills.flatMap((s) => String(s.ccss || '').split(/[,;]\s*/)).map((c) => c.trim()).filter(Boolean))];
     const ccss = codes.length > 9 ? `${codes.slice(0, 9).join(', ')} +${codes.length - 9}` : codes.join(', ');
     // A lesson packet prints its own tags on every sheet (header.footerLeft, roles/lesson.js).
-    const left = (typeof header.footerLeft === 'string' && header.footerLeft) || [idText, gradeWords(skills.flatMap((s) => s.grades || [s.grade])), ccss].filter(Boolean).join(' · ');
+    const left = withMix((typeof header.footerLeft === 'string' && header.footerLeft) || [idText, gradeWords(skills.flatMap((s) => s.grades || [s.grade])), ccss].filter(Boolean).join(' · '), mixNote(skills, header.levelMix));
     return { title, tabLines, left, words };
 }
 

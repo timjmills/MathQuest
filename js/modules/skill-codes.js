@@ -9,6 +9,7 @@ import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, 
 // chosen values go straight into the link and the code below it.
 registerSkillOptionsHost('queue', {
     entry: (i) => (window.skillQueue && window.skillQueue[i]) || null,
+    swap: (i, to) => window.UnifiedSkills.swap(i, to),
     rerender: () => renderWeightedSkillsList(),
 });
 
