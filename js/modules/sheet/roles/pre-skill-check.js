@@ -718,7 +718,7 @@ export const REVIEW_ROW_SPREAD = 1.25;
 export const REVIEW_PAGE_WHITE = 0.3;
 /** A review row's room over its measure (hMinAt is the measure + 2 mm): 1 mm more keeps the ink off the row's rule (EB-CLIP) and
  *  stays within the row-stretch cap (drawn + 3 mm). */
-export const REVIEW_ROW_PAD_MM = 1;
+export const REVIEW_ROW_PAD_MM = 2.6;
 /** A review cell's ink fills at least this share of its cell's inner width at the band's columns (EB-SIDE: no side band of 30 %),
  *  when the bridge did not read the ink's side room (slackMm). */
 export const REVIEW_INK_MIN = 0.72;
@@ -751,7 +751,8 @@ export const REVIEW_LABEL_GAP_MM = 0.2;
 export const REVIEW_LABEL_EM = 0.52;
 // (critic qreview r1: the key's measured foot under the ink, in the DOM, was 0.4-0.5 mm less than the bridge's measure on
 // fact_family_sort, equiv_frac_visual and time_hour at L - 0.6 mm comes off; KEYLABEL-CLEAR proves each label in the DOM)
-export const REVIEW_LABEL_DRAW_MM = 0.6;
+export const REVIEW_LABEL_DRAW_MM = 1.6;
+export const REVIEW_LABEL_TAIL_EM = 0.28;
 export const REVIEW_LABEL_SIDE_MM = 3;
 export const REVIEW_BAND_MAX = 0.27;
 export function keyTagPlace(it, cols, h, ctx) {
@@ -767,6 +768,8 @@ export function keyTagPlace(it, cols, h, ctx) {
     const nominal = cellWidthMm(cols, LIVE_W_MM, ctx && ctx.look).nominal;
     const border = 0.3;
     const G = REVIEW_LABEL_GAP_MM;
+    // the letters' tails hang below a line-height 1 box (Andika's descent): the box stands 0.28 em above the cell's border
+    const footOff = +Math.max(border, REVIEW_LABEL_TAIL_EM * lineMm).toFixed(2);
     const footW = nominal - 3 - 2 * border;
     const topW = footW - (2 * (s.tabMm || 5) + 1);
     // (the drawn cell stands up to 0.5 mm shorter than its row and its content up to 0.8 mm lower than the measure read it -
@@ -777,8 +780,9 @@ export function keyTagPlace(it, cols, h, ctx) {
         const w = wOf(text);
         // (an item the bridge did not measure keeps the foot, on one line where it fits the width)
         if (footFree === null) { if (w <= footW) return { at: 'bottom', off: 0.8, text }; continue; }
-        // (the foot's label stands on the cell's bottom edge, `border` above it, so the whole strip under the ink less the gap holds it)
-        if (w <= footW && footFree - lineMm - border >= G) return { at: 'bottom', off: border, text };
+        // (the foot's label stands `footOff` above the cell's bottom edge, so the strip under the ink less that and the gap holds it)
+        // (at 0.3 mm the letters' tails sat on the cell's border and ws-cell-checks read OVERFLOW on every key)
+        if (w <= footW && footFree - lineMm - footOff >= G) return { at: 'bottom', off: footOff, text };
         if (topFree !== null && w <= topW && topFree - lineMm >= 2 * G) return { at: 'top', off: +Math.max(border, (topFree - lineMm) / 2 - border).toFixed(2), text };
     }
     return null;
