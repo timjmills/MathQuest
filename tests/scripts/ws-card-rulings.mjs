@@ -312,16 +312,20 @@ async function main() {
     const T0 = Date.now();
     const scope = argAll('--skill');
     // ---- the blocks
-    let blocks = [];
+    let blocks = [], emptyCards = 0;
     for (const f of argAll('--rulings').concat(argAll('--card'))) {
         const p = resolve(HERE, f);
         if (!existsSync(p)) usage(`${f}: no such file`);
-        const b = parseRulings(readFileSync(p, 'utf8'), relative(HERE, p));
+        const text = readFileSync(p, 'utf8');
+        const b = parseRulings(text, relative(HERE, p));
+        // (a host or tool card's empty block - lesson-player, "skills": [] - has nothing to check: skipped here too; as a usage
+        // error it failed ws-content-audit for EVERY skill, 2026-12-31)
+        if (!b && /<!--\s*rulings\s*\n|```rulings\s*\n/.test(text)) { emptyCards++; continue; }
         if (!b) usage(`${f}: no rulings block (<!-- rulings {json} --> or a fenced \`\`\`rulings block); see the header of tests/scripts/${TOOL}.mjs`);
         blocks.push(b);
     }
     if (!blocks.length) {
-        if (!scope.length) usage('give --skill, --card or --rulings');
+        if (!scope.length && !emptyCards) usage('give --skill, --card or --rulings');
         blocks = cardBlocks(ROOT).filter((b) => b.skills.some((k) => scope.includes(k)));
     }
     const ruled = new Set(blocks.flatMap((b) => b.skills));

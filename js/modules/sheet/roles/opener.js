@@ -20,6 +20,8 @@ import {
     poolItems, answerOf, labelStyleOf, stripExtraMm, oneKindFirst, stepsKindOf,
 } from './compose.js';
 import { slotScore } from '../paginate.js';
+import { getProvider } from '../index.js';
+import { weDoRender } from '../lesson-pages/we-do.js';
 import { koMm, rowCapMm, drawnRowMm } from '../layout.js';
 
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
@@ -78,7 +80,7 @@ function geometry(items, input, cap = {}) {
     // (SPILL, lf-roles r9: a Model the host MEASURED running out of the half-width cell - a two-step story's two step columns
     // and bar, 107-132 mm - takes the full width too (PT-OPN-4: a visual wider than 93 mm is one full-width worked row); in the
     // 93 mm zone it ran off the page's left edge)
-    const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && first.template === 'word-work';
+    const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && (first.template === 'word-work' || first.template === 'area-model');
     const modelFull = !twoModels && !!first && ((steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
     const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx);
@@ -104,7 +106,9 @@ function geometry(items, input, cap = {}) {
     // Guided try at M against a 236 mm budget) never runs off the page: the Model, its Steps and the Say band fill page 1, and
     // the Guided row - with the Independent rows that fit, each at the height it draws - goes to page 2 under the continuation
     // header (content never shrinks; PT-OPN-1's band order is kept across the two pages)
-    if (modelFull && used > m.budget && halfOver) {
+    // (lf-ops-sizes 2026-12-31: an area model whose Model fits the half-width cell - area_model_2by2 at L - still ran its Guided try
+    // 5.6 mm past the page; it spills the same way)
+    if (used > m.budget && ((modelFull && halfOver) || (first && first.template === 'area-model'))) {
         // (PT-OPN-10: page 2's continuation header names the part it holds - "Guided Practice", "Guided Practice and Your turn" - one
         // title line, budgeted here)
         const m2 = bandMetrics(ctx, layoutHeader(spillHeader(frame, true)), { cont: true });
@@ -172,6 +176,16 @@ export const spillP1Ok = (whiteMm, bodyMm, nextMm) => !(Number(whiteMm) > 0.3 * 
 const SPILL_HAND_MM = 7;
 /** PT-OPN-10: the spill page's continuation header, titled with the part(s) it holds (lead ruling 2026-11-13, r9). */
 const spillHeader = (frame, yourTurn) => Object.assign({}, frame.contHeader, { title: yourTurn ? 'Guided Practice and Your turn' : 'Guided Practice', titleLines: 1 });
+/**
+ * PT-OPN-6 (critic sizes r3 F8): Guided cell 1 has its first step written in grey - the lesson's own We Do render
+ * (lesson-pages/we-do.js) - when the skill's provider asks for it (`openerTrace(q)`, multiplication:multiply's 4-digit by 1-digit
+ * and long multiplications); every other skill's Opener is unchanged.
+ */
+const guidedItem = (it, i, cols) => {
+    let on = false;
+    if (i === 0) { try { const pr = getProvider((it.q || {}).categoryId || '', (it.q || {}).skillId || ''); on = !!(pr && typeof pr.openerTrace === 'function' && pr.openerTrace(it.q)); } catch (e) { on = false; } }
+    return planItem(it, Object.assign({ cols, level: 2, nolabel: true }, on ? { render: weDoRender(it, 0) } : {}));
+};
 const needOf = (g) => (g.twoModels ? 2 : 1) + g.gc * g.gRows + g.iRows * g.gc;
 const countRowFirst = (items) => !!(items[0] && items[0].template === 'count-row');
 
@@ -301,14 +315,14 @@ export function plan(input = {}) {
         const gCell = guided.length ? Math.min(g.gH, hMinAt(guided, g.gc, ctx)) : g.gH;
         const iCell = indep.length ? Math.min(g.iH, Math.max(...indep.map(lv1))) : g.iH;
         page2.push({ kind: 'band', label: 'Guided Practice:', instr: instructionText(key, items),
-            content: gridPart(guided.map((it) => planItem(it, { cols: g.gc, level: 2, nolabel: true })), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: gCell, labels: 'none' }) });
+            content: gridPart(guided.map((it, i) => guidedItem(it, i, g.gc)), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: gCell, labels: 'none' }) });
         if (indep.length) {
             page2.push({ kind: 'band', label: 'Independent Practice:', instr: instructionText(key, items),
                 content: gridPart(indep.map((it) => planItem(it, { cols: g.gc, level: 1 })), { cols: g.gc, rows: Math.max(1, Math.ceil(indep.length / g.gc)), cellH: iCell, labels: labelStyleOf(ctx.look, input.labels), start: 1 }) });
         }
     }
     if (!g.spill) sections.push({ kind: 'band', label: 'Guided Practice:', instr: instructionText(key, items),
-        content: gridPart(guided.map((it) => planItem(it, { cols: g.gc, level: 2, nolabel: true })), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: g.rowMm !== undefined ? g.rowMm : g.gH + g.grow, labels: 'none' }) });
+        content: gridPart(guided.map((it, i) => guidedItem(it, i, g.gc)), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: g.rowMm !== undefined ? g.rowMm : g.gH + g.grow, labels: 'none' }) });
     if (indep.length && !g.spill) {
         sections.push({ kind: 'band', label: 'Independent Practice:', instr: instructionText(key, items),
             content: gridPart(indep.map((it) => planItem(it, { cols: g.gc, level: 1 })), { cols: g.gc, rows: Math.max(1, Math.ceil(indep.length / g.gc)), cellH: g.rowMm !== undefined ? g.rowMm : g.gH + g.grow, labels: labelStyleOf(ctx.look, input.labels), start: 1 }) });

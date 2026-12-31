@@ -1481,6 +1481,8 @@ export function wireLiveCorrect(root, { q = null, kind = null, single = null } =
     }
     // 2. several boxes in one drawing (a time, an amount, a strip, a sentence's boxes)
     const cellslots = Array.from(root.querySelectorAll('input.mq-cellslot:not(.cloze-cell)'));
+    // (a long multiplication lists its answer boxes ones first; the answer is read left to right, as wireCellSlots does)
+    if (cellslots.length && cellslots[0].closest('.ws-ops-longmult')) cellslots.sort((a, b) => slotNo(a.parentElement) - slotNo(b.parentElement));
     const ibs = cellslots.length ? [] : Array.from(root.querySelectorAll('input.ib-cell'));
     const boxes = cellslots.length ? cellslots : ibs;
     if (boxes.length) {
@@ -2240,12 +2242,18 @@ function watchTabKey() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Tab') { tabKeyNow = true; setTimeout(() => { tabKeyNow = false; }, 0); } }, true);
 }
 
+const slotNo = (el) => Number(String(el.getAttribute('data-ws-slot') || '').replace(/^t-/, '')) || 0;
+
 export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
     if (!cellEl || !input) return false;
     wireOpsWork(cellEl);
     wireSwipeRows(cellEl);
     const slots = Array.from(cellEl.querySelectorAll('[data-mq-cell]'));
     if (!slots.length) return false;
+    // (critic sizes r3 F10) the long-multiplication grid lists its boxes in the order they are WRITTEN, ones first; its answer is
+    // still read left to right
+    const longMul = !!slots[0].closest('.ws-ops-longmult');
+    if (longMul) slots.sort((a, b) => slotNo(a) - slotNo(b));
     wireChartSwipe(cellEl);
     // What stands between the answers in `q.ans`: ", " for a list, " R " for a quotient and
     // remainder (the drawing says so with `data-mq-join` on an ancestor of the slots).
@@ -2280,6 +2288,7 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
         const fixedW = slot.getAttribute('data-mq-fixed') === '1' && Number(slot.getAttribute('data-mq-w'));
         el.setAttribute('maxlength', String(fixedW || Math.max(2, Number(slot.getAttribute('data-mq-w')) || 4)));
         if (fixedW) el.dataset.mqFixed = '1';
+        if (longMul) el.setAttribute('maxlength', '1');   // one digit a box: a full box hands the caret on (active-box.js)
         // a count-by box: as many digits as the row's widest number; one more goes on to the next box (active-box.js)
         if (Number(slot.getAttribute('data-mq-max')) > 0) { el.dataset.mqMax = slot.getAttribute('data-mq-max'); el.setAttribute('maxlength', el.dataset.mqMax); }
         el.setAttribute('aria-label', slot.getAttribute('data-mq-label') || `answer ${k + 1} of ${slots.length}`);
@@ -3632,6 +3641,9 @@ export function cellDigitTarget(cellEl) {
  * null: the item keeps the host's legacy path.
  */
 /** Does the drawing show every number the prompt names (so the prompt only restates the cell)? */
+// (critic sizes r3 F11: the long-multiplication grid writes each number one digit a cell, so _visualSaysNumbers never found its
+// numbers and the line above the cell repeated "642 × 63 = ?"; it reads as a column stack's line does)
+const longMultPrompt = (visual) => (/ws-ops-longmult/.test(String(visual || '')) ? instructionForKind({ kind: 'stack', op: '*' }) : '');
 function _visualSaysNumbers(text, visual) {
     const nums = (s) => (String(s || '').replace(/<[^>]+>/g, ' ').match(/\d+(?:[.,]\d+)*/g) || []);
     const want = nums(plainText(text));
@@ -3647,6 +3659,7 @@ function _visualSaysNumbers(text, visual) {
 export function kitTwinPrompt(q, categoryId = '') {
     if (!q || q.screenInstr) return '';
     const v = String(q.visual || '');
+    if (longMultPrompt(v)) return longMultPrompt(v);
     if (!/class="k2-twin"|data-mq-blank=/.test(v)) return '';
     if (!_visualSaysNumbers(q.text, v)) return '';
     return printInstructionFor(q, categoryId);
@@ -3693,7 +3706,7 @@ export function screenTwin(q, { categoryId = '', typedOrder = false } = {}) {
         // critic r3 D11: a prompt whose every number the drawing already shows ("Multiply the
         // array: 2 rows × 4 columns = ?" over a cell reading "2 rows × 4 columns / 2 × 4 = [ ]")
         // restates the cell; the card prints the paper's instruction instead (its verbs swapped).
-        const paperInstr = _visualSaysNumbers(q.text, q.visual) ? printInstructionFor(q, categoryId) : '';
+        const paperInstr = longMultPrompt(q.visual) || (_visualSaysNumbers(q.text, q.visual) ? printInstructionFor(q, categoryId) : '');
         const instr = q.screenInstr ? q.screenInstr : isNumberLineItem(q) ? NUMBER_LINE_INSTRUCTION
             : (said && said.length > 12 && _normText(q.visual).includes(said)) ? 'Read the story. Write the answer.'
                 : paperInstr || plainText(q.text);
