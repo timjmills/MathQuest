@@ -153,6 +153,12 @@
 //              count-row: answered in place, top-started) is at most 1.25 x its tallest item's height (1.42 on a pageCap
 //              page, grid class mq-pagecap, PT-GDP), and its shortest item's band is at most 20 % of the row (H13).
 //   BOX-WORD   (critic cbt r1 m3) a count-row page never calls the step tab "the number in the box".
+//   MIN-PT     (critic lf-engine-vocabfix-r1 m3; finding L-SIZE MIN-PT, so --lints MIN-PT or L-SIZE keeps it) on an Error Analysis
+//              pupil page at Size M, every text the pupil reads - the "Sam wrote:" / "Sam chose:" name tag, captions, a drawing's
+//              labels at their printed size - is at least 10 pt, the zone-label size of standard 3.2 at M (TY-11's 8 pt is the
+//              floor of the whole kit). The quiet letter (9 pt at M, 3.2) and the teacher footer are exempt. Existing findings are
+//              pinned shrink-only by document in tests/fixtures/print-lint-min-pt.json (shown as WAIVED); a count under its pin
+//              fails until the pin comes down. --no-pins ignores the pin.
 //   CHART-WIDTH (critic cbt r1 D8) a lesson chart's count row spans >= 80 % of its full-width panel.
 //   TITLE-ROWS (critic cbt r1 m1) a count-by page's title names exactly the steps its rows print.
 //   REVIEW-LADDER (critic cbt r1 m4) the Review's Mixed Review numbers stay within the skill's own (key page).
@@ -209,13 +215,15 @@ const kitSize = () => (['S', 'M', 'L'].includes(arg('size', 'L')) ? arg('size', 
 const fillRoles = (arg('fill-roles', 'independent,more-practice') || '').split(',').map((r) => r.trim()).filter(Boolean);
 const isFillRole = (role) => fillRoles.includes(role);
 // OPT-IN rules (--rules) and the skills they judge (--rule-skills); default off (lead ruling D1, 2026-11-07)
-const OPT_RULES_KNOWN = ['H13-ABS', 'GRID-EVEN-ALL', 'TOPSTART-STRETCH', 'ROW-STRETCH', 'ROW-MIXED', 'SLOT-FIT', 'SHAPE-ONE', 'REVIEW-LADDER', 'TITLE-ROWS', 'CHART-WIDTH', 'BOX-WORD'];
+const OPT_RULES_KNOWN = ['H13-ABS', 'GRID-EVEN-ALL', 'TOPSTART-STRETCH', 'ROW-STRETCH', 'ROW-MIXED', 'SLOT-FIT', 'SHAPE-ONE', 'REVIEW-LADDER', 'TITLE-ROWS', 'CHART-WIDTH', 'BOX-WORD', 'MIN-PT'];
 const optRules = () => {
     const want = String(arg('rules', '') || '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
     const bad = want.filter(r => !OPT_RULES_KNOWN.includes(r));
     if (bad.length) throw new Error(`unknown --rules ${bad.join(', ')} (opt-in rules: ${OPT_RULES_KNOWN.join(', ')})`);
     return want;
 };
+let minPtPin = null;
+const MIN_PT_PIN = () => (minPtPin || (minPtPin = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'print-lint-min-pt.json'), 'utf8')).documents));
 const ruleSkills = () => { const v = arg('rule-skills', null); return v === null ? null : v.split(',').map(s => s.trim()).filter(Boolean); };
 const docSkill = id => (/^([\w-]+:[\w-]+)/.exec(String(id || '')) || [])[1] || '';
 
@@ -799,6 +807,9 @@ function wsLintPage(cfg) {
             if (!el.closest(TEACHER_SEL)) {
                 const pt = parseFloat(cs.fontSize) * 72 / 96 * (svg ? svgScale(el) : 1);   // SVG text: user units scaled by the viewBox
                 if (pt < 7.95) F('L-SIZE', 'TY-11', 'major', el, `${pt.toFixed(1)} pt text: nothing a pupil reads is under 8 pt (TY-11)`, `size ${pt.toFixed(1)}`);
+                // (MIN-PT, OPT-IN: Error Analysis at M; the 0.05 pt is the px rounding TY-11 allows too)
+                const mr = optOn('MIN-PT') && !el.closest('.ws-letter') ? rootOf(el) : null;
+                if (mr && !mr.key && pt < 9.95 && mr.el.matches('.ws-M') && (mr.el.getAttribute('data-ws-role') || '') === 'error-analysis') F('L-SIZE', 'MIN-PT', 'major', el, `${pt.toFixed(1)} pt text on an Error Analysis page at M: a name tag, caption or label is at least 10 pt (standard 3.2, zone labels)`, `min-pt ${pt.toFixed(1)}`);
             }
         }
         // ---- L-INPUT
@@ -2234,6 +2245,12 @@ async function lintDocument(page, { id, mode, printBackground = false, notes = [
     const RS = ruleSkills();
     const findings = dom.findings.filter(f => !(RS && OPT_RULES_KNOWN.includes(f.rule) && !RS.includes(f.skill || docSkill(id)))).map(f => ({ ...f }));
     const F = (lint, rule, sev, loc, msg, key) => findings.push({ lint, rule, sev, msg, key: key || msg, ...loc });
+    if ((rules || optRules()).includes('MIN-PT') && !has('no-pins')) {
+        const hits = findings.filter(f => f.rule === 'MIN-PT');
+        const pin = MIN_PT_PIN()[id] || 0;
+        if (hits.length && hits.length <= pin) hits.forEach(f => { f.waived = `pinned (${pin}, shrink-only): tests/fixtures/print-lint-min-pt.json`; });
+        if (hits.length < pin) findings.push({ lint: 'L-SIZE', rule: 'MIN-PT', sev: 'minor', msg: `the MIN-PT pin is ${pin}, now ${hits.length}: lower it in tests/fixtures/print-lint-min-pt.json`, key: 'min-pt pin' });
+    }
     const dest = t => pdf.dests[t] || null;
     const info = { id, mode, printedPages: pdf.pages.length, box, notes: [...notes], pool };
 
@@ -3403,6 +3420,11 @@ const SELF_TESTS = [
     { name: 'the same room with the rule off (H13-ABS opt-in control)', expect: [], absent: ['L-DENSITY', 'H13-ABS'], fn: () => {
         document.querySelector('.ws-page [data-ws-cell]').insertAdjacentHTML('beforeend', '<div style="height:40mm;flex:none"></div>');
     } },
+    // MIN-PT: an 8 pt name tag on an Error Analysis page at M; the same tag at 10 pt, and at 8 pt with the rule off, are clean
+    ...[[8, true], [10, true], [8, false]].map(([pt, ruleOn]) => ({ name: `a ${pt} pt "Sam chose:" tag, rule ${ruleOn ? 'on' : 'off'} (MIN-PT${pt < 10 && ruleOn ? '' : ' control'})`, ...(ruleOn ? { rules: ['MIN-PT'] } : {}),
+        expect: pt < 10 && ruleOn ? ['L-SIZE', 'MIN-PT'] : [], ...(pt < 10 && ruleOn ? {} : { absentMsg: [['L-SIZE', 'MIN-PT'], /pt text on an Error Analysis/] }),
+        fn: new Function(`const pg = document.querySelector('.ws-page'); pg.setAttribute('data-ws-role', 'error-analysis'); pg.classList.remove('ws-S', 'ws-L'); pg.classList.add('ws-M');
+            pg.querySelector('[data-ws-cell]').insertAdjacentHTML('beforeend', '<span class="mq-pupiltag" style="font-size:${pt}pt">Sam chose:</span>');`) })),
     { name: 'half-width cells over a full-width row in one section (GRID-EVEN-ALL)', rules: ['GRID-EVEN-ALL'], expect: ['L-DENSITY', 'GRID-EVEN-ALL'], fn: () => {
         const g = document.querySelector('.ws-page [data-ws-cell]').closest('.ws-grid');
         const g2 = document.createElement('div');

@@ -16378,6 +16378,136 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "non-live-id-refused",
+   "check": "critic d2d5 r2: buildSheet built subtraction:sub_50, an id not in SKILLS, and titled the page 'Pre-skill check: subtracting sub 50'",
+   "kind": "commit-pair",
+   "rule": "ws-roles-unit NON-LIVE-ID",
+   "browser": false,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "master: the dead id is not refused on any of 5 request shapes"
+   },
+   "pass": {
+    "commit": "072ba6334",
+    "state": "buildSheet refuses it by name; live, retired and aliased ids are let through"
+   },
+   "command": "node tests/scripts/ws-roles-unit.mjs --only NON-LIVE-ID",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "vocab-model-state-progress",
+   "check": "critic lf-engine-vocabfix-r1 m2: vocab_grade_pictures' Scripted Model states 1 and 2 trace nothing, step 1 starts with a lowercase letter (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-patterns-cells STATE-PROGRESS-MODEL, STEP-CASE",
+   "browser": false,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real defect on master, no pin",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "the three failing states pinned (owner lf-vocab)",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-patterns-cells.mjs --root {root} --skill vocabulary:vocab_grade_pictures --rules STATE-PROGRESS-MODEL,STEP-CASE {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "guided-line-orphan",
+   "check": "critic lf-roles r13 / r14 y2: a Guided Model's worked line wraps and ends on a lone word (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-guided-cellfit LINE-ORPHAN",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real defect on master, no pin: '... The answer is 6 stickers.' leaves 'stickers.' alone",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "the same lines pinned (owner lf-roles)",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-guided-cellfit.cjs --only LINE-ORPHAN --skills addition:add_wp_20_plain,measurement:time_hour {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "guided-try-tab-indent",
+   "check": "critic lf-engine-vocabfix-r1 m1: Guided tries carry no number but keep a number tab's indent (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-guided-cellfit GUIDED-TAB",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real defect on master, no pin: add_wp_10_plain tries 6 mm (M) / 7 mm (L) in",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "add_wp_10_plain pinned (owner lf-engine); add_facts clean",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-guided-cellfit.cjs --only GUIDED-TAB --skills addition:add_wp_10_plain,addition:add_facts {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "ea-min-pt",
+   "check": "critic lf-engine-vocabfix-r1 m3: text under 10 pt on an Error Analysis page at M (same commit both sides: the fail state ignores the pin). The 'Sam chose:' tag itself computes to 10.0 pt; its 8 pt case is planted in ws-print-lint --self-test",
+   "kind": "commit-pair",
+   "rule": "ws-print-lint MIN-PT",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "coin_value's coin labels at 8.0 pt, no pin",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "coin_value pinned; fact_family_sort ('Sam chose:') clean",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-print-lint.cjs --source kit --roles error-analysis --size M --rules MIN-PT --lints MIN-PT --skills measurement:coin_value,addition:fact_family_sort {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sol-dropped-lines",
+   "check": "SOL leftovers (speed-audit): the lines generateSolutionSteps leaves out or swaps because the branch under it built a broken one (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-solution-text SOL-DROPPED",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real leftovers on master, no pin",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "the same counts pinned (shrink-only)",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-solution-text.cjs --skill area_perimeter:area,addition:nl_add --only SOL-DROPPED {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }

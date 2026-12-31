@@ -1022,6 +1022,8 @@ function buildPlan(ctx) {
         add(gate('lesson-fill', "ws-lesson-fill (LESSON-FILL: the lesson's Practice page never leaves room for the next page's item)", `${scope} lesson × M/L`, 'browser', 'ws-lesson-fill', ['--lessons', keys.join(',')], { missingMsg: 'ws-lesson-fill is not in this tree' }));
         // (lf-roles r16 F3, lead: a Guided continuation page's cells hold their content - CELL-FITS, two-step stories M / L)
         add(gate('guided-cellfit', 'ws-guided-cellfit (CELL-FITS: Guided pages 2+ hold their cells; GUIDED-HINT-LEAK box numbers; HINT-OVERMASK given numbers stay - HINT-UNIFORM waits on lf-algebra)', 'the Guided role', 'browser', 'ws-guided-cellfit', ['--only', 'CELL-FITS,HINT-LEAK,HINT-OVERMASK'], { missingMsg: 'ws-guided-cellfit is not in this tree' }));
+        // (critics lf-roles r13 / r14 y2 and lf-engine-vocabfix-r1 m1: the run's own skills' Guided pages, pinned shrink-only)
+        add(gate('guided-lines', 'ws-guided-cellfit --only LINE-ORPHAN,GUIDED-TAB (no Model worked line ends on a lone word; an unnumbered try keeps no tab-width indent)', `${scope} × guided × M/L × 2 seeds`, 'browser', 'ws-guided-cellfit', ['--only', 'LINE-ORPHAN,GUIDED-TAB', '--skills', keys.join(',')], { missingMsg: 'ws-guided-cellfit is not in this tree' }));
         // (lf-roles 2026-11-13, owner request: the teacher's page title - TITLE-IDENT no-option pages unchanged, TITLE-PLACE above /
         // below with no overlap, TITLE-LONG never shrinks / at most two lines / cut with a warning - on every role, M and L)
         add(gate('frame-title', 'ws-frame-title (the page-title option on every role and key: TITLE-IDENT, TITLE-PLACE, TITLE-LONG)', `${scope} × every role × M/L`, 'browser', 'ws-frame-title', ['--skills', keys.join(',')], { missingMsg: 'no tests/scripts/ws-frame-title.cjs' }));
@@ -1245,8 +1247,8 @@ function buildPlan(ctx) {
             ['--skills', keys.join(','), '--roles', RASTER_ROLES, '--size', 'M,L', '--no-screen', '--raster-fit', '--out', path.join(ctx.logs, 'raster-fit')], { needFlags: ['raster-fit'], parse: PARSE.gradeRender, expectUnits: keys.length }));
         // PAGEFILL on the roles whose rows the cap holds (critic lf-engine-rowcap-s2 F4 / F5): an empty strip over 20 % of the problem
         // area under the grid on Review, Test, Error Analysis or Opener, at M and L
-        for (const sz of ['M', 'L']) add(gate(`print-lint-fill-${sz}`, `ws-print-lint --source kit --roles review,test,error-analysis,opener --fill-roles (same) --size ${sz} --lints L-DENSITY (PAGEFILL on the capped roles)`, `${scope} × review, test, error-analysis, opener × ${sz}`, 'browser', 'ws-print-lint',
-            ['--source', 'kit', '--roles', 'review,test,error-analysis,opener', '--fill-roles', 'review,test,error-analysis,opener', '--size', sz, '--lints', 'L-DENSITY', '--skills', keys.join(',')], { parse: PARSE.printLint }));
+        for (const sz of ['M', 'L']) add(gate(`print-lint-fill-${sz}`, `ws-print-lint --source kit --roles review,test,error-analysis,opener --fill-roles (same) --size ${sz} --lints L-DENSITY (PAGEFILL on the capped roles${sz === 'M' ? '; MIN-PT: Error Analysis text at least 10 pt' : ''})`, `${scope} × review, test, error-analysis, opener × ${sz}`, 'browser', 'ws-print-lint',
+            ['--source', 'kit', '--roles', 'review,test,error-analysis,opener', '--fill-roles', 'review,test,error-analysis,opener', '--size', sz, '--lints', sz === 'M' ? 'L-DENSITY,MIN-PT' : 'L-DENSITY', ...(sz === 'M' ? ['--rules', 'MIN-PT'] : []), '--skills', keys.join(',')], { parse: PARSE.printLint }));
         // ROLE COVER (lf-ops critic cbt r2 root cause, lead 2026-11-14): print-lint, empty-band and raster-fit on EVERY role the
         // signed card offers (no card: every buildSheet role) at M and L, AND under every option value that changes the drawing
         // (tests/lib/ws-drawing-variants.mjs: another drawing vocabulary or size class, or a page option; one value a drawing).
