@@ -822,7 +822,7 @@ function partitionRow(p, ctx) {
     // a lesson chart panel (lead ruling 2026-11-21 (2): compose / name keep their bars on every panel): the diagram, then the
     // bars in one row the panel's full width UNDER it - beside it the pair was wider than the panel and the chart overflowed
     // (lf-algebra r3: on paper a cell of a 2+ column grid - the Opener's half-width Model pane - is too narrow for the bars beside
-    // the diagram: they wrapped over it and the page ran 13 mm past its foot (ws-print-lint PG-12 / PG-21). The bars go under, in
+    // the diagram: they wrapped over it and the page ran 13 mm past its foot (ws-print-lint: cell and page overflow). The bars go under, in
     // one row the cell's width; the measure draws the same, so the page is planned at the height it prints.)
     // (`_barsRow`: a judging cell's statement column, that many mm wide - true-false.js at L: the bars under the diagram at its full size)
     const barsRow = Number(p._barsRow) > 0 ? Number(p._barsRow) : 0;

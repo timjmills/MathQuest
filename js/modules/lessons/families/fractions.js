@@ -54,11 +54,11 @@ ROUTINES['mixed-partition'].byOption = {
         compose: {
             // (every compose / name problem is a full-width bar-model row: the Practice page holds three at M, two at L, on one page)
             chartWide: true, chartRow: false, guidedRows: 1, headFirst: true, practiceShapesBySize: { M: [[3, 1]], L: [[2, 1]] },
-            steps: [{ icon: 'look', text: 'Read the parts.' }, { icon: 'write', text: 'Write the wholes.' }, { icon: 'write', text: 'Write the fraction.' }, { icon: 'say', text: 'Say it.' }],
+            steps: [{ icon: 'look', text: 'Read the parts.' }, { icon: 'count', text: 'Write the wholes.' }, { icon: 'write', text: 'Write the fraction.' }, { icon: 'say', text: 'Say it.' }],
         },
         name: {
             chartWide: true, chartRow: false, guidedRows: 1, headFirst: true, practiceShapesBySize: { M: [[3, 1]], L: [[2, 1]] },
-            steps: [{ icon: 'count', text: 'Count the bars.' }, { icon: 'write', text: 'Write the mixed number.' }, { icon: 'write', text: 'Write the parts.' }, { icon: 'say', text: 'Say it.' }],
+            steps: [{ icon: 'count', text: 'Count the bars.' }, { icon: 'write', text: 'Write the mixed number.' }, { icon: 'regroup', text: 'Split it.' }, { icon: 'say', text: 'Say it.' }],
         },
     },
     // (the equation form draws no bars: its short rows fill the Practice page, the most that fit first)
