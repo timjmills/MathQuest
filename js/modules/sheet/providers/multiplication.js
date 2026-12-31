@@ -384,7 +384,7 @@ export function longMultSteps(a, b) {
         step(`Ones: ${fmtN(a)} × ${ones} = ${fmtN(r1)}.`, [{ slot: 'row1', value: String(r1) }]),
         step('Tens row: write 0 in the ones.', [{ slot: 'row2zero', value: '0' }]),
         step(`Tens: ${fmtN(a)} × ${tens * 10} = ${fmtN(r2)}.`, [{ slot: 'row2', value: String(r2) }]),
-        step(`Add: ${fmtN(r1)} + ${fmtN(r2)} = ${fmtN(a * b)}.`, [{ slot: 'answer', value: String(a * b) }]),
+        step(`Add the rows: ${fmtN(a * b)}.`, [{ slot: 'answer', value: String(a * b) }]),
     ];
 }
 
@@ -501,6 +501,9 @@ registerSkill('multiplication:multiply', {
     // steps still fill the Steps zone, the Guided band and the Practice strip. ws-lesson-pages LESSON-ROLE-SET pins them. This
     // branch's size presets - 4 digits by 1, the long-multiplication grids - keep the chart their lessons were graded with.)
     lessonChart: (q) => { const ops = columnMultOps(q); return !(ops && String(ops[0]).length <= 3); },
+    // (critic sizes r3 F8, card §7a: the Opener's first Guided cell has its first step traced - 4 digits by 1 and the long
+    // multiplications; the live 2- and 3-digit by 1-digit presets keep the page they passed with, A28 above)
+    openerTrace: (q) => { const s = sizedColumn(q); return !!s && (s.long || s.a >= 1000); },
     misconceptions: ['placeholder-zero', 'last-carry-dropped', 'regroup-not-added', 'sum-no-regroup', 'zero-as-one'],
     wrongAnswer: multiplyWrong,
     // (lf-ops-steps: the default adapter's strings, with the column steps added for a column item; `keyIsDefault`: its

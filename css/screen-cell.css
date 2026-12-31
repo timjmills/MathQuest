@@ -2311,3 +2311,7 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
 @media (max-width: 1023px) {
     #gameView #questionCard.mq-card:has(.ws-ops-area-model) { padding-left: 8px !important; padding-right: 8px !important; }
 }
+/* ---- lf-ops sizes r3 F13 (SL-12): a stack's carry strip is ONE strip on every host. --ws-track is in em and the carry box's
+   type is half the digit size, so at 1280 px the box fell to its 48 px floor inside a 53 px track: gaps and open sides.
+   The box fills its track. Additive; screen only. */
+html .mq-scell .mq-kit .rg[data-ws-seg] > input.mq-carry { width: 100% !important; }

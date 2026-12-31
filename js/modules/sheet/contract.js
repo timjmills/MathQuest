@@ -43,6 +43,8 @@ export const OPTIONAL_MEMBERS = Object.freeze([
     // `lessonChart: false | (q) -> boolean`: the lesson draws no anchor chart (Model page) from this skill's worked steps;
     // they still fill the Steps zone, the Guided band and the Practice strip (lf-ops A28; anchors.js lessonChartAllowed).
     'lessonChart',
+    // `openerTrace: (q) -> boolean`: the Opener's first Guided cell has its first worked step traced (PT-OPN-6; roles/opener.js).
+    'openerTrace',
     // `wrongAnswers(q) -> WrongAnswer[]`: EVERY misconception's wrong answer for one item (the detailed
     // lesson's Check Question options, 2026-10-16); `wrongAnswer` stays the one a page shows.
     'wrongAnswers',

@@ -20,8 +20,8 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
     ],
     vocab: [
         { word: 'multiply', meaning: 'the × sign: equal groups', picture: { kind: 'glyph', text: '×' } },
-        { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '4 × 3 = 12' } },
-        { word: 'regroup', meaning: '10 ones become 1 ten', picture: { kind: 'trade' } },
+        { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', text: '4 × 3 = 12', ring: '12' } },
+        { word: 'regroup', meaning: '10 ones become 1 ten', picture: { kind: 'trade', from: 'ones' } },
     ],
     // (one step per place of the 4-digit number, then the product: shortMultSteps' five worked steps)
     steps: [
@@ -340,9 +340,9 @@ export const ROUTINES = Object.freeze({
             { id: 'add-rows', text: 'Add the two rows to find the product.' },
         ],
         vocab: [
-            { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'text', fit: 16, text: '76 × 9 = 684' } },
-            { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'text', fit: 16, text: '76 × 30 = 2,280' } },
-            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '76 × 39 = 2,964' } },
+            { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'longmult', a: 76, b: 39, mark: 'row' } },
+            { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'longmult', a: 76, b: 39, mark: 'zero' } },
+            { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'longmult', a: 76, b: 39, mark: 'total' } },
         ],
         // (longMultSteps' four worked steps: the ones row, the placeholder 0, the tens row, the sum)
         steps: [
@@ -605,9 +605,9 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the size below) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         teach: {
             vocab: [
-                { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'text', fit: 16, text: '135 × 4 = 540' } },
-                { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'text', fit: 16, text: '135 × 20 = 2,700' } },
-                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'text', fit: 16, text: '135 × 24 = 3,240' } },
+                { word: 'partial product', meaning: 'one row: the top number × one digit', picture: { kind: 'longmult', a: 124, b: 23, mark: 'row' } },
+                { word: 'placeholder 0', meaning: 'the 0 in the ones of the tens row', picture: { kind: 'longmult', a: 124, b: 23, mark: 'zero' } },
+                { word: 'product', meaning: 'the answer when you multiply', picture: { kind: 'longmult', a: 124, b: 23, mark: 'total' } },
             ],
         },
         warmup: [

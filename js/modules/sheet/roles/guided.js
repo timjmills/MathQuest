@@ -203,6 +203,11 @@ const ceilOf = (ctx) => CEILING[ctx.size] + 1;
 const AUTO_COLS = { S: 4, M: 3, L: 3 };
 
 export const sources = (skills) => [{ id: 'main', skills }];
+/** The Model (the first item dealt) of a long-multiplication page is never an item marked `noModel` (critic sizes r3 F7: 47 × 90
+ *  was the only worked example); the host deals the next one. Other templates pick their Model in `ordered`. */
+export function prepare(it, info = {}) {
+    return it && it.template === 'long-multiplication' && it.q && it.q.noModel && !(info && info.index) ? null : it;
+}
 // (S also measures 5 columns: a fact page's grid at S, FACT_COLS, judged by its measured side band - lead ruling option b,
 // div_facts_long's one-digit dividends kept in a narrower column)
 export const measureCols = (ctx) => (ctx && ctx.size === 'S' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]);
@@ -648,9 +653,12 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
         // share the drawn room. A page whose row count the reserve already gives is unchanged. One-column pages only (a count row,
         // a story): on a grid the extra room changed pageSet's column choice - two-step stories went from 1 x 6 tries on two pages
         // to 2 x 2 on one, fewer tries (r10 hash diff).
+        // (critic sizes r3 F5: and a long-multiplication page - three narrow grids a row at every size, so its columns never move: at L
+        // its second row missed the reserve by a few mm and the five tries stood on two half-empty pages)
+        const longMul = items.every((it) => it.template === 'long-multiplication');
         let availP = avail;
         const availPD = isFirst ? first.availD : availCD;
-        if (cols === 1 && r < maxR && availPD > avail && rowsH(r + 1) + (isFirst ? extra : 0) <= availPD) { r += 1; availP = availPD; }
+        if ((cols === 1 || longMul) && r < maxR && availPD > avail && rowsH(r + 1) + (isFirst ? extra : 0) <= availPD) { r += 1; availP = availPD; }
         const cap = r * cols - (isFirst ? lead : 0);
         pages.push({ rows: r, avail: availP, h: hOf(total, r * cols), extra: isFirst ? extra : 0, cap, rowsR: availP === avail ? r : r - 1, availR: avail });
         total += cap;
@@ -803,7 +811,7 @@ export function hintOf(it, o = {}) {
     return it ? runningText(it)(hintAt(it, o)) : '';
 }
 function hintAt(it, { raw = false } = {}) {
-    if (!it || it.template === 'stack' || countCueOf(it) || thinkCueOf(it)) return '';
+    if (!it || it.template === 'stack' || partialStepOf(it) || countCueOf(it) || thinkCueOf(it)) return '';
     // (GUIDED-HINT-STEP, lead 2026-11-20: a provider step may carry its own Guided hint - the two-step stories' "Step 1: circle +.
     // Add." - when its text, shown in full on the Model and the chart, would give the try's boxes away)
     const own0 = providerWorkedSteps(it, 6).find((st) => st.hint);
@@ -866,6 +874,15 @@ function hintAt(it, { raw = false } = {}) {
     // One sentence of it: the first with a gap ("The short hand has passed ___.").
     const frame = masked.split(/(?<=[.!?])\s+/).find((s) => s.includes('___')) || '';
     return frame && !hintGivesAnswer(frame, it) ? frame : '';
+}
+
+/** The first worked step drawn grey in the cell's own boxes, for a template that opts in with `guidedPartial`; else null. */
+export function partialStepOf(it) {
+    const t = it && it.q && it.q.cell ? stepTemplateOf(it) : null;
+    if (!t || !t.guidedPartial) return null;
+    const steps = providerWorkedSteps(it, 6);
+    if (steps.length < 2) return null;
+    return (c) => t.stepState(Object.assign({}, it.q.cell.payload), steps.map((s) => ({ marks: s.marks || [] })), 0, c);
 }
 
 /** The Model tab's clearance over a model cell's top pad (tab + 1.5 mm, less the 3 mm pad). */
@@ -1224,6 +1241,9 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
             } catch (e) { part = null; }
             if (part) return traceCarries(part, it, 1);
         }
+        // (a template with `guidedPartial` - the long-multiplication grid: its first step, the ones row, written in grey in its own
+        // boxes; critic sizes r3 F8, PT-OPN-6)
+        if (stage === 'partial' && partialStepOf(it)) return partialStepOf(it)(c, o);
         if (hintLine) return withHint(cue(it.render(c, o)));
         return cue(it.render(c, o));
     };
@@ -1484,4 +1504,4 @@ export function plan(input = {}) {
     });
 }
 
-export default { ROLE_ID, sources, measureCols, counts, plan, stepsOf, workLinesOf, modelMarks, partialTrace, traceCarries, dotTile, countCueOf, thinkCueOf };
+export default { ROLE_ID, sources, prepare, measureCols, counts, plan, stepsOf, workLinesOf, modelMarks, partialTrace, traceCarries, dotTile, countCueOf, thinkCueOf };

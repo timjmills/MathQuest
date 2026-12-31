@@ -2816,6 +2816,12 @@ function _generateSizedMultDiv(q, skill, helpers) {
                 // column-mult format stays as the printFormat so the legacy path still renders it.
                 const lm = { a, b, level: 1 };
                 q.cell = { template: 'long-multiplication', v: 1, payload: lm };
+                // (critic sizes r3 F6 / F7: the worked example multiplies by a real tens digit and a real ones digit and regroups
+                // in the tens row - 982 × 16 and 47 × 90 never showed the step the page teaches. Practice deals every item.)
+                const bo = b % 10, bt = Math.floor(b / 10);
+                let c = 0, tensCarry = false;
+                for (let x = a; x >= 10; x = Math.floor(x / 10)) { c = Math.floor(((x % 10) * bt + c) / 10); if (c) tensCarry = true; }
+                if (bo < 2 || bt < 2 || !tensCarry) q.noModel = true;
                 q.visual = _kitTwin('long-multiplication', lm, { join: '' });
                 q.printFormat = 'column-mult';
             } else {
