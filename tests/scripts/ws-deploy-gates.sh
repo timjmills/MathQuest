@@ -973,6 +973,7 @@ build_list() {
   done
   node_gate 1 "ws-lessons-first-queue --check" ws-lessons-first-queue.cjs --check
   node_gate 1 "ws-lessons-first-queue --build-only --check" ws-lessons-first-queue.cjs --build-only --check
+  browser_gate 1 ws-page-faults ws-page-faults.cjs   # 2026-12-31: a clipped rounding chart, a wrong decimal key, a picture that is not the story's
   browser_gate 1 ws-presets-unit ws-presets-unit.mjs
   browser_gate 1 ws-anchors-unit ws-anchors-unit.mjs
   browser_gate 1 ws-boot-smoke ws-boot-smoke.cjs

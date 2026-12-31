@@ -405,7 +405,15 @@ function genTimesValue(q, o) {
         q.ans = 10;
         q.hint = `Write ${fmt(B)} ÷ ${fmt(Sm)}. The ${d} moved one place: 10 times.`;
         q.pv = { kind: 'times', n: B, m: Sm, place: P, placeM: P / 10, digit: d, dir: 'times', values: false, plain: true, v0: B, v1: Sm, rel: TEN_REL.times, story: true };
-        q.cell = null;
+        // (the picture is the story's own two numbers, in the place chart; an earlier generator's numeral never stays on the item)
+        q.visual = '';
+        q.instructionKey = 'ten-times-story';
+        q.printFormat = 'pv-cell';
+        q.cell = { template: 'pv-times', v: 1, payload: {
+            kind: 'times', digit: d, dir: 'times', values: false, story: q.storyText,
+            rows: [{ n: String(B), place: P }, { n: String(Sm), place: P / 10 }],
+            keys: { b0: fmt(B), b1: fmt(Sm), b2: '10' }, keyValue: `${fmt(B)} ÷ ${fmt(Sm)} = 10`,
+        } };
         q.wpParts = [B, Sm];
         q.spreadKey = `ten:${d}`;
         q.factKey = `ten:${d}:${P}/${P / 10}`;

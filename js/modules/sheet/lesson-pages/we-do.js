@@ -14,7 +14,7 @@ import { dotTile, countCueOf, countCueRow } from '../roles/guided.js';
 import { stepIcon } from '../lesson-icons.js';
 import { CASE_TESTS } from '../lesson-arch/index.js';
 import { ringFactRow } from '../lesson-arch/fact.js';
-import { roundLineSvg, roundLineMm, roundLinePad, GUIDED_BOX_MM, isRound } from '../lesson-arch/line.js';
+import { roundLineSvg, roundLineMm, roundLinePad, GUIDED_BOX_MM, needsLine } from '../lesson-arch/line.js';
 import { isExpand } from '../lesson-arch/pv.js';
 import { rowStretches } from '../layout.js';
 import { isWordBar, barNums, msOf } from '../lesson-arch/story.js';
@@ -219,7 +219,7 @@ function weDoBandOwn(env) {
     // in ONE column, three rows, so the band is as tall as the Steps and no cell is mostly empty
     // (H13); otherwise the cells stand side by side.
     // A rounding Guided cell carries the chart's number line under its problem (weDoRender).
-    const lineExtra = (its) => (its.some(isRound) ? roundLineMm(Math.max(12, (ctx.metrics && ctx.metrics.zonePt) || 12), GUIDED_BOX_MM[ctx.size] || 12) : 0);
+    const lineExtra = (its) => (its.some(needsLine) ? roundLineMm(Math.max(12, (ctx.metrics && ctx.metrics.zonePt) || 12), GUIDED_BOX_MM[ctx.size] || 12) : 0);
     const shortH = Math.max(20, hAt(rest.slice(0, 3), 2) + lineExtra(rest.slice(0, 3)));
     // (one stacked row is not a stack: it left a single Guided cell beside the Steps - critic R1,
     // div_facts long-division lesson - so a stack is at least two rows)
@@ -304,7 +304,7 @@ function weDoBandOwn(env) {
         const W = (top ? 186 : bandW) / k - 4;
         // (a rounding cell draws the chart's number line under its problem, as long as its column leaves - weDoRender)
         const pc = top ? top.cols : stackRows ? 2 : colsFor(weDo.length);
-        const lineW = (it) => (isRound(it) ? Math.max(28, Math.min(62, 186 / pc - 8)) : 0);
+        const lineW = (it) => (needsLine(it) ? Math.max(28, Math.min(62, 186 / pc - 8)) : 0);
         const inkAt = (it) => { const ms = it.measured || {}; const c = [1, 2, 3, 4].find((x) => ms[x] && ms[x].inkMm > 0 && 186 / x - 4 <= W + 0.5) || 4; return Math.max(lineW(it), ms[c] && ms[c].inkMm > 0 ? ms[c].inkMm + (cue([it]) ? 10 : 0) : 0); };
         env.weDoSideOk = weDo.every((it) => inkAt(it) >= 0.5 * W);
     }
@@ -353,7 +353,7 @@ function weDoBandOwn(env) {
         // (lf-partopts A r3: the We Do cells, for the offer gate's EB-BAND prediction - roles/lesson.js cellBands)
         // (a rounding cell draws the chart's number line under its problem - weDoRender - which its measured cell has not: no
         // prediction for it; its width is judged by weDoSideOk)
-        env.weDoCells = { grid, items: weDo.filter((it) => !isRound(it)), cols: top.rows ? 1 : top.cols };
+        env.weDoCells = { grid, items: weDo.filter((it) => !needsLine(it)), cols: top.rows ? 1 : top.cols };
     } else if (weDo.length) {
         // (no Steps beside it: the row is held to its problems' DRAWN height + writing room like any grid row, layout.rowCapMm - the
         // band's 20 mm floor already spends that room on a one-line fact, add_sub_10s M: 21.5 mm for a 16 mm fact, EB-STRETCH)
@@ -361,7 +361,7 @@ function weDoBandOwn(env) {
         const grow = { h: weH, grid: [guidedPart.content], box: stepsPart || undefined, cap: weNoSt ? 0 : 0.1, capIfEmpty: weNoSt ? 0 : weInPlace ? 0.1 : 0.35, tmpls: weDo.map((it) => it.template || '') };
         if (Number.isFinite(room)) grow.maxAdd = Math.max(0, room);
         groups.push(band(m.strip + weH, weBand, grow));
-        env.weDoCells = { grid: guidedPart.content, items: weDo.filter((it) => !isRound(it)), cols: gcols };
+        env.weDoCells = { grid: guidedPart.content, items: weDo.filter((it) => !needsLine(it)), cols: gcols };
     }
     env.weDo = weDo;
     return env;
@@ -379,7 +379,7 @@ export function weDoRender(it, i, liveMm) {
     return (c0, o) => {
         const c = Number(liveMm) > 0 && it && it.template === 'count-row' ? Object.assign({}, c0, { cellLiveMm: Number(liveMm) }) : c0;
         const answered = c.state && c.state !== 'blank';
-        if (isRound(it)) {
+        if (needsLine(it)) {
             // Lessons r1: the chart's number line reaches the Guided cells - a blank 10-tick line
             // with two empty tens boxes under every problem (steps 1 and 3 happen on it); cell 1
             // has step 1 done in grey (the two tens written in). The key fills the boxes, the dot

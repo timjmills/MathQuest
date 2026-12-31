@@ -54,7 +54,7 @@ import { ctxOf, frameOf, layoutHeader, bandMetrics, assemble, poolItems, labelSt
 import { workedStepsOf, lessonChartAllowed } from '../anchors.js';
 import { CASE_TESTS } from '../lesson-arch/index.js';
 import { hopsSvg } from '../lesson-arch/fact.js';
-import { roundLineSvg, roundLineMm, roundLinePad } from '../lesson-arch/line.js';
+import { isRound, roundLineSvg, roundLineMm, roundLinePad } from '../lesson-arch/line.js';
 import { isWordBar, chartStepsOf } from '../lesson-arch/story.js';
 import { winShare } from '../lesson-arch/grid.js';
 import { EXAMPLE_KEYS, reflowsAt, stateGroups, kindOf, generalStep, namedSteps, stepMarker, phase0On, stripStepsFor } from '../lesson-pages/common.js';
@@ -146,7 +146,9 @@ function chartDataOf(data, example) {
     if (!example) return data;
     const fp = example.footprint || {};
     const full = fp.maxCols === 1 || Number(fp.wMm) > 93;
-    if (!data) return full ? { chartWide: true, chartRow: false } : data;
+    // (CHART-CLIP: four rounding panels, each a numeral over its number line, are taller than the page: the last line's end
+    // labels ran under the Say band. The "look" step joins the step it prepares, so three panels hold the four steps.)
+    if (!data) return full ? { chartWide: true, chartRow: false, ...(isRound(example) ? { chartMaxStates: 3 } : {}) } : data;
     // (an authored record decides chartWide itself; a drawing too wide for a half panel is chart.js chartPage's to see -
     // chartFull - CELL-FITS 2026-11-20)
     return data;

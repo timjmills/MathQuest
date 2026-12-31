@@ -363,8 +363,10 @@ const CATEGORY_VERB = Object.freeze({
     fractions: ['work with fractions', /\b(?:fractions?)\b/g],
     decimals: ['work with decimals', /\b(?:decimals?)\b/g],
 });
+/** A label that opens with a naming word ("Adding Decimals") reads "I Can add decimals" where the category's own verb is only "work with". */
+const GERUND_VERB = Object.freeze({ adding: 'add', subtracting: 'subtract', multiplying: 'multiply', dividing: 'divide', comparing: 'compare', ordering: 'order', rounding: 'round' });
 /** Leading words that are already a verb: the label then reads "I Can <label>". */
-const LEAD_VERB_RE = /^(?:add|subtract|multiply|divide|count|compare|order|round|estimate|read|write|tell|measure|find|make|build|show|solve|name|use|draw|skip|identify|sort|pick|fill|complete|match|share|split|fix|check|place)\b/;
+const LEAD_VERB_RE = /^(?:add|subtract|multiply|divide|count|compare|order|round|estimate|read|write|tell|measure|find|make|build|show|solve|name|use|draw|skip|identify|sort|pick|fill|complete|circle|match|share|split|fix|check|place)\b/;
 
 /**
  * "I Can work on addition facts (within 20)" -> "I Can add facts within 20";
@@ -377,6 +379,12 @@ export function iCanFromCategory(skill = {}, rest = '') {
     if (LEAD_VERB_RE.test(r)) return `I Can ${r}`;
     if (!cv) return '';
     const [verb, restate] = cv;
+    if (/^work with /.test(verb)) {
+        const lead = /^(\w+) /.exec(r);
+        if (lead && GERUND_VERB[lead[1]]) return `I Can ${GERUND_VERB[lead[1]]}${r.slice(lead[1].length)}`;
+        // (the noun keeps its place: "equivalent fractions", never "fractions equivalent"; a label that opens with it is as before)
+        if (!r.match(/^(?:fractions?|decimals?)\b/) && r.match(restate)) return `I Can work with ${r}`;
+    }
     r = r.replace(restate, ' ').replace(/\s+/g, ' ').replace(/^(?:basic|simple)\s+/, '').trim();
     if (!r) return `I Can ${verb} numbers`;
     if (/^(?:chart|table|grid)\b/.test(r)) return `I Can ${verb} with a ${r}`;
