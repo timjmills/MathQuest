@@ -39,7 +39,7 @@ import { k2Twin, K2_SHAPES } from './sheet/index.js';
 import { optionsFor } from './skill-options.js';
 import { fadeRung } from './sheet/index.js';
 import { onNewPage } from './page-deal.js';
-import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartLesson, chartPart } from './chart-giveaway.js';
+import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartPageGridMax, chartAsked, chartLesson, chartPart } from './chart-giveaway.js';
 
 /* ================================================= P11 · the teacher's options (skill-options.js) */
 // The K-2 options P11_K2_OPTIONS declares (count to, objects, arrangement, support level, compare
@@ -1066,6 +1066,16 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                 }
                 r0 = _tri100[0];
             }
+            // (LESSON-MIXED, the chart to 100: four windows that share no square, so none asks another's answer. Three bands of three
+            // rows; one band holds two windows side by side, and once it does, the others stand anywhere along theirs)
+            if (_lp === 'mixed' && band === 100 && _grid === 'window' && R === 3 && C === 5) {
+                const mx = kept.filter((k) => !k.shows), o = mx.length ? mx[0].rows[0] % 3 : rng(0, 1);
+                const inB = (a) => mx.filter((k) => k.rows[0] === a), bands = [o, o + 3, o + 6];
+                const paired = bands.some((a) => inB(a).length > 1);
+                const opt = bands.flatMap((a) => inB(a).length === 0 ? [[a, paired ? rng(0, 5) : [0, 5][rng(0, 1)]]] : !paired && inB(a).length === 1 && [0, 5].includes(inB(a)[0].cols[0]) ? [[a, 5 - inB(a)[0].cols[0]]] : []);
+                if (!opt.length) throw new Error('hundreds chart lesson: the Mixed page holds its four windows');
+                [r0, c0] = opt[rng(0, opt.length - 1)];
+            }
             // (LESSON-MIXED: the crossing rows 91-120 hold two windows at most that neither twin nor give each other away, so a
             // Mixed page of crossing windows alone was a third empty. Beside a crossing window it also draws from 1-90, a stretch of
             // three rows no other Mixed window prints)
@@ -1146,7 +1156,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         const _sameRows = !big && _grid === 'window' && C === 5 && (R === 2 || R === 3) && (_to120 || rowHi - rowLo + 1 === R);
         let want = Math.min(chartGapCap(R, C, _sameRows && _gaps === 'scatter'), _hcWant);
         // (the lesson's rows grid: as many gaps as the packet leaves free, up to 9 - three a row - tried from the most down)
-        if (_lessonRows) want = 9;
+        if (_lessonRows) want = chartPageGridMax();
         const neighbours = (i) => {
             const r = Math.floor(i / C), c = i % C, out = [];
             if (c > 0) out.push(i - 1);
@@ -1189,6 +1199,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         const _fits = !big && kept.length && _gaps === 'scatter' && !_lessonRows && (R === 2 || R === 3) && C === 5
             ? chartFits({ R, kept, want, rowHi, per5: _sameRows, edge: _to120 && chartEdge(), lesson: chartLesson() === true, step: !!chartLesson() || (_to120 && chartEdge()), lay: _lay100, top: _to120 && _lp !== 'teach' && _lp !== 'mixed' ? 9 : 0 }) : null;
         const _dead = !!_fits && !_fits.any();
+        if (_dead && chartLesson() === 'page') throw new Error('hundreds chart lesson: no window left on this chart');
         if (_dead) { const win = pickWin(); rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1; }
         for (let _cp = 0; !_dead && _cp < 2 && !pickIdx.length; _cp++) {
         _caps100 = _lessonRows && band === 100 && _cp === 0; want = _want0;
@@ -1238,6 +1249,8 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                 const freeX = [[100, 110], [101, 111]].filter((g) => !g.some(shownN));
                 if (w < 16 && freeX.flat().some((n) => inWin(n) && !ok.has((n - 1) % 10))) continue;
             }
+            // (a lesson's Mixed page: no number an earlier page asked is asked again, and none twice on the page)
+            if (_lp === 'mixed' && chartAsked()) { if (forced.size) continue; for (let i = 0; i < N; i++) if (chartAsked().has(atW(i))) barred.add(i); }
             // Band 120's windows all lie on rows 91-120 (six of them, side by side), so a sheet's gaps repeat every five columns: a
             // later window blanks exactly the squares of the first kept window's pattern (row, column mod 5) - every window then
             // holds the same count, spread the same way, and no window prints another's gap.
@@ -1327,6 +1340,15 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
                         return sh.length * 10 >= Math.max(ks.length, mine.size) * 6 && sh.some((n) => gs.includes(n));
                     })) continue;
                 }
+                // (LESSON-BANDS: a short chart's lesson page. Windows that share their rows repeat the first one's pattern five columns
+                // on, so it holds at most one gap a column: each window then has answers of its own, and no first column is blank
+                // twice running. Elsewhere no window repeats another's answers, and few are shared while tries remain.)
+                if (chartLesson() === 'page') {
+                    if (_per5 && cand.some((i) => cand.some((j) => j !== i && j % C === i % C))) continue;
+                    const gs = cand.map(atW).sort((a, b) => a - b).join();
+                    if (kept.some((k) => k.gaps.slice().sort((a, b) => a - b).join() === gs)) continue;
+                    if (!_per5 && w < 16 && forced.size > 1) continue;
+                }
                 pickIdx = cand;
             }
         }
@@ -1337,6 +1359,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         if (!pickIdx.length && runLast) { rows = runLast.rows; cols = runLast.cols; at = runLast.at; pickIdx = runLast.idx; }
         // (critic blanks r6 H2: no band leaves the floor of 5 fresh blanks - fail loudly, never print a grid with fewer)
         if (!pickIdx.length && _lessonRows && band === 100) { const m = `hundreds chart lesson: rows-of-ten grid ${rows ? rows[0] * 10 + 1 : '?'}-${rows ? rows[2] * 10 + 10 : '?'} cannot hold 5 fresh blanks (critic blanks r6 H2)`; throw new Error(m); }
+        if (!pickIdx.length && kept.length && chartLesson() === 'page' && _grid === 'window' && C === 5) throw new Error('hundreds chart lesson: no window left on this chart');
         // Fallback (never expected): alternate squares of each row honour every rule, up to the cap.
         if (!pickIdx.length) pickIdx = Array.from({ length: N }, (_, i) => i).filter(i => (i % C) % 2 === 0 && i % C < C - 1).sort((x, y) => (x % C) - (y % C) || x - y).slice(0, Math.max(1, want));
         const blanks = pickIdx.sort((x, y) => x - y).map(at);

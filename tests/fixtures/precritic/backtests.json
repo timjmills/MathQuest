@@ -16938,6 +16938,66 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "c120b-lesson-mixed",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-MIXED",
+   "check": "a chart lesson's Mixed page is one full page of new, solvable windows, the lesson skill at least half of it",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242 --only LESSON-MIXED",
+   "fail": {
+    "commit": "1ed894923",
+    "state": "six identical 95-119 windows, 18 of 18 answers re-asked, two pages"
+   },
+   "pass": {
+    "commit": "842f366f7",
+    "state": "four different windows and one earlier skill on one page"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-lesson-bands",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-BANDS",
+   "check": "a chart lesson to 20-50 prints windows on its teaching, practice and Mixed pages",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only LESSON-BANDS",
+   "fail": {
+    "commit": "989d46b86",
+    "state": "the practice page to 50 holds no window"
+   },
+   "pass": {
+    "commit": "842f366f7",
+    "state": "each page is its own sheet on the short charts"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "c120b-build-time",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BUILD-TIME",
+   "check": "no chart sheet takes over 8 s to build",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:chart_to_120 --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1,4242 --only BUILD-TIME --no-mixed",
+   "fail": {
+    "commit": "1ed894923",
+    "state": "the 120-chart lesson builds in 21-27 s"
+   },
+   "pass": {
+    "commit": "842f366f7",
+    "state": "windows that cannot be dealt are ruled out once a sheet: 1-3 s"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }

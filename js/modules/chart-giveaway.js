@@ -99,7 +99,13 @@ export const chartEdge = () => EDGE;
  * of ten (91-120) as ONE grid, its gaps every square no other packet window prints. An internal page form set by the lesson
  * dealer around the practice part - never the pupil-chosen `grid` value, which the lesson role still hides - `null` elsewhere. */
 let PAGE_GRID = null;
-export const setChartPageGrid = (v) => { PAGE_GRID = v || null; };
+let PAGE_GRID_MAX = 9;   // (the most gaps one of its grids holds)
+export const setChartPageGrid = (v, max = 9) => { PAGE_GRID = v || null; PAGE_GRID_MAX = max; };
+export const chartPageGridMax = () => PAGE_GRID_MAX;
+/* The numbers a LESSON's earlier pages asked, while its Mixed page deals (LESSON-MIXED): a window leaves none of them empty. */
+let ASKED = null;
+export const setChartAsked = (v) => { ASKED = v && v.size ? v : null; };
+export const chartAsked = () => ASKED;
 export const chartPageGrid = () => PAGE_GRID;
 /* A LESSON packet is being dealt (critic blanks r2, STEP-COVER and LESSON-TWIN on every band): its pages print the Steps band
  * (left +1, up +10, top row: down -10), so every gap keeps a neighbour one of those steps reads, and no pupil window repeats

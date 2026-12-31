@@ -82,7 +82,8 @@
 //                      `LESSON-MIXED <rule> ...`. On by default whenever lesson is a scored role (so precritic's guided-echo gate
 //                      runs it); --no-mixed skips it. hundreds_chart_fill is judged at its default band and at band 100;
 //                      --mixed-band N builds band N only. LEAD: the lesson skill holds at least half the Mixed page (leadHalf).
-//                      FILL: the Mixed part is ONE page holding 4+ lesson windows and 6+ items at M, 2+ and 4+ at L.
+//                      FILL: the Mixed part is ONE page holding 4+ lesson windows and 6+ items; ONCE: no answer is asked twice on it (LR-6).
+//   LESSON-L-SCORE     a chart lesson's practice page at L asks at most 20 answers (DN-1).
 //
 //   node tests/scripts/ws-guided-echo.cjs --skill composing:chart_to_120 [--seeds 8] [--sizes M,L] [--only GUIDED-MODEL-ECHO] [--variants]
 //   MQ_ROOT=<tree> judges another checkout (ws-backtest commit-pair rows; the harness serves that tree)
@@ -138,6 +139,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                 });
             };
             const out = []; let pages = 0;
+            const full0 = (b) => !b || b >= 100;
             // BUILD-TIME: a chart sheet builds in 8 s (the page's first build also loads the kit: 1-2 s after it on a quiet machine)
             const slow = (label, ms) => { if (ms > 8000 && on('BUILD-TIME')) out.push(`BUILD-TIME ${label}: built in ${(ms / 1000).toFixed(1)} s (at most 8 s)`); };
             // a cell's PICTURE with its answers taken out. A chart window (table.k2-chart): its shape and the number its first
@@ -516,6 +518,8 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             let rb = null;
                             try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: { band: b } }] }], size, paper: 'A4', seed: s, key: false }); } catch (e) { out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
                             const d = document.createElement('div'); d.innerHTML = rb.pupilHtml;
+                            const same = (rb.partPlans || []).filter((x) => x.part === 'teach' || x.part === 'practice').flatMap((x) => (x.plans || []).flatMap((pl) => planPages(pl)).flatMap((pg) => { const ks = pupilWins(pg.items).map((w) => w.gaps.slice().sort((x1, y1) => x1 - y1).join(', ')); return ks.filter((k, i) => ks.indexOf(k) !== i); }));
+                            if (same.length) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: two windows of a page ask the same answers (${same.join(' ; ')})`);
                             const cw = [...d.querySelectorAll('.ws-page')].map((p) => p.querySelectorAll('[data-ws-cell="chartwindow"]').length).slice(1);   // (after the chart page)
                             const need = size === 'M' ? [3, 4, 2] : [2, 3, 2];
                             if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
@@ -534,11 +538,13 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             // LEAD: the lesson skill holds at least half the Mixed page's items (mixed.js `leadHalf`)
                             { const its = mParts.filter((pg) => pg.part === 'mixed').flatMap((pg) => pg.items).filter((it) => it && it.q && !it.anchor && !it.model); const ld = its.filter((it) => (it.q.requestedSkillId || it.q.skillId) === skillId).length; if (its.length && ld * 2 < its.length) out.push(`${L} LEAD: the Mixed practice part holds ${ld} of ${its.length} items of the lesson skill (at least half)`); }
                             const prior = [], mixW = [];
-                            // FILL: one Mixed page, its shelves full - 4 lesson windows and 6 items at M, 2 and 4 at L (a 1-window page was two thirds
+                            // FILL: one Mixed page, its shelves full - 4 lesson windows and 6 items (a 1-window page was two thirds
                             // empty, a second page half empty). The short charts (band under 100) hold fewer windows: page count only.
-                            { const mp = mParts.filter((pg) => pg.part === 'mixed'); const cells = mp.flatMap((pg) => pg.items).filter((it) => it && it.q && !it.anchor && !it.model); const wn = mp.reduce((t, pg) => t + pupilWins(pg.items).length, 0); const [w0, c0] = size === 'M' ? [4, 6] : [2, 4]; const full = !mBand || mBand >= 100;
+                            { const mp = mParts.filter((pg) => pg.part === 'mixed'); const cells = mp.flatMap((pg) => pg.items).filter((it) => it && it.q && !it.anchor && !it.model); const wn = mp.reduce((t, pg) => t + pupilWins(pg.items).length, 0); const [w0, c0] = [4, 6]; const full = !mBand || mBand >= 100;
                               if (mp.length > 1) out.push(`${L} FILL: the Mixed practice part takes ${mp.length} pages (one full page)`);
                               else if (mp.length && full && (wn < w0 || cells.length < c0)) out.push(`${L} FILL: the Mixed page holds ${wn} lesson window(s) and ${cells.length} item(s) (at least ${w0} and ${c0} at ${size})`); }
+                            if (full0(mBand)) for (const pg of mParts.filter((x) => x.part === 'mixed')) { const g = pupilWins(pg.items).flatMap((w) => w.gaps), tw = g.filter((n, i) => g.indexOf(n) !== i); if (tw.length) out.push(`${L} ONCE: ${tw.join(', ')} asked twice on the Mixed page`); }
+                            if (size === 'L') for (const pg of mParts.filter((x) => x.part === 'practice')) { const g = pupilWins(pg.items).flatMap((w) => w.gaps); if (g.length > 20) out.push(`LESSON-L-SCORE ${L.slice(13)}: the practice page asks ${g.length} answers (at most 20)`); }
                             mParts.forEach((pg, pi) => pupilWins(pg.items).forEach((w, wi) => (pg.part === 'mixed' ? mixW : prior).push({ w, at: `p${pi + 1} window ${wi + 1}`, pi })));
                             out.push(`LESSON-MIXED-INFO ${L.slice(13)}: ${mParts.length} page(s) (${mParts.map((pg) => pg.part + ':' + pg.items.length).join(' ')}), ${prior.length} earlier pupil window(s), ${mixW.length} mixed window(s)`);
                             const keyOf = (w) => `${w.rows.join('.')}|${w.cols.join('.')}|${w.gaps.slice().sort((a, b) => a - b).join('.')}`;
@@ -682,7 +688,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
       res.out = res.out.filter((f) => !/^MODEL-AT /.test(f));
       for (const [k, rows] of at) { const d = [...new Set(rows)].sort((x, y) => x - y); res.out.push(`MODEL-ROWS-INFO ${k}: ${rows.length} seeds, Model rows ${d.join(', ')}`); if (rows.length >= 10 && d.length < 3) res.out.push(`MODEL-ROWS ${k}: the Model sits on ${d.length} distinct row(s) over ${rows.length} seeds (at least 3)`); } }
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|BLANK-COUNT|LESSON-EMPTY-PAGE|GUIDED-TRY-COUNT|OPTION-ITEMS|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|LESSON-TWIN|ANSWER-VARIETY|CROSSING-IN-PLAY|STEP-COVER|SHEET-ANSWER-SET|ANSWER-REUSE|NEAR-TWIN|PRACTICE-FILL|LESSON-SECTIONS|SHEET-REASK|GRID-BLANK-FLOOR|COL-RUN|EDGE-SHARE|PAGE-COL-RUN|SKELETON-TWIN|MODEL-ROWS|LESSON-MIXED|LESSON-BANDS|BUILD-TIME) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|BLANK-COUNT|LESSON-EMPTY-PAGE|GUIDED-TRY-COUNT|OPTION-ITEMS|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|LESSON-TWIN|ANSWER-VARIETY|CROSSING-IN-PLAY|STEP-COVER|SHEET-ANSWER-SET|ANSWER-REUSE|NEAR-TWIN|PRACTICE-FILL|LESSON-SECTIONS|SHEET-REASK|GRID-BLANK-FLOOR|COL-RUN|EDGE-SHARE|PAGE-COL-RUN|SKELETON-TWIN|MODEL-ROWS|LESSON-MIXED|LESSON-BANDS|LESSON-L-SCORE|BUILD-TIME) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     // (a run that composed no page judged nothing: never OK)
     if (!res.pages && notComposed) bad.push(`NOT-COMPOSED: ${notComposed} sheet(s), 0 pages judged`);

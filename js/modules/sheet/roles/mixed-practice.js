@@ -222,6 +222,8 @@ function packing(poolsIn, input) {
             Object.assign(shelf[last], { k: k2, per: k2, h: Number.isFinite(h2) ? h2 : shelf[last].h });
             used = usedNow();
         }
+        // (`leadDealt`: the room a dropped partner leaves goes to the lesson's own skill, not to the foot of the page)
+        while (input.leadDealt && (shelf[lead].n + 1) * shelf[lead].per <= poolsIn[lead].length && ids.reduce((t, id) => t + shelf[id].n, 0) < maxShelves && leadFits()) { shelf[lead].n++; used = usedNow(); }
     }
     return { ctx, m, mCont, N, ids, shelf, used, pages: basePages };
 }
