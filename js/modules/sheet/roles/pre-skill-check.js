@@ -530,7 +530,11 @@ function planCheck(input, cut) {
         const t = `${PREREQ_CHECK_TITLE}: ${topicOf(target)}`;
         return estimateTitleLines(t, ctx.size) <= 1 ? t : PREREQ_CHECK_TITLE;
     };
-    const skillsOn = (input.skills || []).filter((s) => all.some((it) => it.q && it.q.skillId === s.skillId && (!it.q.categoryId || it.q.categoryId === s.categoryId)));
+    const skillsDealt = (input.skills || []).filter((s) => all.some((it) => it.q && it.q.skillId === s.skillId && (!it.q.categoryId || it.q.categoryId === s.categoryId)));
+    // (PSC-FOOT-SKILLS, critic sizes r5: a preset's items name their host skill, so a page of presets - area models - matched none and
+    // fell back on EVERY pool, the Quick review's candidates too: "+53" in a three-line footer. The fallback is the pools dealt here.)
+    const from = new Set((input.pools || []).filter((p) => p && !p.review && all.some((it) => it.pool === p.id)).flatMap((p) => p.of || []));
+    const skillsOn = skillsDealt.length ? skillsDealt : (input.skills || []).filter((s) => from.has(`${s.categoryId}:${s.skillId}`));
     const frame = frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form }),
         tabId: `Check ${form}`, title: titleOf(), score: slotScore(all), twoLine: false });
     const m = bandMetrics(ctx, layoutHeader(frame.header));

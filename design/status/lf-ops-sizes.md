@@ -259,3 +259,17 @@ presets, mixed_addition, mult_3by1_column - the same comma defect). Nothing else
 | ws-roles-unit | OK (115) |
 | ws-boot-smoke | OK |
 | ws-lesson-baseline --all-lessons | NOT RUN to the end: stopped at the lead's budget stop (expect every lesson page hash to move from the additive lesson-css rules; the area lessons from chartRowFit + N1) |
+
+## 2026-12-31 critic rounds r3 to r5: all six pass, deploy
+
+- r3 (two reviewers, column / area): FAIL, every sum right. Fixed on two lanes, checks first (`sizes-c-*`, `sizes-r3a-*`, `sizes-p-*` backtest rows).
+- r4 (fresh, narrow): area_model_2by2 and 3by2 PASS; area_model_4by1 one item (N1, the side number 1 to 2 px from the grid line on the
+  worksheet); column skills PASS on their own content, four shared items open (S1 to S4).
+- r5 (fresh, narrow): N1, S1 (quiz strip under the Previous / Next bar at 1024 x 768) and S2 (4 by 1 L warm-up cell 36 % empty) fixed. One new
+  cap miss (4 by 1 lesson M p2 Guided 31.6 % empty): the chant is one line now ("Multiply, then add on!"), 26.8 %, re-look PASS 8/8/8/8.
+  PSC-FOOT-SKILLS (new in ws-psc-review): the Pre-skill check footer listed "+53" skills, the Quick review's whole candidate pool.
+- S3 (3 by 2 lesson L p2, 30.5 % blank) is inside the repo's 35 % limit, scored 8 (borderline). S4 (word-problems answer box width follows
+  the answer) is shared code, scored 8 by r5 and 7 by r4: worth fixing in the word-problems role.
+- Other lessons: every lesson master prints, M / L, seed 4242, page markup with style text taken out: 948 of 948 pages identical; the six
+  lessons are new pages. The added lesson CSS uses new class names only; one sheet rule draws the line round area-model cells.
+- Not found out: why ws-empty-band EB-BAND did not flag the 31.6 % Guided cell (a lesson-page Guided cell is a gap in its cover).

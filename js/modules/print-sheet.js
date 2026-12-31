@@ -4712,7 +4712,7 @@ async function buildRoleSheet(n, metaOf) {
     const needsShow = SHOWS_WORK.has(n.role);
     const strictShow = n.role === 'error-analysis';
     const input = {
-        items: [], skills: allSkills, pools: pools.map((p) => Object.assign({ id: p.id, weight: p.weight || 1 }, p.review ? { review: p.review } : {})),
+        items: [], skills: allSkills, pools: pools.map((p) => Object.assign({ id: p.id, weight: p.weight || 1, of: (p.skills || []).map((x) => `${x.categoryId}:${x.skillId}`) }, p.review ? { review: p.review } : {})),
         ctx, header, form: n.form, seed: n.seed, labels: n.labels, lesson: n.lesson,
         // (lf-roles: the title's MEASURED lines, for a role whose title it composes itself - review.js "Review: <topic>")
         titleLinesOf: (text, size) => measureTitleLines(text, size || n.size),

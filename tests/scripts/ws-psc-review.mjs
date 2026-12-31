@@ -40,6 +40,7 @@
 // REVIEW-PROMPT-TOP: the prompts of one review row start at one height (within 1 mm).
 // REVIEW-VARIES (critic qreview r3): over 8 seeds a review skill's answer changes. The band deals ONE item a skill, and a generator puts
 //   its edge case at a page's first place, so Time to the Hour printed 12:00 on every sheet. Read on every candidate (meta.reviewFit.cands).
+// PSC-FOOT-SKILLS: the teacher footer names no more skills than the page prints.
 // KEYLABEL-FOOT: every key label stands in its cell's foot, one place on the whole key.
 // The R1 exemption: a page may stay without a band only while it is under 30 % white AND no whole row can be drawn (meta.reviewFit.rows).
 import { createRequire } from 'module';
@@ -83,6 +84,10 @@ export function judge(b, own, grade) {
     const noRow = !!fitR && fitR.rows === 0 && fitR.room < 0.3 * (Number(fitR.body) || 0);
     const noRoom = !(rev && rev.length) && !!fitR && (fitR.room - fitR.strip < shortest || noRow);
     const strips = (b.bands || []).filter((x) => !x.shared && x.instr && x.instr !== 'Quick review. Solve each one.').length;
+    // PSC-FOOT-SKILLS (critic sizes r5): the teacher footer names the skills this page prints, never the review's whole candidate pool ("+53")
+    const more = /<footer class="ws-foot"[^>]*><span>[^<·]* \+(\d+) ·/.exec(b.pupil || '');
+    const printedSkills = new Set(((b.plan && b.plan.meta && b.plan.meta.prereqs) || []).concat((rev || []).map((r) => r.skill))).size;
+    if (more && 3 + Number(more[1]) > printedSkills) F('PSC-FOOT-SKILLS', `the footer names ${3 + Number(more[1])} skills, the page prints ${printedSkills}`);
     if (noRoom) return out.concat(b.again !== b.pupil ? [{ rule: 'PSC-REVIEW-DOMAINS', msg: 'R4 two builds with the same seed differ' }] : []);
     if (!/Quick review\. Solve each one\./.test(b.pupil || '') || !Array.isArray(rev) || !rev.length) F('PSC-REVIEW-DOMAINS', `R1 no "Quick review" band (instruction "Quick review. Solve each one." and plan.meta.review) on a page with room left under the check${fitR ? ` (room ${fitR.room} mm, strip ${fitR.strip}, shortest cell ${shortest.toFixed(1)} mm)` : ''}`);
     else {
@@ -369,7 +374,9 @@ async function main() {
             { k: 'subtraction:sub_wp_20', size: 'L' },
             // (critic qreview r2: the filler bank, the one rod, the one-gap chart, and three pages with little room at L)
             { k: 'decimals:add_decimal', size: 'M', seed: 724556 }, { k: 'decimals:add_decimal', size: 'L' }, { k: 'subtraction:sub_facts', size: 'M' }, { k: 'subtraction:sub_facts', size: 'L', seed: 683953 },
-            { k: 'conversions:f_to_d', size: 'L' }, { k: 'area_perimeter:perimeter_intro', size: 'L' }, { k: 'fractions:identify', size: 'L' }];
+            { k: 'conversions:f_to_d', size: 'L' }, { k: 'area_perimeter:perimeter_intro', size: 'L' }, { k: 'fractions:identify', size: 'L' },
+            // (critic sizes r5: no review room, and items that name another skill id than their pool)
+            { k: 'multiplication:area_model_4by1', size: 'M' }];
     // (--only R1,R2: the rules to judge - an older backtest row pins the rules it was written for)
     const only = arg('only', null) ? new Set(arg('only').split(',')) : null;
     const seed = Number(arg('seed', '7'));

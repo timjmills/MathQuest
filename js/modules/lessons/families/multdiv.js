@@ -31,7 +31,7 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
         { icon: 'write', text: 'Multiply the thousands. Add on.' },
         { icon: 'check', text: 'Read the product.' },
     ],
-    chant: 'Multiply, then add the regrouped number!',
+    chant: 'Multiply, then add on!',
     format: {
         kind: 'numbered steps with icons + a chant',
         why: 'The error pupils make is adding the regrouped number before multiplying (or not at all); the chant says the order at step 2.',

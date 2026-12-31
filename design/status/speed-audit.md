@@ -1228,3 +1228,9 @@ Verified by grep on tests/scripts at master 4d7c09f63: 0 hits unless noted.
 - Lost rounds: r3 and r4 each found ONE odd item among sampled sheets. A band that draws from the whole catalogue is checked over the
   whole pool from the first round; REVIEW-FORM does so in about 10 seconds and found 17 prompts where the critics had found one.
 - Speed-up: critics split by two or three skills came back in minutes, and the re-check covered only the failed skills plus a sample.
+
+### Multiplication sizes, critic rounds r3 to r5 (lane `lf-ops-sizes`, 2026-12-31)
+- 28 checks came out of r3 to r5 and are on precritic's path (`sizes-c-*`, `sizes-r3a-*`, `sizes-p-*`, `sizes-r4-side-gap`, `sizes-r5-psc-foot`).
+- Lost rounds: a fix of one host moved another (the quiz's 820 px fix put the side number on the worksheet's grid line). A geometry fix
+  is measured on all three screen hosts before it goes back to a critic.
+- Speed-up: a merge that brings a new shared band (Quick review) is looked at on the lane's own pages at once: it showed the "+53" footer.
