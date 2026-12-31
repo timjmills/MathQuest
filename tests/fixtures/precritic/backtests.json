@@ -16838,6 +16838,26 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "lesson-player-s2-help-stays-r4",
+   "check": "ws-lesson-player --help-stays: Show me over 12 seeds of every library skill hides no given number and states no answer; I do sides <= 35 % blank at 820; a stray digit after Right changes nothing",
+   "kind": "commit-pair",
+   "rule": "lf-hosts player s2 critic pupil r3 1-3",
+   "browser": true,
+   "fail": {
+    "commit": "b320872bb",
+    "state": "40 % blank right of the I do at 820; a stray digit undid Right; Show me hid the given 3 in 6 = ? + 3"
+   },
+   "pass": {
+    "commit": "622568965",
+    "state": "all of it holds"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
