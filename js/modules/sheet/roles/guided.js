@@ -35,7 +35,7 @@
 import {
     ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, bestCols, fitsAt, planItem, gridPart, instructionKeyOf,
     instructionText, stepsHtml, assemble, poolItems, answerOf, stringsOf, labelStyleOf, opOf, operandsOf,
-    providerWorkedSteps, esc, stripExtraMm, factRows, stepsKindOf,
+    providerWorkedSteps, esc, stripExtraMm, factRows, stepsKindOf, runningText,
 } from './compose.js';
 import { getProvider } from '../index.js';
 import { stepTemplateOf } from '../anchors.js';
@@ -798,7 +798,11 @@ function givenNumbers(it) {
  * one in B."). Never a step holding the answer (critic guided-r1: "387 to the nearest 100 is 400",
  * "The hour is 1" on a 1:00 clock). A stack traces its first column instead; a fact its dot cue.
  */
-export function hintOf(it, { raw = false } = {}) {
+export function hintOf(it, o = {}) {
+    // (NUM-FMT, lf-ops-sizes critic r1 F14: the comparisons below read numbers without commas; a provider's `groupText` page prints them)
+    return it ? runningText(it)(hintAt(it, o)) : '';
+}
+function hintAt(it, { raw = false } = {}) {
     if (!it || it.template === 'stack' || countCueOf(it) || thinkCueOf(it)) return '';
     // (GUIDED-HINT-STEP, lead 2026-11-20: a provider step may carry its own Guided hint - the two-step stories' "Step 1: circle +.
     // Add." - when its text, shown in full on the Model and the chart, would give the try's boxes away)

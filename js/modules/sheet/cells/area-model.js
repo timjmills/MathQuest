@@ -290,6 +290,17 @@ register('area-model', {
             .concat([{ id: 'total', kind: 'number', shape: 'box', graded: true, order: p.parts.length, inputmode: 'numeric', scopes: ['full', 'answer-only'] }]);
     },
     layout() { return { card: 'card-wide-visual', checker: 'area-model', requiresVisual: true }; },
+    /**
+     * The model without the add lines its last step writes on, and the height they take (roles/scripted-model.js MODEL-PAGES: the
+     * states before the add step may leave them out); null for a model that draws none.
+     */
+    lateLines(p, ctx) {
+        const g = geo(ctx);
+        const four = p.parts.length >= 4, R = isExt(p) ? rowsOf(p).length : 1;
+        if (p.noWork || p.parts.length * R < 2) return null;
+        const line = (gap) => g.stripMm + gap * g.E;
+        return { payload: { noWork: true }, mm: R * (four ? line(0.45) + line(0.2) : line(0.45)) };
+    },
     /** S5 / P-LC-9: `part<i>` fills part box i, `total` the total box; newest grey, earlier black. */
     stepState(p, steps, k, ctx) {
         const sv = slotInks(stepMarks(steps, k), (slot) => {

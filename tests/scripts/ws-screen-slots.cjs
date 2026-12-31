@@ -202,6 +202,18 @@ const TRAIN_FIT = has('train-fit') || SCREEN_DIGIT;
 // the box that shows it: no ancestor between the cell and the host root (both included) that clips (overflow not visible)
 // hides any of it sideways. A miss is "host@width:clip". Runs with --screen-digit or --screen-clip alone.
 const SCREEN_CLIP = has('screen-clip') || SCREEN_DIGIT;
+// ---- SCREEN-CARET (lf-ops sizes critic r2 N6; runs with SCREEN-CLIP): a focused EMPTY answer box of an area model looks like its
+// unfocused neighbours inside its ring - its caret, a black line as tall as the box standing in the middle, read as a divider. A
+// miss is "host@width:caret": an area-model box whose caret is drawn.
+/** In the page: the area-model answer inputs under `rootSel` that draw a caret while empty. */
+function MEASURE_CARET(rootSel) {
+    const root = document.querySelector(rootSel);
+    return root ? [...root.querySelectorAll('input.area-model-input, input.area-model-total')].filter((e) => {
+        if (e.value || !e.getBoundingClientRect().width || getComputedStyle(e).textAlign !== 'center') return false;
+        const c = getComputedStyle(e).caretColor;
+        return !(c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c));
+    }).map((e) => e.getAttribute('data-ws-slot')) : [];
+}
 /** In the page: the cells under `rootSel` whose ink a clipping box (or the root) cuts - [{tmpl, by, mm}] (empty when none). */
 function MEASURE_CLIP(rootSel) {
     const root = document.querySelector(rootSel);
@@ -824,6 +836,8 @@ if (arg('digit-fixture', null)) {
                 };
                 const judgeClip = async (host, sel) => {
                     if (!SCREEN_CLIP) return;
+                    const caret = await page.evaluate(MEASURE_CARET, sel);
+                    if (caret.length) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-CARET ${caret.length} empty area-model box(es) draw a caret down their middle (${caret[0]})`; findings.push({ key, id: `${host}@${vp.w}:caret`, line: l }); console.log(l); }
                     for (const m of await page.evaluate(MEASURE_CLIP, sel)) { const l = `${key.padEnd(44)} ${`${host}@${vp.w}`.padEnd(14)} SCREEN-CLIP the ${m.tmpl} cell's ${m.el} runs ${m.mm} mm past ${m.by} (cut off)`; findings.push({ key, id: `${host}@${vp.w}:clip`, line: l }); console.log(l); }
                 };
                 const judgeTrain = async (host, sel) => {
@@ -888,6 +902,7 @@ if (arg('digit-fixture', null)) {
             }
             console.log(`ARRAY-ORIENT: ${findings.filter((f) => /:orient$/.test(f.id)).length} miss(es)`);
         }
+        if (SCREEN_CLIP) console.log(`SCREEN-CARET: ${findings.filter((f) => /:caret$/.test(f.id)).length} miss(es)`);
         if (SCREEN_CLIP) console.log(`SCREEN-CLIP: ${findings.filter((f) => /:clip$/.test(f.id)).length} miss(es)`);
         if (TRAIN_FIT) console.log(`TRAIN-FIT: ${findings.filter((f) => /:train$/.test(f.id)).length} miss(es)`);
         console.log(`SCREEN-DIGIT: ${judged.length} skill(s) x card, quiz x ${DIGIT_VIEWPORTS.map((v) => `${v.w} (>= ${v.px} px)`).join(', ')}, worksheet (>= ${WORKSHEET_DIGIT_PX} px): ${findings.filter((f) => /:digit$/.test(f.id)).length} miss(es)`);

@@ -683,6 +683,9 @@ html .mq-scell .mq-work-area .mq-work:focus { box-shadow: inset 0 0 0 3px #000 !
 .mq-scell input.mq-digit, .mq-scell input.mq-slot:not(.mq-slot--text),
 .mq-scell input.mq-cellslot, .mq-scell input.gf-cell, .mq-scell input.ib-cell,
 .mq-scell input.mq-work { caret-color: transparent !important; }
+/* (lf-ops-sizes critic r2 N6, SCREEN-CARET: the area model's part and total boxes too - their caret, as tall as the box and black,
+   stood in the middle of the focused empty box and read as a divider the other boxes did not have) */
+.mq-scell input.area-model-input, .mq-scell input.area-model-total { caret-color: transparent !important; }
 
 /* ---- 2. Kit stack refinements: the operator track holds no answer box; the regroup strip is one
    strip; place-value heads only when asked. */

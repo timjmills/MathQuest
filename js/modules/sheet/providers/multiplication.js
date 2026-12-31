@@ -6,8 +6,8 @@
 // number." on arrays, charts and the area model. Each skill here teaches its own model: equal
 // groups and rows on arrays, partial products on the area model, row-meets-column on the chart.
 
-import { registerSkill, defaultAdapters } from '../contract.js';
-import { num, arr, obj, fmt, operands, countList, chooseWrong, strings, step, drawStep, clampSteps } from './util.js';
+import { registerSkill } from '../contract.js';
+import { num, arr, obj, fmt, operands, countList, chooseWrong, strings, step, drawStep, clampSteps, itemHash } from './util.js';
 import { storiesFor } from './stories.js';
 import { optionICan } from '../../skill-options.js';
 import { defaultStrings } from '../adapters.js';
@@ -219,13 +219,16 @@ function areaModel(q) {
     return null;
 }
 
+/** "4,000 + 800 + 20": the numbers of a step's sentence carry their comma like the rest of the page (NUM-FMT, critic r1 F14). */
+const sumOf = (list) => list.map(fmt).join(' + ');
+
 function areaSteps(q) {
     const M = areaModel(q);
     if (!M) return [];
     const out = [];
-    if (M.grid && M.colsFirst) out.push(step(`Split ${M.a} into ${M.cols.join(' + ')}. Split ${M.b} into ${M.rows.join(' + ')}.`));
-    else if (M.grid) out.push(step(`Split ${M.a} into ${M.rows.join(' + ')}. Split ${M.b} into ${M.cols.join(' + ')}.`));
-    else out.push(step(`Split ${M.b} into ${M.cols.join(' + ')}.`));
+    if (M.grid && M.colsFirst) out.push(step(`Split ${fmt(M.a)} into ${sumOf(M.cols)}. Split ${fmt(M.b)} into ${sumOf(M.rows)}.`));
+    else if (M.grid) out.push(step(`Split ${fmt(M.a)} into ${sumOf(M.rows)}. Split ${fmt(M.b)} into ${sumOf(M.cols)}.`));
+    else out.push(step(`Split ${fmt(M.b)} into ${sumOf(M.cols)}.`));
     const partials = [];
     M.rows.forEach((r, i) => {
         const bits = [];
@@ -233,13 +236,13 @@ function areaSteps(q) {
         M.cols.forEach((c, j) => {
             const p = r * c;
             partials.push(p);
-            bits.push(`${r} × ${c} = ${p}`);
+            bits.push(`${fmt(r)} × ${fmt(c)} = ${fmt(p)}`);
             marks.push({ slot: M.grid ? `r${i}c${j}` : `part${j}`, value: String(p) });
         });
         if (M.grid) out.push(step(`Row ${r}: ${bits.join(', ')}.`, marks));
         else bits.forEach((b, j) => out.push(step(`${b}. Write it in part ${j + 1}.`, [marks[j]])));
     });
-    out.push(step(`Add the parts: ${partials.join(' + ')} = ${M.product}.`, [{ slot: 'total', value: String(M.product) }]));
+    out.push(step(`Add the parts: ${sumOf(partials)} = ${fmt(M.product)}.`, [{ slot: 'total', value: String(M.product) }]));
     return clampSteps(out);
 }
 
@@ -254,24 +257,33 @@ function areaWrong(q) {
     M.rows.forEach((r, i) => M.cols.forEach((col, j) => { right[pid(i, j)] = r * col; }));
     const work = (over, total) => Object.assign(Object.fromEntries(Object.entries(right).map(([k, v]) => [k, String(v)])), over, { total: String(total) });
     const c = [];
-    // Dropped the zeros of the biggest part: 7 × 80 written as 56 (the total adds the parts as written).
-    let bi = 0; let bj = 0; let best = -1;
-    M.rows.forEach((r, i) => M.cols.forEach((col, j) => { if (r * col > best) { best = r * col; bi = i; bj = j; } }));
-    const r = M.rows[bi]; const col = M.cols[bj];
-    const dropped = stripZeros(r) * stripZeros(col);
-    if (dropped !== r * col) {
-        const v = M.product - r * col + dropped;
-        c.push({ value: v, misconception: 'dropped-zeros', slot: pid(bi, bj),
-            slots: work({ [pid(bi, bj)]: String(dropped) }, v),
-            explain: `Wrote ${r} × ${col} as ${dropped}: the zeros are missing.` });
+    // Dropped the zeros of one part: 7 × 80 written as 56 (the total adds the parts as written).
+    const cells = M.rows.flatMap((r, i) => M.cols.map((col, j) => ({ i, j, r, col, p: r * col })));
+    const lost = (x) => {
+        const dropped = stripZeros(x.r) * stripZeros(x.col);
+        if (dropped === x.p) return null;
+        const v = M.product - x.p + dropped;
+        return { value: v, misconception: 'dropped-zeros', slot: pid(x.i, x.j),
+            slots: work({ [pid(x.i, x.j)]: String(dropped) }, v),
+            explain: `Wrote ${fmt(x.r)} × ${fmt(x.col)} as ${fmt(dropped)}: the zeros are missing.` };
+    };
+    // Left one part out of the total: every part right, the total short by that part.
+    const left = (x) => ({ value: M.product - x.p, misconception: 'left-out-part', slot: 'total', slots: work({}, M.product - x.p),
+        explain: `Did not add the ${fmt(x.r)} × ${fmt(x.col)} part.` });
+    const biggest = cells.reduce((m, x) => (x.p > m.p ? x : m));
+    // (critic r2 N4: every wrong area model on a skill's thinking pages left out the LAST part, so "check the last box" was
+    // the lesson. A model of 4 or more parts drops the zeros of, or leaves out, a different part from item to item; which of
+    // the two errors a page shows follows the role's `wrongPick` - Reason It starts with the other one - so a skill's Error
+    // analysis, True or False? and Reason It pages at one seed always show both. A 2- or 3-part model keeps its two errors.)
+    if (cells.length < 4) {
+        c.push(lost(biggest), left(cells[cells.length - 1]));
+        return chooseWrong(q, c);
     }
-    // Left the last (ones) part out of the total: every part right, the total short by that part.
-    const lastRow = M.rows[M.rows.length - 1];
-    const lastCol = M.cols[M.cols.length - 1];
-    const lo = M.product - lastRow * lastCol;
-    c.push({ value: lo, misconception: 'left-out-part', slot: 'total', slots: work({}, lo),
-        explain: `Did not add the ${lastRow} × ${lastCol} part.` });
-    return chooseWrong(q, c);
+    const h = itemHash(q, 'area-part');
+    const withZeros = cells.filter((x) => lost(x) && x.p >= 100);
+    c.push(left(cells[h % cells.length]), withZeros.length ? lost(withZeros[(h >>> 4) % withZeros.length]) : lost(biggest));
+    const pick = Number.isInteger(q.wrongPick) ? q.wrongPick : itemHash(q, 'wrong');
+    return chooseWrong(q, pick % 2 ? c.reverse() : c, { rotate: false });
 }
 
 const AREA_STRINGS = {
@@ -286,20 +298,46 @@ const AREA_STRINGS = {
     sayValues: (q) => { const M2 = areaModel(q); return M2 ? [M2.a, M2.b, M2.product] : null; },
 };
 
+/**
+ * The size an area page is built with names itself, as the column presets do (critic r1 F15): area_model_2by1 / 3by1 / 4by1 / 2by2 /
+ * 3by2 - and the host with that size chosen - never the host's "I Can multiply two numbers with an area model".
+ */
+const AREA_SIZE_ICAN = Object.freeze({
+    21: 'I Can multiply 2-digit by 1-digit numbers (area model)',
+    31: 'I Can multiply 3-digit by 1-digit numbers (area model)',
+    41: 'I Can multiply 4-digit by 1-digit numbers (area model)',
+    22: 'I Can multiply 2-digit by 2-digit numbers (area model)',
+    23: 'I Can multiply 3-digit by 2-digit numbers (area model)',
+});
+function areaStrings(iCan) {
+    const base = strings(Object.assign({ iCan }, AREA_STRINGS));
+    const out = (ref = {}) => {
+        const s = base(ref);
+        const own = AREA_SIZE_ICAN[Number(ref && ref.opts && ref.opts.tiles)];
+        return own ? Object.assign(s, { iCan: own }) : s;
+    };
+    out.def = base.def;
+    return out;
+}
+
 registerSkill('multiplication:area_model_mult', {
-    strings: strings(Object.assign({ iCan: 'I Can multiply with an area model' }, AREA_STRINGS)),
+    strings: areaStrings('I Can multiply with an area model'),
     misconceptions: ['dropped-zeros', 'left-out-part'],
     workedSteps: areaSteps,
     wrongAnswer: areaWrong,
-    stories: storiesFor('x'),
+    groupText: true,
+    modelFit: true,
+    stories: storiesFor('x', { bigGroups: true }),
 });
 
 registerSkill('multiplication:area_model_mult_hard', {
-    strings: strings(Object.assign({ iCan: 'I Can multiply two numbers with an area model' }, AREA_STRINGS)),
+    strings: areaStrings('I Can multiply two numbers with an area model'),
     misconceptions: ['dropped-zeros', 'left-out-part'],
     workedSteps: areaSteps,
     wrongAnswer: areaWrong,
-    stories: storiesFor('x'),
+    groupText: true,
+    modelFit: true,
+    stories: storiesFor('x', { bigGroups: true }),
 });
 
 /* ============================================================================ multiply */
@@ -308,7 +346,7 @@ registerSkill('multiplication:area_model_mult_hard', {
 // multiplier, the `stack` cell: the ones first, a regrouped number in the box over the next place) or one per row (a
 // 2-digit multiplier, the `long-multiplication` cell: the ones row, the tens row with its placeholder 0, the sum). Only
 // workedSteps is this skill's own; every other member keeps its default adapter, and an item that is not a sized column
-// (the default "Set by Max Number" deal) keeps the steps its hint gives (adapters.js defaultWorkedSteps).
+// (the default "Set by Max Number" deal) takes plainMultSteps.
 const MPLACE = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'];
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const fmtN = (n) => Number(n).toLocaleString('en-US');
@@ -347,6 +385,34 @@ export function longMultSteps(a, b) {
         step('Tens row: write 0 in the ones.', [{ slot: 'row2zero', value: '0' }]),
         step(`Tens: ${fmtN(a)} × ${tens * 10} = ${fmtN(r2)}.`, [{ slot: 'row2', value: String(r2) }]),
         step(`Add: ${fmtN(r1)} + ${fmtN(r2)} = ${fmtN(a * b)}.`, [{ slot: 'answer', value: String(a * b) }]),
+    ];
+}
+
+/**
+ * An unsized item (the default "Set by Max Number" deal: a fact, or a larger number across): short whole sentences, one action a
+ * step (critic r1 F10, STEP-PARSE - the default adapter ran its hint lines together: "Multiply 11 by each digit of 10 11 × 0 = 0
+ * 11 × 1 = 11 (then ×10 = 110)"). [] for a decimal or an item with no two whole numbers: no Model rather than a garbled one.
+ */
+export function plainMultSteps(q) {
+    const [a, b] = operands(q);
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0) return [];
+    const p = a * b;
+    const done = step(`Write ${fmt(p)}.`, [{ slot: 'answer', value: String(p) }]);
+    if (a === 0 || b === 0) return [step('One number is 0.'), step('Zero groups, or groups of 0, make 0.'), done];
+    if (a === 1 || b === 1) return [step(`${fmt(a)} × ${fmt(b)} is ${a === 1 ? `1 group of ${fmt(b)}` : `${fmt(a)} groups of 1`}.`), step(`That is ${fmt(p)} in all.`), done];
+    if (a <= 12 && b <= 12 && Math.min(a, b) <= 10) {
+        return [step(`${a} × ${b} is ${a} groups of ${b}.`), step(`Count by ${b}, ${a} times: ${countList(b, p, b)}.`), done];
+    }
+    // split the larger number by place; each part times the other number, then the sum
+    const [big, k] = a > b ? [a, b] : [b, a];
+    const parts = String(big).split('').map((d, i, all) => Number(d) * 10 ** (all.length - 1 - i)).filter(Boolean);
+    if (parts.length > 4) return [];
+    const and = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l[0]);
+    if (parts.length === 1) return [step(`Multiply ${fmt(k)} by the first digit of ${fmt(big)}.`), step(`${fmt(k)} times ${String(big)[0]} is ${fmt(k * Number(String(big)[0]))}.`), step(`Write the zeros of ${fmt(big)} after it: ${fmt(p)}.`, [{ slot: 'answer', value: String(p) }])];
+    return [
+        step(`Split ${fmt(big)} into ${and(parts.map(fmt))}.`),
+        ...parts.map((x) => step(`${fmt(k)} times ${fmt(x)} is ${fmt(k * x)}.`)),
+        step(`Add ${and(parts.map((x) => fmt(k * x)))} to get ${fmt(p)}.`, [{ slot: 'answer', value: String(p) }]),
     ];
 }
 
@@ -444,6 +510,12 @@ registerSkill('multiplication:multiply', {
         const out = Object.assign(defaultStrings(ref), { keyIsDefault: true });
         const ops = columnMultOps(ref && ref.q);
         if (ops) out.steps = columnMultSteps(ops[0]);
+        // (F14: the filled Say band groups a 4-digit number as the steps do - "6,244 times 4 equals 24,976."; '' leaves the role's own frame)
+        out.sayFill = (q) => {
+            const [a, b] = operands(q || {});
+            const p = num(q && q.ans);
+            return [a, b, p].every(Number.isFinite) && Math.max(a, b, p) >= 1000 ? `${fmt(a)} times ${fmt(b)} equals ${fmt(p)}.` : '';
+        };
         return out;
     },
     workedSteps: (q) => {
@@ -454,12 +526,16 @@ registerSkill('multiplication:multiply', {
             return clampSteps(col.steps.concat(step(`The product is ${fmt(col.product)}.`, [{ slot: 'answer', value: String(col.product) }])));
         }
         const s = sizedColumn(q);
-        if (!s) return defaultAdapters().workedSteps(q);
+        if (!s) return plainMultSteps(q);
         return clampSteps(s.long ? longMultSteps(s.a, s.b) : shortMultSteps(s.a, s.b));
     },
     // (the card offers Word problems on the size presets: ws-empty-band EB-ROLE - "the app does not compose it" - while the
     // multiply provider had no stories; the area models' own x stories carry the item's two numbers)
-    stories: storiesFor('x'),
+    // (`bigGroups`: critic r1 F13 - a 4-digit by 1-digit or 3-digit by 2-digit story counts the smaller number of groups)
+    stories: storiesFor('x', { bigGroups: true }),
+    // (critic r1 F14: 4-digit numbers in running text carry their comma; F11: the Model takes the fewest pages)
+    groupText: true,
+    modelFit: true,
 });
 
 /* =========================================================================== mult_chart */
@@ -719,14 +795,17 @@ export function columnMultiply(a, b) {
     ds.forEach((d, i) => {
         const raw = d * b, total = raw + carry, last = i === ds.length - 1;
         // (no-break spaces: an expression never wraps after its operator - ws-print-lint WRAP-OP on the Model's narrow states)
+        // (`short`: the Model's narrow state column, two lines at most - PT-MOD-2)
+        const brief = `${cap(MPLACE[i])}: ${d}\u00a0×\u00a0${b}${carry ? `\u00a0+\u00a0${carry}` : ''}\u00a0=\u00a0${total}`;
         const sum = `${cap(MPLACE[i])}: ${d}\u00a0×\u00a0${b}\u00a0=\u00a0${raw}${carry ? `. ${raw}\u00a0+\u00a0${carry}\u00a0regrouped\u00a0=\u00a0${total}` : ''}`;
         if (last || total < 10) {
-            steps.push(step(`${sum}. Write ${total}.`, [{ slot: MPLACE[i], value: String(total) }]));
+            steps.push(Object.assign(step(`${sum}. Write ${total}.`, [{ slot: MPLACE[i], value: String(total) }]), { short: `${brief}. Write ${total}.` }));
             carry = 0;
         } else {
             const up = Math.floor(total / 10);
-            steps.push(step(`${sum}. Write ${total % 10}. Regroup ${up} ${mPlaceWord(i + 1, up)}.`,
-                [{ slot: MPLACE[i], value: String(total % 10) }, { slot: `regroup:${MPLACE[i + 1]}`, value: String(up) }]));
+            steps.push(Object.assign(step(`${sum}. Write ${total % 10}. Regroup ${up} ${mPlaceWord(i + 1, up)}.`,
+                [{ slot: MPLACE[i], value: String(total % 10) }, { slot: `regroup:${MPLACE[i + 1]}`, value: String(up) }]),
+            { short: `${brief}. Write ${total % 10}. Regroup\u00a0${up}.` }));
             carry = up;
         }
     });

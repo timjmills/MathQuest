@@ -19,7 +19,7 @@
 import {
     ctxOf, frameOf, layoutHeader, planItem, gridPart, instructionPart, assemble, poolItems,
     labelStyleOf, resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, wrongOf, blank, writeLine, slotKey, rng, deriveSeed, wrongPattern, answerPlace, answerPlaceHtml, answerFrameCls,
-    esc,
+    esc, runningText, pickWrong,
 } from './compose.js';
 import { getProvider } from '../index.js';
 import { oneRowMm } from '../layout.js';
@@ -53,7 +53,7 @@ export function prepare(it, info = {}) {
     // teaches it in words while every other misconception keeps its drawn panels)
     const wt = correct ? wrongTextOf(it, correct) : null;
     const useText = !!wt && rng(deriveSeed(info.seed === undefined ? 0 : info.seed, `${ROLE_ID}-text`, info.index || 0))() < 0.5;
-    const wrong = useText ? wt : (correct ? wrongOf(it) || wt : null);
+    const wrong = useText ? wt : (correct ? wrongOf(pickWrong(it, (info.index || 0) + 1)) || wt : null);
     if (!wrong) return null;
     // Which letter holds the right answer is a seeded half-and-half pattern over the page
     // (`wrongFlags`, handed in as `info.wrong`), so there is no A / B tell to learn.
@@ -62,9 +62,12 @@ export function prepare(it, info = {}) {
     // the answer frame's place (ws-roles-unit KEYJOIN-ROLE): one line, one a part of a list, none for a sentence answer
     const place0 = answerPlace('ri-ans', correct, it, [wrong.value]);
     const place = place0.kind === 'list' && !place0.words ? { kind: 'none', slots: {}, parts: null } : place0;
+    // (the frame is a sentence: its number carries the comma of the page's text, lf-ops-sizes critic r1 F14, NUM-FMT)
+    const run = runningText(it);
+    if (place.kind === 'one') place.slots['ri-ans'] = run(place.slots['ri-ans']);
     // (lead ruling F8, 2026-11-13: the pupil circles A or B and writes the answer ONCE - "__ is correct." asked the same choice a
     // second time; PT-RSN-4 "Circle A or B. The answer is __.")
-    const key = slotKey(Object.assign({ 'ri-a': aRight ? 'A' : '', 'ri-b': aRight ? '' : 'B' }, place.slots), `${right}: ${correct}`);
+    const key = slotKey(Object.assign({ 'ri-a': aRight ? 'A' : '', 'ri-b': aRight ? '' : 'B' }, place.slots), `${right}: ${run(correct)}`);
     // (a sentence-layout story - word-work `layout: 'sentence'` - is a story over a number sentence 60+ mm wide: in a
     // third of the row its frame ran over the A panel's border; critic visual-quality r2 N4. It takes the wide form
     // below, B under A, drawn as a half-page column so its unit word still sits beside the box; the story once on top)

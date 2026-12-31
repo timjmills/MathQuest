@@ -44,6 +44,21 @@
 //                      writes: no work place - an area model's partial-sum lines - is left empty by the final state.
 //   COLUMN-NO-GROUP    (lf-ops sizes N-round, critic r2 N2) no comma or other grouping mark is drawn in a digit row of a column
 //                      template (stack, long-multiplication), on the pupil page or its key (EA's "2 1 , 7 6 3" moved Th one place).
+//   (lf-ops sizes, the roles round, 2026-12-31:)
+//   MODEL-PAGES        (critic r1 F11) a Scripted Model of 6 or fewer states takes at most 2 pages at M and 3 at L, and no page
+//                      before its last leaves room for the next state (area_model_4by1 M: 6 states on 3 pages; 2by2 / 3by2 L: 4 on 4).
+//                      Judged on multiplication's step-state Models (stack x, long-multiplication, area-model).
+//   WP-FILL            (word problems M) a story whose work space draws an area model stands two or more to a page at M.
+//   STEP-PARSE         (critic r1 F10, VQ-9 / H17) every Scripted Model step of a multiplication skill is whole sentences: it ends in a
+//                      full stop, and no number runs straight into the next ("each digit of 10 11 × 0 = 0 11 × 1 = 11").
+//   STORY-ROLE         (critic r1 F13) a multiplication story of a 4-digit by 1-digit or 3-digit by 2-digit item counts the smaller
+//                      number as the groups and the larger as the size of one ("3,532 rows of flowers. Each row has 2").
+//   NUM-FMT            (critic r1 F14) a multiplication page and its key write 4+ digit numbers of running text one way: never both
+//                      "24976" and "24,976". Digit tracks, model part boxes and answer boxes are not running text.
+//   SIZE-TITLE         (critic r1 F15) a preset skill whose own label names a size pair ("2-Digit by 2-Digit") prints that pair in the
+//                      title of every page titled "I Can ...".
+//   EA-WRONG-KIND also (critic r2 N4) an area model of 4 or more parts: the wrong works a skill's Error analysis, True or False? and
+//                      Reason It pages show at ONE seed and size are two kinds or more (left a part out | dropped a part's zeros).
 //   SAY-AGREE          every Say frame a page prints - the opener's UNFILLED one among them - agrees in number with the page's
 //                      Model item (N3: "The missing number is __." under a two-gap Model): an item of k > 1 answer parts
 //                      (`keyParts`) prints a plural frame, with k blanks when it is unfilled. Judged on chart windows.
@@ -68,7 +83,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     const sizes = list(arg('sizes', 'M,L'));
     const only = arg('only', null) ? list(arg('only')) : null;
     const scoreTpl = list(arg('score-templates', 'chartwindow'));
-    const scoreRoles = list(arg('score-roles', 'guided,independent,more-practice,test,review,error-analysis,opener,mixed-practice,pre-skill-check,lesson,true-false,reason-it,scripted-model'));
+    const scoreRoles = list(arg('score-roles', 'guided,independent,more-practice,test,review,error-analysis,opener,mixed-practice,pre-skill-check,lesson,true-false,reason-it,scripted-model,word-problems'));
     const variants = argv.includes('--variants');
     const H = require('../lib/ws-harness.cjs');
     // (a seeded Math.random: the screen deals - the worksheet and the quiz builder - draw from it; `__wsReseed` per seed)
@@ -81,7 +96,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const { seedFrom = 1, seedTo = N, vBand = null, finalize = false, screen = 0 } = part || {};
             const variantsOnly = vBand !== null;
             const on = (id) => !only || only.includes(id);
-            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP'].some(on);
+            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE'].some(on);
             // (the templates whose Model states draw their marks; absent on a tree without the export - every template then)
             let TRACE = null;
             try { const SMm = await import(new URL('js/modules/sheet/roles/scripted-model.js', location.href).href); TRACE = SMm.TRACE_TEMPLATES || null; } catch (e) { TRACE = null; }
@@ -368,6 +383,74 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 if (miss.length) out.push(`MODEL-FINAL-COMPLETE ${key} ${role} ${size} seed ${s} (${ftpl}): the last ${role === 'lesson' ? 'chart panel' : 'Model state'} leaves empty what the key writes - ${miss.join(', ')}`);
                             }
                         }
+                        const mul = categoryId === 'multiplication';
+                        const docOf = (h) => new DOMParser().parseFromString(`<div>${h}</div>`, 'text/html');
+                        if (on('MODEL-PAGES') && mul && role === 'scripted-model' && /^(stack|long-multiplication|area-model)$/.test(String(modelTpl)) && Number(meta.states) && Number(meta.states) <= 6) {
+                            const cap = size === 'L' ? 3 : 2;
+                            if (r.pageCount > cap) out.push(`MODEL-PAGES ${key} ${role} ${size} seed ${s}: ${meta.states} states take ${r.pageCount} pages (at most ${cap})`);
+                            // (laid out at its printed size: the white under a page's last block, less the row the next page opens with)
+                            const host = document.createElement('div');
+                            host.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden';
+                            host.innerHTML = r.pupilHtml;
+                            document.body.appendChild(host);
+                            const pgs = [...host.querySelectorAll('.ws-page')];
+                            pgs.slice(0, -1).forEach((pg, pi) => {
+                                const body = pg.querySelector('.ws-body'); const gs = [...pg.querySelectorAll('.ws-grid')]; const nx = pgs[pi + 1].querySelector('.ws-grid .ws-cell');
+                                if (!body || !gs.length || !nx) return;
+                                const white = (body.getBoundingClientRect().bottom - gs[gs.length - 1].getBoundingClientRect().bottom) * 25.4 / 96, next = nx.getBoundingClientRect().height * 25.4 / 96;
+                                if (white >= next + 4) out.push(`MODEL-PAGES ${key} ${role} ${size} seed ${s} p${pi + 1}: ${white.toFixed(0)} mm white holds the ${next.toFixed(0)} mm state the next page opens with`);
+                            });
+                            host.remove();
+                        }
+                        if (on('WP-FILL') && role === 'word-problems' && size === 'M' && /data-ws-slot="wp-num"/.test(r.pupilHtml) && /mq-wpmodel/.test(r.pupilHtml) && /data-ws-slot="part-0"/.test(r.pupilHtml) && Number(meta.stories) < 2) out.push(`WP-FILL ${key} ${role} ${size} seed ${s}: one story on the page over a model that leaves its work space empty (two fit)`);
+                        if (on('STEP-PARSE') && mul && role === 'scripted-model') docOf(r.pupilHtml).querySelectorAll('.mq-steptext span').forEach((e, i) => {
+                            const t = e.textContent.replace(/\u00a0/g, ' ').trim();
+                            if (!/[.?!…]$/.test(t) || /\d\s+\d/.test(t)) out.push(`STEP-PARSE ${key} ${role} ${size} seed ${s} step ${i + 1}: "${t.slice(0, 90)}" is not whole sentences`);
+                        });
+                        if (on('STORY-ROLE') && mul && role === 'word-problems') docOf(r.pupilHtml).querySelectorAll('.mq-wpstory').forEach((e, i) => {
+                            const n = [...e.children].map((l) => nums(l.textContent.replace(/(\d),(?=\d{3})/g, '$1'))[0]).filter((v) => v !== undefined);
+                            if (n.length !== 2) return;
+                            const hi = Math.max(...n), lo = Math.min(...n);
+                            if ((hi >= 1000 || (hi >= 100 && lo >= 10)) && n[0] > n[1]) out.push(`STORY-ROLE ${key} ${role} ${size} seed ${s} story ${i + 1}: "${[...e.children].slice(0, 2).map((l) => l.textContent).join(' ')}" - ${n[0]} groups of ${n[1]}`);
+                        });
+                        if (on('NUM-FMT') && mul) {
+                            let kh = '';
+                            try { kh = (await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }] }], size, paper: 'A4', seed: s, key: true })).keyHtml || ''; } catch (e) { kh = ''; }
+                            const plain = [], grouped = [];
+                            for (const h of [r.pupilHtml, kh]) {
+                                const d = docOf(h);
+                                d.querySelectorAll('style, .ws-foot, .ws-stack, [data-ws-cell="long-multiplication"] [role="group"], [data-mq-amwork]').forEach((e) => e.remove());
+                                // (a slot is running text only inside a sentence frame)
+                                d.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { if (!e.closest('.mq-frame')) e.remove(); });
+                                const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+                                for (let t = w.nextNode(); t; t = w.nextNode()) {
+                                    (t.data.match(/(?<![\d.,])\d{4,}(?![\d,])/g) || []).forEach((x) => plain.push(x));
+                                    (t.data.match(/(?<!\d)\d{1,3}(?:,\d{3})+(?!\d)/g) || []).forEach((x) => grouped.push(x));
+                                }
+                            }
+                            if (plain.length && grouped.length) out.push(`NUM-FMT ${key} ${role} ${size} seed ${s}: running text writes ${plain[0]} (${plain.length}x) beside ${grouped[0]} (${grouped.length}x)`);
+                        }
+                        if (on('SIZE-TITLE')) {
+                            const me = ((window.SKILLS || {})[categoryId] || []).find((x) => x.v === skillId);
+                            const pair = me && me.presetOf ? /(\d)-digit by (\d)-digit/i.exec(me.l || '') : null;
+                            const title = pair && [...docOf(r.pupilHtml).querySelectorAll('.ws-title')].map((e) => e.textContent.trim()).find((t) => /^I Can /.test(t));
+                            if (title && !title.toLowerCase().includes(pair[0].toLowerCase())) out.push(`SIZE-TITLE ${key} ${role} ${size} seed ${s}: "${title}" does not name its size (${pair[0]})`);
+                        }
+                        // EA-WRONG-KIND, the area model (critic r2 N4): the kinds of wrong work on the skill's three thinking pages of this seed
+                        if (on('EA-WRONG-KIND') && ['error-analysis', 'true-false', 'reason-it'].includes(role) && /data-ws-cell="area-model"/.test(r.pupilHtml)) {
+                            const right = new Set(pp.flatMap((pg) => pg.items).map((it) => it && it.q && String(it.q.ans)));
+                            const bag = (window.__geArea = window.__geArea || {})[`${key} ${size} seed ${s}`] = (window.__geArea[`${key} ${size} seed ${s}`] || []);
+                            docOf(r.pupilHtml).querySelectorAll('[data-ws-cell="area-model"]').forEach((cell) => {
+                                const boxes = [...cell.querySelectorAll('[data-ws-slot]')];
+                                // (Reason It draws two models in one cell: a model ends at its total)
+                                let parts = [];
+                                for (const b of boxes) {
+                                    const id = b.getAttribute('data-ws-slot'), v = b.textContent.replace(/[\s,]/g, '');
+                                    if (/^part-/.test(id)) parts.push(Number(v));
+                                    else if (id === 'total') { if (v && parts.length >= 4 && !right.has(v)) bag.push(parts.reduce((x, y) => x + y, 0) === Number(v) ? 'dropped-zeros' : 'left-out-part'); parts = []; }
+                                }
+                            });
+                        }
                         if (on('SAY-AGREE') && modelIt && /chartwindow/.test(String(modelTpl))) {
                             const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
                             const f = d.querySelector('.ws-sayframe');
@@ -405,6 +488,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             if (finalize && on('TF-FALSE') && tf.all) { const sh = tf.falseN / tf.all; if (sh < 0.35 || sh > 0.65) out.push(`TF-FALSE ${keys.join(',')}: ${tf.falseN} of ${tf.all} statements False over ${tf.pages} pages (${Math.round(sh * 100)} %, PT-TOF-1 40-60 %)`); }
             if (finalize && on('EA-PATTERN') && ea.multiCorrect + ea.multiFix >= 4 && (!ea.multiCorrect || !ea.multiFix)) out.push(`EA-PATTERN ${keys.join(',')}: windows of 2+ gaps judged Correct ${ea.multiCorrect}, Fix it ${ea.multiFix} - the judgement follows the gap count`);
             if (finalize && on('EA-WRONG-KIND')) for (const [k, ks] of Object.entries(window.__geKinds || {})) { const kinds = new Set(ks); if (ks.length >= 4 && kinds.size < 2) out.push(`EA-WRONG-KIND ${k}: all ${ks.length} wrong works show one kind of error (${[...kinds].join(', ')}) - a page tests more than one misconception`); }
+            if (finalize && on('EA-WRONG-KIND')) for (const [k, ks] of Object.entries(window.__geArea || {})) if (ks.length >= 2 && new Set(ks).size < 2) out.push(`EA-WRONG-KIND ${k}: all ${ks.length} wrong area models over Error analysis, True or False? and Reason It are "${ks[0]}" (two kinds or more)`);
             if (finalize) out.push(`OVERLAP-INFO ${st.overlap} answer(s) shared by overlapping (not identical) windows; TF ${tf.falseN}/${tf.all} False; EA multi-gap Correct ${ea.multiCorrect} / Fix it ${ea.multiFix}`);
             return { out, pages };
         }, { keys: (part && part.keys) || keys, N, sizes: (part && part.sizes) || sizes, only, scoreTpl, scoreRoles, part });
@@ -424,7 +508,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     } catch (e) { console.log(`${TOOL}: FAIL - error ${String(e && e.message || e).slice(0, 200)}`); await app.close(); process.exit(2); }
     await app.close();
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     console.log(`${TOOL}: ${bad.length ? `FAIL - ${bad.length} finding(s)` : 'OK'} (${res.pages} pages, ${keys.join(', ')}, sizes ${sizes.join('/')}, ${N} seeds${notComposed ? `; ${notComposed} not composed` : ''})`);
     process.exit(bad.length ? 1 : 0);

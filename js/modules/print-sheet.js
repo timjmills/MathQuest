@@ -4764,7 +4764,7 @@ async function buildRoleSheet(n, metaOf) {
             }
             const k = out.length;
             const prepared = typeof mod.prepare === 'function'
-                ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look })
+                ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], wrongAt: (flags || []).slice(0, k).filter(Boolean).length, size: n.size, look: n.look })
                 : it;
             if (!prepared) return false;
             prepared.pool = pool.id;
