@@ -168,7 +168,8 @@ register('chartwindow', {
         // (a 1-100 window states its true width too - chart_120 critic r1 F10: Reason It at L laid band 100's A | B windows in
         // half the room beside the response and squeezed the squares to 10.4 mm; with its width known it takes the wide form)
         return w <= 90 ? { wMm: 93, inkWMm: w, hMm: null, measure: true, factLike: false, maxCols: 2, hardCap: true, points, slotPoints: true, guidedTight: true }
-            : { wMm: Math.ceil(w + 4), hMm: null, measure: true, factLike: false, maxCols: 1, points, slotPoints: true, guidedTight: true };
+            : { wMm: Math.ceil(w + 4), hMm: null, measure: true, factLike: false, maxCols: 1, points, slotPoints: true, guidedTight: !(p && p.rows && p.rows.length === 1) };
+        // (one row - the chart to 10 - keeps its drawn room on the Guided page: tight, its frame lost the bottom line at L; ws-cell-checks --card-opts)
     },
     inputs(p) {
         return (p.blanks || []).map((_, i) => ({ id: `b${i}`, kind: 'number', shape: 'box', graded: true, order: i, scopes: ['full', 'answer-only'] }));
