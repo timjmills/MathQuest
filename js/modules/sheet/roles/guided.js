@@ -170,7 +170,7 @@ const cueRowFits = (pool, c) => ordered(pool, c).slice(0, c).every((it) => {
  * tall for a second one. On this page it is drawn `tight` - the white between its rows and lines, never its type or its boxes - and two
  * lie on a page.
  */
-export function prepare(it, info = {}) {
+function tightPair(it, info) {
     const p = (it && it.template === 'area-model' && it.q && it.q.cell && it.q.cell.payload) || null;
     if (!p || info.size !== 'L' || !Array.isArray(p.rows) || p.rows.length < 2 || typeof it.render !== 'function') return it;
     return Object.assign({}, it, { measured: null, render: (c, o = {}) => it.render(c, Object.assign({}, o, { payload: Object.assign({}, o.payload || {}, { tight: true }) })) });
@@ -217,7 +217,7 @@ export const sources = (skills) => [{ id: 'main', skills }];
 /** The Model (the first item dealt) of a long-multiplication page is never an item marked `noModel` (critic sizes r3 F7: 47 × 90
  *  was the only worked example); the host deals the next one. Other templates pick their Model in `ordered`. */
 export function prepare(it, info = {}) {
-    return it && it.template === 'long-multiplication' && it.q && it.q.noModel && !(info && info.index) ? null : it;
+    return it && it.template === 'long-multiplication' && it.q && it.q.noModel && !(info && info.index) ? null : tightPair(it, info || {});
 }
 // (S also measures 5 columns: a fact page's grid at S, FACT_COLS, judged by its measured side band - lead ruling option b,
 // div_facts_long's one-digit dividends kept in a narrower column)
