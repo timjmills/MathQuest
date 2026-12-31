@@ -3205,7 +3205,8 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
     let post = null;            // (side by side: measures fresh twins in their pairs, measureSide2)
     const base = ((n.seed ^ 0x2545F491) + si * 65537) >>> 0;
     const isShort = (a) => !!(a.source.footprint && a.source.footprint.exampleShort);
-    const short = (a) => (isShort(a) ? Math.round(anchorHeightMm(a, 1)) : 0);
+    // (and one whose wholes and top number differ, so the pupil sees which number goes where: 1 3/4 before 1 1/2)
+    const short = (a) => { const p = isShort(a) && a.source.q.cell && a.source.q.cell.payload; return p ? 2 * Math.round(anchorHeightMm(a, 1) / 2) + (p.w === p.n ? 1 : 0) : 0; };
     const grow = (want) => {
         const fresh = [];
         while (cands.length < Math.min(want, ANCHOR_MAX) && next < ANCHOR_MAX * 3) {
@@ -3240,7 +3241,7 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
         /** The band height every candidate fits in (mm). */
         // The easiest few are the ones a page uses; a later, taller one is never picked into a
         // band that cannot hold it (see `take` callers).
-        heightMm: (cols = 1) => Math.max(0, ...(cands.length && cands.every(isShort) ? cands.slice(0, 1) : cands.slice(0, 3)).map((a) => anchorHeightMm(a, cols))),
+        heightMm: (cols = 1) => Math.max(0, ...(cands.length && cands.every(isShort) ? cands.filter((a) => anchorHeightMm(a, cols) <= anchorHeightMm(cands[0], cols) + 2) : cands.slice(0, 3)).map((a) => anchorHeightMm(a, cols))),
         /** `count` examples that are none of the pupil items (cycled if the skill runs out). */
         take(pupil, count) {
             const sigs = new Set(pupil.filter((it) => it && it.q).map((it) => signature(it.q)));
@@ -3793,7 +3794,8 @@ async function buildSheetDeal(req = {}) {
         anchorSets[si] = null;
         if (anchorMode === 'side') sec.columns = askedCols[si].columns;
         else { sec.maxCols = askedCols[si].maxCols; delete sec.anchorMm; }
-        anchorNotes.push(`${metaOf(sec.skills[0]).label}: a worked example and its problem are too tall to share a page at size ${n.size}, so this page prints without examples.`);
+        anchorNotes.push(least > 1 ? `${metaOf(sec.skills[0]).label}: a worked example and two problems are too tall to share a page at size ${n.size}, so this page prints without examples.${n.size === 'L' ? ' Size M prints the example.' : ''}`
+            : `${metaOf(sec.skills[0]).label}: a worked example and its problem are too tall to share a page at size ${n.size}, so this page prints without examples.`);
     });
     if (anchorMode === 'side' && bandInstead.length) {
         const res = await buildSheetDeal(Object.assign({}, req, { anchors: 'sections' }));

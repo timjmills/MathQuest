@@ -616,7 +616,7 @@ const PW = Object.freeze({
 });
 const pwSize = (ctx) => (sizeOf(ctx) === 'L' ? 'L' : 'M');
 /** The part labels' type: the zone label's, and on a lesson chart panel - drawn at zoom 0.7 - 15 pt, so it prints over 10 pt (critic r1 MN3: 8.4 pt). */
-const pwLabPt = (p, ctx) => (p && p._barsUnder ? 15 : zonePt(ctx));
+const pwLabPt = (p, ctx) => (p && p._barsUnder && !p._example ? 15 : zonePt(ctx));
 /** Task 'ones' on the Opener and Guided at L: its bars in one row under the diagram (as on screen); stacked beside it, the Opener ran 9 mm past the page and Guided dropped its hint line. */
 const pwOnesRow = (p, ctx) => (!!ctx.openerSheet || !!ctx.guided) && p.form === 'ones' && p.model === 'bar' && pwSize(ctx) === 'L';
 /** The part boxes' geometry at the ctx size (mm). */
@@ -639,7 +639,7 @@ function pwGeom(p, ctx) {
     const tight = !!p._reason && p.form === 'ones';
     const wholeW = blankWidth(1, k) + (tight ? 2 : 6), fracBar = blankWidth(2, k), fracW = fracBar + (tight ? 3 : 6);
     // (a made-up pupil's boxed mixed number at L is read, not written in: its boxes 2 mm over their digits, so two stand on a page - r1 D12)
-    const partH = 2 * hw + (p._barsUnder ? 2 : pwOnesRow(p, ctx) ? 4 : (shownWork && k === 'L' && p.form === 'name') || (p._reason && p.form === 'ones') ? 4 : 8);
+    const partH = 2 * hw + (p._example ? 4 : p._barsUnder ? 2 : pwOnesRow(p, ctx) ? 4 : (shownWork && k === 'L' && p.form === 'name') || (p._reason && p.form === 'ones') ? 4 : 8);
     const ones = p.form === 'ones' ? Math.max(1, Math.round(Number(p.w) || 1)) : 1;
     const gap = ones > 1 ? G.onesGap : 16;
     const parts = [...Array.from({ length: ones }, () => wholeW), fracW];
@@ -940,7 +940,9 @@ register('frac-model', {
         // (`ctx.step`: every chart drawing - its panels and the drawings the chart measures for its zoom - so the measure and the
         // print are one drawing)
         const chart = ctx && (Number(ctx.cellLiveMm) > 0 || Number.isFinite(ctx.step));
-        const under = p && p.task === 'partition' && p.model === 'bar' && chart ? { _barsUnder: Number(ctx.cellLiveMm) > 0 ? Number(ctx.cellLiveMm) : 178 } : {};
+        // (`_example`, the worked example of a practice page: drawn at full size beside its steps, so its labels are the problems' own type and
+        // its bars leave the steps 60 mm - critic layouts-mixed-r1 MX1, MX2)
+        const under = p && p.task === 'partition' && p.model === 'bar' && ctx && ctx.exampleBand ? { _barsUnder: 98, _example: true } : p && p.task === 'partition' && p.model === 'bar' && chart ? { _barsUnder: Number(ctx.cellLiveMm) > 0 ? Number(ctx.cellLiveMm) : 178 } : {};
         return this.render(Object.assign({}, p, this.statePayload(p, steps, k).payload, under), ctx);
     },
     answerKey(p) {
