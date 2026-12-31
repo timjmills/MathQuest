@@ -16790,7 +16790,7 @@
     "state": "Hint dropped the caret; no help after two misses; the bar covered the strip at 820"
    },
    "pass": {
-    "commit": "5720ac745",
+    "commit": "622568965",
     "state": "Hint keeps the caret; Show me after two wrong Checks in both parts; the bar keeps its height"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
@@ -16830,7 +16830,7 @@
     "state": "Read aloud took the caret; a two-box miss said nothing to do; the item after two misses had the least help"
    },
    "pass": {
-    "commit": "bdbf66019",
+    "commit": "622568965",
     "state": "all of it holds"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --help-stays",
