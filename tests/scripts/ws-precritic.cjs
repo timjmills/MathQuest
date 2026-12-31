@@ -1042,7 +1042,8 @@ function buildPlan(ctx) {
         add(gate('empty-band', 'ws-empty-band (every offered role x M/L + hosts: EB-BAND, EB-SIDE, EB-FOOT)', `${scope} × card roles × M/L + hosts`, 'browser', 'ws-empty-band', ['--skill', keys.join(','), ...emptyBandDefaults(keys)], { missingMsg: 'ws-empty-band is not in this tree' }));
         // STEPS-PANEL-EMPTY (lf-ops-steps, lead 2026-11-21: mult_2by1_column's lesson printed its "Steps:" band beside Guided
         // Practice EMPTY - the skill had no provider workedSteps): the run's skills' lessons, pupil + key, M / L
-        add(gate('lesson-pages-skills', 'ws-lesson-pages --skills (STEPS-PANEL-EMPTY: no lesson page prints a Steps panel with no step text)', `${scope} × lesson × M/L`, 'browser', 'ws-lesson-pages', ['--skills', keys.join(','), '--sizes', 'M,L', '--rules', 'STEPS-PANEL-EMPTY'], { missingMsg: 'ws-lesson-pages is not in this tree', needFlags: ['skills'] }));
+        // LESSON-ROLE-SET (lead A28, 2026-11-21): a lesson with pinned page roles prints exactly master's set (no new Model page)
+        add(gate('lesson-pages-skills', 'ws-lesson-pages --skills (STEPS-PANEL-EMPTY: no lesson page prints a Steps panel with no step text; LESSON-ROLE-SET: pinned lessons print master\'s page roles)', `${scope} × lesson × M/L`, 'browser', 'ws-lesson-pages', ['--skills', keys.join(','), '--sizes', 'M,L', '--rules', 'STEPS-PANEL-EMPTY,LESSON-ROLE-SET'], { missingMsg: 'ws-lesson-pages is not in this tree', needFlags: ['skills'] }));
         // FIX-WORDS on every skill (folded from lf-placevalue's opt-in, lf-checks 2026-11-12): the error-analysis Fix-it frame
         // prints the frame's own words, never the answer's singular
         add(gate('fixit-words', 'ws-fixit-words (FIX-WORDS: the error-analysis Fix-it frame prints its own words)', scope, 'browser', 'ws-fixit-words', ['--skills', keys.join(',')], { missingMsg: 'ws-fixit-words is not in this tree' }));
@@ -1554,6 +1555,11 @@ function buildPlan(ctx) {
         if (ctx.lesson) w.push('--lesson', ctx.lesson);
         add(gate('teacher-wrm', `ws-teacher-wrm${w.length ? ' ' + w.join(' ') : ''}`, ctx.grade || ctx.lesson ? `White Rose ${[ctx.grade && `grade ${ctx.grade}`, ctx.lesson && `lesson ${ctx.lesson}`].filter(Boolean).join(', ')}` : 'White Rose, every lesson', 'browser', 'ws-teacher-wrm', w, { needFlags: [ctx.grade && 'grade', ctx.lesson && 'lesson'].filter(Boolean) }));
         add(gate('lesson-link-uses', 'ws-lesson-link-uses', 'every detailed lesson that uses a skill twice', 'browser', 'ws-lesson-link-uses', []));
+        // the lessons browser (lf-checks, signed card design/cards/lessons-browser 2026-11-20): LESSON-DOMAIN, AREA-LABELS,
+        // FILTER-PASSED, LESSON-BROWSE; the lessons-passed registry (stamps bound to the render); the school-year unit dates
+        add(gate('lessons-browse', 'ws-lessons-browse (LESSON-DOMAIN, AREA-LABELS, FILTER-PASSED, LESSON-BROWSE)', 'Lessons + Skills screens', 'browser', 'ws-lessons-browse', [], { missingMsg: 'no tests/scripts/ws-lessons-browse.mjs' }));
+        add(gate('lessons-passed', 'ws-lessons-passed (LP-LIVE, LP-EVIDENCE, LP-STAMP, LP-STATUS)', 'js/modules/lessons-passed.js', 'node', 'ws-lessons-passed', [], { missingMsg: 'no tests/scripts/ws-lessons-passed.mjs' }));
+        add(gate('pacing', 'ws-pacing (PACING-FILE)', 'data/curriculum/pacing', 'node', 'ws-pacing', [], { missingMsg: 'no tests/scripts/ws-pacing.mjs' }));
         add(gate('teacher-flows', 'ws-teacher-flows', 'teacher flows (§2.9)', 'browser', 'ws-teacher-flows', []));
         add(gate('teacher-tokens', 'ws-teacher-tokens', 'teacher tokens (§2.8)', 'node', 'ws-teacher-tokens', []));
         // pdf-preview lane 2026-10-31: the full print preview's pages === Chrome's PDF pages, and its timing
