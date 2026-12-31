@@ -1196,7 +1196,6 @@ Verified by grep on tests/scripts at master 4d7c09f63: 0 hits unless noted.
 | KEYLABEL-CLEAR (review key label box clear of the cell's ink) + review grade window | lf-roles | -lf-roles-qreview: design/status/lf-roles.md "Quick review A24" item 5 |
 | CODE-TAIL (ws-merge-master: two branches claiming one share code) | lf-checks | -lf-algebra-mult3: design/status/lf-algebra.md A25 |
 | THUMB-NO-FREEZE (CPU ×4 main-thread budget) | lf-checks | **-lf-tools-lessons branch only** (ws-lessons-browse.mjs, row lessons-browse-thumb-no-freeze); fails on its own head 0e0811755 |
-| LESSON-MIXED (lesson checks rerun with mixed:true) | lf-builds | -lf-builds: design/status/lf-builds.md A11 item 1 |
 | NEAR-TWIN-smaller (measured against the smaller window; row c120b-near-twin-small) | lf-builds | -lf-builds: lf-builds.md A11 (2). NEAR-TWIN itself is only on the lf-builds branch |
 | EDGE-SHARE / PAGE-COL-RUN / SKELETON-TWIN | lf-builds | -lf-builds 67cf59870 (no backtest rows; no pass commit) |
 | GUIDED-TAB | lf-engine | design/STATUS.md 2026-11-20 rowcap deploy, routed minor m1 |
@@ -1228,6 +1227,12 @@ Verified by grep on tests/scripts at master 4d7c09f63: 0 hits unless noted.
 - Lost rounds: r3 and r4 each found ONE odd item among sampled sheets. A band that draws from the whole catalogue is checked over the
   whole pool from the first round; REVIEW-FORM does so in about 10 seconds and found 17 prompts where the critics had found one.
 - Speed-up: critics split by two or three skills came back in minutes, and the re-check covered only the failed skills plus a sample.
+
+### lf-builds chart lessons "+ mixed", critic r1 FAIL -> r2 (2026-12-31)
+- Lost time: the parked work had never been built outside the default chart, so the short charts (practice page empty) and the build time (up to 49 s) were found by hand.
+- Checks that would have caught it, now landed: LESSON-BANDS, BUILD-TIME, LESSON-L-SCORE, NOT-COMPOSED (a run of 0 pages printed OK).
+- Speed-up: time the sheet build in the same run that judges it; run every value of the skill's own size option before the first critic.
+- r2 left the short charts open: PARTNER-RANGE and BAND-REASK come before that fix.
 
 ### Multiplication sizes, critic rounds r3 to r5 (lane `lf-ops-sizes`, 2026-12-31)
 - 28 checks came out of r3 to r5 and are on precritic's path (`sizes-c-*`, `sizes-r3a-*`, `sizes-p-*`, `sizes-r4-side-gap`, `sizes-r5-psc-foot`).
