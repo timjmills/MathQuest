@@ -185,6 +185,7 @@ export function strings(def) {
         if (q && typeof def.sayFrame === 'function') {
             try { const f = def.sayFrame(q); if (f) { out.say = f; out.oralFrame = f; } } catch (e) { /* keep the fixed frame */ }
         }
+        if (def.sayBank) out.sayBank = def.sayBank;
         out.sayFill = (item) => sayFill(def, item);
         if (def.instructionVars) out.instructionVars = def.instructionVars;
         if (def.whatsNew) out.whatsNew = def.whatsNew;
@@ -194,6 +195,7 @@ export function strings(def) {
         // roles/lesson.js prints them where the lesson routine asks, `ruleFromItems`)
         if (typeof def.remember === 'string') out.remember = def.remember;
         if (typeof def.lessonRule === 'string') out.lessonRule = def.lessonRule;
+        if (Array.isArray(def.lessonSteps)) out.lessonSteps = def.lessonSteps;   // (the lesson's step list for this kind)
         if (typeof def.sentence === 'function') out.sentence = def.sentence;
         if (typeof def.instructionPlural === 'function') out.instructionPlural = def.instructionPlural;
         return out;

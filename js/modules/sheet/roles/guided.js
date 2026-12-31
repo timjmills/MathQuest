@@ -257,6 +257,9 @@ const kindOf = (it) => {
     return `${(it && it.template) || ''}:${p.kind || ''}:${missing}:${own.length ? stepsKindOf(it) : generalStepsOf(it).join('|')}`;
 };
 
+/** An item of a page whose teacher ticked several levels of one level-set option (generator flag `pv.levelMix`). */
+const isLevelMix = (it) => !!(it && it.q && it.q.pv && it.q.pv.levelMix);
+
 export function pageSet(items0, ctx, kind = null, input = null, fixedCols = 0, facts = factRows(input)) {
     const wanted = (facts ? FACT_COLS : AUTO_COLS)[ctx.size];
     const options = [wanted, 4, 3, 2, 1].filter((c, i, a) => a.indexOf(c) === i && c <= wanted);
@@ -275,7 +278,8 @@ export function pageSet(items0, ctx, kind = null, input = null, fixedCols = 0, f
     const same = items0.filter((it) => kindOf(it) === top);
     // A div_facts Mix pool keeps every form it deals (critic R2 D-D: the kind cut and the width
     // filter below left a Mix Guided page with no across fact, so 2 Models instead of 3).
-    const mix = items0.length > 0 && items0.every(isMixItem);
+    // (a page of several ticked levels, gen `levelMix`, keeps every level the same way: 4-digit and decimal pairs are wider)
+    const mix = items0.length > 0 && (items0.every(isMixItem) || items0.every(isLevelMix));
     const cut = mix ? false : kind !== null ? kind !== '' : same.length >= MIN_ITEMS && same.length < items0.length;
     const items = cut ? same : items0;
     let cols = bestCols(items, options, ctx);
@@ -1232,7 +1236,15 @@ function withCue(html, it, stage) {
  *              the blanks traced reads as a half-worked item (critic round 2).
  *   'blank'    every later row: structural supports only
  */
-function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } = {}) {
+/** The worked marks a one-line Model draws (compare: the deciding digits boxed, the bigger number underlined); {} for every other. */
+export function modelPayloadOf(it, o, count = false) {
+    const t = it && it.footprint && it.footprint.inkHMm ? stepTemplateOf(it) : null;
+    // (the two boxes take 5 mm more: in a narrow cell the gaps beside the circle give it, so the numbers keep clear of the rules)
+    const over = Number(it.footprint && it.footprint.inkWMm) + 8 - (186 / Math.max(1, Number(o && o.cols) || 1) - 7);
+    const gap = !count && over > 0 ? { gapMm: Math.max(1.5, Math.round((4 - over / 2) * 10) / 10) } : {};
+    return t && t.modelPayload ? { payload: Object.assign({}, o && o.payload, gap, t.modelPayload(it.q.cell.payload || {}, providerWorkedSteps(it, 6), count)) } : {};
+}
+function fadeRender(it, stage, ans, { hint = true, hintMm = 0, lines = true, side = false } = {}) {
     // (`side`: a two-cell Model, its working beside the drawing - sideLinesOf, GUIDED-MODEL-SPAN)
     const work = stage === 'model' && lines ? workHtml(side ? sideLinesOf(it) : workLinesOf(it), it) : '';
     const cue = (html0) => {
@@ -1246,20 +1258,21 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
     // A framed hint's gap ("The short hand has passed ___.") is a short grey rule, never
     // underscore characters (SL-6).
     const hintHtml = gluePlaces(esc(hintLine).replace(/_{3}/g, '<span class="mq-hintgap" aria-label="gap"></span>'), it);
-    const withHint = (html, text = hintHtml) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace">${text}</div></div>`;
+    // (a compare hint keeps the room its row was given - two lines three across - so the row's circles stand level; critic r7 D4, r8 D1)
+    const withHint = (html, o, text = hintHtml) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o ? ` style="min-height:${o.cols >= 3 ? '2.5em' : `${Math.max(0, hintMm - 2).toFixed(1)}mm`}"` : ''}>${text}</div></div>`;
     return (c, o) => {
         if (c.state !== 'blank') {
-            const html = it.render(c, o);
+            const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
             // (HINT-WHOLE: an area model's key writes the numbers its hint left as gaps)
             // (the same for a three-factor chain's "First pair: 5 x 2 = ___.": its step's own pair product, critic lf-algebra r1 D12)
             const chainGap = it.template === 'equation' && /_{3}/.test(hintLine) && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.chain
                 ? (providerWorkedSteps(it, 1)[0] || {}).marks : null;
-            if (chainGap && chainGap[0]) return withHint(cue(html), gluePlaces(esc(hintLine.replace(/_{3}/, chainGap[0].value)), it));
-            if (hintLine) return withHint(cue(html), it.template === 'area-model' ? esc(hintOf(it, { raw: true })) : hintHtml);
+            if (chainGap && chainGap[0]) return withHint(cue(html), o, gluePlaces(esc(hintLine.replace(/_{3}/, chainGap[0].value)), it));
+            if (hintLine) return withHint(cue(html), o, it.template === 'area-model' ? esc(hintOf(it, { raw: true })) : hintHtml);
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'model') {
-            const html = it.render(c, Object.assign({}, o, { shown: ans, ink: 'trace' }));
+            const html = it.render(c, Object.assign({}, o, { shown: ans, ink: 'trace' }, modelPayloadOf(it, o)));
             return cue(it.template === 'stack' ? traceCarries(html, it) : html);
         }
         if (stage === 'partial' && it.template === 'stack') {
@@ -1277,7 +1290,7 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
         // (a template with `guidedPartial` - the long-multiplication grid: its first step, the ones row, written in grey in its own
         // boxes; critic sizes r3 F8, PT-OPN-6)
         if (stage === 'partial' && partialStepOf(it)) return partialStepOf(it)(c, o);
-        if (hintLine) return withHint(cue(it.render(c, o)));
+        if (hintLine) return withHint(cue(it.render(c, o)), o);
         return cue(it.render(c, o));
     };
 }
@@ -1363,7 +1376,7 @@ export function plan(input = {}) {
         // its row - the row stretch (rowLimit) left a 35 % band under each top-aligned stack, the Model's included)
         const mid = (tightAll && stage !== 'model') || fit.span2 || stackPage
             ? Object.assign({}, cell, { cellStyle: [cell.cellStyle || '', 'justify-content:center'].filter(Boolean).join(';') }) : cell;
-        return planItem(mid, { cols, level, render: fadeRender(it, stage, ans, { hint: !!fit.hint, lines: !fit.noLines, side: span2It }), model: stage === 'model', nolabel: stage === 'model' });
+        return planItem(mid, { cols, level, render: fadeRender(it, stage, ans, { hint: !!fit.hint, hintMm: Number(fit.hint) || 0, lines: !fit.noLines, side: span2It }), model: stage === 'model', nolabel: stage === 'model' });
     });
     const stepsBand = () => {
         const cls = `mq-steps-rows${fit.steps.length <= 2 ? ' mq-steps-one' : ''}`;
@@ -1410,9 +1423,12 @@ export function plan(input = {}) {
         // hinted tries reserves the larger of the two, never their sum: the Model takes its tab's clearance, the tries their hint
         // line, side by side in one row; the sum left compare's Model row 38 mm at M for 10 mm of ink, EB-BAND)
         const tightAdd = guidedTight(use.slice(at, at + chunk.length));
+        // (the hinted try beside the Model starts under the Model's tab line too - cellStyle: tab + 1.5 mm of top pad, not 3 mm - so its
+        // row holds that as well: planned without it, the cell ran 2 mm over the rule under it and the printed grid lost it)
+        const hintTabMm = !facts && !fit.span && cols > 1 ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
         const add = (r) => (pi === 0 && nModels > 1 ? mixRowAdd(r, cols, nModels, partialEnd, pg.extra || 0, fit.hint)
-            : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint)
-            : (r === 0 ? pg.extra || 0 : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
+            : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint + hintTabMm)
+            : (r === 0 ? Math.max(pg.extra || 0, pi === 0 && inkRow(0) ? Number((ctx.s && ctx.s.tabMm) || 6) - 1.5 : 0) : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
         // (guided-tight-rows, lf-roles r8a: a `tightRows` page's plain try rows - no Model, no hint - drop the label keep-out
         // the measure reserved (layout.koMm: a Guided try has no letter), so the row is its ink and pads, centred below)
         // (`noTabRoom`, a footprint's opt-in: the measure holds no keep-out, so none comes off - the rows were cut 0.7-3.3 mm short)

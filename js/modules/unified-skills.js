@@ -2,6 +2,7 @@ import { state } from './state.js';
 import { updateStartSkillName } from './category-dropdowns.js';
 import { pupilNameOf } from './pupil-names.js';
 import { DOMAINS, SKILLS, SKILL_CODES, CODE_TO_SKILL, getSkillGrade, gradeCircleHTML } from './data.js';
+import { skillIndexEntry } from './skill-search.js';
 import { getSetOptions, setSetOptions, deleteSetOptions, clearSetOptions, describeSetOptions, queueUsesInPlay } from './skill-option-store.js';
 
 // A queue item's `opts` IS the set's option store entry for that skill: reading it returns the
@@ -61,6 +62,20 @@ export const UnifiedSkills = {
             percent: skill.percent || 0
         }));
 
+        this.syncAll();
+        return true;
+    },
+
+    // Put another skill in item `index`'s place, keeping its weight (skill-options-ui.js: one level ticked that is a skill of
+    // its own, or a See also link). False when the set already holds that skill.
+    swap(index, to) {
+        const it = this.skills[index];
+        const info = it && skillIndexEntry(to.categoryId, to.skillId);
+        if (!info || this.has(to.skillId, to.categoryId)) return false;
+        deleteSetOptions(it.categoryId, it.skillId, { silent: true });
+        Object.assign(it, { domainId: info.domainId, categoryId: to.categoryId, skillId: to.skillId, skillLabel: info.skillLabel,
+            categoryIcon: info.categoryIcon, categoryName: info.categoryName, domainColor: info.domainColor || it.domainColor });
+        setSetOptions(to.categoryId, to.skillId, to.opts || {}, { silent: true });
         this.syncAll();
         return true;
     },

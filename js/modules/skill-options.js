@@ -1,7 +1,7 @@
 // skill-options.js — the options a skill carries with it.
 import { pupilWorded, pupilWithheld } from './pupil-option-words.js';
 import { normalizeRows } from './count-rows.js';
-import { presetOf } from './skill-presets.js';   // pure table, imports nothing   // pure, imports nothing: node still loads this file bare
+import { presetOf, presetsOfHost } from './skill-presets.js';   // pure table, imports nothing   // pure, imports nothing: node still loads this file bare
 //
 // Owner's rule (2026-09-19): options live ON THE SKILL, not on the page. A skill declares what
 // it can be configured with; the chosen values travel with it into ANY page role — lesson
@@ -55,6 +55,31 @@ export const bandOption = (values, dflt) => ({
     id: 'band', label: 'Numbers to', type: 'enum', default: dflt,
     values: values.map(v => ({ v, l: v.toLocaleString('en-US') })),
     help: 'Bounds the answer, not the numbers you start from.',
+});
+
+// ---------------------------------------------------------------------------
+// LEVEL SETS — a generic multi-select LEVEL option (lf-placevalue compare-opts, 2026-11-21; lf-partopts rolls it out)
+// ---------------------------------------------------------------------------
+// A level set is a `type: 'set'` def with `levelSet: true`. It is a pick-one control (an enum) that a teacher may tick
+// more of: "Numbers to 100 and 1,000", "Whole and 2 places". It differs from a plain set in four ways:
+//   1. at least one value stays ticked: normalizeOptions reads an empty list as the default, and the options sheet will
+//      not untick the last chip;
+//   2. its share-code field is ADDITIVE over the enum it replaces: one tick is written exactly as the enum wrote it (so an
+//      old enum code decodes as that one tick and a one-tick code is byte-identical to the old code); several ticks are
+//      "Y" + each value's token, each preceded by its length in base 36 (skill-option-codec.js);
+//   3. the page deals across EVERY ticked value, interleaved from easy to hard in the def's value order: levelsAt() gives
+//      item i its own one-value options (the cross product of the skill's level sets, ordered by the sum of the value
+//      positions, so the easiest combination comes first), and levelIndexAt() the item's place among the items of its own
+//      combination (so a block-of-six pattern still runs inside every level);
+//   4. levelSetLabel() names a mix ("within 100, 1,000 and 10,000 · whole + 2 places") for the sheet header and tray.
+// A skill declares one with levelSetOption(enumDef): the enum's id, values and labels, its default as a one-item list.
+// A generator reads a single value with levelsAt(cat, skill, opts, index)[id][0], never the raw list.
+export const isLevelSet = (def) => !!def && def.type === 'set' && def.levelSet === true;
+/** Several ticked levels in words: "100, 1,000 and 10,000, mixed" (their labels hold commas, so the last joins with "and"). */
+export const levelMixWords = (labels) => `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}, mixed`;
+export const levelSetOption = (enumDef) => ({
+    ...enumDef, type: 'set', levelSet: true,
+    default: Array.isArray(enumDef.default) ? enumDef.default.slice() : [enumDef.default],
 });
 
 // Single-fact sets: the teacher ticks which facts the page drills — one ("Add 6"), a few
@@ -690,8 +715,33 @@ const _pvCloseness = () => ({
 });
 const _pvLengths = () => ({
     id: 'lengths', label: 'Digit counts', type: 'enum', default: 'equal', group: 'difficulty',
-    values: [{ v: 'equal', l: 'Same number of digits' }, { v: 'mixed', l: 'Different numbers of digits' }],
-    help: 'Different lengths teach that more digits means a bigger number.',
+    // 'some' (appended, lf-placevalue compare-opts 2026-11-21): about half the items the same count, half different, interleaved.
+    values: [{ v: 'equal', l: 'Same number of digits' }, { v: 'mixed', l: 'Different numbers of digits' }, { v: 'some', l: 'Mixed: some the same, some different' }],
+    help: 'Different lengths teach that a whole number with more digits is bigger, and that a longer decimal is not always bigger. Mixed puts both on one page.',
+});
+// compare's "Numbers to" as a LEVEL SET (lf-placevalue compare-opts, 2026-11-21): tick one or more sizes; the page deals
+// every ticked size, interleaved easy to hard. The old band values keep their meaning (a number at most the value) and an
+// old one-value code decodes as that one tick. 9,999,999 (numbers to ten million) is appended.
+const _pvCompareBand = () => {
+    const base = _pvBand([99, 999, 9999, 99999, 999999, 9999999], 999,
+        'How big the numbers are, from 2 digits up to 7 digits. A mixed page starts with the smallest.');
+    // (each value is the biggest number dealt, as before; the teacher reads the round number it stops below)
+    return levelSetOption({ ...base, values: base.values.map((x) => ({ v: x.v, l: (x.v + 1).toLocaleString('en-US') })),
+        mixWords: (labels) => `numbers to ${labels}` });
+};
+// compare's decimal places (a level set): Whole is the default; a decimal item keeps the band's bound (45.67 at 1,000),
+// with one whole digit fewer than the band allows, and deals the decimal traps on purpose (0.5 > 0.45: longer is not
+// bigger; 0.5 = 0.50).
+const _pvCompareDp = () => levelSetOption({
+    id: 'dp', label: 'Decimals', type: 'enum', default: 0, group: 'difficulty',
+    values: [{ v: 0, l: 'Whole' }, { v: 1, l: '1 place' }, { v: 2, l: '2 places' }, { v: 3, l: '3 places' }],
+    help: 'Tick Whole and a decimal size to mix them. A decimal has one digit fewer before the point (4.56 at 100, 45.67 at 1,000).',
+    mixWords: (labels) => `${labels.replace(/^Whole/, 'whole numbers')}${/^Whole/.test(labels) ? '' : ' of decimals'}`,
+    // the decimal skills that already exist: a link, never a second copy (owner request 1)
+    seeAlso: (v) => [
+        ...(v.some((d) => d === 1 || d === 2) ? [{ categoryId: 'decimals', skillId: 'compare_decimal' }] : []),
+        ...(v.includes(3) ? [{ categoryId: 'decimals', skillId: 'compare_thousandths' }] : []),
+    ],
 });
 const _pvOrderCount = () => ({
     id: 'count', label: 'How many numbers', type: 'enum', default: 3, group: 'difficulty',
@@ -770,7 +820,7 @@ const P9_PV_OPTIONS = {
         values: [{ v: 'largest', l: 'Largest first' }, { v: 'scrambled', l: 'Scrambled (5 + 300 + 20)' }],
         help: 'Scrambled parts are harder: the pupil has to put each part in its place.',
     }],
-    'placevalue:compare': [_pvBand([99, 999, 9999, 99999, 999999], 999), _pvCloseness(), _pvLengths()],
+    'placevalue:compare': [_pvCompareBand(), _pvCloseness(), _pvLengths(), _pvCompareDp()],
     'placevalue:order_least_to_greatest': [_pvBand([99, 999, 9999, 99999, 999999], 999), _pvOrderCount(), _pvCloseness(), _pvLengths()],
     'placevalue:order_greatest_to_least': [_pvBand([99, 999, 9999, 99999, 999999], 999), _pvOrderCount(), _pvCloseness(), _pvLengths()],
     'placevalue:place_value_disks': [_pvBand([99, 999, 9999], 999), {
@@ -918,7 +968,8 @@ export function pvBandFloor(categoryId, skillId, opts) {
  */
 export function pvBand(categoryId, skillId, opts, fallback = 0) {
     const o = normalizeOptions(categoryId, skillId, opts);
-    const own = Number(o.band);
+    // (a level set's ticks: the biggest one)
+    const own = Array.isArray(o.band) ? Math.max(...o.band.map(Number)) : Number(o.band);
     const band = Number.isFinite(own) && own > 0 ? own : fallback;
     return Math.max(band, pvBandFloor(categoryId, skillId, o));
 }
@@ -4250,7 +4301,7 @@ export function describePupilOptions(categoryId, skillId, opts) {
         if (def.type === 'set') {
             const all = def.values || [];
             const ls = all.filter((x) => (v || []).includes(x.v)).map((x) => x.l);
-            parts.push(`${def.label}: ${!ls.length ? 'any' : (ls.length === all.length && def.allLabel) ? def.allLabel : ls.join(', ')}`);
+            parts.push(`${def.label}: ${!ls.length ? 'any' : (ls.length === all.length && def.allLabel) ? def.allLabel : isLevelSet(def) && ls.length > 1 ? levelMixWords(ls) : ls.join(', ')}`);
             continue;
         }
         const hit = (def.values || []).find((x) => x.v === v);
@@ -4354,6 +4405,12 @@ export function normalizeOptions(categoryId, skillId, opts) {
             const byText = new Map(def.values.map(x => [String(x.v), x.v]));
             if (list) out[def.id] = list.map(x => legal.has(x) ? x : byText.has(String(x)) ? byText.get(String(x)) : x)
                 .filter(x => legal.has(x));
+            // A level set keeps at least one tick, in the def's order, each value once (the deal order is the value order).
+            if (def.levelSet && list) {
+                const order = def.values.map(x => x.v);
+                out[def.id] = [...new Set(out[def.id])].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+                if (!out[def.id].length) out[def.id] = def.default.slice();
+            }
         }
     }
     // A control another option overrides (`lockedBy`, count_by_tables "All 12 tables on one page")
@@ -4374,6 +4431,116 @@ export function packOptions(categoryId, skillId, opts) {
         if (JSON.stringify(v) !== JSON.stringify(dflt[k])) out[k] = v;
     }
     return out;
+}
+
+/** The level-set defs of a skill (a preset reads its host's). */
+export function levelSetDefs(categoryId, skillId) {
+    return optionsFor(categoryId, skillId).filter(isLevelSet);
+}
+
+/**
+ * Every combination of the ticked levels, easiest first: [{id: value, ...}], ordered by the sum of the values' positions in
+ * their defs (ties: the first level set's position first); with two level sets the first ones cover every tick. One combination when every level set has one tick.
+ */
+export function levelCombos(categoryId, skillId, opts) {
+    const defs = levelSetDefs(categoryId, skillId);
+    const o = normalizeOptions(categoryId, skillId, opts);
+    let combos = [{ c: {}, rank: [] }];
+    for (const def of defs) {
+        const order = def.values.map(x => x.v);
+        const ticks = Array.isArray(o[def.id]) && o[def.id].length ? o[def.id] : def.default;
+        const next = [];
+        for (const k of combos) for (const v of ticks) next.push({ c: { ...k.c, [def.id]: v }, rank: [...k.rank, order.indexOf(v)] });
+        combos = next;
+    }
+    const sum = (r) => r.reduce((a, b) => a + b, 0);
+    const lex = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+    combos.sort((x, y) => sum(x.rank) - sum(y.rank) || lex(x.rank, y.rank));
+    const sorted = combos.map(k => k.c);
+    if (defs.length < 2) return sorted;
+    // Two level sets ticked: the first combinations dealt cover every tick (100 whole, then 10,000,000 with 2 places), so a
+    // short page - a lesson - never holds the small sizes only; the rest follow, easiest first.
+    const out = [], left = sorted.slice(), seen = new Set();
+    const fresh = (c) => Object.entries(c).filter(([id, v]) => !seen.has(`${id}=${v}`)).length;
+    while (left.length) {
+        const top = Math.max(...left.map(fresh));
+        const c = left.splice(top ? left.findIndex((x) => fresh(x) === top) : 0, 1)[0];
+        Object.entries(c).forEach(([id, v]) => seen.add(`${id}=${v}`));
+        out.push(c);
+    }
+    return out;
+}
+
+/** True when any level set of the skill has two or more ticks. */
+export function isLevelMix(categoryId, skillId, opts) {
+    const o = normalizeOptions(categoryId, skillId, opts);
+    return levelSetDefs(categoryId, skillId).some(d => Array.isArray(o[d.id]) && o[d.id].length > 1);
+}
+
+/**
+ * Item `index`'s own options: each level set holds the one value the item deals (a one-item list), the combinations taken
+ * in turn, easiest first. `opts` with no mix comes back normalised and otherwise unchanged.
+ */
+export function levelsAt(categoryId, skillId, opts, index) {
+    const o = normalizeOptions(categoryId, skillId, opts);
+    const combos = levelCombos(categoryId, skillId, o);
+    const n = combos.length;
+    const i = ((Math.floor(Number(index) || 0) % n) + n) % n;
+    const out = { ...o };
+    for (const [id, v] of Object.entries(combos[i] || {})) out[id] = [v];
+    return out;
+}
+
+/** Item `index`'s place among the items of its own level combination (0, 1, 2 ... for each combination). */
+export function levelIndexAt(categoryId, skillId, opts, index) {
+    const n = Math.max(1, levelCombos(categoryId, skillId, opts).length);
+    return Math.floor((Math.floor(Number(index) || 0)) / n);
+}
+
+/**
+ * ONE LEVEL TICKED THAT IS A SKILL OF ITS OWN opens that skill (owner, 2026-11-21): "Numbers to" 10,000,000 alone is
+ * "Compare Numbers to 10,000,000". Returns `{skillId, opts}` (packed for that skill) when the options name another skill of
+ * the family than `skillId`, else null. Several ticks, or any other level moved off its default, belong to the host. Only a
+ * preset whose values are all level sets takes part, so no other preset ever switches.
+ */
+export function levelSwitch(categoryId, skillId, opts) {
+    const own = presetOf(categoryId, skillId);
+    const host = own ? own.skillId : skillId;
+    const defs = levelSetDefs(categoryId, host);
+    if (!defs.length) return null;
+    const ids = new Set(defs.map((d) => d.id));
+    const isLevelPreset = (p) => Object.keys(p.opts).every((id) => ids.has(id));
+    if (own && !isLevelPreset(own)) return null;
+    const full = normalizeOptions(categoryId, skillId, opts);
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const target = presetsOfHost(categoryId, host).find((id) => {
+        const p = presetOf(categoryId, id);
+        if (!isLevelPreset(p)) return false;
+        const want = normalizeOptions(categoryId, host, p.opts);
+        return defs.every((d) => want[d.id].length === 1 && same(full[d.id], want[d.id]));
+    }) || host;
+    return target === skillId ? null : { skillId: target, opts: packOptions(categoryId, target, full) };
+}
+
+/**
+ * The words for a mix of levels, '' when nothing is mixed: "within 100, 1,000 and 10,000 · whole + 2 places". A def may
+ * word its own mix with `mixWords(joined labels) -> string`; else its value labels are joined.
+ */
+export function levelSetLabel(categoryId, skillId, opts) {
+    const o = normalizeOptions(categoryId, skillId, opts);
+    const and = (ls) => (ls.length <= 1 ? ls.join('') : `${ls.slice(0, -1).join(', ')} and ${ls[ls.length - 1]}`);
+    const parts = [];
+    for (const def of levelSetDefs(categoryId, skillId)) {
+        const v = Array.isArray(o[def.id]) ? o[def.id] : [];
+        if (v.length < 2) continue;
+        const labels = def.values.filter(x => v.includes(x.v)).map(x => String(x.l));
+        // (the teacher line holds two lines: four sizes or more are named by their first and last)
+        // (only a run with no size left out: a gap in the ticks is always spelled out)
+        const run = def.values.map((x) => v.includes(x.v)).lastIndexOf(true) - def.values.findIndex((x) => v.includes(x.v)) + 1 === labels.length;
+        const words = labels.length > 3 && run ? `${labels[0]} \u2013 ${labels[labels.length - 1]} (${labels.length} sizes)` : and(labels);
+        parts.push(typeof def.mixWords === 'function' ? def.mixWords(words) : words);
+    }
+    return parts.join(' · ');
 }
 
 // ---------------------------------------------------------------------------
@@ -4504,6 +4671,7 @@ export function describeOptions(categoryId, skillId, opts) {
             // ("All three ways, mixed") than as the whole list spelled out on a dialog row.
             const text = !labels.length ? 'any'
                 : (labels.length === all.length && def.allLabel) ? def.allLabel
+                : isLevelSet(def) && labels.length > 1 ? levelMixWords(labels)
                 : labels.join(', ');
             parts.push(`${def.label}: ${text}`);
             continue;

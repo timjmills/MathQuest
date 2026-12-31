@@ -24,7 +24,7 @@ Sources:
 
 ## Summary
 
-- Skills mapped: 745 live skills; 636 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
+- Skills mapped: 746 live skills; 637 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
 - Database: 177 CCSS standards K-6 plus 61 lettered parts; 117 Wisconsin Essential Elements K-6.
 - **Full coverage: CCSS 77 of 177 standards FULL, 89 PARTIAL, 11 GAP** (tagged: 166). Counting leaves and lettered parts (217): 104 FULL, 91 PARTIAL, 22 GAP.
 - **Essential Elements: 81 of 117 FULL, 33 PARTIAL, 3 GAP** (tagged: 115).
@@ -1507,7 +1507,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Also tagged: `multiplication:mult_by_ten`, `multiplication:mult_by_hundred`, `placevalue:digit_value_unit_form`, `placevalue:ten_times_value`, `placevalue:one_tenth_value`, `placevalue:ten_times_story`
 - **4.NBT.A.2** — FULL. Read and write multi-digit whole numbers using base-ten numerals, number names, and expanded form. Compare two multi-digit numbers based on meanings of the digits in each place, using >, =, and < symbols to record the results of comparisons.  
   Taught by: Choose the Word Name (`placevalue:number_word_names`); Expanded Form (`placevalue:expand`); Compare Numbers (>, <, =) (`placevalue:compare`); Standard Form (`placevalue:combine`)  
-  Also tagged: `composing:number_chart_fill`, `placevalue:pv_digit_drag`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`, `placevalue:expanded_notation`, `placevalue:digit_value_notation`
+  Also tagged: `composing:number_chart_fill`, `placevalue:pv_digit_drag`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`, `placevalue:expanded_notation`, `placevalue:digit_value_notation`, `placevalue:compare_to_ten_million`
 - **4.NBT.A.3** — FULL. Use place value understanding to round multi-digit whole numbers to any place.  
   Taught by: Round to Nearest 1,000 (`number_sense:nearest_1000`); Round to Nearest 10,000 (`number_sense:nearest_10000`); Round to Nearest 100,000 (`number_sense:nearest_100000`); Round on a Number Line: Thousands (`number_sense:round_nl_thousands`)  
   Also tagged: `number_sense:round_nl_ten_thousands`, `number_sense:round_nl_hundred_thousands`, `number_sense:nearest_million`, `number_sense:round_sort_1000`, `number_sense:round_sort_10000`, `number_sense:round_sort_100000`, `number_sense:round_sort_million`, `number_sense:estimate_products`

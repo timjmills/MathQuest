@@ -211,7 +211,12 @@ export function practiceBlocksOf(data) {
  * shared by rows (print-sheet.js buildSheet).
  */
 export function practiceBlockSections(blocks, sk) {
-    return blocks.map((b) => {
+    // (a compare lesson on decimals with matching places: its second block stays so - 5.9 and 5.90 need the missing-0 rule, which
+    // only a page ticked for different digit counts teaches)
+    const so = (sk && sk.opts) || {};
+    const samePlaces = [].concat(so.dp || 0).some((d) => Number(d) > 0) && (so.lengths || 'equal') === 'equal';
+    return blocks.map((b0) => {
+        const b = samePlaces && b0.opts && b0.opts.lengths ? Object.assign({}, b0, { opts: Object.assign({}, b0.opts, { lengths: 'equal' }) }) : b0;
         const skill = b.opts ? Object.assign({}, sk, { opts: Object.assign({}, (sk && sk.opts) || {}, b.opts) }) : sk;
         const [count, cols] = b.shape;
         return Object.assign({ skills: [skill], count, columns: cols, noCap: true, pageCap: count, blockShare: Math.ceil(count / cols) },

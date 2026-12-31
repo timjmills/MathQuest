@@ -127,15 +127,25 @@
     "patTask": "4U",
     "patShow": "4V",
     "growShape": "4W",
+    "zeros": "3N",
+    "tenChoice": "4J",
+    "writeValue": "4L",
+    "answerAs": "4M",
     "msChoose": "4T",
+    "amEdges": "5V",
+    "amForm": "5W",
+    "vocabTask": "6C",
+    "vocabGrade": "6D",
+    "vocabSet": "6E",
+    "dp": "6F",
     "mtForm": "4X",
     "mtPair": "4Y",
     "mtBracket": "4Z",
     "mtBand": "5X",
-    "mnTask": "6F",
-    "mnDenoms": "6G",
-    "mnWholes": "6H",
-    "mnForm": "6J"
+    "mnTask": "6G",
+    "mnDenoms": "6H",
+    "mnWholes": "6J",
+    "mnForm": "6K"
   },
   "blocks": {
     "0": {
@@ -204,7 +214,9 @@
       "10": "A",
       "11": "B",
       "12": "C",
-      "13": "D"
+      "13": "D",
+      "14": "E",
+      "15": "F"
     },
     "notation": {
       "stacked": "S",
@@ -538,7 +550,10 @@
     },
     "lengths": {
       "equal": "E",
-      "mixed": "M"
+      "mixed": "M",
+      "same": "S",
+      "shorter": "H",
+      "some": "B"
     },
     "count": {},
     "source": {
@@ -813,7 +828,37 @@
       "squares": "S",
       "mixed": "M"
     },
+    "zeros": {
+      "off": "F",
+      "on": "N"
+    },
+    "tenChoice": {
+      "two": "T",
+      "four": "F"
+    },
+    "writeValue": {},
+    "answerAs": {
+      "unit": "U",
+      "value": "V"
+    },
     "msChoose": {},
+    "amEdges": {
+      "given": "G",
+      "blank": "B",
+      "mixed": "M"
+    },
+    "amForm": {
+      "sign": "S",
+      "long": "L",
+      "fraction": "F"
+    },
+    "vocabTask": {
+      "match3": "M",
+      "pick3": "P"
+    },
+    "vocabGrade": {},
+    "vocabSet": {},
+    "dp": {},
     "mtForm": {
       "solve": "S",
       "both": "B",
@@ -889,7 +934,10 @@
     "msCheck": "bool",
     "familyChart": "bool",
     "patShow": "bool",
-    "msChoose": "bool",
+    "writeValue": "bool",
+    "vocabGrade": "decimal",
+    "vocabSet": "decimal",
+    "dp": "decimal",
     "mtBracket": "bool",
     "mtBand": "decimal",
     "mnWholes": "decimal"

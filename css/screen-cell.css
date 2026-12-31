@@ -1139,6 +1139,9 @@ html body .problem-card.mq-wscard.mq-wscard .mq-scell .k2-cell.k2-count > div[st
     --ws-digit: var(--mq-digit); --ws-text: var(--mq-text); --ws-zone: var(--mq-text); }
 .mq-scell .mq-kittwin .pv-cell { display: block; max-width: 100%; margin: 4px auto; }
 .mq-scell .mq-kittwin .ws-eq { flex-wrap: wrap; row-gap: 8px; align-items: center; justify-content: center; max-width: 100%; }
+/* A compare line is read left to right in one line ("2,354,323 ( ) 4,007,040"): it never wraps the second number under the first;
+   the worksheet takes fewer columns instead (worksheet.js _wsFitCard). */
+.mq-scell .mq-kittwin .ws-eq.pv-compare { flex-wrap: nowrap; }
 .mq-scell .mq-kittwin .pv-numeral { max-width: 100%; }
 .mq-scell .mq-kittwin .pv-tracks td { line-height: 1.15; }
 /* a slot not taken by an input (a card answering with buttons) still reads as the paper's slot */

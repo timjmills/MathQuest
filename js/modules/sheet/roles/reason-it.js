@@ -85,7 +85,9 @@ export function prepare(it, info = {}) {
     // the WRONG panel draws with the wrong answer's own slots (its sign, its numbers), as Error Analysis does: given only the value,
     // a word-work story printed an "added" wrong answer under the item's minus sign (11 - 2 = 13; lf-builds via the lead, SIGNMATCH)
     const wrongSlots = wrong.slots && typeof wrong.slots === 'object' ? wrong.slots : null;
-    let work = (c, o, v, slots) => it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: twoCol ? 1 : sentence || column ? 2 : 3, shown: v, prompt: false }, slots ? { shownSlots: slots } : {}, sentence || column ? { payload: { noStory: true } } : {}, amStacked ? { payload: { noWork: true } } : {}));
+    // (a one-line compare: its own 4 mm gaps in the panel, where the three-across gap left 1.5 mm each side of the circle at L)
+    const line = !!(it.footprint && it.footprint.inkHMm);
+    let work = (c, o, v, slots) => it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: twoCol ? 1 : sentence || column ? 2 : 3, shown: v, prompt: false }, slots ? { shownSlots: slots } : {}, sentence || column ? { payload: { noStory: true } } : line ? { payload: { gapMm: Number((it.footprint || {}).inkWMm) > 110 ? 2.6 : 4 } } : {}, amStacked ? { payload: { noWork: true } } : {}));
     const story = (c) => (pwBarsOnce ? `<div class="mq-abstory" style="margin:0 0 3mm;padding:max(0mm, var(--ws-koin, 0mm)) 0 0">${it.render(Object.assign({}, c, { state: 'blank' }), { cols: 1, prompt: false, payload: { form: 'bars', _barsRow: LIVE_W_MM - 16 } })}</div>` : sentence || column ? `<div class="mq-abstory" style="margin-bottom:3mm;">${it.render(Object.assign({}, c, { state: 'blank' }), { cols: 2, prompt: false, payload: column ? { storyOnly: true } : { noFrame: true, bar: false } })}</div>` : '');
     // A worked line wider than half the room beside the response (an across "72 ÷ 9 = 8" at L:
     // div_facts' Standard form, critic R1 follow-up) puts B UNDER A, so neither runs out of its
@@ -165,17 +167,26 @@ export function prepare(it, info = {}) {
     const ringsBeside = chainEq && place.kind !== 'one' && workW > halfBeside && workW <= (LIVE_W_MM - 30 - 6) / 2;
     // (a page of ones to 3 wholes - `fullRow`, gen-fractions.js: four part boxes need half the cell, so every item takes it, one panel width a page)
     const onesRow = partition && !!it.q.cell.payload.fullRow && it.q.cell.payload.form === 'ones';
-    const under = !full && !legacy && !twoCol && !ringsBeside && (story1 || onesRow ? true : workW > halfBeside && workW <= halfCell);
-    const wide = !full && (legacy || twoCol || (!under && !ringsBeside && workW > halfBeside));
+    // (a compare line keeps 3 mm more a side beside the response; and a page of several ticked levels lays every pair out one way -
+    // UNDER - never the short numbers beside their answer and the long ones over it)
+    // (and where the widest pair its ticks can deal is too wide for half a cell, every pair is stacked: A over B)
+    const stackAll = line && Math.max(workW, Number(fp.pageInkWMm) || 0) > halfCell;
+    // (and one wider than the panel beside the answer column - 172,928.38 ( ) 789,428.12 at L - takes the full width: the answer row
+    // goes under both panels, on every problem of the page)
+    const stackWide = stackAll && Math.max(workW, Number(fp.pageInkWMm) || 0) > LIVE_W_MM - 52 - 10 - 10;
+    const lineUnder = line && !stackAll && (workW + 6 > halfBeside || !!(it.q && it.q.pv && it.q.pv.levelMix));
+    const under = !full && !legacy && !twoCol && !stackAll && !ringsBeside && (story1 || onesRow ? true : lineUnder || (workW > halfBeside && workW <= halfCell));
+    const wide = !full && (legacy || twoCol || stackAll || (!under && !ringsBeside && workW > halfBeside));
     const at = (col, row) => (wide ? ` style="grid-column:${col};grid-row:${row}"` : '');
     // the A / B block centres in a cell its row stretches (the cell is 57 / 76 / 113.5 mm by PT-RSN-1 whatever the problem's
     // height): the white splits above and below, never one band under short work (critic r1/r2 R11; owner CL-4b, 2026-11-12)
     const abStyle = full ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : under ? `margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:${onesRow ? 1 : 4}mm`
         : twoCol ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
+        : stackWide ? 'margin-top:auto;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : wide ? `${legacy ? 'margin-top:auto;margin-bottom:auto' : 'margin-top:0;margin-bottom:auto'};grid-template-columns:1fr ${!legacy && place.kind !== 'one' ? 'auto' : 'minmax(52mm,auto)'};row-gap:3mm`
             : `margin-top:auto;margin-bottom:auto${ringsBeside ? ';grid-template-columns:1fr 1fr 30mm;column-gap:3mm' : ''}`;
-    const respStyle = under || full ? 'grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:10mm'
+    const respStyle = under || full || stackWide ? 'grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:10mm'
         : wide ? 'grid-column:2;grid-row:1 / 3;justify-content:flex-start' : 'justify-content:flex-start';
     // (UNDER, the response row centres under the pair - critic r6d N1. A column STORY puts the response BESIDE the story instead:
     // the story takes two thirds of the line, and the row under the panels held a Grade 2 story to one item a page at L, critic
@@ -200,7 +211,7 @@ export function prepare(it, info = {}) {
     // to 32 % - ws-empty-band EB-BAND)
     // (a count row's three-line panels at L: the gutter tag too - with the tag band each item stood 115 mm, over L's 113.5 mm
     // cell, and the page held ONE item; ws-cell-checks LONE-PAGE, lf-ops-props cbt r2)
-    const stackTagOf = (c) => (wide && !legacy && c && (c.size !== 'L' || it.template === 'count-row') ? ';padding:2.5mm 2mm 2.5mm 11mm;align-items:flex-start' : '');
+    const stackTagOf = (c) => (wide && !legacy && c && (c.size !== 'L' || it.template === 'count-row') ? `;padding:2.5mm 2mm 2.5mm 11mm;align-items:${line ? 'center' : 'flex-start'}` : '');
     const boxAt = (c, col, row) => (stackTagOf(c) ? ` style="grid-column:${col};grid-row:${row}${stackTagOf(c)}"` : at(col, row));
     // (critic cbt r1 D6: wrapToCell + a fractional column count make the row take MORE LINES at the size's own box width - it
     // squeezed six boxes a line to 8-10 mm, two-digit numbers touching the box sides; count-row narrowLive caps at 186 / c - 14)
@@ -226,7 +237,7 @@ export function prepare(it, info = {}) {
     // number tab at L - ws-empty-band TAB-CLEAR, lf-algebra mixed_numbers_intro)
     // (`panelKo`, a footprint's opt-in: the same start for a three-factor chain, whose A panel stood 0-0.7 mm from the number tab at L)
     // (and a FULL area model's A panel, which starts at the cell's top-left beside the number tab - ws-empty-band TAB-CLEAR)
-    const koTop = it.template === 'count-row' || amStacked || (it.footprint && it.footprint.panelKo) || (partition && !pwBarsOnce) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
+    const koTop = it.template === 'count-row' || amStacked || (it.footprint && it.footprint.panelKo) || (partition && !pwBarsOnce) || (line && wide) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
     const render = (c, o = {}) => head(c) + `<div class="mq-ab" style="${abStyle}${koTop}">`
         + `<div class="mq-abbox"${boxAt(c, 1, 1)}><span class="mq-abtag">A</span>${work(c, o, aRight ? correct : wrong.value, aRight ? null : wrongSlots)}</div>`
         + `<div class="mq-abbox"${boxAt(c, 1, 2)}><span class="mq-abtag">B</span>${work(c, o, aRight ? wrong.value : correct, aRight ? wrongSlots : null)}</div>`

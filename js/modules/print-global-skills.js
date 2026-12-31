@@ -1,7 +1,7 @@
 import { state } from './state.js';
 import { DOMAINS, SKILLS, visibleSkills, getSkillGrade, gradeCircleHTML, gradeCircleText, isMixedMetaSkill, getMixedSkillCount } from './data.js';
-import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, skillOptionsSummaryHTML } from './skill-options-ui.js';
-import { searchSkillIndex } from './skill-search.js';
+import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, skillOptionsSummaryHTML, swapListRow } from './skill-options-ui.js';
+import { searchSkillIndex, skillIndexEntry } from './skill-search.js';
 
 // The Add Skills list is an options host: a skill row gets the ⚙ Options panel. Values live in
 // the set's option store, so Play / Print / Quiz from this list honour them.
@@ -10,6 +10,7 @@ registerSkillOptionsHost('global', {
         const it = window.globalSkillsList && window.globalSkillsList[i];
         return it && it.type === 'skill' ? { categoryId: it.categoryId, skillId: it.id } : null;
     },
+    swap: (i, to) => swapListRow(window.globalSkillsList, i, to, skillIndexEntry(to.categoryId, to.skillId)),
     rerender: () => renderGlobalSkillsList(),
 });
 

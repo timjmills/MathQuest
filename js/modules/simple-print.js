@@ -1580,6 +1580,14 @@ function onClick(e) {
             S.probes = {};
             render();
             schedule(0);
+        }, onSwap: (to) => {
+            if (!S || S.list[i] !== s || S.list.some((x) => x !== s && x.categoryId === to.categoryId && x.skillId === to.skillId)) return false;
+            s.categoryId = to.categoryId; s.skillId = to.skillId; s.opts = to.opts || {};
+            s.label = labelOf(s);
+            S.probes = {};
+            render();
+            schedule(0);
+            return true;
         } });
         return;
     }

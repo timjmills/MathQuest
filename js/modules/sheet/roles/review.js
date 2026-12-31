@@ -70,7 +70,8 @@ function sectionFit(items, ctx) {
 export function mainSet(main, ctx) {
     const opts = [AUTO_COLS[ctx.size], 3, 2, 1].filter((c, i, a) => a.indexOf(c) === i && c <= AUTO_COLS[ctx.size]);
     if (bestCols(main, opts, ctx) > 1) return main;
-    const keep = main.filter((it) => fitsAt([it], 2, ctx));
+    // (a page of several ticked levels keeps every level, the wide ones too: generator flag `pv.levelMix`)
+    const keep = main.filter((it) => fitsAt([it], 2, ctx) || !!(it.q && it.q.pv && it.q.pv.levelMix));
     return keep.length >= 2 && keep.length * 2 >= main.length ? keep : main;
 }
 

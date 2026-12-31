@@ -773,7 +773,7 @@ const ROWS = [
     ["Y6.B1.S3","Read and write numbers to 10,000,000","5","Place value",["5.NBT.A.1","4.NBT.A.2"],["M.EE.5.NBT.1","M.EE.4.NBT.2"],"placevalue","pv",[],[],"native"],
     ["Y6.B1.S4","Powers of 10","5","Place value",["5.NBT.A.2"],["M.EE.5.NBT.2"],"placevalue","pv",["placevalue:place_value_10x"],[],"native"],
     ["Y6.B1.S5","Number line to 10,000,000","5","Place value",["5.NBT.A.1"],["M.EE.5.NBT.1"],"placevalue","line",[],[],"native"],
-    ["Y6.B1.S6","Compare and order any integers","5","Place value",["4.NBT.A.2"],["M.EE.4.NBT.2"],"placevalue","pv",["integers:order_negatives","placevalue:compare","placevalue:order_least_to_greatest"],[],"native"],
+    ["Y6.B1.S6","Compare and order any integers","5","Place value",["4.NBT.A.2"],["M.EE.4.NBT.2"],"placevalue","pv",["integers:order_negatives","placevalue:order_least_to_greatest"],["placevalue:compare_to_ten_million"],"native"],
     ["Y6.B1.S7","Round any integer","5","Place value",["4.NBT.A.3"],["M.EE.4.NBT.3"],"placevalue","line",["number_sense:nearest_100000","number_sense:nearest_million","number_sense:round_sort_million"],[],"native"],
     ["Y6.B1.S8","Negative numbers","5","Place value",["6.NS.C.6","6.NS.C.7"],["M.EE.6.NS.6","M.EE.6.NS.7"],"placevalue","line",["integers:number_line_int","integers:compare_int","integers:order_negatives"],[],"native"],
     ["Y6.B2.S1","Add and subtract integers","5","Addition, subtraction, multiplication and division",["4.NBT.B.4"],["M.EE.4.NBT.4"],"multdiv","fact",["addition:add_1m_mixed","subtraction:sub_1m_mixed"],[],"native"],
