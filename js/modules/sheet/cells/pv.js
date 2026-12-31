@@ -857,9 +857,10 @@ function pvRenderBody(p, ctx0) {
                             return on ? boxed(ch, col(mk.digits.ink), /[,.]/.test(chs[j + 1] || '') ? 'comma' : true) : ch;   // (a comma stays with its digit)
                         });
                         // (the missing 0: the digit a step names is not written - 46.5 beside 46.53 - so it is put on in grey, boxed)
+                        const wholeN = chars.includes('.') ? chars.indexOf('.') : chars.length;
                         if (p.whole && !all && mk.digits && Number(mk.digits.value) >= di) {
                             const at = Number(mk.digits.value), zero = '<span style="color:#949494">0</span>';
-                            if (!chars.includes('.')) chars.push('.');
+                            if (!chars.includes('.')) chars.push('<span style="color:#949494">.</span>');
                             while (di < at) { chars.push(zero); di++; }
                             chars.push(boxed(zero, col(mk.digits.ink), true));
                         }
@@ -868,7 +869,7 @@ function pvRenderBody(p, ctx0) {
                         const up = mk.digits ? 1.6 : 0.3;
                         const brace = !p.whole || p._noCount || !mk.count ? '' : `<span style="position:absolute;left:0;right:0;top:-${up + 0.9}mm;height:0.9mm;border:1pt solid ${col(mk.count.ink)};border-bottom:0;"></span>`
                             + `<span data-pv-mark="count" style="position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + ${up + 1.6}mm);white-space:nowrap;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;color:${col(mk.count.ink)};">${words}</span>`;
-                        const dot = brace ? chars.indexOf('.') : -1, end = dot < 0 ? chars.length : dot;
+                        const end = wholeN;
                         const body0 = brace ? `<span style="position:relative;display:inline-block;">${chars.slice(0, end).join('')}${brace}</span>${chars.slice(end).join('')}` : chars.join('');
                         const body = all ? boxed(body0, col(mk.digits.ink), false) : body0;
                         const cnt = `<span ${p.whole ? '' : 'data-pv-mark="count" '} style="display:block;font-weight:400;font-size:${pt(m.textPt)};line-height:1.2;margin-bottom:${(mk.digits ? 2.6 : 1.2) + (p.whole ? (mk.digits ? 0.5 : 0.4) : 0)}mm;color:${mk.count ? col(mk.count.ink) : 'transparent'};">${p.whole ? '&nbsp;' : words}</span>`;

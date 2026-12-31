@@ -1192,7 +1192,7 @@ export function modelPayloadOf(it, o, count = false) {
     const gap = !count && over > 0 ? { gapMm: Math.max(1.5, Math.round((4 - over / 2) * 10) / 10) } : {};
     return t && t.modelPayload ? { payload: Object.assign({}, o && o.payload, gap, t.modelPayload(it.q.cell.payload || {}, providerWorkedSteps(it, 6), count)) } : {};
 }
-function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } = {}) {
+function fadeRender(it, stage, ans, { hint = true, hintMm = 0, lines = true, side = false } = {}) {
     // (`side`: a two-cell Model, its working beside the drawing - sideLinesOf, GUIDED-MODEL-SPAN)
     const work = stage === 'model' && lines ? workHtml(side ? sideLinesOf(it) : workLinesOf(it), it) : '';
     const cue = (html0) => {
@@ -1206,8 +1206,8 @@ function fadeRender(it, stage, ans, { hint = true, lines = true, side = false } 
     // A framed hint's gap ("The short hand has passed ___.") is a short grey rule, never
     // underscore characters (SL-6).
     const hintHtml = gluePlaces(esc(hintLine).replace(/_{3}/g, '<span class="mq-hintgap" aria-label="gap"></span>'), it);
-    // (three across, a compare hint keeps two lines' room, so the row's circles stand level; critic r7 D4)
-    const withHint = (html, o) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o && o.cols >= 3 ? ' style="min-height:2.5em"' : ''}>${hintHtml}</div></div>`;
+    // (a compare hint keeps the room its row was given - two lines three across - so the row's circles stand level; critic r7 D4, r8 D1)
+    const withHint = (html, o) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o ? ` style="min-height:${o.cols >= 3 ? '2.5em' : `${Math.max(0, hintMm - 2).toFixed(1)}mm`}"` : ''}>${hintHtml}</div></div>`;
     return (c, o) => {
         if (c.state !== 'blank') {
             const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
@@ -1316,7 +1316,7 @@ export function plan(input = {}) {
         // its row - the row stretch (rowLimit) left a 35 % band under each top-aligned stack, the Model's included)
         const mid = (tightAll && stage !== 'model') || fit.span2 || stackPage
             ? Object.assign({}, cell, { cellStyle: [cell.cellStyle || '', 'justify-content:center'].filter(Boolean).join(';') }) : cell;
-        return planItem(mid, { cols, level, render: fadeRender(it, stage, ans, { hint: !!fit.hint, lines: !fit.noLines, side: span2It }), model: stage === 'model', nolabel: stage === 'model' });
+        return planItem(mid, { cols, level, render: fadeRender(it, stage, ans, { hint: !!fit.hint, hintMm: Number(fit.hint) || 0, lines: !fit.noLines, side: span2It }), model: stage === 'model', nolabel: stage === 'model' });
     });
     const stepsBand = () => {
         const cls = `mq-steps-rows${fit.steps.length <= 2 ? ' mq-steps-one' : ''}`;

@@ -23,6 +23,7 @@
 // STEP-COVERS   its Steps decide every pair, 576 and 595 too: the first different digit from the left (r4 D2, r5 D2).
 // KEY-SAME      the key's worked example and first lesson try carry the pupil page's marks in the same places (r6 D2).
 // LENGTHS-LIVE  "different digit counts" ticked deals such a pair, and the missing-0 step has a pair that needs it (r7 D5).
+// CIRCLE-LEVEL  the circles of the Guided page's first row, the Model's too, stand within 1 mm (r8 D1).
 // HINT-WRAP     a hint never leaves one word on its last line (r7 D4).
 // MODEL-MARKS   the Guided and Opener Model draws its working, and the first try's hint never shows the sign (r5 D3, D4).
 // MODEL-FULL    a Scripted Model of states that leave room for a second example prints it: never 60 % white (r4 D4).
@@ -130,7 +131,12 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             const low = [...document.querySelectorAll('.ws-page')].filter((p) => { const f = p.querySelector('.ws-foot') || p.querySelector('footer'), b = p.querySelector('.ws-body'); if (!f || !b) return true; return [...b.querySelectorAll('.ws-grid, .ws-say, .ws-band, .ws-cell')].some((x) => box(x).bottom > box(f).top + 1); }).length;
             let lone = '';
             document.querySelectorAll('.mq-hintline').forEach((h) => { const n = h.firstChild; if (!n || n.nodeType !== 3) return; const lines = []; const t = n.textContent; for (let i = 0; i < t.length; i++) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const q = g.getClientRects()[0]; if (!q) continue; if (!lines.length || q.top > lines[lines.length - 1].top + 3) lines.push({ top: q.top, s: '' }); lines[lines.length - 1].s += t[i]; } if (lines.length > 1 && lines[lines.length - 1].s.trim().split(/\s+/).length < 2) lone = lines[lines.length - 1].s; });
-            return { lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const row = [...document.querySelectorAll('.mq-hintline')].map((h) => h.closest('.ws-cell')).filter(Boolean);
+            const tops = row.length ? [document.querySelector('.pv-compare'), ...row.map((c) => c.querySelector('.pv-compare'))].filter((e) => e && Math.abs(box(e.closest('.ws-cell')).top - box(row[0]).top) < 3).map((e) => box(e.querySelector('[data-ws-slot]')).top) : [];
+            const gapT = tops.length ? (Math.max(...tops) - Math.min(...tops)) / mm : 0;
+            const uneven = gapT > 1 ? gapT.toFixed(1) : '';
+            const added = [...document.querySelectorAll('.pv-compare')].slice(0, 3).map((e) => [...e.querySelectorAll('[data-pv-mark="digit"] span[style*="949494"]')].map((x) => x.textContent.trim()).filter(Boolean).join('')).filter(Boolean).join(' ');
+            return { uneven, added, lone, off, marked, hint, low, panel, white, model, plain, foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
         const dec = (opts.dp || []).some((d) => d > 0);
         if (on('BODY-FITS') && got.low) bad.push(`BODY-FITS ${at}: the work reaches the foot of the page`);
@@ -147,6 +153,11 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             if (!two.some(([a, b]) => a[0].length !== b[0].length || a[1].length !== b[1].length)) bad.push(`LENGTHS-LIVE ${at}: "different digit counts" and every pair has the same`);
             const needs = ([a, b]) => { const n = Math.min(a[1].length, b[1].length); return a[0] === b[0] && a[1].length !== b[1].length && a[1].slice(0, n) === b[1].slice(0, n); };
             if (/It is 0\./.test(got.text) && !two.some(needs) && !/0/.test(got.model.join(''))) bad.push(`LENGTHS-LIVE ${at}: the missing-0 step and no pair that needs it`);
+        }
+        if (on('CIRCLE-LEVEL') && got.uneven) bad.push(`CIRCLE-LEVEL ${at}: the circles of the first Guided row are ${got.uneven} mm apart`);
+        if (on('LENGTHS-LIVE') && role === 'lesson' && opts.lengths && opts.lengths !== 'equal') {
+            if (!/More (whole-part )?(digits )?(is bigger|wins)|More digits wins/i.test(got.text)) bad.push(`LENGTHS-LIVE ${at}: no line for two different digit counts`);
+            if (dec && !/0$/.test(got.added)) bad.push(`LENGTHS-LIVE ${at}: the chart's example never puts on the missing 0`);
         }
         if (on('HINT-WRAP') && got.lone) bad.push(`HINT-WRAP ${at}: the hint's last line is "${got.lone}"`);
         if (on('KEY-SAME') && got.marks && r.key) {

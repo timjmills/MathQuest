@@ -807,9 +807,9 @@ const compareDec = (missing, most) => Object.assign({}, COMPARE_WHOLE, {
     sayValues: (q) => { const v = COMPARE_WHOLE.sayValues(q); return v && [f(v[0]), v[1], f(v[2])]; },
     // (one routine that decides every pair of the page - 576 and 595, 16.5 and 30.4, 75.8 and 75.03 - critic r5 D2)
     steps: ['Count the whole-part digits: more is bigger.', 'Same count: find the first different digit from the left.', ...(missing ? ['No digit there? It is 0.'] : []), 'Bigger digit, bigger number. All the same? Write =.'],
-    remember: missing ? 'Whole parts first. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
+    remember: missing ? 'More whole-part digits is bigger. No digit there? It is 0.' : `Whole parts first. Then ${DEC_PLACE.slice(0, most).join(', then ')}.`,
     lessonRule: missing ? 'No digit there? It is 0. So 4.5\u00a0=\u00a04.50.' : 'Whole parts first. Then the first different digit.',
-    lessonSteps: ['Count the whole-part digits.', 'Find the first different digit.', 'Write <\u00a0or\u00a0>. All the same? Write\u00a0=.'],
+    lessonSteps: [missing ? 'Count the whole-part digits. More is bigger.' : 'Count the whole-part digits.', 'Find the first different digit.', 'Write <\u00a0or\u00a0>. All the same? Write\u00a0=.'],
 });
 
 /** A step's own Guided hint: where to look, never the sign (PT 2.3 "holds none of its answer"; critic r5 D3). */
