@@ -66,9 +66,13 @@ const OPS_DF = 'Lane lf-ops, division:div_facts: support-aid print pages narrow 
 const OPS_DF_IDS = [
     'division:div_facts',
 ];
-const PVC = 'Lane lf-placevalue week 2, placevalue:compare: critic compare r1 FAIL, r2 FAIL, r3 FAIL (one 7: N9 wrap), round-cap root cause + r4 PASS (independent Opus medium critics; every page type at M / L - print S dropped, owner 2026-11-13 - every option value of the signed pv card, card 1280 / 820, worksheet, quiz via the quiz builder >= 8; changed passed pages B1-B3 re-graded PASS; engine / role findings recorded, not held, lead D3); design/audit/runs/lf-placevalue/critic-compare1.md .. critic-compare4.md, 2026-11-13';
+const PVC = 'Lane lf-placevalue week 2, placevalue:compare: critic compare r1 FAIL, r2 FAIL, r3 FAIL (one 7: N9 wrap), round-cap root cause + r4 PASS (independent Opus medium critics; every page type at M / L - print S dropped, owner 2026-11-13 - every option value of the signed pv card, card 1280 / 820, worksheet, quiz via the quiz builder >= 8; changed passed pages B1-B3 re-graded PASS; engine / role findings recorded, not held, lead D3); design/audit/runs/lf-placevalue/critic-compare1.md .. critic-compare4.md, 2026-11-13; tick-one-or-more levels re-graded, r11 PASS (see PVCM), 2026-12-31';
 const PVC_IDS = [
     'placevalue:compare',
+];
+const PVCM = 'Lane lf-placevalue, Compare Numbers levels (options Numbers to / Decimals tick-one-or-more, Digit counts; preset placevalue:compare_to_ten_million): independent medium critics, r1 .. r11, narrow re-checks of what failed only; every page type at M / L, card, worksheet and quiz at 820 / 1280 / 1366, lowest score 8; design/audit/runs/lf-placevalue/critic-compare-levels.md, 2026-12-31';
+const PVCM_IDS = [
+    'placevalue:compare_to_ten_million',
 ];
 const C120 = 'Lane lf-builds, chart_120 (composing:hundreds_chart_fill band 120 + preset composing:chart_to_120, signed chartwindow card): critic r1 FAIL, r2 FAIL (N1-N3; round-cap root cause, checks MODEL-STATE-MARKS / CROSS-GIVEAWAY screen / SAY-AGREE frames), r3 PASS (independent Opus medium critics; every offered page type at M / L, card 1366 / 820, worksheet and quiz 1366 / 820 >= 8; routed lesson-anchor / guided / pre-skill-check bands to lf-engine / lf-roles); design/audit/runs/lf-builds/chart120/critic-r1.md .. critic-r3.md, 2026-11-14; lesson packet with the chart to 20 / 30 / 40 / 50: critic short r1 FAIL, r2 FAIL (Mixed page), r3 PASS 2026-12-31, design/audit/runs/lf-builds/chart120/critic-short-r3-mixed.md';
 const C120_IDS = [
@@ -88,5 +92,5 @@ const SZ_IDS = [
     'multiplication:area_model_2by2',
     'multiplication:area_model_3by2',
 ];
-export const REDESIGN_PASSED = new Set([...IDS, ...LD_IDS, ...VQ_IDS, ...VQ5_IDS, ...PV_IDS, ...PV3C_IDS, ...PV4_IDS, ...VOC_IDS, ...OPS_DF_IDS, ...PVW_IDS, ...PVC_IDS, ...C120_IDS, ...CBT_IDS, ...SZ_IDS]);
-export const REDESIGN_EVIDENCE = Object.fromEntries([...IDS.map((id) => [id, S3]), ...VQ_IDS.map((id) => [id, VQ]), ...VQ5_IDS.map((id) => [id, VQ5]), ...LD_IDS.map((id) => [id, LD]), ...PV_IDS.map((id) => [id, PV]), ...PV3C_IDS.map((id) => [id, PV3C]), ...PV4_IDS.map((id) => [id, PV4]), ...VOC_IDS.map((id) => [id, VOC]), ...OPS_DF_IDS.map((id) => [id, OPS_DF]), ...PVW_IDS.map((id) => [id, PVW]), ...PVC_IDS.map((id) => [id, PVC]), ...C120_IDS.map((id) => [id, C120]), ...CBT_IDS.map((id) => [id, CBT]), ...SZ_IDS.map((id) => [id, SZ])]);
+export const REDESIGN_PASSED = new Set([...IDS, ...LD_IDS, ...VQ_IDS, ...VQ5_IDS, ...PV_IDS, ...PV3C_IDS, ...PV4_IDS, ...VOC_IDS, ...OPS_DF_IDS, ...PVW_IDS, ...PVC_IDS, ...PVCM_IDS, ...C120_IDS, ...CBT_IDS, ...SZ_IDS]);
+export const REDESIGN_EVIDENCE = Object.fromEntries([...IDS.map((id) => [id, S3]), ...VQ_IDS.map((id) => [id, VQ]), ...VQ5_IDS.map((id) => [id, VQ5]), ...LD_IDS.map((id) => [id, LD]), ...PV_IDS.map((id) => [id, PV]), ...PV3C_IDS.map((id) => [id, PV3C]), ...PV4_IDS.map((id) => [id, PV4]), ...VOC_IDS.map((id) => [id, VOC]), ...OPS_DF_IDS.map((id) => [id, OPS_DF]), ...PVW_IDS.map((id) => [id, PVW]), ...PVC_IDS.map((id) => [id, PVC]), ...PVCM_IDS.map((id) => [id, PVCM]), ...C120_IDS.map((id) => [id, C120]), ...CBT_IDS.map((id) => [id, CBT]), ...SZ_IDS.map((id) => [id, SZ])]);

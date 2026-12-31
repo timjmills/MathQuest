@@ -30,7 +30,7 @@ import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
-import { factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
+import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
 import { mergedSkillFor } from './skill-aliases.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
@@ -45,7 +45,7 @@ import { plan as morePracticePlan, letterSeed } from './sheet/roles/more-practic
 import { normKeyOptions, shortKeyRows, renderShortKey, tagKeyAnswers, answerText } from './sheet/roles/key-short.js';
 import { composePractice, renderPlan, SHEET_ENGINE_CSS, skillWords, splitCellH, splitPairH, fineSplit, GRID_BORDERS_MM } from './sheet/roles/practice.js';
 import { onePageRows, setOnePagePaper, ONE_PAGE_ITEMS } from './count-rows.js';
-import { resolveSectionLayout, resolveBandedLayout, cellWidthMm, LIVE_W_MM, bodyHeightMm, instructionMm, autoFitsAt, itemInfo, itemCap, DENSE_MAX_COLS_AT, DENSE_MAX_COLS, groupByHeight, packByHeight, measuredH, NO_STRETCH_ROOM } from './sheet/layout.js';
+import { resolveSectionLayout, resolveBandedLayout, cellWidthMm, LIVE_W_MM, bodyHeightMm, instructionMm, autoFitsAt, itemInfo, itemCap, DENSE_MAX_COLS_AT, DENSE_MAX_COLS, groupByHeight, packByHeight, measuredH, NO_STRETCH_ROOM, crowdsLevels, stallsLevels } from './sheet/layout.js';
 import { paginate } from './sheet/paginate.js';
 import { ROLE_MODULES, ROLE_ALIASES } from './sheet/roles/index.js';
 import { tagLine as lessonTagLine, CASE_TESTS as LESSON_CASE_TESTS } from './sheet/roles/lesson.js';
@@ -2933,6 +2933,42 @@ function optionTitle(sk, baseICan) {
     return optionTitleBase(sk, baseICan);
 }
 
+/**
+ * A page of ticked levels (skill-options.js level sets): `levelMix` names a mix on the teacher line, and Compare Numbers takes
+ * the level and standard of what is ticked - a page of decimals is grade 4 / 5 (4.NF.7, 5.NBT.3b), not the host's grade 2.
+ * One whole-number level, as every saved page has, is left as it was.
+ */
+function applyLevelTags(meta, sk) {
+    let mix = '', o = null;
+    try { mix = levelSetLabel(sk.categoryId, sk.skillId, sk.opts || {}); o = normalizeOptions(sk.categoryId, sk.skillId, sk.opts || {}); } catch (e) { return; }
+    if (mix) { meta.levelMix = mix; meta.levelOpts = o; }
+    if (sk.categoryId !== 'placevalue' || !Array.isArray(o.dp) || !Array.isArray(o.band)) return;
+    if (!mix && !o.dp.some((d) => Number(d) > 0)) return;
+    const tags = [];
+    if (o.dp.includes(0)) for (const b of o.band) tags.push(b <= 99 ? ['1', '1.NBT.3'] : b <= 999 ? ['2', '2.NBT.4'] : ['4', '4.NBT.2']);
+    if (o.dp.some((d) => d === 1 || d === 2)) tags.push(['4', '4.NF.7']);
+    if (o.dp.includes(3)) tags.push(['5', '5.NBT.3b']);
+    meta.grades = [...new Set(tags.map((t) => t[0]))].sort();
+    meta.grade = meta.grades[0];
+    meta.ccss = [...new Set(tags.map((t) => t[1]))].join(', ');
+    meta.levelTags = { ccss: [...new Set(tags.map((t) => t[1]))], ee: o.dp.includes(0) };   // (the lesson's own tag line)
+}
+
+/** A page with fewer problems than ticked levels (Reason It at L holds two) names the levels it prints, not every one ticked. */
+function nameDealtLevels(skills, items) {
+    skills.forEach((meta, i) => {
+        if (!meta || !meta.levelMix || !meta.levelOpts) return;
+        const mixes = items.filter((it) => it && it.q && it.q.pv && it.q.pv.levelMix && String(it.skill || '').split(':').pop() === meta.skillId).map((it) => it.q.pv.levelMix);
+        const keys = [...new Set(mixes.map((m) => m.key))];
+        if (!keys.length || keys.length >= mixes[0].of) return;
+        const has = (at, v) => keys.some((k) => Number(k.split('|')[at]) === Number(v));
+        const o = Object.assign({}, meta.levelOpts, { band: meta.levelOpts.band.filter((v) => has(0, v)), dp: meta.levelOpts.dp.filter((v) => has(1, v)) });
+        const m = Object.assign({}, meta, { levelMix: '' });
+        applyLevelTags(m, { categoryId: meta.categoryId, skillId: meta.skillId, opts: o });
+        skills[i] = m;
+    });
+}
+
 const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 function skillMeta(sk, q) {
@@ -2952,6 +2988,7 @@ function skillMeta(sk, q) {
     }
     // (Q-A: an item that carries its own standards - a vocabulary page dealt from one lesson's word set - prints them)
     applySheetTags(meta, q);
+    applyLevelTags(meta, sk);
     // Wave 1 lane C2: count_by_tables titles itself from its options (a typed step, counting back, a typed start).
     let titleOpts = {};
     // (lane lf-ops critic r1 D-MP-8: mult_properties' title, Rule and vocabulary follow the property dealt - its `forms` -
@@ -4594,6 +4631,8 @@ function settleMixedGrades(metas, items) {
 const EARLIER_STEPS = Object.freeze({
     // (critic cbt r2 m2: in boxes - number_seq_fill's default mixes circles and hexagons beside the count rows' boxes)
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
+    // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
+    'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
@@ -4888,6 +4927,12 @@ async function buildRoleSheet(n, metaOf) {
             if (keepPrompts) it.stripPrompt = false;
             // Error analysis never falls back to an "Answer:" line under the cell: the shown work
             // must sit in the cell's own slot, or the pupil sees two answer places (C1).
+            // (one worked example on a page that ticks decimals models a decimal pair: the new thing, and what the teacher line says)
+            if (n.role === 'scripted-model' && pass < 3 && !out.length && g.q && g.q.pv && g.q.pv.decimals && (!(Number(g.q.pv.dp) > 0) || String(g.q.pv.a).split('.')[0] !== String(g.q.pv.b).split('.')[0])) return false;   // (same whole part: all three steps happen)
+            // (and the first problem dealt to a Guided or Opener page, which its Model is chosen from)
+            if (/^(guided|opener)$/.test(n.role) && pass < 3 && !out.length && g.q && g.q.pv && g.q.pv.decimals && g.q.noModel) return false;
+            // (a page that teaches "No digit there? It is 0." models a pair that needs it: 46.5 and 46.53)
+            if (/^(guided|opener|scripted-model)$/.test(n.role) && pass < 2 && !out.length && g.q && g.q.pv && g.q.pv.missing && !g.q.pv.pad) return false;
             if (needsShow && (pass < 3 || strictShow) && !it.canShow()) return false;
             const rk = noRepeat ? repeatKeys(g.q) : null;
             const xk = noRepeat ? exactKeys(g.q) : null;
@@ -4905,6 +4950,12 @@ async function buildRoleSheet(n, metaOf) {
                 if (kind === 'unique' && rung < R('answers') && rk.some((x) => x.startsWith('ans:') && shareSeen.has(x))) return false;
             }
             const k = out.length;
+            // (a page of several ticked levels: a role that turns items down - Reason It needs a named wrong sign - still takes
+            // each level its even share, so a short page never holds one level only)
+            const lm = pass < 3 && g.q && g.q.pv && g.q.pv.levelMix;
+            if (lm && lm.of > 1 && out.filter((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key === lm.key).length >= Math.ceil(want / lm.of)) return false;
+            // (and the places left are kept for the levels not on the page yet: four problems of three levels never came out 2 + 2 + 0)
+            if (pass < 3 && (crowdsLevels(out, g, want) || stallsLevels(out, g))) return false;
             const prepared = typeof mod.prepare === 'function'
                 // (a Pre-skill Check's Quick review pool names its review and the sheet's skills: its item takes its own prompt)
                 ? mod.prepare(it, Object.assign({ index: k, seed: n.seed, wrong: !!flags[k], wrongAt: (flags || []).slice(0, k).filter(Boolean).length, size: n.size, look: n.look }, pool.review ? { review: pool.review, skills: allSkills } : {}))
@@ -4950,11 +5001,14 @@ async function buildRoleSheet(n, metaOf) {
                 q.a !== undefined && q.b !== undefined ? { a: q.b, b: q.a } : {});
             return Object.assign({}, g, { q: q2 });
         };
+        let lmOf = 0;
         for (let pass = 0; pass < passes && out.length < want; pass++) {
             const need = want - out.length;
-            const batch = pass === 0 ? need : noRepeat ? need * 3 + 6 : need * 2 + 2;
+            // (a page of several ticked levels looks further for the level it still misses: a named wrong sign is rare in some)
+            const batch = pass === 0 ? need : noRepeat ? need * 3 + 6 : Math.max(need * 2 + 2, lmOf * 6);
             const gen = generateRun(pool.skills, batch, base, { startIndex: next, seen: st.seen, kept: st.kept });
             next += batch;
+            lmOf = Math.max(lmOf, ...gen.map((g) => (g.q && g.q.pv && g.q.pv.levelMix && g.q.pv.levelMix.of) || 0));
             // (a mixed page sweeps the batch once a rung, up to this pass's rung: unique facts first,
             // then - only for places still open - what the next rung allows)
             const caps = noRepeat ? Array.from({ length: rungAt(pass) + 1 }, (_, i) => i) : [0];
@@ -5242,6 +5296,7 @@ async function buildRoleSheet(n, metaOf) {
     const numberLine = nline ? drawNumberLine(nline, items.some((it) => nline.keys.has(String(it.skill))) ? items.filter((it) => nline.keys.has(String(it.skill))) : items, n.size, header) : null;
     if (Array.isArray(input.skills) && n.role !== 'lesson') {
         retitleByDealt(input.skills, items, n);
+        nameDealtLevels(input.skills, items);
         const t = input.targetSkill && input.skills.find((x) => x && x.categoryId === input.targetSkill.categoryId && x.skillId === input.targetSkill.skillId);
         if (t && t.iCan) input.targetSkill = Object.assign({}, input.targetSkill, { iCan: t.iCan });
     }
@@ -5438,12 +5493,12 @@ async function buildLesson(n, metaOf) {
     let st = { ccss: [], ee: [], approx: false };
     try { if (standardsMod) st = standardsMod.standardsFor(sk.categoryId, sk.skillId); } catch (e) { /* no tags */ }
     // The lesson's tags: the PRIMARY CCSS code (an approximate mapping is no tag) and its EEs.
-    const ccss = !st.approx && st.ccss && st.ccss[0] ? [st.ccss[0].short || st.ccss[0].code] : [];
-    const ee = (st.ee || []).map((r) => r.code).slice(0, 2);
+    const ccss = meta.levelTags ? meta.levelTags.ccss : !st.approx && st.ccss && st.ccss[0] ? [st.ccss[0].short || st.ccss[0].code] : [];
+    const ee = meta.levelTags && !meta.levelTags.ee ? [] : (st.ee || []).map((r) => r.code).slice(0, 2);
     // `tagLine` (the detailed lesson maker): the LESSON's tags, validated against standards.js by
     // the caller, printed on every sheet instead of the skill's own.
-    const tagLine = n.tagLine || lessonTagLine({ skillId: sk.skillId, grade: meta.grade, ccss, ee });
-    const header = Object.assign({}, n.header, { footerLeft: tagLine }, Array.isArray(n.packTab) ? { tabStrand: n.packTab[1], tabLevel: n.packTab[0] } : {});
+    const tagLine = n.tagLine || lessonTagLine({ skillId: sk.skillId, grade: meta.levelTags && meta.grades.length > 1 ? `${meta.grades[0]}-${meta.grades[meta.grades.length - 1]}` : meta.grade, ccss, ee });
+    const header = Object.assign({}, n.header, { footerLeft: tagLine }, meta.levelMix ? { levelMix: meta.levelMix } : {}, Array.isArray(n.packTab) ? { tabStrand: n.packTab[1], tabLevel: n.packTab[0] } : {});
     // (A chunked detailed lesson numbers its sheets '1a', '1b': V22 Chunked Flow.)
     const lessonNo = /^\d+[a-z]$/.test(String(n.lesson || '')) ? String(n.lesson) : Math.max(1, Number(n.lesson) || 1);
 
@@ -5593,7 +5648,8 @@ async function buildLesson(n, metaOf) {
     const gridBlocks = _cwb === 50 ? [0, 1].map((k) => ({ shape: [1, 1], skill: Object.assign({}, practiceSk, { chartPiece: k }) })) : [{ shape: [_cwb >= 40 ? 2 : 1, 1] }];
     const blocks = cwPieces ? [...gridBlocks, { shape: [useShape[0] * useShape[1], useShape[1]], skill: chartUse }]
         : practiceBlocksOf(data);
-    const practiceReq = (pages, withStrip, shape = stackShapes[stackShapes.length - 1], seed = (n.seed + 7919) >>> 0, sec = section) => practiceRequest({
+    const ownBlocks = blocks;   // (the default of practiceReq's own `blocks`)
+    const practiceReq = (pages, withStrip, shape = stackShapes[stackShapes.length - 1], seed = (n.seed + 7919) >>> 0, sec = section, blocks = ownBlocks) => practiceRequest({
         common, size, practiceSize, lessonNo, section: sec, facts, pages, withStrip, shape,
         seed, strip, stripH, stripHtml,
         ...(blocks ? { blocks: practiceBlockSections(blocks, sec.skills[0]) } : {}),
@@ -5678,6 +5734,15 @@ async function buildLesson(n, metaOf) {
     };
     const buildPracticeOwn = async (seed, sec) => {
         let res = null;
+        // (`practiceBlocksNext`, lesson data: the same blocks in fewer columns, tried in order when the numbers are too wide for
+        // the first ones - 4-digit to 7-digit compare lines left four half-empty Practice pages without their Steps)
+        for (const bl of blocks && data && Array.isArray(data.practiceBlocksNext) ? [data.practiceBlocks, ...data.practiceBlocksNext] : []) {
+            const r = await buildSheetInner(practiceReq(practicePages, true, undefined, seed, sec, practiceBlocksOf({ practiceBlocks: bl })));
+            const cut = ((r.fits && r.fits.sections) || []).some((f) => f && f.clamped === true);
+            practiceTried.push({ blocks: bl.map((b) => b.shape), pages: r.pageCount, clamped: cut });
+            if (r.pageCount <= practicePages && !cut) { res = r; break; }
+        }
+        if (res) return res;
         for (const shape of facts || blocks ? [null] : stackShapes) {
             const r = await buildSheetInner(practiceReq(practicePages, true, shape || undefined, seed, sec));
             const f0 = r.fits && r.fits.sections && r.fits.sections[0];

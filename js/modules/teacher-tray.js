@@ -1170,6 +1170,19 @@ export function trayPopupOpen() { return T.open; }
 
 /* ================================================================= clicks (bar and popup) */
 
+/** Put another skill in a tray item's place: its weight, its held share and its place in a lesson or a group stay. */
+export function traySwap(from, to) {
+    const at = (window.UnifiedSkills ? window.UnifiedSkills.skills : []).findIndex((x) => `${x.categoryId}:${x.skillId}` === from);
+    const key = `${to.categoryId}:${to.skillId}`;
+    if (at < 0 || !window.UnifiedSkills.swap(at, to)) return false;
+    if (T.locks[`k:${from}`] !== undefined) { T.locks[`k:${key}`] = T.locks[`k:${from}`]; delete T.locks[`k:${from}`]; }
+    const put = (g) => ({ ...g, skills: g.skills.map((x) => (x === from ? key : x)) });
+    T.groups = T.groups.map(put);
+    T.lessons = T.lessons.map(put);
+    changed();
+    return true;
+}
+
 function chipOpen(k, anchor) {
     const [c, s] = splitKey(k);
     const it = itemOf(k);
@@ -1188,6 +1201,7 @@ function chipOpen(k, anchor) {
         release: () => { release(`k:${k}`); changed(); },
         remove: () => { takeOut([k], shortName(infoOf(k).label)); },
         changed: () => changed(),
+        swap: (to) => { if (!traySwap(k, to)) return false; k = `${to.categoryId}:${to.skillId}`; return true; },
     });
 }
 

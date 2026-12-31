@@ -20,9 +20,10 @@ import {
     poolItems, answerOf, labelStyleOf, stripExtraMm, oneKindFirst, stepsKindOf,
 } from './compose.js';
 import { slotScore } from '../paginate.js';
+import { modelPayloadOf } from './guided.js';
 import { getProvider } from '../index.js';
 import { weDoRender } from '../lesson-pages/we-do.js';
-import { koMm, rowCapMm, drawnRowMm } from '../layout.js';
+import { koMm, rowCapMm, drawnRowMm, spreadLevels } from '../layout.js';
 
 /** Model and Guided cells draw grey supports and digit boxes (level 2-3): measure them there. */
 export const MEASURE_LEVEL = 3;
@@ -81,9 +82,11 @@ function geometry(items, input, cap = {}) {
     // and bar, 107-132 mm - takes the full width too (PT-OPN-4: a visual wider than 93 mm is one full-width worked row); in the
     // 93 mm zone it ran off the page's left edge)
     const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && (first.template === 'word-work' || first.template === 'area-model');
-    const modelFull = !twoModels && !!first && ((steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
+    // (a compare line whose true ink is wider than the half-width Model cell - two 7-digit numbers at M, 6-digit at L - as well)
+    const inkOver = !!first && !!first.footprint && !!first.footprint.inkHMm && Number(first.footprint.inkWMm) > 80;
+    const modelFull = !twoModels && !!first && (inkOver || (steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
-    const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx);
+    const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx) + (first && first.footprint && first.footprint.inkHMm ? 7 : 0);   // (a compare Model carries its digit counts over the line)
     // (SPILL: under a full-width word-work Model the Steps print in two columns, 1 2 / 3 4 - the guided Steps band's mq-steps-rows -
     // so the Model, its Steps and the Say band share page 1: one column of four steps cost 45 mm and ran page 1 over at L)
     const stepPairs = halfOver && steps.length > 2;
@@ -155,7 +158,7 @@ function geometry(items, input, cap = {}) {
     // critic r2 N4 (PT-OPN-6: one Guided column gives 2 rows): a page of count rows - each a full-width line - takes a second
     // Guided row where the page would otherwise end in a blank band; the Independent rows are fitted first, so none is lost
     let gRows = 1;
-    if (first && first.template === 'count-row' && gc === 1 && (cap.gMax === undefined || cap.gMax >= 2) && used + gH + held <= m.budget) { gRows = 2; used += gH; }
+    if (first && (first.template === 'count-row' || (first.footprint && first.footprint.inkHMm)) && gc === 1 && (cap.gMax === undefined || cap.gMax >= 2) && used + gH + held <= m.budget) { gRows = 2; used += gH; }
     const spare = Math.max(0, m.budget - used - held);
     const rowsThatGrow = gRows + iRows;
     // (ROW-STRETCH CAP, layout.rowCapMm: a row of declared templates grows at most their writing room past its drawn height;
@@ -245,7 +248,7 @@ export function counts(pools, input) {
 const mixedKinds = (pool) => Array.isArray(pool) && new Set(pool.map(stepsKindOf)).size > 1;
 
 export function plan(input = {}) {
-    const dealt = poolItems(input, 'main');
+    const dealt = spreadLevels(poolItems(input, 'main'));
     // critic r4 N12: when the deal comes up short of the plan, the Independent rows are filled before the second Guided row
     // (PT-OPN-7 rows are scored; the second Guided row only fills a page that would otherwise end in a blank band)
     const split = (fit) => {
@@ -280,7 +283,7 @@ export function plan(input = {}) {
     const lesson = Math.max(1, Number(input.lesson) || 1);
     const frame = frameOf({ skills: input.skills || [], input, tabId: `Lesson ${lesson}`, score: slotScore(indep) });
     const key = instructionKeyOf(guided.length ? guided : items, input.skills);
-    const traced = (it) => (c, o) => it.render(c, Object.assign({}, o, c.state === 'blank' && answerOf(it) ? { shown: answerOf(it), ink: 'trace' } : {}));
+    const traced = (it) => (c, o) => it.render(c, Object.assign({}, o, c.state === 'blank' && answerOf(it) ? { shown: answerOf(it), ink: 'trace' } : {}, modelPayloadOf(it, o, true)));   // (the key's Model is the pupil page's, AK-1)
     // keyList (critic r2, R2-2): the second Model cell is the pupil's to write - the short key lists it
     const modelItems = models.map((it, i) => Object.assign(planItem(it, { cols: g.mc, level: i === 0 ? 3 : 2, nolabel: true, model: ctx.look === 'daily', render: i === 0 ? traced(it) : undefined }), i > 0 ? { keyList: 'Model' } : {}));
     const sections = [];
@@ -305,7 +308,7 @@ export function plan(input = {}) {
             ],
         });
     } else sections.push(modelBandPart);
-    sections.push({ kind: 'say', frame: oralFrameOf(items[0] || {}), digits: 2 });
+    sections.push({ kind: 'say', frame: oralFrameOf(items[0] || {}), bank: stringsOf(items[0] || {}).sayBank || '', digits: 2 });
     // SPILL (lf-roles r9): page 2 holds the Guided row and the Independent rows, each row at the height it draws
     const page2 = [];
     if (g.spill) {

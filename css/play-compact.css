@@ -299,6 +299,10 @@
     html.mq-play body.student-mode #quizTakeView > .qt-question-card:not(:has(.fg-bar-graph, .k2-chart-ten)) > .qt-q-header > .qt-flag-btn {
         position: absolute; top: 8px; right: 18px;
     }
+    /* (Skip under Flag, at the right: left in the flow it covered the question number and the skill tag) */
+    html.mq-play body.student-mode #quizTakeView > .qt-question-card:not(:has(.fg-bar-graph, .k2-chart-ten)) > .qt-q-header > .qt-skip-btn {
+        position: absolute; top: 60px; right: 18px;
+    }
 }
 
 
