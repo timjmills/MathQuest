@@ -107,6 +107,8 @@ export function reviewBarred(q) {
     const c = (q && q.cell) || {};
     const p = c.payload || {};
     if (c.template === 'word-work' && !p.layout && Array.isArray(p.bank) && p.bank.length) return true;
+    // (and "Count the coins" over ONE coin: the total is printed on it)
+    if (c.template === 'coins' && p.kind === 'count' && (p.coins || []).length + (p.notes || []).length === 1) return true;
     return p.kind === 'tens' && Number(p.ans) === 1;
 }
 const promptEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

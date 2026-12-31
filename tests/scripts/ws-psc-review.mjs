@@ -240,6 +240,7 @@ export function reviewContentBad(cells, where = '') {
         const stray = (c.bank || []).filter((w) => !new RegExp(`\\b${String(w).toLowerCase().replace(/s$/, '')}`).test(story));
         if (stray.length) out.push({ rule: 'REVIEW-BANK', msg: `${where}review item ${c.n}: the word bank prints "${stray.join('", "')}", never said in the story` });
         if (c.tens === 1) out.push({ rule: 'REVIEW-GIVEAWAY', msg: `${where}review item ${c.n}: one ten under "is one ten." gives the answer away and reads "1 tens"` });
+        if (c.coins === 1) out.push({ rule: 'REVIEW-GIVEAWAY', msg: `${where}review item ${c.n}: "Count the coins" over one coin, its total printed on it` });
         if (/\b(?:numbers|each number)\b/i.test(c.plural || '') && c.answers === 1) out.push({ rule: 'REVIEW-PLURAL', msg: `${where}review item ${c.n}: "${c.plural}" with one answer` });
     }
     return out;
@@ -293,6 +294,7 @@ function selfTest() {
         ['BANK filler words fail', reviewContentBad([{ n: 9, lines: ['Aya has 70 beads.'], bank: ['beads', 'boxes', 'days'] }]).length, 1],
         ['BANK story words pass', reviewContentBad([{ n: 9, lines: ['3 cats and 2 dogs.'], bank: ['cats', 'dogs'] }]).length, 0],
         ['GIVEAWAY one rod fails', reviewContentBad([{ n: 9, tens: 1 }, { n: 10, tens: 4 }]).length, 1],
+        ['GIVEAWAY one coin fails', reviewContentBad([{ n: 9, coins: 1 }, { n: 10, coins: 3 }]).length, 1],
         ['PLURAL one box fails', reviewContentBad([{ n: 9, plural: 'Write the missing numbers.', answers: 1 }, { n: 10, plural: 'Write the missing numbers.', answers: 2 }, { n: 11, plural: 'Mark the number on the line.', answers: 1 }]).length, 1],
         ['PROMPT-TOP uneven row fails', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 10, promptT: 18 }]).length, 1],
         ['PROMPT-TOP two rows pass', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 60, promptT: 63 }]).length, 0],
@@ -339,7 +341,7 @@ async function main() {
                 // (critic qreview r2: each review item's own cell data - the plan's items, by the review's skills)
                 content: (() => { const got = []; const seen = new Set(); const walk = (o) => { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o); if ((o.reviewSkill || o.keyTag) && (o.q || (o.item && o.item.q))) { got.push(o.item && !o.q ? Object.assign({}, o.item, { keyTag: o.keyTag }) : o); return; } for (const v of Object.values(o)) walk(v); }; walk(r.plan.pages);
                     return got.map((it, i) => { const p = (it.q.cell && it.q.cell.payload) || {}; const tpl = it.q.cell && it.q.cell.template; const one = (it.q.keyParts || p.blanks || p.targets || p.marks || p.chips || []);
-                        return { n: i + 1, skill: it.reviewSkill, plural: it.reviewPrompt || '', lines: p.lines, bank: tpl === 'word-work' && !p.layout ? p.bank : [], tens: p.kind === 'tens' ? Number(p.ans) : null, answers: Array.isArray(one) && one.length ? one.length : null }; }); })(),
+                        return { n: i + 1, skill: it.reviewSkill, plural: it.reviewPrompt || '', lines: p.lines, bank: tpl === 'word-work' && !p.layout ? p.bank : [], coins: tpl === 'coins' && p.kind === 'count' ? (p.coins || []).length + (p.notes || []).length : null, tens: p.kind === 'tens' ? Number(p.ans) : null, answers: Array.isArray(one) && one.length ? one.length : null }; }); })(),
                 reviewGrades: (meta.review || []).map((x) => { const [c2, s2] = x.skill.split(':'); return { skill: x.skill, grade: String((window.getSkillGrade && window.getSkillGrade(s2, c2)) || '') }; }),
                 grade: (window.getSkillGrade && window.getSkillGrade(a.s)) || '' };
         }, { c: categoryId, s: skillId, size: j.size, seed: j.seed || seed });
