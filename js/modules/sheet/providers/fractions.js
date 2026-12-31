@@ -690,8 +690,9 @@ function mnWrongs(q) {
     }
     return c;
 }
-// (`sure`: 13/4 for 1 3/4 is a different number, though the two read the same once the space is taken out - roles/compose.js wrongOf)
-const mnWrong = (q) => { const w = chooseWrong(q, mnWrongs(q)); return w && w.misconception === 'concat-digits' ? Object.assign({}, w, { sure: true }) : w; };
+// (a wrong answer printed in the pupil's boxes fills every box: 13/4 for 1 3/4 leaves the big-number box empty, so it stays in
+// wrongAnswers and is never the shown one - ws-role-cover AK-2)
+const mnWrong = (q) => chooseWrong(q, mnWrongs(q).filter((c) => !Object.values(c.slots || {}).includes('')));
 
 /** The screen help (never printed): the same route in words, with no number of the answer (HINT-NO-BLANK). */
 const MN_SCREEN_STEPS = {

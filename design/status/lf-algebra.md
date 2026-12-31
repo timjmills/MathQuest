@@ -9,6 +9,14 @@ Builder profile: mq-opus-medium
 Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill passes, notice clean on its graded pages; fix r10)
 
 ## Now
+
+- **2026-12-31 mixed numbers (branch w-mixed), ready for its first critic.** `fractions:mixed_numbers_intro` and its presets
+  `write_mixed_from_parts`, `name_mixed_from_model`: frac-model `partition` cells fill M and L on every role and option value; compose / name
+  print 2 by 2 at full bar size (M three full-width rows, L two). Last fixes: screen help steps; a printed wrong answer fills every box
+  (AK-2); the first box is wholly in view at 1280 x 900. Shared, opt-in: `ownPage` / carried rows (print-sheet, paginate),
+  `data-mq-stack-dir` (screen-cell). Open: precritic reds that come only from the blocked CDN (console tunnel error), and
+  `skipAfter` 2 / 20 in ws-options-verify (master fails the same way).
+
 - 2026-11-21 round 2 of precritic to green (Opus medium, lead rulings A29), branch lfa-mixed on 49a4b0021:
   BACK TO THE SIGNED CARD (A29 (1)): the L one-model-row path (`modelL` / `pwAt`) is removed - L prints 2 model rows a page, M 3;
   SIZE-ORDER clears (Independent M 3 >= L 2). PAGEFILL at L (~22-25 % white at its ceiling) accepted as a note (A29 (2)).

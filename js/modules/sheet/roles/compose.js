@@ -468,8 +468,7 @@ export function wrongOf(it) {
     } else if (typeof w.value === 'object') return null;
     else v = String(w.value);
     const norm = (t) => String(t).replace(/\s+/g, '').toLowerCase();
-    // (`w.sure`: the provider vouches that the two differ - a mixed number's space carries its value)
-    if (!v.trim() || (!w.sure && norm(v) === norm(answerOf(it)))) return null;
+    if (!v.trim() || norm(v) === norm(answerOf(it))) return null;
     // ONE error an item (lead ruling N9, 2026-11-13; ws-roles-unit FIX-MINIMAL): a several-part wrong answer that differs from the
     // right one in more than one part keeps its FIRST error only - the later parts follow the correct rule, so the pupil's fix is
     // one part, never a rewrite of every term after it. Its own slots no longer match, so they are dropped.
