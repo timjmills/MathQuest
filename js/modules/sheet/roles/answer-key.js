@@ -435,7 +435,7 @@ function partHtml(part, ctx, report) {
     switch (part.kind) {
         case 'instruction': return instruction(part.text || '');
         case 'grid': return gridPart(part, ctx, report);
-        case 'say': return sayBand(part.frame || '', { size: ctx.size, digits: part.digits || 2 });
+        case 'say': return sayBand(part.frame || '', { size: ctx.size, digits: part.digits || 2, bank: part.bank || '' });
         case 'band': {
             // `extra`: static html at the right end of the strip (a quadrant's own "__/4").
             // `style`: a fixed band height on a banded page (PT-ENG-3), identical in both states.

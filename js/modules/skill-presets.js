@@ -134,6 +134,8 @@ export const SKILL_PRESETS = Object.freeze({
     'placevalue:ten_times_value': { skill: 'value', opts: { form: 'times', band: 9999 } },
     'placevalue:one_tenth_value': { skill: 'value', opts: { form: 'times', band: 9999, tenDir: 'tenth' } },
     'placevalue:ten_times_story': { skill: 'value', opts: { form: 'times', band: 9999, tenTask: 'story' } },
+    // 2026-12-31 (owner): "Numbers to" with only 10,000,000 ticked is a skill of its own; skill-options.js levelSwitch opens it
+    'placevalue:compare_to_ten_million': { skill: 'compare', opts: { band: [9999999] } },
     'composing:write_numbers_in_words': { skill: 'number_word_form', opts: { wordform: ['to_words'] } },
     'measurement:count_notes': { skill: 'money_count', opts: { kind: 'note' } },
     'measurement:count_notes_and_coins': { skill: 'money_count', opts: { kind: 'both' } },

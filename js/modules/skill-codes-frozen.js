@@ -388,6 +388,8 @@ export const FROZEN_SKILL_CODES = {
     // codes after ZJ (NOT the auto assigner's VH, a dropped draft). APPEND ONLY. ----
     "multiplication:mult_4by1_column": "ZK", "multiplication:mult_3by2_standard": "ZL", "multiplication:area_model_4by1": "ZM",
     "multiplication:area_model_2by2": "ZN", "multiplication:area_model_3by2": "ZP",
+    // ---- 2026-12-31 preset (placevalue:compare, "Numbers to" 10,000,000 alone). ZQ, the next free code after ZP. APPEND ONLY. ----
+    "placevalue:compare_to_ten_million": "ZQ",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

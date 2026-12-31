@@ -1235,3 +1235,8 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Lost rounds: a fix of one host moved another (the quiz's 820 px fix put the side number on the worksheet's grid line). A geometry fix
   is measured on all three screen hosts before it goes back to a critic.
 - Speed-up: a merge that brings a new shared band (Quick review) is looked at on the lane's own pages at once: it showed the "+53" footer.
+
+### lf-placevalue Compare Numbers levels, critic r1 .. r11 PASS (2026-12-31)
+- Lost time: eleven rounds, most of them for one 7 on one page type. The critics measured white, edge room and strip clearance in millimetres; the gates did not, on lesson Guided rows and band strips.
+- Checks that would have caught it, now landed: CIRCLE-LEVEL, LENGTHS-LIVE, EDGE-ROOM, ROW-PULLED, ROW-LOOSE, RULE-MID, STRIP-CLEAR, EQ-EARLY.
+- Speed-up: RULE-MID and STRIP-CLEAR faults sit on every lesson page, so one shared rule clears them for the lessons that follow. Rendering the sample in two halves took about 95 s; a narrow critic took 2 to 4 minutes.

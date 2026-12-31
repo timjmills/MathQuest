@@ -39,7 +39,7 @@
 import { state } from './state.js';
 import { randInt, shuffle } from './utils.js';
 import { dealIndex, freshDeal, onNewPage } from './page-deal.js';
-import { normalizeOptions, pvRefusal, pvRoundPlace, pvCap, pvBand, ROUND_NL } from './skill-options.js';
+import { normalizeOptions, pvRefusal, pvRoundPlace, pvCap, pvBand, ROUND_NL, levelsAt, levelIndexAt } from './skill-options.js';
 import { diskMatSVG, numeralTracksHTML, roundingLineSVG } from './sheet/index.js';
 import { plainNumeralHTML, placeChartHTML, hundredsRowsHTML, hundredsWindow, pvLineSVG, moreLessLine, stripHTML, shiftChartHTML, roundingTableHTML } from './pv-support-cell.js';
 import { pvRoundingErrors } from './sheet/providers/pv.js';
@@ -864,7 +864,8 @@ function numberOfLength(nd, hi) {
 function comparableSet(count, cap, o) {
     const [lo, hi] = digitSpan(cap);
     const nd = String(hi).length;
-    const mixed = o.lengths === 'mixed' && nd >= 2;
+    // ('some' digit counts, lf-placevalue compare-opts: about half the items mixed, interleaved - the order pages too)
+    const mixed = (o.lengths === 'mixed' || (o.lengths === 'some' && [0, 1, 1, 0, 0, 1][slot(6)] === 1)) && nd >= 2;
     // 'some': every other item is close, so the first digit does not decide every item.
     // (Not strictly alternate: in a two-column page that would put every close item in one column.)
     const close = o.closeness === 'close' || (o.closeness === 'some' && [0, 1, 1, 0, 1, 0][slot(6)] === 1);
@@ -985,8 +986,10 @@ function comparePair(cap, o, ord, close) {
 let _cmpPage = null, _cmpLive = null;
 onNewPage(() => { _cmpPage = null; });
 const _rng32 = (seed) => { let x = (seed >>> 0) || 1; return () => { x = (x + 0x6D2B79F5) >>> 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-function comparePlan() {
-    const mk = (s) => { const rEq = _rng32(s), rSign = _rng32(s ^ 0x5bd1e995); return { rEq, rSign, eq: new Set(), nextEq: 2 + Math.floor(rEq() * 5), signs: [] }; };
+// (`early`: the first "=" at item 3 .. 5 - pages of the newer, wider levels hold as few as five same-length pairs, and a lesson that
+// teaches "All the same? Write =." must print one; critic r11 D3. Pages of the older levels deal as they always did.)
+function comparePlan(early = false) {
+    const mk = (s) => { const rEq = _rng32(s), rSign = _rng32(s ^ 0x5bd1e995); return { rEq, rSign, eq: new Set(), nextEq: 2 + Math.floor(rEq() * (early ? 3 : 5)), signs: [] }; };
     if (!Number.isFinite(state.itemIndex)) return _cmpLive || (_cmpLive = mk(_liveRun * 7919 + 17));
     return _cmpPage || (_cmpPage = mk(Math.floor(Math.random() * 2147483646) + 1));
 }
@@ -1017,10 +1020,144 @@ function m6Wrong(a, b) {
     return (last !== '=' && last !== right) || (first !== '=' && first !== right);
 }
 
-function genCompare(q, skill, o) {
+/* compare's decimal items (lf-placevalue compare-opts, 2026-11-21) ------------------------------------------------- */
+/** A decimal written with exactly `dp` places, the number's whole part grouped with commas: "1,234.50". */
+const fmtDec = (s) => { const [w, d] = String(s).split('.'); return Number(w).toLocaleString('en-US') + (d !== undefined ? '.' + d : ''); };
+/** `dp` random decimal digits, the last never 0 (so the number really has `dp` places). */
+const fracDigits = (dp) => Array.from({ length: dp }, (_, i) => randInt(i === dp - 1 ? 1 : 0, 9)).join('');
+/**
+ * A decimal pair, as strings with their own places (0.50 keeps its zero). The whole part has one digit fewer than the band
+ * allows (0-9 at 99, 10-99 at 999), so every number stays within the band. `ord` is the item's place in its block of
+ * six; `lengths` here reads the decimal places: equal (both `dp` places), mixed (one has fewer places), some (in turn).
+ *  - ord 5 ("=", the plan's): when the places differ, the trailing-zero item 0.5 = 0.50; else the same number twice;
+ *  - the LONGER-IS-NOT-BIGGER trap (0.5 > 0.45): every unequal item when the places differ - the number with fewer places is
+ *    the bigger one (but ord 4, drawn freely). "Same number of digits" deals no such item: the option does what it says;
+ *  - close: the same whole part (the decimals decide); far: different whole parts.
+ */
+function compareDecimalPair(cap, dp, o, ord, close, mixedLen) {
+    const [, hi] = digitSpan(cap);
+    const wd = Math.max(1, String(hi).length - 1);
+    const whole = () => (wd === 1 ? randInt(0, 9) : randInt(10 ** (wd - 1), 10 ** wd - 1));
+    const val = (s) => Number(s);
+    for (let t = 0; t < 80; t++) {
+        const w = whole();
+        if (ord === 5) {
+            // (same digit counts asked for: 4.56 = 4.56, never 4.5 = 4.50)
+            if (!mixedLen) { const s = `${w}.${fracDigits(dp)}`; return [s, s]; }
+            const short = dp === 1 ? String(w) : `${w}.${fracDigits(dp - 1)}`;
+            return [short, dp === 1 ? `${w}.0` : `${short}0`];
+        }
+        if (mixedLen && ord === 3) {
+            // the pair only the missing 0 decides: 46.5 and 46.53, 46 and 46.3 (critic r7 D5)
+            const n1 = dp === 1 ? 0 : randInt(1, dp - 1);
+            const f1 = n1 ? fracDigits(n1) : '';
+            const b = `${w}.${f1}${fracDigits(dp - n1)}`;
+            if (val(b) > hi) continue;
+            return [n1 ? `${w}.${f1}` : String(w), b];
+        }
+        if (mixedLen && ord !== 4) {
+            // fewer places, the bigger number: 4.6 against 4.56 (w2 the same whole part when close)
+            // (one place against a whole number: 4 and 3.7 - the next whole number is the close one)
+            const shortLen = dp === 1 ? 0 : randInt(1, dp - 1);
+            const w2 = close ? (shortLen ? w : w + 1) : whole();
+            const longF = fracDigits(dp);
+            const shortF = shortLen ? fracDigits(shortLen) : '';
+            const a = `${w}.${longF}`, b = shortLen ? `${w2}.${shortF}` : String(w2);
+            if (val(b) <= val(a) || val(a) > hi || val(b) > hi) continue;
+            return [a, b];
+        }
+        const places2 = mixedLen ? randInt(Math.max(0, dp - 2), dp - 1) : dp;
+        const a = `${w}.${fracDigits(dp)}`;
+        let b;
+        if (close) {
+            b = places2 ? `${w}.${fracDigits(places2)}` : String(w);
+        } else {
+            let w2 = whole();
+            if (w2 === w) continue;
+            b = places2 ? `${w2}.${fracDigits(places2)}` : String(w2);
+        }
+        if (val(a) === val(b) || val(a) > hi || val(b) > hi) continue;
+        return [a, b];
+    }
+    return [`${1}.${'5'.padEnd(dp, '1')}`, `${2}.${'1'.repeat(dp)}`];
+}
+
+function genCompare(q, skill, o0) {
+    // LEVEL SETS: the item's own size and decimal places (the ticked levels in turn, easiest first); a page pattern that runs
+    // in blocks of six (close / far, the mixed-length place) runs inside each level, on the item's place among its own level
+    const o = { ...levelsAt('placevalue', skill, o0, _at) };
+    const lvAt = levelIndexAt('placevalue', skill, o0, _at);
+    o.band = Array.isArray(o.band) ? o.band[0] : o.band;
+    const dp = Array.isArray(o.dp) ? Number(o.dp[0]) || 0 : 0;
+    // (several levels ticked: how many the page mixes and which one this item is - the roles keep every one, evenly)
+    const nLevels = [o0.band, o0.dp].reduce((n, l) => n * (Array.isArray(l) && l.length > 1 ? l.length : 1), 1);
+    const levelMix = nLevels > 1 ? { of: nLevels, key: `${o.band}|${dp}`, axes: [o0.band, o0.dp].map((l) => (Array.isArray(l) ? l.length : 1)) } : null;
+    // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
+    const decPage = { decimals: true, missing: o0.lengths !== 'equal', most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
+    const shift = nLevels > 1 ? 1 + Math.max(0, [].concat(o0.band).indexOf(o.band)) + Math.max(0, [].concat(o0.dp || 0).filter((d) => d > 0).indexOf(dp)) : 0;
+    comparePlan(nLevels > 1 || dp > 0 || Number(o.band) >= 9999999);
+    if (dp > 0) {
+        genCompareDecimal(q, skill, o, dp, lvAt, shift);
+        Object.assign(q.pv, decPage);
+        if (q.cell && q.cell.payload) q.cell.payload.whole = true;   // (the digit counts are of the whole part)
+        if (String(q.pv.a).split('.')[0] !== String(q.pv.b).split('.')[0]) q.noModel = true;   // (the Model shows every step: same whole part)
+        if (levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
+        return;
+    }
+    if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][(((lvAt + shift) % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
+    const atAll = _at;
+    _at = lvAt;
+    try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
+    // (a whole-number item of a page that also deals decimals: the page's steps must be true of both)
+    if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) Object.assign(q.pv, decPage);
+    if (q.pv && q.pv.decimals && q.cell && q.cell.payload) q.cell.payload.whole = true;
+    if (q.pv && q.pv.decimals) q.noModel = true;   // (a page that deals decimals models a decimal pair)
+    if (q.pv && levelMix) { q.pv.levelMix = levelMix; markWidest(q, o0); }
+}
+
+/** The widest number the page's ticks can deal, on the cell: a page lays every pair out one way, by its widest (Reason It). */
+function markWidest(q, o0) {
+    if (!q.cell || !q.cell.payload) return;
+    const one = (band, dp) => (dp > 0 ? `${fmt(Math.max(1, Math.floor(band / 10)))}.${'9'.repeat(dp)}` : fmt(band));
+    const all = [].concat(o0.band).flatMap((b) => [].concat(o0.dp || 0).map((d) => one(Number(b), Number(d))));
+    q.cell.payload.widest = all.reduce((m, t) => (t.length > m.length ? t : m), '');
+}
+
+function genCompareDecimal(q, skill, o, dp, lvAt, shift = 0) {
     const cap = capOf('placevalue', skill, o, 999);
     const P = comparePlan();
-    const eq = o.lengths !== 'mixed' && planEq(P, _at);
+    const eq = planEq(P, _at);
+    // (levels mixed: each level starts its block at its own place, so a page with one item a level still has same-whole-part pairs)
+    const loc = (((lvAt + shift) % 6) + 6) % 6;
+    const ord = eq ? 5 : [1, 3, 0, 2, 4, 1][loc];
+    const close = o.closeness === 'close' || (o.closeness === 'some' && [0, 1, 1, 0, 1, 0][loc] === 1);
+    const mixedLen = o.lengths === 'mixed' || (o.lengths === 'some' && [0, 1, 1, 0, 0, 1][loc] === 1);
+    let [a, b] = compareDecimalPair(cap, dp, o, ord, close, mixedLen);
+    const na = Number(a), nb = Number(b);
+    const pad = mixedLen && ord === 3;
+    if (na !== nb && (na > nb) !== (planSign(P, _at) === 1)) [a, b] = [b, a];
+    const A = fmtDec(a), B = fmtDec(b);
+    q.text = `Compare: ${A} ___ ${B}`;
+    q.printText = 'Write <, > or = in the circle.';
+    q.ans = Number(a) > Number(b) ? '>' : Number(a) < Number(b) ? '<' : '=';
+    q.answerType = 'symbol';
+    q.options = ['>', '<', '='];
+    q.hint = 'Compare the whole parts first. Same whole part: compare the tenths, then the hundredths. A longer decimal is not always bigger.';
+    q.skillLabel = 'Compare Numbers';
+    q.visual = `<div style="display:flex;justify-content:center;align-items:center;gap:20px;color:#000;">`
+        + `<div style="font-size:2rem;font-weight:700;">${A}</div>`
+        + `<div style="width:2.2rem;height:2.2rem;border:1.5pt solid #000;border-radius:50%;"></div>`
+        + `<div style="font-size:2rem;font-weight:700;">${B}</div></div>`;
+    if (Number(a) === Number(b)) q.noModel = true;
+    const wa = String(a).split('.')[0], wb = String(b).split('.')[0];
+    q.pv = { kind: 'compare', a, b, dp, closeness: wa === wb ? 'close' : 'far', lengths: (String(a).split('.')[1] || '').length === (String(b).split('.')[1] || '').length ? 'equal' : 'mixed', ...(pad ? { pad: true } : {}) };
+    setCell(q, { kind: 'compare', a, b, keyValue: q.ans, inPlace: true });
+}
+
+function genCompareWhole(q, skill, o, atAll) {
+    const cap = capOf('placevalue', skill, o, 999);
+    const P = comparePlan();
+    const eq = o.lengths !== 'mixed' && planEq(P, atAll);
     // (the block-of-six place still deals the free item - ord 4 - and the two-digits-shorter mixed item - ord 0; the "=" is
     // the plan's, so the block's own "=" place deals an ordinary item)
     const ord0 = blockOrder(6)[slot(6)];
@@ -1030,7 +1167,7 @@ function genCompare(q, skill, o) {
     let [a, b] = comparePair(cap, o, ord, close) || comparableSet(2, cap, o);
     if (eq) b = a;
     // the sign is the plan's, never the item's parity (N3); turning the pair keeps every property it was dealt for
-    if (a !== b && (a > b) !== (planSign(P, _at) === 1)) [a, b] = [b, a];
+    if (a !== b && (a > b) !== (planSign(P, atAll) === 1)) [a, b] = [b, a];
     q.text = `Compare: ${fmt(a)} ___ ${fmt(b)}`;
     q.printText = 'Write <, > or = in the circle.';
     q.ans = a > b ? '>' : a < b ? '<' : '=';

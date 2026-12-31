@@ -353,7 +353,9 @@ export function togglePrintSkillOptionSet(sIdx, skIdx, optId, valueIndex) {
         if (!hit) return;
         const cur = Array.isArray(next[optId]) ? next[optId].slice() : [];
         const at = cur.indexOf(hit.v);
-        if (at === -1) cur.push(hit.v); else cur.splice(at, 1);
+        if (at === -1) cur.push(hit.v);
+        else if (def.levelSet && cur.length < 2) return;   // a level set keeps its last tick
+        else cur.splice(at, 1);
         // Keep the declared order so the chips and the summary read the same way every time.
         const order = def.values.map(x => x.v);
         cur.sort((a, b) => order.indexOf(a) - order.indexOf(b));
@@ -366,7 +368,7 @@ export function setPrintSkillOptionSetAll(sIdx, skIdx, optId, all) {
     _writeSkillOption(sIdx, skIdx, (next, defs) => {
         const def = defs.find(d => d.id === optId);
         if (!def || def.type !== 'set') return;
-        next[optId] = all ? def.values.map(x => x.v) : [];
+        next[optId] = all ? def.values.map(x => x.v) : def.levelSet ? def.default.slice() : [];
     });
 }
 
