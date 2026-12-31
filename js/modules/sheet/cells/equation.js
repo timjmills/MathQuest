@@ -407,7 +407,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
     // chains (L), fill the page a sheet's later pages open - no title there, 22-25 % stood white (ws-sibling-compare PAGEFILL).
     // Where a panel or a step already fills its frame (a worked wrong answer, a step mark) the lines keep the close gap.
     const roomy = !marks && !ctx.wrong && !p.half;
-    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.26) : roomy ? 0.57 : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
+    const gapEm = p.half ? 0.9 : p.form === 'both' ? (roomy && ctx.size === 'L' ? 0.42 : 0.23) : roomy ? 0.57 : p.form === 'choose' || p.bracket === false ? 0.45 : 0.3;
     const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${gapEm}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
         ? [...(bracket ? [op('(')] : []), n(a), X, n(b), ...(bracket ? [op(')')] : []), X, n(c)]
@@ -435,7 +435,7 @@ function chainRender(p, ctx, marks = p.marks || null) {
             row(true, [ans]),
         ]);
         // (the two chains stacked: side by side they overran a lesson cell - ws-cell-checks OVERFLOW)
-        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:${roomy && ctx.size === 'L' ? 0.95 : 0.5}em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
+        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:${roomy && ctx.size === 'L' ? 0.95 : 0.42}em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
     }
     const pr = chainPair(p);
     const rows = [];
