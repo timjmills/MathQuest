@@ -81,10 +81,11 @@ export function renderSetsScreen(el) {
 }
 
 /** Open a saved set on this screen (used by Home and Run practice). */
-export function openSavedSet(id) {
+export function openSavedSet(id, practice = null) {
     const set = savedSets().find((s) => s.id === id);
     if (!set) return false;
-    loadSetIntoQueue(set);
+    // practice: a set that holds only a lesson opens on that lesson's own practice skills (lf-wrmsend)
+    loadSetIntoQueue(practice || set);
     ui.name = set.name || '';
     ui.setId = set.id;
     if (set.type === 'qs' || set.type === 'direct') ui.type = set.type;

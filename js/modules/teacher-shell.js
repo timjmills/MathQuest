@@ -26,14 +26,14 @@ import { listTests, loadTest, deleteTest, exportTestJSON, importTestJSON, compre
 import { populateVoicePicker, setSelectedVoiceURI, testSelectedVoice, getSelectedVoiceURI } from './voice-picker.js';
 import { isSfxEnabled } from './sfx.js';
 import {
-    icon, esc, toast, copyText, fmtDay, savedSets, setWhatText, findSkill, levelText, levelsSummary, currentSet,
+    icon, esc, toast, copyText, fmtDay, savedSets, setWhatText, setLessonEntries, findSkill, levelText, levelsSummary, currentSet,
     loadSetIntoQueue, skillCatalogue, optionsSummary, readStore, writeStore, PRINT_DEFAULTS_KEY, printDefaults, pupilCode, hideToast, toastAction,
 } from './teacher-ui.js';
 import { renderSetsScreen, openSavedSet, startNewSet, currentSetName } from './teacher-sets.js';
 import { renderPrintScreen, recentPrintouts, reprint, printoutMeta, openPrintWith } from './teacher-print.js';
 import { renderLibraryScreen, renderSkillsScreen } from './teacher-library.js';
 import { renderMapScreen } from './teacher-map.js';
-import { renderWrmScreen, wrmHashActive, wrmOnHashChange, clearWrmHash, openWrmLesson, openWrmStep } from './teacher-wrm.js';
+import { withLessonPractice, renderWrmScreen, wrmHashActive, wrmOnHashChange, clearWrmHash, openWrmLesson, openWrmStep } from './teacher-wrm.js';
 import { renderTodoScreen, openTodo, todoHashActive, clearTodoHash, todoLessonFor, todoHashEntry } from './teacher-todo.js';
 import { mapHashActive, clearMapHash } from './teacher-map-tasks.js';
 import { installPreview, tvpAttrs, infoButtonHTML, modeAttrs, mountSample, fit as fitSample } from './teacher-preview.js';
@@ -548,7 +548,7 @@ function renderHome(el) {
                 if (b.dataset.homeGo === 'sets' && b.classList.contains('tv-job')) startNewSet();
                 tvGo(b.dataset.homeGo);
             } else if (b.hasAttribute('data-home-new')) { startNewSet(); tvGo('sets'); }
-            else if (b.dataset.openSet) { if (openSavedSet(b.dataset.openSet)) tvGo('sets'); }
+            else if (b.dataset.openSet) { if (await openSetWithLesson(b.dataset.openSet)) tvGo('sets'); }
             else if (b.dataset.copySet) {
                 const s = savedSets().find((x) => x.id === b.dataset.copySet);
                 if (s && s.link) toast((await copyText(s.link)) ? 'Link copied' : 'Could not copy');
@@ -582,6 +582,14 @@ const MODES = [
 ];
 const MODE_NAME = Object.fromEntries(MODES.map((m) => [m[0], m[2]]));
 
+/** Open a saved set in the set builder; a set that holds only a lesson opens on the lesson's own practice (lf-wrmsend). */
+async function openSetWithLesson(id) {
+    const set = savedSets().find((s) => s.id === id);
+    if (!set || set.skills.length || !setLessonEntries(set).length) return openSavedSet(id);
+    let full = null;
+    try { full = await withLessonPractice(set, 'edit'); } catch (e) { console.warn('[teacher-shell] set lesson', e); }
+    return openSavedSet(id, full);
+}
 function runSkills() {
     if (run.source === 'one') return run.one ? [{ ...run.one, weight: 1 }] : [];
     if (run.setId === '__current') return currentSet().map((s) => ({ categoryId: s.categoryId, skillId: s.skillId, weight: s.weight || 1, opts: s.opts }));
@@ -610,7 +618,7 @@ function renderRun(el) {
         const sum = optionsSummary(k.categoryId, k.skillId, k.opts);
         const label = hit ? hit.label : k.skillId;
         return `<span class="tv-pill" role="listitem" tabindex="0"${tvpAttrs(k.categoryId, k.skillId, k.opts)}>${esc(label)}${sum ? `<small>· ${esc(sum)}</small>` : ''}${k.weight > 1 ? `<strong>×${k.weight}</strong>` : ''}${infoButtonHTML(label)}</span>`;
-    }).join('')}</div>` : '<p class="tv-empty">This set has no skills yet. Build one in “Send a skill set”.</p>'}`;
+    }).join('')}</div>` : `<p class="tv-empty">${setLessonEntries(sets.find((s) => s.id === run.setId)).length ? 'This set holds a lesson and no skills. Press Edit set to add its practice skills.' : 'This set has no skills yet. Build one in “Send a skill set”.'}</p>`}`;
     const oneChoice = `
     <div><label class="tv-label" for="tvRunOne">Skill</label>
       <div class="tv-search">${icon('search', 18)}<input id="tvRunOne" class="tv-input" type="search" placeholder="Search, e.g. Subtract Across Zeros" autocomplete="off" value="${esc(run.oneQuery)}"></div></div>
@@ -704,7 +712,7 @@ function onRunClick(e, el) {
     if (b.hasAttribute('data-go-settings')) { tvGo('settings'); return; }
     switch (d.runAct) {
         case 'edit-set': {
-            if (run.setId !== '__current') openSavedSet(run.setId);
+            if (run.setId !== '__current') { openSetWithLesson(run.setId).then(() => tvGo('sets')); break; }
             tvGo('sets');
             break;
         }

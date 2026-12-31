@@ -1214,9 +1214,21 @@ function setPrintWords(o) {
     return w.join(' · ');
 }
 /** The saved set goes in the tray (with Undo), its print settings come back, then the sheet opens. */
-function openSetIn(st, kind) {
+async function openSetIn(st0, kind) {
+    let st = st0;
+    // a set that holds a lesson (lf-wrmsend): Quiz and Send carry the lesson's own practice beside the set's skills, and a
+    // lesson with no skills beside it brings its practice for Print and Edit too (Print offers the lesson itself as well)
+    if (setLessonEntries(st0).length) {
+        try { st = await (await import('./teacher-wrm.js')).withLessonPractice(st0, kind); } catch (e) { console.warn('[teacher-library] set lesson', e); }
+        if (!(st.skills || []).some((x) => findSkill(x.categoryId, x.skillId))) {
+            if (kind === 'print') { (await import('./teacher-wrm.js')).printLessonByKey(setLessonEntries(st0)[0].key); return; }
+            toast('No skills teach this lesson yet: print the lesson, or add skills to the set');
+            return;
+        }
+    }
     trayLoadSet(st);
-    st.lastUsed = Date.now();
+    st0.lastUsed = Date.now();
+    if (kind === 'load') return;
     if (kind === 'tray') { openTrayPopup(); return; }
     if (typeof window.tvOpenSheet === 'function') window.tvOpenSheet(kind);
 }
@@ -1346,7 +1358,7 @@ function gAction(act, arg, b) {
             const st = setsShown[Number(arg)];
             if (!st) return;
             if (st.id === TRAY_SET_ID) { openTrayPopup(); return; }
-            trayLoadSet(st);
+            openSetIn(st, 'load');
             return;
         }
         case 'setquiz': case 'setsend': case 'setprint': case 'setedit': case 'setrename': case 'setcopy': case 'setdelete': case 'setmenu': {

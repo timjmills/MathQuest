@@ -192,12 +192,12 @@ export function setLessonEntries(set) {
         .filter((e) => e && e.kind === 'lesson' && typeof e.key === 'string' && e.key && !seen.has(e.key) && seen.add(e.key))
         .map((e) => ({ kind: 'lesson', key: e.key, name: String(e.name || 'Lesson') }));
 }
-/** What a set holds in words: "Lesson 7 Compare amounts + 3 skills", "2 lessons + 1 skill", "3 skills". */
-export function setWhatText(set, nSkills = (set && Array.isArray(set.skills) ? set.skills.length : 0)) {
+/** What a set holds in words: "Lesson 7 Compare amounts + 3 skills", "2 lessons + 1 skill", "3 skills"; short: "1 lesson + 3 skills". */
+export function setWhatText(set, nSkills = (set && Array.isArray(set.skills) ? set.skills.length : 0), short = false) {
     const ls = setLessonEntries(set);
     const sk = `${nSkills} skill${nSkills === 1 ? '' : 's'}`;
     if (!ls.length) return sk;
-    const lead = ls.length === 1 ? ls[0].name : `${ls.length} lessons`;
+    const lead = ls.length === 1 ? (short ? '1 lesson' : ls[0].name) : `${ls.length} lessons`;
     return nSkills ? `${lead} + ${sk}` : lead;
 }
 

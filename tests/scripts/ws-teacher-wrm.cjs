@@ -6,7 +6,7 @@
 //                tagging lanes' files are merged. Without it the computed fallbacks are tested.
 //   node tests/scripts/ws-teacher-wrm.cjs --grade 3                 # the every-lesson sweeps cover grade 3 only
 //   node tests/scripts/ws-teacher-wrm.cjs --lesson 3:D4:2            # ... only this lesson (its key, site id or WRM step id)
-//   node tests/scripts/ws-teacher-wrm.cjs --send [what|set|tray]     # only SEND-WHAT / SET-LESSON / TRAY-SOURCE-LABEL (lf-wrmsend)
+//   node tests/scripts/ws-teacher-wrm.cjs --send [what|set|tray|use]     # only SEND-WHAT / SET-LESSON / TRAY-SOURCE-LABEL / SEND-USE (lf-wrmsend)
 //     --grade / --lesson (ws-precritic --teacher, IMPROVEMENT_PLAN §1.4 S1) narrow the two every-lesson sweeps (the
 //     rendered-text sweep and the detailed lessons) to the lessons a lane touched; every scenario check still runs.
 //     Grade ids: PK, K, 1-6 ("Grade 3" and "G3" are read as 3). A filter that matches no lesson FAILS.
@@ -29,7 +29,7 @@ const SHOTS = process.argv.includes('--shots');
 // --send: only the lf-wrmsend scenarios (SEND-WHAT, SET-LESSON, TRAY-SOURCE-LABEL), each in its own fresh page
 const SEND_ONLY = process.argv.includes('--send');
 // --send what | set | tray: only that one (the backtest rows prove each check alone)
-const SEND_PART = ((i) => (i > 0 && /^(what|set|tray)$/.test(process.argv[i + 1] || '') ? process.argv[i + 1] : ''))(process.argv.indexOf('--send'));
+const SEND_PART = ((i) => (i > 0 && /^(what|set|tray|use)$/.test(process.argv[i + 1] || '') ? process.argv[i + 1] : ''))(process.argv.indexOf('--send'));
 const sendRuns = (part) => !SEND_PART || SEND_PART === part;
 const CUR_AT = process.argv.indexOf('--curated');
 const CUR_DIR = CUR_AT > 0 ? path.resolve(process.argv[CUR_AT + 1]) : '';
@@ -537,6 +537,166 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
         const probs = a.problems.filter((x) => !(x.type === 'requestfailed' && /ERR_ABORTED/.test(x.text)));
         if (probs.length) failures.push(`${tag}: console/page errors: ${probs.slice(0, 5).map((x) => `[${x.type}] ${x.text}`).join(' | ')}`);
       } catch (e) { failures.push(`${tag}: ${e.stack || e.message}`); } finally { await a.close(); }
+    }
+
+    /* ---------------- SEND-USE (critic r1, 2026-12-31): the set list is on screen wherever the page is scrolled and its rows
+     * are whole; a lesson in a set survives Send and Edit > Save and can be used on its own; a changed set drops its old link */
+    if (sendRuns('use')) {
+      const lname = `Lesson 7: ${sendLesson.title}`;
+      const LONG = 'Lesson 41: Solve two-step problems with addition and subtraction of numbers to 100 in different contexts';
+      const les = { kind: 'lesson', key: sendLesson.key, name: lname };
+      const sk = (id, opts) => Object.assign({ categoryId: 'comparing', skillId: id, weight: 1 }, opts ? { opts } : {});
+      const MIX = { id: 'set_mix', name: 'Mixed', createdAt: 4, lastUsed: 4, skills: [sk('classify_count'), sk('compare_objects')], entries: [les] };
+      const ONLY = { id: 'set_only', name: 'Lesson only', createdAt: 3, lastUsed: 3, skills: [], entries: [les] };
+      const LINKED = { id: 'set_link', name: LONG, createdAt: 2, lastUsed: 2, skills: [sk('compare_objects')], entries: [{ ...les, key: 'x', name: LONG }], link: 'https://example.org/?c=AA', code: 'AA' };
+      const SAME = { id: 'set_same', name: lname, createdAt: 1, lastUsed: 1, skills: [sk('compare_objects')] };
+      const seed = async (p) => { await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [MIX, ONLY, LINKED, SAME]); };
+      const stored = (p, id) => p.evaluate((i) => JSON.parse(localStorage.getItem('mq_teacher_sets') || '[]').find((x) => x.id === i) || null, id);
+      const reload = async (p, hash) => {
+        await p.goto('about:blank');
+        await p.goto(`${base}/index.html${hash}`, { waitUntil: 'networkidle2', timeout: 60000 });
+        await waitFor(p, () => typeof window.setUserRole === 'function', 30000, 'boot');
+        await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.resolve(); window.setUserRole('teacher'); });
+        if (/^#wrm/.test(hash)) await waitFor(p, () => !!document.querySelector('[data-screen="wrm"].is-active #tvwBar'), 20000, `load ${hash}`);
+        await sleep(400);
+      };
+      for (const [W, H, touch] of [[1280, 720, false], [1366, 768, false], [1024, 768, false], [820, 1180, true]]) {
+        const tag = `SEND-USE @${W}`;
+        const a = await fresh(W, H, touch);
+        const p = a.page;
+        try {
+          await reload(p, SEND_HASH);
+          await seed(p);
+          // the button is pressed where it stands (no scroll to it first), at the page's opening place and part way down
+          for (const y of W >= 1024 ? [0, 400, 800] : [0]) {
+            await p.evaluate((t) => window.scrollTo(0, t), y);
+            await sleep(150);
+            const y0 = await p.evaluate(() => window.scrollY);
+            const b = await p.$('#tvwBar [data-w-act="set"]');
+            const bb = await b.boundingBox();
+            if (touch) await p.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); else await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+            await sleep(250);
+            const r = await p.evaluate(() => {
+              const pop = document.querySelector('#tvwSetPop');
+              if (!pop) return null;
+              const q = pop.getBoundingClientRect();
+              const t = document.querySelector('#tvTray');
+              const foot = t && t.getClientRects().length ? t.getBoundingClientRect().top : innerHeight;
+              const seen = (el) => { const e = el.getBoundingClientRect(); const h = document.elementFromPoint(e.left + e.width / 2, e.top + e.height / 2); return !!h && (el === h || el.contains(h)); };
+              return { top: Math.round(q.top), bottom: Math.round(q.bottom), foot: Math.round(foot), y: window.scrollY, focus: !!document.activeElement && pop.contains(document.activeElement) && seen(document.activeElement), neu: seen(pop.querySelector('[data-w-setnew]')),
+                cut: [...pop.querySelectorAll('[data-w-setto], [data-w-setto] span')].filter((x) => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').map((x) => x.textContent.slice(0, 30)), small: [...pop.querySelectorAll('button')].filter((x) => x.getBoundingClientRect().height < 47.5).length };
+            });
+            check(r && r.top >= 0 && r.bottom <= r.foot && r.focus && r.neu, `${tag}: SET-POP-IN-VIEW at scroll ${y0}: ${JSON.stringify(r)}`);
+            check(r && (W < 1024 || Math.abs(r.y - y0) <= 2), `${tag}: SET-POP-IN-VIEW the page jumped ${y0} -> ${r && r.y}`);
+            check(r && !r.cut.length && !r.small, `${tag}: SET-ROWS-FIT ${JSON.stringify(r && [r.cut, r.small])}`);
+            if (SHOTS && y === 0) { fs.mkdirSync(OUT, { recursive: true }); await p.screenshot({ path: path.join(OUT, `send-set-popover-${W}.png`) }); }
+            await p.keyboard.press('Escape');
+            await sleep(120);
+            check(!(await p.$('#tvwSetPop')), `${tag}: Escape left the set list open`);
+          }
+          // Tab: no control of the lesson's head is focused under the card
+          if (W >= 1024) {
+            await p.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.tvw-panel-top button').focus({ preventScroll: true }); });
+            const hid = [];
+            for (let i = 0; i < 5; i++) {
+              await p.keyboard.press('Tab');
+              await sleep(60);
+              const h = await p.evaluate(() => { const e = document.activeElement; if (!e || !e.closest('.tvw-head')) return ''; const b = e.getBoundingClientRect(); const o = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return o && (e === o || e.contains(o)) ? '' : e.textContent.trim(); });
+              if (h) hid.push(h);
+            }
+            check(!hid.length, `${tag}: FOCUS-UNCOVERED focused under the card: ${hid.join(', ')}`);
+          }
+          // the tray's words after opening the lesson by its link, and after a reload on it
+          await press(p, '#tvwBar [data-w-act="tray"]', touch);
+          await p.evaluate(() => window.scrollTo(0, 0));
+          await sleep(200);
+          for (const when of ['opened by link', 'reloaded']) {
+            if (when === 'reloaded') { await reload(p, SEND_HASH); }
+            const t = await p.evaluate(() => { const c = document.querySelector('#tvTray [data-act="tray-clear"]'); const l = c && c.querySelector('.tt-l'); const s = document.querySelector('#tvTray [data-tt-src]'); return { src: s ? s.textContent : '', clear: l && l.getClientRects().length ? l.textContent : '', h: Math.round(document.querySelector('#tvTray').getBoundingClientRect().height) }; });
+            const fit = await p.evaluate(() => { const b = document.querySelector('#tvwBar').getBoundingClientRect(), t2 = document.querySelector('#tvTray').getBoundingClientRect(), l = document.querySelector('#tvTray [data-tt-src]'); return { over: Math.round(b.bottom - t2.top), stuck: getComputedStyle(document.querySelector('#tvwBar')).position === 'sticky', w: l ? Math.round(l.getBoundingClientRect().width) : 0, h: Math.round(t2.height) }; });
+            check(fit.h <= 130 && fit.w >= 180 && (!fit.stuck || fit.over <= 0), `${tag}: TRAY-FIT ${when}: ${JSON.stringify(fit)}`);
+            check(/^this lesson \(the lesson \+ /.test(t.src) && t.clear === 'Clear tray', `${tag}: TRAY-SOURCE-LOAD ${when}: ${JSON.stringify(t)}`);
+          }
+          if (W === 1280) {
+            // the skills-only toast names no lesson; the suggested set name is free
+            await press(p, '#tvwBar [data-w-send="skills"]', touch);
+            await press(p, '#tvwBar [data-w-act="tray"]', touch);
+            const tt = await toastText(p);
+            check(/Added to tray/.test(tt) && !/lesson/i.test(tt), `${tag}: TOAST-SKILLS-ONLY "${tt}"`);
+            await press(p, '#tvwBar [data-w-send="both"]', touch);
+            // a set with a link: what is added drops the old link and code
+            await press(p, '#tvwBar [data-w-act="set"]', touch);
+            await press(p, '#tvwSetPop [data-w-setto="set_link"]', touch);
+            const lk = await stored(p, 'set_link');
+            check(lk && lk.skills.length > 1 && lk.entries.length === 2 && !lk.link && !lk.code, `${tag}: SET-STALE-LINK ${JSON.stringify(lk)}`);
+            await press(p, '#tvwBar [data-w-act="set"]', touch);
+            await press(p, '#tvwSetPop [data-w-setnew]', touch);
+            const nm = await p.$eval('#tvwSetName', (i) => i.value);
+            check(nm && nm !== lname && nm.startsWith(lname), `${tag}: SET-NAME-FREE suggests "${nm}" beside a set of that name`);
+            await p.keyboard.press('Escape');
+            // My sets: Send carries the lesson; Edit > Save keeps it; a set with only a lesson prints, sends, quizzes and opens
+            await seed(p);
+            const act = async (id, what) => {
+              await p.evaluate(() => { window.tvCloseSheet?.(); window.tvGo('skills'); });
+              await sleep(200);
+              await p.click('[data-act="browse"][data-arg="sets"]');
+              await waitFor(p, () => !!document.querySelector('.ts-set-saved'), 10000, 'my sets');
+              if (what === 'setedit') { await p.click(`.ts-set-saved[data-set-id="${id}"] [data-act="setmenu"]`); await sleep(150); }
+              await p.click(`.ts-set-saved[data-set-id="${id}"] [data-act="${what}"]`);
+              await sleep(900);
+            };
+            const uiUrl = await p.evaluate(() => { const l = document.querySelector('link[rel="modulepreload"][href*="/teacher-ui.js"]'); return l ? l.href : new URL('js/modules/teacher-ui.js', location.href).href; });
+            const sentSet = () => p.evaluate(async (u) => {
+              const t = [...document.querySelectorAll('input, a, code, p')].map((e) => e.value || e.href || e.textContent || '').find((x) => /[?&]set=/.test(x));
+              const m = await import(u);
+              return t ? m.decodeSetParam(new URL(t.trim()).searchParams.get('set')) : null;
+            }, uiUrl);
+            for (const id of ['set_mix', 'set_only']) {
+              await act(id, 'setsend');
+              const d = await sentSet();
+              check(d && d.entries && d.entries.length === 1 && d.entries[0].key === sendLesson.key && d.skills.some((x) => x.skillId === 'compare_groups'), `${tag}: SET-SEND-LESSON ${id}: the link's set is ${JSON.stringify(d)}`);
+              await p.keyboard.press('Escape');
+            }
+            await act('set_only', 'setprint');
+            const pr = await p.evaluate(() => ({ q: (window.skillQueue || []).length, btn: !!document.querySelector('[data-act="x-lesson"]') }));
+            check(pr.q >= 1 && pr.btn, `${tag}: SET-ONLY-USABLE Print: ${JSON.stringify(pr)}`);
+            await stubPrint(p);
+            if (pr.btn) { await p.click('[data-act="x-lesson"]'); await waitFor(p, () => window.__printed.length > 0, 20000, 'the lesson printed').catch(() => {}); }
+            const done = await p.evaluate(() => [window.__printed, window.tvwLastLessonPrint || null]);
+            check(done[0].length === 1 && done[1] && done[1].lesson === sendLesson.key, `${tag}: SET-ONLY-USABLE Print the lesson: ${JSON.stringify(done)}`);
+            await p.keyboard.press('Escape');
+            await act('set_only', 'setquiz');
+            check((await queue(p)).length >= 1, `${tag}: SET-ONLY-USABLE Quiz has no skills`);
+            await p.keyboard.press('Escape');
+            await act('set_mix', 'setedit');
+            const row = await p.evaluate((n) => [...document.querySelectorAll('[data-tt-lesson]')].some((e) => e.textContent.includes(n)), lname);
+            check(row, `${tag}: SET-EDIT-KEEPS the open tray does not show the set's lesson`);
+            await p.keyboard.press('Escape');
+            await sleep(200);
+            await p.click('#tvTray [data-act="tray-save"]');
+            await sleep(100);
+            await p.keyboard.press('Enter');
+            await sleep(200);
+            const mx = await stored(p, 'set_mix');
+            check(mx && JSON.stringify(mx.entries) === JSON.stringify(MIX.entries) && mx.skills.length === 2, `${tag}: SET-EDIT-KEEPS after Edit > Save: ${JSON.stringify(mx)}`);
+            await p.evaluate(() => window.tvGo('home'));
+            await waitFor(p, () => !!document.querySelector('[data-open-set="set_only"]'), 10000, 'home');
+            await p.click('[data-open-set="set_only"]');
+            await sleep(700);
+            check((await queue(p)).length >= 1, `${tag}: SET-ONLY-USABLE Home opens an empty builder`);
+            // a lesson with no skills asks for none
+            const bare = all.filter((l) => l.type !== 'assessment').filter((l) => { const r = links.linksFor(l); return !r.direct.length && !r.prereq.length && !r.related.length; }).slice(0, 8);
+            let none = null;
+            for (const l of bare) { await reload(p, links.lessonHash(l)); none = await p.evaluate(() => (document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick').length ? null : 1)); if (none) break; }
+            if (none) none = await p.evaluate(() => ({ n: document.querySelectorAll('[data-screen="wrm"].is-active .tvw-tick').length, t: document.querySelector('#tvwBar').textContent + document.querySelector('.tvw-acts-after').textContent }));
+            if (none) check(none.n === 0 && !/send its skills|Tick (the )?skills/i.test(none.t), `${tag}: NO-SKILLS-WORDS ${JSON.stringify(none)}`);
+            else if (bare.length) failures.push(`${tag}: NO-SKILLS-WORDS none of ${bare.length} untagged lessons opened without skills`);
+            console.log(`  NO-SKILLS-WORDS: ${bare.length} untagged lesson(s) to try`);
+          }
+          const probs = a.problems.filter((x) => !(x.type === 'requestfailed' && /ERR_ABORTED/.test(x.text)));
+          if (probs.length) failures.push(`${tag}: console/page errors: ${probs.slice(0, 5).map((x) => `[${x.type}] ${x.text}`).join(' | ')}`);
+        } catch (e) { failures.push(`${tag}: ${e.stack || e.message}`); } finally { await a.close(); }
+      }
     }
   };
   try {

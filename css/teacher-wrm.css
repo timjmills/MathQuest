@@ -667,16 +667,14 @@ body.teacher-mode:has(#teacherMain .tv-screen.is-active[data-screen="wrm"]) .tv-
 #teacherApp .tvw-acts .tvw-acts-main { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 @media (min-width: 1024px) {
   #teacherApp .tvw-acts { bottom: calc(var(--tvw-tray-h, 0px) + var(--sp-8)); }
-  /* with the set list open the card scrolls like the page (a long list is never stuck out of reach) */
-  #teacherApp .tvw-acts:has(.tvw-setpop) { position: relative; top: auto; bottom: auto; }
 }
 #teacherApp .tvw-setpop-list { display: flex; flex-direction: column; gap: var(--sp-8); max-height: 240px; overflow-y: auto; }
 @media (min-width: 1024px) {
-  #teacherApp .tvw-acts:not(:has(.tvw-setpop)) { box-shadow: var(--shadow-1); }
+  #teacherApp .tvw-acts { box-shadow: var(--shadow-1); }
 }
 /* the card sticks below the lessons browser's own sticky "All lessons" bar (its height: --tvw-top-h, set by teacher-wrm.js) */
 @media (min-width: 1024px) {
-  #teacherApp .tvw-acts:not(:has(.tvw-setpop)) { top: calc(var(--tvw-top-h, 0px) + var(--sp-8)); }
+  #teacherApp .tvw-acts { top: calc(var(--tvw-top-h, 0px) + var(--sp-8)); }
 }
 /* tablet: the four actions two by two, never three and one */
 @media (max-width: 1023px) {
@@ -685,3 +683,26 @@ body.teacher-mode:has(#teacherMain .tv-screen.is-active[data-screen="wrm"]) .tv-
 #teacherApp .tvw-acts-after .tv-cap { white-space: normal; overflow: visible; text-overflow: clip; }
 /* "+ New set…" reads as one label (the set rows above it keep name left, count right) */
 #teacherApp .tvw-setpop [data-w-setnew] { justify-content: center; }
+/* the set list lies over the page beside its button (placePop in teacher-wrm.js picks above or below and the height) */
+@media (min-width: 1024px) {
+  #teacherApp .tvw-acts:has(.tvw-setpop) { z-index: 7; }
+  #teacherApp .tvw-acts .tvw-setpop { position: absolute; right: 0; top: calc(100% + var(--sp-8)); width: 440px; box-shadow: var(--shadow-2); }
+  #teacherApp .tvw-acts .tvw-setpop.is-up { top: auto; bottom: calc(100% + var(--sp-8)); }
+  #teacherApp .tvw-setpop > * { flex: none; }
+  #teacherApp .tvw-setpop .tvw-setpop-list { flex: 0 1 auto; min-height: 56px; }
+  /* a control reached with Tab is never left under the card at the foot of the window */
+  html:has(#teacherMain .tv-screen.is-active[data-screen="wrm"] .tvw-acts) { scroll-padding-bottom: calc(var(--tvw-foot-h, 0px) + 16px); }
+}
+/* a set's name wraps and its count stands under it: nothing is cut however long the lesson's name is */
+#teacherApp .tvw-setpop .tvw-setpop-list .tv-btn { flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; white-space: normal; padding-top: var(--sp-8); padding-bottom: var(--sp-8); }
+#teacherApp .tvw-setpop .tvw-setpop-name { min-width: 0; max-width: 100%; overflow-wrap: anywhere; line-height: var(--lh-tight); }
+/* the tray bar on a lesson page: the source label has room for its sentence, and Clear tray keeps its words at every width */
+#teacherApp #tvTray .tt-src-label { flex: 1 1 0; max-width: none; }
+#teacherApp #tvTray .tt-actions .tt-clear.has-words { width: auto; padding: 0 var(--sp-8); white-space: nowrap; }
+#teacherApp #tvTray .tt-actions .tt-clear.has-words .tt-l { display: inline; }
+@media (max-width: 1023px) { #teacherApp .tvw-acts .tvw-setpop { max-width: none; } }
+/* tablet: the source sentence on its own line above the buttons */
+@media (max-width: 1023px) {
+  #teacherApp #tvTray:has(.tt-src-label) { flex-wrap: wrap; }
+  #teacherApp #tvTray .tt-src-label { flex: 1 1 100%; display: flex; align-items: baseline; gap: var(--sp-8); }
+}

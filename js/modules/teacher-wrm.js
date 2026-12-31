@@ -35,7 +35,7 @@
 import { icon, esc, hideToast, toast, copyText, findSkill, savedSets, writeSets, setLessonEntries, setWhatText } from './teacher-ui.js';
 import { skillView, viewToggleHTML } from './teacher-preview.js';
 import { createPicker, liveKey, skillLabelOf, makePracticeLink, k2p } from './teacher-skillpick.js';
-import { restoreTray, syncTray, trayAddLesson, trayLessons, trayBorrow, trayReturn, trayKeys, setTrayContext, TRAY_SET_ID } from './teacher-tray.js';
+import { restoreTray, syncTray, trayAddLesson, trayLessons, trayBorrow, trayReturn, trayKeys, setTrayContext, trayEntries, TRAY_SET_ID } from './teacher-tray.js';
 import { setPrintExtra, onSheetClose, printBatch } from './teacher-sheet.js';
 import { buildSheet, sheetDocument } from './print-sheet.js';
 import { printHtml } from './teacher-print.js';
@@ -882,11 +882,11 @@ function detailHTML(l) {
  * lesson's first teaching skill) · Print practice · Share practice · Practise pre-skills; then Add to tray (the ticked
  * skills as ONE group named after the lesson) and Next lesson ▸. Print / Share practice use ONLY this lesson's ticked
  * skills: the tray is put aside while the sheet is open and comes back when it closes. */
-function madeLesson(l) {
+function madeLesson(l, lk = links) {
     if (!l || l.type === 'assessment') return null;
     const dl = detailedOf(detailed, l).find((r) => detailedLessonFor(r.id));
     if (dl) return { kind: 'detailed', id: dl.id };
-    const first = (links && links.direct || []).find((x) => liveKey(x.key));
+    const first = (lk && lk.direct || []).find((x) => liveKey(x.key));
     return first ? { kind: 'standard', item: first } : null;
 }
 function tickedItems() {
@@ -909,8 +909,41 @@ const preItems = () => (links ? links.prereq : []).filter((x) => liveKey(x.key))
  * a lesson the app cannot make has no "This lesson" / "Lesson + N" (reason stated). The teacher's own pick is kept
  * while it stays possible on this lesson. */
 const send = { lesson: '', choice: '', pop: false, naming: false };
-function teachItems() {
-    return (links ? links.direct : []).filter((x) => liveKey(x.key)).map((x) => { const [c, sk] = x.key.split(':'); return x.opts && Object.keys(x.opts).length ? { categoryId: c, skillId: sk, weight: 1, opts: x.opts } : { categoryId: c, skillId: sk, weight: 1 }; });
+function teachItems(lk = links) {
+    return (lk ? lk.direct : []).filter((x) => liveKey(x.key)).map((x) => { const [c, sk] = x.key.split(':'); return x.opts && Object.keys(x.opts).length ? { categoryId: c, skillId: sk, weight: 1, opts: x.opts } : { categoryId: c, skillId: sk, weight: 1 }; });
+}
+/* A lesson by its key, away from its page (a set or the tray holds it): the lesson, how it is made, its practice skills. */
+async function lessonByRef(key) {
+    await load();
+    if (!L) return null;
+    const [data, dl] = await Promise.all([loadLinksData(), loadDetailed()]);
+    for (const [y, d] of Object.entries((data && data.years) || {})) if (!curatedDone.has(y)) { curatedDone.add(y); if (d) L.addCuratedYear(d); }
+    if (!detailed && dl) detailed = indexDetailed(dl);
+    const l = L.lessonByKey(key);
+    if (!l) return null;
+    const lk = L.linksFor(l, { live });
+    return { l, made: madeLesson(l, lk), items: teachItems(lk) };
+}
+/** A saved set with the practice of the lessons it holds: for Quiz and Send always (what "Share lesson + N skills" sends),
+ *  else only when the set has no skills of its own. Each lesson's practice is its group; the saved set is not changed. */
+export async function withLessonPractice(set, kind) {
+    const ents = setLessonEntries(set);
+    const own = (set.skills || []).filter((x) => findSkill(x.categoryId, x.skillId));
+    if (!ents.length || (own.length && kind !== 'quiz' && kind !== 'share')) return set;
+    const skills = own.slice(), groups = (set.lessons || []).slice();
+    for (const e of ents) {
+        const r = await lessonByRef(e.key);
+        if (!r || !r.items.length) continue;
+        for (const x of r.items) if (!skills.some((y) => kOf(y) === kOf(x))) skills.push(x);
+        if (!own.length && !groups.some((g) => g.id === e.key)) groups.push({ id: e.key, name: e.name, ord: ordOf(r.l), skills: r.items.map(kOf), made: true });
+    }
+    return { ...set, skills, ...(groups.length ? { lessons: groups } : {}) };
+}
+/** Print a lesson a set or the tray holds. */
+export async function printLessonByKey(key) {
+    const r = await lessonByRef(key);
+    if (!r || !r.made) { toast('This lesson has no lesson to print yet'); return; }
+    await printLesson(r.l, r.made);
 }
 const kOf = (x) => `${x.categoryId}:${x.skillId}`;
 function sendChoice(l) {
@@ -945,24 +978,26 @@ function actsHTML(l) {
     const made = madeLesson(l);
     const c = sendChoice(l);
     const p = sendPayload(l, c);
-    const noMade = 'This lesson has no lesson to print yet: send its skills.';
+    const nAll = pick.all().length;
+    const noMade = nAll ? 'This lesson has no lesson to print yet: send its skills.' : 'This lesson has no lesson to print yet.';
     const seg = (id, label, why) => `<button type="button" data-w-send="${id}" aria-pressed="${c === id}"${why ? ` aria-disabled="true" data-why="${esc(why)}" title="${esc(why)}"` : ''}>${esc(label)}</button>`;
     const nSk = n ? plu(n, 'skill') : 'skills';
     const lname = lessonName(l);
     const nT = p.teach.length;
     const cap = c === 'lesson' ? `What goes: ${lname} (the lesson to print; its practice is ${nT ? plu(nT, 'skill') + ' that teach' + (nT === 1 ? 'es' : '') + ' it' : 'not tagged yet'}).`
-        : c === 'skills' ? (n ? `What goes: only the ${plu(n, 'ticked skill')}, not the lesson.` : 'Tick skills below to send them.')
+        : c === 'skills' ? (n ? `What goes: only the ${plu(n, 'ticked skill')}, not the lesson.` : nAll ? 'Tick skills below to send them.' : 'Nothing to send yet: this lesson has no skills.')
             : `What goes: ${lname} and its ${plu(n, 'ticked skill')}.`;
     const empty = !practiceOf(p).length && !p.lesson;
-    const dis = empty ? ' aria-disabled="true" data-why="Tick skills first"' : '';
+    const whyNone = nAll ? 'Tick skills first' : 'This lesson has no skills yet';
+    const dis = empty ? ` aria-disabled="true" data-why="${whyNone}"` : '';
     const word = c === 'lesson' ? 'lesson' : c === 'skills' ? nSk : `lesson + ${nSk}`;
     const printL = `Print ${word}`;
     const shareL = c === 'lesson' ? 'Share lesson practice' : `Share ${word}`;
-    const shareDis = !practiceOf(p).length ? ` aria-disabled="true" data-why="${c === 'lesson' ? 'No skills teach this lesson yet' : 'Tick skills first'}"` : '';
+    const shareDis = !practiceOf(p).length ? ` aria-disabled="true" data-why="${c === 'lesson' ? 'No skills teach this lesson yet' : whyNone}"` : '';
     const trayL = `Add ${word} to tray`;
     const nPre = preItems().length;
     const nx = nextLesson();
-    const count = n ? `${n} skill${n === 1 ? '' : 's'} selected` : 'Tick the skills you want';
+    const count = n ? `${n} skill${n === 1 ? '' : 's'} selected` : nAll ? 'Tick the skills you want' : 'No skills yet';
     const left = pick.link
         ? `<div class="tvw-linkbox"><label class="tvw-link-l" for="tvwLink">${esc(pick.linkNote || 'Practice link for pupils')}</label>
             <div class="tvw-linkrow"><input id="tvwLink" class="tv-input tvw-link" readonly value="${esc(pick.link)}">
@@ -981,18 +1016,47 @@ function actsHTML(l) {
         ${left}
       </section>
       <div class="tvw-acts-sub tvw-acts-after"><div class="tv-actionbar-text"><div class="tv-h3 tvw-count">${count}</div>
-          <p class="tv-cap">${n ? 'Tick the skills you want below. The choice above says what goes.' : 'Tick skills below.'}</p></div>
+          <p class="tv-cap">${n ? 'Tick the skills you want below. The choice above says what goes.' : nAll ? 'Tick skills below.' : 'This lesson has no skills to tick yet.'}</p></div>
         <div class="tvw-acts-tray">${nPre ? `<button type="button" class="tv-btn" data-w-act="pre">${icon('back', 18)}<span>Practise pre-skills</span></button>` : ''}
           ${nx ? `<button type="button" class="tv-btn" data-w-nextl="${esc(nx.key)}" aria-label="${esc(`Next lesson: ${nx.title}`)}"><span>Next lesson</span>${icon('chevR', 18)}</button>` : ''}</div></div>`;
+}
+/** A set name no saved set has: "Lesson 7: Compare amounts", then "... (2)". */
+function freeSetName(name) {
+    const have = new Set(savedSets().map((s) => String(s.name || '').trim().toLowerCase()));
+    let out = name;
+    for (let i = 2; have.has(out.toLowerCase()); i++) out = `${name} (${i})`;
+    return out;
+}
+/** The set list opens over the page beside its button (>= 1024 px): below the card when there is more room there, else
+ *  above it, never past the window or under the tray, so it is on screen wherever the page is scrolled. */
+function placePop() {
+    const bar = root && root.querySelector('#tvwBar');
+    const pop = bar && bar.querySelector('#tvwSetPop');
+    if (!pop) return;
+    pop.classList.remove('is-up');
+    pop.style.maxHeight = '';
+    const tb = document.getElementById('tvTray');
+    const foot = (tb && tb.getClientRects().length ? tb.getBoundingClientRect().top : innerHeight) - 8;
+    if (getComputedStyle(pop).position !== 'absolute') {
+        // tablet: the list opens inside the card; the page moves just enough to show it above the tray
+        const over = pop.getBoundingClientRect().bottom - foot;
+        if (over > 0) window.scrollBy({ top: over, behavior: 'instant' });
+        return;
+    }
+    const r = bar.getBoundingClientRect();
+    const below = foot - r.bottom - 8, above = r.top - 16;
+    const up = below < pop.offsetHeight && above > below;
+    pop.classList.toggle('is-up', up);
+    pop.style.maxHeight = `${Math.max(180, Math.floor(up ? above : below))}px`;
 }
 function setPopHTML(p) {
     const sets = savedSets().filter((s) => s.id !== TRAY_SET_ID);
     return `<div class="tvw-setpop" id="tvwSetPop" role="dialog" aria-label="Add to a set">
         <div class="tv-h3">Add to a set</div>
         <p class="tv-cap tvw-setpop-sum"><b>Adds:</b> ${esc(whatWords(p))}</p>
-        ${sets.length ? `<div class="tvw-setpop-list" role="group" aria-label="Your sets">${sets.map((s) => `<button type="button" class="tv-btn" data-w-setto="${esc(s.id)}"><span>${esc(s.name || 'Untitled set')}</span><span class="tvw-setpop-n">${esc(setWhatText(s))}</span></button>`).join('')}</div>` : '<p class="tv-cap">No sets yet: make a new one.</p>'}
+        ${sets.length ? `<div class="tvw-setpop-list" role="group" aria-label="Your sets">${sets.map((s) => `<button type="button" class="tv-btn" data-w-setto="${esc(s.id)}"><span class="tvw-setpop-name">${esc(s.name || 'Untitled set')}</span><span class="tvw-setpop-n">${esc(setWhatText(s, s.skills.length, true))}</span></button>`).join('')}</div>` : '<p class="tv-cap">No sets yet: make a new one.</p>'}
         ${send.naming ? `<div class="tvw-setpop-new"><label class="tv-cap" for="tvwSetName">Name of the new set</label>
-          <div class="tvw-linkrow"><input id="tvwSetName" class="tv-input" value="${esc(p.lesson ? p.lesson.name : 'New set')}"><button type="button" class="tv-btn tv-btn-primary" data-w-setsave>${icon('bookmark', 18)}<span>Save set</span></button></div></div>`
+          <div class="tvw-linkrow"><input id="tvwSetName" class="tv-input" value="${esc(freeSetName(p.lesson ? p.lesson.name : 'New set'))}"><button type="button" class="tv-btn tv-btn-primary" data-w-setsave>${icon('bookmark', 18)}<span>Save set</span></button></div></div>`
         : `<button type="button" class="tv-btn tv-btn-primary" data-w-setnew>${icon('plus', 18)}<span>New set…</span></button>`}
       </div>`;
 }
@@ -1006,6 +1070,7 @@ function addToSet(id, name) {
     let rec = id ? list.find((s) => s.id === id) : null;
     if (id && !rec) { toast('That set is gone'); return; }
     if (!rec) rec = { id: 'set_' + now.toString(36) + Math.random().toString(36).slice(2, 6), name: String(name || whatWords(p)).trim() || 'New set', createdAt: now, skills: [] };
+    const held = JSON.stringify([rec.skills || [], setLessonEntries(rec)]);
     rec = { ...rec, skills: (rec.skills || []).slice(), lastUsed: now };
     for (const x of p.skills) if (!rec.skills.some((y) => kOf(y) === kOf(x))) rec.skills.push(x.opts ? { categoryId: x.categoryId, skillId: x.skillId, weight: 1, opts: x.opts } : { categoryId: x.categoryId, skillId: x.skillId, weight: 1 });
     if (p.lesson) {
@@ -1013,6 +1078,8 @@ function addToSet(id, name) {
         if (!ents.some((e) => e.key === p.lesson.key)) ents.push({ kind: 'lesson', key: p.lesson.key, name: p.lesson.name });
         rec.entries = ents;
     }
+    // the link and code were made for what the set held before: pupils must never get the old set under the new name
+    if (JSON.stringify([rec.skills, setLessonEntries(rec)]) !== held) { delete rec.link; delete rec.code; }
     writeSets([rec, ...list.filter((s) => s.id !== rec.id)]);
     sendRecord('set', p, { set: rec.id, skills: p.skills.map((x) => ({ key: kOf(x), opts: optsOf(x) })) });
     send.pop = false; send.naming = false;
@@ -1054,6 +1121,7 @@ function redrawActs() {
     if (sub) sub.remove();
     box.outerHTML = actsHTML(l);
     barH();
+    placePop();
 }
 
 function addToTray() {
@@ -1085,9 +1153,7 @@ function practisePre() {
 }
 
 let lessonBusy = false;
-async function printLesson() {
-    const l = L.lessonByKey(v.lesson);
-    const made = madeLesson(l);
+async function printLesson(l = L.lessonByKey(v.lesson), made = madeLesson(l)) {
     if (!made) return;
     hideToast();
     if (lessonBusy) return;
@@ -1159,14 +1225,19 @@ setPrintExtra({
     title() { const ls = trayLessons(); return ls.length ? (ls.length === 1 ? ls[0].name : `${ls.length} lessons`) : ''; },
     html() {
         const ls = trayLessons();
-        if (!ls.length) return '';
+        // the tray stands for these lessons too (lf-wrmsend): the practice prints from this sheet, the lesson from its button
+        const ents = trayEntries();
+        const own = ents.length ? `<section class="tvs-row tvw-lp-own" data-w-lp-own="${ents.length}"><div class="tvs-row-head"><h3 class="tvs-row-title">The lesson${ents.length === 1 ? '' : 's'}</h3>
+            <p class="tvs-row-sub">Print here makes practice only. Print each lesson with its button.</p></div>
+          <div class="tvs-row-body">${ents.map((x) => `<button type="button" class="tvs-btn" data-act="x-lesson" data-v="${esc(x.key)}">${icon('print', 18)}<span>Print ${esc(x.name)}</span></button>`).join('')}</div></section>` : '';
+        if (!ls.length) return own;
         const units = lpUnits();
         const parts = lpParts();
         const loose = units.length > ls.length ? units[units.length - 1].keys.length : 0;
         const choose = units.length > 1
             ? `${lpRadio('x-lpmode', LP.mode, [['each', 'One worksheet per lesson (each with its own pages and key)'], ['all', 'One for all the lessons'], ['both', 'Both']], 'Worksheets')}
             ${LP.mode === 'each' ? '' : `<p class="tvs-row-sub">The one for all:</p>${lpRadio('x-lpall', LP.all, [['mixed', 'Mixed practice'], ['lessons', 'A section per lesson']], 'The one for all')}`}` : '';
-        return `<section class="tvs-row tvw-lp" data-w-lp="${ls.length}"><div class="tvs-row-head"><h3 class="tvs-row-title">${ls.length} lesson${ls.length === 1 ? '' : 's'} in the tray</h3>
+        return `${own}<section class="tvs-row tvw-lp" data-w-lp="${ls.length}"><div class="tvs-row-head"><h3 class="tvs-row-title">${ls.length} lesson${ls.length === 1 ? '' : 's'} in the tray</h3>
             <p class="tvs-row-sub">${esc(units.map((u) => u.title).join(' · '))}</p></div>
           <div class="tvs-row-body">${choose}
             ${loose ? `<p class="tvs-muted" data-w-lp-loose="${loose}">${loose} skill${loose === 1 ? '' : 's'} in no lesson print as “Other skills”.</p>` : ''}
@@ -1176,6 +1247,7 @@ setPrintExtra({
         const act = b.dataset.act, val = b.dataset.v;
         if (act === 'x-lpmode') { LP.mode = ['each', 'all', 'both'].includes(val) ? val : 'each'; return true; }
         if (act === 'x-lpall') { LP.all = val === 'lessons' ? 'lessons' : 'mixed'; return true; }
+        if (act === 'x-lesson') { printLessonByKey(val); return false; }
         if (act === 'x-lpprint') { printAll(); return false; }
         return false;
     },
@@ -1197,11 +1269,15 @@ function redrawDetail() {
 /** The picker's after-draw, then the toast sits above the TRAY bar (the lesson's actions are not a sticky bar). */
 function after(d) {
     pick.after(d);
+    // the tray bar says which of its skills are this lesson's and which are from earlier (lf-wrmsend); every way a lesson opens
+    setTrayContext(() => (L && v.lesson && wrmHashActive() ? { id: v.lesson } : null));
     barH();
     requestAnimationFrame(barH);
 }
+let trayRO = null;                  // the tray bar grows and shrinks with what it holds: the card stays above it
 function barH() {
     const tb = document.getElementById('tvTray');
+    if (tb && !trayRO && typeof ResizeObserver === 'function') { trayRO = new ResizeObserver(() => { if (root && root.isConnected && wrmHashActive()) barH(); }); trayRO.observe(tb); }
     const h = tb && tb.getClientRects().length ? tb.offsetHeight : 0;   // (a fixed bar has no offsetParent)
     document.documentElement.style.setProperty('--tv-bar-h', `${h}px`);
     document.documentElement.style.setProperty('--tvw-tray-h', `${h}px`);
@@ -1211,6 +1287,7 @@ function barH() {
     // the "← All lessons" bar sticks to the top too (the lessons browser): the card sticks under it, never behind it
     const top = root && root.querySelector('.tvw-panel-top');
     const topH = top && top.getClientRects().length && getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0;
+    document.documentElement.style.setProperty('--tvw-foot-h', `${stuck ? h + acts.offsetHeight + 8 : h}px`);
     document.documentElement.style.setProperty('--tvw-top-h', `${topH}px`);
     document.documentElement.style.setProperty('--tvw-acts-h', `${stuck ? topH + acts.offsetHeight + 8 : topH}px`);
 }
@@ -1224,8 +1301,6 @@ function showLesson() {
     root.querySelector('#tvwGrid')?.classList.toggle('is-open', !!v.lesson);
     root.querySelector('#tvwBody')?.classList.toggle('is-lesson', !!v.lesson);
     redrawDetail();
-    // the tray bar says which of its skills are this lesson's and which are from earlier (lf-wrmsend)
-    setTrayContext(() => (L && v.lesson && wrmHashActive() ? { id: v.lesson } : null));
 }
 
 /** The list has its own scroll box (desktop widths), else the page scrolls it. */
@@ -1350,6 +1425,14 @@ function searchHits(box, q) {
 }
 
 function wire(el) {
+    document.addEventListener('pointerdown', (e) => {
+        // a press outside the open set list closes it (its own button toggles it)
+        if (!send.pop || !root || !root.isConnected || (e.target.closest && e.target.closest('#tvwBar'))) return;
+        const bar = root.querySelector('#tvwBar');
+        const pop = bar && bar.querySelector('#tvwSetPop');
+        send.pop = false; send.naming = false;
+        if (pop) { pop.remove(); bar.querySelector('[data-w-act="set"]')?.setAttribute('aria-expanded', 'false'); }
+    });
     el.addEventListener('click', (e) => {
         const t = e.target.closest('button, a');
         if (!t || !el.contains(t)) return;
