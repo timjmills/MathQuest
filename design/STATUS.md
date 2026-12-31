@@ -1067,6 +1067,10 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 - Bug fixed on the way (older, live before): after opening another set from Home, Save in the tray wrote its skills over the set held before.
 - Left: R3 (a set holding only a lesson with no skills; no real lesson can reach it). Known on master, not from this deploy: the "..." menu of a left-hand card in My sets opens under the side menu.
 
+## 2026-12-31 - Deploy: Quick review on the Pre-skill check (lf-roles)
+- A Pre-skill check whose items leave room now ends in a "Quick review" band: up to four items from other domains, the pupil's grade down to two below, with its own score, and each item's skill named on the key. Critic r5 PASS (M 8 / 9 / 8 / 9, L 8 / 9 / 8 / 9). Findings and queue: design/status/lf-roles.md.
+- Gates: sessions 1 to 4 on the branch merged with f2601c894, every red compared with master and none new (cdn.jsdelivr.net is blocked in the container). After db03519f8 (teacher screens) and f55daae83 (lesson player) landed: node gates, boot, detailed lessons and ws-psc-review again on the merged head. ws-screen-ink-size --passed did not finish in 15 minutes there (no screen code changed).
+
 ## 2026-12-31 — Deploy lesson player slice 2: Warm-up and We do (board and pupil)
 - The lesson player plays Warm-up and We do, for a class (board) and for one pupil. Independent critics: board PASS, pupil PASS, every criterion >= 8 at 1280 / 1366 x 768 / 1366 x 650 / 820 / 1024 (board also 1920). 7 new checks in ws-lesson-player, each with a backtest row.
 - 45 library lessons: Warm-up plays in 20, We do in 5; the other parts say "coming soon". You do and Exit ticket are slice 3. Pupil mode needs the on-screen keypad before pupils use it.
