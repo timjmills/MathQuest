@@ -2266,6 +2266,17 @@ html body .qt-question-card .visual-aid:has(> .k2-twin > .k2-chartwindow > .k2-c
     background: #fff; color: #000; border: 1px solid #000; border-radius: 6px; cursor: pointer; }
 .mq-placebank .mq-placetile[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #000; }
 
+/* ---- lf-ops sizes fix r1 (H6, render-gate TARGET): the long-multiplication twin (multiply 2 x 2 and 3 x 2). Every work
+   place is a >= 48 px target on every host: the drawing is set at a digit size whose 0.81 em track is >= 48 px (62 px), the
+   partial-product places fill their grid cell, and the slim carry boxes carry a transparent 48 px touch input centred over
+   the drawn box (long-multiplication.js scratch, touch). A narrow cell scrolls sideways inside itself, never shrinks.
+   Additive; screen only. */
+.mq-scell .ws-ops-longmult { font-size: max(var(--mq-digit, 40px), 62px) !important; max-width: none; }
+.mq-scell .ws-ops-longmult [data-mq-cell] > input.mq-cellslot { min-height: 48px; }
+html .mq-scell .ws-ops-longmult input.mq-opswork { min-width: 48px !important; min-height: 48px !important; }
+html .mq-scell .ws-ops-longmult input.mq-opswork.mq-opswork-touch { width: max(100%, 48px) !important; height: max(100%, 48px) !important; background: transparent !important; box-shadow: none !important; caret-color: transparent; }
+html .mq-scell .ws-ops-longmult input.mq-opswork.mq-opswork-touch:focus { box-shadow: inset 0 0 0 3px #000 !important; outline: none !important; }
+.ws-cell.mq-scell:has(.ws-ops-longmult) { overflow-x: auto; }
 /* lf-placevalue critic (lead-routed, lf-hosts 2026-11-20; owner 2026-11-13: 48 px touch targets on a tablet). (1) The practice
    card's tool buttons - Hint, Read, Skip, Calculator, Solution and Check in the tool row, and the open hint's Listen, close and
    Got it! - drew 44 px tall (46 px in the short-screen compact bar at 1024 x 768): they are 48 px now, on every width. The row
@@ -2286,4 +2297,14 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
     --mq-sg: max(48px, var(--mq-sd));
     width: var(--mq-sg) !important; height: var(--mq-sg) !important; min-width: 48px !important; min-height: 48px !important;
     margin: calc((var(--mq-sd) - var(--mq-sg)) / 2) !important;
+}
+
+/* lf-ops sizes r2, critic r1 F6 (ws-screen-slots SCREEN-CLIP): a 4-part area model (area_model_4by1, 15.4 em at the 48 / 56 px
+   screen digit) is wider than the quiz's 720 px paper - its 4th part was cut off at 820 / 1024 / 1280. The paper widens to the
+   card for an area model, as it does for the ten-wide chart; the digits keep their floor. */
+.qt-question-card .mq-qtpaper:has(.ws-ops-area-model) { width: min(100%, 96vw, 990px); }
+/* ... and on the practice card at tablet width (820 px: the 15.4 em model at the 48 px digit is 729 px in a 703 px visual pane,
+   so its 4th part sat under a sideways scroll): the card's side padding narrows for an area model, the pane gets the room. */
+@media (max-width: 1023px) {
+    #gameView #questionCard.mq-card:has(.ws-ops-area-model) { padding-left: 8px !important; padding-right: 8px !important; }
 }

@@ -15972,6 +15972,466 @@
    }
   },
   {
+   "id": "mult-size-presets",
+   "check": "every multiplication size pair is a preset of its host (tiles 21/31/41/22/32 on multiply, 21/31/41 on area_model_mult, 22/23 on area_model_mult_hard), each item deals its size, multiply 2-digit multipliers draw the kit long-multiplication cell, and area_model_3by2 writes the 3-digit factor first (lead 2026-11-19; card mult-sizes Q2 / Q3)",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-presets-unit SIZE_PRESETS + tiles predicates (area hosts, long-multiplication)",
+   "fail": {
+    "commit": "9e51e550c",
+    "state": "the five size presets missing; mult_2by2_standard prints the legacy column-mult (no q.cell)"
+   },
+   "pass": {
+    "commit": "2e152b8e4",
+    "state": "five presets ZK-ZP, tiles 41 / 32, long-multiplication cell, 3-digit factor first"
+   },
+   "command": "node tests/scripts/ws-presets-unit.mjs --no-baseline 2>&1 | grep -E '^ws-presets-unit: (OK|FAIL)' | head -1",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-area4-L-overflow",
+   "check": "area_model_4by1 fits its one-column cell at L on independent, more-practice, test and guided (cell-checks OVERFLOW; lead fix r1 item 1)",
+   "kind": "commit-pair",
+   "browser": false,
+   "rule": "ws-cell-checks OVERFLOW",
+   "fail": {
+    "commit": "e0bbe27a5",
+    "state": "four parts at L: label row 185 mm and one-line work row 207 mm in a one-column cell (OVERFLOW 12 on independent L)"
+   },
+   "pass": {
+    "commit": "16719cbf3",
+    "state": "2 mm column margin, two-line work row, partials at most 4 digits"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:area_model_4by1 --roles independent,more-practice,test,guided --size L 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-longmult-keyfit",
+   "check": "error analysis on the long-multiplication cell never writes a wrong product into one digit box (cell-checks KEYFIT; lead fix r1 item 3)",
+   "kind": "commit-pair",
+   "browser": false,
+   "rule": "ws-cell-checks KEYFIT",
+   "fail": {
+    "commit": "e0bbe27a5",
+    "state": "the key writes 723 / 34 past a digit slot (strip digits listed as graded parts)"
+   },
+   "pass": {
+    "commit": "16719cbf3",
+    "state": "one graded answer slot; the template splits the wrong value"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_3by2_standard,multiplication:mult_2by2_standard --roles error-analysis --size M,L --rules KEYFIT 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-longmult-touch",
+   "check": "every long-multiplication work place and carry box is a >= 48 px target on the practice card, worksheet and quiz at 820 / 1024 (render-gate TARGET, H6; lead fix r1 item 2)",
+   "kind": "commit-pair",
+   "browser": false,
+   "rule": "ws-grade-render --gate TARGET",
+   "fail": {
+    "commit": "e0bbe27a5",
+    "state": "mq-opswork inputs 22 x 29 and 38 x 51 px on the 820 card"
+   },
+   "pass": {
+    "commit": "16719cbf3",
+    "state": "62 px digit floor, 48 px work inputs and carry touch inputs"
+   },
+   "command": "cd {root} && node tests/scripts/ws-grade-render.cjs --skills multiplication:mult_2by2_standard,multiplication:mult_3by2_standard --roles independent --size M --gate --out /tmp/mq-bt-sizes-touch 2>&1 | grep -E '^ws-grade-render: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-a9-ri-under",
+   "check": "mult_3by2_standard Reason It L: the long-multiplication grid stays inside its A/B panel (UNDER layout, ruled 1 a page at L; M keeps 2) - lead ruling A9 (1)",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-cell-checks OVERFLOW / LONE-PAGE (ruled)",
+   "fail": {
+    "commit": "b3cdc3887",
+    "state": "52.8 mm grid in a 45.4 mm panel beside a 78 mm response column: OVERFLOW 4"
+   },
+   "pass": {
+    "commit": "f48cc27ef",
+    "state": "UNDER layout at L, ruled 1 a page; M 2 a page"
+   },
+   "command": "cd {root} && node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_3by2_standard,multiplication:mult_2by2_standard --roles reason-it --size M,L 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-a9-wp-amodel4",
+   "check": "area_model_4by1 word-problems L: the 4-part area model (150 mm) never runs out of the cell (UNDER layout under its story) - lead ruling A9 (2)",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-cell-checks OVERFLOW",
+   "fail": {
+    "commit": "b3cdc3887",
+    "state": "the model in the 117 mm work space beside the answer column, 7.6 mm out of the cell"
+   },
+   "pass": {
+    "commit": "f48cc27ef",
+    "state": "mq-wpunder: the model full width, the answer row under it"
+   },
+   "command": "cd {root} && node tests/scripts/ws-cell-checks.cjs --skills multiplication:area_model_4by1 --roles word-problems,true-false --size M,L 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-lesson-printlint",
+   "check": "the area_model_4by1 lesson pages print clean at M: no weight-900 vocab picture (TY-2), no expression wrapped after its operator (WRAP-OP), no half-empty sheet page (DN-2) - precritic print-lint lesson, lead A9 round",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-print-lint --roles lesson L-FONT / L-WRAP / L-DENSITY",
+   "fail": {
+    "commit": "b3cdc3887",
+    "state": "fact vocab picture <b> in a bold box (900), '1,599 = 1,000 + 500 + 90 + 9' wrapped after '+', sheet page 5 empty"
+   },
+   "pass": {
+    "commit": "75bbf2a3c",
+    "state": "text vocab pictures, a short part picture"
+   },
+   "command": "cd {root} && node tests/scripts/ws-print-lint.cjs --source kit --roles lesson --size M --skills multiplication:area_model_4by1 2>&1 | grep -E '^ws-print-lint: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-eb-role-stories",
+   "check": "every role the mult-sizes card offers composes on mult_4by1_column: Word problems need provider stories (ws-empty-band EB-ROLE)",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-empty-band EB-ROLE",
+   "fail": {
+    "commit": "b3cdc3887",
+    "state": "multiplication:multiply provider (workedSteps only): no stories, word-problems not composed"
+   },
+   "pass": {
+    "commit": "3dcf99542",
+    "state": "stories: storiesFor('x')"
+   },
+   "command": "cd {root} && node tests/scripts/ws-empty-band.cjs --skill multiplication:mult_4by1_column --vocab-ink --page-fill --margin 2 2>&1 | grep -E '^EB-ROLE' | sed -E 's/^EB-ROLE +PASS.*/ws-empty-band-eb-role: OK/; s/^EB-ROLE +FAIL.*/ws-empty-band-eb-role: FAIL/'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-sayless-break-apart",
+   "check": "ws-hint-no-blank SAYLESS: a skill whose provider has a Say frame shows a Say line on screen (mult_break_apart: the split frame held two answers, the parts, so the screen filled none of it)",
+   "kind": "commit-pair",
+   "rule": "HINT-NO-BLANK SAYLESS (lead routing 2026-11-20, sharded precritic on the lf-ops sizes branch)",
+   "browser": true,
+   "fail": {
+    "commit": "15ce118c7",
+    "state": "sizes branch: multiplication:mult_break_apart has no Say line on screen and is not pinned (SAYLESS)"
+   },
+   "pass": {
+    "commit": "f6135cefd",
+    "state": "mult_properties screenHelp: on a split item the pupil says '<rows> times <cols> is ___.' (the product the ONE gap; a number-free line when a factor equals a part)"
+   },
+   "command": "node tests/scripts/ws-hint-no-blank.cjs --skill multiplication:mult_break_apart --seeds 12",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-lesson-overflow-tiles",
+   "check": "ws-cell-checks OVERFLOW on the long-multiplication lesson for every tiles value the card prints: tiles=41 (a 4 x 1 item's five steps under the 2-digit routine's four names - steps 1 and 2 shared panel 1, 7.1 mm out) and tiles=null (the tables facts' stack, the chart grown to zoom 1.6, 0.6 mm out of panel 3)",
+   "kind": "commit-pair",
+   "rule": "OVERFLOW (sharded precritic 2026-11-20, lf-ops sizes: mult_2by2_standard 6+6, mult_3by2_standard 2+2)",
+   "browser": true,
+   "fail": {
+    "commit": "67e19eedf",
+    "state": "sizes branch: lesson M/L OVERFLOW 12 on mult_2by2_standard (tiles=41, tiles=null) and 4 on mult_3by2_standard (tiles=null)"
+   },
+   "pass": {
+    "commit": "3d3faa8b9",
+    "state": "mult-column-2digit byOption: tiles 41 takes the 1-digit column routine (tailLast), tiles null caps the chart at zoom 1.3 (chart.js chartMaxZoom; prereqs optionLesson reads a 'null' entry)"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_2by2_standard,multiplication:mult_3by2_standard --card --card-opts --opt-roles lesson --rules OVERFLOW 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-pupiltag-colmult",
+   "check": "ws-cell-checks PUPILTAG (PT-ERR-4): the '<Name> wrote:' label sits 2-4 mm over the ink of a column multiplication's work, whose first ink is the carry-box row flush with the work's top",
+   "kind": "commit-pair",
+   "rule": "PT-ERR-4 (sharded precritic 2026-11-20, lf-ops sizes: mult_4by1_column Error analysis M, 1.8 mm)",
+   "browser": true,
+   "fail": {
+    "commit": "bdb3801c9",
+    "state": "sizes branch: the label 0.75 mm over the work box, 1.8 mm over the carry boxes' ink"
+   },
+   "pass": {
+    "commit": "4e5cf0103",
+    "state": "error-analysis tagLiftOf: a stack whose op is * lifts the label 0.5 mm more"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_4by1_column --roles error-analysis --size M --rules PUPILTAG 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-guided-gdpcap",
+   "check": "ws-empty-band EB-GDPCAP + EB-BAND on the long-multiplication Guided L: at most 6 scored tries (§12.1), and the trimmed page's row never stretched into a band over 30 %",
+   "kind": "commit-pair",
+   "rule": "PAGE_TYPES §12.1 ceiling (sharded precritic 2026-11-20, lf-ops sizes: mult_2by2_standard / mult_3by2_standard Guided L, 8 tries)",
+   "browser": true,
+   "fail": {
+    "commit": "38a82f147",
+    "state": "sizes branch: page 2 kept two whole rows past the ceiling (Model + 8 tries); page 1 cells 1.3 x their ink"
+   },
+   "pass": {
+    "commit": "825046897",
+    "state": "guided.js: no slack past the ceiling (Model + 5 tries in whole rows); long-multiplication footprint noStretch - the rows keep their measured height"
+   },
+   "command": "node tests/scripts/ws-empty-band.cjs --skill multiplication:mult_2by2_standard,multiplication:mult_3by2_standard --roles guided --sizes L --hosts none --only EB-GDPCAP,EB-BAND 2>&1 | grep -E '^ws-empty-band: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-ov-notation-pin",
+   "check": "ws-options-pin --check: options-verify notation=across on the new presets mult_4by1_column and mult_3by2_standard is the pinned master class (as mult_2by2_standard), never an unpinned failure (the skipAfter pairs are the master class the shard logged; this row judges the notation pairs only)",
+   "kind": "commit-pair",
+   "rule": "options-verify pin (IMPROVEMENT_PLAN §1.4 S1; sharded precritic 2026-11-20, lf-ops sizes)",
+   "browser": true,
+   "fail": {
+    "commit": "0477f968a",
+    "state": "sizes branch: the two presets are not in the pin, so notation=across x2 fails the gate"
+   },
+   "pass": {
+    "commit": "68874df23",
+    "state": "options-verify.json pins notation=across on both presets, reason 'master bug class, logged'"
+   },
+   "command": "node tests/scripts/ws-options-pin.cjs --check --skills multiplication:mult_4by1_column,multiplication:mult_3by2_standard --slots 1 --report-only 2>&1 | grep -qE '^  multiplication:[a-z0-9_]+ notation=' && echo 'notation: FAIL' || echo 'notation: OK'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-wp-amodel32-under",
+   "check": "ws-cell-checks OVERFLOW on Word problems L: a 2-row, 3-part area model (3-digit x 2-digit, 148 mm with its row labels) never sits beside the answer column, where its labels ran out of the cell's left edge",
+   "kind": "commit-pair",
+   "rule": "OVERFLOW (sharded precritic 2026-11-20, lf-ops sizes: area_model_3by2 word-problems L)",
+   "browser": true,
+   "fail": {
+    "commit": "c60ff2d99",
+    "state": "sizes branch: the model beside the answer column, its '20' row label 1.5 mm left of the cell"
+   },
+   "pass": {
+    "commit": "2b1f5a455",
+    "state": "word-problems.js wideModel: a 2-row model of 3 or more parts takes the UNDER layout at L"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:area_model_3by2 --roles word-problems --size L --rules OVERFLOW 2>&1 | grep -E '^ws-cell-checks: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r2-model-state-marks",
+   "check": "ws-guided-echo MODEL-STATE-MARKS on the stepState templates (stack, long-multiplication, area-model): every Scripted Model state whose step says 'Write N' draws N (a stack's digits read from its ink marks), and a state whose step has '=' or 'Write' draws something the state before it did not (MODEL-STATE-CHANGE)",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r1 F1 (PT-MOD-1: the column and area Model states printed empty boxes)",
+   "browser": true,
+   "fail": {
+    "commit": "c180eacc6",
+    "state": "scripted-model.js drew marks only for TRACE_TEMPLATES / statePayload: every state but the last blank"
+   },
+   "pass": {
+    "commit": "60363ee14",
+    "state": "stepStatesFor: the template's own stepState draws state k (registry.renderCell modelState), as the lesson anchor chart does"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column,multiplication:mult_3by2_standard,multiplication:area_model_4by1 --seeds 1 --sizes M --only MODEL-STATE-MARKS --screen-seeds 0 --score-roles scripted-model",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r2-ea-work-coherent",
+   "check": "ws-guided-echo EA-WORK-COHERENT: on Error analysis, True or False? and Reason It an area model's shown work holds no grouped number in a box, and its total is the parts' sum or that sum less one part",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r1 F2 / F12 (the wrong total '1,590' split on its comma into the part boxes; a dropped-zeros total beside the right part)",
+   "browser": true,
+   "fail": {
+    "commit": "c180eacc6",
+    "state": "areaWrong named mark ids (r0c1) the template does not draw and no full slot map; the page's commas grouped the total; TF drew no slots"
+   },
+   "pass": {
+    "commit": "8877abc08",
+    "state": "areaWrong names every part-<k> and total (raw digits); area-model never splits a grouped total; TF passes a multi-box error's slots"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --seeds 2 --sizes M --only EA-WORK-COHERENT --screen-seeds 0 --score-roles error-analysis,true-false",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r2-ea-wrong-kind",
+   "check": "ws-guided-echo EA-WRONG-KIND: a column multiplication's wrong work on Error analysis / True or False? / Reason It is never the factors added, and 4+ wrong works of a skill show 2+ kinds of error",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r1 F3 / F4 (multiply long multiplication fell back to 'factors added'; mult_4by1_column used only 'added instead of multiplied')",
+   "browser": true,
+   "fail": {
+    "commit": "c180eacc6",
+    "state": "multiplication:multiply had no wrongAnswer: the default 'added' distractor on every item"
+   },
+   "pass": {
+    "commit": "7ac1861a6",
+    "state": "multiplyWrong: placeholder-zero, last-carry-dropped, regroup-not-added, sum-no-regroup, zero-as-one, rotated by item"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column,multiplication:mult_3by2_standard --seeds 2 --sizes M --only EA-WRONG-KIND --screen-seeds 0 --score-roles error-analysis,true-false,reason-it",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r2-ri-amodel-overflow-l",
+   "check": "ws-cell-checks OVERFLOW on area-model Reason It L (4by1, 2by2, 3by2): A and B never overprint or leave the page - including the pages a capacity ruling (A9b, one a page) covers: a ruling never clears an OVERFLOW",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r1 F5; LESSONS_LEARNED Process rule 19",
+   "browser": true,
+   "fail": {
+    "commit": "c180eacc6",
+    "state": "area-model footprint gave no true width (workW 0): BESIDE layout, A and B ran over each other and off the page; 2by2 / 3by2 L ruled A9b yet overflowing"
+   },
+   "pass": {
+    "commit": "a815b980c",
+    "state": "reason-it FULL layout for an area model wider than the panel beside the response; stacked copies drop the work lines (noWork)"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --roles reason-it --size L --rules OVERFLOW",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r2-screen-clip",
+   "check": "ws-screen-slots SCREEN-CLIP (runs with --screen-digit, as precritic does): on the card, the online worksheet and the quiz at 1280 / 1366 / 820 / 1024, every kit cell's ink lies inside its cell and inside every clipping box above it",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r1 F6 (area_model_4by1: the 4th part cut off in the quiz at 820 / 1024 / 1280 and on the 820 card; H2 / H6)",
+   "browser": true,
+   "fail": {
+    "commit": "c180eacc6",
+    "state": "the quiz paper held at 720 px and the 820 card's visual pane at 703 px: the 15.4 em model at its 48 / 56 px floor ran past them"
+   },
+   "pass": {
+    "commit": "78bedb2d4",
+    "state": "screen-cell.css: the quiz paper widens to the card for an area model; the card's side padding narrows below 1024 px"
+   },
+   "command": "node tests/scripts/ws-screen-slots.cjs --skills multiplication:area_model_4by1 --screen-clip 2>&1 | grep -E '^ws-screen-slots: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r2-lesson-chart-overflow",
+   "check": "ws-cell-checks OVERFLOW on the lesson at M and L for area_model_2by2 / area_model_3by2: the anchor chart's ink never crosses the body bottom (page 1: 'the body overflows by 22 mm')",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r1 F8",
+   "browser": true,
+   "fail": {
+    "commit": "c180eacc6",
+    "state": "chart.js perPage branch: chartMinZoom chose a zoom under 1 for a second panel row, but rowH stayed H(1) - 2 x 129.7 mm in a 239 mm body"
+   },
+   "pass": {
+    "commit": "77c7cddbb",
+    "state": "rowH = H(z) and lastPer by H(z): the rows are the panels' height at their zoom"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:area_model_2by2,multiplication:area_model_3by2 --roles lesson --size M --rules OVERFLOW",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-n-model-final-complete",
+   "check": "ws-guided-echo MODEL-FINAL-COMPLETE: the last Scripted Model state and the last lesson anchor-chart panel of a template with its own stepState hold every number the item's answered drawing (the key) writes - no work place left empty",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r2 N1 (PT-MOD-1: the area model's 'Add the parts' state left the partial-sum lines blank on the Model and the chart)",
+   "browser": true,
+   "fail": {
+    "commit": "5c2ae8707",
+    "state": "area-model stepState drew the work row empty in every state (sv ? '' : ...): only the total box was traced"
+   },
+   "pass": {
+    "commit": "a4cadccb7",
+    "state": "area-model stepState writes sum-<i> (the parts on the work lines) in the total's ink at the add step"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --seeds 1 --sizes M --only MODEL-FINAL-COMPLETE --screen-seeds 0 --score-roles scripted-model,lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-n-chart-pages",
+   "check": "ws-empty-band EB-CHART on the lesson role: CHART-PAGES - an anchor chart of 4 or fewer step panels takes at most 2 pages; CHART-FILL - no chart page past the first is 35 % or more empty under its last block",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r2 N5 (H5 wasted space: the F8 fix moved the chart overflow into page count - 3 chart pages, p2 / p3 one panel each and 40-45 % blank)",
+   "browser": true,
+   "fail": {
+    "commit": "5c2ae8707",
+    "state": "the area chart took one full-width panel (head + drawing + words) a row; the run-on split 2 / 1 / 1 (4by1: 1 / 1 / 1 / 1)"
+   },
+   "pass": {
+    "commit": "40b32c086",
+    "state": "chartRowFit: the words beside the drawing, each panel its own height, the fewest pages then the largest zoom (>= 0.8), packed evenly: 2 / 2"
+   },
+   "command": "node tests/scripts/ws-empty-band.cjs --skill multiplication:area_model_2by2,multiplication:area_model_3by2,multiplication:area_model_4by1 --roles lesson --hosts none --only EB-CHART --no-baseline",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-n-column-no-group",
+   "check": "ws-guided-echo COLUMN-NO-GROUP: no comma or other grouping mark is drawn in a digit row of a column template (stack, long-multiplication), on the pupil page or its key",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic r2 N2 (mult_4by1_column Error analysis drew '2 1 , 7 6 3': the comma took a digit column and the thousands digit sat one place left of Th)",
+   "browser": true,
+   "fail": {
+    "commit": "5c2ae8707",
+    "state": "error-analysis wrote the shown value with the page's commas and the stack split '21,763' into tracks, the comma one of them"
+   },
+   "pass": {
+    "commit": "f72d9c029",
+    "state": "the stack drops grouping marks from any shown value it writes into its digit tracks"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column,multiplication:mult_3by2_standard --seeds 1 --sizes M --only COLUMN-NO-GROUP --screen-seeds 0 --score-roles error-analysis,true-false,reason-it",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "pass-chip-filter-skills",
    "check": "owner 2026-11-21 (lead ruling A33, critic r1 D1-D6): the Skills bar's 8/10 chip filters (aria-pressed, a count 8/10 · N skills) in EVERY view: pressed, Maths area shows exactly REDESIGN_PASSED; White Rose, Standard, MAP and My sets show no empty step / standard / grade grid or header, every Add all / Add whole grade carries passed keys only, every Show all N / + Add all N equals what it then lists, the Standard view shows exactly each standard's passed skills, MAP is filtered or the chip is disabled with its note, at most one empty note; unpress returns the same card ids; 'What does 8/10 mean?' on the chip's row at 1366/1280/1024/820; 48 px",
    "kind": "commit-pair",

@@ -30,6 +30,20 @@
 //                      in that state's drawing, and each state adds one mark group: what it draws newly is trace grey, what an
 //                      earlier state drew is solid. Judged when the Model's template is one of scripted-model.js TRACE_TEMPLATES
 //                      (N1: a two-gap chart window's "Write 101." state drew no 101, and its last state traced 101 and 104 both).
+//                      Also judged (lf-ops sizes r2, critic r1 F1) for every template with its own `stepState` (stack, long-
+//                      multiplication, area-model ...), whose Scripted Model states must also CHANGE: a state whose step has an
+//                      "=" or a "Write" draws something the state before it did not (the column / area Models drew every state
+//                      but the last blank).
+//   EA-WORK-COHERENT   (lf-ops sizes r2, critic r1 F2 / F12) on Error analysis, True or False? and Reason It, an area model's
+//                      shown work is coherent: no box holds a grouped number, and the total is the parts' sum or that sum less one
+//                      part ("1,590" split as "1" | "590"; a "dropped zeros" total beside the right part).
+//   EA-WRONG-KIND      (lf-ops sizes r2, critic r1 F3 / F4) a column multiplication's wrong work on EA / TF / Reason It is never
+//                      the two factors added, and over a skill's pages its 4+ wrong works show at least two kinds of error.
+//   MODEL-FINAL-COMPLETE (lf-ops sizes N-round, critic r2 N1) the last Scripted Model state and the last lesson anchor-chart
+//                      panel of a template with its own `stepState` hold every number the item's answered drawing (the key)
+//                      writes: no work place - an area model's partial-sum lines - is left empty by the final state.
+//   COLUMN-NO-GROUP    (lf-ops sizes N-round, critic r2 N2) no comma or other grouping mark is drawn in a digit row of a column
+//                      template (stack, long-multiplication), on the pupil page or its key (EA's "2 1 , 7 6 3" moved Th one place).
 //   SAY-AGREE          every Say frame a page prints - the opener's UNFILLED one among them - agrees in number with the page's
 //                      Model item (N3: "The missing number is __." under a two-gap Model): an item of k > 1 answer parts
 //                      (`keyParts`) prints a plural frame, with k blanks when it is unfilled. Judged on chart windows.
@@ -67,17 +81,34 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const { seedFrom = 1, seedTo = N, vBand = null, finalize = false, screen = 0 } = part || {};
             const variantsOnly = vBand !== null;
             const on = (id) => !only || only.includes(id);
-            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE'].some(on);
+            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP'].some(on);
             // (the templates whose Model states draw their marks; absent on a tree without the export - every template then)
             let TRACE = null;
             try { const SMm = await import(new URL('js/modules/sheet/roles/scripted-model.js', location.href).href); TRACE = SMm.TRACE_TEMPLATES || null; } catch (e) { TRACE = null; }
+            // (lf-ops sizes r2, critic r1 F1: the templates with their own `stepState` - stack, long-multiplication, area-model ...,
+            // the drawing the lesson anchor chart uses - are judged too; the Model drew their states blank and the check never looked)
+            let REG = null;
+            try { REG = await import(new URL('js/modules/sheet/registry.js', location.href).href); } catch (e) { REG = null; }
+            const hasStepState = (id) => { try { return !!(REG && REG.hasCell(id) && typeof REG.getCell(id).stepState === 'function'); } catch (e) { return false; } };
             // MODEL-STATE-MARKS: states = [{text, drawn: Map(value -> ink)}] in order
             const writeVals = (t) => { const m = String(t).match(/\bWrite ((?:\d[\d,]*)(?:(?:, | and )\d[\d,]*)*)\./); return m ? m[1].split(/, | and /).map((x) => x.replace(/,/g, '')) : []; };
-            const drawnOf = (el) => { const d = new Map(); el.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { const v = e.textContent.replace(/[,\s]/g, ''); if (!v) return; const inkEl = e.hasAttribute('data-ws-ink') ? e : e.querySelector('[data-ws-ink]'); d.set(v, inkEl ? inkEl.getAttribute('data-ws-ink') : (/949494/i.test(e.getAttribute('style') || '') ? 'trace' : 'solid')); }); return d; };
-            const judgeStates = (label, states) => {
+            const drawnOf = (el) => { const d = new Map(); el.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { const v = e.textContent.replace(/[,\s]/g, ''); if (!v) return; const inkEl = e.hasAttribute('data-ws-ink') ? e : e.querySelector('[data-ws-ink]'); d.set(v, inkEl ? inkEl.getAttribute('data-ws-ink') : (/949494/i.test(e.getAttribute('style') || '') ? 'trace' : 'solid')); });
+                // (lf-ops sizes r2: a stack / long-multiplication writes a step's digits as ink marks inside ONE slot - each digit in its
+                // own place box - so the marks are read too: every ink mark, the newest (trace) digits joined in reading order - "Write
+                // 13." over two place boxes - and the state's ink signature, which MODEL-STATE-CHANGE compares)
+                const inks = [...el.querySelectorAll('[data-ws-ink]')].filter((e) => !e.querySelector('[data-ws-ink]')).map((e) => [e.textContent.replace(/[,\s]/g, ''), e.getAttribute('data-ws-ink')]).filter(([v]) => v);
+                Object.defineProperty(d, 'inkVals', { value: new Set(inks.map(([v]) => v)) });
+                Object.defineProperty(d, 'traceJoin', { value: inks.filter(([, ink]) => ink === 'trace').map(([v]) => v).join('') });
+                Object.defineProperty(d, 'sig', { value: inks.map(([v, ink]) => `${v}:${ink}`).join('|') });
+                return d; };
+            const judgeStates = (label, states, stepTpl) => {
                 let prev = new Map();
                 states.forEach((st, k) => {
-                    const miss = writeVals(st.text).filter((v) => !st.drawn.has(v));
+                    // MODEL-STATE-CHANGE (stepState templates): a state whose step does arithmetic ("4 × 4 = 16", "Write ...")
+                    // draws something the state before it did not - the Model's states change step by step
+                    const sameAsPrev = (st.drawn.sig || '') === (prev.sig || '') && st.drawn.size === prev.size && [...st.drawn.keys()].every((v) => prev.has(v));
+                    if (stepTpl && k > 0 && /=|\bWrite\b/.test(st.text) && sameAsPrev) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: "${st.text}" draws nothing new - its drawing is state ${k}'s`);
+                    const miss = writeVals(st.text).filter((v) => !st.drawn.has(v) && !(st.drawn.inkVals && st.drawn.inkVals.has(v)) && !(st.drawn.traceJoin || '').includes(v));
                     if (miss.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: "${st.text}" but its drawing shows no ${miss.join(', ')}`);
                     const oldGrey = [...st.drawn].filter(([v, ink]) => prev.has(v) && ink === 'trace').map(([v]) => v);
                     const newSolid = [...st.drawn].filter(([v, ink]) => !prev.has(v) && ink !== 'trace' && writeVals(st.text).includes(v)).map(([v]) => v);
@@ -232,10 +263,44 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 if (/^Correct/i.test(String((it.key && it.key.short) || ''))) ea.multiCorrect++; else ea.multiFix++;
                             }
                         }
+                        // EA-WORK-COHERENT (lf-ops sizes r2, critic r1 F2 / F12): the finished work an area model shows on a thinking
+                        // page is a pupil's work: no box holds a grouped number ("1,590" split into "1" | "590"), and the total is the sum
+                        // of the parts shown, or that sum less one part (the "left out a part" error) - never a total the parts do not make.
+                        if (on('EA-WORK-COHERENT') && ['error-analysis', 'true-false', 'reason-it'].includes(role)) {
+                            const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
+                            d.querySelectorAll('[data-ws-cell="area-model"]').forEach((c, ci) => {
+                                const val = (id) => { const e = c.querySelector(`[data-ws-slot="${id}"]`); return e ? e.textContent.replace(/\s/g, '') : null; };
+                                const parts = []; for (let k = 0; val(`part-${k}`) !== null; k++) parts.push(val(`part-${k}`));
+                                const tot = val('total');
+                                if (!parts.length || tot === null || !tot || parts.some((x) => !x)) return;
+                                const lab = `${key} ${role} ${size} seed ${s} model ${ci + 1}`;
+                                const grouped = parts.concat([tot]).filter((x) => /\d,\d/.test(x));
+                                if (grouped.length) { out.push(`EA-WORK-COHERENT ${lab}: a box holds a grouped number (${grouped.join(', ')}) - parts ${parts.join(' | ')}, total ${tot}`); return; }
+                                const P = parts.map(Number), T = Number(tot), S = P.reduce((a, b) => a + b, 0);
+                                if (T !== S && !P.some((x) => S - x === T)) out.push(`EA-WORK-COHERENT ${lab}: the parts ${parts.join(' + ')} = ${S} do not make the total ${tot} (nor does any part left out)`);
+                            });
+                        }
+                        // EA-WRONG-KIND (lf-ops sizes r2, critic r1 F3 / F4): a column multiplication's wrong work is a pupil's error in the
+                        // column work - never the two factors ADDED (the default distractor) - and over a skill's thinking pages it shows
+                        // at least two kinds of error (judged at the end of the skill, below)
+                        if (on('EA-WRONG-KIND') && ['error-analysis', 'true-false', 'reason-it'].includes(role)) {
+                            // (the wrong work each item's page shows is roles/compose.js wrongOf - the provider's wrongAnswer, as the roles use it)
+                            let CMP = null; try { CMP = await import(new URL('js/modules/sheet/roles/compose.js', location.href).href); } catch (e) { CMP = null; }
+                            for (const it of CMP ? pp.flatMap((pg) => pg.items) : []) {
+                                const cl = it && it.q && it.q.cell;
+                                if (!cl || !(cl.template === 'long-multiplication' || (cl.template === 'stack' && cl.payload && cl.payload.op === '*'))) continue;
+                                let w = null; try { w = CMP.wrongOf({ q: it.q }); } catch (e) { w = null; }
+                                const wv = w ? w.value : undefined; const th = { misconception: w && w.misconception };
+                                if (wv === undefined || wv === null || wv === '') continue;
+                                const ops = cl.template === 'long-multiplication' ? [Number(cl.payload.a), Number(cl.payload.b)] : (cl.payload.operands || []).map(Number);
+                                if (ops.length === 2 && Number(String(wv).replace(/,/g, '')) === ops[0] + ops[1]) out.push(`EA-WRONG-KIND ${key} ${role} ${size} seed ${s}: the wrong work for ${ops[0]} × ${ops[1]} is ${wv}, the factors added - not a column-multiplication error`);
+                                (window.__geKinds = window.__geKinds || {})[key] = (window.__geKinds[key] || []).concat([th.misconception || 'unnamed']);
+                            }
+                        }
                         if (on('CROSS-GIVEAWAY')) pp.forEach((pg, pi) => judgeGiveaway(`${key} ${role} ${size} seed ${s} p${pi + 1}`, pg.items));
                         const modelIt = pp.flatMap((pg) => pg.items).find((it) => it && it.q && it.q.cell);
                         const modelTpl = modelIt && modelIt.q.cell.template;
-                        if (on('MODEL-STATE-MARKS') && (role === 'scripted-model' || role === 'lesson') && modelTpl && (!TRACE || TRACE.has(modelTpl))) {
+                        if (on('MODEL-STATE-MARKS') && (role === 'scripted-model' || role === 'lesson') && modelTpl && (!TRACE || TRACE.has(modelTpl) || hasStepState(modelTpl))) {
                             const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
                             const states = [];
                             if (role === 'lesson') {
@@ -250,7 +315,58 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                     else if (t && states.length && !states[states.length - 1].text) states[states.length - 1].text = t.textContent.trim();
                                 });
                             }
-                            if (states.length >= 2) judgeStates(`${key} ${role} ${size} seed ${s}`, states);
+                            if (states.length >= 2) judgeStates(`${key} ${role} ${size} seed ${s}`, states, role === 'scripted-model' && !!TRACE && !TRACE.has(modelTpl) && hasStepState(modelTpl));
+                        }
+                        // COLUMN-NO-GROUP (lf-ops sizes N-round, critic r2 N2): no comma or other grouping mark is drawn in a digit row of a
+                        // column template (stack, long-multiplication) - on the pupil page and on its key. "2 1 , 7 6 3": the comma took a
+                        // digit track and the thousands digit sat one place left of its column.
+                        if (on('COLUMN-NO-GROUP') && /data-ws-cell="(stack|long-multiplication)"/.test(r.pupilHtml)) {
+                            let kh = '';
+                            try { kh = (await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }] }], size, paper: 'A4', seed: s, key: true })).keyHtml || ''; } catch (e) { kh = ''; }
+                            for (const [which, html] of [['pupil', r.pupilHtml], ['key', kh]]) {
+                                const d = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
+                                const bad = [];
+                                d.querySelectorAll('[data-ws-cell="stack"] .ws-stack, [data-ws-cell="long-multiplication"] [role="group"]').forEach((g) => {
+                                    // (a digit row's tracks are the grid's own children; a grouping mark is a track's whole text or sits between digits in one)
+                                    [...g.children].forEach((t) => { const x = t.textContent.trim(); if (/^[,'\u2019\u00a0\u2009\u202f]$/.test(x) || /\d[,'\u2019\u00a0\u2009\u202f]\d/.test(x)) bad.push(x); });
+                                });
+                                if (bad.length) out.push(`COLUMN-NO-GROUP ${key} ${role} ${size} seed ${s} ${which}: a column template's digit row draws a grouping mark (${bad.length}x "${bad[0]}") - it takes a digit column and moves the digits left of their places`);
+                            }
+                        }
+                        // MODEL-FINAL-COMPLETE (lf-ops sizes N-round, critic r2 N1): the LAST state of a Scripted Model and of the lesson's
+                        // anchor chart leaves no work place empty that the answer key fills. Judged for every template with its own
+                        // `stepState`: the final drawing's numbers must hold every number the same item draws answered (the key's
+                        // drawing, scaffold off) - the area model's "Add the parts" state left its partial-sum lines blank.
+                        if (on('MODEL-FINAL-COMPLETE') && (role === 'scripted-model' || role === 'lesson') && REG) {
+                            const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
+                            let fin = null, q = null;
+                            if (role === 'scripted-model') {
+                                q = modelIt && modelIt.q;
+                                const sc = cellsOf(r.pupilHtml).filter((c) => c.querySelector('[data-ws-slot], [data-ws-aslot], table, svg'));
+                                if (sc.length >= 2) fin = sc[sc.length - 1];
+                            } else {
+                                q = Array.isArray(meta.exampleQs) ? meta.exampleQs[0] : null;
+                                const ps = [...d.querySelectorAll('.mq-cstate:not(.mq-ctailp)')].filter((e) => e.querySelector('.mq-cdraw'));
+                                if (ps.length >= 2) fin = ps[ps.length - 1].querySelector('.mq-cdraw');
+                            }
+                            const ftpl = q && q.cell && q.cell.template;
+                            if (fin && ftpl && hasStepState(ftpl)) {
+                                const toks = (el) => {
+                                    const x = el.cloneNode(true);
+                                    x.querySelectorAll('.mq-steptext, .mq-steptop, .ws-modeltab, [data-ws-label], .ws-letter, .mq-chead, .mq-cwords, style, script').forEach((e) => e.remove());
+                                    const m = new Map();
+                                    const w = x.ownerDocument.createTreeWalker(x, 4);
+                                    for (let n = w.nextNode(); n; n = w.nextNode()) for (const t of (n.nodeValue.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+/g) || [])) m.set(t, (m.get(t) || 0) + 1);
+                                    return m;
+                                };
+                                let ref = '';
+                                try { ref = REG.renderCell(q, { size, state: 'answered', scaffoldLevel: 3 }); } catch (e) { ref = ''; }
+                                const rd = new DOMParser().parseFromString(`<div>${ref}</div>`, 'text/html').body.firstChild;
+                                const want = toks(rd), have = toks(fin);
+                                const miss = [];
+                                for (const [t, n] of want) if ((have.get(t) || 0) < n) miss.push(n - (have.get(t) || 0) > 1 ? `${t} x${n - (have.get(t) || 0)}` : t);
+                                if (miss.length) out.push(`MODEL-FINAL-COMPLETE ${key} ${role} ${size} seed ${s} (${ftpl}): the last ${role === 'lesson' ? 'chart panel' : 'Model state'} leaves empty what the key writes - ${miss.join(', ')}`);
+                            }
                         }
                         if (on('SAY-AGREE') && modelIt && /chartwindow/.test(String(modelTpl))) {
                             const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
@@ -288,6 +404,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             }
             if (finalize && on('TF-FALSE') && tf.all) { const sh = tf.falseN / tf.all; if (sh < 0.35 || sh > 0.65) out.push(`TF-FALSE ${keys.join(',')}: ${tf.falseN} of ${tf.all} statements False over ${tf.pages} pages (${Math.round(sh * 100)} %, PT-TOF-1 40-60 %)`); }
             if (finalize && on('EA-PATTERN') && ea.multiCorrect + ea.multiFix >= 4 && (!ea.multiCorrect || !ea.multiFix)) out.push(`EA-PATTERN ${keys.join(',')}: windows of 2+ gaps judged Correct ${ea.multiCorrect}, Fix it ${ea.multiFix} - the judgement follows the gap count`);
+            if (finalize && on('EA-WRONG-KIND')) for (const [k, ks] of Object.entries(window.__geKinds || {})) { const kinds = new Set(ks); if (ks.length >= 4 && kinds.size < 2) out.push(`EA-WRONG-KIND ${k}: all ${ks.length} wrong works show one kind of error (${[...kinds].join(', ')}) - a page tests more than one misconception`); }
             if (finalize) out.push(`OVERLAP-INFO ${st.overlap} answer(s) shared by overlapping (not identical) windows; TF ${tf.falseN}/${tf.all} False; EA multi-gap Correct ${ea.multiCorrect} / Fix it ${ea.multiFix}`);
             return { out, pages };
         }, { keys: (part && part.keys) || keys, N, sizes: (part && part.sizes) || sizes, only, scoreTpl, scoreRoles, part });
@@ -307,7 +424,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     } catch (e) { console.log(`${TOOL}: FAIL - error ${String(e && e.message || e).slice(0, 200)}`); await app.close(); process.exit(2); }
     await app.close();
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     console.log(`${TOOL}: ${bad.length ? `FAIL - ${bad.length} finding(s)` : 'OK'} (${res.pages} pages, ${keys.join(', ')}, sizes ${sizes.join('/')}, ${N} seeds${notComposed ? `; ${notComposed} not composed` : ''})`);
     process.exit(bad.length ? 1 : 0);

@@ -266,6 +266,9 @@ const REDO = new Set(['seqstrip', 'count-row', 'cloze-bank']);
 // A template whose ink starts flush with its box (a count row's tiles) lifts the "<Name> wrote:" label a little more,
 // so the label's foot stays 2-4 mm over the ink (PT-ERR-4; ws-cell-checks PUPILTAG; lead order 5, 2026-11-13)
 const TAG_LIFT = { 'count-row': 0.5, 'function-table': 0.5 };
+// ... and a column multiplication's stack, whose carry boxes over the top number are its first ink, flush with the work's top
+// (lane lf-ops sizes fix 2026-11-20: mult_4by1_column Error analysis M, the label 1.8 mm over the boxes; ws-cell-checks PUPILTAG)
+const tagLiftOf = (it) => TAG_LIFT[it.template] || (it.template === 'stack' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.op === '*' ? 0.5 : 0);
 // TAB-CLEAR (critic lf-engine-rowcap-s2 F3): the "<Name> wrote:" tag over the work starts 2 mm right of the cell's number tab. A row held to
 // its drawing (ROW-STRETCH CAP) no longer centres the work low enough to clear the tab by chance (fact_family_sort M: the tab covered
 // "Sam chose:"); moving the tag ACROSS, not the work down, keeps every row's height (a margin over the work cost Error Analysis L an item).
@@ -493,8 +496,11 @@ export function prepare(it, info = {}) {
     let glue = P ? (P.glue || glueOf(P.display, P.parts)) : null;
     // every value the pupil wrote in a slot is written like the right one there (L3)
     const keySlots = (it.key && it.key.slots) || {};
+    const boxFmt = it.template === 'area-model' ? {} : fmt;
     let shownSlots = isWrong && wrong.slots
-        ? Object.fromEntries(Object.entries(wrong.slots).map(([id, v]) => [id, keySlots[id] ? likeAnswer(v, keySlots[id].value, fmt) : v]))
+        // (an area model's boxes are written like the KEY's boxes - raw digits - never with the page's commas: "1,590" in a part box
+        // read as two parts; lf-ops sizes r2, EA-WORK-COHERENT)
+        ? Object.fromEntries(Object.entries(wrong.slots).map(([id, v]) => [id, keySlots[id] ? likeAnswer(v, keySlots[id].value, boxFmt) : v]))
         : undefined;
     let sParts = null;
     if (P) {
@@ -506,10 +512,10 @@ export function prepare(it, info = {}) {
                 || (P.glue && /^\d+$/.test(String(wrong.value).trim()) ? [String(wrong.value).trim(), '', ''] : null)
                 || (/[;,]\s/.test(String(wrong.value)) ? String(wrong.value).split(/[;,]\s*/) : null);
             sParts = ids.map((id, i) => {
-                if (wrong.slots && wrong.slots[id] !== undefined) return likeAnswer(wrong.slots[id], P.parts[i].value, fmt);
+                if (wrong.slots && wrong.slots[id] !== undefined) return likeAnswer(wrong.slots[id], P.parts[i].value, boxFmt);
                 // a part the wrong answer does not name was written right ("5, 7, 28": one
                 // group short leaves the 5 and the 7 as they were)
-                return likeAnswer(split && split.length === ids.length ? split[i] : (i === ids.length - 1 && !split ? String(wrong.value) : P.parts[i].value), P.parts[i].value, fmt);
+                return likeAnswer(split && split.length === ids.length ? split[i] : (i === ids.length - 1 && !split ? String(wrong.value) : P.parts[i].value), P.parts[i].value, boxFmt);
             });
             if (sParts.every((v) => v === '')) sParts = null;
             // Parts the whole answer does not spell out (an area model's partial products under
@@ -714,7 +720,7 @@ export function prepare(it, info = {}) {
         // arrays-turn and Reason It fixes are; the work and the cell height do not move.)
         const tagLeft = kind === 'redo' && it.template === 'count-row' ? 'max(0mm, calc(var(--ws-koin, 0mm) + 0.5mm))' : '0';
         // (rowcap-s2 F3: every tag starts past the number tab, TAB_CLEAR_LEFT; master's REDO count-row inset kept - the larger wins)
-        const shownWork = `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + (TAG_LIFT[it.template] || 0)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
+        const shownWork = `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
             + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>';
         const box = (id, w, text) => blank({ id, kind: 'number', shape: 'box', widthMm: w, graded: false }, c, slotOnly(key, id)) + (text ? '' : '');
         let fix = '';
@@ -843,7 +849,7 @@ export function prepare(it, info = {}) {
         // (a template that scores each empty slot - `slotPoints`, chartwindow: SCORE-SLOTS - is ONE judgement here: the pupil
         // marks the shown work and fixes it, never fills its squares; lf-builds chart_120, lf-roles critic r8b n5)
         footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(3, (it.footprint && it.footprint.maxCols) || 3) }, it.footprint && it.footprint.slotPoints ? { points: 1 } : {}),
-        fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong, basis: wrong ? wrong.basis : '', kind, redraw },
+        fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong, basis: wrong ? wrong.basis : '', kind, redraw, misconception: wrong ? wrong.misconception || '' : '' },
         cellCls: [it.cellCls || '', 'mq-thinkcell mq-eacell'].join(' ').trim(),
     });
 }
