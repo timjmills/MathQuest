@@ -47,7 +47,7 @@
     "sizes": "Window squares, band 100 and below: 15 / 16 / 17 mm square (S / M / L). Band 120 (widest number 120, three digits): cellW = max(size width, ceil(3 x 0.56 em x digit pt x 0.8 + 4 mm)) = 15 / 16 / 18 mm wide x 15 / 16 / 17 mm tall, digits at 12.8 / 17.6 / 22.4 pt (0.8 of 16 / 22 / 28, never shrunk, TY-10); a 3 x 5 window is 75 / 80 / 90 mm wide, so two windows share a row at every size (footprint wMm 93, maxCols 2 at L: 90 mm is on the limit, the builder measures it). Empty square border 1.5 pt, printed squares 0.75 pt. Rows of ten at band 120: 10 x 15 / 16 / 18 = 150 / 160 / 180 mm, one to a row. Whole chart 1-120: squares 17.5 mm wide at the L digit size (22.4 pt) at every size; height min(19.5, 195 / rows) = 16.25 mm at 12 rows (195 mm, the same page height the 10-row chart uses), never under 14 mm (H9).",
     "notes": [
       "Payload unchanged: {rows (0-based chart rows; 9, 10, 11 = 91-100, 101-110, 111-120), cols, blanks (reading order)}. The template already reads rows past 9; only `cellW` (topOf > 100 widens) and the whole-chart height change. `chart_120` adds no new template (build-list newTemplates: []).",
-      "Band 120 window: always rows 9-11 (91-120), so every window crosses 100; c0 dealt 0-5 as today. grid=rows: rows 9-11, all ten columns. grid=whole: rows 0-11 (1-120).",
+      "Band 120 window: always rows 9-11 (91-120), so every window crosses 100; c0 dealt 0-5 as today. grid=rows: rows 9-11, all ten columns. grid=whole: rows 0-11 (1-120). In a lesson packet: Guided and practice cross 100; Independent reviews 1-25 (lead ruling 2026-11-20, a proof that windows on 91-120 can't be distinct).",
       "Gap rules unchanged and kept on every band: every gap has a printed number beside it in its row or column; no two scattered gaps side by side in a row; a run stays one square in from each edge. At band 120 the dealer must still put the crossing squares (100, 101, 110, 111) in play: a predicate in ws-options-verify reads 50 items and fails if none is dealt.",
       "Three-digit numbers: 100-120 in an 18 mm square at L is 13.3 mm of digits with 2.3 mm clear each side; at S 7.6 mm in a 15 mm square. The widening is per WINDOW (the widest number in it), so a band-120 window is one width all through; the 1-100 chart (its one three-digit number is 100) keeps its size width as today.",
       "Whole chart at 12 rows: `WHOLE.h` becomes a function of the rows (19.5 mm to 10 rows, 16.25 mm at 12); one cell to a page; the page footer and the header stay; the builder proves it fits A4 and US Letter in one page (ws-empty-band EB-FOOT, ws-cell-checks).",
@@ -199,6 +199,11 @@
       "date": "2026-11-13",
       "ruling": "role:stretch is OUT OF SCOPE on the chartwindow card (hundreds_chart_fill and its preset chart_to_120), the same as count_by_tables: the window has no open problem of its own and the app composes no Stretch page for it; Reason It and True or False? are its thinking pages.",
       "source": "lead ruling 2026-11-13 (via the coordinator; chart_120 precritic r8 EB-ROLE)"
+    },
+    {
+      "date": "2026-11-14",
+      "ruling": "'Numbers to fill in' (the tiles option, extended - no second option): 5 numbers to fill in per window by default, with 2, 3, 4, 6 and 8 offered; 1 and 7 decode but are hidden; null means 5. A window too small for N holds the legal maximum silently (no note on the page or the key; the panel help says so). On one sheet no missing value is printed in any other window (print and screen): band 120's windows share one pattern repeating every five columns; other bands blank shared squares consistently.",
+      "source": "owner request; lead ruling 2026-11-14 (via the coordinator)"
     }
   ],
   "misconceptions": [
@@ -366,19 +371,54 @@
       {
         "option": "tiles",
         "values": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8"
+        ],
+        "d": "offered",
+        "proposed": true,
+        "skills": [
+          "composing:hundreds_chart_fill"
+        ],
+        "source": "owner request, lead ruling 2026-11-14 (extend tiles, do not add an option)",
+        "why": "'Numbers to fill in': how many numbers the pupil writes in each window, 5 by default. A window that cannot hold the number under the rules (never more than half its squares, never a whole row, no two side by side in a row, every gap a printed neighbour: R x min(ceil(C/2), C-2), at most half) holds the most it can, SILENTLY on the pupil page and the key; the cap is said only in the panel's help text (lead 2026-11-14). ws-guided-echo BLANK-COUNT holds every dealt window to it"
+      },
+      {
+        "option": "tiles",
+        "values": [
+          "null",
+          "1",
+          "7"
+        ],
+        "d": "hidden",
+        "proposed": true,
+        "skills": [
+          "composing:hundreds_chart_fill"
+        ],
+        "source": "owner request, lead ruling 2026-11-14 (extend tiles, do not add an option)",
+        "why": "kept so old share codes decode (ws-code-snapshot: nothing MOVED), not offered in the panel (a value's hidden: true, offeredOptionsFor). null - the old '1 to 3, dealt' - now deals the default, 5"
+      },
+      {
+        "option": "tiles",
+        "values": [
           "null",
           "1",
           "2",
           "3",
           "4",
           "5",
-          "6",
-          "7"
+          "6"
         ],
         "d": "offered",
         "proposed": true,
-        "source": "skill-options.js P11 hundreds_chart_fill tiles",
-        "why": "how many squares the pupil writes; capped per window by the gap rules (R x min(ceil(C/2), C-2))"
+        "skills": [
+          "composing:number_chart_fill"
+        ],
+        "source": "skill-options.js number_chart_fill tiles (unchanged 2026-11-14)",
+        "why": "the bigger chart keeps its 'Empty boxes', 1 to 3 dealt by default (3 rows of 4: at most two in a row); the 2026-11-14 ruling covers hundreds_chart_fill and its preset chart_to_120"
       },
       {
         "option": "grid",
