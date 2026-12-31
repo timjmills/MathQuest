@@ -1231,6 +1231,7 @@ const cardOn = () => !!S && !!S.ready && S.part === 'youdo' && S.launch.mode ===
 function renderCard(r) {
     const st = r.querySelector('.mq-lp-stage');
     st.style.height = '';
+    st.style.scrollPaddingBottom = '';
     if (S.youdo && S.youdo.done) {
         const y = S.youdo;
         st.className = 'mq-lp-stage mq-lp-stage-result';
@@ -1274,18 +1275,28 @@ function fitCard(st) {
     if (!v) return;
     let q = null, z = 1, since = 0;
     const fits = () => st.scrollHeight <= st.clientHeight + 1 && st.scrollWidth <= st.clientWidth + 1 && [...v.querySelectorAll('#questionPaper, .mq-qactions')].every((e) => e.scrollWidth <= e.clientWidth + 2);
+    // (the pinned row and the feedback words over it: their heights, so the words sit on the row and a box that takes the
+    // caret is scrolled clear of both)
+    const pin = () => {
+        const h = (e) => (e && e.offsetParent ? e.getBoundingClientRect().height : 0);
+        const row = Math.max(h(v.querySelector('#questionCard > .mq-qactions')), h(v.querySelector('#questionCard > .next-btn-container')));
+        st.style.setProperty('--lp-row', `${Math.floor(row / (parseFloat(v.style.zoom) || 1))}px`);
+        st.style.scrollPaddingBottom = `${Math.ceil(row + h(document.getElementById('feedbackArea')) + 16)}px`;
+    };
     const fit = () => {
         if (!v.isConnected || v.parentElement !== st || !v.offsetParent) return;
+        pin();
         const now = appState.currentQ;
         // (a new problem takes a moment to settle - fonts, its own fit: until then it may still grow)
         if (now !== q) { q = now; since = Date.now(); [250, 600, 1000].forEach((ms) => setTimeout(fit, ms)); }
         if (Date.now() - since < 1100 && !appState.currentQAttempts) z = 1.7;
         v.style.zoom = String(z);
         while (z > 1 && !fits()) { z = Math.max(1, +(z - 0.05).toFixed(2)); v.style.zoom = String(z); }
+        pin();
     };
     let due = 0;
     cardWatch = new ResizeObserver(() => { cancelAnimationFrame(due); due = requestAnimationFrame(fit); });
-    [st, v, document.getElementById('questionCard')].forEach((e) => e && cardWatch.observe(e));
+    [st, v, document.getElementById('questionCard'), document.getElementById('feedbackArea')].forEach((e) => e && cardWatch.observe(e));
     fit();
 }
 

@@ -376,7 +376,7 @@ body.mq-lp-open { overflow: hidden; }
    ========================================================================= */
 /* the practice card's own pop-ups (hint, solution, worked steps) open above the lesson while the card is on */
 .mq-lp[data-run] { z-index: 900; }
-.mq-lp-stage-card { overflow: auto; padding: calc(12px * var(--lp-k)) calc(24px * var(--lp-k)); }
+.mq-lp-stage-card { overflow: auto; padding: calc(12px * var(--lp-k)) calc(24px * var(--lp-k)) 0; }
 .mq-lp-stage-card > #gameView { display: block; max-width: 1100px; margin: 0 auto; }
 /* (the lesson's own bar leaves the lesson; its part bar and title say where the pupil is) */
 .mq-lp-stage-card > #gameView > .game-header, .mq-lp-stage-card > #gameView > #skillProgressContainer { display: none !important; }
@@ -433,3 +433,7 @@ body.mq-lp-open .floating-timer { display: none !important; }
 .mq-lp-stage-card #questionCard > .mq-qactions:has(> #qcCheckBtn.mq-show), .mq-lp-stage-card #questionCard > .next-btn-container {
     position: sticky; bottom: 0; z-index: 30; background: #fff;
 }
+/* the words of a Check sit on that row, so they are read without scrolling */
+.mq-lp-stage-card #questionCard > #feedbackArea { position: sticky; bottom: var(--lp-row, 60px); z-index: 29; }
+.mq-lp-stage-card #questionCard > #feedbackArea:not(.correct):not(.incorrect) { background: #fff; }
+.mq-lp-stage-card #questionCard.correct-bg > .mq-qactions, .mq-lp-stage-card #questionCard.correct-bg > .next-btn-container { background: inherit; }

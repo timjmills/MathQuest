@@ -31,8 +31,11 @@ export function lendView(stage) {
 
 export function returnView() {
     const v = view();
-    if (home && v) { home.replaceWith(v); v.style.zoom = ''; v.inert = !!run; }
+    if (home && v) home.replaceWith(v);
     home = null;
+    // (every return, not only the one that moves it: a run left from another part ends with the card already at home, and
+    // the app's next practice needs it as it was lent)
+    if (v) { v.inert = !!run; v.style.removeProperty('zoom'); if (!v.getAttribute('style')) v.removeAttribute('style'); }
 }
 
 export function startRun({ ref, questions, onEnd }) {

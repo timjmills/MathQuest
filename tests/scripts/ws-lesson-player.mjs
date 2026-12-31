@@ -2276,6 +2276,9 @@ async function cardInLesson() {
                     }
                     const c = document.getElementById('qcCheckBtn').getBoundingClientRect();
                     if (c.bottom > st.bottom + 1 || c.top < st.top) out.push('Check is out of sight');
+                    const w = document.getElementById('feedbackArea').getBoundingClientRect(), row = document.querySelector('#questionCard > .mq-qactions').getBoundingClientRect(), sc = document.querySelector('.mq-lp-stage');
+                    if (w.height < 5 || w.top < st.top || w.bottom > row.top + 3) out.push('the words of the Check are out of sight');
+                    if (sc.scrollHeight > sc.clientHeight + 1 && row.bottom < st.bottom - 2) out.push(`content shows under the pinned buttons (${Math.round(st.bottom - row.bottom)} px)`);
                     if (/Next/.test(document.getElementById('feedbackArea').textContent)) out.push('the words name a Next button the card does not have');
                     return { out, mirrors: document.querySelectorAll('#questionCard .mq-wd-mirror').length };
                 });
@@ -2290,6 +2293,45 @@ async function cardInLesson() {
         } finally { await h.close(); }
     };
     await Promise.all([jobs.slice(0, 3), jobs.slice(3)].map(async (l) => { for (const j of l) await one(j); }));
+    // r2 R2-2: a box that takes the caret is never under the pinned buttons
+    {
+        const h = await openPlayer(1280, 'youdo', '&lesson=skill:algebra:two_step_mult_div_first&mode=pupil');
+        try {
+            const { page } = h;
+            await wait(1300);
+            let seen = 0;
+            for (let i = 0; i < 14; i++) {
+                const c = await page.evaluate(() => { const a = document.activeElement; if (!a || !a.closest('#questionPaper') || a.tagName !== 'INPUT') return null; const q = a.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.bottom - 4); return !!t && (t === a || a.contains(t) || t.contains(a) || !t.closest('.mq-qactions, .mq-lp-bar, #feedbackArea')); });
+                if (c !== null) seen++;
+                if (c === false) { no(`two-step story 1280x800: the box in use is under the buttons (Tab ${i})`); break; }
+                await page.keyboard.press('Tab'); await wait(60);
+            }
+            if (!seen) no('two-step story: no box took the caret');
+        } finally { await h.close(); }
+    }
+    // r2 R2-1: the lent card comes home as it was lent, whichever way the lesson is left, and the app's practice takes typing
+    for (const way of ['leave from Exit', 'finish the Exit ticket', 'leave from the card']) {
+        const h = await openPlayer(1280, 'warmup', '&mode=pupil');
+        try {
+            const { page } = h;
+            const looks = () => page.evaluate(() => [...document.getElementById('gameView').attributes].filter((a) => a.name !== 'class').map((a) => `${a.name}=${a.value}`).join(' ') + ` in ${document.getElementById('gameView').parentElement.className}`);
+            const l0 = await looks();
+            await gotoPart(page, 'youdo'); await wait(300);
+            if (way !== 'leave from the card') await gotoPart(page, 'exit');
+            if (way === 'finish the Exit ticket') { for (let i = 0; i < 3; i++) { await fillAns(page, String((await state(page)).itemAns)); if (i < 2) await act(page, 'next'); } await act(page, 'check'); await page.click('.mq-lp-next'); }
+            else await page.click('.mq-lp-leave');
+            await wait(300);
+            const l1 = await looks();
+            if (l1 !== l0) no(`${way}: the practice card came back changed (${l0} -> ${l1})`);
+            await page.evaluate(() => { window.state.isMixedMode = true; window.state.mixedModeSettings = null; const c = document.getElementById('categorySelect'); c.innerHTML = '<option value="addition">Addition</option>'; const s = document.getElementById('skillSelect'); s.innerHTML = '<option value="add_facts">Facts</option>'; window.state.gameMode = 'practice'; window.startGame(); });
+            await wait(900);
+            await page.evaluate(() => { const f = [...document.querySelectorAll('button')].find((b) => /declineFullscreen/.test(b.getAttribute('onclick') || '') && b.offsetParent); if (f) f.click(); });
+            await page.click('#answerInput').catch(() => {});
+            await page.keyboard.type('7');
+            const v = await page.evaluate(() => ({ v: document.getElementById('answerInput').value, view: (document.querySelector('.view.active') || {}).id }));
+            if (v.view !== 'gameView' || v.v !== '7') no(`${way}: the app's own practice does not take typing (${JSON.stringify(v)})`);
+        } finally { await h.close(); }
+    }
     // F2: the next problem dealt behind another part never takes the typing
     const h = await openPlayer(1366, 'youdo', '&mode=pupil');
     try {
