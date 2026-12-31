@@ -816,6 +816,7 @@ export function columnMultiply(a, b) {
 function columnMultSteps(a) {
     // (3 digits: one regroup step for every place, so the list stays 4 steps - five wrapped steps stood the Guided cells
     // beside them 32 % empty, ws-empty-band EB-BAND)
+    if (String(a).length >= 4) return ['Multiply the ones.', '10 or more? Regroup to the next place.', 'Multiply the tens. Add any regrouped tens.', 'Multiply the hundreds, then the thousands. Add any regrouped number.'];
     if (String(a).length >= 3) return ['Multiply the ones.', '10 or more? Regroup to the next place.', 'Multiply the tens. Add any regrouped tens.', 'Multiply the hundreds. Add any regrouped hundreds.'];
     return ['Multiply the ones.', '10 or more? Write the ones. Regroup the tens.', 'Multiply the tens. Add the regrouped tens.', 'Write the product.'];
 }

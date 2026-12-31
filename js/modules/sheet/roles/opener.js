@@ -78,7 +78,7 @@ function geometry(items, input, cap = {}) {
     // (SPILL, lf-roles r9: a Model the host MEASURED running out of the half-width cell - a two-step story's two step columns
     // and bar, 107-132 mm - takes the full width too (PT-OPN-4: a visual wider than 93 mm is one full-width worked row); in the
     // 93 mm zone it ran off the page's left edge)
-    const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && first.template === 'word-work';
+    const halfOver = !!first && !!first.measured && !!first.measured[2] && first.measured[2].fits === false && (first.template === 'word-work' || first.template === 'area-model');
     const modelFull = !twoModels && !!first && ((steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
     const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx);
@@ -104,7 +104,9 @@ function geometry(items, input, cap = {}) {
     // Guided try at M against a 236 mm budget) never runs off the page: the Model, its Steps and the Say band fill page 1, and
     // the Guided row - with the Independent rows that fit, each at the height it draws - goes to page 2 under the continuation
     // header (content never shrinks; PT-OPN-1's band order is kept across the two pages)
-    if (modelFull && used > m.budget && halfOver) {
+    // (lf-ops-sizes 2026-12-31: an area model whose Model fits the half-width cell - area_model_2by2 at L - still ran its Guided try
+    // 5.6 mm past the page; it spills the same way)
+    if (used > m.budget && ((modelFull && halfOver) || (first && first.template === 'area-model'))) {
         // (PT-OPN-10: page 2's continuation header names the part it holds - "Guided Practice", "Guided Practice and Your turn" - one
         // title line, budgeted here)
         const m2 = bandMetrics(ctx, layoutHeader(spillHeader(frame, true)), { cont: true });

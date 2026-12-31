@@ -356,7 +356,9 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
                             let fin = null, q = null;
                             if (role === 'scripted-model') {
-                                q = modelIt && modelIt.q;
+                                // (a fact page works two or more examples: the last state is the LAST example's)
+                                const models = pp.flatMap((pg) => pg.items).filter((it) => it && it.q && it.q.cell);
+                                q = models.length ? models[models.length - 1].q : null;
                                 const sc = cellsOf(r.pupilHtml).filter((c) => c.querySelector('[data-ws-slot], [data-ws-aslot], table, svg'));
                                 if (sc.length >= 2) fin = sc[sc.length - 1];
                             } else {
@@ -377,7 +379,11 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 let ref = '';
                                 try { ref = REG.renderCell(q, { size, state: 'answered', scaffoldLevel: 3 }); } catch (e) { ref = ''; }
                                 const rd = new DOMParser().parseFromString(`<div>${ref}</div>`, 'text/html').body.firstChild;
-                                const want = toks(rd), have = toks(fin);
+                                // (2026-12-31, triage of 13 flagged skills: only what the PUPIL writes counts - the numbers in the key's answer
+                                // places. A number the key prints as a label - a rounding line's midpoint, a compared number its boxed digit
+                                // splits - is not work left empty.)
+                                const all = toks(rd), have = toks(fin), want = new Map();
+                                rd.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { if (!(e.parentElement && e.parentElement.closest('[data-ws-slot], [data-ws-aslot]'))) for (const [t] of toks(e)) want.set(t, all.get(t)); });
                                 const miss = [];
                                 for (const [t, n] of want) if ((have.get(t) || 0) < n) miss.push(n - (have.get(t) || 0) > 1 ? `${t} x${n - (have.get(t) || 0)}` : t);
                                 if (miss.length) out.push(`MODEL-FINAL-COMPLETE ${key} ${role} ${size} seed ${s} (${ftpl}): the last ${role === 'lesson' ? 'chart panel' : 'Model state'} leaves empty what the key writes - ${miss.join(', ')}`);
