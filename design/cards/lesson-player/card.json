@@ -33,7 +33,7 @@
   "Build slices, smallest first (D8, D11, D12): 1 planLesson + I do, Board, add-within-10, URL launch, the part bar jumps (D11 built in: ?part=); 2 Warm-up + We do, both modes; 3 You do + Exit ticket + save + dashboard row; 4 launch buttons incl. 'Present' beside every part / page on the lesson print screen, printed pages presentable, detailed lessons, every library lesson swept; 5 (D12) itemsFor(req) shared by print and play + 'Open interactive' on the teacher print screen, role independent, one skill, card host, link; 6 D12 widened: every role, Mixed Review, Quick review, simple-print, board page, pupil code."
  ],
  "drawing": {
-  "sizes": "Board at 1280: cell digits 104 px, text 30 px, Steps 26 px, controls >= 64 px; board at 1920: x1.5; Pupil: the card scale of .mq-scell (40-56 px digits), digit inputs >= 48 px (SP-10, plan item 7). Tablet 820 / 1024: the Steps strip becomes one chip row above the cell (L11).",
+  "sizes": "Board at 1280: cell digits 104 px, text 30 px, Steps 26 px, controls >= 64 px; board at 1920: x1.5; Pupil: the board's size at every width (D5 amended, owner 2026-12-31), digit inputs >= 48 px (SP-10, plan item 7). Tablet 820 / 1024: the Steps strip becomes one chip row above the cell (L11).",
   "notes": [
    "Frame: top bar (I Can title from the provider iCan as on the packet, mode pill, part rail of 5 pills >= 48 px, aria-current), stage (Steps strip from routine.steps with INK-30 numerals + the .mq-scell cell), bottom presenter / pupil bar (Back, Read aloud, step k of n, key legend, Next / Show answer / New numbers on Board).",
    "BUILD REQUIREMENT (lead 2026-11-20, mock fix): the Say band shows the REAL filled Say line after the last I do step (never a placeholder); before it the band is absent, not a grey stub.",
@@ -128,7 +128,7 @@
   },
   {
    "date": "2026-11-20",
-   "ruling": "D5 Hosts and targets? APPROVED as recommended: 820 / 1024 (tablet: Steps as a chip row above the cell), 1280 / 1366 (Steps strip beside the cell), 1920 board / projector (x1.5 board vars); every control >= 48 px, board controls >= 64 px; no 390 (plan item 7); no horizontal scroll; content never shrinks.",
+   "ruling": "D5 Hosts and targets? APPROVED as recommended: 820 / 1024 (tablet: Steps as a chip row above the cell), 1280 / 1366 (Steps strip beside the cell), 1920 board / projector (x1.5 board vars); every control >= 48 px, board controls >= 64 px; no 390 (plan item 7); no horizontal scroll; content never shrinks. AMENDED (owner, 2026-12-31): pupil mode draws at the board's size, not the smaller card scale (40-56 px digits).",
    "source": "lead via coordinator, 2026-11-20 (lane lf-hosts card review)"
   },
   {
