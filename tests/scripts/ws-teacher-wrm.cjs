@@ -684,6 +684,26 @@ const sweepHas = (l) => !!l && (!ONLY_GRADE || String(l.grade).toUpperCase() ===
             check(n === 3 && c === 3, `${tag}: TRAY-SENDS-PRACTICE ${kind} from the tray: ${n} skills in the tray, ${c} in the code, not the 2 + the lesson's 1`);
             await p.evaluate(() => window.tvCloseSheet?.());
           }
+          // (critic r4) the lesson's group holds only some of its practice; the builder's own menu; its Print and quiz links
+          await load({ ...MIX, skills: [...MIX.skills, sk('classify_count')], lessons: [{ id: sendLesson.key, name: lname, ord: 1, skills: ['comparing:classify_count'] }] });
+          await p.evaluate(() => window.tvGo('skills')); await sleep(200);
+          await p.evaluate(() => document.querySelector('#tvTray [data-act="tray-share"]').click()); await sleep(900);
+          check(nIn(await codeOf()) === 3, `${tag}: TRAY-SENDS-PRACTICE a lesson with a part of its practice in the tray sends ${nIn(await codeOf())} skills, not 3`);
+          await p.evaluate(() => window.tvCloseSheet?.());
+          await p.evaluate((l) => localStorage.setItem('mq_teacher_sets', JSON.stringify(l)), [MIX, ONLY]);
+          await p.evaluate(() => window.UnifiedSkills.clear());
+          await homeOpen('[data-home-new]');
+          await p.evaluate(() => document.querySelector('.tv-screen.is-active [data-act="open-menu"]').click()); await sleep(200);
+          await p.evaluate(() => document.querySelector('[data-act="load-set"][data-id="set_only"]').click()); await sleep(900);
+          const f6 = await held();
+          check(f6.n === 1 && f6.ents.length === 1, `${tag}: SET-ONLY-USABLE "Open a saved set" opens a lesson-only set as ${JSON.stringify(f6)}`);
+          for (const go of ['print', 'quizzes']) {
+            await homeOpen('[data-open-set="set_mix"]');
+            await p.evaluate((g) => document.querySelector(`.tv-screen.is-active [data-go="${g}"]`).click(), go); await sleep(1000);
+            const g = await p.evaluate(() => ({ les: !!document.querySelector('[data-act="x-lesson"]'), q: (window.skillQueue || []).length }));
+            check(go === 'print' ? g.les : g.q === 3, `${tag}: LESSON-FOLLOWS-SET the builder's ${go} link loses the lesson ${JSON.stringify(g)}`);
+            await p.evaluate(() => window.tvCloseSheet?.());
+          }
           await p.evaluate(() => window.tvGo('run')); await sleep(400);
           await p.evaluate(() => { const x = document.querySelector('#tvRunSet'); if (x) { x.value = 'set_mix'; x.dispatchEvent(new Event('change', { bubbles: true })); } });
           await sleep(200);

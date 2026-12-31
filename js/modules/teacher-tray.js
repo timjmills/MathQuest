@@ -711,18 +711,18 @@ async function addHeldPractice(kind) {
     let full = null;
     try { full = await (await import('./teacher-wrm.js')).withLessonPractice(trayRecord(), kind); } catch (e) { console.warn('[teacher-tray] lesson practice', e); }
     if (!full) return;
-    const before = snapshot();
     let n = 0;
     for (const x of full.skills) if (addOne(keyOfItem(x), x.opts ? { opts: x.opts } : {})) n++;
     if (!n) return;
     changed();
-    undoToast(`Added the lesson's practice: ${plural(n, 'skill')} · ${plural(trayItems().length, 'skill')} in the tray.`, before);
+    toast(`Added the lesson's practice: ${plural(n, 'skill')}`);   // no Undo: the sheet opens on these skills now
 }
 
+export { openSheet as trayOpenSheet };
 async function openSheet(kind) {
     // Quiz and Send carry the practice of every lesson held, as My sets > Send does: it joins the tray first, so what the
     // tray shows is what goes
-    if ((kind === 'quiz' || kind === 'share') && loneLessons().length) await addHeldPractice(kind);
+    if ((kind === 'quiz' || kind === 'share') && trayEntries().length) await addHeldPractice(kind);
     const items = trayItems();
     if (kind !== 'quiz' && !items.length) { undoToast('Tick skills first: they wait in the tray.', null); return; }
     closePop();
@@ -774,8 +774,9 @@ function barHTML() {
     const label = n ? plural(n, 'skill') : 'Empty';
     let lead, mid;
     if (!n) {
-        lead = `<div class="tt-label"><b>Tray</b><span>Empty</span></div>`;
-        mid = `<div class="tt-empty">Tick skills to put them here. Quiz can also start from a standard, a White Rose step or a lesson.</div>`;
+        const lone = loneLessons();   // an opened set can hold a lesson no skill teaches yet
+        lead = `<div class="tt-label"><b>Tray</b><span>${lone.length ? plural(lone.length, 'lesson') : 'Empty'}</span></div>`;
+        mid = lone.length ? `<div class="tt-empty">${esc(lone.map((x) => x.name).join(', '))}. Tick skills to go with it.</div>` : `<div class="tt-empty">Tick skills to put them here. Quiz can also start from a standard, a White Rose step or a lesson.</div>`;
     } else if (trayLessons().length) {
         const lone = loneLessons();
         const nl = trayLessons().length + lone.length;

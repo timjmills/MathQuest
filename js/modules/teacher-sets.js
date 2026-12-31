@@ -26,6 +26,7 @@ import {
     removeFromCurrentSet, loadSetIntoQueue, snapshotCurrentSet, savedSets, setLessonEntries, currentLessons, writeSets, optionsSummary,
     optionsReadOnlyHTML, readStore, writeStore, pupilCode,
 } from './teacher-ui.js';
+import { trayOpenSheet } from './teacher-tray.js';
 import {
     skillView, setSkillView, viewToggleHTML, lazyThumbs, tvpAttrs, infoButtonHTML, installPreview, modeAttrs,
 } from './teacher-preview.js';
@@ -81,7 +82,7 @@ export function renderSetsScreen(el) {
 }
 
 /** Open a saved set on this screen (used by Home and Run practice). */
-export function openSavedSet(id, practice = null) {
+function openSavedSet(id, practice = null) {
     const set = savedSets().find((s) => s.id === id);
     if (!set) return false;
     // practice: a set that holds only a lesson opens on that lesson's own practice skills (lf-wrmsend)
@@ -95,6 +96,15 @@ export function openSavedSet(id, practice = null) {
     return true;
 }
 
+/** Open a saved set in the set builder; a set that holds only a lesson opens on the lesson's own practice (lf-wrmsend).
+ *  The ONE way in: Home, Run practice and this screen's own menu. */
+export async function openSetWithLesson(id) {
+    const set = savedSets().find((s) => s.id === id);
+    if (!set || set.skills.length || !setLessonEntries(set).length) return openSavedSet(id);
+    let full = null;
+    try { full = await (await import('./teacher-wrm.js')).withLessonPractice(set, 'edit'); } catch (e) { console.warn('[teacher-sets] set lesson', e); }
+    return openSavedSet(id, full);
+}
 export function currentSetName() { return ui.name; }
 export function startNewSet() {
     ui.name = ''; ui.setId = null; ui.result = null;
@@ -190,7 +200,14 @@ function wire() {
             renderBrowser();
             return;
         }
-        if (d.go) { e.preventDefault(); window.tvGo?.(d.go); return; }
+        if (d.go) {
+            e.preventDefault();
+            // a set that holds a lesson prints and quizzes from the tray's sheets: they know the lesson (this screen's set IS the tray)
+            const kind = { print: 'print', quizzes: 'quiz' }[d.go];
+            if (kind && currentSet().length && currentLessons().length) { window.tvGo?.('skills'); trayOpenSheet(kind); return; }
+            window.tvGo?.(d.go);
+            return;
+        }
         if (d.toggle) { ui.open[d.toggle] = !ui.open[d.toggle]; renderBrowser(); return; }
         if (d.add) {
             const [cat, sk] = d.add.split('|');
@@ -253,11 +270,12 @@ function wire() {
             case 'save': saveSet(); break;
             case 'open-menu': toggleMenu(b); break;
             case 'load-set': {
-                if (openSavedSet(d.id)) {
+                openSetWithLesson(d.id).then((ok) => {
+                    if (!ok) return;
                     closeMenu();
                     renderSetsScreen(root);
                     toast('Set opened');
-                }
+                });
                 break;
             }
             case 'delete-set': {

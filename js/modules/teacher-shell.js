@@ -29,11 +29,11 @@ import {
     icon, esc, toast, copyText, fmtDay, savedSets, setWhatText, setLessonEntries, currentLessons, findSkill, levelText, levelsSummary, currentSet,
     loadSetIntoQueue, skillCatalogue, optionsSummary, readStore, writeStore, PRINT_DEFAULTS_KEY, printDefaults, pupilCode, hideToast, toastAction,
 } from './teacher-ui.js';
-import { renderSetsScreen, openSavedSet, startNewSet, currentSetName } from './teacher-sets.js';
+import { renderSetsScreen, openSetWithLesson, startNewSet, currentSetName } from './teacher-sets.js';
 import { renderPrintScreen, recentPrintouts, reprint, printoutMeta, openPrintWith } from './teacher-print.js';
 import { renderLibraryScreen, renderSkillsScreen } from './teacher-library.js';
 import { renderMapScreen } from './teacher-map.js';
-import { withLessonPractice, renderWrmScreen, wrmHashActive, wrmOnHashChange, clearWrmHash, openWrmLesson, openWrmStep } from './teacher-wrm.js';
+import { renderWrmScreen, wrmHashActive, wrmOnHashChange, clearWrmHash, openWrmLesson, openWrmStep } from './teacher-wrm.js';
 import { renderTodoScreen, openTodo, todoHashActive, clearTodoHash, todoLessonFor, todoHashEntry } from './teacher-todo.js';
 import { mapHashActive, clearMapHash } from './teacher-map-tasks.js';
 import { installPreview, tvpAttrs, infoButtonHTML, modeAttrs, mountSample, fit as fitSample } from './teacher-preview.js';
@@ -582,14 +582,6 @@ const MODES = [
 ];
 const MODE_NAME = Object.fromEntries(MODES.map((m) => [m[0], m[2]]));
 
-/** Open a saved set in the set builder; a set that holds only a lesson opens on the lesson's own practice (lf-wrmsend). */
-async function openSetWithLesson(id) {
-    const set = savedSets().find((s) => s.id === id);
-    if (!set || set.skills.length || !setLessonEntries(set).length) return openSavedSet(id);
-    let full = null;
-    try { full = await withLessonPractice(set, 'edit'); } catch (e) { console.warn('[teacher-shell] set lesson', e); }
-    return openSavedSet(id, full);
-}
 function runSkills() {
     if (run.source === 'one') return run.one ? [{ ...run.one, weight: 1 }] : [];
     if (run.setId === '__current') return currentSet().map((s) => ({ categoryId: s.categoryId, skillId: s.skillId, weight: s.weight || 1, opts: s.opts }));
