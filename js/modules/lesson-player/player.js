@@ -218,7 +218,8 @@ function mountShell({ title, mode }) {
         const b = e.target.closest('[data-act]');
         if (!b) return;
         if (b.dataset.act === 'check' && touched && Date.now() - touched < 3000) { touched = 0; return; }
-        if (b.dataset.act === 'next') next();
+        // (a checked Exit ticket is the end: Finish leaves the lesson - by a press only, never a stray Space)
+        if (b.dataset.act === 'next') { if (S && S.part === 'exit' && S.exit) closeLessonPlayer(); else next(); }
         else if (b.dataset.act === 'back') back();
         else if (b.dataset.act === 'read') readAloud();
         else if (b.dataset.act === 'hint') hint();
@@ -398,14 +399,14 @@ function nextLabel() {
     const p = idoPart();
     if (S.part === 'ido' && (S.pos.ido || 0) < p.steps.length - 1) return 'Next step';
     if (isItemPart(S.part) && (S.pos[S.part] || 0) < partPlan(S.part).items.length - 1) return 'Next item';
-    return i < PART_IDS.length - 1 ? `Next: ${partOf(PART_IDS[i + 1]).name}` : 'End of lesson';
+    return i < PART_IDS.length - 1 ? `Next: ${partOf(PART_IDS[i + 1]).name}` : S.exit ? 'Finish' : 'End of lesson';
 }
 
 function setBar(count) {
     const r = rootEl();
     const i = partIndex(S.part);
     const atStart = i === 0 && !(S.part === 'ido' && (S.pos.ido || 0) > 0) && !(isItemPart(S.part) && (S.pos[S.part] || 0) > 0);
-    const atEnd = i === PART_IDS.length - 1 && !(isItemPart(S.part) && (S.pos[S.part] || 0) < partPlan(S.part).items.length - 1);
+    const atEnd = i === PART_IDS.length - 1 && !S.exit && !(isItemPart(S.part) && (S.pos[S.part] || 0) < partPlan(S.part).items.length - 1);
     r.querySelector('.mq-lp-count').innerHTML = count;
     const nb = r.querySelector('.mq-lp-next');
     const lbl = nextLabel();

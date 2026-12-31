@@ -2313,6 +2313,8 @@ async function exitTicket() {
             await gotoPart(page, 'wedo'); await gotoPart(page, 'exit'); await press(page, 'Enter');
             const sv2 = await page.evaluate(savedInPage);
             if (sv2.rows.length !== 1 || (sv2.prog[s0.practice] || {}).total !== 3) no(`${tag}: a second look saved again`);
+            if (w === 1366) { await gotoPart(page, 'exit'); await press(page, ' '); if (!(await state(page)).open) no(`${tag}: a stray Space left the lesson`); }
+            if (want === 2) { await page.click('.mq-lp-next'); await wait(150); if ((await state(page)).open) no(`${tag}: Finish did not leave the lesson`); }
             if (want <= 1) { await page.click('[data-act="reteach"]'); await wait(150); const s = await state(page); if (s.part !== 'ido' || s.step !== 0) no(`${tag}: "I do again" went to ${s.part} step ${s.step + 1}`); }
             // the teacher's Progress screen after a reload shows the row
             if (w === 1024) {
