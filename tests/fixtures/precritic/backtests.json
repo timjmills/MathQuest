@@ -16510,7 +16510,7 @@
     "state": "the head critic r1 failed (5 / 4 / 6 / 8)"
    },
    "pass": {
-    "commit": "f68530966",
+    "commit": "3db85688c",
     "state": "the critic r1 to r4 fixes (the check grew each round, so earlier fixes no longer pass it)"
    },
    "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
@@ -16530,7 +16530,7 @@
     "state": "the head critic r2 failed (8 / 6 / 8 / 8)"
    },
    "pass": {
-    "commit": "f68530966",
+    "commit": "3db85688c",
     "state": "the critic r2 fixes"
    },
    "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
@@ -16550,7 +16550,7 @@
     "state": "the head critic r3 failed (8 / 6 / 8 / 8)"
    },
    "pass": {
-    "commit": "f68530966",
+    "commit": "3db85688c",
     "state": "the critic r3 fixes"
    },
    "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
@@ -16570,8 +16570,28 @@
     "state": "the head critic r4 failed (8 / 7 / 8 / 8)"
    },
    "pass": {
-    "commit": "f68530966",
+    "commit": "3db85688c",
     "state": "the critic r4 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-save-right-set",
+   "check": "SEND-USE: SAVE-RIGHT-SET (Save in the tray never offers the set held before), PRACTICE-WEIGHT",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r5 R1 and an older bug it found)",
+   "browser": true,
+   "fail": {
+    "commit": "272f77d40",
+    "state": "the head critic r5 passed, with the older overwrite bug still in"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the bug fixes"
    },
    "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
    "expect": {
