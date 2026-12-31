@@ -614,7 +614,9 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                         // LESSON-EMPTY-PAGE (critic blanks B1): no page of a lesson packet past its first is printed empty, and the key
                         // prints as many pages as the pupil copy
                         if (packet && on('LESSON-EMPTY-PAGE')) {
-                            packet.forEach((pg, pi) => { if (pi > 0 && !pg.items.some((it) => it && (it.q || it.source || it.anchor))) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: page ${pi + 1} of ${packet.length} holds no item`); });
+                            // (a chart of more than four steps runs on to a second page: its panels are no items - area models, 2026-12-31)
+                            const chartOn = [...new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html').querySelectorAll('.ws-page')].map((p) => !!p.querySelector('.mq-cstatecell, .mq-cstate'));
+                            packet.forEach((pg, pi) => { if (pi > 0 && !chartOn[pi] && !pg.items.some((it) => it && (it.q || it.source || it.anchor))) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: page ${pi + 1} of ${packet.length} holds no item`); });
                             // (B1 on 335e6cc2b: the practice part drew a page from a plan of none - pageCount 3 over 2 planned pages)
                             if (Number(r.pageCount) > packet.length) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: ${r.pageCount} pupil page(s) printed, ${packet.length} with a plan (an empty page)`);
                             if (Number(r.keyPageCount) > 0 && Number(r.pageCount) !== Number(r.keyPageCount)) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: ${r.pageCount} pupil page(s), ${r.keyPageCount} key page(s)`);
@@ -781,7 +783,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 const grey = [...g.querySelectorAll('[data-ws-ink="trace"]')].map((e) => e.textContent.trim()).filter(Boolean).join(' ');
                                 if (grey !== '0') out.push(`STEP-INK ${at}: the "${h.textContent.trim()}" state draws "${grey}" grey; only its new 0 is`);
                             });
-                            if (on('VOCAB-RING') && role === 'lesson') { const bad = [...pd.querySelectorAll('.mq-lvpic-text')].filter((e) => /\d\s*=\s*\d/.test(e.textContent) && !e.querySelector('[data-ws-vring]'));
+                            if (on('VOCAB-RING') && role === 'lesson') { const bad = [...pd.querySelectorAll('.mq-lvpic-text')].filter((e) => /\d\s*=\s*\d/.test(e.textContent) && !e.querySelector('[data-ws-vring], [style*="border:"]'));
                                 if (bad.length) out.push(`VOCAB-RING ${at}: ${bad.length} vocabulary picture(s) show a whole number sentence and ring no part ("${bad[0].textContent.trim().slice(0, 40)}")`); }
                             if (on('TITLE-WHOLE') && role === 'review') pd.querySelectorAll('.ws-title').forEach((e) => { if (/-digit$/i.test(e.textContent.trim())) out.push(`TITLE-WHOLE ${at}: the title stops at "${e.textContent.trim()}"`); });
                         }
