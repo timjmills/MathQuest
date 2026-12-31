@@ -69,6 +69,9 @@
 //     prereqsLive?: false                              LR-17 switch: the check is written but OFF the
 //                                                      printed packet (Warm-up kept) until it passes its
 //                                                      critic; absent = live
+//     preSkills?: [{key, opts?, why}]                  the Pre-skill check PAGE's skills, nearest first (at least 3, so the
+//                                                      page fills; the size below comes first); absent = the skills listed
+//                                                      before it in its category
 //     vocabZoom?: true                                 LR-17b phase-0 look: the lesson sheet's Vocabulary is drawn
 //                                                      smaller (0.95-0.75) so one Independent row fits; needs `prereqs`,
 //                                                      on only while the check is live
@@ -282,6 +285,15 @@ export function validateLesson(id, l, known = {}) {
     }
     if (l.prereqs !== undefined) bad.push(...validatePrereqs(id, l.prereqs, Object.assign({ strictIds: true }, known)));
     else if (!String(l.prereqsPending || '').trim()) e('LR-17: no Prerequisite Check (`prereqs`, or `prereqsPending`: why not yet)');
+    if (l.preSkills !== undefined) {
+        if (!Array.isArray(l.preSkills) || l.preSkills.length < PREREQ_MIN || l.preSkills.length > PREREQ_MAX) e(`preSkills: ${PREREQ_MIN} to ${PREREQ_MAX} skills`);
+        else for (const w of l.preSkills) {
+            if (!isSkillKey(w.key)) e(`preSkills "${w.key}" is not a skill key`);
+            else if (w.key === (l.practice || {}).skill) e(`preSkills names the lesson's own skill ${w.key}`);
+            else if (known.skillExists && !known.skillExists(w.key)) e(`preSkills ${w.key} is not live`);
+            if (!String(w.why || '').trim()) e(`preSkills ${w.key}: no why`);
+        }
+    }
     if (!(l.mixWith || []).length) e('LR-18: no Mixed partners (the mixed part)');
     for (const m of l.mixWith || []) {
         if (!isSkillKey(m.key)) e(`mixWith "${m.key}" is not a skill key`);

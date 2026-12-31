@@ -202,6 +202,12 @@ export function stateDrawing(it, steps, groups, k, c) {
 }
 
 /** The chart layout by state count: 4 -> 2 x 2 panels; 2 or 3 -> full-width rows. */
+/** The longest expression (characters) that keeps to one line of a `chartRowFit` panel's words column (ROWFIT: 50 mm at least). */
+export const JOIN_MAX = 20;
+/** WRAP-OP: the number sentences of a step's words joined with no-break spaces, so a line never ends or starts at a sign; a sentence
+ *  too long for one line of the column breaks as before. */
+export const joinExpr = (w) => String(w || '').replace(/\d[\d,.]*(?: [+×÷=−-] \d[\d,]*)+/g, (x) => (x.length <= JOIN_MAX ? x.replace(/ /g, '\u00a0') : x));
+
 export const chartLayout = (n, data = null) => (data && data.chartRowFit ? { cols: 1, rows: n, variant: 'col', rowFit: true } : data && data.chartWide ? { cols: 1, rows: n, variant: data.chartRow ? 'row' : 'col' }
     : n >= 4 ? { cols: data && data.chartFull ? 1 : 2, rows: data && data.chartFull ? n : Math.ceil(n / 2), variant: 'col' } : { cols: 1, rows: n, variant: 'row' });
 // `chartRowFit` (lesson data - lf-ops sizes N-round, critic r2 N5): a drawing too wide for a half panel and too tall for two
@@ -265,7 +271,8 @@ export function stateItems(example, data) {
             const heads = headSteps(g).map((i) => `<div class="mq-chead">${stepMarker(i + 1)}${stepIcon(named[i].icon, c.size, { mm: iconMm })}<b>${esc(named[i].name)}</b></div>`).join('');
             const words = headSteps(g).map((i) => named[i].words).filter(Boolean);
             const notes = headSteps(g).map((i) => named[i].note).filter(Boolean);
-            const wordsHtml = words.length || notes.length ? `<div class="mq-cwords">${words.map((w) => `<div>${esc(w)}</div>`).join('')}${notes.map((w) => `<div class="mq-cnote">${esc(w)}</div>`).join('')}</div>` : '';
+            const oneExpr = (w) => (data && data.chartRowFit ? joinExpr(w) : w);
+            const wordsHtml = words.length || notes.length ? `<div class="mq-cwords">${words.map((w) => `<div>${esc(oneExpr(w))}</div>`).join('')}${notes.map((w) => `<div class="mq-cnote">${esc(w)}</div>`).join('')}</div>` : '';
             // Lessons r3: a panel whose step counts on draws the hops beside its words (the side
             // column has the room; under the fact they would push the panels past the page).
             const hops = v === 'row' ? panelHops(example, steps, groups, k) : '';

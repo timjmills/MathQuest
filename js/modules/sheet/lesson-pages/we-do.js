@@ -20,7 +20,7 @@ import { rowStretches } from '../layout.js';
 import { isWordBar, barNums, msOf } from '../lesson-arch/story.js';
 import { arrTurnOf } from '../lesson-arch/array.js';
 import { winShare } from '../lesson-arch/grid.js';
-import { sigOf, digitsOfOps, kindOf, opKindOf, namedSteps, stepMarker, band, hAt, fitsWidth, hOf } from './common.js';
+import { sigOf, digitsOfOps, kindOf, opKindOf, namedSteps, stepMarker, band, hAt, fitsWidth, hOf, CL8_MM } from './common.js';
 import { stripHtml } from './practice.js';
 
 /** The full-width Guided rows of a `chartWide` lesson: `guidedRows` 1-4 (1 only when asked), 2 when absent. */
@@ -143,6 +143,22 @@ export function stepsItem(data, steps) {
 
 export const WEDO_W_MM = 62;       // the Steps zone beside the Guided cells: one third of the width (3 columns)
 
+/** The narrowest the Steps zone may be drawn beside the Guided cells of a `guidedFit` lesson: a step name on two lines at most. */
+export const WEDO_W_MIN_MM = 50;
+
+/**
+ * `guidedFit` (lesson data, opt-in - lf-ops sizes, critic r2 / GUIDED-EDGE): the Guided cell of a drawing WIDER than the page less
+ * the Steps zone (a 4-part area model: 122 mm of ink in a 124 mm cell at M, 150 at L) is given its width: the Steps zone narrows
+ * until the drawing keeps CL-8's 3 mm each side, down to WEDO_W_MIN_MM; where that is not enough (`strip`) the steps go over the
+ * cell in the practice pages' strip and the cell takes the whole page. Every lesson without the flag: the 62 mm zone, as before.
+ */
+export function guidedFitOf(data, items) {
+    if (!data || !data.guidedFit) return { zoneMm: WEDO_W_MM, strip: false };
+    const ink = Math.max(0, ...items.map((it) => (it && it.measured && it.measured[1] && it.measured[1].inkMm) || 0));
+    const free = Math.floor(186 - (ink + 2 * CL8_MM + 1));   // (+ 1: the cell's own border and the ink's rounding)
+    return free < WEDO_W_MIN_MM ? { zoneMm: WEDO_W_MM, strip: true } : { zoneMm: Math.min(WEDO_W_MM, free), strip: false };
+}
+
 /**
  * The Guided Practice band (roles/lesson.js planOnce, a sheet band of the registry): picks the
  * Guided set and pushes its band (beside the Steps, or under the step strip) onto `env.groups`;
@@ -217,7 +233,11 @@ function weDoBandOwn(env) {
     let weDo = example ? pickWeDo(weDoPool, example, data, gk, exOthers) : rest.slice(0, gk);
     const gcols = stackRows ? 2 : colsFor(weDo.length || 1);
     const gH = stackRows ? Math.max(20, hAt(weDo, 2) + lineExtra(weDo)) * stackRows : Math.max(hAt(weDo, gcols) + lineExtra(weDo), 20) + (cue(weDo) ? 2 : 0);
-    const weH = Math.max(gH, zH);
+    // (`guidedFit`: a Steps zone narrower than the measured third of the page is as tall as its words wrap, read between its measures there and
+    // at a quarter of the page)
+    const gfit = guidedFitOf(data, weDo);
+    const zoneMm = gfit.zoneMm;
+    const weH = Math.max(gH, zoneMm < WEDO_W_MM ? zH + Math.max(0, hOf(stepsZone, 4) - zH) * (WEDO_W_MM - zoneMm) / (WEDO_W_MM - 46.5) : zH);
     // (lf-partopts: how far the band stands over its cells' content - roles/lesson.js offers no changed sheet past WEDO_STRETCH_MAX)
     if (wN !== null || (input.lesson && input.lesson.partN)) env.weDoStretch = gH > 0 ? +(weH / gH).toFixed(3) : 1;
     // Lessons r2 (H13): cells much shorter than the Steps list beside them (the add lesson: the
@@ -230,10 +250,16 @@ function weDoBandOwn(env) {
     // `chartWide` (the detailed lesson maker): a Guided problem too wide to stand beside the Steps
     // takes the strip over the cells and two full-width rows (cell 1 the Model's case).
     // (`guidedRows: 1` - lf-algebra: ONE full-width row when the lesson asks for it; 2-4 as before, 2 when absent)
-    const wideG = !!(data && data.chartWide);
+    const wideG = !!(data && data.chartWide) || gfit.strip;
     if (wideG && stepsZone && stripX && example) {
+        // (`guidedFit` under the strip: one full-width try and an Independent row under it; where that row is a few millimetres short of
+        // the page - area_model_3by2 L, 6 mm, 44 % of the page blank - a second try takes the room, its band head saved)
+        const try1 = gfit.strip ? Math.max(20, hAt(pickWeDo(weDoPool, example, data, 2, exOthers), 1)) : 0;
+        const head = gfit.strip ? m.strip + hOf(stripX, 1) + (data.chant && !groups.some((g) => g.sections[0] && g.sections[0].label === 'Remember:') ? m.instr : 0) : 0;
+        const B = env.mCont ? env.mCont.budget : m.budget;
         const gw = guidedRowsOf(data);
-        const set = pickWeDo(weDoPool, example, data, gw, exOthers).slice(0, gw);
+        const tries = gfit.strip ? (head + 2 * try1 + m.strip > B && head + 2 * try1 <= B ? 2 : 1) : gw;
+        const set = pickWeDo(weDoPool, example, data, tries, exOthers).slice(0, tries);
         // (`guidedCols` n, lf-placevalue critic r4 E-r4-1: a chart that needs the width over Guided cells that do NOT - identify's
         // numeral and its place words - stands its cells n across where they fit, so the Guided block is one row, not two full-width
         // rows that left the page before it 43 % empty; opt-in, every other wide lesson keeps its rows)
@@ -294,10 +320,10 @@ function weDoBandOwn(env) {
     // css/sheet-kit.css; the Guided rows split the Steps panel's height, lesson S Guided row 2 left 30 % under the line)
     const rowStretch = (it, cols, cellH) => (it && it.template === 'pv' && rowStretches(it, cols, cellH) ? 'ws-rowstretch' : '');
     const weCellH = stackRows ? weH / stackRows : weH;
-    const weItems = weDo.map((it, i) => planItem(centre ? Object.assign({}, it, { cellCls: [it.cellCls || '', 'mq-lvcenter', rowStretch(it, gcols, weCellH)].join(' ').trim() }) : it, { cols: gcols, level: 2, render: weDoRender(it, i, (186 - WEDO_W_MM - 10) / Math.max(1, stackRows ? 1 : weDo.length)), nolabel: true }));
+    const weItems = weDo.map((it, i) => planItem(centre ? Object.assign({}, it, { cellCls: [it.cellCls || '', 'mq-lvcenter', rowStretch(it, gcols, weCellH)].join(' ').trim() }) : it, { cols: gcols, level: 2, render: weDoRender(it, i, (186 - zoneMm - 10) / Math.max(1, stackRows ? 1 : weDo.length)), nolabel: true }));
     const zoneCtx = resolveCtx({ size: ctx.size, look: ctx.look, mode: 'print' });
     const weBand = {
-        kind: 'row', cls: 'mq-modelrow mq-lwedorow', widths: ['1fr', `${WEDO_W_MM}mm`],
+        kind: 'row', cls: 'mq-modelrow mq-lwedorow', widths: ['1fr', `${zoneMm}mm`],
         parts: [
             { kind: 'band', label: 'Guided Practice:', instr: instructionText(instructionKeyOf(weDo, input.skills), weDo), content: gridPart(weItems, stackRows ? { cols: 1, rows: stackRows, cellH: weH / stackRows, labels: 'none' } : { cols: weDo.length || 1, rows: 1, cellH: weNoSt ? Math.min(weH, gH * NO_STRETCH_ROOM) : weH, labels: 'none' }) },
             { kind: 'band', label: 'Steps:', instr: '', html: `<div class="mq-lstepsbox" style="height:${weH.toFixed(2)}mm">${stepsZone ? stepsZone.render(zoneCtx) : ''}</div>` },

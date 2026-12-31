@@ -3621,8 +3621,8 @@
      "why": "Y3.B3.S2 Use arrays (prior learning wk W11)"
     },
     {
-     "key": "multiplication:multiply",
-     "why": "Y5.B5.S1 Multiply up to a 4-digit number by a 1-digit number (previous step)"
+     "key": "multiplication:mult_multiples_of_ten",
+     "why": "each part is a digit times tens (6 \u00d7 40): the step below, not the 4-digit \u00d7 1-digit step the block lists before it"
     }
    ],
    "preBuild": [],
@@ -3739,6 +3739,10 @@
     {
      "key": "multiplication:mult_2by2_standard",
      "why": "Y5.B5.S3 Multiply a 2-digit number by a 2-digit number (previous step: here the top number has one more digit)"
+    },
+    {
+     "key": "multiplication:mult_3by1_column",
+     "why": "Y4.B5.S10 Multiply a 3-digit number by a 1-digit number (each partial-product row)"
     },
     {
      "key": "multiplication:area_model_2by2",
