@@ -17,8 +17,9 @@
 //                                step name (the Steps strip), the provider's own words for THIS example (L6) and the
 //                                drawing state it shows; the filled Say line (sayLineOf, P-17) and the routine's chant
 //   planLesson(id, {seed, mode, example})   the whole plan: {id, slug, title, seed, variant, mode, parts:[...]} - one
-//                                entry per PLAYER_PARTS id; later slices fill warmup / wedo / youdo / exit here
-//                                (and D12's itemsFor(req)), never in the screen module.
+//                                entry per PLAYER_PARTS id; every part's items are planned here (and D12's
+//                                itemsFor(req)), never in the screen module.
+//   dealPractice(part, S, ...)   the You do's six and the Exit ticket's three questions (D2 seeds), none met before
 
 import { lessonById, lessonIdOf, lessonData, practiceRef } from '../lessons/library.js';
 import { workedStepsOf, sayLineOf } from '../sheet/anchors.js';
@@ -30,8 +31,8 @@ export const PLAYER_PARTS = Object.freeze([
     Object.freeze({ id: 'warmup', name: 'Warm-up', built: true, slice: 2 }),
     Object.freeze({ id: 'ido', name: 'I do', built: true, slice: 1 }),
     Object.freeze({ id: 'wedo', name: 'We do', built: true, slice: 2 }),
-    Object.freeze({ id: 'youdo', name: 'You do', built: false, slice: 3 }),
-    Object.freeze({ id: 'exit', name: 'Exit ticket', built: false, slice: 3 }),
+    Object.freeze({ id: 'youdo', name: 'You do', built: true, slice: 3 }),
+    Object.freeze({ id: 'exit', name: 'Exit ticket', built: true, slice: 3 }),
 ]);
 export const PART_IDS = Object.freeze(PLAYER_PARTS.map((p) => p.id));
 export const DEFAULT_PART = 'ido';
@@ -45,6 +46,9 @@ export const WEDO_MAX = 3;
 /** D2: the seed of item i of a part dealt by the player itself: Warm-up S+100+i, We do S+200+i, You do S+300+i, Exit S+900+i. */
 const PART_OFFSET = Object.freeze({ warmup: 100, wedo: 200, youdo: 300, exit: 900 });
 export const partSeed = (S, part, i = 0) => ((Number(S) >>> 0) + (PART_OFFSET[part] || 0) + (Number(i) || 0)) >>> 0;
+/** The You do and Exit ticket items (card §2). */
+export const YOUDO_N = 6;
+export const EXIT_N = 3;
 /** The words of We do rung 3 (card §2: "'What comes next?' + Steps row highlighted"). */
 export const RUNG3_WORDS = 'What comes next?';
 
@@ -206,8 +210,36 @@ export function planWeDo(weDoQs = [], stepsOf = () => [], instr = '', data = nul
     return { part: 'wedo', items, instr: String(instr || '') };
 }
 
+/**
+ * Deal a part of the practice skill: item i at partSeed(S, part, i), dealt again (its seed + 1000 each time) while it repeats
+ * a question of `met` or of this part, or - `wants`, one test per item: the lesson's cases - is not the case asked. A small
+ * skill may have too few different questions: then a question met in another part, never one of this part, then any.
+ * `deal(seed, k)` -> question or null; `keyOf(q)` -> its identity.
+ */
+export function dealPractice(part, S, n, { deal, keyOf, met = [], wants = null, tries = wants ? 90 : 24 }) {
+    const out = [], mine = new Set(), old = new Set(met);
+    for (let i = 0; i < n; i++) {
+        let best = null, rank = 0;
+        for (let t = 0; t < tries && rank < 4; t++) {
+            // (a later try moves 7 places on in the skill's own order of kinds, so no kind is out of reach)
+            const q = deal((partSeed(S, part, i) + 1000 * t) >>> 0, i + 7 * t);
+            if (!q) continue;
+            const key = keyOf(q);
+            const r = mine.has(key) ? 1 : old.has(key) ? 2 : wants && wants[i] && !wants[i](q) ? 3 : 4;
+            if (r > rank) { best = q; rank = r; }
+        }
+        if (best) { mine.add(keyOf(best)); out.push(best); }
+    }
+    return out;
+}
+
+/** The You do / Exit ticket items: the practice skill's instruction; the You do may show its first steps on request (P-ON-7). */
+export function planSet(part, qs = [], instr = '', stepsOf = () => []) {
+    return { part, items: (qs || []).map((q) => Object.assign(qRef(q), { instr: String(instr || ''), show: part === 'youdo' ? showOf(stepsOf(q), 0, q) : '' })) };
+}
+
 /** The whole plan of a lesson. `example`: the anchor chart's example question (from chartRequest's build). */
-export function planLesson(id, { seed, mode = 'board', example = null, title = '', warmQs = null, weDoQs = null, warmInstr = [], weDoInstr = '', stepsOf = null } = {}) {
+export function planLesson(id, { seed, mode = 'board', example = null, title = '', warmQs = null, weDoQs = null, warmInstr = [], weDoInstr = '', youDoQs = null, exitQs = null, setInstr = '', stepsOf = null } = {}) {
     const lid = lessonIdOf(id);
     if (!lid) return null;
     const l = lessonById(lid);
@@ -228,8 +260,8 @@ export function planLesson(id, { seed, mode = 'board', example = null, title = '
             ? Object.assign({ name: p.name, built: true }, ido || { part: 'ido', steps: [], say: '', chant: '', worked: false })
             : p.id === 'warmup' ? Object.assign({ name: p.name, built: true }, planWarmup(warmQs || [], data, warmInstr, stepsOf || ((q) => workedStepsOf({ q }))))
                 : p.id === 'wedo' ? Object.assign({ name: p.name, built: true }, planWeDo(weDoQs || [], stepsOf || ((q) => workedStepsOf({ q })), weDoInstr, data))
-                    : { part: p.id, name: p.name, built: false, slice: p.slice })),
+                    : Object.assign({ name: p.name, built: true }, planSet(p.id, (p.id === 'exit' ? exitQs : youDoQs) || [], setInstr, stepsOf || ((q) => workedStepsOf({ q })))))),
     };
 }
 
-export default { PLAYER_PARTS, PART_IDS, partSeed, planWarmup, planWeDo, partOf, resolveLessonId, lessonSeedOf, lessonVariantOf, chartRequest, parseLaunch, launchSearch, planIdo, planLesson };
+export default { PLAYER_PARTS, PART_IDS, partSeed, planWarmup, planWeDo, planSet, dealPractice, partOf, resolveLessonId, lessonSeedOf, lessonVariantOf, chartRequest, parseLaunch, launchSearch, planIdo, planLesson };
