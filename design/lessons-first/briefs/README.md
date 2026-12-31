@@ -51,8 +51,7 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
 
 > **Legibility is scored.** Anything you notice that is small, hard to read, cramped, faint or thin (dots, digits, labels,
 > strokes, a tall narrow drawing in a wide cell) is a numbered defect with its criterion and hard cap, never an "unscored note".
-> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC "How a page counts as
-> graded".)
+> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC section 4.1.)
 
 > **Screen hosts.** Grade the practice card at 1280 (computer), 1366 × 768 (Chromebook), 820 and 1024 (tablets), the online
 > worksheet at 1280 and the quiz at 1280. There is no phone width: do not render, grade or cite 390 px. Answer boxes are 48 px

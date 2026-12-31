@@ -456,7 +456,7 @@ async function renderCard(page, skill, width, height, file, fitOnly = false, see
     // the Chromebook fit (1366 x 768): what one screen shows, not the whole card
     const shoot = (o) => (fitOnly ? page.screenshot(o) : (el || page).screenshot({ ...o, ...(el ? {} : { fullPage: true }) }));
     await shoot({ path: file });
-    return { ...info, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':card'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#questionCard'), file), lookHash: await lookOf(page, shoot, file), measure: await measure(page, '#questionCard') };
+    return { ...info, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':card'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#questionCard'), file), measure: await measure(page, '#questionCard'), lookHash: await lookOf(page, shoot, file) };
 }
 
 async function renderWorksheet(page, skill, file, width = 1280, height = 900, seedOver = null) {
@@ -482,7 +482,7 @@ async function renderWorksheet(page, skill, file, width = 1280, height = 900, se
     if (el && !(await el.boundingBox())) el = null;
     const shoot = (o) => (el || page).screenshot({ ...o, ...(el ? {} : { fullPage: true }) });
     await shoot({ path: file });
-    return { ...info, width, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':worksheet'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#worksheetGrid'), file), lookHash: await lookOf(page, shoot, file), measure: await measure(page, '#worksheetGrid') };
+    return { ...info, width, seed: seedOver !== null ? seedOver : hash(slug(skill) + ':worksheet'), contentHash: hashOf(await page.evaluate(G.canonicalHostInPage, '#worksheetGrid'), file), measure: await measure(page, '#worksheetGrid'), lookHash: await lookOf(page, shoot, file) };
 }
 
 async function renderQuiz(page, skill, file, width = 1280, height = 900, seedOver = null) {
@@ -756,7 +756,7 @@ function loadEnvelopeSample() {
     // at its size with its seed and opts; a screen page is its host at its width with its seed and opts
     if (json && json.tool === 'ws-copy-light') {
         const units = copyLightUnits(json);
-        return { units, from: `${from} [ws-copy-light ${json.mode || ''} sample, ${units.length} pages]`, mode: json.mode || null, skipped: [] };
+        return { units, from: `${from} [ws-copy-light ${json.mode || ''} sample, ${units.length} pages]`, mode: json.mode || null, asked: G.askedOf(json), skipped: [] };
     }
     const kindOfPair = ENVELOPE ? ENVELOPE.split('--')[1] : (json.kind || null);
     const skillOf = (e, i) => {
@@ -898,18 +898,11 @@ const currentRound = (old) => (arg('round', null) !== null ? Number(arg('round')
 function goldenWrite(records, ctx) {
     const old = readManifest();
     const rs = G.ruleSetVersion();
-    const byId = new Map(((old && old.pages) || []).map((p) => [p.id, p]));
-    let kept = 0, dropped = 0;
-    const pages = records.map((p) => {
-        const was = byId.get(p.id);
-        if (was && was.scores && was.contentHash === p.contentHash && (!was.pixelHash || was.pixelHash === p.pixelHash)) { kept++; return Object.assign({}, p, { scores: was.scores, scoreSource: was.scoreSource }, was.caps ? { caps: was.caps } : {}, was.defects ? { defects: was.defects } : {}); }
-        if (was && was.scores) dropped++;
-        return p;
-    });
+    const { pages, kept, dropped, escalated } = G.carryForward(old, records);
     const m = {
         tool: 'tests/scripts/ws-grade-render.cjs', version: 1, name: GOLDEN_NAME, template: TEMPLATE || (ENVELOPE ? ENVELOPE.split('--')[0] : null), envelope: ENVELOPE || null,
         args: ctx.args, ruleSet: rs.version, ruleSetFiles: rs.files, round: currentRound(old), written: new Date().toISOString().slice(0, 10),
-        renders: relRepo(OUT), skills: ctx.skills, review: ctx.review || null, missing: ctx.missing || [], pages,
+        renders: relRepo(OUT), skills: ctx.skills, review: ctx.review || null, missing: G.missingAfter(old, records, ctx.missing || []), asked: ctx.asked || null, ...(escalated ? { escalated } : {}), pages,
     };
     writeManifest(m);
     if (fs.existsSync(nextManifestPath())) fs.unlinkSync(nextManifestPath());   // a whole new render ends any open re-check
@@ -921,45 +914,7 @@ function goldenImportScores() {
     if (!m) throw new Error(`no golden manifest at ${relRepo(manifestPath())}: run --golden write first`);
     const rs = G.ruleSetVersion();
     const lines = fs.readFileSync(path.resolve(G.REPO, SCORES), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
-    let matched = 0;
-    const unmatched = [];
-    let lower = 0;
-    const fresh = new Set();
-    for (const [i, l] of lines.entries()) {
-        let rec;
-        try { rec = JSON.parse(l); } catch (e) { unmatched.push(`line ${i + 1}: not JSON`); continue; }
-        // D3: an escalated skill has not passed, whatever its pages scored: {"skill": "c:s", "escalate": "why"}, or a record that says so
-        const esc = rec.escalate || (/ESCALATE/.test(String(rec.verdict || '')) ? rec.verdict : null);
-        const escSkill = rec.skill || String(rec.page || '').split('|')[0];
-        if (esc) {
-            if (!m.pages.some((p) => p.skill === escSkill)) { unmatched.push(`line ${i + 1}: escalates ${escSkill || 'no skill'}, not in this review`); continue; }
-            m.escalated = { ...(m.escalated || {}), [escSkill]: String(esc).slice(0, 300) };
-            if (!rec.scores) continue;
-        }
-        if (!rec.scores) { unmatched.push(`line ${i + 1}: no scores`); continue; }
-        const run = rec.run || arg('run', null);
-        const round = rec.round !== undefined ? Number(rec.round) : (arg('round', null) !== null ? Number(arg('round')) : null);
-        if (!run || round === null) { unmatched.push(`line ${i + 1}: no run / round (give --run and --round)`); continue; }
-        const hits = G.matchGrade(rec, m.pages);
-        if (!hits.length) { unmatched.push(`line ${i + 1}: ${rec.page || [rec.skill, rec.version, rec.size, rec.page].filter(Boolean).join(' ')} matches no page`); continue; }
-        for (const p of hits) {
-            // graded twice in one round (two critics, or two lines): the lowest score of each criterion counts, and every cap;
-            // --replace takes the new line instead (a corrected file)
-            const again = p.scores && p.scoreSource && p.scoreSource.run === run && Number(p.scoreSource.round) === round && !(has('replace') && !fresh.has(p.id));
-            const worst = (k) => (again ? Math.min(Number(p.scores[k]), Number(rec.scores[k])) : rec.scores[k]);
-            const next = { C1: worst('C1'), C2: worst('C2'), C3: worst('C3'), C4: worst('C4') };
-            if (again) { if (JSON.stringify(next) !== JSON.stringify(rec.scores)) lower++; if ((p.caps || []).length) rec.caps = [...new Set([...p.caps, ...(rec.caps || [])])]; }
-            fresh.add(p.id);
-            p.scores = next;
-            p.scoreSource = { run, round, ruleSet: rec.ruleSet || rs.version, contentHash: p.contentHash, commit: rec.commit || null, line: i + 1 };
-            // what the critic said, for the next round's narrow re-check (caps fail a page whatever its scores)
-            if (Array.isArray(rec.caps) && rec.caps.length) p.caps = rec.caps.map(String); else delete p.caps;
-            const said = (rec.defects || []).map((d) => (typeof d === 'string' ? d : [d.id, d.criterion, d.where, d.what].filter(Boolean).join(' · '))).filter(Boolean);
-            if (said.length) p.defects = said.slice(0, 6); else delete p.defects;
-            matched++;
-            m.round = Math.max(Number(m.round) || 0, round);
-        }
-    }
+    const { matched, unmatched, lower } = G.importScores(m, lines, { run: arg('run', null), round: arg('round', null), replace: has('replace'), ruleSet: rs.version });
     writeManifest(m);
     if (lower) console.log(`ws-grade-render scores: ${lower} page(s) graded twice this round: the lowest score counts`);
     console.log(`ws-grade-render scores: ${lines.length} records, ${matched} page scores set, ${unmatched.length} unmatched -> ${relRepo(manifestPath())}`);
@@ -986,11 +941,7 @@ function recheckDiff(records, missingNow) {
     const sample = s.standing.filter((p) => pick.has(p.id));
     const moved = [...s.changed, ...s.added, ...s.stale, ...s.ungraded];
     const all = [...s.failed, ...moved, ...sample];
-    // D1 (critic review-speed r1): a page last round had, whose whole role or host did not render now, is MISSING, not gone. (A
-    // role that still renders with fewer pages is a real change, listed in section 4.)
-    const missing = missingNow.slice();
-    const seenNow = new Set([...records.map((p) => G.unitKeyOf(p.id)), ...missing.map((x) => x.id)]);
-    for (const id of new Set([...m.pages.map((p) => G.unitKeyOf(p.id)), ...(m.missing || []).filter((x) => !x.note).map((x) => x.id)])) if (!seenNow.has(id)) missing.push({ id, why: 'rendered or asked for last round, not in this render (is the sample file the same?)' });
+    const missing = G.missingAfter(m, records, missingNow);
     const lost = missing.filter((x) => !x.note);
     const nothingGraded = !m.pages.some((p) => p.scores);
     const row = (p) => `| \`${p.id}\` | ${p.why} | ${fmtScores(p.scores)} | \`${p.render}\` |`;
@@ -1204,6 +1155,7 @@ td{padding:3px 0;word-break:break-word}`;
         console.log(bad && !REPORT_ONLY ? `ws-grade-render: FAIL - ${bad} grade record(s) matched no page` : 'ws-grade-render: OK');
         process.exit(bad && !REPORT_ONLY ? 1 : 0);
     }
+    if (has('recheck') && RESUME) throw new Error('--recheck renders every page again: --resume would compare the pictures from before the fix');
     if (GOLDEN && !GOLDEN_NAME) throw new Error('--golden needs --template, --envelope or --golden-name');
     if (GOLDEN === 'diff' && !readManifest()) throw new Error(`no golden manifest at ${relRepo(manifestPath())}: run --golden write first`);
     fs.mkdirSync(OUT, { recursive: true });
@@ -1255,10 +1207,11 @@ td{padding:3px 0;word-break:break-word}`;
     // A unit is one rendered directory: a skill with every --roles x --size (the usual case), or one
     // entry of the envelope's all-pairs sample (one role, one size, one option set).
     let units;
-    let sampleFrom = null, sampleMode = null;
+    let sampleFrom = null, sampleMode = null, sampleAsked = null;
     if (ENVELOPE || SAMPLE_FILE) {
-        const { units: entries, from, mode } = loadEnvelopeSample();
+        const { units: entries, from, mode, asked: askedAll } = loadEnvelopeSample();
         sampleMode = mode || null;
+        sampleAsked = askedAll || null;
         await resolveAllOf(page, entries);
         sampleFrom = from;
         const hasScreenRows = entries.some((e) => e.hosts);
@@ -1289,12 +1242,19 @@ td{padding:3px 0;word-break:break-word}`;
     const HOSTS = SW.widthsArg(process.argv).map((w) => (w === 1366 ? [1366, 768, true] : [w, SW.heightOf(w)]));
     const HOSTS_ALL = [...SW.SCREEN_WIDTHS, 390].map((w) => (w === 1366 ? [1366, 768, true] : [w, SW.heightOf(w)]));
     void CHROMEBOOK;
+    /** What one unit was asked for: its roles and sizes, and its screen hosts as meta.screen keys. The same on --resume. */
+    const askedOfUnit = (unit) => {
+        const wk = (w) => { const h = HOSTS_ALL.find(([x]) => x === w); return h && h[2] ? `${w}x${h[1]}` : `${w}`; };
+        const hostKey = { 'practice-card': (w) => `card-${wk(w)}`, 'online-worksheet': (w) => `worksheet-${w}`, quiz: (w) => `quiz-${w}` };
+        const screens = NO_SCREEN || unit.skill.set || !unit.screens ? [] : unit.hosts ? unit.hosts.map((h) => (hostKey[h] || ((w) => `${h}-${w}`))(unit.width || 1280)) : [...HOSTS.map(([w]) => hostKey['practice-card'](w)), 'worksheet-1280', 'quiz-1280'];
+        return { roles: NO_PRINT ? [] : unit.roles, sizes: unit.sizes, screens, required: unit.required };
+    };
     for (const [i, unit] of units.entries()) {
         const s = unit.skill;
         const dir = path.join(OUT, unit.dirName);
         if (RESUME && fs.existsSync(path.join(dir, 'meta.json'))) {
             const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
-            manifest.push(meta); records.push(...pageRecords(meta, unit, dir)); missing.push(...G.missingOf(meta, { roles: NO_PRINT ? [] : unit.roles, sizes: unit.sizes, screens: [], required: unit.required }, optsKeyOf(unit.opts)));
+            manifest.push(meta); records.push(...pageRecords(meta, unit, dir)); missing.push(...G.missingOf(meta, askedOfUnit(unit), optsKeyOf(unit.opts)));
             continue;
         }
         fs.mkdirSync(dir, { recursive: true });
@@ -1339,12 +1299,7 @@ td{padding:3px 0;word-break:break-word}`;
         fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2));
         manifest.push(meta);
         records.push(...pageRecords(meta, unit, dir));
-        {
-            const wk = (w) => { const h = HOSTS_ALL.find(([x]) => x === w); return h && h[2] ? `${w}x${h[1]}` : `${w}`; };
-            const hostKey = { 'practice-card': (w) => `card-${wk(w)}`, 'online-worksheet': (w) => `worksheet-${w}`, quiz: (w) => `quiz-${w}` };
-            const screens = NO_SCREEN || s.set || !unit.screens ? [] : unit.hosts ? unit.hosts.map((h) => (hostKey[h] || ((w) => `${h}-${w}`))(unit.width || 1280)) : [...HOSTS.map(([w]) => hostKey['practice-card'](w)), 'worksheet-1280', 'quiz-1280'];
-            missing.push(...G.missingOf(meta, { roles: NO_PRINT ? [] : unit.roles, sizes: unit.sizes, screens, required: unit.required }, optsKeyOf(unit.opts)));
-        }
+        missing.push(...G.missingOf(meta, askedOfUnit(unit), optsKeyOf(unit.opts)));
         const el = ((Date.now() - t0) / 1000).toFixed(0);
         const roleLine = meta.roles ? Object.entries(meta.roles).map(([r, v]) => v.error ? `${r} ERR` : v.unsupported ? `${r} n/a` : `${r} ${v.pages.length}p+${v.keyPages.length}k ${v.fits && v.fits.cols}x${v.fits && v.fits.rows}${(v.check.problems.length + v.keyCheck.problems.length) ? ' OVERFLOW' : ''}`).join('  ') : '';
         const printLine = meta.print ? `print ${meta.print.pages ? meta.print.pages.length + 'p' : 'ERR'}` : '';
@@ -1358,7 +1313,7 @@ td{padding:3px 0;word-break:break-word}`;
     const errs = manifest.flatMap((m) => [...Object.entries(m.roles || {}).filter(([, v]) => v && v.error).map(([k, v]) => `${m.skill} ${k}: ${String(v.error).split('\n')[0]}`),
         ...Object.entries(m.screen || {}).filter(([, v]) => v && v.error).map(([k, v]) => `${m.skill} ${k}: ${v.error}`)]);
     if (GOLDEN === 'write') {
-        goldenWrite(records, { missing, review: sampleMode, args: process.argv.slice(2).join(' '), skills: [...new Set(units.map((u) => `${u.skill.categoryId}:${u.skill.skillId}`))] });
+        goldenWrite(records, { missing, asked: sampleAsked, review: sampleMode, args: process.argv.slice(2).join(' '), skills: [...new Set(units.map((u) => `${u.skill.categoryId}:${u.skill.skillId}`))] });
         if (SCORES) goldenImportScores();
     } else if (GOLDEN === 'diff') {
         fail += has('recheck') ? recheckDiff(records, missing) : goldenDiff(records);

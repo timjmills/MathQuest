@@ -351,4 +351,94 @@ function missingOf(meta, asked, optsKey) {
     return out;
 }
 
-module.exports = { unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
+/** The rendered things a sample file (ws-review-plan, ws-copy-light) asks for: [{id, card}], ids as unitKeyOf gives them. Pure. */
+function askedOf(sample) {
+    const HOST = { 'practice-card': 'card', 'online-worksheet': 'worksheet', quiz: 'quiz' };
+    const out = new Map();
+    for (const sk of (sample && sample.skills) || []) for (const p of sk.pages || []) {
+        const o = p.opts && Object.keys(p.opts).length ? 'o:' + contentHash(JSON.stringify(p.opts)).slice(0, 8) : null;
+        const id = (p.host === 'print' ? [sk.skill, p.role || 'independent', p.size || 'M', o]
+            : [sk.skill, o, 'screen', HOST[p.host] || p.host, p.host === 'practice-card' && p.width === 1366 ? '1366x768' : p.width || 1280]).filter(Boolean).join('|');
+        out.set(id, { id, card: !!sk.card });
+    }
+    return [...out.values()];
+}
+
+/**
+ * The missing list of a new render against the manifest before it: what the render reports, plus every role or host that had
+ * pages (or was missing) before and is in neither now. A role that HAD pages is never a mere note (critic review-speed r2 N1:
+ * the engine began to refuse a role that had failed, and the failure read as a pass). Pure.
+ */
+function missingAfter(old, records, missingNow) {
+    const had = new Set(((old && old.pages) || []).map((p) => unitKeyOf(p.id)));
+    for (const x of (old && old.missing) || []) if (!x.note) had.add(x.id);
+    const out = missingNow.map((x) => (x.note && had.has(x.id) ? { id: x.id, why: `${x.why} (it rendered before)` } : x));
+    const seen = new Set([...records.map((p) => unitKeyOf(p.id)), ...out.map((x) => x.id)]);
+    for (const id of had) if (!seen.has(id)) out.push({ id, why: 'rendered or asked for before, not in this render (is the sample file the same?)' });
+    return out;
+}
+
+/** A new whole render of a review: an unchanged page keeps its grade, an escalated skill stays escalated (r2 N5). Pure. */
+function carryForward(old, records) {
+    const byId = new Map(((old && old.pages) || []).map((p) => [p.id, p]));
+    let kept = 0, dropped = 0;
+    const pages = records.map((p) => {
+        const w = byId.get(p.id);
+        if (!w || !w.scores) return p;
+        if (w.contentHash !== p.contentHash || (w.pixelHash && w.pixelHash !== p.pixelHash)) { dropped++; return p; }
+        kept++;
+        return { ...p, scores: w.scores, scoreSource: w.scoreSource, ...(w.caps ? { caps: w.caps } : {}), ...(w.defects ? { defects: w.defects } : {}) };
+    });
+    return { pages, kept, dropped, escalated: (old && old.escalated) || null };
+}
+
+/**
+ * A critic's grades into a manifest `m` (changed in place). A line is a page's scores, or {"skill", "escalate"}. A page graded
+ * twice in one round keeps the lowest score of each criterion and every cap and defect, whoever graded it; `replace` takes the
+ * new file instead. A round older than the manifest's is refused: those grades were given to other pictures (r2 N4). Pure.
+ * -> {matched, unmatched: [..], lower}
+ */
+function importScores(m, lines, { run: run0 = null, round: round0 = null, replace = false, ruleSet = null } = {}) {
+    let matched = 0, lower = 0;
+    const unmatched = [];
+    const seen = new Set();
+    const floor = Number(m.round) || 0;
+    for (const [i, l] of lines.entries()) {
+        const no = (why) => unmatched.push(`line ${i + 1}: ${why}`);
+        let rec;
+        try { rec = JSON.parse(l); } catch (e) { no('not JSON'); continue; }
+        const run = rec.run || run0;
+        const round = rec.round !== undefined ? Number(rec.round) : round0 !== null ? Number(round0) : null;
+        if (round !== null && round < floor) { no(`round ${round} is older than the review's round ${floor}: those grades are for an earlier render`); continue; }
+        const esc = rec.escalate || (/ESCALATE/.test(String(rec.verdict || '')) ? rec.verdict : null);
+        if (esc) {   // an escalated skill has not passed, whatever its pages scored
+            const skill = rec.skill || String(rec.page || '').split('|')[0];
+            if (!m.pages.some((p) => p.skill === skill)) { no(`escalates ${skill || 'no skill'}, not in this review`); continue; }
+            m.escalated = { ...(m.escalated || {}), [skill]: String(esc).slice(0, 300) };
+            if (!rec.scores) continue;
+        }
+        if (!rec.scores) { no('no scores'); continue; }
+        if (!run || round === null) { no('no run / round (give --run and --round)'); continue; }
+        const hits = matchGrade(rec, m.pages);
+        if (!hits.length) { no(`${rec.page || [rec.skill, rec.version, rec.size].filter(Boolean).join(' ')} matches no page`); continue; }
+        const said = (rec.defects || []).map((d) => (typeof d === 'string' ? d : [d.id, d.criterion, d.where, d.what].filter(Boolean).join(' · '))).filter(Boolean);
+        for (const p of hits) {
+            const again = p.scores && p.scoreSource && Number(p.scoreSource.round) === round && !(replace && !seen.has(p.id));
+            const K = ['C1', 'C2', 'C3', 'C4'];
+            const next = Object.fromEntries(K.map((k) => [k, again ? Math.min(Number(p.scores[k]), Number(rec.scores[k])) : rec.scores[k]]));
+            if (again && K.some((k) => next[k] !== Number(rec.scores[k]))) lower++;
+            const all = (a, b) => [...new Set([...(again ? a || [] : []), ...b])];
+            const caps = all(p.caps, (rec.caps || []).map(String)), defects = all(p.defects, said).slice(0, 8);
+            seen.add(p.id);
+            p.scores = next;
+            p.scoreSource = { run, round, ruleSet: rec.ruleSet || ruleSet, contentHash: p.contentHash, commit: rec.commit || null, line: i + 1 };
+            if (caps.length) p.caps = caps; else delete p.caps;
+            if (defects.length) p.defects = defects; else delete p.defects;
+            matched++;
+            m.round = Math.max(Number(m.round) || 0, round);
+        }
+    }
+    return { matched, unmatched, lower };
+}
+
+module.exports = { askedOf, missingAfter, carryForward, importScores, unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
