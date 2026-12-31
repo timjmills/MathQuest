@@ -69,6 +69,13 @@ export const OPTIONAL_MEMBERS = Object.freeze([
     // skips it, PT-ERR-1) instead of being printed True there - for a skill whose items name no error on purpose (lf-placevalue
     // compare r4, critic r2 N1: compare's "=" and the pairs M6 gets right left the page 12-33 % false). Absent: as before.
     'falseNeedsWrong',
+    // `groupText: true`: a whole number of 4 or more digits in a page's running text - the True or False? sentence, "The answer is",
+    // the short key - carries its comma like the step text, while digit tracks and answer boxes stay ungrouped (lf-ops-sizes critic
+    // r1 F14, NUM-FMT). Absent: the role prints the answer as the item writes it.
+    'groupText',
+    // `modelFit: true`: the Scripted Model lays its states the way that takes the fewest pages - two across with the words on top,
+    // a one-line step band, or the words beside a wide drawing (lf-ops-sizes critic r1 F11, MODEL-PAGES). Absent: as before.
+    'modelFit',
 ]);
 
 /* ================================================== the controlled instruction library */

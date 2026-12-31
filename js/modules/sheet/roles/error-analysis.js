@@ -36,7 +36,7 @@
 import {
     ctxOf, frameOf, layoutHeader, planItem, gridPart, instructionPart, assemble, poolItems,
     labelStyleOf, resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, wrongOf, wrongPattern,
-    checkLine, slotKey, slotOnly, JUDGE_LABELS, esc, blank, judgeGroup, opOf, opGlyphOf, operandsOf, isProseAnswer, equationStemOf,
+    checkLine, slotKey, slotOnly, JUDGE_LABELS, esc, blank, judgeGroup, opOf, opGlyphOf, operandsOf, isProseAnswer, equationStemOf, runningText, pickWrong,
 } from './compose.js';
 import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk } from '../layout.js';
 import { scorePoints } from '../paginate.js';
@@ -466,7 +466,8 @@ export function showsWrong({ it, kind, shown, shownSlots, sParts, correct, P, dr
 export function prepare(it, info = {}) {
     const correct0 = answerOf(it);
     if (!correct0) return null;                              // nothing to show in the slot
-    const wrong = realWrongOf(it);
+    // (`wrongPick`, critic r2 N4: this role and True or False? start with one kind of error, Reason It with the other)
+    const wrong = realWrongOf(pickWrong(it, info.wrongAt || 0));
     // PT-ERR-1: an item flagged wrong without a real wrong answer is skipped, never shown
     // correct instead (that is how a page ended up with every answer right).
     if (info.wrong && !wrong) return null;
@@ -598,7 +599,11 @@ export function prepare(it, info = {}) {
     // The fix is written the way the item writes its own numbers: "1,000,000" beside an item that
     // prints "981,156", never "1000000" (critic round 3).
     const commas = /\d,\d{3}/.test(`${q.printText || ''} ${q.text || ''} ${q.printAnswer || ''}`);
-    const fixText = commas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
+    // (a provider that groups its running text - `groupText`, F14 - keeps its answer boxes ungrouped, on every item alike; its
+    // short key is running text)
+    const run = runningText(it);
+    const boxPlain = run('1000') !== '1000';
+    const fixText = !boxPlain && commas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
     if (kind === 'parts') P.parts.forEach((x, i) => { slots[`ea-ans-${i}`] = isWrong ? x.value : ''; });
     if (kind === 'line') (partsOfList(correct) || []).forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });
@@ -608,7 +613,7 @@ export function prepare(it, info = {}) {
     {
         const fixOf = () => {
             if (kind === 'choice') return String(choice.labels[choice.correct]);
-            if (kind === 'value' || kind === 'text') return String(fixText);
+            if (kind === 'value' || kind === 'text') return String(run(fixText));
             return String((it.key && it.key.display) || correct);
         };
         key.short = isWrong ? `${JUDGE_LABELS.fixIt}: ${fixOf()}` : JUDGE_LABELS.correct;
