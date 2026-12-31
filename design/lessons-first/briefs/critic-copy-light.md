@@ -28,12 +28,14 @@ Template: `<template>`. Anchor: `<anchor cat:skill>`, which passed this template
 
 The tool only NOMINATES this skill; you decide. Open each of the skill's pages beside the anchor's same page (role, size, host,
 width): the plan rendered them under `critic-<n>-anchor/`; without a plan, render `<logs>/copy-light-sample-anchor.json` the same
-way. Look first at the drawings the `ws-copy-light` row lists "to confirm by eye".
+way. Look first at the drawings listed "to confirm by eye" (in the brief the plan
+wrote, or in the `ws-copy-light` row).
 
 - **Same drawing** = the same parts in the same places: only numbers, words, picture icons and the count of repeated parts differ.
 - **Different drawing** = a part added or missing (a carry row, a tick label, a third row, a dashed segment), another operator,
   another kind of model or answer place. Name the part and the page, write `ESCALATE: full critic (different drawing: <part>)`
-  for this skill and stop grading it. When in doubt it is different.
+  for this skill, add its escalate line to the grades file
+  (`{"skill":"<cat:skill>","escalate":"full critic: <part>"}`) and stop grading it. When in doubt it is different.
 
 Write one line per skill: `same drawing as <anchor>: yes | no (<part>, <page>)`.
 
@@ -69,7 +71,7 @@ these names to RUBRIC's.) **8 or more on all four criteria on every sampled page
 **Any layout or drawing defect you find → this skill goes to a FULL critic** (RUBRIC route 1 at every size, role and host).
 A layout defect is anything the anchor's pass should have covered: overflow or a clipped cell, an empty band, a wrong size,
 stroke or grey, a slot shape, a host that cuts content, a legibility defect. File it with its criterion and cap, write
-`ESCALATE: full critic (<defect ids>)` at the top of the report, and still grade the content you saw. If the same defect is
+`ESCALATE: full critic (<defect ids>)` at the top of the report, add the skill's escalate line to the grades file, and still grade the content you saw. If the same defect is
 on the anchor's own renders, say so: the anchor's certificate may need re-grading (RUBRIC "a page below 8 fails the batch").
 
 ## Report

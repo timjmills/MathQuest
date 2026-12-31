@@ -77,7 +77,8 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
 1. **Split and group.** `node tests/scripts/ws-review-plan.mjs --lane <lane> --round <n> --skills <every clean skill>`: 2-3 skills to
    a full critic, look-alikes 3-6 together. It writes each critic's pages and brief. Never hand one critic the whole round.
 2. **Render first, then start every critic in ONE message**, side by side, each a fresh `mq-opus-medium` sub-agent.
-3. **Import the grades and read the verdict** (`ws-review-plan --verdict`). Every page 8 or more on all four, or the review fails.
+3. **Import the grades and read the verdict** (`ws-review-plan --verdict --plan <plan.json>`). Every page 8 or more on all four, or
+   that skill fails.
 4. **After a fix, re-check narrowly** (`critic-recheck.md`): what failed, what changed, a fresh 20 % sample. Not the whole round.
 
 A round already running under its old brief finishes under it; its next round follows this. Lessons, tools and screens that

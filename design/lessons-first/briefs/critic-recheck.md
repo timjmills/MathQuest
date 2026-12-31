@@ -20,7 +20,8 @@ Pages: `<out>/recheck-brief.md`. Last round's report: `<path>`. What the fix cha
 
 ## What you grade
 
-Only the pages `recheck-brief.md` lists, all of them, already rendered:
+Only the pages `recheck-brief.md` lists, all of them, already rendered (a MISSING section there means STOP: the lane renders
+those first):
 1. **What failed.** For each defect of the last report, say FIXED or NOT FIXED, with what you see now. Then score the page afresh.
    A failed page marked "NOTHING CHANGED on it" is not fixed unless you can say why the last critic was wrong.
 2. **What changed.** Score each page afresh: a fix often breaks its neighbour.
@@ -49,5 +50,6 @@ Do not grade other pages. Do not re-open a skill that passed last round and has 
 
 `design/audit/runs/<run>/<review>-r<n+1>.jsonl`, one line per page (`{"page":"<page id>","scores":{...},"caps":[],"defects":[...]}`),
 appended after each skill, then a short `.md`: FIXED / NOT FIXED per old defect, new defects, a verdict per skill, and the two
-rule-00 lists. The lane imports the grades with `--scores <jsonl> --run <run> --round <n+1> --recheck`, and the round passes when
-`node tests/scripts/ws-review-plan.mjs --verdict <name>` prints OK.
+rule-00 lists. The lane imports the grades with `--golden-name <name> --scores <jsonl> --run <run> --round <n+1> --recheck` (the
+same command again for a second critic's file), and the round passes when
+`node tests/scripts/ws-review-plan.mjs --verdict --plan <plan.json>` prints OK.

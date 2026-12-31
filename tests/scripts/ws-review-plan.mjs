@@ -10,8 +10,11 @@
 //          critic-N.sample-anchor.json  a shared review only: the anchor's same pages, for step 1 "same drawing?"
 //          critic-N.md                  the filled brief to paste
 //        and prints the render commands (the lane runs them BEFORE the critics start; critics only read pictures).
-//   node tests/scripts/ws-review-plan.mjs --verdict <golden-name>[,<golden-name>]
-//        PASS only when EVERY page of each manifest has all four scores at 8 or more and no hard cap; lists every other page.
+//        --full a:b[,c:d]   these skills take a full critic whatever the nomination says (a skill a critic ESCALATED).
+//   node tests/scripts/ws-review-plan.mjs --verdict [<golden-name>,...] [--plan <plan.json>]
+//        skill by skill: PASS only when every page has all four scores at 8 or more and no hard cap, everything asked for was
+//        rendered, no re-check is open and the skill was not escalated (or its full review, named here too, passed). With
+//        --plan every planned review and skill must be there.
 //   node tests/scripts/ws-review-plan.mjs --self-test      # grouping, pages, verdict; no app, no browser (the narrow re-check's page split and
 //                                                          the rule-set version of tests/lib/ws-golden.cjs are tested here too)
 //
@@ -28,7 +31,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TOOL = 'ws-review-plan';
 const G = createRequire(import.meta.url)('../lib/ws-golden.cjs');
 export const FULL_MAX = 3;            // a full critic holds 2-3 skills (1 only when one is left on its own)
-export const FULL_PAGES = 130;        // ... and 2, not 3, when three would pass this many pages (a 50-minute review timed out on a full matrix)
+export const FULL_PICTURES = 240;     // ... and never more pictures than this, answer keys counted (a full-matrix critic timed out at 50 minutes)
 export const SHARED = [3, 6];         // a shared look-alike review holds 3-6
 
 /** `n` things dealt into groups of at most `max`, as even as possible (7 by 3 -> 3, 2, 2; 4 by 3 -> 2, 2). Pure. */
@@ -61,8 +64,11 @@ export function groupReviews(items) {
         }
     }
     const ordered = [...by(full)].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)).flatMap(([, l]) => l);
-    const mean = full.length ? full.reduce((n, i) => n + fullPages(i.info).length, 0) / full.length : 0;
-    for (const g of evenGroups(ordered, mean * FULL_MAX > FULL_PAGES ? FULL_MAX - 1 : FULL_MAX)) critics.push({ kind: 'full', template: null, skills: g.map((x) => x.info.key) });
+    const heavy = (g) => g.length > 1 && g.reduce((n, i) => n + pictures(fullPages(i.info)), 0) > FULL_PICTURES;
+    let groups = evenGroups(ordered, FULL_MAX);
+    if (groups.some(heavy)) groups = evenGroups(ordered, FULL_MAX - 1);
+    groups = groups.flatMap((g) => (heavy(g) ? g.map((x) => [x]) : [g]));   // a very heavy skill has a critic of its own
+    for (const g of groups) critics.push({ kind: 'full', template: null, skills: g.map((x) => x.info.key) });
     return critics.map((c, i) => ({ n: i + 1, ...c }));
 }
 
@@ -85,24 +91,73 @@ export function fullPages(info) {
     return pages;
 }
 
-/** The verdict of one golden manifest: {pass, pages, low: [{id, min, why}]}. A page with no score is not a pass. Pure. */
-export function verdictOfManifest(m) {
-    const low = [];
-    for (const p of m.pages || []) {
-        const v = p.scores ? ['C1', 'C2', 'C3', 'C4'].map((k) => Number(p.scores[k])) : null;
-        if (!v || v.some((x) => !Number.isFinite(x))) low.push({ id: p.id, min: null, why: p.scores ? 'a score is missing' : 'never graded' });
-        else if (Math.min(...v) < 8) low.push({ id: p.id, min: Math.min(...v), why: `lowest ${Math.min(...v)}` });
-        else if ((p.caps || []).length) low.push({ id: p.id, min: Math.min(...v), why: `hard cap ${p.caps.join(' ')}` });
+/** Pictures a critic reads for a page list: a printed page brings its answer key (more when a role runs to two pages). Pure. */
+export const pictures = (pages) => pages.reduce((n, p) => n + (p.host === 'print' ? 2 : 1), 0);
+
+/**
+ * The verdict of a round's reviews, skill by skill. `reviews` = [{name, m (manifest), open (a re-check not yet imported)}];
+ * `planned` = every skill of the plan. A skill passes only when, in EVERY review that holds it, each page has four scores of 8
+ * or more and no hard cap, nothing it was asked to render is missing, no re-check is open, and it was not escalated. An
+ * escalated skill passes only through a FULL review that holds it and passes; the look-alike review it left then stops
+ * counting for it (and never held up the other skills). Pure.
+ * -> {pass, pages, notes: [..], skills: [{skill, pass, why: [..]}]}
+ */
+export function verdictOfReviews(reviews, planned = []) {
+    const by = new Map(planned.map((k) => [k, []]));
+    const notes = [];
+    let pages = 0;
+    for (const { name, m, open } of reviews) {
+        const skillOf = (id) => String(id).split('|')[0];
+        const missing = (m.missing || []).filter((x) => !x.note);
+        for (const x of (m.missing || []).filter((y) => y.note)) notes.push(`${name}: ${x.id}: ${x.why}`);
+        pages += (m.pages || []).length;
+        for (const k of new Set([...(m.skills || []), ...(m.pages || []).map((p) => skillOf(p.id)), ...missing.map((x) => skillOf(x.id))])) {
+            const own = (m.pages || []).filter((p) => skillOf(p.id) === k);
+            const why = [];
+            if (open) why.push('a re-check is open: its grades are not imported');
+            for (const x of missing) if (skillOf(x.id) === k) why.push(`MISSING ${x.id}: ${x.why}`);
+            if (!own.length) why.push('no page rendered');
+            for (const p of own) {
+                const v = p.scores ? ['C1', 'C2', 'C3', 'C4'].map((c) => Number(p.scores[c])) : null;
+                if (!v || v.some((x) => !Number.isFinite(x))) why.push(`${p.id}: ${p.scores ? 'a score is missing' : 'never graded'}`);
+                else if (Math.min(...v) < 8) why.push(`${p.id}: lowest ${Math.min(...v)}`);
+                else if ((p.caps || []).length) why.push(`${p.id}: hard cap ${p.caps.join(' ')}`);
+            }
+            if (!by.has(k)) by.set(k, []);
+            by.get(k).push({ name, full: / full$/.test(String(m.review || '')), escalated: (m.escalated || {})[k] || null, why });
+        }
     }
-    return { pass: !!(m.pages || []).length && !low.length, pages: (m.pages || []).length, low };
+    const skills = [...by].map(([skill, rs]) => {
+        if (!rs.length) return { skill, pass: false, why: ['planned, but no review named here holds it'] };
+        const rescued = rs.some((x) => x.full && !x.escalated && !x.why.length);
+        const why = rs.flatMap((x) => (x.escalated ? (rescued ? [] : [`${x.name}: ${x.escalated} (it needs a full review: ws-review-plan --full ${skill})`]) : x.why.map((w) => `${x.name}: ${w}`)));
+        return { skill, pass: !why.length, why };
+    });
+    return { pass: skills.length > 0 && skills.every((x) => x.pass), pages, notes, skills };
 }
 
 /** A review's golden name: it keeps the round it was planned in, through every re-check of it. */
 const NAME = (lane, round, n) => `${lane}-r${round}-c${n}`;
+/** Step 1's list: the drawings of each look-alike its anchor never drew, alike ones on one line, with the option that draws them. Pure. */
+export function confirmLines(c, verdicts, infos) {
+    if (c.kind === 'full') return [];
+    return c.skills.flatMap((k) => {
+        const i = infos.find((x) => x.key === k) || {};
+        const kinds = new Map();
+        for (const a of (verdicts.find((v) => v.skill === k) || { anchors: [] }).anchors) for (const d of a.confirm || []) {
+            const id = `${a.template}: ${(i.labels || {})[d] || 'no label'} | ${(i.seenAt || {})[d] ? `drawn with ${i.seenAt[d]}` : 'drawn at the defaults'}`;
+            kinds.set(id, (kinds.get(id) || 0) + 1);
+        }
+        if (!kinds.size) return [`- \`${k}\`: none listed (every drawing was seen on the anchor). Still compare the pages.`];
+        const rows = [...kinds].sort((x, y) => y[1] - x[1]).map(([id, n]) => { const [w, at] = id.split(' | '); return `  - ${w}, ${at}${n > 1 ? ` (${n} variants)` : ''}`; });
+        return [`- \`${k}\`:`, ...rows.slice(0, 15), ...(rows.length > 15 ? [`  - and ${rows.length - 15} more kinds: judge them on the pages you have`] : [])];
+    });
+}
 /** The filled brief of one critic. Pure. */
-export function briefOf(c, { lane, round, run, dir, verdicts }) {
+export function briefOf(c, { lane, round, run, dir, verdicts, infos = [] }) {
     const name = NAME(lane, round, c.n);
     const anchors = [...new Set(c.skills.flatMap((k) => (verdicts.find((v) => v.skill === k) || { anchors: [] }).anchors.map((a) => a.anchor)))];
+    const confirm = confirmLines(c, verdicts, infos);
     const file = c.kind === 'full' ? null : c.kind === 'shared' ? 'critic-batch.md' : 'critic-copy-light.md';
     const L = [`# Critic ${c.n}, lane ${lane}, round ${round}: ${c.kind === 'full' ? 'FULL review' : c.kind === 'shared' ? 'shared look-alike review' : 'narrow look-alike review'}`, '',
         'You are an independent critic. You did not build this work. Agent profile: `mq-opus-medium`.', '',
@@ -113,11 +168,13 @@ export function briefOf(c, { lane, round, run, dir, verdicts }) {
     L.push('- `design/lessons-first/briefs/README.md` "Critic briefs" (legibility is scored; the screen hosts).', '',
         '## Pictures (already rendered: read them, do not render again)', '',
         `- Your pages: \`design/audit/golden/${name}/renders/\`; the page ids are in \`design/audit/golden/${name}/manifest.json\` (\`pages[].id\` and \`pages[].render\`).`);
-    if (c.kind !== 'full') L.push(`- The anchor's same pages, for step 1: \`${dir}/critic-${c.n}-anchor/\`.`);
+    if (c.kind !== 'full') L.push(`- The anchor's same pages, for step 1: \`${dir}/critic-${c.n}-anchor/\`.`, '', 'Drawings to confirm by eye first (the anchor was not seen drawing them):', '', ...confirm, '',
+        'If a listed drawing is on none of your pages, say "not shown: <drawing>" in the report; the lane renders it before the skill passes.');
     L.push('', '## The bar', '', '8 or more on C1 Ease of use, C2 Educational value, C3 Spacing and layout and C4 Standard fidelity, on every page, with no hard cap. One 7 fails that skill, and only that skill.', '',
         '## Output', '',
         `Write \`design/audit/runs/${run}/critic-${c.n}-r${round}.jsonl\`, one line per page, and append after EACH SKILL so that a stopped review keeps what it graded:`, '',
         '`{"page":"<page id>","scores":{"C1":9,"C2":8,"C3":8,"C4":9},"caps":[],"defects":[{"id":"D1","criterion":"C3","where":"cell 4","what":"observed vs expected, measured","fix":"what to change, where"}]}`', '',
+        ...(c.kind === 'full' ? [] : ['For a skill you ESCALATE, add this line too (without it the verdict tool cannot know):', '', '`{"skill":"<cat:skill>","escalate":"full critic: <different drawing or layout defect>"}`', '']),
         `Then \`design/audit/runs/${run}/critic-${c.n}-r${round}.md\`: a verdict per skill (PASS / FAIL${c.kind === 'full' ? '' : ' / ESCALATE: full critic'}), its lowest score per criterion, the numbered defects, and the two rule-00 lists.`,
         '', 'If you have worked 40 minutes, finish the skill you are on, write what you have and say which skills are left. The lead gives those to a fresh critic.', '');
     return L.join('\n');
@@ -135,18 +192,33 @@ function selfTest() {
     eq('every skill has exactly one critic', g.flatMap((c) => c.skills).sort(), ['a:1', 'a:2', 'a:3', 'a:4', 'a:5', 'a:6', 'a:7', 'a:8', 'a:9']);
     const seven = groupReviews(Array.from({ length: 7 }, (_, i) => it(`b:${i}`, 'fact', true)));
     eq('7 look-alikes: two shared reviews, none over 6', seven.map((c) => [c.kind, c.skills.length]), [['shared', 4], ['shared', 3]]);
-    const heavy = Array.from({ length: 6 }, (_, i) => { const x = it(`c:${i}`, 'clock', false); x.info.roles = Array.from({ length: 17 }, (_, r) => `r${r}`); x.info.hosts = ['practice-card']; x.info.variants = [{}, {}, {}, {}, {}]; return x; });
-    eq('heavy full reviews: 2 skills to a critic', groupReviews(heavy).map((c) => c.skills.length), [2, 2, 2]);
+    const many = (n, roles) => Array.from({ length: n }, (_, i) => { const x = it(`c:${i}`, 'clock', false); x.info.roles = Array.from({ length: roles }, (_, r) => `r${r}`); return x; });
+    eq('full reviews by pictures, keys counted: light 3, middling 2, very heavy alone', [groupReviews(many(6, 10)), groupReviews(many(6, 25)), groupReviews(many(3, 40))].map((g) => g.map((c) => c.skills.length)), [[3, 3], [2, 2, 2], [1, 1, 1]]);
     const info = { key: 'a:1', roles: ['independent', 'test'], hosts: ['practice-card', 'online-worksheet', 'quiz'], variants: [{ option: 'band', value: '20', opts: { band: 20 } }] };
     const p = fullPages(info);
     eq('full: every role at M and L', info.roles.every((r) => ['M', 'L'].every((s) => p.some((x) => x.role === r && x.size === s && !x.option))), true);
     eq('full: the card at every width, worksheet and quiz at 1280', [p.filter((x) => x.host === 'practice-card' && !x.option).map((x) => x.width), p.filter((x) => x.host === 'quiz').map((x) => x.width)], [WIDTHS, [1280]]);
     eq('full: each option value on paper and on screen', p.filter((x) => x.option === 'band').map((x) => x.host), ['print', 'practice-card']);
     const S = (a, b, c, d) => ({ C1: a, C2: b, C3: c, C4: d });
-    eq('verdict: all 8+ passes', verdictOfManifest({ pages: [{ id: 'x', scores: S(8, 9, 8, 10) }] }).pass, true);
-    eq('verdict: one 7, a cap, a missing score, an ungraded page and an empty manifest never pass', [
-        verdictOfManifest({ pages: [{ id: 'x', scores: S(8, 9, 7, 10) }] }), verdictOfManifest({ pages: [{ id: 'x', scores: S(9, 9, 9, 9), caps: ['H5'] }] }),
-        verdictOfManifest({ pages: [{ id: 'x', scores: { C1: 9 } }] }), verdictOfManifest({ pages: [{ id: 'x' }] }), verdictOfManifest({ pages: [] })].map((v) => v.pass), [false, false, false, false, false]);
+    const M = (pages, o = {}) => ({ name: 'n', m: { skills: ['a:1'], pages, ...o } });
+    const good = { id: 'a:1|test|M|pupil|p1', scores: S(8, 9, 8, 10) };
+    const V = (...r) => verdictOfReviews(r).pass;
+    eq('verdict: all 8+ passes', V(M([good])), true);
+    eq('verdict: one 7, a cap, a missing score, an ungraded page, an empty manifest and no review never pass', [
+        V(M([{ ...good, scores: S(8, 9, 7, 10) }])), V(M([{ ...good, caps: ['H5'] }])), V(M([{ ...good, scores: { C1: 9 } }])), V(M([{ id: good.id }])), V(M([])), V()], [false, false, false, false, false, false]);
+    eq('verdict (critic r1 D1): a page that did not render fails; a role the engine cannot compose is a note', [V(M([good], { missing: [{ id: 'a:1|screen|quiz|1280', why: 'render error' }] })), V(M([good], { missing: [{ id: 'a:1|fact-rows|M', why: 'n/a', note: true }] }))], [false, true]);
+    eq('verdict (D2): an open re-check fails', V({ ...M([good]), open: true }), false);
+    const E = M([good, { id: 'a:2|test|M|pupil|p1', scores: S(9, 9, 9, 9) }], { skills: ['a:1', 'a:2'], escalated: { 'a:1': 'full critic' } });
+    const F = (sc) => ({ name: 'f', m: { skills: ['a:1'], review: 'review-plan full', pages: [{ ...good, scores: sc }] } });
+    eq('verdict (D3): an escalated skill fails alone, and passes only through a full review that passes', [verdictOfReviews([E]).skills.map((x) => x.pass), V(E, F(S(8, 8, 8, 8))), V(E, F(S(7, 8, 8, 8))), V(E, M([good]))], [[false, true], true, false, false]);
+    eq('verdict: a planned skill with no review fails', verdictOfReviews([M([good])], ['a:1', 'a:9']).skills.map((x) => x.pass), [true, false]);
+    // what a render unit did not give (tests/lib/ws-golden.cjs missingOf)
+    const meta = { skill: 'a:1', roles: { 'test-M': { role: 'test', size: 'M', pages: [1], keyPages: [1] }, 'x-M': { error: 'boom\nat' }, 'f-M': { unsupported: 'not a fact skill' }, 'k-M': { role: 'k', size: 'M', pages: [1], keyPages: [] } }, screen: { 'quiz-1280': { error: 'threw' }, 'card-820': { contentHash: 'h' } } };
+    eq('missing: an error, no key, an unsupported role (a note only without a card), a host', [false, true].map((required) => G.missingOf(meta, { roles: ['test', 'x', 'f', 'k', 'gone'], sizes: ['M'], screens: ['quiz-1280', 'card-820', 'worksheet-1280'], required }, null).map((x) => `${x.id}${x.note ? ' (note)' : ''}`)),
+        [' (note)', ''].map((n) => ['a:1|x|M', `a:1|f|M${n}`, 'a:1|k|M', 'a:1|gone|M', 'a:1|screen|quiz|1280', 'a:1|screen|worksheet|1280']));
+    eq('a page belongs to its role or host', ['a:1|test|M|o:12|key|p2', 'a:1|screen|quiz|1280'].map(G.unitKeyOf), ['a:1|test|M|o:12', 'a:1|screen|quiz|1280']);
+    const cv = [{ skill: 'a:1', anchors: [{ template: 'fact', anchor: 'z:a', confirm: ['fact@1', 'fact@2', 'fact@3'] }] }];
+    eq('the brief lists the drawings to confirm, alike ones once', confirmLines({ kind: 'narrow', skills: ['a:1'] }, cv, [{ key: 'a:1', labels: { 'fact@1': 'op=-', 'fact@2': 'op=-', 'fact@3': 'op=/' }, seenAt: { 'fact@3': 'band=20' } }]), ['- `a:1`:', '  - fact: op=-, drawn at the defaults (2 variants)', '  - fact: op=/, drawn with band=20']);
     const b = briefOf(g[0], { lane: 'l', round: 1, run: 'l', dir: 'd', verdicts: [it('a:1', 'fact', true).verdict] });
     eq('the brief names the bar, the skills and the drawing check', [/8 or more on C1 Ease of use/.test(b), /`a:4`/.test(b), /same drawing\?/.test(b), /mq-opus-medium/.test(b)], [true, true, true, true]);
     // the narrow re-check (tests/lib/ws-golden.cjs recheckSplit): which pages a fresh critic grades after a fix
@@ -162,7 +234,7 @@ function selfTest() {
     eq('re-check: a grading-rule change or an old score does not stand', [G.recheckSplit([P('a')], [W('a', ok)], { ...ctx, ruleSet: 'R2' }).stale.length, G.recheckSplit([P('a')], [W('a', ok)], { ...ctx, round: 5 }).stale.length], [1, 1]);
     const LL = 'design/audit/LESSONS_LEARNED.md', RU = 'design/audit/RUBRIC.md';
     const ll = '# L\npreface\n## The recurring failure classes\n| L1 | x |\n## Process rules\n17. y\n### L18 rule\nz\n## a lane log\nq';
-    const ru = '# R\n**8 or more**\n## 2. The four criteria\n### C1\nq\n## How a page counts as graded\nroute\n### sub\ns\n## Narrow re-check (o)\nt\n## 6. What the critic returns\nu';
+    const ru = '# R\n**8 or more**\n## 2. The four criteria\n### C1\nq\n## How a page counts as graded\nroute\n### sub\ns\n## Splitting a review (o)\nv\n## Narrow re-check (o)\nt\n## 6. What the critic returns\nu';
     eq('rule set: LESSONS_LEARNED counts its failure classes only', G.gradingText(LL, ll), '## The recurring failure classes\n| L1 | x |\n### L18 rule\nz');
     eq('rule set: RUBRIC counts everything but its review-process sections', G.gradingText(RU, ru), '# R\n**8 or more**\n## 2. The four criteria\n### C1\nq\n## 6. What the critic returns\nu');
     eq('rule set: the standards count whole', G.gradingText('PEDAGOGY_STANDARD.md', ll), ll);
@@ -175,26 +247,34 @@ async function main() {
     const a = process.argv.slice(2);
     const get = (k) => { const i = a.indexOf(k); return i >= 0 && a[i + 1] && !/^--/.test(a[i + 1]) ? a[i + 1] : null; };
     if (a.includes('--self-test')) { process.exitCode = selfTest(); return; }
-    const usage = (m) => { console.log(`${TOOL}: ${m}\nusage: --lane <lane> --round <n> --skills a:b,c:d [--out dir] [--run run] | --verdict <golden-name> | --self-test`); console.log(`${TOOL}: FAIL (usage)`); process.exitCode = 2; };
+    const usage = (m) => { console.log(`${TOOL}: ${m}\nusage: --lane <lane> --round <n> --skills a:b,c:d [--out dir] [--run run] | --verdict [names] [--plan plan.json] | --self-test`); console.log(`${TOOL}: FAIL (usage)`); process.exitCode = 2; };
     if (a.includes('--verdict')) {
-        const names = (get('--verdict') || '').split(',').filter(Boolean);
-        if (!names.length) return usage('--verdict needs a golden name');
-        let fail = 0, total = 0;
-        for (const nm of names) {
-            const f = join(ROOT, 'design', 'audit', 'golden', nm, 'manifest.json');
-            if (!existsSync(f)) { console.log(`FAIL ${nm}: no ${relative(ROOT, f)}`); fail++; continue; }
-            const v = verdictOfManifest(JSON.parse(readFileSync(f, 'utf8')));
-            total += v.pages; if (!v.pass) fail++;
-            console.log(`${v.pass ? 'PASS' : 'FAIL'} ${nm}: ${v.pages - v.low.length} of ${v.pages} pages at 8 or more on all four`);
-            for (const x of v.low.slice(0, 40)) console.log(`    ${x.id}: ${x.why}`);
-            if (v.low.length > 40) console.log(`    ... ${v.low.length - 40} more`);
+        const plan = get('--plan') ? JSON.parse(readFileSync(resolve(get('--plan')), 'utf8')) : null;
+        const names = [...new Set([...(plan ? plan.critics.map((c) => c.golden) : []), ...(get('--verdict') || '').split(',').filter(Boolean)])];
+        if (!names.length) return usage('--verdict needs golden names, or --plan <plan.json>');
+        const reviews = [];
+        const absent = [];
+        for (const name of names) {
+            const f = join(ROOT, 'design', 'audit', 'golden', name, 'manifest.json');
+            if (existsSync(f)) reviews.push({ name, m: JSON.parse(readFileSync(f, 'utf8')), open: existsSync(f.replace(/manifest\.json$/, 'manifest.next.json')) });
+            else { absent.push(name); console.log(`FAIL ${name}: no ${relative(ROOT, f)}`); }
         }
-        console.log(`${TOOL}: ${fail ? `FAIL (${fail} of ${names.length} review(s) not passed)` : `OK (${names.length} review(s), ${total} pages, every score 8 or more)`}`);
+        const v = verdictOfReviews(reviews, plan ? plan.critics.flatMap((c) => c.skills) : []);
+        for (const x of v.skills) {
+            console.log(`${x.pass ? 'PASS' : 'FAIL'} ${x.skill}`);
+            for (const w of x.why.slice(0, 20)) console.log(`    ${w}`);
+            if (x.why.length > 20) console.log(`    ... ${x.why.length - 20} more`);
+        }
+        for (const n of v.notes.slice(0, 20)) console.log(`note ${n}`);
+        const bad = v.skills.filter((x) => !x.pass).length;
+        const fail = absent.length || !v.pass;
+        console.log(`${TOOL}: ${fail ? `FAIL (${bad} of ${v.skills.length} skill(s) not passed${absent.length ? `; ${absent.length} review(s) not found` : ''})` : `OK (${v.skills.length} skill(s), ${v.pages} pages, every score 8 or more)`}`);
         process.exitCode = fail ? 1 : 0;
         return;
     }
-    const lane = get('--lane'), round = get('--round'), skills = [...new Set((get('--skills') || '').split(',').map((s) => s.trim()).filter(Boolean))];
+    const lane = get('--lane'), round = get('--round'), skills = [...new Set([get('--skills'), get('--full')].filter(Boolean).join(',').split(',').map((s) => s.trim()).filter(Boolean))];
     if (!lane || !/^[\w-]+$/.test(lane) || !/^\d+$/.test(round || '') || !skills.length) return usage('--lane, --round and --skills are needed');
+    const forced = new Set((get('--full') || '').split(',').map((x) => x.trim()).filter(Boolean));
     const app = await loadApp(ROOT);
     const live = liveKeys(app.data);
     const dead = skills.filter((k) => !live.has(k));
@@ -202,7 +282,7 @@ async function main() {
     const passed = [];
     for (const k of [...app.rp.REDESIGN_PASSED].filter((x) => live.has(x))) passed.push(await skillInfo(app, ROOT, k));
     const items = [];
-    for (const k of skills) { const info = passed.find((p) => p.key === k) || await skillInfo(app, ROOT, k); items.push({ info, verdict: verdictOf(info, passed) }); }
+    for (const k of skills) { const info = passed.find((p) => p.key === k) || await skillInfo(app, ROOT, k); const v = verdictOf(info, passed); items.push({ info, verdict: forced.has(k) ? { ...v, lookAlike: false, reasons: ['asked for with --full'] } : v }); }
     const verdicts = items.map((i) => i.verdict);
     const critics = groupReviews(items);
     const run = get('--run') || lane;
@@ -215,6 +295,7 @@ async function main() {
     for (const c of critics) {
         const infos = c.skills.map(infoOf);
         const sample = c.kind === 'full' ? { skills: infos.map((i) => ({ skill: i.key, pages: fullPages(i) })) } : buildSample(infos, { cap: c.kind === 'shared' ? 24 : 12, shared: c.kind === 'shared' });
+        for (const sk of sample.skills) sk.card = !!infoOf(sk.skill).hasCard;
         sample.pages = sample.skills.reduce((n, s) => n + s.pages.length, 0);
         c.pages = sample.pages; c.golden = NAME(lane, round, c.n);
         const sf = join(out, `critic-${c.n}.sample.json`);
@@ -225,8 +306,8 @@ async function main() {
             writeFileSync(af, JSON.stringify({ tool: 'ws-copy-light', mode: 'anchor', ...anchorSample(sample, verdicts, offers) }, null, 1) + '\n');
             cmds.push(`tests/scripts/mq-browser-run.sh node tests/scripts/ws-grade-render.cjs --sample ${relative(ROOT, af)} --out ${dir}/critic-${c.n}-anchor`);
         }
-        writeFileSync(join(out, `critic-${c.n}.md`), briefOf(c, { lane, round, run, dir, verdicts }));
-        console.log(`critic ${c.n}  ${c.kind.padEnd(6)} ${String(c.pages).padStart(3)} pages  ${c.skills.join(', ')}${c.template ? `  (template ${c.template}, anchor ${[...new Set(c.skills.flatMap((k) => verdicts.find((v) => v.skill === k).anchors.map((x) => x.anchor)))].join(', ')})` : ''}`);
+        writeFileSync(join(out, `critic-${c.n}.md`), briefOf(c, { lane, round, run, dir, verdicts, infos }));
+        console.log(`critic ${c.n}  ${c.kind.padEnd(6)} ${String(pictures(sample.skills.flatMap((x) => x.pages))).padStart(3)} pictures  ${c.skills.join(', ')}${c.template ? `  (template ${c.template}, anchor ${[...new Set(c.skills.flatMap((k) => verdicts.find((v) => v.skill === k).anchors.map((x) => x.anchor)))].join(', ')})` : ''}`);
     }
     for (const v of verdicts.filter((x) => !x.lookAlike)) console.log(`    ${v.skill} takes a full review: ${v.reasons[0]}`);
     writeFileSync(join(out, 'plan.json'), JSON.stringify({ tool: TOOL, lane, round: Number(round), run, critics, verdicts, commands: cmds }, null, 1) + '\n');
@@ -235,7 +316,8 @@ async function main() {
     console.log(`2. Start all ${critics.length} critic(s) in ONE message, each with its own brief: ${critics.map((c) => `${dir}/critic-${c.n}.md`).join(', ')}`);
     console.log(`3. Import each one's grades, then read the verdict:`);
     for (const c of critics) console.log(`   node tests/scripts/ws-grade-render.cjs --golden-name ${c.golden} --scores design/audit/runs/${run}/critic-${c.n}-r${round}.jsonl --run ${run} --round ${round}`);
-    console.log(`   node tests/scripts/ws-review-plan.mjs --verdict ${critics.map((c) => c.golden).join(',')}`);
+    console.log(`   node tests/scripts/ws-review-plan.mjs --verdict --plan ${dir}/plan.json`);
+    console.log(`   A skill marked ESCALATE: ws-review-plan --lane ${lane} --round ${Number(round) + 1} --full <skill>, then add that review's name: --verdict <name> --plan ${dir}/plan.json`);
     console.log(`4. After a fix, only the failed reviews, narrowly (design/lessons-first/briefs/critic-recheck.md), same sample file:`);
     console.log(`   tests/scripts/mq-browser-run.sh node tests/scripts/ws-grade-render.cjs --sample ${dir}/critic-<N>.sample.json --golden diff --recheck --golden-name ${lane}-r${round}-c<N> --round ${Number(round) + 1}`);
     console.log(`${TOOL}: OK (${skills.length} skill(s), ${critics.length} critic(s) side by side: ${critics.filter((c) => c.kind === 'full').length} full, ${critics.filter((c) => c.kind !== 'full').length} look-alike; ${dir})`);

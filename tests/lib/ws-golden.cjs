@@ -9,7 +9,7 @@
 //                           (id0, id1 ...) and every reference to them (for, aria-*, href="#..",
 //                           url(#..)) follows, so the same content hashes the same across runs;
 //                           live input values and focus are not serialised (outerHTML never is).
-//   lookHostInPage          runs IN THE PAGE: the boxes and styles of one screen host (what a CSS-only change moves)
+//   STILL_CSS               stops the timer, caret and animations, so two pictures of one screen host can be compared
 //   measurePagesInPage      runs IN THE PAGE: per printed page, the numbers a critic reads beside it
 //                           (digit size, answer-slot sizes, the largest empty band in a cell, free
 //                           space at the foot of the page)
@@ -68,7 +68,7 @@ function ruleText(buf) {
  * a narrow re-check graded everything again. The criteria, anchors, caps, the bar questions and the failure classes count,
  * byte for byte; the other four files count whole.
  */
-const PROCESS_SECTION = /^## (?:How a page counts as graded|Batch critic|Narrow re-check|Near-miss re-check|The benchmark)\b/;
+const PROCESS_SECTION = /^## (?:How a page counts as graded|Batch critic|Splitting a review|Narrow re-check|Near-miss re-check|The benchmark)\b/;
 const GRADING_SECTION = {
     'design/audit/RUBRIC.md': (h) => !PROCESS_SECTION.test(h),
     'design/audit/LESSONS_LEARNED.md': (h) => /^## The recurring failure classes|^### L\d+\b/.test(h),
@@ -148,28 +148,12 @@ function canonicalHostInPage(selector) {
 }
 
 /**
- * IN THE PAGE. How one host LOOKS, as text: every visible element's box (relative to the host, whole px) and the styles that
- * draw it. A screenshot cannot be compared (the timer and the streak move in it), and the DOM hash misses a CSS-only fix;
- * this is what a narrow re-check compares on a screen host. '' when the host is missing.
+ * The style that holds a screen host still for its comparison picture (critic review-speed r1 D4: a list of style properties
+ * missed a background image, a filter and every ::before): the timer, the streak, the caret and every animation stop, and
+ * nothing else changes. The renderer shoots the host once more under it and hashes that picture.
  */
-function lookHostInPage(selector) {
-    const root = document.querySelector(selector);
-    if (!root) return '';
-    const skip = '[id*="imer"], [class*="timer"], [class*="Timer"], .xp-display, .streak-display';
-    const PROPS = ['color', 'backgroundColor', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'lineHeight', 'textAlign', 'textDecorationLine', 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'opacity', 'stroke', 'strokeWidth', 'strokeDasharray', 'fill', 'boxShadow', 'transform'];
-    // a fade or a pulse caught half way is not the drawing (the screenshot is already taken)
-    for (const a of root.getAnimations({ subtree: true })) { try { a.finish(); } catch (e) { a.cancel(); } }
-    const o = root.getBoundingClientRect();
-    const out = [];
-    for (const el of [root, ...root.querySelectorAll('*')]) {
-        if (el.closest(skip)) continue;
-        const cs = getComputedStyle(el);
-        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-        const r = el.getBoundingClientRect();
-        out.push([el.tagName, Math.round(r.left - o.left), Math.round(r.top - o.top), Math.round(r.width), Math.round(r.height), ...PROPS.map((k) => cs[k])].join('|'));
-    }
-    return out.join('\n');
-}
+const STILL_CSS = `*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
+[id*="imer"], [class*="timer"], [class*="Timer"], .xp-display, .streak-display { visibility: hidden !important; }`;
 
 /**
  * IN THE PAGE. Per `.ws-page`: what the critic reads beside the PNG.
@@ -338,4 +322,33 @@ function recheckSplit(records, old, ctx) {
     return out;
 }
 
-module.exports = { recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, lookHostInPage, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
+/** The rendered thing a page belongs to: its role / size / options (every page of it, pupil and key), or its screen host. Pure. */
+const unitKeyOf = (id) => String(id).replace(/\|(?:pupil|key)\|p\d+$/, '');
+
+/**
+ * What one render unit was asked for and did not give: [{id, why, note?}] (critic review-speed r1 D1: a page whose render threw
+ * vanished from the manifest, and a failed page that stopped rendering read as a pass). `asked` = {roles, sizes, screens (host
+ * keys such as 'quiz-1280'), required}. `note` marks a role the engine says it cannot compose for a skill whose card does not
+ * offer it: told, never failed. Pure.
+ */
+function missingOf(meta, asked, optsKey) {
+    const out = [];
+    const id = (...x) => [meta.skill, ...x].filter(Boolean).join('|');
+    const o = optsKey ? 'o:' + optsKey : null;
+    for (const role of asked.roles || []) for (const size of asked.sizes || []) {
+        const r = Object.values(meta.roles || {}).find((x) => x && x.role === role && x.size === size) || (meta.roles || {})[`${role}-${size}`] || (meta.roles || {})[role];
+        const uid = id(role, size, o);
+        if (!r) out.push({ id: uid, why: 'not rendered' });
+        else if (r.error) out.push({ id: uid, why: `render error: ${String(r.error).split('\n')[0].slice(0, 160)}` });
+        else if (r.unsupported) out.push({ id: uid, why: `the engine cannot compose it: ${String(r.unsupported === true ? r.reason || '' : r.unsupported).slice(0, 160)}`, ...(asked.required ? {} : { note: true }) });
+        else if (!(r.pages || []).length || !(r.keyPages || []).length) out.push({ id: uid, why: (r.pages || []).length ? 'no answer key page' : 'no page' });
+    }
+    for (const hk of asked.screens || []) {
+        const h = (meta.screen || {})[hk];
+        const i = hk.indexOf('-');
+        if (!h || h.error || !h.contentHash) out.push({ id: id(o, 'screen', hk.slice(0, i), hk.slice(i + 1)), why: h && h.error ? `render error: ${String(h.error).slice(0, 160)}` : 'not rendered' });
+    }
+    return out;
+}
+
+module.exports = { unitKeyOf, missingOf, recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, STILL_CSS, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };

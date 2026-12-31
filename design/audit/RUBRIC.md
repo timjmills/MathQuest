@@ -194,6 +194,18 @@ A cap sets the **maximum** for the criterion named, whatever else is right.
 
 ---
 
+### 4.1 Sizes and legibility are scored
+
+**Every size (owner, 2026-10-23; revised 2026-11-13: two print sizes, M and L - size S is dropped).** Every grade covers
+the print sizes: an independent critic grades sizes **M and L in full** on every page type it grades; the machine checks
+(print-lint, the coverage matrix, empty-band, cell-checks, grade-render) cover M and L on every page. A grade given at one
+size only is not a grade of the page (it hides L1, "Size S ignored", now "the small size ignored"). Every critic brief names <!-- nos: history: the old name of failure class L1 -->
+the sizes. Size S is not graded: no picker offers it and an old S setting prints at M (`ws-no-size-s` is the gate).
+
+**No unscored legibility notes (owner, 2026-11-13).** A critic's note that anything on the page or screen is small, hard to
+read, cramped, faint or thin is a SCORED defect, filed and capped like any other. It is never an "unscored note", and a page
+carrying one does not pass (LESSONS_LEARNED process rule 10; the div_facts screen array case).
+
 ## 5. Calibration references
 
 - **What 10 looks like** — the approved mock-up pack, built by `node design/mockups/build.cjs`:
@@ -211,16 +223,8 @@ A cap sets the **maximum** for the criterion named, whatever else is right.
 
 ## How a page counts as graded (owner Q-S4, 2026-10-23)
 
-**Every size (owner, 2026-10-23; revised 2026-11-13: two print sizes, M and L - size S is dropped).** Every grade covers
-the print sizes: an independent critic grades sizes **M and L in full** on every page type it grades; the machine checks
-(print-lint, the coverage matrix, empty-band, cell-checks, grade-render) cover M and L on every page. A grade given at one
-size only is not a grade of the page (it hides L1, "Size S ignored", now "the small size ignored"). Every critic brief names <!-- nos: history: the old name of failure class L1 -->
-the sizes. Size S is not graded: no picker offers it and an old S setting prints at M (`ws-no-size-s` is the gate).
-
 The bar does not change: 8 or more on all four criteria, on every page and every screen host. One 7 is a fail.
-**No unscored legibility notes (owner, 2026-11-13).** A critic's note that anything on the page or screen is small, hard to
-read, cramped, faint or thin is a SCORED defect, filed and capped like any other. It is never an "unscored note", and a page
-carrying one does not pass (LESSONS_LEARNED process rule 10; the div_facts screen array case).
+Sizes and legibility are scored as section 4.1 says.
 What changes is how a page reaches that bar (`design/IMPROVEMENT_PLAN.md` §1.3, §1.6.3, §1.6.4). A page counts as
 graded in one of four ways:
 
@@ -276,14 +280,18 @@ For copies of an approved template only (§1.3). It is allowed only when:
 
 ## Splitting a review (owner, 2026-12-31)
 
-One critic never holds a whole round. A full critic grades 2 or 3 skills (2 when three would pass 130 pages); a shared
+One critic never holds a whole round. A full critic grades 2 or 3 skills (2 when three would pass 240 pictures,
+answer keys counted; a very heavy skill alone); a shared
 look-alike review holds 3-6. All of a round's critics start in one message and run side by side.
 
 - `node tests/scripts/ws-review-plan.mjs --lane <lane> --round <n> --skills <k1,k2,...>` makes the split, each critic's page list
   and its brief. A skill on a full critic still gets every offered role at M and L, every screen host and every option value.
 - The lane renders all pages BEFORE the critics start. Critics read pictures and never wait for a browser.
 - A critic writes its grades after each skill, so a stopped review keeps what it graded. The rest goes to a fresh critic.
-- The round passes only when `ws-review-plan --verdict <names>` prints OK: every page graded, every score 8 or more, no cap.
+- The round passes only when `ws-review-plan --verdict --plan <plan.json>` prints OK: everything asked for rendered, every page
+  graded, every score 8 or more, no cap, no skill escalated. Each skill has its own verdict, so one failure holds up only itself.
+- A skill a critic ESCALATES is planned again with `--full <skill>`; it passes only when that full review passes.
+- A page graded twice in one round keeps the lowest score of each criterion.
 - Work that is not a skill (a tool, a screen, a lesson) is split the same way when it has more than one independent part.
 
 ## Narrow re-check (owner, 2026-12-31; it replaces the near-miss-only rule Q-S2)

@@ -548,14 +548,15 @@ export async function skillInfo(app, root, key) {
     let items = 0;
     // each item's DRAWING (template + payload discriminators, B1); the defaults and EVERY option value scanned 8 items, more
     // while new drawings still turn up (scanDrawings, B6)
-    const scan = (opts, seed0) => {
+    const seenAt = {};   // the option value that first drew each drawing (null = the defaults), for the critic's step 1
+    const scan = (opts, seed0, from = null) => {
         const r = scanDrawings((i) => {
             try {
                 const q = app.gq.generateQuestionFor({ category: cat, skill: id, opts, seed: seed0 + i, itemIndex: i });
                 const c = q && app.pg.kitCellSpec(Object.assign({ skillId: id, categoryId: cat }, q));
                 if (!c) return 'legacy';
                 const d = drawingOf(c.template, c.payload, app.kit, Object.assign({ skillId: id, categoryId: cat }, q));
-                if (!(d in labels)) labels[d] = drawingLabel(c.payload);
+                if (!(d in labels)) { labels[d] = drawingLabel(c.payload); seenAt[d] = from; }
                 return d;
             } catch (e) { return 'error'; }
         }, 8, 24);
@@ -565,10 +566,10 @@ export async function skillInfo(app, root, key) {
     const q = app.quiet; console.log = console.warn = console.error = console.info = console.debug = () => {};
     try {
         scan(undefined, 1000);
-        variants.forEach((v, k) => scan(v.opts, 5000 + 100 * k));
+        variants.forEach((v, k) => scan(v.opts, 5000 + 100 * k, `${v.option}=${v.value}`));
     } finally { Object.assign(console, q); }
     return {
-        key, templates, labels, items,
+        key, templates, labels, seenAt, items,
         roles: hasCard ? plan.roles : app.allRoles.slice(),
         rolesFrom: hasCard ? `card ${plan.cards.join(', ')}` : cards.length ? `every buildSheet role (card ${cards.map((c) => c.file).join(', ')} has no §7a role lines)` : 'every buildSheet role (no signed card lists it: CLAUDE.md, any skill on any page type)',
         hosts: hostLines.length ? hostLines : DEFAULT_HOSTS.slice(),
@@ -639,6 +640,7 @@ async function main() {
         const capArg = get('--sample-cap');
         const scope = batch.length ? (bv.ok ? batch : []) : elig;
         const sample = buildSample(scope.map((k) => infos[skills.indexOf(k)]), { cap: capArg ? +capArg : batch.length ? 24 : 12, shared: batch.length > 0 });
+        for (const sk of sample.skills) sk.card = !!infos[skills.indexOf(sk.skill)].hasCard;
         const doc = {
             tool: TOOL, mode: batch.length ? 'batch' : 'copy-light', root,
             rule: 'owner 2026-11-13 (CLAUDE.md Fastest-implementation plan 2-3): the narrow critic grades ONLY the skill\'s own content on these pages; layout and drawing are inherited from the anchor',
