@@ -29,6 +29,16 @@ const DRAW = {
         + '<rect x="6.8" y="6" width="1.3" height="1.3"/><rect x="8.4" y="6" width="1.3" height="1.3"/>',
     // a minus sign in a ring: subtract / take away
     subtract: '<circle cx="5" cy="5" r="4.2"/><path d="M2.6 5 H7.4"/>',
+    // a plus sign in a ring: add (lf-ops sizes r3 area, critic F2c: the area model's steps wore
+    // the regroup and the counting-hops icons, and nothing is regrouped or hopped)
+    // an area model with the part this step fills: one of four across, or one of two rows (each step its own icon, LR-3)
+    part1: '<rect x="0.6" y="3" width="8.8" height="4"/><path d="M2.8 3 V7 M5 3 V7 M7.2 3 V7"/><rect x="0.6" y="3" width="2.2" height="4" class="f"/>',
+    part2: '<rect x="0.6" y="3" width="8.8" height="4"/><path d="M2.8 3 V7 M5 3 V7 M7.2 3 V7"/><rect x="2.8" y="3" width="2.2" height="4" class="f"/>',
+    part3: '<rect x="0.6" y="3" width="8.8" height="4"/><path d="M2.8 3 V7 M5 3 V7 M7.2 3 V7"/><rect x="5.0" y="3" width="2.2" height="4" class="f"/>',
+    part4: '<rect x="0.6" y="3" width="8.8" height="4"/><path d="M2.8 3 V7 M5 3 V7 M7.2 3 V7"/><rect x="7.2" y="3" width="2.2" height="4" class="f"/>',
+    row1: '<rect x="0.8" y="1.4" width="8.4" height="7.2"/><path d="M5 1.4 V8.6 M0.8 5 H9.2"/><rect x="0.8" y="1.4" width="8.4" height="3.6" class="f"/>',
+    row2: '<rect x="0.8" y="1.4" width="8.4" height="7.2"/><path d="M5 1.4 V8.6 M0.8 5 H9.2"/><rect x="0.8" y="5.0" width="8.4" height="3.6" class="f"/>',
+    add: '<circle cx="5" cy="5" r="4.2"/><path d="M2.6 5 H7.4 M5 2.6 V7.4"/>',
     // lessons r1: one icon per STEP - the ring's minus beside a ones cube: subtract the ones
     subOnes: '<circle cx="3.4" cy="5" r="2.9"/><path d="M1.9 5 H4.9"/><rect x="7" y="3.6" width="2.6" height="2.6"/>',
     // ... and beside a ten rod: subtract the tens

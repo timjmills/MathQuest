@@ -12,6 +12,9 @@ import { barMini } from '../cells/word-work.js';
 import { PT_MM, band, hOf } from './common.js';
 import { vocabPictureSVG, hasVocabPicture, vocabPictureAlsoShows } from '../graphics/vocab-pictures.js';
 
+/** The ring round the part of a picture its word names (an outline takes no space). */
+const RING = `outline:${(1.5 * PT_MM).toFixed(3)}mm solid #000;outline-offset:0.25mm;border-radius:1.6mm;`;
+
 /** A picture of a vocabulary word: in-house line art or plain Andika (RP-20, INK-7). */
 export function vocabPicture(pic, c) {
     const m = c.metrics;
@@ -23,7 +26,13 @@ export function vocabPicture(pic, c) {
         case 'fact': return factGridMini(Number(pic.a), Number(pic.b));
         case 'glyph': return `<span class="mq-lvpic-glyph" style="font-size:${Math.round(m.digitPt * 1.3)}pt">${esc(pic.text)}</span>`;
         // A longer text picture ("10, 20, 30") at four fifths, so it never crowds its neighbour.
-        case 'text': return `<span class="mq-lvpic-text" style="font-size:${String(pic.text || '').length > 7 ? Math.round(m.digitPt * 0.8) : m.digitPt}pt">${esc(pic.text)}</span>`;
+        // (`fit` n, VOCAB-ONE-LINE: a number sentence is one line, sized so n of its characters - 0.56 em each - lie in a third of the
+        // page; the words of one match give the same n, so their pictures are one size. Absent: as before.)
+        // (`ring`, critic sizes r3 F9: the part of the number sentence the word names, ringed - "4 × 3 = (12)" is the product, never
+        // also "multiply"; the text holds it once, at its end)
+        case 'text': if (pic.ring && String(pic.text).endsWith(String(pic.ring))) return `<span class="mq-lvpic-text" style="white-space:nowrap;line-height:1.15;font-size:${m.digitPt}pt">${esc(String(pic.text).slice(0, -String(pic.ring).length))}<span data-ws-vring="1" style="display:inline-block;line-height:0.95;${RING}">${esc(pic.ring)}</span></span>`;
+            if (Number(pic.fit) > 0) return `<span class="mq-lvpic-text" style="white-space:nowrap;font-size:${Math.min(Math.round(m.digitPt * 0.8), Math.floor(55 / (Number(pic.fit) * 0.56 * PT_MM)))}pt">${esc(pic.text)}</span>`;
+            return `<span class="mq-lvpic-text" style="font-size:${String(pic.text || '').length > 7 ? Math.round(m.digitPt * 0.8) : m.digitPt}pt">${esc(pic.text)}</span>`;
         // The place heads as the stack draws them (critic s3-stack r1 N6b: "HTh TTh Th H T O" as
         // a text picture wrapped at L): {heads: 'HTh TTh Th H T O'}, each head in its own grid
         // column, bold at the size's text type (a label, as the heads are), over a rule. Never
@@ -47,6 +56,18 @@ export function vocabPicture(pic, c) {
                 + `<span style="grid-row:2;grid-column:1;padding-right:0.15em">${esc(pic.op || '−')}</span>` + cellsOf(bot, 2)
                 + `<span style="grid-row:3;grid-column:1 / ${n + 2};border-top:${(1.5 * PT_MM).toFixed(3)}mm solid #000;height:0;margin-top:0.4mm"></span>`
                 + '</span>';
+        }
+        // A long multiplication's two partial products and their sum, one part ringed (critic sizes r3 F9: "135 × 4 = 540" was a partial
+        // product, a product and a number ending in 0 at once): {a, b, mark: 'row' | 'zero' | 'total'}. Every picture of a match draws
+        // the same two lines - the problem, "684 + 2,280 = 2,964" - so only the ring tells the words apart.
+        case 'longmult': {
+            const a = Number(pic.a), b = Number(pic.b);
+            const f = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+            const [r1, r2, r3] = [f(a * (b % 10)), f(a * Math.floor(b / 10) * 10), f(a * b)];
+            const on = (t, k) => (pic.mark === k ? `<span data-ws-vring="${k}" style="${RING}">${t}</span>` : t);
+            const pt = Math.min(Math.round(m.digitPt * 0.7), Math.floor(55 / (`${r1} + ${r2} = ${r3}`.length * 0.56 * PT_MM)));
+            return `<span class="mq-lvpic-text mq-lvpic-longmult" style="display:inline-block;text-align:center;white-space:nowrap;line-height:1.6;font-size:${pt}pt">`
+                + `${a} × ${b}<br>${on(r1, 'row')} + ${r2.slice(0, -1)}${on('0', 'zero')} = ${on(r3, 'total')}</span>`;
         }
         case 'blocks': {
             // RP: a ten is a rod of ten unit squares, a one is one square (outlined, 0.75 pt).
@@ -79,7 +100,20 @@ export function vocabPicture(pic, c) {
             const u = { S: 2.8, M: 3.1, L: 3.4 }[c.size] || 3.4;
             const parts = [`<rect x="0.5" y="0.5" width="${u}" height="${u * 10}"/>`];
             for (let j = 1; j < 10; j++) parts.push(`<line x1="0.5" y1="${0.5 + u * j}" x2="${0.5 + u}" y2="${0.5 + u * j}" stroke-width="${(0.5 * PT_MM).toFixed(3)}"/>`);
-            const ax = u + 2.5, ay = u * 5;
+            const ay = u * 5;
+            // (`from: 'ones'`, critic sizes r3: multiplying regroups 10 ones INTO 1 ten - the ones first, the arrow to the rod)
+            if (pic.from === 'ones') {
+                const w5 = 5 * (u + 1) - 1, x0 = w5 + 2.5, rx = x0 + 9.5;
+                const p2 = [];
+                for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) p2.push(`<rect x="${0.5 + i * (u + 1)}" y="${ay - u - 0.5 + r * (u + 1)}" width="${u}" height="${u}"/>`);
+                p2.push(`<line x1="${x0}" y1="${ay}" x2="${x0 + 6}" y2="${ay}" stroke-width="${(1.5 * PT_MM).toFixed(3)}"/>`);
+                p2.push(`<path d="M${x0 + 5.2} ${ay - 1.3} L${x0 + 7.6} ${ay} L${x0 + 5.2} ${ay + 1.3} Z" fill="#000" stroke="none"/>`);
+                p2.push(`<rect x="${rx}" y="0.5" width="${u}" height="${u * 10}"/>`);
+                for (let j = 1; j < 10; j++) p2.push(`<line x1="${rx}" y1="${0.5 + u * j}" x2="${rx + u}" y2="${0.5 + u * j}" stroke-width="${(0.5 * PT_MM).toFixed(3)}"/>`);
+                const W2 = rx + u + 0.5, H2 = u * 10 + 1;
+                return `<svg viewBox="0 0 ${W2} ${H2}" width="${mm(W2)}" height="${mm(H2)}" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="${(0.75 * PT_MM).toFixed(3)}">${p2.join('')}</g></svg>`;
+            }
+            const ax = u + 2.5;
             parts.push(`<line x1="${ax}" y1="${ay}" x2="${ax + 6}" y2="${ay}" stroke-width="${(1.5 * PT_MM).toFixed(3)}"/>`);
             parts.push(`<path d="M${ax + 5.2} ${ay - 1.3} L${ax + 7.6} ${ay} L${ax + 5.2} ${ay + 1.3} Z" fill="#000" stroke="none"/>`);
             const ox = ax + 9.5;
@@ -151,6 +185,27 @@ export function vocabPicture(pic, c) {
             }
             return `<svg viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}" width="${mm(W)}" height="${mm(H)}" data-per-row="${Math.max(C, pic.mark === 'turn' ? R : 0)}" aria-hidden="true">${b}</svg>`;
         }
+        // (lf-ops sizes r3 area, critic F1, VOCAB-ONE) a small area model: {cols: [relative widths], rows, mark: 'part' | 'row' | ''} -
+        // the whole split rectangle, or the same one with one box / one row in the single grey: the shaded place is the word.
+        case 'amodel': {
+            const W = { S: 34, M: 36, L: 40 }[c.size] || 40, R = Math.max(1, Number(pic.rows) || 1), rh = R > 1 ? 6.5 : 9;
+            const ws = (Array.isArray(pic.cols) && pic.cols.length ? pic.cols : [1, 1]).map(Number), sum = ws.reduce((t, v) => t + v, 0);
+            const sw = (0.75 * PT_MM).toFixed(3);
+            let b = '';
+            for (let r = 0; r < R; r++) {
+                let x = 0.5;
+                ws.forEach((w, i) => {
+                    const cw = ((W - 1) * w) / sum;
+                    const on = r === 0 && (pic.mark === 'row' || (pic.mark === 'part' && i === 0));
+                    b += `<rect x="${x.toFixed(2)}" y="${(0.5 + r * rh).toFixed(2)}" width="${cw.toFixed(2)}" height="${rh}" fill="${on ? '#949494' : 'none'}" stroke="#000" stroke-width="${sw}"/>`;
+                    x += cw;
+                });
+            }
+            const H = R * rh + 1;
+            return `<svg viewBox="0 0 ${W} ${H}" width="${mm(W)}" height="${mm(H)}" data-mq-amodel="${esc(pic.mark || 'whole')}" aria-hidden="true">${b}</svg>`;
+        }
+        // (the same) a fact with only its answer marked: {text: '4 × 3 =', ans: '12'} - the boxed number is the word 'product'
+        case 'answer': return `<span class="mq-lvpic-text" style="white-space:nowrap;font-size:${Math.round(m.digitPt * 0.8)}pt">${esc(pic.text)} <span style="display:inline-block;border:1.5pt solid #000;border-radius:1mm;padding:0 .3em;line-height:1.25">${esc(pic.ans)}</span></span>`;
         default: return `<span class="mq-lvpic-text">${esc((pic && pic.text) || '')}</span>`;
     }
 }
@@ -179,6 +234,8 @@ export function lessonPictureAlsoShows(pic, word) {
         case 'trade': return out(['exchange', 'change']);
         case 'bar': return out(pic.mark === 'whole' ? ['total', 'all'] : pic.mark === 'parts' ? ['parts', 'piece'] : ['bar model', 'story']);
         case 'fact': return out(['answer', 'times table', 'multiply']);
+        case 'amodel': return out(pic.mark === 'part' ? ['box'] : pic.mark === 'row' ? ['line'] : ['rectangle', 'grid']);
+        case 'answer': return out(['answer', 'multiply']);
         case 'line': return out(['number line', 'between', 'middle']);
         // (the marks pick the word: the drawn-round row, the turn arrow; the bar's marked whole or parts - the same bar, three marks)
         case 'array': return out(pic.mark === 'row' ? ['line', 'dots'] : pic.mark === 'turn' ? ['commutative', 'turn round'] : ['rows', 'equal groups', 'dots']);

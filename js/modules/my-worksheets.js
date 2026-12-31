@@ -413,7 +413,7 @@ function folderOptions(sel, unitLabel) {
  * The Save dialog (card S-1). draft = {host, req, ui?, name?, firstHtml?, pages?}. With `editingId` it saves over that sheet
  * (A15 #1: "Save changes", with "Save as a copy" beside it). Resolves when it is open.
  */
-export async function openSaveDialog(draft, { editingId = null, onSaved = null } = {}) {
+export async function openSaveDialog(draft, { editingId = null, onSaved = null, note = '' } = {}) {
     if (!draft || !draft.req) { toast('Nothing to save yet'); return; }
     if (!document.body.classList.contains('teacher-mode')) return;   // teacher-only (A15 #2)
     ui.meta = await L.getMeta();
@@ -426,7 +426,7 @@ export async function openSaveDialog(draft, { editingId = null, onSaved = null }
     const classes = ui.meta.classes || [];
     const o = openOverlay('mwsSave', `
 <h2 class="mws-dh">${old ? 'Save changes' : 'Save to My Worksheets'}</h2>
-<label class="tv-label" for="mwsSaveName">Name</label>
+${note ? `<p class="mws-note" role="status">${esc(note)}</p>\n` : ''}<label class="tv-label" for="mwsSaveName">Name</label>
 <input id="mwsSaveName" class="tv-input mws-in" type="text" maxlength="120" value="${esc(name)}">
 <label class="tv-label" for="mwsSaveFolder">Folder</label>
 <select id="mwsSaveFolder" class="tv-select mws-in">${folderOptions(old ? old.folder : 'auto', old ? '' : unitLabel)}</select>

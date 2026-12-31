@@ -30,6 +30,7 @@ import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from '
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
 import { factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
+import { mergedSkillFor } from './skill-aliases.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
 import { getSkillGrade, getSkillPrintSize, SKILL_FULL_LABELS, cleanSkillLabel, SKILLS, isMixedMetaSkill, getMixedPoolSkills, DOMAINS } from './data.js';
@@ -55,7 +56,7 @@ import { chartSizingOf } from './sheet/lesson-pages/chart.js';
 import { PREREQ_CHECK_TITLE } from './sheet/roles/pre-skill-check.js';
 import { normalizePartOpts, partOptsEmpty, lessonPartN, PRACTICE_GROW_CAP, practiceSplit } from './sheet/part-opts.js';
 import { lessonFor, optionLesson, skillRef } from './lessons/prereqs.js';
-import { lessonById, lessonData as libraryLessonData, practiceRef, defaultLessonForSkill, prereqCheckLive } from './lessons/library.js';
+import { lessonById, lessonData as libraryLessonData, practiceRef, defaultLessonForSkill, prereqCheckLive, lessonPreSkills } from './lessons/library.js';
 import { detailedLessonFor, validateDescription, fillPlaceholders } from './lessons/detailed/index.js';
 import { teacherBands, paginateTeacher, renderTeacherPage, measureShell, wordProblemPlan, exitSlipPlan, numberSensePlan, DETAILED_PUPIL_CSS, LIFT_MAX_CHARS, TEACHER_BODY_MM } from './sheet/roles/detailed-lesson.js';
 import { TEACHER_CSS, RCDWS_CSS, teacherParts, numberWords, pageRepeats, factOf, stackRegroups, stackCarryTop } from './sheet/index.js';
@@ -1266,7 +1267,9 @@ function footprintClass(q, template, size) {
     }
     const operands = (q.cell && q.cell.payload && q.cell.payload.operands) || [q.a, q.b];
     if (/long-div|long_div/.test(f) || template === 'division') return 'long';
-    if (/^column-mult/.test(f) && Number(operands[1]) >= 10) return 'long';
+    // (critic sizes r3 F3 / F4, H13: the long-multiplication grid draws its own partial rows, so its row's spare height is no
+    // working space - only the legacy column-mult format, worked on blank paper, is a long procedure)
+    if (/^column-mult/.test(f) && template !== 'long-multiplication' && Number(operands[1]) >= 10) return 'long';
     const stacked = template === 'stack' || template === 'fact' || /column|stack|facts|division/.test(f) || FACT_FORMAT_RE.test(f);
     const ans = String(typeof q.ans === 'object' ? '' : q.ans).trim();
     const oneSymbol = /^(?:\d{1,2}|[<>=]|[A-Za-z]|yes|no|true|false)$/i.test(ans);
@@ -1801,6 +1804,11 @@ const LESSON_PM_CENTRE_CSS = `<style data-mq-lpmcentre>${LESSON_PM_SEL}:not(.bla
     // under the tab - at M / S they clear it sideways, and a 22 mm row has no room to drop them. Practice rows are tall:
     // their centred content clears the tab already.)
     + `.ws-page.ws-L[data-ws-sheet="lesson-mixed"] .ws-grid>.ws-cell:has(>.ws-tab)>.pv-cell{margin-top:calc(var(--ws-tab, 5mm) - 0.5mm)}</style>`;
+// (CL-4b, L-TOPSTART - lf-ops sizes 2026-12-31: a long multiplication is written DOWN from its two numbers, so its Practice cell starts
+// at the top of its box like every other page's; the working goes under it. Carried only by a page that draws one.)
+const LESSON_LONGMULT_TOP_CSS = `<style data-mq-lpmtop>${LESSON_PM_SEL}[data-ws-cell="long-multiplication"]:not(.blankrun){justify-content:flex-start !important}`
+    // (H13: 2.6 mm more over it, inside L-TOPSTART's 3 mm, so the working room under it is not a third of the cell)
+    + `${LESSON_PM_SEL}[data-ws-cell="long-multiplication"]:not(.blankrun)>:not(.ws-tab){margin-top:2.6mm}</style>`;
 const ROUND_PRACTICE_CSS = '<style data-mq-lpracround>.ws-page[data-ws-sheet="lesson-practice"] .ws-grid>.ws-cell:has(>.pv-round1){justify-content:center !important}</style>';
 
 /**
@@ -4708,8 +4716,9 @@ async function buildRoleSheet(n, metaOf) {
     if (_cwLessonPractice) for (const k of [..._cwSheet.keys()]) if (String(k).startsWith(`${_cwPart}|`)) _cwSheet.delete(k);
     const mod = ROLE_MODULES[n.role];
     const reqSkills = n.sections.flatMap((s) => s.skills);
-    const pools = (mod.sources(reqSkills, { earlier: earlierSkills, review: n.perQuestion || n.routes ? null : reviewCandidates, lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
+    const pools = (mod.sources(reqSkills, { earlier: earlierSkills, review: n.perQuestion || n.routes ? null : reviewCandidates, preSkillsOf: (sk) => lessonPreSkills(sk.categoryId, sk.skillId), lesson: n.lessonInput, factSections: n.factSections ? n.sections.map((s) => s.skills) : null }) || []).filter((p) => p && p.skills && p.skills.length);
     if (!pools.length) throw new Error(`buildSheet: ${n.role} has no skill to print`);
+    refuseUnknownSkills(pools.flatMap((p) => p.skills), `the ${n.role} page's own sources`);
     // (the skills a role sources for itself - a pre-skill check's earlier skills, a review's - take the role's option values
     // too: provider roleOpts, identify's place heads off on the unaided roles, lead ruling PEDAGOGY 4.1a 2026-11-13)
     for (let i = 0; i < pools.length; i++) {
@@ -4744,7 +4753,7 @@ async function buildRoleSheet(n, metaOf) {
     const needsShow = SHOWS_WORK.has(n.role);
     const strictShow = n.role === 'error-analysis';
     const input = {
-        items: [], skills: allSkills, pools: pools.map((p) => Object.assign({ id: p.id, weight: p.weight || 1 }, p.review ? { review: p.review } : {})),
+        items: [], skills: allSkills, pools: pools.map((p) => Object.assign({ id: p.id, weight: p.weight || 1, of: (p.skills || []).map((x) => `${x.categoryId}:${x.skillId}`) }, p.review ? { review: p.review } : {})),
         ctx, header, form: n.form, seed: n.seed, labels: n.labels, lesson: n.lesson,
         // (lf-roles: the title's MEASURED lines, for a role whose title it composes itself - review.js "Review: <topic>")
         titleLinesOf: (text, size) => measureTitleLines(text, size || n.size),
@@ -4887,7 +4896,7 @@ async function buildRoleSheet(n, metaOf) {
             const k = out.length;
             const prepared = typeof mod.prepare === 'function'
                 // (a Pre-skill Check's Quick review pool names its review and the sheet's skills: its item takes its own prompt)
-                ? mod.prepare(it, Object.assign({ index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look }, pool.review ? { review: pool.review, skills: allSkills } : {}))
+                ? mod.prepare(it, Object.assign({ index: k, seed: n.seed, wrong: !!flags[k], wrongAt: (flags || []).slice(0, k).filter(Boolean).length, size: n.size, look: n.look }, pool.review ? { review: pool.review, skills: allSkills } : {}))
                 : it;
             if (!prepared) return false;
             prepared.pool = pool.id;
@@ -5684,14 +5693,18 @@ async function buildLesson(n, metaOf) {
         const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef) : earlierSkills(sk, 2));
         const withSkills = (packNums ? withSkills0.map((w) => Object.assign({}, w, { avoidKeys: packNums.slice(), tries: Math.max(200, Number(w.tries) || 0), lr6: true })) : withSkills0).map(avoid);
         // The mixed page (sheet/lesson-pages/mixed.js, the shared builder, §8c).
-        return buildSheetInner(mixedRequest({
-            common, lookAsked: n.lookAsked, lead: practiceSk, partners: withSkills, practiceTexts: avoidTexts, packNums,
+        const mixedOf = (partners) => buildSheetInner(mixedRequest({
+            common, lookAsked: n.lookAsked, lead: practiceSk, partners, practiceTexts: avoidTexts, packNums,
             mixedLattice: n.mixedLattice, mixedLeadDrop: n.mixedLeadDrop, seed,
             stripHtml, stripH, packTab: n.packTab, lessonFit: !n.lessonData,
             // (a chart lesson at L: with the Steps strip a second row of windows missed the page by 3 to 8 mm and left a quarter of it empty)
             mixedStrip: n.size === 'L' && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
             leadDropAlways: CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`),
         }));
+        // (`mixedOnePage`, lesson data - lf-ops sizes critic r3: a second partner that only starts a second page, most of it blank,
+        // gives way: the lesson skill and its nearest partner fill one page)
+        if (!(data && data.mixedOnePage && withSkills.length > 1)) return mixedOf(withSkills);
+        return mixedOf(withSkills).then((r) => (r.pageCount > 1 ? mixedOf(withSkills.slice(0, 1)).then((r1) => (r1.pageCount === 1 ? r1 : r)) : r));
     };
     if (built.includes('mixed')) {
         // (LR-5: the Mixed page never repeats a Prerequisite Check item - its partners are the same earlier skills; a lesson
@@ -5779,7 +5792,7 @@ async function buildLesson(n, metaOf) {
     const tagSheets = (html, first, rest) => {
         const out0 = tagSheets0(html, first, rest);
         // live-pm r2 (findings 1, 2, 4, 5): a library lesson's Practice / Mixed pages centre every cell kind (additive)
-        return !n.lessonData && (first === 'lesson-mixed' || first === 'lesson-practice') && /<main class="ws-body">/.test(out0) ? out0.replace(/<main class="ws-body">/g, `<main class="ws-body">${LESSON_PM_CENTRE_CSS}`) : out0;
+        return !n.lessonData && (first === 'lesson-mixed' || first === 'lesson-practice') && /<main class="ws-body">/.test(out0) ? out0.replace(/<main class="ws-body">/g, `<main class="ws-body">${LESSON_PM_CENTRE_CSS}${/data-ws-cell="long-multiplication"/.test(out0) ? LESSON_LONGMULT_TOP_CSS : ''}`) : out0;
     };
     const tagSheets0 = (html, first, rest) => {
         let k = 0;
@@ -6788,6 +6801,18 @@ try{if(d.fonts&&d.fonts.ready){d.fonts.ready.then(done,done);}else{done();}}catc
  * The result carries `stats`: the build's time, deals, page checks and cell measurements.
  */
 let buildQueue = Promise.resolve();
+/** True when a skill id is in SKILLS (a retired id keeps its place there), is an alias of one that is, or is a skill queued
+ *  under another category (simple-print.js labelOf names those; an old saved set must still print). */
+const skillIdKnown = (k) => (Array.isArray(SKILLS[k.categoryId]) && SKILLS[k.categoryId].some((s) => s && s.v === k.skillId))
+    || mergedSkillFor(k.categoryId, k.skillId).aliased || Object.values(SKILLS).some((l) => Array.isArray(l) && l.some((s) => s && s.v === k.skillId));
+/**
+ * NON-LIVE-ID (critic d2d5 r2, design/status/lf-roles.md; ws-roles-unit): a skill id that is not in SKILLS is refused by name. It
+ * used to build anyway - subtraction:sub_50 printed a page titled "Pre-skill check: subtracting sub 50".
+ */
+function refuseUnknownSkills(refs, where) {
+    const bad = [...new Set((refs || []).filter((k) => k && k.categoryId && k.skillId && !skillIdKnown(k)).map((k) => `${k.categoryId}:${k.skillId}`))];
+    if (bad.length) throw new Error(`buildSheet: ${bad.join(', ')} ${bad.length > 1 ? 'are not skills' : 'is not a skill'} in SKILLS (${where})`);
+}
 // (CROSS-GIVEAWAY, lead 2026-11-14: on a role that opens with a worked Model - Guided, the Scripted Model - the
 // first chart window shows its answers traced, so it is recorded as a SHOWN window: a later window leaves none of its squares empty)
 let _cwShowFirst = false;
@@ -6851,6 +6876,10 @@ export function buildSheet(req = {}) {
         if (!ref) return Promise.reject(new Error(`buildSheet: no lesson "${req.lessonId}" in the library`));
         req = Object.assign({}, req, { lessonId: lessonById(req.lessonId).id, sections: [Object.assign({}, (req.sections || [])[0] || {}, { skills: [ref] })] });
     }
+    try {
+        refuseUnknownSkills([...(Array.isArray(req && req.sections) ? req.sections : []).flatMap((x) => (x && Array.isArray(x.skills) ? x.skills : [])),
+            ...(req && Array.isArray(req.mixedSkills) ? req.mixedSkills : []), ...(req && Array.isArray(req.practiceSheets) ? req.practiceSheets.map((x) => x && x.skill) : [])], 'the request');
+    } catch (e) { return Promise.reject(e); }
     // the teacher's page title (lf-roles 2026-11-13): a request without the option goes through exactly as before
     const h = req && req.header;
     const titled = !!(h && typeof h === 'object' && ('titleText' in h || 'titlePos' in h));

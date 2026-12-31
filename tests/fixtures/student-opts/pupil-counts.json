@@ -1,8 +1,8 @@
 {
-  "skills": 742,
-  "withPupil": 675,
+  "skills": 747,
+  "withPupil": 680,
   "byGroup": {
-    "difficulty": 1100,
+    "difficulty": 1105,
     "facts": 5
   },
   "byId": {
@@ -51,7 +51,7 @@
     "step": 20,
     "task": 12,
     "tenDir": 6,
-    "tiles": 20,
+    "tiles": 25,
     "units": 4,
     "unknown": 12,
     "values": 7,

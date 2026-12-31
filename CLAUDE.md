@@ -92,6 +92,9 @@ node tests/scripts/ws-precritic.cjs --role lesson --strict       #   ... and per
 node tests/scripts/ws-spec-card.mjs --check-signed design/cards/<family>/<family>.md   # GATE at build start: card signed, every hosts-and-roles line decided
 node tests/scripts/ws-backtest.mjs           # every check FAILS on the state a critic failed and PASSES on its fix, and is on precritic's path (ws-precritic-plan)
 bash tests/scripts/ws-deploy-gates.sh        # BEFORE EVERY DEPLOY: the deploy gate sessions (--list for the plan)
+node tests/scripts/ws-code-tail.mjs --next 3  # the next free share codes; a clash with master FAILS (ws-merge-master runs it on every merge)
+bash tests/scripts/ws-deploy-gates.sh --only 'boot-smoke|code-'   # a small deploy: just these gates; quote its "gate lines" in the deploy note
+bash tests/scripts/ws-deploy-gates.sh --session 7   # a deploy that touches shared engine code: the dependent lanes' suites
 node tests/scripts/ws-pace.cjs --write        # EVERY WEEK after the Thursday reset: rebuild the owner's pace board (pace.html; --check is a deploy gate)
 ```
 
@@ -560,6 +563,11 @@ Use at most **80 % of the weekly usage limit** (window resets Thursday 22:00 UTC
 2. **Copy-light review.** The first skill on a template gets the full critic. Every later skill on an already-passed template
    gets the machine gates plus a NARROW critic on its own content (answers, ladder, words, options) on a sample of pages.
 3. **Batch critics:** 3–6 same-template skills per critic run.
+   **Reviews are split, grouped and narrow, every time (owner, 2026-12-31; the 8/10 bar is unchanged):** one critic per 2–3 skills,
+   all started side by side; look-alikes 3–6 to a critic, who first confirms the drawing beside the passed one; after a fix, a
+   fresh critic grades only what failed, what changed and a fresh 20 % sample. `node tests/scripts/ws-review-plan.mjs --lane L
+   --round N --skills …` makes the split and the briefs; `--verdict` is the pass. Rules: `design/audit/RUBRIC.md` "Splitting a
+   review" and "Narrow re-check"; briefs: `design/lessons-first/briefs/README.md` "How a round is reviewed".
 4. **Round cap 2:** the same defect class failing two rounds → stop, root-cause, machine check, then one more round.
 5. **Deploy train** twice a day (11:00 and 19:00 UTC): the lead merges every passed lane in one gate run.
 6. **Six lanes**, cut by template family within the round.

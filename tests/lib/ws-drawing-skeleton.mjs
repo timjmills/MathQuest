@@ -25,10 +25,12 @@ const ENT = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&minus;': '−', '&times;
 /** The operator / relation glyphs of one text run, digits and words masked away. Pure. */
 export function glyphsOf(text) {
     let t = String(text).replace(/&[#\w]+;/g, (m) => ENT[m] ?? ' ');
-    t = t.replace(/[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'’-]*/g, (w) => (w === 'x' ? ' × ' : ' '));   // words masked; a lone x is ×
+    // words masked; a lone x is ×. The letter range leaves out × (U+00D7) and ÷ (U+00F7), which sit inside À-ɏ (critic
+    // lf-tools r3 E1: '6 × 7' and '42 ÷ 7' both read as no operator, so ÷ facts anchored × facts)
+    t = t.replace(/[A-Za-zÀ-ÖØ-öø-ɏ][A-Za-zÀ-ÖØ-öø-ɏ'’-]*/g, (w) => (w === 'x' ? ' × ' : ' '));
     t = t.replace(/\d[\d,.]*/g, ' ');                                                                   // numbers masked
     const out = [];
-    for (const m of t.matchAll(/[+−×÷=<>*]|(?:^|\s)-(?=\s|$)/g)) out.push(m[0].trim() === '-' ? '−' : m[0] === '*' ? '×' : m[0]);
+    for (const m of t.matchAll(/[+−×÷=<>*≤≥≠]|(?:^|\s)-(?=\s|$)/g)) out.push(m[0].trim() === '-' ? '−' : m[0] === '*' ? '×' : m[0]);
     return out.join('');
 }
 

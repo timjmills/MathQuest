@@ -22,9 +22,9 @@ Sources:
 ## Summary
 
 - 7 years, 97 blocks, 872 small steps (Taskmaster and Year 6 Projects folders hold no small steps and are not counted).
-- Covered 514 (59%), partial only 151 (17%), gap 207 (24%).
+- Covered 514 (59%), partial only 150 (17%), gap 208 (24%).
 - Key vocabulary (the Teaching Guides' "Pre-teach" words, `data/curriculum/wrm-vocab.json`): 872 of 872 steps, 2857 words.
-- 407 skills carry WRM tags. 162 proposals (119 new skills, 43 options on existing skills) would close every gap.
+- 409 skills carry WRM tags. 162 proposals (120 new skills, 42 options on existing skills) would close every gap.
 
 | Year | US grade | Blocks | Steps | Covered | Partial only | Gap |
 |---|---|---|---|---|---|---|
@@ -32,10 +32,10 @@ Sources:
 | Year 1 | K | 14 | 116 | 72 (62%) | 24 | 20 |
 | Year 2 | 1 | 11 | 124 | 80 (65%) | 19 | 25 |
 | Year 3 | 2 | 12 | 134 | 78 (58%) | 24 | 32 |
-| Year 4 | 3 | 14 | 129 | 82 (64%) | 18 | 29 |
-| Year 5 | 4 | 15 | 136 | 81 (60%) | 23 | 32 |
+| Year 4 | 3 | 14 | 129 | 81 (63%) | 18 | 30 |
+| Year 5 | 4 | 15 | 136 | 82 (60%) | 22 | 32 |
 | Year 6 | 5 | 13 | 114 | 63 (55%) | 15 | 36 |
-| **All** | | **97** | **872** | **514 (59%)** | **151** | **207** |
+| **All** | | **97** | **872** | **514 (59%)** | **150** | **208** |
 
 ## Source disagreements
 
@@ -484,8 +484,8 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
   Closes (4): Y3.B3.S15 The 2, 4 and 8 times-tables; Y4.B4.S6 The 3, 6 and 9 times-tables; Y4.B5.S7 Related facts – multiplication and division; Y4.B5.S15 Efficient multiplication  
   _proposal id: tables_links_
 - **Long Multiplication and Division (4-digit)** — new skill `multiplication:long_multiplication_4x2`. Teaches long multiplication of a 4-digit by a 2-digit number, short division of a 4-digit number, and choosing an efficient division method. Representation: a column grid with carry boxes and the placeholder row; option: short division bus stop with exchange boxes.  
-  Closes (4): Y5.B5.S1 Multiply up to a 4-digit number by a 1-digit number; Y5.B5.S5 Multiply a 4-digit number by a 2-digit number; Y5.B5.S8 Divide a 4-digit number by a 1-digit number; Y5.B5.S10 Efficient division  
-  Strengthens: Y6.B2.S7  
+  Closes (3): Y5.B5.S5 Multiply a 4-digit number by a 2-digit number; Y5.B5.S8 Divide a 4-digit number by a 1-digit number; Y5.B5.S10 Efficient division  
+  Strengthens: Y6.B2.S7, Y5.B5.S1  
   _proposal id: long_mult_
 - **Bonds to 100** — new skill `addition:bonds_to_100`. Teaches pairs of tens that make 100 (30 + 70) and later any pair (37 + 63), from bonds to 10. Representation: a hundred square or bead string with part shaded; part-whole diagram; write the missing part.  
   Closes (2): Y2.B2.S4 Bonds to 100 (tens); Y3.B2.S19 Complements to 100  
@@ -493,6 +493,10 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
 - **Add and Subtract 10s Across 100 (option)** — option on `addition:add_sub_100s`: tens across 100. Teaches adding or subtracting multiples of 10 across a hundred (180 + 30, 210 − 40). Representation: a band option "tens across 100" with a number line support.  
   Closes (2): Y3.B2.S7 Add 10s across a 100; Y3.B2.S9 Subtract 10s across a 100  
   _proposal id: cross_100_
+- **Multiply Three Numbers** — new skill `multiplication:multiply_three_numbers`. Teaches multiplying three 1-digit numbers using the associative property (2 × 5 × 7 = 10 × 7). Representation: three-factor expressions with a bracket prompt to choose the easy pair first.  
+  Closes (2): Y4.B4.S12 Divide a number by 1 and itself; Y4.B4.S13 Multiply three numbers  
+  Strengthens: Y4.B5.S2  
+  _proposal id: mult_three_
 - **Part-Whole Model** — new skill `composing:part_whole_model`. Teaches parts and wholes: the cherry part-whole model, writing the four number sentences it shows, and finding a missing part. Representation: the bar/cherry part-whole diagram in B&W with one box empty; write the missing part or the number sentence.  
   Closes (1): Y1.B2.S1 Introduce parts and wholes  
   Strengthens: Y1.B2.S2  
@@ -552,9 +556,6 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
 - **Add or Multiply?** — new skill `algebra:add_or_multiply`. Teaches recognising additive and multiplicative relationships between two quantities. Representation: two sets of values in a table; tick "add 3" or "multiply by 3".  
   Closes (1): Y6.B6.S1 Add or multiply  
   _proposal id: add_or_mult_
-- **Divide by 1 and by Itself (option)** — option on `division:div_facts`: facts: ones and itself. Teaches solve n ÷ 1 = __ and n ÷ n = __ from a sharing picture, then as facts only. Representation: equation cell 7 ÷ 7 = □ with an optional row of dots ringed into one group / seven groups (hint scaffold that fades).  
-  Closes (1): Y4.B4.S12 Divide a number by 1 and itself  
-  _proposal id: div_by_itself_
 
 ### placevalue (8 proposals, 33 steps)
 
@@ -2553,12 +2554,10 @@ whatever happens to the WRM gaps.
   Vocabulary: factor, product, commutative  
 - **Y4.B4.S12** Divide a number by 1 and itself — PARTIAL. _3.OA.B.5, 3.OA.B.6_  
   Partial: Multiplication Properties (Visual) (`multiplication:mult_properties`), missing dividing a number by 1 and by itself  
-  Proposal: Divide by 1 and by Itself (option)  
+  Proposal: Multiply Three Numbers  
   Vocabulary: inverse, commutative, itself  
-- **Y4.B4.S13** Multiply three numbers — covered. _3.OA.B.5_  
-  Skills: Multiply Three Numbers (`multiplication:multiply_three_numbers`)  
-  Partial: Multiply Three Numbers Two Ways (Associative Property) (`multiplication:mult_three_two_ways`), missing both groupings of three factors give one product (the associative property)  
-  Partial: Missing Factor with Three Numbers (`multiplication:mult_three_missing_factor`), missing a missing factor in a three-factor fact  
+- **Y4.B4.S13** Multiply three numbers — GAP. _3.OA.B.5_  
+  Proposal: Multiply Three Numbers  
   Vocabulary: factor, product, commutative  
 - _Awsaj supplement (not a WRM step):_ Patterns on the multiplication table — 3.OA.C.7, 3.OA.D.9
 - _Awsaj supplement (not a WRM step):_ Two-step word problems with the four operations — 3.OA.D.8
@@ -2571,7 +2570,7 @@ whatever happens to the WRM gaps.
 - **Y4.B5.S2** Use factor pairs — covered. _3.OA.B.5, 4.OA.B.4, M.EE.4.OA.4_  
   Skills: Factor Links - Easy (Visual) (`number_theory:factor_links_easy`)  
   Partial: Multiplication Properties (Visual) (`multiplication:mult_properties`), missing using factor pairs to multiply mentally (12 × 5 = 6 × 2 × 5)  
-  Partial: Multiply Three Numbers (`multiplication:multiply_three_numbers`), missing the associative regrouping of three factors (a × b × c); the step goes on to multiply 2-digit numbers  
+  Proposal: Multiply Three Numbers  
   Vocabulary: split, any order, partition  
 - **Y4.B5.S3** Multiply by 10 — covered. _3.NBT.A.3, 4.NBT.A.1, M.EE.3.NBT.3_  
   Skills: Multiply by 10, 100 and Multiples of Ten (`multiplication:mult_zeros`) {× 10}; Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {× 10}; Multiply by 10 (`multiplication:mult_by_ten`)  
@@ -3049,18 +3048,21 @@ whatever happens to the WRM gaps.
 
 #### Y5.B5 Spring Block 1: Multiplication and division B
 
-- **Y5.B5.S1** Multiply up to a 4-digit number by a 1-digit number — PARTIAL. _4.NBT.B.5_  
+- **Y5.B5.S1** Multiply up to a 4-digit number by a 1-digit number — covered. _4.NBT.B.5_  
+  Skills: Multiply 4-Digit by 1-Digit Numbers (Column) (`multiplication:mult_4by1_column`)  
   Partial: Basic Multiplication (`multiplication:multiply`), missing 4-digit × 1-digit (the largest size is 3-digit × 1-digit)  
+  Partial: Area Model: Multiply 4-Digit by 1-Digit (`multiplication:area_model_4by1`), missing the area model with four parts (the column method is mult_4by1_column)  
   Proposal: Long Multiplication and Division (4-digit)  
   Vocabulary: column, exchange, estimate  
 - **Y5.B5.S2** Multiply a 2-digit number by a 2-digit number (area model) — covered. _4.NBT.B.5_  
-  Skills: Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`) {2 × 2}  
+  Skills: Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`) {2 × 2}; Area Model: Multiply 2-Digit by 2-Digit (`multiplication:area_model_2by2`)  
   Vocabulary: partition, area model, partial product, total product  
 - **Y5.B5.S3** Multiply a 2-digit number by a 2-digit number — covered. _4.NBT.B.5_  
   Skills: Basic Multiplication (`multiplication:multiply`) {2-digit × 2-digit}; Write the Placeholder Zero (`multiplication:mult_placeholder_zero`); Multiply 2-Digit by 2-Digit Numbers (Standard Algorithm) (`multiplication:mult_2by2_standard`)  
   Vocabulary: partial product, place holder, exchange  
 - **Y5.B5.S4** Multiply a 3-digit number by a 2-digit number — covered. _5.NBT.B.5, M.EE.5.NBT.5_  
-  Skills: Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`) {2 × 3}; Write the Placeholder Zero (`multiplication:mult_placeholder_zero`)  
+  Skills: Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`) {2 × 3}; Write the Placeholder Zero (`multiplication:mult_placeholder_zero`); Multiply 3-Digit by 2-Digit Numbers (Standard Algorithm) (`multiplication:mult_3by2_standard`)  
+  Partial: Area Model: Multiply 3-Digit by 2-Digit (`multiplication:area_model_3by2`), missing the area model, a 2 x 3 grid (the column method is mult_3by2_standard)  
   Vocabulary: place holder, exchange  
 - **Y5.B5.S5** Multiply a 4-digit number by a 2-digit number — PARTIAL. _5.NBT.B.5, M.EE.5.NBT.5_  
   Partial: Write the Placeholder Zero (`multiplication:mult_placeholder_zero`), missing a 4-digit by 2-digit long multiplication worked to the end  

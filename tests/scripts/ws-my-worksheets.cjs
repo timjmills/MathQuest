@@ -20,6 +20,11 @@
 //   NO-LOSS            a seeded version-1 database (tests / results) and My sets are unchanged after the upgrade and a save.
 //   TOUCH-WIDTH        every control of the screen, the ⋯ menu and the Save dialog ≥ 48 px and hit by a real tap / click at
 //                      its centre; no sideways scroll; at 1280 × 1000, 1366 × 768 (mouse), 1024 × 768, 820 × 1180 (touch).
+//                      At 820 and 1024 every button of the online worksheet's top bar (the bar #wsSaveSheet sits in) has one
+//                      height, 48 px or more (critic r2 N1).
+//   SAVE-LATE          (critic r2 N2) the online worksheet's pageOneItems is held back 5 s, a problem is answered at 4.5 s and
+//                      the sheet is saved: page 1 of the saved sheet is the sheet on screen, or a message the teacher can see
+//                      in the Save dialog (or a toast) says the saved problems are not the ones on screen.
 //   KEYS               (critic r1 F1) on each Save host (Print worksheets, simple print, online worksheet): after every
 //                      Tab and Shift+Tab focus stays in the Save dialog; Esc closes only the dialog, the host stays open,
 //                      and focus returns to that host's Save button.
@@ -42,7 +47,7 @@ const { open } = require('../lib/ws-harness.cjs');
 
 const argv = process.argv.slice(2);
 const arg = (f, d) => { const i = argv.indexOf(f); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : d; };
-const ALL = ['SAVE-REPRODUCE', 'LIBRARY-ROUNDTRIP', 'SHEET-CODE', 'INTERACTIVE-SAME', 'ORGANISE', 'NO-LOSS', 'TOUCH-WIDTH', 'THEME', 'KEYS', 'MENU-REACH', 'CARD-BOX', 'SAVE-LABEL', 'CARD-CONFORM'];
+const ALL = ['SAVE-REPRODUCE', 'LIBRARY-ROUNDTRIP', 'SHEET-CODE', 'INTERACTIVE-SAME', 'ORGANISE', 'NO-LOSS', 'TOUCH-WIDTH', 'THEME', 'KEYS', 'MENU-REACH', 'CARD-BOX', 'SAVE-LABEL', 'CARD-CONFORM', 'SAVE-LATE'];
 const ONLY = arg('--only', '') ? arg('--only', '').split(',').map((s) => s.trim().toUpperCase().replace(/^TOUCH\/WIDTH$|^TOUCH$/, 'TOUCH-WIDTH')) : ALL;
 const WIDTHS = String(arg('--widths', '1280,1366,1024,820')).split(',').map(Number).filter(Boolean);
 const SIZE = { 1280: [1280, 1000, false], 1366: [1366, 768, false], 1024: [1024, 768, true], 820: [820, 1180, true] };
@@ -944,6 +949,12 @@ const CASES = [
                         const r = await page.evaluate((sel) => { const b = document.querySelector(sel); if (!b) return null; const q = b.getBoundingClientRect(); return { w: Math.round(q.width), h: Math.round(q.height) }; }, h.btn);
                         if (!r) finding('TOUCH-WIDTH', `${w}: no Save button on the ${h.id} host`);
                         else if (r.w < 47.5 || r.h < 47.5) finding('TOUCH-WIDTH', `${w}: the ${h.id} Save button is ${r.w}×${r.h} (want ≥ 48 × 48)`);
+                        if (h.id === 'online') {   // (critic r2 N1) the whole top bar: one height, ≥ 48 px
+                            const bar = await page.evaluate((sel) => { const b = document.querySelector(sel); const g = b && b.closest('.game-header'); return g ? [...g.querySelectorAll('button')].map((n) => ({ t: n.textContent.trim().slice(0, 24), h: n.getBoundingClientRect().height })).filter((n) => n.h > 0) : []; }, h.btn);
+                            const list = bar.map((n) => `"${n.t}" ${Math.round(n.h)}`).join(', ');
+                            if (bar.length < 3) finding('TOUCH-WIDTH', `${w}: the online worksheet's top bar has ${bar.length} buttons to measure (${list})`);
+                            else if (bar.some((n) => n.h < 47.5) || Math.max(...bar.map((n) => n.h)) - Math.min(...bar.map((n) => n.h)) > 0.5) finding('TOUCH-WIDTH', `${w}: the online worksheet's top bar buttons are not one height ≥ 48 px: ${list}`);
+                        }
                         await h.close();
                         await sleep(300);
                     }
@@ -960,12 +971,84 @@ const CASES = [
                 }
             }
         }
+
+        /* ---------------------------------------------------------------- SAVE-LATE (last: it reloads the app with a patched module) */
+        if (want('SAVE-LATE')) {
+            const HEAD = 'export async function pageOneItems(rec) {';
+            let patched = 0;
+            const onReq = (req) => {
+                if (!/\/js\/modules\/sheet-library\.js(\?|$)/.test(req.url())) { req.continue().catch(() => {}); return; }
+                const src = fs.readFileSync(path.join(process.env.MQ_ROOT ? path.resolve(process.env.MQ_ROOT) : path.resolve(__dirname, '..', '..'), 'js/modules/sheet-library.js'), 'utf8');
+                if (src.includes(HEAD)) patched++;
+                // the first call after window.__p1Hold is set waits that long; the time it began is kept
+                req.respond({ status: 200, contentType: 'text/javascript; charset=utf-8', body: src.replace(HEAD, `${HEAD} if (window.__p1Hold) { const ms = window.__p1Hold; window.__p1Hold = 0; window.__p1At = performance.now(); await new Promise((r) => setTimeout(r, ms)); window.__p1Done = true; }`) }).catch(() => {});
+            };
+            await page.setViewport({ width: 1280, height: 1000, deviceScaleFactor: 1 });
+            await page.setRequestInterception(true);
+            page.on('request', onReq);
+            try {
+                await visit('/index.html');
+                await libReady();
+                if (!patched) finding('SAVE-LATE', 'sheet-library.js has no pageOneItems to hold back (update HEAD in this check)');
+                const ids0 = await L(async (L) => (await L.listSheets()).map((r) => r.id));
+                await page.evaluate(() => { window.__p1Hold = 5000; });
+                await SAVE_HOSTS[2].open();
+                await page.waitForFunction(() => window.__p1At > 0, { timeout: 20000 });
+                await page.waitForFunction(() => performance.now() - window.__p1At >= 4500, { timeout: 20000, polling: 20 });
+                const typed = await page.evaluate(() => {
+                    const i = [...document.querySelectorAll('#worksheetGrid input')].find((n) => !/^(hidden|button|submit|checkbox|radio)$/.test(n.type) && getComputedStyle(n).visibility === 'visible');
+                    if (!i) return null;
+                    i.focus(); i.value = '3'; i.dispatchEvent(new Event('input', { bubbles: true }));
+                    return { late: !!window.__p1Done, v: i.value };
+                });
+                if (!typed || typed.late) finding('SAVE-LATE', typed ? 'the answer came after the 5 s hold: nothing was tested (a slow machine; run again)' : 'no answer box was on screen at 4.5 s');
+                await page.waitForFunction(() => window.__p1Done === true, { timeout: 20000 });
+                await sleep(300);
+                await click('#worksheetView #wsSaveSheet');
+                await page.waitForSelector('#mwsSave', { timeout: 30000 }).catch(() => {});
+                await sleep(300);
+                const seen = await page.evaluate(async () => {
+                    const { state } = await import('/js/modules/state.js');
+                    const vis = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0 && getComputedStyle(n).visibility === 'visible'; };
+                    const texts = [...document.querySelectorAll('#mwsSave p, [class*="toast"]')].filter(vis).map((n) => n.textContent.trim());
+                    return { qs: (state.worksheetQs || []).map((q) => `${q.text}=${q.ans}`), msg: texts.find((t) => /not the ones on (the |your )?screen/i.test(t)) || '' };
+                });
+                await shot('save-late-1280');
+                await click('#mwsSave [data-mws-save="save"]');
+                let rec = null;
+                for (let i = 0; i < 30 && !rec; i++) { await sleep(400); rec = await L(async (L, ids0) => (await L.listSheets()).find((r) => !ids0.includes(r.id)) || null, ids0); }
+                if (!rec) finding('SAVE-LATE', 'Save on the online worksheet stored no sheet');
+                else {
+                    const p1 = await L(async (L, id) => (await L.pageOneItems(await L.getSheet(id))).map((q) => `${q.text}=${q.ans}`), rec.id);
+                    const same = JSON.stringify(p1) === JSON.stringify(seen.qs);
+                    if (!same && !seen.msg) finding('SAVE-LATE', `the saved sheet is not the one on screen and no message says so (saved: ${p1.slice(0, 2).join(' | ')}; on screen: ${seen.qs.slice(0, 2).join(' | ')})`);
+                    if (same && seen.msg) finding('SAVE-LATE', `the saved sheet IS the one on screen, but a message says it is not ("${seen.msg}")`);
+                    await L(async (L, id) => L.deleteSheet(id), rec.id);
+                }
+                // and a sheet dealt in time carries no such message
+                await SAVE_HOSTS[2].close();
+                await SAVE_HOSTS[2].open();
+                await sleep(1500);
+                await click('#worksheetView #wsSaveSheet');
+                await page.waitForSelector('#mwsSave', { timeout: 30000 }).catch(() => {});
+                await sleep(300);
+                const calm = await page.evaluate(() => { const d = document.querySelector('#mwsSave'); return d ? /not the ones on (the |your )?screen/i.test(d.innerText) : null; });
+                if (calm === null) finding('SAVE-LATE', 'Save opened no dialog on a sheet dealt in time');
+                else if (calm) finding('SAVE-LATE', 'the message shows on a sheet dealt in time (Save keeps that sheet)');
+            } finally {
+                page.off('request', onReq);
+                await page.setRequestInterception(false).catch(() => {});
+            }
+        }
     } catch (e) {
-        if (String(e.message) !== 'no library') { finding(current, `stopped: ${String(e.stack || e).slice(0, 400)}`); const RUN_ORDER = ['NO-LOSS', 'SAVE-REPRODUCE', 'LIBRARY-ROUNDTRIP', 'SHEET-CODE', 'INTERACTIVE-SAME', 'ORGANISE', 'THEME', 'TOUCH-WIDTH', 'KEYS', 'MENU-REACH', 'CARD-BOX', 'SAVE-LABEL', 'CARD-CONFORM']; for (const id of RUN_ORDER.slice(RUN_ORDER.indexOf(current) + 1).filter((k) => ONLY.includes(k))) finding(id, `not run: ${current} stopped the gate`); }
+        if (String(e.message) !== 'no library') { finding(current, `stopped: ${String(e.stack || e).slice(0, 400)}`); const RUN_ORDER = ['NO-LOSS', 'SAVE-REPRODUCE', 'LIBRARY-ROUNDTRIP', 'SHEET-CODE', 'INTERACTIVE-SAME', 'ORGANISE', 'THEME', 'TOUCH-WIDTH', 'KEYS', 'MENU-REACH', 'CARD-BOX', 'SAVE-LABEL', 'CARD-CONFORM', 'SAVE-LATE']; for (const id of RUN_ORDER.slice(RUN_ORDER.indexOf(current) + 1).filter((k) => ONLY.includes(k))) finding(id, `not run: ${current} stopped the gate`); }
     } finally {
         // (the NO-LOSS step opens the origin on a stylesheet, whose page asks for /favicon.ico: that 404 is the harness's own)
         const favOnly = notFound.length > 0 && notFound.every((u) => /^\/favicon\.ico/.test(u));
-        const errs = (problems || []).filter((p) => !/favicon|ERR_ABORTED|net::ERR_FAILED.*(fonts|gsi|jsdelivr)|accounts\.google|cdn\.jsdelivr/.test(p.text) && !(favOnly && /status of 404/.test(p.text)));
+        // (the outside hosts the filter below already lets fail: behind a proxy that refuses them Chrome's text is only "Failed to
+        // load resource: net::ERR_TUNNEL_CONNECTION_FAILED", so the host is read from the message's own address)
+        const outside = (p) => /^Failed to load resource: net::/.test(p.text) && /^https:\/\/(accounts\.google\.com|cdn\.jsdelivr\.net)\//.test(p.url || '');
+        const errs = (problems || []).filter((p) => !outside(p) && !/favicon|ERR_ABORTED|net::ERR_FAILED.*(fonts|gsi|jsdelivr)|accounts\.google|cdn\.jsdelivr/.test(p.text) && !(favOnly && /status of 404/.test(p.text)));
         if (errs.length) finding('CONSOLE', `${errs.length} console / page errors: ${errs.slice(0, 3).map((p) => p.text.slice(0, 160)).join(' | ')}${notFound.length ? ` (404: ${notFound.slice(0, 4).join(', ')})` : ''}`);
         await app.close();
     }

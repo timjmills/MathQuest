@@ -3557,6 +3557,62 @@
   "algebra:multi_step_word test L": {
    "items": 1,
    "reason": "lead 2026-11-13 r9: two-step A-over-B pair 150-200 mm / R1"
+  },
+  "multiplication:mult_2by2_standard reason-it L": {
+   "items": 1,
+   "reason": "L 2-digit multiplier grid + response column > A/B panel; UNDER chosen (lead ruling A9, 2026-11-20)"
+  },
+  "multiplication:mult_3by2_standard reason-it L": {
+   "items": 1,
+   "reason": "L 2-digit multiplier grid + response column > A/B panel; UNDER chosen (lead ruling A9, 2026-11-20)"
+  },
+  "multiplication:area_model_4by1 word-problems L": {
+   "items": 1,
+   "reason": "a 4-part area model + its story is 119 mm at L, the body 227 mm: one a page (lead ruling A9, 2026-11-20)"
+  },
+  "multiplication:area_model_4by1 true-false L": {
+   "items": 1,
+   "reason": "a 4-part area model + its judgement is 117 mm at L, the body 210 mm: one a page (lead ruling A9, 2026-11-20)"
+  },
+  "multiplication:area_model_4by1 reason-it M": {
+   "items": 1,
+   "reason": "A and B are two full worked models: a second item does not fit at M (lead ruling A9 4, 2026-12-31)"
+  },
+  "multiplication:area_model_4by1 reason-it L": {
+   "items": 1,
+   "reason": "the A-over-B item is 149 mm, and 2 a page allows 113.5 mm: one a page (lead ruling A9d, 2026-11-21)"
+  },
+  "multiplication:area_model_2by2 reason-it M": {
+   "items": 1,
+   "reason": "A and B are two full worked models: a second item does not fit at M (lead ruling A9 4, 2026-12-31)"
+  },
+  "multiplication:area_model_2by2 reason-it L": {
+   "items": 1,
+   "reason": "4-part model under-layout; A9b (lead ruling A9b, 2026-11-20)"
+  },
+  "multiplication:area_model_2by2 word-problems L": {
+   "items": 1,
+   "reason": "4-part model under-layout; A9b (lead ruling A9b, 2026-11-20)"
+  },
+  "multiplication:area_model_2by2 true-false L": {
+   "items": 1,
+   "reason": "4-part model under-layout; A9b (lead ruling A9c item 2, 2026-11-20)"
+  },
+  "multiplication:area_model_3by2 reason-it M": {
+   "items": 1,
+   "reason": "A and B are two full worked models: a second item does not fit at M (lead ruling A9 4, 2026-12-31)"
+  },
+  "multiplication:area_model_3by2 reason-it L": {
+   "items": 1,
+   "reason": "4-part model under-layout; A9b (lead ruling A9b, 2026-11-20)"
+  },
+  "multiplication:area_model_3by2 true-false L": {
+   "items": 1,
+   "reason": "4-part model under-layout; A9b (lead ruling A9b, 2026-11-20)"
+  },
+  "multiplication:area_model_3by2 word-problems L": {
+   "items": 1,
+   "reason": "4-part model under-layout; A9b (lead ruling A9b, 2026-11-20)"
   }
  },
  "sizeOrderOpts": [

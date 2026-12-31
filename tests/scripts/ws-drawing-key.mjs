@@ -99,6 +99,7 @@ function selfTest() {
     eq('svg primitive kinds kept, coordinates dropped', [skeletonOfHtml('<svg><line x1="1"/></svg>') === skeletonOfHtml('<svg><line x1="9"/></svg>'), skeletonOfHtml('<svg><line/></svg>') === skeletonOfHtml('<svg><circle/></svg>')], [true, false]);
     eq('an icon (unclassed g in svg) is one glyph: a ball and an apple are one drawing', skeletonOfHtml('<svg class="k1-svg"><g><circle/><path/></g><g><circle/><path/></g></svg>') === skeletonOfHtml('<svg class="k1-svg"><g><path/></g><g><path/></g></svg>'), true);
     eq('a classed group inside svg keeps its primitives', skeletonOfHtml('<svg><g class="hands"><line/></g></svg>') === skeletonOfHtml('<svg><g class="hands"><circle/></g></svg>'), false);
+    eq('E1 glyphs: × and ÷ are operators, not letters', [glyphsOf('6 × 7'), glyphsOf('42 ÷ 7'), glyphsOf('6 &times; 7'), glyphsOf('42 &divide; 7'), glyphsOf('3 ≤ 4'), glyphsOf('é à')], ['×', '÷', '×', '÷', '≤', '']);
     eq('glyphs: words and digits masked, operators kept', [glyphsOf('Tom has 5 apples.'), glyphsOf('34 + 25 = '), glyphsOf('12 &minus; 3'), glyphsOf('Ninety-two'), glyphsOf('3 x 4')], ['', '+=', '−', '', '×']);
     // the verdict: a hand-kept key (kind only, the r2 shape) FAILS on op / unknown / regroup / rows; the skeleton key passes
     const corpus = [{ rows: [36], b: 21, op: '-' }, { rows: [36], b: 21, op: '*' }, { rows: [12, 40, 33], b: 21, op: '+', regroup: 'add' }, { rows: [36], b: 21, op: '+', unknown: 2 }];

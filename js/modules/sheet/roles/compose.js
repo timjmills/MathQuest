@@ -744,6 +744,24 @@ export function assemble(role, input, frame, pages, extra = {}) {
     return out;
 }
 
+/**
+ * How a page writes this item's whole numbers in RUNNING TEXT - the True or False? sentence, "The answer is", the short key
+ * (lf-ops-sizes critic r1 F14, NUM-FMT): a provider that declares `groupText` gets the comma of its own step text ("24,976"); any other
+ * item keeps the text as it is. Never used for a digit track or an answer box.
+ */
+export function runningText(it) {
+    const q = (it && it.q) || {};
+    let on = false;
+    try { on = getProvider(q.categoryId || '', q.skillId || '').groupText === true; } catch (e) { on = false; }
+    return on ? (v) => String(v).replace(/(?<![\d.,])\d{4,}(?![\d,])/g, (d) => Number(d).toLocaleString('en-US')) : (v) => v;
+}
+
+/**
+ * The item whose wrong answer a thinking role draws, with the role's choice of error (`wrongPick`, lf-ops-sizes critic r2 N4): a provider
+ * that reads it shows that kind of error; every other provider ignores it.
+ */
+export const pickWrong = (it, k) => Object.assign({}, it, { q: Object.assign({}, it.q, { wrongPick: k }) });
+
 /** Items of one pool, in order. */
 export const poolItems = (input, id) => (input.items || []).filter((it) => (it.pool || 'main') === id);
 

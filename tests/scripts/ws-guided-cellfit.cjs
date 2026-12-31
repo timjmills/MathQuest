@@ -14,12 +14,21 @@
 // multiset difference of whole-number tokens, the hint's own text left out). The circled sign may stay (the designed Step-1 trace):
 // "Step 1: circle +. ___ + ___ = ___." passes, "22 + 14 = 36" and "22 + 14 = ___" fail. --skills widens it (passed-skill sweep);
 // --fixture judges recorded rows [{key, hint, boxes}]. A number printed in the try's own question text (the pupil cell's text
-// outside the hint) is GIVEN, not a secret, and is exempt (lead ruling 2026-11-20, lf-roles r18: "932 and 932" on compare).
+// outside the hint; an area model's part numbers round its edges too) is GIVEN, not a secret, and is exempt (lead ruling 2026-11-20, lf-roles r18: "932 and 932" on compare).
 // HINT-OVERMASK (--only HINT-OVERMASK; lead ruling 2026-11-20, lf-roles r18): a Guided hint may not show a gap "___" where its
 // unmasked source (hintOf(it, {raw: true}), the same pick) had a number printed in the try's question text (q.text): the W2
 // mask blanked given story numbers ("The numbers are 4 and 9." -> "The numbers are ___ and ___."). Default sweep: the two-step
 // presets plus the passed word-work and place-value skills it changed; --skills overrides. --fixture rows [{key, hint, raw, q,
 // drawn}] (drawn: a place-value cell's printed numeral and its digits, also given).
+// LINE-ORPHAN (--only LINE-ORPHAN; critic lf-roles r13/r14 y2, "cookies."): a Guided Model's worked line (.mq-worklines li) that wraps
+// never ends on a lone word or number: its last printed line holds two or more.
+// GUIDED-TAB (--only GUIDED-TAB; critic lf-engine-vocabfix-r1 m1): Guided cells carry no number (CL-14), so a try either shows a number
+// tab or its work starts at the cell's own pad: no block over 60 % of the cell's width pads its left a tab's width (4.7 mm, the 5 mm tab
+// at M) more than its right.
+// Both run on --skills (`all` = every live skill; default the two-step presets), M / L, seeds 1 and 2, against the shrink-only pin
+// tests/fixtures/guided-lines.json (findings on master the day the rules landed): LINE-ORPHAN = lines per skill and size, GUIDED-TAB =
+// skill and size. Over the pin FAILS; a judged skill now under its pin FAILS until the pin comes down. --no-pins ignores the pin;
+// --write-pins rewrites it from a `--skills all` run.
 // Prints `ws-guided-cellfit: OK` / `FAIL (n)`.
 const path = require('path');
 const H = require(path.join(__dirname, '..', 'lib', 'ws-harness.cjs'));
@@ -71,6 +80,67 @@ function judgeUniform(rows) {
     }
     if (kinds.size > 1) bad.push(`HINT-UNIFORM: ${kinds.size} hint kinds on the first tries (${[...kinds].map(([k, at]) => `"${k}" ${at}`).join(', ')})`);
     return [bad, notes];
+}
+const LINE_PIN_FILE = path.join(__dirname, '..', 'fixtures', 'guided-lines.json');
+const LINE_SEEDS = [1, 2];
+/** LINE-ORPHAN and GUIDED-TAB over the Guided pages of --skills, less the pins. */
+async function judgeLines(app) {
+    const fs = require('fs');
+    const all = SKILLS.join() === 'all';
+    const live = await app.page.evaluate(() => Object.entries(window.SKILLS).flatMap(([c, l]) => l.filter((s) => !s.retired).map((s) => `${c}:${s.v}`)));
+    const keys = all ? live : SKILLS;
+    // (the engine rules sheetDocument prints with, so a line wraps here as it wraps on paper)
+    await app.page.evaluate(() => { const m = /<style data-mq-sheet-engine>([\s\S]*?)<\/style>/.exec(window.sheetDocument('', 't')); const st = document.createElement('style'); st.textContent = m[1]; document.head.appendChild(st); });
+    const rows = [], out = [];
+    for (let i = 0; i < keys.length; i += 10) rows.push(...await app.page.evaluate(async (ks, SIZES, SEEDS) => {
+        const res = [];
+        for (const k of ks) for (const size of SIZES) for (const seed of SEEDS) {
+            const [categoryId, skillId] = k.split(':');
+            let b;
+            try { b = await window.buildSheet({ role: 'guided', sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed, key: false }); } catch (e) { b = { error: e.message }; }
+            if (b.error) { res.push({ k, size, seed, rule: 'ERROR', text: b.error }); continue; }
+            const d = document.createElement('div'); d.innerHTML = b.pupilHtml; document.body.appendChild(d); await document.fonts.ready;
+            for (const li of d.querySelectorAll('.mq-worklines li')) {
+                const words = [];
+                const w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+                while (w.nextNode()) for (const m of w.currentNode.textContent.matchAll(/\S+/g)) {
+                    const g = document.createRange(); g.setStart(w.currentNode, m.index); g.setEnd(w.currentNode, m.index + m[0].length);
+                    const r = g.getClientRects()[0]; if (r) words.push({ t: m[0], y: (r.top + r.bottom) / 2 });
+                }
+                const half = (parseFloat(getComputedStyle(li).lineHeight) || 16) / 2;
+                const last = words[words.length - 1];
+                if (words.length > 1 && words.filter((x) => Math.abs(x.y - last.y) < half).length === 1) res.push({ k, size, seed, rule: 'LINE-ORPHAN', text: `"${li.textContent.trim()}" ends on a line holding only "${last.t}"` });
+            }
+            const TAB = 4.7 * 96 / 25.4;
+            [...d.querySelectorAll('.ws-page')].forEach((pg, pi) => {
+                const hits = [...pg.querySelectorAll('[data-ws-cell]')].filter((c) => !c.parentElement.closest('[data-ws-cell]') && !c.querySelector('.ws-modeltab, .ws-tab, .ws-letter')).map((c) => {
+                    const cw = c.getBoundingClientRect().width;
+                    return [...c.querySelectorAll('*')].find((e) => { const s = getComputedStyle(e); return parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) >= TAB && e.getBoundingClientRect().width > 0.6 * cw; });
+                }).filter(Boolean);
+                if (hits.length) res.push({ k, size, seed, rule: 'GUIDED-TAB', text: `p${pi + 1}: ${hits.length} unnumbered tries indented ${(parseFloat(getComputedStyle(hits[0]).paddingLeft) * 25.4 / 96).toFixed(1)} mm (.${String(hits[0].getAttribute('class') || hits[0].tagName).trim().split(/\s+/).join('.')})` });
+            });
+            d.remove();
+        }
+        return res;
+    }, keys.slice(i, i + 10), SIZES, LINE_SEEDS));
+    for (const r of rows.filter((x) => x.rule === 'ERROR')) out.push(`LINES ${r.k} guided ${r.size} seed ${r.seed}: ${r.text}`);
+    const pins = argv.includes('--no-pins') ? {} : JSON.parse(fs.readFileSync(LINE_PIN_FILE, 'utf8'));
+    for (const rule of ['LINE-ORPHAN', 'GUIDED-TAB'].filter(on)) {
+        const mine = rows.filter((x) => x.rule === rule), n = {};
+        for (const r of mine) { const id = `${r.k} ${r.size}`; n[id] = rule === 'GUIDED-TAB' ? 1 : (n[id] || 0) + 1; }
+        const pin = (pins[rule] && pins[rule].pages) || {};
+        console.log(`  ${rule}: ${Object.keys(n).length} skill x size pages, ${mine.length} findings on ${keys.length} skill(s) (pin: ${Object.keys(pin).length} pages)`);
+        if (argv.includes('--write-pins')) {
+            if (!all || SIZES.join() !== 'M,L') throw new Error('--write-pins needs --skills all at M,L');
+            const f = JSON.parse(fs.readFileSync(LINE_PIN_FILE, 'utf8'));
+            f[rule].pages = Object.fromEntries(Object.keys(n).sort().map((id) => [id, n[id]]));
+            fs.writeFileSync(LINE_PIN_FILE, `${JSON.stringify(f, null, 1)}\n`);
+            continue;
+        }
+        for (const id of Object.keys(n)) if (n[id] > (pin[id] || 0)) out.push(...mine.filter((r) => `${r.k} ${r.size}` === id).map((r) => `${rule} ${r.k} guided ${r.size} seed ${r.seed}: ${r.text}${pin[id] ? ` (${n[id]} found, pin ${pin[id]})` : ''}`));
+        for (const id of Object.keys(pin)) if ((n[id] || 0) < pin[id] && keys.includes(id.split(' ')[0]) && SIZES.includes(id.split(' ')[1])) out.push(`${rule} pin ${id} is ${pin[id]}, now ${n[id] || 0}: lower it in ${path.basename(LINE_PIN_FILE)}`);
+    }
+    return out;
 }
 if (FIXTURE) {
     const fx = JSON.parse(require('fs').readFileSync(path.resolve(FIXTURE), 'utf8'));
@@ -130,10 +200,14 @@ if (FIXTURE) {
                 const pp = [...P1.querySelectorAll('.ws-page')], kp = [...K1.querySelectorAll('.ws-page')];
                 pp.forEach((pg, pi) => { const kc = kp[pi] ? top(kp[pi]) : []; top(pg).forEach((c, ci) => {
                     const h = c.querySelector('.mq-hintline'); if (!h || !kc[ci]) return;
-                    const hint = h.textContent.trim();
-                    const pupil = nums(c.textContent.replace(h.textContent, ''));
+                    // (an area model prints its numbers side by side - "1,000" "300" - so its text is read one printed number at a time,
+                    // commas out: joined, "1000300" hid the edge numbers the try PRINTS, which are given; lf-ops sizes r3 area F5)
+                    const amod = c.matches('[data-ws-cell="area-model"]') || !!c.querySelector('.ws-ops-area-model');
+                    const apart = (el) => { const o = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let t = w.nextNode(); t; t = w.nextNode()) if (!t.parentElement.closest('.mq-hintline, style')) o.push(...nums(t.data.replace(/(\d),(?=\d{3})/g, '$1'))); return o; };
+                    const hint = amod ? h.textContent.trim().replace(/(\d),(?=\d{3})/g, '$1') : h.textContent.trim();
+                    const pupil = amod ? apart(c) : nums(c.textContent.replace(h.textContent, ''));
                     const kh = kc[ci].querySelector('.mq-hintline');
-                    const boxes = nums(kh ? kc[ci].textContent.replace(kh.textContent, '') : kc[ci].textContent).slice();
+                    const boxes = amod ? apart(kc[ci]) : nums(kh ? kc[ci].textContent.replace(kh.textContent, '') : kc[ci].textContent).slice();
                     for (const n of pupil) { const i = boxes.indexOf(n); if (i > -1) boxes.splice(i, 1); }
                     out.push({ key: `${k} guided ${size} seed ${seed} p${pi + 1} cell ${ci + 1}`, hint, boxes: [...new Set(boxes)], given: [...new Set(pupil)] });
                 }); });
@@ -169,6 +243,7 @@ if (FIXTURE) {
         }, OM, SIZES, SEEDS);
         bad.push(...judgeOvermask(rows));
     }
+    if (on('LINE-ORPHAN') || on('GUIDED-TAB')) bad.push(...await judgeLines(app));
     bad.forEach((x) => console.log('  ' + x));
     console.log(bad.length ? `ws-guided-cellfit: FAIL (${bad.length})` : 'ws-guided-cellfit: OK');
     process.stdout.write("", () => process.exit(bad.length ? 1 : 0));   // (a long FAIL list is flushed before exit: ws-backtest reads the last line)

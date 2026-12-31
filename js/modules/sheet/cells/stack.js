@@ -249,6 +249,7 @@ export function needsRegroup(p, t) {
     return false;
 }
 
+const isTimes = (op) => op === '*' || op === 'x' || op === '×';
 /**
  * AK-2 (owner ruling 2026-09-25: keys FILL the regroup / carry boxes): the full written working of
  * a column sum or difference, one entry per track. Addition: the carry written over each column
@@ -267,6 +268,16 @@ export function regroupWorking(p, t) {
             let sum = carry;
             for (const x of ops) { const d = x.length - 1 - o; if (d >= 0) sum += Number(x[d]) || 0; }
             carry = Math.floor(sum / 10);
+        }
+    } else if (isTimes(p.op) && ops.length === 2 && /^\d+$/.test(ops[1]) && ops[1].length === 1) {
+        // (critic sizes r3 F1, AK-2: a column multiplication by a 1-digit number carries too - the number regrouped out of a place,
+        // written over the next digit of the top number, as providers/multiplication.js columnMultiply writes it. The last place's
+        // whole product goes in the answer row, so nothing is written past the top number's own digits.)
+        const A = ops[0];
+        let carry = 0;
+        for (let o = 0; o < A.length; o++) {
+            if (carry) vals[t - 1 - o] = String(carry);
+            carry = Math.floor((Number(A[A.length - 1 - o]) * Number(ops[1]) + carry) / 10);
         }
     } else if (p.op === '-' || p.op === '−') {
         const [A, B] = ops;
@@ -392,7 +403,12 @@ register('stack', {
         // The scaffold ladder (section 2.5) decides what is drawn, never the generator (SCC-Q10).
         const { level, heads, regroup } = scaffoldOf(p, ctx);
         const t = tracksOf(p);
-        const shown = ctx.state === 'wrong' ? (ctx.wrong && ctx.wrong.value) : value;
+        // (a shown value is written in DIGIT TRACKS: a thousands comma or any other grouping mark - "21,763" from a page that
+        // writes its big numbers with commas - would take a track of its own and move every digit left of its place. The
+        // column's places ARE the grouping, so the marks are dropped here, whoever formatted the value; lf-ops sizes N-round,
+        // critic r2 N2, COLUMN-NO-GROUP)
+        const shown0 = ctx.state === 'wrong' ? (ctx.wrong && ctx.wrong.value) : value;
+        const shown = typeof shown0 === 'string' ? shown0.replace(/(\d)[,'\u2019\u00a0\u2009\u202f](?=\d)/g, '$1') : shown0;
         // SCC-T10: geometry is identical across states, so the ANSWER ZONE's shape is chosen by
         // the scaffold level alone and the state only decides what ink goes in it. A Guided or
         // Model cell keeps its digit boxes in every state and the digits sit inside them; an
@@ -481,7 +497,7 @@ register('stack', {
         // AK-2 (owner, 2026-09-25): the key carries the working the boxes hold - still ungraded.
         const topDigits = String((p.operands || [p.a])[0] ?? '').length;
         const work = regroupWorking(p, t);
-        const kind = p.op === '-' || p.op === '−' ? 'sub' : p.op === '+' ? 'add' : null;
+        const kind = p.op === '-' || p.op === '−' ? 'sub' : p.op === '+' || isTimes(p.op) ? 'add' : null;
         for (const i of regroupTracks('add', t, topDigits, p.carryTop)) slots[`regroup-${i}`] = { value: kind === 'add' ? (work.vals[i] || '') : '', graded: false };
         for (const i of regroupTracks('sub', t, topDigits)) slots[`regroup-${i}`] = { value: kind === 'sub' ? (work.vals[i] || '') : '', graded: false };
         if (p.check && isSub(p)) {

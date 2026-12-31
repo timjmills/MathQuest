@@ -74,7 +74,12 @@ async function openUnlocked({ seed, viewport, pagePath, protocolTimeout }, relea
   await page.setViewport(viewport);
   const problems = [];
   page.on('pageerror', e => problems.push({ type: 'pageerror', text: e.message }));
-  page.on('console', m => { if (m.type() === 'error') problems.push({ type: 'console.error', text: m.text() }); });
+  // A cloud container's proxy refuses an outside host (cdn.jsdelivr.net) before any request leaves: Chrome logs that as
+  // ERR_TUNNEL_CONNECTION_FAILED, and ws-boot-smoke / ws-lesson-player / ws-student-opts then failed on master too (2026-12-31).
+  // It says nothing about the app, so it goes to `blocked`, not `problems`; the app's own files never pass the proxy.
+  const blocked = [];
+  const refused = m => /net::ERR_TUNNEL_CONNECTION_FAILED/.test(m.text()) && !((m.location() || {}).url || '').startsWith(base);
+  page.on('console', m => { if (m.type() === 'error' && refused(m)) blocked.push((m.location() || {}).url || m.text()); else if (m.type() === 'error') problems.push({ type: 'console.error', text: m.text(), url: (m.location() || {}).url || '' }); });
   // A font load (a .woff/.woff2 file or its css/fonts/ stylesheet) the browser cancels (net::ERR_ABORTED: the document reloaded or was replaced mid-load) is not a missing
   // file; ws-teacher-shell failed 4 of 6 timed deploy runs on aborted Andika loads (2026-10-23). Any other failure counts.
   page.on('requestfailed', r => {
@@ -93,7 +98,7 @@ async function openUnlocked({ seed, viewport, pagePath, protocolTimeout }, relea
   await page.evaluate(() => Promise.all([window.__mqLoadDeferred, window.__mqLoadWorksheet].filter(Boolean).map((f) => f().then(() => true, () => false))));
   await page.evaluate(() => document.fonts && document.fonts.ready);
   const close = async () => { try { await browser.close(); if (server) await new Promise(r => server.close(r)); } finally { release(); } };
-  return { browser, page, base, problems, close };
+  return { browser, page, base, problems, blocked, close };
 }
 
 async function waitFor(page, fn, timeout = 15000, label = 'condition') {

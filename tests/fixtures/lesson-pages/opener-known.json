@@ -1,0 +1,6 @@
+{
+ "about": "LESSON-OPENER-SAME pairs that are real and wait for their lane. Shrink-only: take a pair off when its lessons open on different items.",
+ "pairs": {
+  "Y4.B14.S4/Y4.B14.S5": "lf-builds: geo_rotate has a small shape set, so two seeds deal the same figure (only the order of A-D differs)"
+ }
+}

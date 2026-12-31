@@ -1584,7 +1584,8 @@ function _firstWriteBox(visualAid) {
             .find((el) => !el.disabled && el.getAttribute('data-mq-kind') !== 'regroup' && !(el.classList.contains('mq-wwork') && el.getAttribute('data-mq-expect') === ''));
         if (box) return box;
     }
-    return visualAid.querySelector('input.mq-cellslot');
+    // (SP-20, critic sizes r3 F10: a long multiplication starts in the ones box of its first partial row)
+    return visualAid.querySelector('.ws-ops-longmult input.mq-opswork-row') || visualAid.querySelector('input.mq-cellslot');
 }
 
 // The answer slot's shape and blank width (section 6, SL-2).
