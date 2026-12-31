@@ -9,6 +9,7 @@
 //                           (id0, id1 ...) and every reference to them (for, aria-*, href="#..",
 //                           url(#..)) follows, so the same content hashes the same across runs;
 //                           live input values and focus are not serialised (outerHTML never is).
+//   lookHostInPage          runs IN THE PAGE: the boxes and styles of one screen host (what a CSS-only change moves)
 //   measurePagesInPage      runs IN THE PAGE: per printed page, the numbers a critic reads beside it
 //                           (digit size, answer-slot sizes, the largest empty band in a cell, free
 //                           space at the foot of the page)
@@ -60,12 +61,38 @@ function ruleText(buf) {
     return out.join('\n');
 }
 
+/**
+ * The sections a critic grades AGAINST (owner 2026-12-31, narrow re-checks). RUBRIC's and LESSONS_LEARNED's process sections
+ * (who reviews, which pages, how a lane runs, the per-round finding logs) say nothing about what an 8 is, and every lane
+ * appends to LESSONS_LEARNED after every round: hashed whole, each round made every score of the round before it stale, and
+ * a narrow re-check graded everything again. The criteria, anchors, caps, the bar questions and the failure classes count,
+ * byte for byte; the other four files count whole.
+ */
+const PROCESS_SECTION = /^## (?:How a page counts as graded|Batch critic|Narrow re-check|Near-miss re-check|The benchmark)\b/;
+const GRADING_SECTION = {
+    'design/audit/RUBRIC.md': (h) => !PROCESS_SECTION.test(h),
+    'design/audit/LESSONS_LEARNED.md': (h) => /^## The recurring failure classes|^### L\d+\b/.test(h),
+};
+function gradingText(file, buf) {
+    const keep = GRADING_SECTION[file];
+    const text = ruleText(buf);
+    if (!keep) return text;
+    let on = file.endsWith('RUBRIC.md');   // the text above the first heading: RUBRIC's bar yes, LESSONS_LEARNED's preface no
+    let level2 = on;
+    return text.split('\n').filter((l) => {
+        // a ### under a dropped ## is dropped with it, unless it is a grading section of its own
+        if (/^## /.test(l)) on = level2 = keep(l);
+        else if (/^### /.test(l)) on = file.endsWith('RUBRIC.md') ? level2 : keep(l);
+        return on;
+    }).join('\n');
+}
+
 /** {version, files: {path: sha256-16}} for the rule-set files in `root` (default this checkout). */
 function ruleSetVersion(root = REPO) {
     const files = {};
     for (const f of RULE_SET_FILES) {
         const p = path.join(root, f);
-        files[f] = fs.existsSync(p) ? sha(ruleText(fs.readFileSync(p, 'utf8'))).slice(0, 16) : 'missing';
+        files[f] = fs.existsSync(p) ? sha(gradingText(f, fs.readFileSync(p, 'utf8'))).slice(0, 16) : 'missing';
     }
     return { version: sha(RULE_SET_FILES.map((f) => `${f}:${files[f]}`).join('\n')).slice(0, 16), files };
 }
@@ -118,6 +145,30 @@ function canonicalHostInPage(selector) {
         }
     }
     return c.outerHTML.replace(/>\s+</g, '><').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * IN THE PAGE. How one host LOOKS, as text: every visible element's box (relative to the host, whole px) and the styles that
+ * draw it. A screenshot cannot be compared (the timer and the streak move in it), and the DOM hash misses a CSS-only fix;
+ * this is what a narrow re-check compares on a screen host. '' when the host is missing.
+ */
+function lookHostInPage(selector) {
+    const root = document.querySelector(selector);
+    if (!root) return '';
+    const skip = '[id*="imer"], [class*="timer"], [class*="Timer"], .xp-display, .streak-display';
+    const PROPS = ['color', 'backgroundColor', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'lineHeight', 'textAlign', 'textDecorationLine', 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'opacity', 'stroke', 'strokeWidth', 'strokeDasharray', 'fill', 'boxShadow', 'transform'];
+    // a fade or a pulse caught half way is not the drawing (the screenshot is already taken)
+    for (const a of root.getAnimations({ subtree: true })) { try { a.finish(); } catch (e) { a.cancel(); } }
+    const o = root.getBoundingClientRect();
+    const out = [];
+    for (const el of [root, ...root.querySelectorAll('*')]) {
+        if (el.closest(skip)) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const r = el.getBoundingClientRect();
+        out.push([el.tagName, Math.round(r.left - o.left), Math.round(r.top - o.top), Math.round(r.width), Math.round(r.height), ...PROPS.map((k) => cs[k])].join('|'));
+    }
+    return out.join('\n');
 }
 
 /**
@@ -253,4 +304,38 @@ function matchGrade(rec, pages) {
     return own.filter((p) => p.kind === 'print' && p.role === role && (!size || p.size === size) && (!part || p.part === part) && (!optsKey || p.optsKey === optsKey));
 }
 
-module.exports = { REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };
+/**
+ * THE NARROW RE-CHECK (owner 2026-12-31: "after a fix, a fresh reviewer looks at what failed plus a sample for new faults";
+ * the bar is unchanged). Splits this render's pages against the round just graded:
+ *   failed    graded last round with any score under 8 (or a hard cap): graded again in full, changed or not
+ *   changed   its DOM hash differs, or its PICTURE does (`pixelHash`: a CSS-only fix moves the drawing, not the DOM), or the
+ *             earlier round kept no picture hash to compare
+ *   added     not rendered last round
+ *   stale     its score no longer stands (the grading rules changed, or it is more than 2 rounds old)
+ *   ungraded  rendered last round, never graded
+ *   standing  8 or more on all four, nothing changed: carries its score, and is what the fresh sample is drawn from
+ * Pure.
+ */
+function recheckSplit(records, old, ctx) {
+    const was = new Map(old.map((p) => [p.id, p]));
+    const now = new Set(records.map((p) => p.id));
+    const out = { failed: [], changed: [], added: [], stale: [], ungraded: [], standing: [], removed: old.filter((p) => !now.has(p.id)) };
+    for (const p of records) {
+        const w = was.get(p.id);
+        if (!w) { out.added.push({ ...p, why: 'new page' }); continue; }
+        const q = { ...p, scores: w.scores, scoreSource: w.scoreSource, defects: w.defects };
+        const min = w.scores ? minScore(w.scores) : null;
+        const lastFail = w.scores && (!(min >= 8) || (w.caps || []).length);
+        const dom = w.contentHash !== p.contentHash, px = w.pixelHash !== p.pixelHash || !p.pixelHash;
+        if (lastFail) out.failed.push({ ...q, why: `failed last round (${Number.isFinite(min) ? `lowest ${min}` : 'a score is missing'}${(w.caps || []).length ? `, cap ${w.caps.join(' ')}` : ''})${dom || px ? '' : ' and NOTHING CHANGED on it'}` });
+        else if (!w.scores) out.ungraded.push({ ...q, why: 'never graded' });
+        else if (dom || px) out.changed.push({ ...q, was: w.contentHash, why: dom ? 'content changed' : !w.pixelHash || !p.pixelHash ? 'no picture hash to compare' : 'looks different (same content: a style change)' });
+        else {
+            const st = scoreStatus(q, ctx);
+            if (st.state === 'scored') out.standing.push({ ...q, why: st.why }); else out.stale.push({ ...q, why: st.why });
+        }
+    }
+    return out;
+}
+
+module.exports = { recheckSplit, gradingText, REPO, RULE_SET_FILES, ruleSetVersion, contentHash, canonicalPagesInPage, canonicalHostInPage, lookHostInPage, measurePagesInPage, scoreStatus, minScore, seededSample, matchGrade };

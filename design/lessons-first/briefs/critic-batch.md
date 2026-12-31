@@ -1,7 +1,7 @@
 # Critic brief template — BATCH critic: 3–6 skills on ONE already-passed template
 
 Owner rule (2026-11-13, CLAUDE.md "Fastest-implementation plan" item 3): batch critics, 3–6 same-template skills per
-critic run. Each skill in the batch is on the copy-light route (item 2), so this brief is `critic-copy-light.md` run once
+critic run, every time look-alikes are ready together (owner, 2026-12-31; `ws-review-plan` forms the groups). Each skill in the batch is on the copy-light route (item 2), so this brief is `critic-copy-light.md` run once
 for several skills: read that brief whole; this one only adds what changes. RUBRIC.md "How a page counts as graded" →
 "Batch route" is the rule. **A batch never holds a template's FIRST skill** (that one gets the full critic).
 
@@ -24,6 +24,11 @@ Template: `<template>`. Anchor(s): `<anchor cat:skill>` (`js/modules/redesign-pa
    values and at least two pages; the screen pages cover every width 1280 / 1366 / 820 / 1024 across the batch. Grade
    exactly those pages: `node tests/scripts/ws-grade-render.cjs --sample <logs>/copy-light-batch-sample.json --out <dir>`
    renders each with its own role, size, seed, host, width and opts.
+
+## Step 1 — same drawing?
+
+`critic-copy-light.md` "Step 1", for every skill, before you grade any. A skill whose drawing differs from the anchor's leaves the
+batch for a full critic; the others go on.
 
 ## What you grade
 

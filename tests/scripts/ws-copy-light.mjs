@@ -13,6 +13,10 @@
 //   ... --root <tree>              the app tree to read (default MQ_ROOT, else this repository)
 //   node tests/scripts/ws-copy-light.mjs --self-test                   # eligibility, batch and sample cases, no app
 //
+// THE VERDICT (owner 2026-12-31): ELIGIBLE = NOMINATED for the shared look-alike review (lookAlike() below): every template S
+//   draws has an anchor that shares at least one exact drawing and whose card offers S's roles and hosts. The critic then
+//   confirms the drawing by eye, S's pages beside the anchor's (<sample>-anchor.json), before it grades anything; a different
+//   drawing goes to a FULL critic. The strict all-drawings-anchored rule below (eligibility()) is kept in --json as `eligible`.
 // ELIGIBILITY (per skill S)
 //   - S's DRAWINGS are what its generator emits: the kit cell template (q.cell.template through print-generate's
 //     kitCellSpec) drawn as a SKELETON (drawingOf: template + a hash of the rendered cell's normalised skeleton, so
@@ -133,22 +137,88 @@ export function eligibility(info, passed) {
 }
 
 /**
- * COPYLIGHT-ADVISORY (lead decision 2026-11-13, design/lessons-first/LEAD_DECISIONS.md; evidence critic-lf-tools-r3.md):
- * the drawing identity behind eligibility failed three critic rounds (r1 B1, r2 D1, r3 E1-E4), so the verdict is ADVISORY.
- * The tool still prints ELIGIBLE / NOT ELIGIBLE and writes the sample, but the critic route of EVERY skill is FULL: no review
- * is skipped on this tool's say-so until template-declared drawing keys land (QUEUE.md, parked under the FOCUS rule).
+ * THE LOOK-ALIKE ROUTE (owner 2026-12-31: "review look-alikes together ... skills that reuse an approved drawing can share one
+ * lighter review, 3 to 6 at a time ... using it every time"; the 8/10 bar is unchanged).
+ *
+ * COPYLIGHT-ADVISORY (lead 2026-11-13, critic-lf-tools-r3.md) stays true of the KEY: the skeleton hash alone never decides that
+ * two drawings are the same (it is too coarse for some templates and too fine for others). So the tool only NOMINATES, and the
+ * critic's own eyes decide: a nominated skill's pages are rendered beside its anchor's pages, and the critic's FIRST step is
+ * "same drawing?" (critic-copy-light.md "Step 1"). A skill whose drawing differs leaves the shared review for a full critic.
+ *
+ * A skill is NOMINATED when no item draws the legacy cell or errors, and for EVERY template it draws one skill in
+ * redesign-passed.js (not itself) draws that template, shares at least one exact drawing (skeleton) of it, and has a signed card
+ * offering every role and screen host the skill offers. `confirm` lists its drawings the anchor never drew: the critic opens
+ * those first. No shared drawing at all = a new drawing = the FULL critic, as before. Pure.
+ * -> {skill, lookAlike, anchors: [{template, anchor, shared, confirm: [drawing..]}], reasons: [..]}
  */
-export const ADVISORY = { on: true, id: 'COPYLIGHT-ADVISORY', why: 'lead 2026-11-13: eligibility is advisory; every skill takes the FULL critic' };
-/** The critic a skill takes: 'FULL' always while ADVISORY is on, else 'NARROW' when eligible. Pure. */
-export function criticRoute(v) { return ADVISORY.on ? 'FULL' : (v && v.eligible ? 'NARROW' : 'FULL'); }
+export const ADVISORY = { on: true, id: 'COPYLIGHT-ADVISORY', why: 'the drawing key only nominates; the critic confirms the drawing beside the anchor first' };
+export function lookAlike(info, passed) {
+    const t = info.templates || {};
+    const reasons = [];
+    if (t.error) reasons.push(`generation errored on ${t.error}/${info.items || '?'} item(s)`);
+    if (t.legacy) reasons.push(`draws the legacy cell on ${t.legacy}/${info.items || '?'} item(s): no kit template, never passed`);
+    const mine = templatesOf(info);
+    if (!mine.length && !reasons.length) reasons.push('draws no kit template');
+    const anchors = [];
+    for (const T of [...new Set(mine.map(templateOfDrawing))]) {
+        const own = mine.filter((d) => templateOfDrawing(d) === T);
+        const cands = passed.filter((p) => p.key !== info.key).map((p) => {
+            const missing = [...(info.roles || []).filter((r) => !(p.roles || []).includes(r)), ...(info.hosts || []).filter((h) => !(p.hosts || []).includes(h))];
+            return { p, shared: own.filter((d) => (p.templates || {})[d] > 0), draws: templatesOf(p).some((d) => templateOfDrawing(d) === T), missing };
+        }).filter((c) => c.draws);
+        if (!cands.length) { reasons.push(`template ${T} never passed: its first skill`); continue; }
+        const same = cands.filter((c) => c.shared.length);
+        if (!same.length) { reasons.push(`a new drawing on ${T}: it shares no drawing with ${cands.map((c) => c.p.key).slice(0, 4).join(', ')}`); continue; }
+        const ok = same.filter((c) => c.p.hasCard && !c.missing.length).sort((a, b) => b.shared.length - a.shared.length);
+        if (!ok.length) {
+            const near = same.filter((c) => c.p.hasCard).sort((a, b) => a.missing.length - b.missing.length)[0];
+            reasons.push(near ? `${T}: ${near.missing.join(', ')} not on the card of its anchor ${near.p.key}` : `${T}: its anchor ${same[0].p.key} has no signed card with roles`);
+            continue;
+        }
+        anchors.push({ template: T, anchor: ok[0].p.key, shared: ok[0].shared.length, confirm: own.filter((d) => !ok[0].shared.includes(d)) });
+    }
+    if (info.hasCard === false && reasons.some((r) => /not on the card/.test(r))) reasons.push('no signed card lists this skill\'s roles, so every role is asked of the anchor: sign its card (ws-spec-card) first');
+    return { skill: info.key, lookAlike: !reasons.length, anchors, reasons };
+}
+/** Both verdicts of one skill: the exact-key one (eligibility) and the nomination the critic route uses (lookAlike). Pure. */
+export function verdictOf(info, passed) {
+    const e = eligibility(info, passed), l = lookAlike(info, passed);
+    // every drawing anchored, but by more than one passed skill: still a look-alike, each anchor shown beside it
+    if (e.eligible && !l.lookAlike) return { ...e, lookAlike: true, anchors: e.anchors.map((a) => ({ template: templateOfDrawing(a.template), anchor: a.anchor, shared: 1, confirm: [] })) };
+    return { skill: info.key, eligible: e.eligible, lookAlike: l.lookAlike, anchors: l.anchors, reasons: l.reasons, exactReasons: e.reasons };
+}
+/**
+ * The anchor's pages for the critic's step 1 "same drawing?": for each sampled page, the same role / size / host / width /
+ * option of the skill's anchor(s) (the option kept only when the anchor offers that value: `offers(anchor, option, value)`),
+ * each page once. Same file shape as a sample, so ws-grade-render --sample renders it. Pure.
+ */
+export function anchorSample(sample, verdicts, offers = () => false) {
+    const per = new Map();
+    for (const sk of sample.skills) {
+        const v = verdicts.find((x) => x.skill === sk.skill);
+        for (const a of new Set((v ? v.anchors : []).map((x) => x.anchor))) {
+            if (!per.has(a)) per.set(a, new Map());
+            for (const p of sk.pages) {
+                const keep = p.option && offers(a, p.option, p.value);
+                const id = [p.role, p.size, p.host, p.width, keep ? `${p.option}=${p.value}` : ''].join('|');
+                if (!per.get(a).has(id)) per.get(a).set(id, { ...p, option: keep ? p.option : null, value: keep ? p.value : null, opts: keep ? p.opts : null });
+            }
+        }
+    }
+    const skills = [...per].map(([skill, m]) => ({ skill, pages: [...m.values()].map((p, i) => ({ ...p, n: i + 1 })) }));
+    return { pages: skills.reduce((n, x) => n + x.pages.length, 0), skills };
+}
+/** The critic a skill takes: 'SHARED' (the look-alike review, the critic confirming the drawing first) or 'FULL'. Pure. */
+export function criticRoute(v) { return v && v.lookAlike ? 'SHARED' : 'FULL'; }
 
-/** The batch verdict: {ok, template, reasons}. `verdicts` from eligibility(), `infos` the same skills' infos. Pure. */
+/** The batch verdict: {ok, template, reasons}. `verdicts` from lookAlike() or eligibility(), `infos` the same skills' infos. Pure. */
 export function batchCheck(infos, verdicts) {
     const reasons = [];
     if (infos.length < 3 || infos.length > 6) reasons.push(`a batch is 3-6 skills on one template (owner rule 3); ${infos.length} given`);
     const dup = infos.map((i) => i.key).filter((k, i, a) => a.indexOf(k) !== i);
     if (dup.length) reasons.push(`named twice: ${[...new Set(dup)].join(', ')}`);
-    for (const v of verdicts) if (!v.eligible) reasons.push(`${v.skill} is not copy-light eligible (${v.reasons.join('; ')}): it needs a full critic, not a batch`);
+    const yes = (v) => !!(v.lookAlike || v.eligible);
+    for (const v of verdicts) if (!yes(v)) reasons.push(`${v.skill} is not copy-light eligible (${v.reasons.join('; ')}): it needs a full critic, not a batch`);
     // a batch shares one TEMPLATE (owner rule 3: same-template skills); each skill's every DRAWING is anchored in its verdict
     const sets = infos.map((i) => [...new Set(templatesOf(i).map(templateOfDrawing))]);
     const shared = sets.length ? sets[0].filter((t) => sets.every((s) => s.includes(t))) : [];
@@ -156,7 +226,7 @@ export function batchCheck(infos, verdicts) {
     const passedShared = shared.filter((T) => verdicts.every((v) => v.anchors.some((a) => templateOfDrawing(a.template) === T)));
     let template = null;
     if (!shared.length) reasons.push(`mixed templates: ${infos.map((i, k) => `${i.key} draws ${sets[k].join('+') || 'none'}`).join('; ')}`);
-    else if (!passedShared.length && verdicts.every((v) => v.eligible)) reasons.push(`the shared template${shared.length > 1 ? 's' : ''} ${shared.join(', ')} never passed for every skill`);
+    else if (!passedShared.length && verdicts.every(yes)) reasons.push(`the shared template${shared.length > 1 ? 's' : ''} ${shared.join(', ')} never passed for every skill`);
     else {
         // the template most drawn across the batch
         const tn = (i, T) => Object.entries(i.templates || {}).filter(([d]) => templateOfDrawing(d) === T).reduce((s, [, n]) => s + n, 0);
@@ -226,7 +296,7 @@ export function buildSample(skills, { cap, shared = skills.length > 1 } = {}) {
         if (!shared) wi = 0;   // D3: each skill's own sample deals the widths from the first
         p.pages = p.pages.map((x, i) => {
             const screen = x.host !== 'print';
-            return { n: i + 1, role: x.role, size: screen ? null : SIZES[si++ % 3], seed: base + i, host: x.host, width: screen ? WIDTHS[wi++ % WIDTHS.length] : null, option: x.option || null, value: x.value === undefined ? null : x.value, opts: x.opts || null };
+            return { n: i + 1, role: x.role, size: screen ? null : SIZES[si++ % SIZES.length], seed: base + i, host: x.host, width: screen ? WIDTHS[wi++ % WIDTHS.length] : null, option: x.option || null, value: x.value === undefined ? null : x.value, opts: x.opts || null };
         });
         total += p.pages.length;
     }
@@ -236,7 +306,7 @@ export function buildSample(skills, { cap, shared = skills.length > 1 } = {}) {
 }
 
 /* ============================================================== pure: the brief name lint (critic lf-tools r1 B4) */
-export const BRIEFS = ['design/lessons-first/briefs/critic-copy-light.md', 'design/lessons-first/briefs/critic-batch.md', 'design/lessons-first/briefs/README.md'];
+export const BRIEFS = ['design/lessons-first/briefs/critic-copy-light.md', 'design/lessons-first/briefs/critic-batch.md', 'design/lessons-first/briefs/critic-recheck.md', 'design/lessons-first/briefs/README.md'];
 /** RUBRIC's criterion names {1: 'Ease of use', ...} from its `### C1 · Name — ...` headings. Pure. */
 export function rubricNames(text) {
     const out = {};
@@ -275,7 +345,25 @@ async function selfTest() {
     const bad = [];
     let n = 0;
     const eq = (name, got, want) => { n++; if (JSON.stringify(got) !== JSON.stringify(want)) bad.push(`${name}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`); };
-    eq('COPYLIGHT-ADVISORY: an eligible verdict still routes to the FULL critic', [ADVISORY.on, criticRoute({ eligible: true }), criticRoute({ eligible: false })], [true, 'FULL', 'FULL']);
+    eq('COPYLIGHT-ADVISORY: the exact key alone never routes away from the FULL critic', [ADVISORY.on, criticRoute({ eligible: true }), criticRoute({ eligible: false })], [true, 'FULL', 'FULL']);
+    // the look-alike route (owner 2026-12-31): nominated by a shared drawing, confirmed by the critic
+    {
+        const RR = ['independent', 'guided', 'test'];
+        const A = { key: 'a:anchor', templates: { 'fact@1': 8, 'fact@2': 4 }, roles: RR, hosts: DEFAULT_HOSTS, hasCard: true };
+        const X = (templates, o = {}) => ({ key: 'a:copy', templates, items: 8, roles: RR, hosts: DEFAULT_HOSTS, hasCard: true, ...o });
+        const L = (i) => lookAlike(i, [A]);
+        eq('look-alike: a shared drawing nominates; the unshared one is listed to confirm', [L(X({ 'fact@1': 5, 'fact@9': 3 })).lookAlike, L(X({ 'fact@1': 5, 'fact@9': 3 })).anchors], [true, [{ template: 'fact', anchor: 'a:anchor', shared: 1, confirm: ['fact@9'] }]]);
+        eq('look-alike: same template, no shared drawing = FULL', [criticRoute(L(X({ 'fact@9': 8 }))), /a new drawing on fact/.test(L(X({ 'fact@9': 8 })).reasons[0])], ['FULL', true]);
+        eq('look-alike: first skill on a template = FULL', [criticRoute(L(X({ 'clock@1': 8 }))), /never passed: its first skill/.test(L(X({ 'clock@1': 8 })).reasons[0])], ['FULL', true]);
+        eq('look-alike: one legacy item or one error = FULL', [criticRoute(L(X({ 'fact@1': 7, legacy: 1 }))), criticRoute(L(X({ 'fact@1': 7, error: 1 })))], ['FULL', 'FULL']);
+        eq('look-alike: a role the anchor never passed = FULL', criticRoute(L(X({ 'fact@1': 8 }, { roles: [...RR, 'stretch'] }))), 'FULL');
+        eq('look-alike: an anchor with no card, or itself, anchors nothing', [criticRoute(lookAlike(X({ 'fact@1': 8 }), [{ ...A, hasCard: false }])), criticRoute(lookAlike({ ...X({ 'fact@1': 8 }), key: 'a:anchor' }, [A]))], ['FULL', 'FULL']);
+        const two = verdictOf(X({ 'fact@1': 4, 'fact@5': 4 }), [{ ...A, templates: { 'fact@1': 8 } }, { ...A, key: 'a:other', templates: { 'fact@5': 8 } }]);
+        eq('look-alike: a look-alike verdict routes SHARED', criticRoute(two), 'SHARED');
+        const sm = { skills: [{ skill: 'a:copy', pages: [{ n: 1, role: 'guided', size: 'M', host: 'print', width: null, seed: 5, option: 'band', value: '20', opts: { band: '20' } }, { n: 2, role: 'guided', size: 'M', host: 'print', width: null, seed: 6, option: 'zz', value: '1', opts: { zz: 1 } }, { n: 3, role: 'guided', size: 'M', host: 'print', width: null, seed: 7, option: null, value: null, opts: null }] }] };
+        const as = anchorSample(sm, [{ skill: 'a:copy', anchors: [{ anchor: 'a:anchor' }] }], (k, o) => o === 'band');
+        eq('anchor pages: one per role / size / host, an option kept only when the anchor offers it', [as.pages, as.skills[0].skill, as.skills[0].pages.map((p) => p.option)], [2, 'a:anchor', ['band', null]]);
+    }
     const R3 = ['independent', 'guided', 'test'];
     const anchor = { key: 'addition:add_facts', templates: { fact: 8 }, roles: [...R3, 'fact-rows'], hosts: DEFAULT_HOSTS, hasCard: true };
     const stackA = { key: 'subtraction:sub_50_no_regroup', templates: { stack: 8 }, roles: R3, hosts: DEFAULT_HOSTS, hasCard: true };
@@ -320,7 +408,7 @@ async function selfTest() {
     eq('sample covers roles', R3.every((r) => pg.some((p) => p.role === r)), true);
     eq('sample covers hosts', DEFAULT_HOSTS.every((h) => pg.some((p) => p.host === h)), true);
     eq('sample covers option values', vs.every((v) => pg.some((p) => p.option === v.option && p.value === v.value)), true);
-    eq('sample sizes L M', pg.filter((p) => p.size).map((p) => p.size), ['L', 'M']);
+    eq('sample sizes alternate L, M (every print page has one)', pg.filter((p) => p.host === 'print').map((p) => p.size), ['L', 'M', 'L']);
     eq('sample deterministic', JSON.stringify(buildSample([{ key: 'a:f1', roles: R3, hosts: DEFAULT_HOSTS, variants: vs }], { cap: 12 })), JSON.stringify(s1));
     const many = Array.from({ length: 15 }, (_, i) => `r${i}`);
     const s2 = buildSample([{ key: 'a:big', roles: many, hosts: DEFAULT_HOSTS, variants: [] }], { cap: 12 });
@@ -404,7 +492,7 @@ async function selfTest() {
 }
 
 /* ============================================================== the app (node, stubbed DOM) */
-async function loadApp(root) {
+export async function loadApp(root) {
     const M = (p) => pathToFileURL(join(root, 'js', 'modules', p)).href;
     const stub = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : k === Symbol.iterator ? undefined : stub()), apply: () => stub(), construct: () => stub(), set: () => true });
     const store = {};
@@ -424,14 +512,14 @@ async function loadApp(root) {
     } finally { Object.assign(console, quiet); }
 }
 
-function liveKeys(data) {
+export function liveKeys(data) {
     const out = new Set();
     for (const [cat, list] of Object.entries(data.SKILLS)) for (const s of list || []) if (s && s.v && !s.retired && !s.tombstone && !s.hidden) out.add(`${cat}:${s.v}`);
     return out;
 }
 
 /** A skill's info: templates drawn (defaults + its option values), roles, hosts, variants, cards. */
-async function skillInfo(app, root, key) {
+export async function skillInfo(app, root, key) {
     const CP = await import(pathToFileURL(join(root, 'tests', 'lib', 'ws-card-plan.mjs')).href).catch(() => import(pathToFileURL(join(HERE, '..', 'lib', 'ws-card-plan.mjs')).href));
     const [cat, id] = key.split(':');
     const plan = await CP.cardPlanFor(root, key);
@@ -525,18 +613,18 @@ async function main() {
     for (const k of passedKeys) passed.push(await info(k));
     const infos = [];
     for (const k of skills) infos.push(await info(k));
-    const verdicts = infos.map((i) => eligibility(i, passed));
+    const verdicts = infos.map((i) => verdictOf(i, passed));
     for (const [k, v] of verdicts.entries()) {
         const i = infos[k];
         // (lf-ops 2026-11-13: count_by_tables drew ~290 distinct skeletons; the full list made one ~100 KB line) - list 12, count the rest
         const dEnt = Object.entries(i.templates).sort((x, y) => y[1] - x[1]);
         const drawn = dEnt.slice(0, 12).map(([t, n]) => `${t} ${n}/${i.items}`).join(', ') + (dEnt.length > 12 ? `, … ${dEnt.length - 12} more drawing(s)` : '');
-        console.log(`${v.eligible ? 'ELIGIBLE    ' : 'NOT ELIGIBLE'} ${v.skill}  (draws ${drawn}; roles: ${i.roles.length} from ${i.rolesFrom}; hosts: ${i.hosts.join(', ')}; option values: ${i.variants.length})`);
+        console.log(`${v.lookAlike ? 'ELIGIBLE    ' : 'NOT ELIGIBLE'} ${v.skill}  (draws ${drawn}; roles: ${i.roles.length} from ${i.rolesFrom}; hosts: ${i.hosts.join(', ')}; option values: ${i.variants.length})`);
         if (app.rp.REDESIGN_PASSED.has(v.skill)) console.log(`    note: ${v.skill} is already in redesign-passed.js (it is not its own anchor)`);
-        for (const an of v.anchors) console.log(`    anchor: ${an.anchor} passed on template ${an.template} (${(app.rp.REDESIGN_EVIDENCE[an.anchor] || '').slice(0, 110)}…)`);
+        for (const an of v.anchors) console.log(`    anchor: ${an.anchor} passed on template ${an.template}, ${an.shared} shared drawing(s)${an.confirm.length ? `, ${an.confirm.length} to confirm by eye: ${an.confirm.slice(0, 6).map((d) => `${d} [${i.labels[d] || ''}]`).join(', ')}` : ''} (${(app.rp.REDESIGN_EVIDENCE[an.anchor] || '').slice(0, 110)}…)`);
         for (const r of v.reasons.slice(0, 12)) console.log(`    why not: ${r} -> FULL critic`);
         if (v.reasons.length > 12) console.log(`    why not: … ${v.reasons.length - 12} more reason(s) (--json for all) -> FULL critic`);
-        console.log(`    critic: ${criticRoute(v)}${ADVISORY.on ? ` (${ADVISORY.id}: ${ADVISORY.why})` : ''}`);
+        console.log(`    critic: ${criticRoute(v)}${v.lookAlike ? ` (${ADVISORY.id}: ${ADVISORY.why})` : ''}`);
     }
     let bv = null;
     if (batch.length) {
@@ -545,7 +633,7 @@ async function main() {
         for (const r of bv.reasons) console.log(`    why not: ${r}`);
     }
     const out = get('--sample-out');
-    const elig = verdicts.filter((v) => v.eligible).map((v) => v.skill);
+    const elig = verdicts.filter((v) => v.lookAlike).map((v) => v.skill);
     if (out && !(batch.length ? bv.ok : elig.length)) console.log(`sample: none written (${batch.length ? 'the batch is not on one passed template' : 'no eligible skill'}; ${out} not created)`);
     else if (out) {
         const capArg = get('--sample-cap');
@@ -560,11 +648,17 @@ async function main() {
             verdicts: verdicts.map((v, k) => ({ ...v, templates: infos[k].templates, roles: infos[k].roles, hosts: infos[k].hosts, rolesFrom: infos[k].rolesFrom, cards: infos[k].cards })),
             batch: bv,
             advisory: ADVISORY.on ? ADVISORY : null,
-            critic: ADVISORY.on ? 'FULL' : 'NARROW',
+            critic: 'SHARED',
             ...sample,
         };
         mkdirSync(dirname(resolve(out)), { recursive: true });
         writeFileSync(resolve(out), JSON.stringify(doc, null, 1) + '\n');
+        // the anchor's pages, for the critic's step 1 (rendered the same way)
+        const vars = new Map(passed.map((p) => [p.key, p.variants]));
+        const beside = anchorSample(sample, verdicts, (a, o, val) => (vars.get(a) || []).some((x) => x.option === o && String(x.value) === String(val)));
+        const aOut = resolve(out).replace(/\.json$/, '') + '-anchor.json';
+        writeFileSync(aOut, JSON.stringify({ tool: TOOL, mode: 'anchor', of: resolve(out), ...beside }, null, 1) + '\n');
+        console.log(`anchor pages: ${aOut} (${beside.pages} page(s): ${beside.skills.map((x) => x.skill).join(', ')})`);
         console.log(`sample: ${resolve(out)} (${sample.pages} page(s) for ${sample.skills.length} skill(s), cap ${sample.capAsked}${sample.capRaised ? `; ${sample.capRaised}` : ''})`);
     }
     if (a.includes('--json') && get('--json')) writeFileSync(resolve(get('--json')), JSON.stringify({ verdicts, batch: bv }, null, 1) + '\n');
@@ -574,7 +668,7 @@ async function main() {
     const require = a.includes('--require') || batch.length > 0;
     const fail = briefBad.length > 0 || (batch.length ? !bv.ok : require && nNot > 0);
     const summary = briefBad.length ? `the critic brief names its criteria unlike RUBRIC.md (${briefBad.length}; --brief-lint)` : batch.length ? `batch of ${batch.length}${bv.ok ? ` on ${bv.template}` : ''}: ${bv.ok ? 'one passed template' : bv.reasons[0]}` : `${elig.length} eligible, ${nNot} need a full critic${require ? '' : ' (report)'}`;
-    console.log(`${TOOL}: ${fail ? 'FAIL' : 'OK'} (${summary}${ADVISORY.on ? `; ${ADVISORY.id}: every skill takes the FULL critic` : ''})`);
+    console.log(`${TOOL}: ${fail ? 'FAIL' : 'OK'} (${summary}${elig.length ? `; ${ADVISORY.id}: the critic confirms the drawing beside the anchor first` : ''})`);
     // exitCode, not process.exit(): exit() drops stdout still queued for a PIPE, and precritic then read no verdict line
     // (lf-ops 2026-11-13: the log ended on a 'why not' line - 'unparsed output')
     process.exitCode = fail ? 1 : 0;

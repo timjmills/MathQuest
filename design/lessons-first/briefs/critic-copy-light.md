@@ -2,7 +2,7 @@
 
 Owner rule (2026-11-13, CLAUDE.md "Fastest-implementation plan" item 2): the FIRST skill on a template gets the full critic.
 Every later skill on an ALREADY-PASSED template gets the machine gates plus a NARROW critic on its own content only, on a
-sample of pages. This is that narrow critic. RUBRIC.md "How a page counts as graded" → "Copy-light route" is the rule.
+sample of pages. This is that narrow critic (the owner switched it on for every skill it fits, 2026-12-31). RUBRIC.md "How a page counts as graded" → "Copy-light route" is the rule.
 
 The lead or lane fills the `<…>` fields and pastes the brief whole. The critic is a fresh `mq-opus-medium` sub-agent
 (no `model` argument: the profile pins it) that did not build the work.
@@ -16,13 +16,26 @@ Template: `<template>`. Anchor: `<anchor cat:skill>`, which passed this template
 ## Before you grade — the route must be valid
 
 1. `node tests/scripts/ws-precritic.cjs --skill <cat:skill> --copy-light --strict` ran on the lane branch merged with the
-   integration branch, and its table is green; the `ws-copy-light` row reads ELIGIBLE and names the anchor above. If the row
-   reads NOT ELIGIBLE, or is missing, STOP: this skill needs the full critic.
+   integration branch, and its table is green; the `ws-copy-light` row reads ELIGIBLE (= nominated) and names the anchor above.
+   If the row reads NOT ELIGIBLE, or is missing, STOP: this skill needs the full critic.
 2. The sample is `<logs>/copy-light-sample.json` (written by that run). Grade EXACTLY its pages: each entry
    `{n, role, size, seed, host, width, option, value, opts}` is one page (print: `role` at `size` with `seed`, `opts`; a screen
    host: `host` at `width` px with `opts`). Render exactly those pages with
    `node tests/scripts/ws-grade-render.cjs --sample <logs>/copy-light-sample.json --out <dir>` (one directory per page,
    `<skill>__ep<n>`, its meta.json naming the seed and width). Each page's key is part of the page.
+
+## Step 1 — same drawing? (before you grade anything)
+
+The tool only NOMINATES this skill; you decide. Open each of the skill's pages beside the anchor's same page (role, size, host,
+width): the plan rendered them under `critic-<n>-anchor/`; without a plan, render `<logs>/copy-light-sample-anchor.json` the same
+way. Look first at the drawings the `ws-copy-light` row lists "to confirm by eye".
+
+- **Same drawing** = the same parts in the same places: only numbers, words, picture icons and the count of repeated parts differ.
+- **Different drawing** = a part added or missing (a carry row, a tick label, a third row, a dashed segment), another operator,
+  another kind of model or answer place. Name the part and the page, write `ESCALATE: full critic (different drawing: <part>)`
+  for this skill and stop grading it. When in doubt it is different.
+
+Write one line per skill: `same drawing as <anchor>: yes | no (<part>, <page>)`.
 
 ## What you grade — the skill's OWN content only
 
