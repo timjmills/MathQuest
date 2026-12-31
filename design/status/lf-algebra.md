@@ -9,6 +9,14 @@ Builder profile: mq-opus-medium
 Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill passes, notice clean on its graded pages; fix r10)
 
 ## Now
+- 2026-12-31 Multiply three numbers (multiply_three_numbers, mult_three_two_ways, mult_three_missing_factor), before their critic:
+  - Print: the missing-factor cell has generous rows (M 10 / L 8), with a second working line; the two-ways cell stacks its chains (M 6 / L 4).
+    White between the lines is set per place (`MISSING_WHITE`, `chainRender`), so no band passes 28 %.
+  - Lessons: each preset runs its own routine, also when the host skill is set to that task or to no bracket.
+  - Screens: card, worksheet and quiz draw the kit chain, working boxes included (`chainTwin`).
+  - Shared, additive: `roleOpts` is told which skill asked (sheet/contract.js).
+  - Red with a known cause: sibling-compare and the two-page two-skill sheets. A partner's tall block does not fit under our row,
+    so the engine breaks the page (passed families do the same on master). Needs an engine fix or a lead ruling.
 - 2026-11-21 PARKED on the lead's budget STOP: mixed_numbers_intro WIP head ec976fba9, on claude/sweet-newton-c8wrv1-lf-algebra-mixed.
   No precritic ran on it, and the lesson baseline is not re-pinned.
   Round 3 fixed:
