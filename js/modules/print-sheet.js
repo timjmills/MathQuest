@@ -90,6 +90,9 @@ const PAGE_CAP = Object.freeze({
     // longer ends over a 17 % strip (fill 0.83)
     'addition:number_families_add': { S: 12, M: 9, L: 6 },
     'multiplication:number_families_mult': { S: 8, M: 9, L: 6 },
+    // (multiply-three card Q8: two short lines a cell, M 10 / L 8 in generous rows; `?mtForm=` names the host skill's option)
+    'multiplication:mult_three_missing_factor': { S: 10, M: 10, L: 8 },
+    'multiplication:multiply_three_numbers?mtForm=missing': { S: 10, M: 10, L: 8 },
 });
 /**
  * A div_facts across fact printed over its answer line (equation.js acrossBelow reads the payload's `mix`: paper only,
@@ -177,7 +180,8 @@ function divFactsPlainSection(sec) {
 /** The page ceiling of a section (Infinity when its skill has none). */
 function pageCapOf(sec, size) {
     const sk = sec && Array.isArray(sec.skills) && sec.skills.length === 1 ? sec.skills[0] : null;
-    const c = sk && PAGE_CAP[`${sk.categoryId}:${sk.skillId}`];
+    const id = sk && `${sk.categoryId}:${sk.skillId}`;
+    const c = sk && (PAGE_CAP[id] || (sk.opts && sk.opts.mtForm && PAGE_CAP[`${id}?mtForm=${sk.opts.mtForm}`]));
     const v = c && Number(c[String(size || 'L').toUpperCase()]);
     return v > 0 ? v : Infinity;
 }

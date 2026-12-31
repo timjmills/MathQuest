@@ -277,11 +277,23 @@ register('equation', {
     },
     layout(p) { return { card: 'card-simple', checker: p && p.chain && p.form === 'both' ? 'list' : 'value' }; },
     /** S5 / P-LC-9: one slot - blank until the step that writes it (grey), black after it. */
+    /** The Scripted Model's states (roles/scripted-model.js statesOf): state k draws the marks of steps 1..k, step k's grey. Only
+     *  the three-factor chain has more than one writing place; every other equation keeps the blank states (`hasStates`). */
+    hasStates: (p) => !!(p && p.chain),
+    statePayload(p, steps, k) {
+        const marks = {};
+        for (const m of stepMarks(steps, k)) marks[m.slot] = m;
+        return { payload: Object.assign({}, p, { marks }) };
+    },
     stepState(p, steps, k, ctx) {
         if (p.chain) {
             const ink = {};
             for (const m of stepMarks(steps, k)) ink[m.slot] = m;
-            return chainRender(p, ctx, ink);
+            // (both groupings: a chart panel draws the chain its step works on, the first or the second - six lines in each of four
+            // panels ran the lesson's chart 9 mm past its frame, ws-cell-checks OVERFLOW)
+            const own = p.form === 'both' && ((steps[k] && steps[k].marks) || []).map((m) => m.slot);
+            const half = own && own.length ? (own.every((s) => /2$/.test(s)) ? 'R' : own.every((s) => !/2$/.test(s)) ? 'L' : null) : null;
+            return chainRender(half ? Object.assign({}, p, { half }) : p, ctx, ink);
         }
         return this.render(p, Object.assign({}, ctx, { state: singleSlotState(stepMarks(steps, k)) }));
     },
@@ -300,10 +312,13 @@ export function equationColumns(sampleWMm, availableWMm = 186, maxCols = 4) {
 //   {chain: true, f: [a, b, c], group: 'L' | 'R' (the bracketed pair: a × b, or b × c), form: 'solve' | 'choose' | 'both' |
 //    'missing', bracket: bool (the printed bracket, the hint that fades), turn: bool (the pair making 10 sits apart: the
 //    chain prints '= (a × c) × b' after 'a × b × c'), at: the missing factor's place (0-2, form 'missing'), digits}
+//   ('missing' is two lines: the sentence with its box, and the two known numbers multiplied, a working place)
 // Lines: the '=' signs in one column (a two-column grid); the inner product box is working (ungraded); the product line is
 // the ONE graded answer ('both': one per chain, 'answer' and 'answer2'). TY-25: 1 em tracks for × and =; SL-3: the product
 // after '=' is a line, a number inside an expression is a box.
 
+/** The gap between a 'missing' chain's two lines (em): generous, so the card's 10 at M and 8 at L (Q8) fill their page. */
+const MISSING_GAP_EM = 1.14, MISSING_FOOT_EM = 0.22;
 const chainProduct = (p) => p.f.reduce((x, y) => x * y, 1);
 /** The pair the chain multiplies first and the factor left: from the group, or the turned pair (a and c). */
 function chainPair(p, group = p.group) {
@@ -311,6 +326,8 @@ function chainPair(p, group = p.group) {
     if (p.turn) return { x: a, y: c, rest: b, left: true };
     return group === 'R' ? { x: b, y: c, rest: a, left: false } : { x: a, y: b, rest: c, left: true };
 }
+/** The two factors a 'missing' chain prints, in order. */
+const chainKnown = (p) => p.f.filter((_, i) => i !== (p.at || 0));
 const chainDigits = (p) => Math.max(2, String(chainProduct(p)).length);
 
 /** Every writing place of a chain, in order: [{id, shape, digits, graded, value}]. */
@@ -320,7 +337,10 @@ function chainSlots(p) {
     const base = (id, shape, digits, graded, value, order) => ({
         id, kind: 'number', shape, digits, graded, value: String(value), order, scopes: graded ? ['full', 'answer-only'] : ['full'],
     });
-    if (p.form === 'missing') return [base('answer', 'box', 1, true, p.f[p.at || 0], 0)];
+    if (p.form === 'missing') {
+        const k = chainKnown(p);
+        return [base('answer', 'box', 1, true, p.f[p.at || 0], 0), base('inner', 'box', d, false, k[0] * k[1], 50)];
+    }
     if (p.form === 'both') {
         const L = chainPair(p, 'L'), R = chainPair(p, 'R');
         return [
@@ -358,13 +378,19 @@ function chainSlotHtml(s, ctx, marks) {
     if (st === 'wrong' && ctx.wrong && !(ctx.wrong.slots && ctx.wrong.slots[s.id] !== undefined) && !s.graded) {
         c.wrong = Object.assign({}, ctx.wrong, { slots: Object.assign({}, ctx.wrong.slots || {}, { [s.id]: s.value }) });
     }
+    // Two graded places and one shown answer ('both': the joined "60, 60"): each line takes its own part, never the whole list
+    // ("= 60, 60" ran over its '=' on Error analysis, True or False? and Reason It; ws-cell-checks KEYJOIN, 2026-12-31).
+    if (st === 'wrong' && s.graded && /,/.test(String((c.wrong || {}).value ?? '')) && !(c.wrong.slots && c.wrong.slots[s.id] !== undefined)) {
+        const parts = String(c.wrong.value).split(/,\s*/);
+        c.wrong = Object.assign({}, c.wrong, { slots: Object.assign({}, c.wrong.slots || {}, { [s.id]: parts[s.order] ?? '' }) });
+    }
     let html = blank(s, c, st === 'wrong' ? null : key);
     // AK-2: a value on the answer line is written at the digit size, as the one-line sentence draws it.
     if (s.shape === 'line') html = html.replace(/(<span class="ws-line[^"]*" style="[^"]*)"/, `$1;font-size:1em;font-weight:${st === 'answered' || st === 'wrong' ? 700 : 400};display:inline-flex;align-items:flex-end;justify-content:center;line-height:1.1"`);
     return html;
 }
 
-function chainRender(p, ctx, marks = null) {
+function chainRender(p, ctx, marks = p.marks || null) {
     const S = {};
     for (const s of chainSlots(p)) S[s.id] = chainSlotHtml(s, ctx, marks);
     const [a, b, c] = p.f;
@@ -373,7 +399,7 @@ function chainRender(p, ctx, marks = null) {
     const op = (v) => `<span class="o" style="width:0.4em">${v}</span>`;
     const expr = (bits) => `<span class="ws-mt-expr" style="display:inline-flex;align-items:flex-end;gap:0.14em;white-space:nowrap">${bits.join('')}</span>`;
     const row = (eq, bits) => `<span class="ws-mt-eq" style="text-align:center">${eq ? '<span class="o">=</span>' : ''}</span>${expr(bits)}`;
-    const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:0.3em;align-items:end;justify-items:start">${rows.join('')}</div>`;
+    const grid = (rows, extra = '') => `<div class="ws-eq ws-mt-chain" data-ws-chain="${esc(p.form || 'solve')}"${extra} style="display:inline-grid;grid-template-columns:1em auto;column-gap:0.28em;row-gap:${p.half ? 0.75 : 0.3}em;align-items:end;justify-items:start">${rows.join('')}</div>`;
     const grouped = (L, bracket) => (L
         ? [...(bracket ? [op('(')] : []), n(a), X, n(b), ...(bracket ? [op(')')] : []), X, n(c)]
         : [n(a), X, ...(bracket ? [op('(')] : []), n(b), X, n(c), ...(bracket ? [op(')')] : [])]);
@@ -384,7 +410,14 @@ function chainRender(p, ctx, marks = null) {
         const bits = L
             ? [...(br ? [op('(')] : []), fs[0], X, fs[1], ...(br ? [op(')')] : []), X, fs[2]]
             : [fs[0], X, ...(br ? [op('(')] : []), fs[1], X, fs[2], ...(br ? [op(')')] : [])];
-        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="margin-top:auto;margin-bottom:auto;gap:0.14em;white-space:nowrap">${bits.join('')}<span class="o">=</span>${n(chainProduct(p))}</div>`;
+        // Two lines: the sentence with its box, then the two known numbers multiplied (a working place, the solve chain's inner
+        // box - structural, on every item). TY-25: the operator's 1 em slot is its whole space, so no gap beside it: at L two
+        // stand across (card Q8, 2 x 4), clear of the number tab.
+        const k = chainKnown(p);
+        const line = (bits) => `<span class="ws-mt-expr" style="display:inline-flex;align-items:flex-end;white-space:nowrap">${bits.join('')}</span>`;
+        const eq = '<span class="o">=</span>';
+        return `<div class="ws-eq ws-mt-missing" data-ws-chain="missing" style="margin-top:auto;margin-bottom:auto;flex-direction:column;align-items:center;gap:${MISSING_GAP_EM}em;padding-bottom:${MISSING_FOOT_EM}em">`
+            + `${line([...bits, eq, n(chainProduct(p))])}${line([n(k[0]), X, n(k[1]), eq, S.inner])}</div>`;
     }
     if (p.form === 'both') {
         const one = (L, inner, ans) => grid([
@@ -393,7 +426,7 @@ function chainRender(p, ctx, marks = null) {
             row(true, [ans]),
         ]);
         // (the two chains stacked: side by side they overran a lesson cell - ws-cell-checks OVERFLOW)
-        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:0.6em">${one(true, S.inner, S.answer)}${one(false, S.inner2, S.answer2)}</div>`;
+        return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:0.6em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
     }
     const pr = chainPair(p);
     const rows = [];
@@ -417,11 +450,18 @@ function chainRender(p, ctx, marks = null) {
 }
 
 function chainFootprint(p, ctx) {
+    // (`measure`: a row is the height the host MEASURED, never this estimate - read as a floor, it sized Test and Guided rows 2-3 mm
+    // over what they draw, ws-empty-band EB-STRETCH; `hardCap`: two across at most, card Q8;
+    // `guidedTight` / `guidedFitMax`: the Guided Model and the hinted try stand side by side, so their row needs the taller, never the
+    // sum; `statesAcross`: the Scripted Model's four states stand 2 x 2, never beside a cell of one text line; `noTabRoom`: the
+    // measure holds no number-tab keep-out, so none comes off a row that draws no tab)
     const em = (ctx.metrics.digitPt / 72) * 25.4;
     const d = chainDigits(p);
     const B = blankWidth(d, ctx.size);
     if (p.form === 'missing') {
-        return { wMm: Math.ceil(em * (0.62 * (2 + String(chainProduct(p)).length) + 3 * 1 + 0.8 + 8 * 0.14) + blankWidth(1, ctx.size) + 12), hMm: Math.ceil(em * 1.15 + 4), factLike: false, maxCols: 2, stretchCap: STRETCH_CAP.equation };
+        // (the sentence: 2 factors and the product, 3 operator slots, 2 brackets, the box; two box-high lines and their gap)
+        const w = em * (0.58 * (2 + String(chainProduct(p)).length) + 3 + 0.8) + blankWidth(1, ctx.size) + 12;
+        return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (MISSING_GAP_EM + MISSING_FOOT_EM) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
     }
     const lines = p.form === 'both' ? 6 : (p.form === 'choose' || p.bracket === false) ? 3 : 4;
     // the widest line: '(a × b) × c' (3 digits, two × tracks, two brackets), or '= [ ] × [ ]' (two boxes)
@@ -430,5 +470,5 @@ function chainFootprint(p, ctx) {
     const hMm = lines * em * 1.15 + (lines - 1) * 0.3 * em + (p.form === 'both' ? 0.3 * em : 0) + 4;
     // (the chain stands at the TOP of its cell: centred in a stretched cell, the white above it read as drawn height - ws-empty-band
     // EB-FOOT 12-17 % on Independent / More practice; lf-algebra rebuild 2026-11-20)
-    return { wMm: Math.ceil(wMm), hMm: Math.ceil(hMm), factLike: false, maxCols: 2, stretchCap: STRETCH_CAP.equation };
+    return { wMm: Math.ceil(wMm), hMm: Math.ceil(hMm), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
 }

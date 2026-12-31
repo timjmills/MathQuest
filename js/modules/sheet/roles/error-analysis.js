@@ -298,6 +298,8 @@ function partLabels(it, parts, c) {
         for (let i = 1; i <= 12; i++) if (!given.has(i)) pos.push(i);
         return pos.length === n ? pos.map((k) => ({ text: `at ${k}` })) : null;
     }
+    // the two chains of a three-factor problem, one over the other: each product by its chain (lettered, no chain carried the letter)
+    if (it.template === 'equation' && p.chain && p.form === 'both' && n === 2) return [{ text: 'top' }, { text: 'bottom' }];
     if (it.template === 'mult-grid' && every(/^mc\d+$/)) {
         try {
             const g = gridSlots(p);

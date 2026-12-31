@@ -524,7 +524,7 @@ const mtOf = (q) => {
     const pr = p.turn ? { x: f[0], y: f[2], rest: f[1] } : p.group === 'R' ? { x: f[1], y: f[2], rest: f[0] } : { x: f[0], y: f[1], rest: f[2] };
     return { f, P, ...pr, inner: pr.x * pr.y, form: p.form || 'solve', at: Number(p.at) || 0, turn: !!p.turn, group: p.group === 'R' ? 'R' : 'L' };
 };
-const MT_STEPS = ['Find the easy pair.', 'Multiply the pair.', 'Multiply by the last number.', 'Say it.'];
+const MT_STEPS = ['Find the easy pair.', 'Multiply the pair.', 'Multiply by the last one.', 'Say it.'];
 const MT_STRINGS = {
     solve: strings({
         iCan: 'I Can multiply three numbers',
@@ -569,9 +569,10 @@ function mtSteps(q) {
         const known = m.f.filter((_, i) => i !== m.at);
         const k = known[0] * known[1];
         return [
-            step(mtNb(`Multiply the numbers you know: ${known[0]} × ${known[1]} = ${k}.`)),
+            step(mtNb(`Multiply the numbers you know: ${known[0]} × ${known[1]} = ${k}.`), [{ slot: 'inner', value: String(k) }]),
             step(mtNb(`Think: ${k} × what = ${m.P}?`)),
             step(`Write ${m.f[m.at]}.`, [{ slot: 'answer', value: String(m.f[m.at]) }]),
+            step(mtNb(`Check: ${a} × ${b} × ${c} = ${m.P}.`)),
         ];
     }
     if (m.form === 'both') {
@@ -579,10 +580,10 @@ function mtSteps(q) {
             step(mtNb(`(${a} × ${b}) × ${c}: ${a} × ${b} = ${a * b}.`), [{ slot: 'inner', value: String(a * b) }]),
             step(mtNb(`${a * b} × ${c} = ${m.P}.`), [{ slot: 'answer', value: String(m.P) }]),
             step(mtNb(`${a} × (${b} × ${c}): ${b} × ${c} = ${b * c}.`), [{ slot: 'inner2', value: String(b * c) }]),
-            step(mtNb(`${a} × ${b * c} = ${m.P}. Both ways make ${m.P}.`), [{ slot: 'answer2', value: String(m.P) }]),
+            step(mtNb(`${a} × ${b * c} = ${m.P}. Same product.`), [{ slot: 'answer2', value: String(m.P) }]),
         ];
     }
-    const pick = m.turn ? `${m.x} and ${m.y} make ${m.inner}. Turn them next to each other.` : `The easy pair is ${m.x} × ${m.y}.`;
+    const pick = m.turn ? `Turn it: ${m.x} and ${m.y} make ${m.inner}.` : `The easy pair is ${m.x} × ${m.y}.`;
     const pairMarks = m.form === 'choose' ? [{ slot: 'inner', value: String(m.inner) }, { slot: 'rest', value: String(m.rest) }] : [{ slot: 'inner', value: String(m.inner) }];
     return [
         step(mtNb(pick)),
@@ -643,7 +644,7 @@ const mtWays = (N) => {
 };
 function mtOpen(q) {
     const m = mtOf(q);
-    if (!m || m.form === 'missing' || m.f.some((v) => v < 2)) return null;
+    if (!m || m.f.some((v) => v < 2)) return null;
     // (the k, 2 to 9, whose N has the most ways - up to the seven a page's table holds with its worked row - so the table fills
     // its cell; N stays a 3-digit number)
     let best = null;
@@ -685,7 +686,18 @@ registerSkill('multiplication:multiply_three_numbers', {
     workedSteps: (q) => mtSteps(q),
     wrongAnswer: (q) => mtWrong(q),
     open: (q) => mtOpen(q),
-    // (card section 3, Q8: solve / choose M 8 / L 6, two across; both one a row; missing M 10 / L 8)
+    // The Pre-skill check, nearest first: the listed order gave count-by rows of 11s and 12s and two chains of unlike height under
+    // one "Solve." (ws-empty-band EB-BAND 36 %). The facts, times 10, then three numbers added (the same easy-pair move) - or, for the two later tasks, the
+    // chain itself.
+    preSkills: (sk = {}) => {
+        const later = /^mult_three_/.test(String(sk.skillId || '')) || (sk.opts && sk.opts.mtForm && sk.opts.mtForm !== 'solve');
+        return [
+            later ? { categoryId: 'multiplication', skillId: 'multiply_three_numbers', opts: {} } : { categoryId: 'addition', skillId: 'add_three', opts: {} },
+            { categoryId: 'multiplication', skillId: 'mult_zeros', opts: { forms: [0] } },
+            { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } },
+        ];
+    },
+    // (card section 3, Q8: solve / choose M 8 / L 6, two across; both M 6 / L 4, its two chains stacked; missing M 10 / L 8)
     footprint: { kind: 'equation', factLike: false, maxCols: 2, measure: true },
     // (card section 7a: the Test is unaided - no printed bracket)
     roleOpts: (role, opts) => (/^test/.test(String(role)) && (!opts || !opts.mtForm || opts.mtForm === 'solve') ? Object.assign({}, opts, { mtBracket: false }) : opts),

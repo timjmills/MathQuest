@@ -26,7 +26,7 @@ export const ROUTINES = Object.freeze({
         steps: [
             { icon: 'look', text: 'Find an easy pair.' },
             { icon: 'write', text: 'Multiply the pair.' },
-            { icon: 'check', text: 'Multiply by the last number.' },
+            { icon: 'check', text: 'Multiply by the last one.' },
             { icon: 'say', text: 'Say it.' },
         ],
         chant: 'Easy pair first, then the last one.',
@@ -35,6 +35,57 @@ export const ROUTINES = Object.freeze({
             why: 'Pupils add the last number or stop after the pair; the chant names both moves in order.',
         },
         example: { match: 'easy pair|make' },
+    },
+    // (the two presets of the same card, each its own task: both groupings; a missing factor - 2026-12-31)
+    'mult-three-two-ways': {
+        archetype: 'fact',
+        casesPending: 'Built with the multiply-three card (2026-12-31); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'first', text: 'The brackets show which pair to multiply first.' },
+            { id: 'move', text: 'Move the brackets. The numbers stay in order.' },
+            { id: 'same', text: 'Both ways make the same product.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '24' } },
+            { word: 'brackets', meaning: 'do this part first', picture: { kind: 'text', text: '(2 × 3) × 4' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Multiply the pair in brackets.' },
+            { icon: 'write', text: 'Multiply by the last number.' },
+            { icon: 'turn', text: 'Move the brackets. Multiply that pair.' },
+            { icon: 'check', text: 'Multiply by the first number. Same product?' },
+        ],
+        chant: 'Brackets first. Two ways, one product.',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils think a new grouping makes a new product; the last step checks that both products match.',
+        },
+    },
+    'mult-three-missing': {
+        archetype: 'fact',
+        casesPending: 'Built with the multiply-three card (2026-12-31); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'known', text: 'Multiply the two numbers you know.' },
+            { id: 'think', text: 'Think: that number times what makes the product?' },
+            { id: 'missing', text: 'The answer is the missing factor.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '70' } },
+            { word: 'missing', meaning: 'not there: we find it', picture: { kind: 'text', text: '2 × ? = 10' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Multiply the two numbers you know.' },
+            { icon: 'decide', text: 'Think: times what makes the product?' },
+            { icon: 'write', text: 'Write the missing factor.' },
+            { icon: 'check', text: 'Check: multiply all three.' },
+        ],
+        chant: 'Multiply what you know. Then ask: times what?',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils subtract from the product or write the known pair; the chant asks the times question after the pair.',
+        },
     },
     // ------------------------------------------------------------- Division facts (3)
     // Ported from master's lessons/prereqs.js (Lane D R4 prep, node-lint LESSON-DATA): div_facts divides by thinking
@@ -365,7 +416,27 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
         warmup: [
             { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'The times facts each step of the chain uses.' },
-            { key: 'multiplication:mult_zeros', opts: { forms: [0] }, why: 'Times 10: the pair that makes 10 turns the chain into a ten fact.' },
+            { key: 'multiplication:mult_facts', opts: { constant: [10], band: 100 }, why: 'Times 10: the pair that makes 10 turns the chain into a ten fact.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
+    },
+    'skill:multiplication:mult_three_two_ways': {
+        routine: 'mult-three-two-ways',
+        practice: { skill: 'multiplication:mult_three_two_ways' },
+        prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'The times facts each step of the two chains uses.' },
+            { key: 'multiplication:mult_facts', opts: { constant: [10], band: 100 }, why: 'Times 10: many of the pairs in brackets make 10.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
+    },
+    'skill:multiplication:mult_three_missing_factor': {
+        routine: 'mult-three-missing',
+        practice: { skill: 'multiplication:mult_three_missing_factor' },
+        prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'The times fact of the two numbers it shows.' },
+            { key: 'multiplication:mult_facts', opts: { constant: [10], band: 100 }, why: 'Times 10: many of the known pairs make 10 or a ten.' },
         ],
         mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
     },

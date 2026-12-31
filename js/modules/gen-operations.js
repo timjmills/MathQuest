@@ -2969,6 +2969,8 @@ function _genMultiplyThree(q, helpers) {
     q.selfAnswering = true;
     // (no q.a / q.b: three factors are not a two-operand fact - ws-dealer-uniform read the first two as one)
     q.factors = f.slice();
+    // (the page's line follows the item's own task: a Test drops the bracket, so it never says 'the pair in brackets')
+    q.instructionKey = form === 'solve' ? (bracket ? 'mult3' : 'mult3-choose') : `mult3-${form}`;
     q.skillLabel = 'Multiply Three Numbers';
     const fx = `${f[0]} × ${f[1]} × ${f[2]}`;
     if (form === 'missing') {

@@ -97,7 +97,9 @@ function sentenceFrameAt(html, writtenAt, k) {
  */
 function statesOf(it) {
     const t = stepTemplateOf(it);
-    return t && typeof t.statePayload === 'function' ? t : null;
+    // (`hasStates`, opt-in: a template whose payloads do not all draw states - `equation`, only its three-factor chain)
+    if (!t || typeof t.statePayload !== 'function') return null;
+    return typeof t.hasStates === 'function' && !t.hasStates((it.q && it.q.cell && it.q.cell.payload) || {}) ? null : t;
 }
 
 /** A state's step text: "(n) text" (the outlined circle marker). */
@@ -475,8 +477,10 @@ export function plan(input = {}) {
     // every one-page model of a passed skill among them - keeps its layout.
     // (a count row re-plans itself above; a function table's traced marks draw in any layout)
     const rowMarks = !!marks && it.q && it.q.cell && it.q.cell.template === 'count-row';
+    // (`statesAcross`, a footprint's opt-in: the same grid on a page the beside layout fits too - a three-factor chain's one-line step
+    // left its text cell 55-76 % empty, multiply_three_numbers M, ws-empty-band EB-BAND)
     const tallBeside = !factRows(input) && !rowMarks && !story && cols === 2 && steps.length >= 2 && steps.length <= 5
-        && hMinAt([it], 2, ctx) * 0.7 >= textH2 && deal.length > 1;
+        && ((hMinAt([it], 2, ctx) * 0.7 >= textH2 && deal.length > 1) || !!(it.footprint && it.footprint.statesAcross));
     const acrossOk = (a, em = 0.5) => {
         if (!tallBeside) return true;
         const colW = 186 / a - 6 - 9.5;
@@ -507,7 +511,7 @@ export function plan(input = {}) {
     // room - hMinAt is the measure + 2 mm and the measure holds a tab keep-out a Model state does not draw (CL-14)
     // (a MEASURED beside state - measuredStates draws every state for the host - is drawn at its measure: only hMinAt's 2 mm come off,
     // not the tab keep-out; taken off too, the word-work state's ink ran 0.8 mm past its rule at L and covered the frame's foot in print)
-    if (!laid) { const off = 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
+    if (!laid) { const off = 2 + ((it.statesMeasured && cols === 2 && !across) || (it.footprint && it.footprint.noTabRoom) ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
     const ans = answerOf(it);
     // the sentence story: the step that first writes each place (the provider's worked-step marks)
     const writtenAt = new Map();

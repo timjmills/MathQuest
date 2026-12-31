@@ -136,15 +136,18 @@ export function prepare(it, info = {}) {
     // half the cell each; stacked A over B it stood 147 mm and held ONE item at L, ws-cell-checks LONE-PAGE, lf-algebra rebuild)
     const chainEq = it.template === 'equation' && !!(it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.chain);
     const legacy = it.template === 'vocab-match3' || (it.template === 'equation' && !chainEq && workW > halfBeside);
-    const under = !legacy && !twoCol && (story1 ? true : workW > halfBeside && workW <= halfCell);
-    const wide = legacy || twoCol || (!under && workW > halfBeside);
+    // (both groupings, six lines and a list answer: its response is the A / B rings alone, 30 mm, so the two panels stand beside it
+    // - with the rings in a row under them the item was 128 mm and L held one, ws-cell-checks LONE-PAGE)
+    const ringsBeside = chainEq && place.kind !== 'one' && workW > halfBeside && workW <= (LIVE_W_MM - 30 - 6) / 2;
+    const under = !legacy && !twoCol && !ringsBeside && (story1 ? true : workW > halfBeside && workW <= halfCell);
+    const wide = legacy || twoCol || (!under && !ringsBeside && workW > halfBeside);
     const at = (col, row) => (wide ? ` style="grid-column:${col};grid-row:${row}"` : '');
     // the A / B block centres in a cell its row stretches (the cell is 57 / 76 / 113.5 mm by PT-RSN-1 whatever the problem's
     // height): the white splits above and below, never one band under short work (critic r1/r2 R11; owner CL-4b, 2026-11-12)
     const abStyle = under ? 'margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:4mm'
         : twoCol ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : wide ? `${legacy ? 'margin-top:auto;margin-bottom:auto' : 'margin-top:0;margin-bottom:auto'};grid-template-columns:1fr ${!legacy && place.kind !== 'one' ? 'auto' : 'minmax(52mm,auto)'};row-gap:3mm`
-            : 'margin-top:auto;margin-bottom:auto';
+            : `margin-top:auto;margin-bottom:auto${ringsBeside ? ';grid-template-columns:1fr 1fr 30mm;column-gap:3mm' : ''}`;
     const respStyle = under ? 'grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:center;gap:10mm'
         : wide ? 'grid-column:2;grid-row:1 / 3;justify-content:flex-start' : 'justify-content:flex-start';
     // (UNDER, the response row centres under the pair - critic r6d N1. A column STORY puts the response BESIDE the story instead:
@@ -152,7 +155,7 @@ export function prepare(it, info = {}) {
     // r6d D1 - the panels then follow both)
     const topResp = (under || twoCol) && story1;
     const resp = (c) => `<div class="mq-abresp" style="${topResp ? 'flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3mm' : respStyle}">`
-        + `<div class="mq-abchoice">${blank({ id: 'ri-a', kind: 'choice', shape: 'choice', text: 'A' }, c, key)}${blank({ id: 'ri-b', kind: 'choice', shape: 'choice', text: 'B' }, c, key)}</div>`
+        + `<div class="mq-abchoice"${ringsBeside ? ' style="gap:1mm;padding-left:0"' : ''}>${blank({ id: 'ri-a', kind: 'choice', shape: 'choice', text: 'A' }, c, key)}${blank({ id: 'ri-b', kind: 'choice', shape: 'choice', text: 'B' }, c, key)}</div>`
         + (place.kind !== 'one' ? '' : `<div class="${answerFrameCls(place, 56)}">The answer is ${answerPlaceHtml(place, 'ri-ans', c, key)}.</div>`)
         + `</div>`;
     const head = (c) => (topResp ? `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin-bottom:3mm"><div style="flex:1 1 auto;min-width:0">${story(c).replace('margin-bottom:3mm;', '')}</div>${resp(c)}</div>` : story(c));
@@ -183,7 +186,8 @@ export function prepare(it, info = {}) {
     };
     // (critic cbt r1 D7, CL-40: a count row's A / B panels start below the cell label's keep-out - the A panel's corner painted
     // 3 mm across, 5 mm down at M / L; r3b's --ws-koin start was lost in the merge of master's three layouts)
-    const koTop = it.template === 'count-row' ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
+    // (`panelKo`, a footprint's opt-in: the same start for a three-factor chain, whose A panel stood 0-0.7 mm from the number tab at L)
+    const koTop = it.template === 'count-row' || (it.footprint && it.footprint.panelKo) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
     const render = (c, o = {}) => head(c) + `<div class="mq-ab" style="${abStyle}${koTop}">`
         + `<div class="mq-abbox"${boxAt(c, 1, 1)}><span class="mq-abtag">A</span>${work(c, o, aRight ? correct : wrong.value, aRight ? null : wrongSlots)}</div>`
         + `<div class="mq-abbox"${boxAt(c, 1, 2)}><span class="mq-abtag">B</span>${work(c, o, aRight ? wrong.value : correct, aRight ? wrongSlots : null)}</div>`
