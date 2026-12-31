@@ -154,7 +154,11 @@ function _mnItem(q) {
         const dd = dens[Math.floor(Math.random() * dens.length)];
         return [randInt(1, dd - 1), dd];
     }, { sig: (v) => v.join(':'), window: Math.min(12, pool.length - 1), tries: 200 });
-    const [w] = freshDeal(`mn:${o.denoms}:${most}`, () => [randInt(1, most), n, d], { sig: (v) => v.join(':'), window: 12 });
+    // (critic r2 V1: a page of six could hold one whole six times. The wholes go round - none again before every whole was used - and
+    // the go-round's whole is tried first; only a mixed number the page already holds draws another)
+    const [turn] = freshDeal(`mnw:${most}`, () => [randInt(1, most)], { sig: (v) => v.join(':'), window: Math.max(1, most - 1), tries: 200 });
+    let first = true;
+    const [w] = freshDeal(`mn:${o.denoms}:${most}`, () => { const x = first ? turn : randInt(1, most); first = false; return [x, n, d]; }, { sig: (v) => v.join(':'), window: 12 });
     const onPage = Number.isFinite(state.itemIndex);
     // (the online worksheet is a screen: every card keeps the bars, as the practice card does - a page of cards with and
     // without them left short cards in tall rows, ws-empty-band)

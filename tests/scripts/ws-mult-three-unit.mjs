@@ -82,12 +82,14 @@ for (const form of ['solve', 'both', 'missing']) for (const band of [30, 60, 100
             const prov = getProvider('multiplication', SKILL[form]);
             const t = prov.open(q, { size: i % 2 ? 'M' : 'L' });
             if (!t) continue;
+            // (critic r2 MT-N1: a heading over 14 letters wraps in a fifth of the page at L and its tails stand on the rule)
+            ok(t.columns.every((c) => c.length <= 14), 'MT-STRETCH', `${at}: a column heading wraps (${t.columns.join(' | ')})`);
             const text = t.prompt.join(' ');
             const N = Number((text.match(/= (\d+)/) || [])[1]);
             const no1 = /\bno 1s\b|from 2 up|do not use 1/i.test(text);
-            const k = form === 'solve' ? 4 : 3;
+            const k = 3;
             ok(N === t.example[t.example.length - 1], 'MT-STRETCH', `${at}: "${text}" names no product`);
-            if (form !== 'solve') ok(N <= band, 'MT-STRETCH', `${at}: Stretch makes ${N}`);
+            ok(N <= band, 'MT-STRETCH', `${at}: Stretch makes ${N}`);
             if (form === 'missing') ok(/missing/i.test(text + t.columns.join(' ')), 'MT-STRETCH', `${at}: no missing factor in the Stretch ("${text}")`);
             const real = ways(N, k, no1 ? 2 : 1).length;
             const rows = Math.min(t.keyRows.length, 6) + 1;

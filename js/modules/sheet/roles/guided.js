@@ -1521,6 +1521,10 @@ export function plan(input = {}) {
         const part = gridPart(chunk, { cols, rows, cellH, labels: 'none', start: letter });
         if (spanHere) part.spanFirst = true;
         if (rows > 1 && Math.max(...Hr) - Math.min(...Hr) >= 1) part.rowsTpl = Hr.map((x) => `${Math.round(x * 10) / 10}fr`).join(' ');
+        // (GUIDED-FOOT, lf-algebra critic r2 D2: the hinted row of a number-bond page draws a hair more than its share in print, so its
+        // `fr` track grew past the grid's fixed height and its white cell painted over the divider and the band's foot rule - on paper
+        // only, the screen rounds the other way. The tracks hold their share; the cell's own padding takes the hair)
+        if (rows > 1 && use.some((it) => it && it.template === 'frac-model' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'partition')) part.rowsTpl = Hr.map((x) => `minmax(0,${Math.round(x * 10) / 10}fr)`).join(' ');
         // The one spare-height rule (layout.rowGapFor): into the cells up to rowLimit, more rows
         // up to the ceiling (sheetFit), the rest under the grid; never unruled gaps between rows.
         sections.push({ kind: 'band', label: 'Guided Practice:', instr: instructionText(key, use), content: part });

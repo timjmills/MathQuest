@@ -10,6 +10,7 @@
 //   STRETCH-COUNT  every Stretch row is another pair of the number's parts, none the example; count and tick follow the full count
 //   STRETCH-TABLE  its two columns are equal, 45 mm or more, its rows two writing lines tall, its parts numbers and fractions
 //   FRACTION-ONCE  no fraction twice on a page before every fraction of the set was used
+//   WHOLE-VARY     no three items in a row hold the same whole when the band has more than one
 //   TAG-OVER       "<Name> wrote:" stands over the diagram the pupil wrote in
 //   EA-TWO         an Error Analysis page holds two items or more
 //   EA-FIX         "Fix it" for a split asks for the wholes + the fraction, never the mixed number printed in the cell
@@ -168,6 +169,9 @@ const add = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) finds.push
         }
         // node-side deal: a page's fractions, eight places
         const deal = await page.evaluate(({ key, sets }) => sets.map((opts) => [3, 11, 86605, 32875, 87472].map((seed) => { const [category, skill] = key.split(':'); return Array.from({ length: 4 }, (_, i) => { const p = window.generateQuestionFor({ category, skill, opts: opts || {}, seed: seed + i, itemIndex: i }).cell.payload; return `${p.n}/${p.d}`; }); })), { key, sets: [null, { mnWholes: 1 }, { mnWholes: 5, model: 'none' }, { mnDenoms: 'to-8' }] });
+        // WHOLE-VARY (critic r2 V1): wherever the band allows, any three items in a row hold two wholes or more
+        const wsets = await page.evaluate(({ key, sets }) => sets.map((opts) => [3, 11, 86605, 32875, 87472, 1, 32886, 86616].map((seed) => { const [category, skill] = key.split(':'); return Array.from({ length: 8 }, (_, i) => { const p = window.generateQuestionFor({ category, skill, opts: opts || {}, seed: seed + i, itemIndex: i }).cell.payload; return [p.w, p.most]; }); })), { key, sets: OPTS[key] });
+        wsets.forEach((t, i) => t.forEach((pg) => { if (pg[0][1] > 1 && pg.some((x, k) => k > 1 && x[0] === pg[k - 1][0] && x[0] === pg[k - 2][0])) add('WHOLE-VARY', `${key} set ${i}`, pg.map((x) => x[0]).join(', ')); }));
         deal.forEach((s, i) => s.forEach((pg) => { if (new Set(pg).size < pg.length) add('FRACTION-ONCE', `${key} set ${i}`, pg.join(', ')); }));
         // the practice card at a Chromebook's window, every option value at its widest number
         await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });

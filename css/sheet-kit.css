@@ -202,6 +202,9 @@
 :is(.ws-page, .ws-sheet) .ws-band.grow { flex: 1 1 0; min-height: 0; }
 :is(.ws-page, .ws-sheet) .ws-strip { flex: none; min-height: var(--ws-strip); display: flex; align-items: center; gap: 3mm; padding: 0 3mm; font-size: var(--ws-text); }
 :is(.ws-page, .ws-sheet) .ws-strip b { font-weight: 700; }
+/* (HEAD-CLEAR, lf-algebra critic r2 MT-N2 / MN-N2: at M the tails of p, y and g stood on the rule under a band heading. The words
+   move up 0.4 mm inside the strip, which has the room above them; nothing else on the page moves) */
+.ws-page.ws-M .ws-strip > :is(b, span), .ws-M .ws-page .ws-strip > :is(b, span) { position: relative; top: -0.4mm; }
 :is(.ws-page, .ws-sheet) .ws-band > .ws-grid { border-width: var(--ws-heavy) 0 0 0; }
 :is(.ws-page, .ws-sheet) .ws-daytab { align-self: stretch; margin-left: -3mm; padding: 0 2.5mm; background: var(--ws-ink); color: var(--ws-paper); font-weight: 700; font-size: var(--ws-tabtext); display: flex; align-items: center; }
 :is(.ws-page, .ws-sheet) .ws-strip .ws-field { margin-left: auto; height: auto; font-weight: 700; }

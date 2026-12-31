@@ -439,7 +439,7 @@
     "key": "role:pre-skill-check",
     "d": "offered",
     "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
-    "why": "earlier skills in data.js order: mult_facts, mult_properties forms 0, mult_zeros (the build checks the list)",
+    "why": "two short sections (2026-12-31, critic r2 S3): the times facts to 100, and three numbers added; for the two later tasks, the chain itself instead of the additions",
     "proposed": true
    },
    {
@@ -467,7 +467,7 @@
     "key": "role:stretch",
     "d": "offered",
     "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
-    "why": "open problem inside the band (2026-12-31): solve - four numbers that make the product; both / missing - three numbers that make the product, one of them found as a missing factor",
+    "why": "open problem inside the band (2026-12-31, critic r2 S1): every task - three numbers that make the product; missing - one of them found as a missing factor",
     "proposed": true
    },
    {

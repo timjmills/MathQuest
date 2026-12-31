@@ -915,26 +915,7 @@ function mtOpen(q) {
     const m = mtOf(q);
     if (!m) return null;
     const shared = { basic: false, wide: true };
-    if (m.form !== 'both' && m.form !== 'missing') {
-        if (m.f.some((v) => v < 2)) return null;
-        let best = null;
-        for (let k = 2; k <= 9 && m.P * k <= 999; k++) {
-            const n = mtWays(m.P * k, 4).length;
-            if (n >= 4 && n <= 7 && (!best || n > best.n)) best = { k, n };
-        }
-        if (!best) return null;
-        const N = m.P * best.k;
-        const ex = [...m.f, best.k];
-        const exKey = ex.slice().sort((x, y) => x - y).join(',');
-        const all = mtWays(N, 4);
-        const [x, y] = mtAsk(ex);
-        return Object.assign({
-            prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with four numbers.`, `No 1s. ${MT_ORDER}`],
-            columns: ['Number', 'Number', 'Number', 'Number', 'Check: product'],
-            example: [...ex, N], keyRows: all.filter((w) => w.join(',') !== exKey).map((w) => [...w, N]),
-            rule: `× = ${N}`, total: all.length, ask: 'Which pair do you multiply first in one of your ways? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
-        }, shared);
-    }
+    // (every form stays inside the band the page deals from: critic r1 D14p, r2 S1 - the four-number task made 420 and 630)
     const band = Number(q.mtBand) || 100;
     const lo = band <= 30 ? 1 : 2;
     // (the item's own product when it has four to seven ways; else the one of the band nearest above it, then below)
@@ -953,15 +934,24 @@ function mtOpen(q) {
         const row = ([a, b, c]) => [a, b, a * b, c, N];
         return Object.assign({
             prompt: [`${ex[0]} × ${ex[1]} × ? = ${N}. The missing factor is ${ex[2]}.`, `Pick two other numbers to make ${N}. Find the missing factor.`, rules],
-            columns: ['Number', 'Number', 'They make', 'Missing factor', 'Check: product'],
+            columns: ['Number', 'Number', 'They make', 'Missing factor', 'Product'],
             example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
             ask: 'How do you find a missing factor?', askKey: `Example: ${ex[0]} × ${ex[1]} = ${ex[0] * ex[1]}. Then ${ex[0] * ex[1]} times what makes ${N}?`,
+        }, shared);
+    }
+    if (m.form !== 'both') {
+        const row = (w) => [...w, N];
+        return Object.assign({
+            prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers.`, rules],
+            columns: ['Number', 'Number', 'Number', 'Product'],
+            example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
+            ask: 'Which pair do you multiply first in one of your ways? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
         }, shared);
     }
     const row = ([a, b, c]) => [a, b, c, a * b, b * c, N];
     return Object.assign({
         prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers.`, 'Write what each pair makes.', rules],
-        columns: ['Number', 'Number', 'Number', 'First pair', 'Last pair', 'Check: product'],
+        columns: ['Number', 'Number', 'Number', 'First pair', 'Last pair', 'Product'],
         example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
         ask: 'Which pair is easier to multiply first? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
     }, shared);
@@ -988,9 +978,9 @@ registerSkill('multiplication:multiply_three_numbers', {
     preSkills: (sk = {}) => {
         const later = /^mult_three_/.test(String(sk.skillId || '')) || (sk.opts && sk.opts.mtForm && sk.opts.mtForm !== 'solve');
         const facts = { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } };
-        // (two for the easy-pair task, four of each: with times 10 between them L printed ten small items and 29 % white, critic D7)
+        // (two sections on every form: with times 10 between them L printed ten small items and 29 % white, critic r1 D7, r2 S3)
         return later
-            ? [{ categoryId: 'multiplication', skillId: 'multiply_three_numbers', opts: {} }, { categoryId: 'multiplication', skillId: 'mult_zeros', opts: { forms: [0] } }, facts]
+            ? [{ categoryId: 'multiplication', skillId: 'multiply_three_numbers', opts: {} }, facts]
             : [{ categoryId: 'addition', skillId: 'add_three', opts: {} }, facts];
     },
     preSkillsWhy: 'Two for the easy-pair task: the times facts to 10 x 10 (times 10 among them) and three numbers added, easy pair first.',
