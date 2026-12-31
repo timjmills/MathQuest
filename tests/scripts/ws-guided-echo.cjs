@@ -458,13 +458,15 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             const lay = (h) => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden'; e.innerHTML = h; document.body.appendChild(e); return e; };
                             const txt = (e) => e.textContent.replace(/[\u00a0\s]+/g, ' ').trim();
                             const box = (e) => e.getBoundingClientRect();
+                            // (page fill and the chart are judged on the three size presets the mult-sizes card signs; the older area models keep their own lesson)
+                            const sized = /^area_model_(4by1|2by2|3by2)$/.test(skillId);
                             const P = lay(r.pupilHtml), K = lay(kh);
                             if (document.fonts && document.fonts.ready) await document.fonts.ready;
                             if (on('VOCAB-ONE') && role === 'lesson') {
                                 const eqs = [...P.querySelectorAll('.mq-lvpic-in')].map(txt).filter((t) => /^[\d,]+ × [\d,]+ = ?[\d,]+$/.test(t));
                                 if (eqs.length > 1) out.push(`VOCAB-ONE ${lab}: ${eqs.length} match pictures are products (${eqs.join(' | ')}) - each fits the word "product"`);
                             }
-                            if (on('CHART-ONE-STEP') && role === 'lesson') {
+                            if (on('CHART-ONE-STEP') && sized && role === 'lesson') {
                                 const sts = [...P.querySelectorAll('.mq-cstate:not(.mq-ctailp)')];
                                 sts.forEach((c, i) => { const n = c.querySelectorAll('.mq-chead').length; if (n !== 1 || !c.querySelector('.mq-cdraw')) out.push(`CHART-ONE-STEP ${lab}: panel ${i + 1} holds ${n} steps and ${c.querySelectorAll('.mq-cdraw').length} drawing(s)`); });
                                 const cp = [...P.querySelectorAll('.ws-page')].filter((p) => p.querySelector('.mq-cstate')).length;
@@ -478,7 +480,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                     if (tops.length && Math.max(...tops) - Math.min(...tops) > 4) out.push(`EQ-WRAP ${lab}: "${m[0]}" breaks over two lines`);
                                 }
                             });
-                            if (on('AREA-WHITE') && (role === 'lesson' || role === 'guided' || (role === 'mixed-practice' && size === 'M'))) P.querySelectorAll('.ws-page').forEach((pg, pi) => {
+                            if (on('AREA-WHITE') && sized && (role === 'lesson' || role === 'guided' || (role === 'mixed-practice' && size === 'M'))) P.querySelectorAll('.ws-page').forEach((pg, pi) => {
                                 const b = pg.querySelector('.ws-body'); if (!b) return;
                                 const bb = box(b); let last = bb.top;
                                 b.querySelectorAll('.ws-grid,.ws-band,.ws-cell,.mq-lband').forEach((e) => { last = Math.max(last, box(e).bottom); });
