@@ -159,6 +159,17 @@
 //                        (exit 0): the skipped and N/A gates are named in the table AND in the verdict line, never counted
 //                        as passed. (--allow-not-built, the old opt-in, is accepted and now the default.)
 //   --report-only        print everything, exit 0
+//   --between            BETWEEN REVIEW ROUNDS (owner 2026-12-31): run only the gates a fix affects. A gate is not run again when
+//                        nothing it reads has changed since its last result: not its script, pins or command, and not the pages
+//                        or screens of the skill (tests/lib/ws-affected.cjs; ws-page-prints hashes every role at both states, about
+//                        a minute a skill for both). A gate with no result runs; a red gate nothing touched stays FAIL (--only <id> tries it again);
+//                        quick node gates always run. Every --skill
+//                        run writes its results to <git dir>/mq-checks, so after round 1's full run just add --between. Commit
+//                        first: an uncommitted app change cannot be compared later. A carried gate is named CARRIED in the
+//                        table and the verdict says BETWEEN ROUNDS. Not the go-live run: that is the full set, once, with
+//                        --strict (which refuses --between). As strict as --strict: a SKIPPED row is not green here either. --between --dry-run prints what would run and why.
+//   --last <run.json>    seeds the memory from an earlier run's --json file (a run made before --between existed, or in another
+//                        clone); its commit must be in this clone and its tree must have been clean
 //   --only <id,...>      run only these gate rows of the plan (ids as the table and --dry-run name them, e.g.
 //                        options-shots): a quick re-run or a backtest of one row. A row whose plan waits on another
 //                        (`after`) needs that one listed too. The verdict says `--only: n of m gates`; never with --strict
@@ -881,15 +892,16 @@ function cardPlans(keys) {
 /* ============================================================== the role-cover plan (tests/scripts/ws-role-cover.mjs --plan) */
 /** {plan, n} for the --skill keys, n = shards (each <= ~45 min of slot time, at least 2 when the work is over 10 min); null when
  *  the tool is not in this tree; {error} when it cannot plan. */
-function roleCoverPlan(keys) {
+function roleCoverPlan(keys, roles) {
+    const only = roles ? ['--roles', roles.join(',')] : [];
     const file = scriptPath('ws-role-cover');
     if (!keys.length || !file) return null;
-    const r = spawnSync(process.execPath, [file, '--skill', keys.join(','), '--plan', '--json'], { cwd: ROOT, encoding: 'utf8', timeout: 120000, maxBuffer: 16 << 20 });
+    const r = spawnSync(process.execPath, [file, '--skill', keys.join(','), '--plan', '--json', ...only], { cwd: ROOT, encoding: 'utf8', timeout: 120000, maxBuffer: 16 << 20 });
     let plan;
     try { plan = JSON.parse(String(r.stdout || '').trim().split('\n').pop()); } catch (e) { return { error: String(r.stderr || r.stdout || 'no output').trim().split('\n').slice(-2).join(' | ').slice(0, 200) }; }
     const n = Math.max(plan.estMin > 10 ? 2 : 1, Math.ceil(plan.estMin / 45));
     if (n === 1) return { plan, n };
-    const r2 = spawnSync(process.execPath, [file, '--skill', keys.join(','), '--plan', '--json', '--shard', `1/${n}`], { cwd: ROOT, encoding: 'utf8', timeout: 120000, maxBuffer: 16 << 20 });
+    const r2 = spawnSync(process.execPath, [file, '--skill', keys.join(','), '--plan', '--json', '--shard', `1/${n}`, ...only], { cwd: ROOT, encoding: 'utf8', timeout: 120000, maxBuffer: 16 << 20 });
     try { plan = JSON.parse(String(r2.stdout || '').trim().split('\n').pop()); } catch (e) { return { error: 'cannot shard the plan' }; }
     return { plan, n };
 }
@@ -1258,7 +1270,7 @@ function buildPlan(ctx) {
         // E3 / E5 / E6 sat red in plain print-lint on roles no row rendered. ws-role-cover leaves out the units the rows above
         // already render (lint independent / lesson, band the card's roles, raster scripted-model / guided, all at defaults),
         // and is sharded (each shard one browser slot through the runner; the tools inside run in that slot).
-        const rc = roleCoverPlan(keys);
+        const rc = roleCoverPlan(keys, ctx.coverRoles);
         ctx.roleCover = rc;
         if (rc && rc.error) add(synthetic('role-cover', 'ws-role-cover (every offered role x M/L x drawing option values: lint, band, raster)', scope, { result: 'FAIL', findings: `cannot plan: ${rc.error}` }));
         else if (rc) {
@@ -1266,7 +1278,7 @@ function buildPlan(ctx) {
             for (let i = 1; i <= rc.n; i++) {
                 const sh = rc.plan.shards[i - 1];
                 add(gate(`role-cover-${i}`, `ws-role-cover shard ${i}/${rc.n} (every offered role x M/L x drawing option values: print-lint ${sh.units.lint}, empty-band ${sh.units.band}, raster-fit ${sh.units.raster} unit(s), est ${sh.estMin} min)`, `${scope} × ${rc.plan.skills.map((x) => `${x.roles} roles + ${x.variants.length} drawing variant(s)`).join('; ')} × M/L`, 'browser', 'ws-role-cover',
-                    ['--skill', keys.join(','), '--shard', `${i}/${rc.n}`, '--out', path.join(ctx.logs, `role-cover-${i}`), ...(ebArgs ? ['--eb-args', ebArgs] : [])], { missingMsg: 'ws-role-cover is not in this tree' }));
+                    ['--skill', keys.join(','), '--shard', `${i}/${rc.n}`, ...(ctx.coverRoles ? ['--roles', ctx.coverRoles.join(',')] : []), '--out', path.join(ctx.logs, `role-cover-${i}`), ...(ebArgs ? ['--eb-args', ebArgs] : [])], { missingMsg: 'ws-role-cover is not in this tree' }));
             }
         }
         // (critic lf-ops r1 check 5, D-MP-13 / D-AG-8: two lane skills on one card print together as a SECTIONS sheet of 2
@@ -1737,9 +1749,9 @@ async function pool(items, n, fn) {
 }
 
 /* ============================================================== flags */
-const VALUE_FLAGS = new Set(['only', 'skill', 'batch', 'sample-cap', 'template', 'role', 'grade', 'lesson', 'unit', 'json', 'logs', 'browser-jobs', 'node-jobs', 'timeout', 'print-lint-baseline', 'screen-slots-baseline', 'options-verify-baseline', 'matrix-baseline', 'chromebook-fit-baseline', 'out']);
+const VALUE_FLAGS = new Set(['last', 'only', 'skill', 'batch', 'sample-cap', 'template', 'role', 'grade', 'lesson', 'unit', 'json', 'logs', 'browser-jobs', 'node-jobs', 'timeout', 'print-lint-baseline', 'screen-slots-baseline', 'options-verify-baseline', 'matrix-baseline', 'chromebook-fit-baseline', 'out']);
 const REPEATABLE = new Set(['skill', 'lesson', 'unit', 'only']);
-const BOOL_FLAGS = new Set(['teacher', 'student', 'copy-light', 'dry-run', 'write-role-sample', 'list-live', 'strict', 'allow-not-built', 'report-only', 'help', 'h']);
+const BOOL_FLAGS = new Set(['between', 'teacher', 'student', 'copy-light', 'dry-run', 'write-role-sample', 'list-live', 'strict', 'allow-not-built', 'report-only', 'help', 'h']);
 /** Every problem with the command line, as messages (empty when it is good). */
 function checkArgs(argv) {
     const errs = [];
@@ -1764,11 +1776,252 @@ function checkArgs(argv) {
     num('browser-jobs', (x) => Number.isInteger(x) && x >= 1, 'give a whole number >= 1');
     if (seen.has('grade') && !seen.has('teacher')) errs.push('--grade goes with --teacher');
     if (seen.has('only') && seen.has('strict')) errs.push('--only runs part of the plan: never with --strict');
+    if (seen.has('between') && seen.has('strict')) errs.push('--between carries earlier passes: never with --strict (the go-live run is the full set)');
+    if (seen.has('between') && seen.has('only')) errs.push('--between picks the gates itself: never with --only');
+    if (seen.has('between') && !seen.has('skill')) errs.push('--between needs --skill');
+    if (seen.has('last') && !seen.has('between')) errs.push('--last goes with --between');
     // --lesson without --teacher is the detailed-lesson scope (a lesson id); with --teacher it is a WRM site lesson (3:D4:2)
     if (seen.has('teacher') && argAll('lesson').length > 1) errs.push('--teacher takes one --lesson');
     // an explicit pin that does not exist would silently run unpinned: refuse it
     for (const f of [...seen].filter((x) => x.endsWith('-baseline'))) { const v = arg(f, ''); if (v && !fs.existsSync(path.resolve(ROOT, v))) errs.push(`--${f} ${v}: no such file`); }
     return errs;
+}
+
+
+/* ============================================================== --between: only the gates a fix affects */
+const AFF = require('../lib/ws-affected.cjs');
+const COVER_ROLE = /\b(independent|more-practice|opener|scripted-model|guided|error-analysis|review|test|pre-skill-check|mixed-practice|true-false|reason-it|lesson|stretch|word-problems|practice|fact-probe|todays-number)\b/g;
+/** The ledger keys of a gate: one per skill it names, role-cover one per skill and page role, one '*' when it names none. */
+function ledgerKeys(g, skills, reads, roles) {
+    const id = AFF.familyOf(g.id);
+    if (!reads.scoped) return [{ key: `${id}|*`, skill: null }];
+    const mine = skills.filter((s) => g.args.some((a, i) => /^--(skills?|lessons)$/.test(g.args[i - 1] || '') && (String(a).split(',').includes(s.key) || String(a).split(',').includes(s.id))));
+    if (id !== 'role-cover') return mine.map((s) => ({ key: `${id}|${s.key}`, skill: s.key }));
+    return mine.flatMap((s) => (roles[s.key] || []).map((r) => ({ key: `${id}|${s.key}|${r}`, skill: s.key, role: r })));
+}
+const readsFor = (() => {
+    const memo = new Map();
+    return (g, keys) => {
+        if (!memo.has(g.file)) memo.set(g.file, AFF.closure(ROOT, g.file));
+        const own = memo.get(g.file);
+        const f = path.relative(ROOT, g.file), lib = f.replace('tests/scripts/', 'tests/lib/');
+        return { own, reads: AFF.readsOf(g, keys, `${own.get(f) || ''}\n${own.get(lib) || ''}`) };
+    };
+})();
+const coverRolesOf = (ctx) => Object.fromEntries(((ctx.roleCover && ctx.roleCover.plan && ctx.roleCover.plan.skills) || []).map((x) => [x.skill, x.roleList || []]));
+
+/** The page prints of the skills at a state, from the memory or drawn now (an older state in a git worktree). null when it cannot be drawn. */
+function pagePrints(ledger, snap, keys, cover = null) {
+    const isNow = !!cover;
+    const id = AFF.stateId(Object.fromEntries(Object.entries(snap.files).filter(([f]) => AFF.APP.test(f))));
+    const file = path.join(ledger.dir, 'prints', `${id}.json`);
+    const read = () => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return { skills: {} }; } };
+    const need = keys.filter((k) => { const s = read().skills[k]; return !s || (cover || []).some((f) => !(s.cover || {})[f]); });
+    if (!need.length) return read();
+    let tree = ROOT;
+    if (!isNow) {
+        if (!snap.clean) return null;
+        tree = path.join(require('os').tmpdir(), `mq-between-${process.pid}-${id}`);
+        try { execFileSync('git', ['worktree', 'add', '--detach', '--force', tree, snap.commit], { cwd: ROOT, stdio: 'ignore' }); } catch (e) { return null; }
+    }
+    const out = path.join(ledger.dir, 'prints', `${id}.${process.pid}.tmp`);
+    try {
+        process.stderr.write(`${TOOL}: comparing pages: drawing ${need.join(', ')} ${isNow ? 'as they are now' : `at ${snap.commit.slice(0, 9)}`}\n`);
+        const r = spawnSync(process.execPath, [path.join(SCRIPTS, 'ws-page-prints.cjs'), '--skills', need.join(','), '--json', out, ...(cover && cover.length ? ['--cover', cover.join(',')] : [])], { cwd: ROOT, env: { ...process.env, MQ_ROOT: tree }, encoding: 'utf8', timeout: 20 * 60000, maxBuffer: 64 << 20 });
+        if (r.status !== 0 || !fs.existsSync(out)) { process.stderr.write(`${TOOL}: the pages could not be drawn (${String(r.stdout || r.stderr || '').trim().split('\n').pop().slice(0, 160)}): their gates run\n`); return null; }
+        const all = read();
+        Object.assign(all.skills, JSON.parse(fs.readFileSync(out, 'utf8')).skills);
+        fs.writeFileSync(file, JSON.stringify(all));
+        return all;
+    } finally {
+        try { fs.unlinkSync(out); } catch (e) { /* none */ }
+        if (!isNow) { try { execFileSync('git', ['worktree', 'remove', '--force', tree], { cwd: ROOT, stdio: 'ignore' }); } catch (e) { /* left in tmp */ } }
+    }
+}
+
+/** `git diff` of two texts, no context lines. */
+function fileDiff(a, b) {
+    const d = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mq-diff-'));
+    try {
+        fs.writeFileSync(path.join(d, 'a'), a); fs.writeFileSync(path.join(d, 'b'), b);
+        return String(spawnSync('git', ['diff', '--no-index', '--no-color', '-U0', path.join(d, 'a'), path.join(d, 'b')], { encoding: 'utf8', maxBuffer: 256 << 20 }).stdout || '');
+    } finally { fs.rmSync(d, { recursive: true, force: true }); }
+}
+
+/** Seeds the ledger from an earlier run's --json (its passes, at its commit). */
+function importRun(ledger, file, plan, ctx) {
+    const j = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+    if (!Array.isArray(j.rows) || !j.commit) throw new Error(`${file} is not a ${TOOL} --json file`);
+    const drift = (j.dirtyFiles || []).filter((l) => AFF.READS.test(l.slice(3).replace(/^"|"$/g, '')) && !/^\?\? /.test(l));
+    if (drift.length) throw new Error(`${file} ran on uncommitted changes (${drift.slice(0, 3).join(', ')}): its state is not on record`);
+    const id = ledger.addState(AFF.snapshotOf(ROOT, j.commit));
+    const roles = coverRolesOf(ctx);
+    const have = ledger.read();
+    const entries = [];
+    for (const g of plan) {
+        if (g.missing || g.synthetic) continue;
+        const rows = j.rows.filter((r) => AFF.familyOf(r.id) === AFF.familyOf(g.id));
+        if (!rows.length) continue;
+        const { reads } = readsFor(g, ctx.skills.map((s) => s.key));
+        for (const k of ledgerKeys(g, ctx.skills, reads, roles)) {
+            if (have[k.key] || (k.skill && !(j.skills || []).includes(k.skill))) continue;
+            // the old command, as this run would write it (its own logs folder and skill lists taken out)
+            const old = rows[0].cmd ? AFF.commandKey({ ...g, args: AFF.splitCmd(rows[0].cmd) }, j.logs, ROOT) : '';
+            entries.push({ key: k.key, pass: rows.every((r) => /^(PASS|N\/A)/.test(r.result)), sure: !rows.some((r) => r.exit === 'timed out' || /unparsed/.test(r.findings)), findings: (rows.find((r) => r.result === 'FAIL') || rows[0]).findings, result: rows[0].result, seconds: rows.reduce((n, r) => n + (r.seconds || 0) - (r.wait || 0), 0), cmd: old });
+        }
+    }
+    ledger.record(id, entries);
+    return entries.length;
+}
+
+/** The plan cut to what must run: {rows, carried: [{g, why, seconds}], why: Map(id -> text), saved}. */
+function betweenPlan(plan, ctx, ledger, now) {
+    const keys = ctx.skills.map((s) => s.key);
+    const roles = coverRolesOf(ctx);
+    const L = ledger.read();
+    const states = new Map();
+    const stateOf = (id) => { if (!states.has(id)) states.set(id, ledger.state(id)); return states.get(id); };
+    const diffs = new Map();
+    // the drawing code this branch itself changed (a file that is master's own, word for word, came in with a merge)
+    const base = git(['merge-base', 'HEAD', 'origin/master']) || git(['merge-base', 'HEAD', 'master']);
+    const masters = base ? AFF.snapshotOf(ROOT, base).files : {};
+    const ours = (prev) => AFF.changedFiles(prev.files, now.files).filter((f) => /\.js$/.test(f) && AFF.DRAWS.test(f) && now.files[f] && now.files[f] !== masters[f]);
+    let cover = null;
+    const partly = new Set();
+    const pagesSince = (id, skill) => {
+        if (!cover) cover = [...new Set(Object.entries(L).filter(([k]) => keys.includes(k.split('|')[1])).map(([, e]) => stateOf(e.state)).filter(Boolean).flatMap(ours))].sort();
+        if (!diffs.has(id)) {
+            const prev = stateOf(id);
+            const a = pagePrints(ledger, prev, keys), b = a && pagePrints(ledger, now, keys, cover);
+            const d = a && b ? require('./ws-page-prints.cjs').diffPrints(a, b) : null;
+            if (d) for (const f of ours(prev)) {
+                const old = prev.files[f] ? blob(prev, f) : '', cur = text(f);
+                const covers = Object.fromEntries(keys.map((k) => [k, b.skills[k].cover[f]]));
+                const ranges = old === null ? [[0, cur.length]] : AFF.changedRanges(old, cur, AFF.hunksOf(fileDiff(old, cur)));
+                for (const k of keys) {
+                    const u = AFF.unseen(ranges, covers, k, d[k].screen || d[k].roles.length > 0);
+                    if (u === 'all' && !d[k].unseen) d[k].unseen = f;
+                    if (u === 'part') partly.add(f);
+                }
+            }
+            diffs.set(id, d);
+        }
+        const d = diffs.get(id);
+        return d ? d[skill] || null : null;
+    };
+    const blob = (snap, f) => { try { return execFileSync('git', ['cat-file', 'blob', snap.files[f]], { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; } };
+    const text = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } };
+    const same = new Map();
+    /** Did data file f change in what it says about the skill? (a pin another lane moved is not ours) */
+    const speaks = (prev, f, skill) => {
+        const k = `${prev.commit}|${f}|${skill}`;
+        if (!same.has(k)) {
+            const old = prev.files[f] ? blob(prev, f) : '', cur = text(f);
+            let v = true;
+            if (old !== null && /\.json$/.test(f) && skill && old && cur) { const x = AFF.jsonFor(old, [skill]), y = AFF.jsonFor(cur, [skill]); v = x === null || y === null || x !== y; }
+            else if (old !== null && /^design\/cards\//.test(f) && skill) { const id = skill.split(':')[1]; v = [old, cur].some((t) => new RegExp(`\\b${id}\\b`).test(t)); }
+            same.set(k, v);
+        }
+        return same.get(k);
+    };
+    const run = new Map();   // gate id -> {skills: Set | null (all), roles: Set | null, why}
+    const need = (g, skill, r) => {
+        const e = run.get(g.id) || { skills: new Set(), roles: new Set(), why: r.why };
+        if (skill) e.skills.add(skill); else e.skills = null;
+        if (r.role) e.roles.add(r.role); else e.roles = null;
+        run.set(g.id, e);
+    };
+    for (const g of plan) {
+        if (g.missing || g.synthetic) continue;
+        const { own, reads } = readsFor(g, keys);
+        if (reads.node) { need(g, null, { why: 'quick' }); continue; }
+        const code = [...own.values()].join('\n') + g.args.join(' ');
+        const files = new Set(own.keys());
+        for (const k of ledgerKeys(g, ctx.skills, reads, roles)) {
+            const entry = L[k.key], prev = entry && stateOf(entry.state);
+            const facts = { entry, prev: prev && prev.files, now: now.files, cmd: AFF.commandKey(g, ctx.logs, ROOT), own: files, reads: k.role ? { ...reads, roles: [k.role] } : reads,
+                mentions: (f) => AFF.names(code, f) && speaks(prev, f, k.skill) };
+            let v = AFF.mustRun({ ...facts, pages: { roles: [], screen: false } });      // everything but the pages, which cost a render
+            if (!v && AFF.changedFiles(prev.files, now.files).some((f) => AFF.APP.test(f))) v = AFF.mustRun({ ...facts, pages: pagesSince(entry.state, k.skill) });
+            if (v) need(g, k.skill, { why: v.why, role: k.role });
+        }
+        // a red names its gate, not always its skill: when part of a red gate runs, every red part of it does
+        // (role-cover names the page and skill at fault, so its reds are kept one by one)
+        if (run.has(g.id) && AFF.familyOf(g.id) !== 'role-cover') for (const k of ledgerKeys(g, ctx.skills, reads, roles)) if (L[k.key] && !L[k.key].pass) need(g, k.skill, { role: k.role });
+    }
+    // a gate that reads another's output (`after`) runs with it, on the same skills
+    const linked = plan.filter((g) => g.after && plan.some((x) => x.id === g.after));
+    for (const root of new Set(linked.map((g) => g.after))) {
+        const group = [plan.find((x) => x.id === root), ...linked.filter((g) => g.after === root)].filter((g) => !g.missing);
+        const on = group.filter((g) => run.has(g.id));
+        if (!on.length) continue;
+        const all = on.some((g) => !run.get(g.id).skills);
+        const u = new Set(on.flatMap((g) => [...(run.get(g.id).skills || [])]));
+        for (const g of group) run.set(g.id, { skills: all ? null : u, roles: null, why: run.has(g.id) ? run.get(g.id).why : `${on[0].id} reads its output` });
+    }
+    // role-cover's shards are cut again for what is left of it
+    const memo = new Map();
+    const planFor = (skills, cover) => {
+        const id = `${[...skills].join(',')}|${cover ? [...cover].join(',') : ''}`;
+        if (!memo.has(id)) memo.set(id, buildPlan({ ...ctx, skills: ctx.skills.filter((s) => skills.has(s.key)), coverRoles: cover ? [...cover] : null }));
+        return memo.get(id);
+    };
+    const rows = [], carried = [], why = new Map();
+    let coverDone = false;
+    for (const g of plan) {
+        if (g.missing || g.synthetic) { rows.push(g); continue; }
+        const e = run.get(g.id);
+        const secs = ledgerKeys(g, ctx.skills, readsFor(g, keys).reads, roles).map((k) => L[k.key]).filter(Boolean).map((x) => x.seconds || 0);
+        if (!e) { 
+            const red = ledgerKeys(g, ctx.skills, readsFor(g, keys).reads, roles).map((k) => L[k.key]).find((x) => x && !x.pass);
+            carried.push({ g, seconds: Math.max(0, ...secs), red: red ? red.findings || red.result : null });
+            continue;
+        }
+        if (AFF.familyOf(g.id) === 'role-cover') {
+            if (coverDone) continue;
+            coverDone = true;
+            const cut = planFor(e.skills || new Set(keys), e.roles).filter((x) => AFF.familyOf(x.id) === 'role-cover');
+            const ks = ledgerKeys(g, ctx.skills, readsFor(g, keys).reads, roles);
+            const left = ks.filter((k) => (e.skills && !e.skills.has(k.skill)) || (e.roles && !e.roles.has(k.role)));
+            const reds = left.filter((k) => L[k.key] && !L[k.key].pass);
+            if (left.length) carried.push({ g: { ...g, id: 'role-cover-rest', name: `ws-role-cover on the pages the change does not reach (${left.length} of ${ks.length})` }, seconds: 0,
+                red: reds.length ? reds.map((k) => `${k.skill} ${k.role}`).join(', ') : null, again: plan.filter((x) => AFF.familyOf(x.id) === 'role-cover').map((x) => x.id).join(',') });
+            for (const x of cut) { rows.push(x); why.set(x.id, `${e.why}${e.roles && e.roles.size ? ` (${e.roles.size} page role(s))` : ''}`); }
+            continue;
+        }
+        const part = e.skills && e.skills.size < keys.length ? planFor(e.skills, null).find((x) => x.id === g.id) : null;
+        rows.push(part || g);
+        why.set(g.id, `${e.why}${part ? `; only ${[...e.skills].join(', ')}` : ''}`);
+    }
+    return { rows, carried, why, partly: [...partly] };
+}
+
+/** Writes what this run proved. A gate whose files moved while it ran proves nothing. */
+function recordRun(ledger, before, rows, results, ctx) {
+    const after = AFF.snapshot(ROOT);
+    const moved = AFF.changedFiles(before.files, after.files);
+    if (moved.length) { process.stderr.write(`${TOOL}: ${moved.length} file(s) changed while the gates ran (${moved.slice(0, 3).join(', ')}): this run is not remembered for --between\n`); return; }
+    const keys = ctx.skills.map((s) => s.key);
+    const byKey = new Map();
+    for (const g of rows) {
+        const r = results.get(g.id);
+        if (!r || g.missing || g.synthetic) continue;
+        const { reads } = readsFor(g, keys);
+        if (reads.node) continue;
+        const cover = AFF.familyOf(g.id) === 'role-cover';
+        const ran = cover && g.args.includes('--roles') ? g.args[g.args.indexOf('--roles') + 1].split(',') : null;
+        const ok = /^(PASS|N\/A)/.test(r.result);
+        // a red role-cover names the pages at fault; a line that names none counts against every role
+        const lines = cover && !ok ? String(r.out).split('\n').filter((l) => /^  FAIL /.test(l)) : [];
+        const blame = (k) => { if (ok) return false; if (!lines.length || r.timedOut) return true; return lines.some((l) => { if (ctx.skills.length > 1 && ctx.skills.some((s) => l.includes(s.key)) && !new RegExp(`${k.skill}(?![\\w])`).test(l)) return false; const n = l.match(COVER_ROLE); return !n || n.includes(k.role); }); };
+        for (const k of ledgerKeys(g, ctx.skills, reads, coverRolesOf(ctx))) {
+            if (k.role && ran && !ran.includes(k.role)) continue;
+            const pass = k.role ? !blame(k) : ok;
+            const was = byKey.get(k.key);
+            byKey.set(k.key, { key: k.key, pass: pass && (!was || was.pass), sure: !r.timedOut && !/unparsed/.test(r.findings || ''), findings: r.findings, result: r.result, seconds: Math.round(r.ms / 1000) - (r.wait || 0) + (was ? was.seconds : 0), cmd: AFF.commandKey(g, ctx.logs, ROOT) });
+        }
+    }
+    ledger.record(ledger.addState(before), [...byKey.values()]);
 }
 
 /* ============================================================== main */
@@ -1890,7 +2143,18 @@ async function main() {
         const needs = rows.filter((g) => g.after && !only.includes(g.after)).map((g) => `${g.id} needs ${g.after}`);
         if (needs.length) usage(`--only: ${needs.join('; ')} (list it too)`);
     }
-    const onlyNote = only.length ? `; --only: ${rows.length} of ${fullPlan.length} gates` : '';
+    // ---- the memory of passes (every --skill run writes it) and --between, which reads it
+    let ledger = null, now = null, between = null;
+    if (ctx.skills.length && !template) {
+        try { ledger = new AFF.Ledger(ROOT); now = AFF.snapshot(ROOT); } catch (e) { if (has('between')) usage(`--between needs a git clone: ${e.message}`); ledger = null; }
+    }
+    if (has('between') && ledger) {
+        if (arg('last', null)) { try { say(`${TOOL}: ${importRun(ledger, arg('last'), fullPlan, ctx)} earlier result(s) taken from ${arg('last')}`); } catch (e) { usage(`--last: ${e.message}`); } }
+        between = betweenPlan(fullPlan, ctx, ledger, now);
+        rows = between.rows;
+    }
+    const carriedSec = between ? between.carried.reduce((n, c) => n + c.seconds, 0) : 0;
+    const onlyNote = only.length ? `; --only: ${rows.length} of ${fullPlan.length} gates` : between ? `; BETWEEN ROUNDS, not the go-live run: ${between.carried.length} gate(s) carried (${Math.round(carriedSec / 60)} min of checks not repeated)${between.partly.length ? `; part of the change in ${between.partly.join(', ')} shows on no compared page: the full run judges it` : ''}` : '';
     const commit = git(['rev-parse', '--short=10', 'HEAD']) || 'unknown';
     const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
     // tracked changes anywhere, plus untracked files under the trees a lane works in
@@ -1903,8 +2167,9 @@ async function main() {
         say(`${TOOL} plan: ${scopeLine}${onlyNote} on ${commit}${dirty ? `+dirty (${dirtyFiles.length} file(s))` : ''}; logs would go to ${logs} (${copyLight ? 'created for the copy-light sample only' : 'not created'})`);
         for (const g of rows) {
             if (g.synthetic) { say(`  [self] ${g.name} — ${g.synthetic.result}: ${g.synthetic.findings}`); continue; }
-            say(`  [${g.kind}] ${g.name} — ${g.missing ? `SKIPPED-NOT-BUILT (${g.missing})` : shownCmd(g)}`);
+            say(`  [${g.kind}] ${g.name} — ${g.missing ? `SKIPPED-NOT-BUILT (${g.missing})` : between ? `RUNS: ${between.why.get(g.id)}` : shownCmd(g)}`);
         }
+        if (between) for (const c of between.carried) say(`  [carried] ${c.g.name} — ${c.red ? `STILL RED: ${c.red}` : 'passed before'}; nothing it reads changed (${c.seconds} s)`);
         // the role cover's size and minutes, on EVERY dry run (critic roles r1 D3: a --copy-light dry run returned before it)
         if (ctx.roleCover && ctx.roleCover.plan) {
             const P = ctx.roleCover.plan;
@@ -1924,7 +2189,7 @@ async function main() {
             say(`${TOOL}: OK (dry run, nothing ran; copy-light: ${batchKeys.length ? `batch on one passed template` : 'every skill eligible'}, sample ${ctx.samplePath})`);
             return;
         }
-        say(`${TOOL}: OK (dry run, nothing ran)`);
+        say(`${TOOL}: OK (dry run, nothing ran)${onlyNote}`);
         return;
     }
 
@@ -1998,6 +2263,8 @@ async function main() {
         void id;
     }
 
+    if (ledger) { try { recordRun(ledger, now, rows, results, ctx); } catch (e) { process.stderr.write(`${TOOL}: this run is not remembered for --between: ${e.message}\n`); } }
+
     // ---- table
     const finished = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
     const wall = Math.round((Date.now() - T0) / 1000);
@@ -2020,6 +2287,11 @@ async function main() {
         const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
         table.push(`| ${esc(row.gate)} | ${esc(row.scope)} | ${row.result} | ${esc(row.findings)} | ${secs} |`);
     }
+    if (between) for (const c of between.carried) {
+        const row = { id: c.g.id, gate: c.g.name, scope: c.g.scope, result: c.red ? 'FAIL' : 'CARRIED', findings: c.red ? `not run: still red, nothing it reads changed since (${c.red}); to try it again: --only ${c.again || c.g.id}` : 'passed before; nothing it reads changed since', seconds: null, wait: 0, cmd: null, exit: null, detail: [], log: null };
+        outRows.push(row);
+        table.push(`| ${[row.gate, row.scope, row.result, row.findings].map((x) => String(x).replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ')} | - |`);
+    }
     const failed = outRows.filter((r) => r.result === 'FAIL');
     const notBuilt = outRows.filter((r) => r.result === 'SKIPPED-NOT-BUILT');
     const noData = outRows.filter((r) => r.result === 'SKIPPED (no rulings)' || r.result.startsWith('INCOMPLETE'));
@@ -2035,11 +2307,11 @@ async function main() {
         }
     }
     const ids = (list) => list.map((r) => r.id).join(', ');
-    const counts = `${failed.length ? `${failed.length} FAIL, ` : ''}${passed.length} PASS${onBase.length ? ` (${onBase.length} on the baseline)` : ''}, ${na.length} N/A, ${notBuilt.length} SKIPPED-NOT-BUILT${noData.length ? `, ${noData.length} SKIPPED / INCOMPLETE (no or partial rulings)` : ''} of ${outRows.length}`;
+    const counts = `${failed.length ? `${failed.length} FAIL, ` : ''}${passed.length} PASS${onBase.length ? ` (${onBase.length} on the baseline)` : ''}, ${na.length} N/A, ${notBuilt.length} SKIPPED-NOT-BUILT${between ? `, ${between.carried.length} CARRIED` : ''}${noData.length ? `, ${noData.length} SKIPPED / INCOMPLETE (no or partial rulings)` : ''} of ${outRows.length}`;
     const named = [failed.length && `FAIL: ${ids(failed)}`, na.length && `N/A (ran, nothing to check): ${ids(na)}`, notBuilt.length && `SKIPPED-NOT-BUILT (not run, not passed): ${ids(notBuilt)}`, noData.length && `SKIPPED / INCOMPLETE (no or partial rulings: not all checked, not passed): ${ids(noData)}`].filter(Boolean).join('; ');
     let verdict, exit;
     if (failed.length) { verdict = `FAIL: ${counts} (${named})`; exit = 1; }
-    else if ((notBuilt.length || noData.length) && has('strict')) { verdict = `FAIL (incomplete, --strict): ${counts} (${named})`; exit = 3; }
+    else if ((notBuilt.length || noData.length) && (has('strict') || between)) { verdict = `FAIL (incomplete, ${between ? '--between' : '--strict'}): ${counts} (${named})`; exit = 3; }
     else { verdict = `OK: ${counts}${named ? ` (${named})` : ''}${onlyNote}`; exit = 0; }
     if (exit && onlyNote) verdict += onlyNote;
     table.push('');

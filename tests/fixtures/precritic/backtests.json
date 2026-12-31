@@ -19822,6 +19822,46 @@
     "placevalue:compare",
     "placevalue:compare_to_ten_million"
    ]
+  },
+  {
+   "id": "lesson-player-keypad",
+   "check": "ws-lesson-player --keypad: pupil Warm-up / We do carry 0-9 and Delete, >= 64 px, clear of the question; every item answered by taps",
+   "kind": "commit-pair",
+   "rule": "lead ruling A30 (keypad before pupils use pupil mode)",
+   "browser": true,
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "no keypad in pupil mode"
+   },
+   "pass": {
+    "commit": "7c5790eda",
+    "state": "every item answered, put right and emptied with taps alone at every size"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --keypad",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-keypad-touch",
+   "check": "ws-lesson-player --keypad-touch: overlapping taps, a resting hand and a sliding finger write each digit once; a turned tablet keeps the typing place",
+   "kind": "commit-pair",
+   "rule": "lf-hosts keypad critic r1 F1 / F2 / F3 / N1, r2 K1 / K2",
+   "browser": true,
+   "fail": {
+    "commit": "b753cee83",
+    "state": "keys acted on the browser's click only; a re-draw put the caret back on the filled ones box"
+   },
+   "pass": {
+    "commit": "7c5790eda",
+    "state": "each press writes once; the typing place is kept; Delete empties the answer; Check beside Next"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --keypad-touch",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }

@@ -1241,6 +1241,13 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Checks that would have caught it, now landed: CIRCLE-LEVEL, LENGTHS-LIVE, EDGE-ROOM, ROW-PULLED, ROW-LOOSE, RULE-MID, STRIP-CLEAR, EQ-EARLY.
 - Speed-up: RULE-MID and STRIP-CLEAR faults sit on every lesson page, so one shared rule clears them for the lessons that follow. Rendering the sample in two halves took about 95 s; a narrow critic took 2 to 4 minutes.
 
+### Between-rounds checks, `ws-precritic --between` (2026-12-31)
+- Measured on Compare Numbers and its 10-million partner: full run 52 min, between run 30 min 29 s; a Guided fault put back on
+  purpose was caught and no other verdict differed. A shared-drawing fix that changes every page still runs nearly everything.
+- Largest rows left between rounds: ws-sibling-compare 703 s and ws-slot-clip 382 s (both only when a row is red), ws-fit-floor 360 s.
+- Lost time: the first version compared default pages only, so two real fixes (code drawn only under an option value or with worked
+  examples) looked like "no page changed". Now the option values are dealt and code that no page ran makes the checks run.
+
 ### lf-builds chart lessons to 20-50, critic short r1 to r3 (2026-12-31)
 - Lost rounds: r1 failed the chart page, which the fix had not looked at: a page the packet prints is graded whether or not the change touched it. r2 failed on a chart printed twice in one packet: the rules read one page at a time.
 - Checks landed: PARTNER-RANGE, BAND-REASK (also across pages), BAND-SOLVE, BAND-FOOT, each proved on the state the critic failed.

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T18:45:14.060Z",
- "head": "020c9a27a",
+ "generated": "2026-12-31T21:49:17.112Z",
+ "head": "90b4438aa",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -972,16 +972,16 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "020c9a27a",
+   "rev": "90b4438aa",
    "skills": 748,
    "retired": 10,
    "presets": 136,
    "core": 602,
    "corePassed": 29,
    "passed": 40,
-   "gates": 184,
-   "backtests": 986,
-   "ledger": 831,
+   "gates": 186,
+   "backtests": 988,
+   "ledger": 833,
    "lessons": 64,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1061,12 +1061,12 @@
     "from": "2026-11-26"
    },
    "liveRecorded": true,
-   "ledgerAdded": 85,
+   "ledgerAdded": 87,
    "added": {
     "skills": 6,
     "passed": 7,
-    "gates": 6,
-    "backtests": 165,
+    "gates": 8,
+    "backtests": 167,
     "lessons": 7,
     "lessonsPassed": 0,
     "wrmCovered": 1
@@ -2337,6 +2337,13 @@
   "2026-12-10": [],
   "2026-12-17": [],
   "2026-12-24": [
+   {
+    "date": "2026-12-31",
+    "title": "Deploy: the on-screen keypad of the lesson player's pupil mode",
+    "detail": "Pupil mode, Warm-up and We do: 1-9, 0 and Delete beside the question (under it on a tablet held upright), so a tablet pupil never needs the device's own keyboard; a real keyboard still works. Check now sits beside Next. The board has no keypad. Independent critics: r1 FAIL (touch), r2 PASS, every criterion 8 at 820 / 1024 / 1280 / 1366 x 768 / 1366 x 650.",
+    "kind": "feature",
+    "from": "STATUS.md"
+   },
    {
     "date": "2026-12-31",
     "title": "Deploy: the missing automatic checks (design/status/speed-audit.md, 14 rows taken off the list)",
