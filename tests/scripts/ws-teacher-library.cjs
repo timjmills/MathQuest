@@ -526,7 +526,7 @@ async function passChipFilter(page, check, { shots = '' } = {}) {
     const pupil = await ctx.newPage();
     const pupilErrors = [];
     pupil.on('pageerror', (e) => pupilErrors.push(e.message));
-    pupil.on('console', (m) => { if (m.type() === 'error') pupilErrors.push(m.text()); });
+    pupil.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL_CONNECTION_FAILED/.test(m.text())) pupilErrors.push(m.text()); });
     await pupil.evaluateOnNewDocument(() => { try { localStorage.setItem('mathquest_onboarded', '1'); } catch (e) {} });
     const path = link.replace(/^https?:\/\/[^/]+/, '');
     await pupil.goto(base + path, { waitUntil: 'networkidle2', timeout: 60000 });

@@ -1,0 +1,185 @@
+{
+ "about": "measured on master f2601c894: four pairs with the same words over different items (the old text-only rule failed all four)",
+ "lessons": [
+  {
+   "id": "Y4.B2.S6",
+   "step": "Y4.B2.S6",
+   "block": "Y4.B2",
+   "title": "Subtract two 4-digit numbers - one exchange",
+   "skill": "subtraction:sub_10k_regroup",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "stack",
+    "text": "",
+    "art": [
+     "mncqpj",
+     "tukbff"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B2.S7",
+   "step": "Y4.B2.S7",
+   "block": "Y4.B2",
+   "title": "Subtract two 4-digit numbers - more than one exchange",
+   "skill": "subtraction:sub_10k_regroup+subtraction:sub_across_zeros",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "stack",
+    "text": "",
+    "art": [
+     "2qrjng",
+     "9ujnzk"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B5.S3",
+   "step": "Y4.B5.S3",
+   "block": "Y4.B5",
+   "title": "Multiply by 10",
+   "skill": "multiplication:mult_zeros+placevalue:place_value_10x",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "legacy",
+    "text": "Write multiply if the groups are equal. If not, write add. Multiply only when every group is the same. I can multiply I must add Say: Each group has . Answer:",
+    "art": [
+     "11aop9h",
+     "14c0uzi",
+     "1j47hka",
+     "1k9ay8p",
+     "axiag"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B5.S4",
+   "step": "Y4.B5.S4",
+   "block": "Y4.B5",
+   "title": "Multiply by 100",
+   "skill": "multiplication:mult_zeros+placevalue:place_value_10x",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "legacy",
+    "text": "Write multiply if the groups are equal. If not, write add. Multiply only when every group is the same. I can multiply I must add Say: Each group has . Answer:",
+    "art": [
+     "11aop9h",
+     "14c0uzi",
+     "14c0uzi",
+     "14c0uzi",
+     "1e65hlo",
+     "1j47hka",
+     "1k9ay8p"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B8.S5",
+   "step": "Y4.B8.S5",
+   "block": "Y4.B8",
+   "title": "Divide a 1-digit number by 10",
+   "skill": "placevalue:place_value_10x",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "",
+    "text": "1 10 has 1 zero. H T O 3 3 5 335 ÷ 10 =",
+    "art": [
+     "1165es9",
+     "odoqga",
+     "ox24sz"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B8.S6",
+   "step": "Y4.B8.S6",
+   "block": "Y4.B8",
+   "title": "Divide a 2-digit number by 10",
+   "skill": "placevalue:place_value_10x",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "",
+    "text": "1 10 has 1 zero. H T O 4 3 6 436 ÷ 10 =",
+    "art": [
+     "1a7nbo9",
+     "d213fu",
+     "ox24sz"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B12.S4",
+   "step": "Y4.B12.S4",
+   "block": "Y4.B12",
+   "title": "Triangles",
+   "skill": "shapes_classify:classify_triangles",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "legacy",
+    "text": "Classify this triangle by its sides: Equilateral Isosceles Scalene Answer:",
+    "art": [
+     "1hifcv9",
+     "myc6fq",
+     "q6csb"
+    ]
+   }
+  },
+  {
+   "id": "Y4.B12.S5",
+   "step": "Y4.B12.S5",
+   "block": "Y4.B12",
+   "title": "Quadrilaterals",
+   "skill": "shapes_classify:classify_quads+shapes_classify:hotspot_quads",
+   "pages": [
+    {
+     "cells": 1,
+     "ink": 1
+    }
+   ],
+   "opener": {
+    "template": "legacy",
+    "text": "Classify this triangle by its sides: Equilateral Isosceles Scalene Answer:",
+    "art": [
+     "9s5lu3",
+     "gefvzp",
+     "myc6fq"
+    ]
+   }
+  }
+ ]
+}

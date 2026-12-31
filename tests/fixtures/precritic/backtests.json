@@ -2198,7 +2198,7 @@
    "check": "ws-coverage-matrix --red-no-baseline PAGEFILL,H5 --rule-skills (opt-in): a lane's own row with a PAGEFILL / H5 finding and no baseline entry is RED, not PENDING(no-baseline)",
    "kind": "commit-pair",
    "rule": "ws-coverage-matrix --red-no-baseline (critic lf-placevalue r2 N8)",
-   "browser": true,
+   "browser": false,
    "pending": true,
    "pendingReason": "the fix is in sheet/layout.js resolveSectionLayout (not a lane file): a footprint cannot say '1 column on Auto, 2 when asked'; set pass.commit when the engine change lands (the fail state runs today: RED on 5aadc52d and on dca16b12)",
    "fail": {
@@ -2213,7 +2213,8 @@
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
-   }
+   },
+   "timeoutS": 1800
   },
   {
    "id": "e24-family",
@@ -8255,7 +8256,7 @@
     "commit": "38667589",
     "state": "the twin-sized centred line exempt (bands 33-34 % <= 40 %): H13 0 at S and L; sections/pages-2 L (page fill, no taller sibling) still counted"
    },
-   "command": "node {root}/tests/scripts/ws-print-lint.cjs --source kit --size S --anchors side --skills placevalue:compare --lints L-DENSITY --report-only --json {root}/exeach-S.json && tests/scripts/mq-browser-run.sh node {root}/tests/scripts/ws-print-lint.cjs --source kit --size L --anchors side --skills placevalue:compare --lints L-DENSITY --report-only --json {root}/exeach-L.json && node -e \"const n={};for(const z of ['S','L'])n[z]=require('{root}/exeach-'+z+'.json').documents.flatMap(d=>d.findings||[]).filter(f=>f.rule==='H13'||f.rule==='H13-ABS').length;console.log('ex-each-h13: '+(n.S+n.L?'FAIL':'OK')+' (H13 S '+n.S+', L '+n.L+')')\"",
+   "command": "node {root}/tests/scripts/ws-print-lint.cjs --source kit --size S --anchors side --skills placevalue:compare --lints L-DENSITY --report-only --json {root}/exeach-S.json && node {root}/tests/scripts/ws-print-lint.cjs --source kit --size L --anchors side --skills placevalue:compare --lints L-DENSITY --report-only --json {root}/exeach-L.json && node -e \"const n={};for(const z of ['S','L'])n[z]=require('{root}/exeach-'+z+'.json').documents.flatMap(d=>d.findings||[]).filter(f=>f.rule==='H13'||f.rule==='H13-ABS').length;console.log('ex-each-h13: '+(n.S+n.L?'FAIL':'OK')+' (H13 S '+n.S+', L '+n.L+')')\"",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -11557,7 +11558,7 @@
    "check": "ws-gate-agree: the precritic screen-support-eq row says what ws-screen-support-eq's own verdict line says (OK PASS, N/A N/A, FAIL FAIL) on two-step skills, which have no supports model",
    "kind": "commit-pair",
    "rule": "ws-gate-agree on screen-support-eq (lf-hosts item 4 c)",
-   "browser": true,
+   "browser": false,
    "fail": {
     "commit": "32ab8ffce",
     "state": "the tool logged 'algebra:x: no supports' and 'ws-screen-support-eq: OK'; precritic's skill-mention rule did not read 'algebra:x:' as a mention, so the row said FAIL"
@@ -11570,7 +11571,8 @@
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
-   }
+   },
+   "timeoutS": 1800
   },
   {
    "id": "lfhosts-focus-twostep-desktop",
@@ -11814,7 +11816,7 @@
    "check": "ws-gate-agree runs on a tree whose ws-precritic plan reads ctx.batch (no TypeError; the precritic row agrees with the tool's verdict)",
    "kind": "commit-pair",
    "rule": "ws-gate-agree (precritic two-step r13: the tool crashed after the master 88cc98b00 merge - buildPlan read ctx.batch.length)",
-   "browser": true,
+   "browser": false,
    "fail": {
     "commit": "325e26190",
     "state": "TypeError: Cannot read properties of undefined (reading 'length') at buildPlan"
@@ -11827,7 +11829,8 @@
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
-   }
+   },
+   "timeoutS": 1800
   },
   {
    "id": "two-step-step-form",
@@ -12097,7 +12100,7 @@
     "commit": "aa404bb5c",
     "state": "OK"
    },
-   "command": "node tests/scripts/ws-merge-master.mjs --self-test --only '^(?!r2 )' --target {root}/tests/scripts/ws-merge-master.mjs",
+   "command": "node tests/scripts/ws-merge-master.mjs --self-test --only '^(?!r2 |code tail)' --target {root}/tests/scripts/ws-merge-master.mjs",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -12503,8 +12506,8 @@
     "state": "skill-options.js has no pupilOptionsFor: no curated pupil subset (a pupil would see every teacher option)"
    },
    "pass": {
-    "commit": "52a9b2499",
-    "state": "742 live skills, 690 with pupil options (difficulty 1,241, facts 5); no teacher option; the pin holds"
+    "commit": "c142aa072",
+    "state": "742 live skills, 675 with pupil options; no teacher option; the pin and the wording rules hold (52a9b2499, the first pass state, no longer matches the pin or WORDS)"
    }
   },
   {
@@ -12542,8 +12545,8 @@
     "state": "pupilOptionsFor returned the teacher wording: 1,712 hits, 529 distinct (\"What the items ask\", \"Use the Max Number setting\", \"As dealt (follows the Max Number setting)\", \"What the pupil reads\")"
    },
    "pass": {
-    "commit": "9107164a3",
-    "state": "0 hits: the pupil-option-words.js layer (PUPIL_WORDS, PUPIL_WITHHOLD, plain())"
+    "commit": "c142aa072",
+    "state": "0 hits (9107164a3, the first pass state, now FAILs the catalogue-tag and one-label rules of critic r2 N1)"
    }
   },
   {
@@ -15267,8 +15270,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "every case byte-identical, the dialog pre-filled (name, unit folder), pupils see no Save, 455 warns, 500 stops"
+    "commit": "6190e015a",
+    "state": "every case byte-identical, the dialog pre-filled (name, unit folder), pupils see no Save, 455 warns, 500 stops (re-pointed 2026-12-31 from c7bbb5a9c: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15287,8 +15290,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "merge-by-id import, migrate() fills v / tags / cls and reads S as M"
+    "commit": "6190e015a",
+    "state": "merge-by-id import, migrate() fills v / tags / cls and reads S as M (re-pointed 2026-12-31 from c7bbb5a9c: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15307,8 +15310,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "SH1.<base64url {v,n,h,req}>; init.js routes ?sheet= to openSheetCode"
+    "commit": "6190e015a",
+    "state": "SH1.<base64url {v,n,h,req}>; init.js routes ?sheet= to openSheetCode (re-pointed 2026-12-31 from c7bbb5a9c: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15327,8 +15330,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "state.worksheetPreset: the online worksheet deals the plan's page-1 items"
+    "commit": "6190e015a",
+    "state": "state.worksheetPreset: the online worksheet deals the plan's page-1 items (re-pointed 2026-12-31 from c7bbb5a9c: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15347,8 +15350,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "every change written to the sheets store and its sheetFolders record"
+    "commit": "6190e015a",
+    "state": "every change written to the sheets store and its sheetFolders record (re-pointed 2026-12-31 from c7bbb5a9c: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15367,8 +15370,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "quiz-storage DB_VERSION 2 only adds the sheets store"
+    "commit": "6190e015a",
+    "state": "quiz-storage DB_VERSION 2 only adds the sheets store (re-pointed 2026-12-31 from c7bbb5a9c: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15387,8 +15390,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "48 px controls (#teacherApp .mws .mws-b), the 900 px fold"
+    "commit": "c142aa072",
+    "state": "48 px controls, the 900 px fold, one 48 px top bar (c7bbb5a9c, the first pass state, now FAILs the top bar rule of critic r2 N1)"
    }
   },
   {
@@ -15407,8 +15410,8 @@
     "state": "the first build: hex / rgba fallbacks in css/my-worksheets.css (#fff, #c2410c, #fafafa, rgba shadows), own purple accent tint"
    },
    "pass": {
-    "commit": "5d028d66b",
-    "state": "teacher classes (.tv-card, .tv-chip, .tv-menu, .tv-input, .tv-select) and --tv-* / token variables only"
+    "commit": "6190e015a",
+    "state": "teacher classes (.tv-card, .tv-chip, .tv-menu, .tv-input, .tv-select) and --tv-* / token variables only (re-pointed 2026-12-31 from 5d028d66b: every run also judges player-fresh, fixed in 6190e015a)"
    }
   },
   {
@@ -15587,8 +15590,8 @@
     "state": "the round-1 build the critic failed (35bc9ebb5): the online worksheet's Save is 70 x 44"
    },
    "pass": {
-    "commit": "6190e015a",
-    "state": "min-height and min-width 48 px"
+    "commit": "c142aa072",
+    "state": "min-height and min-width 48 px, one 48 px top bar (6190e015a, the first pass state, now FAILs the top bar rule of critic r2 N1)"
    }
   },
   {
@@ -18038,6 +18041,339 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "non-live-id-refused",
+   "check": "critic d2d5 r2: buildSheet built subtraction:sub_50, an id not in SKILLS, and titled the page 'Pre-skill check: subtracting sub 50'",
+   "kind": "commit-pair",
+   "rule": "ws-roles-unit NON-LIVE-ID",
+   "browser": false,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "master: the dead id is not refused on any of 5 request shapes"
+   },
+   "pass": {
+    "commit": "87abb07f9",
+    "state": "buildSheet refuses it by name; live, retired, aliased and other-category ids are let through"
+   },
+   "command": "node tests/scripts/ws-roles-unit.mjs --only NON-LIVE-ID",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "vocab-model-state-progress",
+   "check": "critic lf-engine-vocabfix-r1 m2: vocab_grade_pictures' Scripted Model states 1 and 2 trace nothing, step 1 starts with a lowercase letter (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-patterns-cells STATE-PROGRESS-MODEL, STEP-CASE",
+   "browser": false,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real defect on master, no pin",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "the three failing states pinned (owner lf-vocab)",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-patterns-cells.mjs --root {root} --skill vocabulary:vocab_grade_pictures --rules STATE-PROGRESS-MODEL,STEP-CASE {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "guided-line-orphan",
+   "check": "critic lf-roles r13 / r14 y2: a Guided Model's worked line wraps and ends on a lone word (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-guided-cellfit LINE-ORPHAN",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real defect on master, no pin: '... The answer is 6 stickers.' leaves 'stickers.' alone",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "the same lines pinned (owner lf-roles)",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-guided-cellfit.cjs --only LINE-ORPHAN --skills addition:add_wp_20_plain,measurement:time_hour {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "guided-try-tab-indent",
+   "check": "critic lf-engine-vocabfix-r1 m1: Guided tries carry no number but keep a number tab's indent (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-guided-cellfit GUIDED-TAB",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real defect on master, no pin: add_wp_10_plain tries 6 mm (M) / 7 mm (L) in",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "add_wp_10_plain pinned (owner lf-engine); add_facts clean",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-guided-cellfit.cjs --only GUIDED-TAB --skills addition:add_wp_10_plain,addition:add_facts {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "ea-min-pt",
+   "check": "critic lf-engine-vocabfix-r1 m3: text under 10 pt on an Error Analysis page at M (same commit both sides: the fail state ignores the pin). The 'Sam chose:' tag itself computes to 10.0 pt; its 8 pt case is planted in ws-print-lint --self-test",
+   "kind": "commit-pair",
+   "rule": "ws-print-lint MIN-PT",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "coin_value's coin labels at 8.0 pt, no pin",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "coin_value pinned; fact_family_sort ('Sam chose:') clean",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-print-lint.cjs --source kit --roles error-analysis --size M --rules MIN-PT --lints MIN-PT --skills measurement:coin_value,addition:fact_family_sort {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sol-dropped-lines",
+   "check": "SOL leftovers (speed-audit): the lines generateSolutionSteps leaves out or swaps because the branch under it built a broken one (same commit both sides: the fail state ignores the pin)",
+   "kind": "commit-pair",
+   "rule": "ws-solution-text SOL-DROPPED",
+   "browser": true,
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the real leftovers on master, no pin",
+    "args": "--no-pins"
+   },
+   "pass": {
+    "commit": "65f4876d4",
+    "state": "the same counts pinned (shrink-only)",
+    "args": ""
+   },
+   "command": "node tests/scripts/ws-solution-text.cjs --skill area_perimeter:area,addition:nl_add --only SOL-DROPPED {args}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mws-bar-height",
+   "kind": "commit-pair",
+   "browser": true,
+   "check": "Every button of the online worksheet's top bar (the bar #wsSaveSheet sits in) is one height, 48 px or more, at 820 and 1024",
+   "rule": "ws-my-worksheets TOUCH-WIDTH (My Worksheets critic r2 N1)",
+   "command": "node tests/scripts/ws-my-worksheets.cjs --only TOUCH-WIDTH --widths 1024,820",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "Back, Check answers and New sheet 44 px beside a 48 px Save to My Worksheets"
+   },
+   "pass": {
+    "commit": "c142aa072",
+    "state": "all four 48 px (css/play-teacher.css)"
+   }
+  },
+  {
+   "id": "mws-save-late",
+   "kind": "commit-pair",
+   "browser": true,
+   "check": "pageOneItems held back 5 s, an answer at 4.5 s, then Save: page 1 of the saved sheet is the sheet on screen, or a message the teacher can see says it is not; no such message on a sheet dealt in time",
+   "rule": "ws-my-worksheets SAVE-LATE (My Worksheets critic r2 N2)",
+   "command": "node tests/scripts/ws-my-worksheets.cjs --only SAVE-LATE --widths 1280",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the swap is skipped once a problem is answered; Save keeps another sheet and says nothing"
+   },
+   "pass": {
+    "commit": "c142aa072",
+    "state": "the Save dialog says \"The saved worksheet will have new problems, not the ones on screen.\""
+   }
+  },
+  {
+   "id": "student-opts-members",
+   "kind": "commit-pair",
+   "browser": false,
+   "check": "A name in a mixed skill's \"Which skills\" list carries no catalogue tag (\"B&W\", \"mc\", \"q<digit>\", \", visual\"), and one concept has one label (\"Numbers to\" / \"Numbers up to\"); pinned at 0",
+   "rule": "ws-student-opts STUDENT-OPTS-WORDS (student-opts critic r2 N1)",
+   "command": "node tests/scripts/ws-student-opts.cjs --unit --only WORDS",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "146 names with a catalogue tag; \"Numbers to\" 206 beside \"Numbers up to\" 68, \"Area to\" 2 beside \"Area up to\" 1"
+   },
+   "pass": {
+    "commit": "c142aa072",
+    "state": "0 hits: memberNames() and two PUPIL_WORDS labels in pupil-option-words.js"
+   }
+  },
+  {
+   "id": "code-tail-clash",
+   "check": "ws-code-tail CODE-TAIL: two lanes that both took the next free share codes merge without a git conflict; the merged tree is refused",
+   "kind": "fixture",
+   "rule": "ws-code-tail DUP / TAKEN / MOVED",
+   "browser": false,
+   "fail": {
+    "fixture": "tests/fixtures/precritic/code-tail/fail.json",
+    "state": "multiply three numbers + partition a mixed number, both at ZM"
+   },
+   "pass": {
+    "fixture": "tests/fixtures/precritic/code-tail/pass.json",
+    "state": "the second lane re-took ZQ"
+   },
+   "command": "node tests/scripts/ws-code-tail.mjs --fixture {fixture}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "merge-master-code-tail",
+   "check": "ws-merge-master runs ws-code-tail on the merged tree: a clean git merge that pins one code for two skills is LEFT, exit 1, not committed",
+   "kind": "commit-pair",
+   "rule": "ws-merge-master --self-test (code tail git fixtures)",
+   "browser": false,
+   "fail": {
+    "commit": "f2601c894",
+    "state": "the merge is committed with one code on two skills"
+   },
+   "pass": {
+    "commit": "d608552e2",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-merge-master.mjs --self-test --only '^code tail ' --target {root}/tests/scripts/ws-merge-master.mjs",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "runner-nested-refused",
+   "check": "mq-browser-run.sh refuses a call made inside a slot (process rule 8a: two nested callers wait for each other without end)",
+   "kind": "fixture",
+   "rule": "mq-browser-run nested guard",
+   "browser": false,
+   "fail": {
+    "fixture": "tests/fixtures/precritic/runner-nested/mq-browser-run.fail.sh",
+    "state": "the runner of f2601c894 takes a second slot"
+   },
+   "pass": {
+    "fixture": "tests/scripts/mq-browser-run.sh",
+    "state": "exit 64 with the reason"
+   },
+   "command": "env -u MQ_BROWSER_SLOT -u MQ_BROWSER_NEST timeout 60 bash {fixture} bash {fixture} true; [ $? -eq 64 ] && echo 'runner-nested: OK' || echo 'runner-nested: FAIL (a nested call was let in)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "gate-line-note",
+   "check": "ws-deploy-gates --note-check GATE-LINE: the newest deploy note quotes the head and every gate line that is not OK (ws-layout-unit was reported OK while failing 33)",
+   "kind": "fixture",
+   "rule": "ws-deploy-gates --note-check",
+   "browser": false,
+   "fail": {
+    "fixture": "tests/fixtures/precritic/gate-line/note.fail.md",
+    "state": "\"all OK\" over a failing gate"
+   },
+   "pass": {
+    "fixture": "tests/fixtures/precritic/gate-line/note.pass.md",
+    "state": "the failing line quoted"
+   },
+   "command": "bash tests/scripts/ws-deploy-gates.sh --note-check {fixture} --gate-lines tests/fixtures/precritic/gate-line/gate-lines.txt",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "deploy-bt-listed",
+   "check": "ws-deploy-gates DEPLOY-BT: a shared-engine deploy runs the dependent lanes' suites (ws-partopts-unit --bt-only, ws-lesson-player) and backtest rows",
+   "kind": "commit-pair",
+   "rule": "ws-deploy-gates session 7",
+   "browser": false,
+   "fail": {
+    "commit": "f2601c894",
+    "state": "neither suite is on the deploy list"
+   },
+   "pass": {
+    "commit": "d608552e2",
+    "state": "session 7"
+   },
+   "command": "[ $(bash {root}/tests/scripts/ws-deploy-gates.sh --list | grep -cE '^7 +n?fn +ws-(partopts-unit --bt-only|lesson-player|backtest dependent rows)') -eq 4 ] && echo 'deploy-bt: OK' || echo 'deploy-bt: FAIL'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-opener-art",
+   "check": "ws-lesson-pages LESSON-OPENER-SAME reads the drawing and the lessons' titles, not the words alone (5 false alarms on grade 3)",
+   "kind": "fixture",
+   "rule": "ws-lesson-pages LESSON-OPENER-SAME",
+   "browser": false,
+   "fail": {
+    "fixture": "tests/fixtures/precritic/lesson-pages/opener-art-fail.json",
+    "state": "Y4.B14.S4 / S5: the same rotated figure, options reordered"
+   },
+   "pass": {
+    "fixture": "tests/fixtures/precritic/lesson-pages/opener-art-pass.json",
+    "state": "four pairs with the same words over different items, failed by the text-only rule"
+   },
+   "command": "node tests/scripts/ws-lesson-pages.mjs --rules LESSON-OPENER-SAME --no-known --fixture {fixture}",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "ea-commas-shadow",
+   "check": "ws-print-lint RENDER: the Error Analysis page of Mixed Rounding & Estimation builds (a local const hid the function commas(), so the page threw)",
+   "kind": "commit-pair",
+   "rule": "ws-print-lint L-SPLIT RENDER",
+   "browser": true,
+   "fail": {
+    "commit": "f2601c894",
+    "state": "\"commas is not a function\": the sheet did not render"
+   },
+   "pass": {
+    "commit": "d608552e2",
+    "state": "OK"
+   },
+   "command": "node {root}/tests/scripts/ws-print-lint.cjs --source kit --roles error-analysis --skills number_sense:mixed_number_sense --size M",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "number_sense:mixed_number_sense"
+   ]
   },
   {
    "id": "mult-size-presets",

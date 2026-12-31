@@ -31,6 +31,7 @@
 //                                             design/status/*.md (a lane's own note, speed-audit.md, metrics.md)
 //   GENERATED reports                         master's copy, re-run the generator (node, no browser), then staged; only
 //                                             when nothing else is left (a report is never built from conflicted sources)
+//   share codes                               ws-code-tail on the merged tree: one code for two skills is LEFT, exit 1
 //   anything else                             left as a conflict for the lane to resolve (listed; exit 1)
 // It never edits design/STATUS.md, never pushes, and never force-anything.
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -227,6 +228,13 @@ export function run(argv, cwd) {
         console.log(`  conflict markers (git grep): ${n ? `FAIL - ${n} marker line(s)` : 'OK'}`);
         if (n) left.push('conflict markers remain');
     }
+    // CODE-TAIL: two lanes that both took "the next free share codes" merge without a conflict (2026-12-31: four branches at ZK)
+    const tail = [resolve(ROOT, 'tests/scripts/ws-code-tail.mjs'), resolve(dirname(SELF), 'ws-code-tail.mjs')].find(existsSync);
+    if (tail && existsSync(resolve(ROOT, 'js/modules/skill-codes-frozen.js')) && tryGit(['cat-file', '-e', `${ref}:js/modules/skill-codes-frozen.js`]) !== null) {
+        const ct = spawnSync(process.execPath, [tail, '--root', ROOT, '--ref', ref], { cwd: ROOT, encoding: 'utf8' });
+        console.log(String(ct.stdout || '').trimEnd().split('\n').map((l) => `  ${l.trim()}`).join('\n'));
+        if (ct.status !== 0) left.push('share codes clash (ws-code-tail): give this branch\'s new skills the next free codes, then re-run ws-code-tail and ws-code-snapshot');
+    }
     if (mg.status !== 0 && !conflicted.length) left.push(`git merge: ${(mg.stderr || mg.stdout).trim().split('\n').pop()}`);
     if (left.length) { for (const l of left) console.log(`  LEFT   ${l}`); console.log(`${TOOL}: FAIL (${left.length} item(s) left for the lane; the merge is NOT committed)`); return 1; }
     if (has('--commit')) {
@@ -335,6 +343,15 @@ function gitCases(target, tmp, eq) {
     d = repo({ [LED]: C('# L\n| A1 | old |\n') }, { [LED]: C('# L\n| A1 | lane |\n') }, { [LED]: C('# L\n| A1 | master |\n') });
     x = go(d);
     eq('r2 git CRLF: a same-row clash -> exit 1, unmerged', [x.code, unmerged(d, LED)], [1, true]);
+
+    // CODE-TAIL: both lanes take ZK in different places of the table; git merges it cleanly
+    const TBL = 'js/modules/skill-codes-frozen.js', tbl = (...l) => `export const FROZEN_SKILL_CODES = {\n${l.join('\n')}\n};\n`;
+    const fill = ['a', 'b', 'c', 'd', 'e'].map((k, i) => `    "x:${k}": "Z${'ABCDE'[i]}",`);
+    d = repo({ [TBL]: tbl(...fill) }, { [TBL]: tbl(fill[0], '    "x:lane": "ZF",', ...fill.slice(1)) }, { [TBL]: tbl(...fill, '    "x:master": "ZF",') });
+    x = go(d, ['--commit'], { MQ_COMMIT_TRAILER: 'T: t' });
+    eq('code tail git: both lanes took ZF in a clean merge -> exit 1, not committed', [x.code, /ZF is pinned for both/.test(x.out), G(d, ['log', '-1', '--format=%s']).trim()], [1, true, 'x']);
+    d = repo({ [TBL]: tbl(...fill) }, { [TBL]: tbl(fill[0], '    "x:lane": "ZG",', ...fill.slice(1)) }, { [TBL]: tbl(...fill, '    "x:master": "ZF",') });
+    eq('code tail git: different codes -> OK', go(d).code, 0);
 
     // F3: run from a directory outside git, with a copy of the target inside a repo
     d = repo({ 'f.txt': 'a\n' }, { 'g.txt': 'lane\n' }, { 'h.txt': 'master\n' });

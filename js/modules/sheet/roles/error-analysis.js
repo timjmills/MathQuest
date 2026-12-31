@@ -599,13 +599,13 @@ export function prepare(it, info = {}) {
     const slots = { 'ea-ok': isWrong ? '' : '✓', 'ea-fix': isWrong ? '✓' : '' };
     // The fix is written the way the item writes its own numbers: "1,000,000" beside an item that
     // prints "981,156", never "1000000" (critic round 3).
-    const commas = /\d,\d{3}/.test(`${q.printText || ''} ${q.text || ''} ${q.printAnswer || ''}`);
+    const bigCommas = /\d,\d{3}/.test(`${q.printText || ''} ${q.text || ''} ${q.printAnswer || ''}`);
     // (a provider that groups its running text - `groupText`, F14 - keeps its answer boxes ungrouped, on every item alike; its
     // short key is running text)
     const run = runningText(it);
     const boxPlain = run('1000') !== '1000';
     // (an area model writes its boxes grouped, so its correct answer is too - NUM-COMMA, lf-ops sizes r3 critic F7)
-    const fixText = it.template === 'area-model' ? run(correct) : !boxPlain && commas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
+    const fixText = it.template === 'area-model' ? run(correct) : !boxPlain && bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
     if (kind === 'parts') P.parts.forEach((x, i) => { slots[`ea-ans-${i}`] = isWrong ? x.value : ''; });
     if (kind === 'line') (partsOfList(correct) || []).forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });

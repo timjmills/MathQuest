@@ -28,6 +28,8 @@ export const PUPIL_WITHHOLD = new Set([
 export const PUPIL_WORDS = {
     // ---- labels
     'range': 'Numbers up to',
+    'band|Numbers to': 'Numbers up to',      // one concept, one label (critic r2 N1)
+    'band|Area to': 'Area up to',
     'forms|What the items ask': 'Questions',
     'wordSet': 'Words',
     'decimals|Decimals (grade 5)': 'Decimals',
@@ -99,6 +101,7 @@ export const PUPIL_WORDS = {
     'msOps:mult': 'Multiply, then add or take away',
     'msOps:addsub': 'Add or take away, two times',
     'band:0|Max Number setting': 'Usual',
+    'band:auto|Auto: 20, or 50 on the Term 10 task': 'Usual (20, or 50 for Term 10)',
     'gaps:row': 'Along a line, count by 1',
     'gaps:column': 'Down a column, count by 10',
     'zeros:on': 'Zeros (405 − 203, 586 − 230)',
@@ -110,6 +113,7 @@ export const PUPIL_WORDS = {
     'forms:0|Add using make a ten (8 + 5 = 8 + 2 + 3)': 'Make a ten (8 + 5 = 8 + 2 + 3)',
     'forms:1|Find the whole (3/7 of a number is 12)': 'Find the whole (3/7 of ? is 12)',
     'forms:1|The same value written two ways (0.450 and 0.45)': 'Same value, two ways (0.450, 0.45)',
+    'members:coordinate_q1': 'Coordinates, first quadrant',
     'members:digit_value_unit_form': 'Digit value (7 hundreds)',
     'values:all': 'The usual coins',
     'members:skip_count_grid': 'Skip count on a grid',
@@ -162,6 +166,31 @@ export function pupilWithheld(def) {
     return l.hit && l.v === null;
 }
 
+/** Catalogue tags that say nothing to a pupil choosing a skill: "(visual)", "(B&W)", "(MC)", "(Q1)", "(map)". */
+const CATALOGUE_TAG = /^(visual\b.*|b\s*&\s*w|mc|q\d|map|multi-select)$/i;
+/**
+ * A mixed pool's skill names (the "Which skills" list, critic r2 N1): catalogue tags go; any other words in brackets tell
+ * two choices apart, so "(With Regrouping)" becomes ", with regrouping". A picture skill whose name then reads the same as
+ * another choice says ", with pictures".
+ */
+function memberNames(texts) {
+    const split = texts.map((text) => {
+        let pictures = false;
+        const name = text.replace(/\s*\(([^()]+)\)/g, (m, inner) => {
+            const tags = inner.split(/,\s+/).map((x) => x.trim());   // "1,000" is one number
+            const keep = tags.filter((x) => !CATALOGUE_TAG.test(x));
+            if (tags.some((x) => /^visual\b/i.test(x))) pictures = true;
+            if (!keep.length) return '';
+            const left = keep.join(', ');
+            return /^\s*[A-Za-z]{2,}/.test(left) ? `, ${left.toLowerCase()}` : ` (${left})`;
+        });
+        return { name: name.trim(), pictures };
+    });
+    const count = {};
+    for (const x of split) count[x.name.toLowerCase()] = (count[x.name.toLowerCase()] || 0) + 1;
+    return split.map((x) => (x.pictures && count[x.name.toLowerCase()] > 1 ? `${x.name}, with pictures` : x.name));
+}
+
 /** A pupil option in pupil words: a copy with its label, choices and all-label reworded; null when withheld. */
 export function pupilWorded(def) {
     if (pupilWithheld(def)) return null;
@@ -170,12 +199,12 @@ export function pupilWorded(def) {
     const out = { ...def, teacherLabel: def.label, label: l.hit ? l.v : plain(label) };
     if (Array.isArray(def.values)) {
         const vals = [];
-        for (const x of def.values) {
+        const names = def.id === 'members' ? memberNames(def.values.map((x) => String(x.l == null ? x.v : x.l))) : null;
+        for (const [i, x] of def.values.entries()) {
             const text = String(x.l == null ? x.v : x.l);
             const c = look([`${def.id}:${x.v}|${text}`, `${def.id}:${x.v}`]);
             if (c.hit && c.v === null) { if (def.type === 'enum' && x.v === def.default) return null; continue; }   // never drop the default
-            // a mixed pool's skills: "(With Regrouping)" tells two choices apart, so it becomes ", with regrouping"
-            const own = def.id === 'members' ? text.replace(/\s*\(([^()]+)\)/g, (m, inner) => (/^\s*[A-Za-z]{2,}/.test(inner) ? `, ${inner.trim().toLowerCase()}` : m)) : text;
+            const own = names ? names[i] : text;
             vals.push({ ...x, l: c.hit ? c.v : plain(own) });
         }
         if ((def.type === 'enum' || def.type === 'set' || !def.type) && vals.length < 2 && def.values.length >= 2) return null;

@@ -23,6 +23,11 @@
 //              draw the same picture, and a panel whose step says "Write N" shows N in its drawing. Judged on
 //              function_table_easy and the patterns skills; number_patterns_rule / follow_given_rule draw through lf-ops'
 //              count-row (no stepState yet): their findings print as PINNED (owner lf-ops), not failures, until it lands.
+//   STATE-PROGRESS-MODEL, STEP-CASE (critic lf-engine-vocabfix-r1 m2, "STATE-PROGRESS on vocab_grade_pictures' Scripted Model") the page's own
+//              states, from scripted-model.js plan(): each state writes at least one trace-grey slot more than the state before it
+//              (states 1 and 2 were the same picture, state 3 traced all three letters), and each step text starts with a capital
+//              letter or a digit. Every vocabulary grade, 2 items. MODEL_PIN holds the states that fail today (owner lf-vocab),
+//              shrink-only: any other state fails, and a pinned state that no longer fails must come off. --no-pins ignores it.
 // Only skills of the patterns card (and function_table_easy / the count-row pair for STATE-PROGRESS) are in scope; --skill
 // with none of them prints OK (n/a).
 import { readFileSync } from 'node:fs';
@@ -40,7 +45,10 @@ const STATE_SCOPE = ['algebra:function_table_easy', 'patterns:number_patterns_ru
 // (STATE-PROGRESS on the count-row pair waits on lf-ops' count-row stepState: reported, owner named, not failed)
 const STATE_PINNED = new Set(['patterns:number_patterns_rule', 'patterns:follow_given_rule']);
 const mineState = only.length ? STATE_SCOPE.filter((k) => only.includes(k) || only.includes(k.split(':')[1])) : STATE_SCOPE;
-if (!mine.length && !mineState.length) { console.log(`${TOOL}: OK (n/a: no patterns-card skill in scope)`); process.exit(0); }
+const MODEL_SCOPE = ['vocabulary:vocab_grade_pictures'];
+const mineModel = only.length ? MODEL_SCOPE.filter((k) => only.includes(k) || only.includes(k.split(':')[1])) : MODEL_SCOPE;
+const MODEL_PIN = args.includes('--no-pins') ? [] : ['STATE-PROGRESS-MODEL state 1', 'STATE-PROGRESS-MODEL state 2', 'STEP-CASE state 1'];
+if (!mine.length && !mineState.length && !mineModel.length) { console.log(`${TOOL}: OK (n/a: no patterns-card or vocabulary Model skill in scope)`); process.exit(0); }
 
 const kit = await import(pathToFileURL(join(ROOT, 'js', 'modules', 'sheet', 'index.js')).href);
 const fails = [];
@@ -216,13 +224,52 @@ if (mineState.includes('patterns:number_patterns_rule') || only.includes('number
     if (!judged) fails.push('TRAIN-PARITY: no count-row item dealt');
 }
 
+// STATE-PROGRESS-MODEL, STEP-CASE: the Scripted Model's own states
+const modelPinned = [];
+if (mineModel.length) {
+    const { loadApp, fnv } = await import(pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), 'ws-card-rulings.mjs')).href);
+    const app = await loadApp(ROOT);
+    const at = (...p) => pathToFileURL(join(ROOT, 'js', 'modules', ...p)).href;
+    try { await import(at('print-sheet.js')); } catch (e) { /* the providers register through the kit too */ }
+    const SM = await import(at('sheet', 'roles', 'scripted-model.js'));
+    const { resolveCtx } = await import(at('sheet', 'tokens.js'));
+    const { VOCAB_GRADES } = await import(at('sheet', 'lesson-pages', 'vocab-words.js'));
+    const traced = (html) => [...String(html).matchAll(/<[a-z]+\b[^>]*data-ws-slot="[^"]+"[^>]*>\s*([^<\s])/g)].filter((m) => /data-ws-ink="trace"/.test(m[0])).length;
+    const seenPins = new Set();
+    for (const key of mineModel) for (const grade of VOCAB_GRADES) for (let i = 0; i < 2; i++) {
+        const [cat, sk] = key.split(':');
+        const tag = `${sk} grade ${grade} item ${i}`;
+        const q = app.gq.generateQuestionFor({ category: cat, skill: sk, opts: { vocabGrade: grade }, seed: (fnv(`${key}:model:${grade}`) ^ Math.imul(i + 1, 2654435761)) >>> 0, itemIndex: i });
+        const qq = Object.assign({}, q, { categoryId: cat, skillId: sk });
+        const it = { q: qq, skill: key, pool: 'main', template: q.cell.template, key: { value: q.ans, display: q.ans, slots: {} }, footprint: { wMm: 180, hMm: 60, maxCols: 1 },
+            render: (c, o = {}) => kit.renderCell({ cell: Object.assign({}, qq.cell, o.payload ? { payload: Object.assign({}, qq.cell.payload, o.payload) } : {}) }, Object.assign({}, c, o.shown !== undefined ? { state: 'traced' } : {})) };
+        const pl = SM.plan({ ctx: { size: 'M' }, skills: [{ categoryId: cat, skillId: sk, iCan: 'I Can match a math word to its picture', grade }], items: [SM.prepare(it) || it] });
+        const states = [];
+        const walk = (o) => { if (!o || typeof o !== 'object') return; if (typeof o.render === 'function') { if (/\bmq-smstate\b/.test(o.cls || '')) states.push(o.render(resolveCtx({ mode: 'print', size: 'M', state: 'blank' }))); return; } for (const v of Object.values(o)) walk(v); };
+        walk(pl.pages);
+        if (states.length < 2) { fails.push(`STATE-PROGRESS-MODEL ${tag}: ${states.length} Model state(s) read`); continue; }
+        let before = 0;
+        states.forEach((h, k) => {
+            const say = (rule, msg) => { const id = `${rule} state ${k + 1}`; seenPins.add(id); (MODEL_PIN.includes(id) ? modelPinned : fails).push(`${id} ${tag}: ${msg}`); };
+            const n = traced(h);
+            if (n <= before) say('STATE-PROGRESS-MODEL', `${n} traced slot(s), the state before it has ${before} - the step writes nothing`);
+            before = Math.max(before, n);
+            const text = ((/class="mq-steptext"><em>\d+<\/em><span>([^<]*)/.exec(h) || [])[1] || '').trim();
+            if (!/^["\u201c']?[A-Z0-9]/.test(text)) say('STEP-CASE', text ? `the step text starts with a lowercase letter ("${text.slice(0, 50)}")` : 'no step text read');
+        });
+    }
+    for (const id of MODEL_PIN) if (!seenPins.has(id)) fails.push(`${id}: pinned, but it no longer fails - take it off MODEL_PIN`);
+}
+
 // --rules A,B: only those rules' findings count (a backtest of one rule on a commit before the others were fixed)
 const ONLY = String(arg('--rules', '')).split(',').map((x) => x.trim()).filter(Boolean);
 if (ONLY.length) for (let i = fails.length - 1; i >= 0; i--) if (!ONLY.some((r) => fails[i].startsWith(`${r} `) || fails[i].startsWith(`${r}:`))) fails.splice(i, 1);
 if (ONLY.length) for (let i = pinned.length - 1; i >= 0; i--) if (!ONLY.some((r) => pinned[i].startsWith(`${r} `))) pinned.splice(i, 1);
+if (ONLY.length) for (let i = modelPinned.length - 1; i >= 0; i--) if (!ONLY.some((r) => modelPinned[i].startsWith(`${r} `))) modelPinned.splice(i, 1);
 for (const f of fails) console.log(`  ${f}`);
+if (modelPinned.length) console.log(`  PINNED (owner lf-vocab: critic vocabfix-r1 m2, MODEL_PIN; not failures): ${modelPinned.length}\n${modelPinned.slice(0, 3).map((x) => `    ${x}`).join('\n')}`);
 if (ONLY.length) for (let i = noted.length - 1; i >= 0; i--) if (!ONLY.some((r) => noted[i].startsWith(`${r} `))) noted.splice(i, 1);
 if (noted.length) console.log(`  NOTED (ours, for the lead: a check step that marks nothing draws the panel before it; not a critic finding): ${noted.length}\n${noted.slice(0, 4).map((x) => `    ${x}`).join('\n')}`);
 if (pinned.length) console.log(`  PINNED (owner lf-ops: count-row has no anchor-chart stepState; not failures): ${pinned.length}\n${pinned.slice(0, 6).map((x) => `    ${x}`).join('\n')}`);
-console.log(fails.length ? `${TOOL}: FAIL (${fails.length})` : `${TOOL}: OK (${[...new Set([...mine, ...mineState])].join(', ')})`);
+console.log(fails.length ? `${TOOL}: FAIL (${fails.length})` : `${TOOL}: OK (${[...new Set([...mine, ...mineState, ...mineModel])].join(', ')})`);
 process.exit(fails.length ? 1 : 0);
