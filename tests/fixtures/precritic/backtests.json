@@ -16458,6 +16458,26 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "wrmsend-use",
+   "check": "SEND-USE: the set list is on screen at any scroll with whole rows; a lesson in a set survives Send and Edit > Save and is usable alone; a changed set drops its old link; the tray's source line and Clear tray after a direct load; no control focused under the card",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r1 D1-D14)",
+   "browser": true,
+   "fail": {
+    "commit": "21c16d3e9",
+    "state": "the head critic r1 failed (5 / 4 / 6 / 8)"
+   },
+   "pass": {
+    "commit": "db34b1f3e",
+    "state": "the critic r1 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
