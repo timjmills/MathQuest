@@ -342,7 +342,7 @@ const { installThumbMeasure, thumbFaults, POINTING } = require('../lib/ws-thumb-
             const p2 = await app.browser.newPage();
             const pr2 = [];
             p2.on('pageerror', (e) => pr2.push(e.message));
-            p2.on('console', (m) => { if (m.type() === 'error') pr2.push(m.text()); });
+            p2.on('console', (m) => { if (m.type() === 'error' && !/ERR_TUNNEL_CONNECTION_FAILED/.test(m.text())) pr2.push(m.text()); });
             await p2.evaluateOnNewDocument(() => { try { localStorage.setItem('mathquest_onboarded', '1'); } catch (e) { /* */ } });
             await p2.setViewport({ width: 1366, height: 900 });
             await p2.goto(link.replace(/^https?:\/\/[^/]+(\/[^?]*)?/, app.base + '/index.html'), { waitUntil: 'networkidle2', timeout: 60000 });

@@ -29,14 +29,15 @@
 // Pure module (SCC-01).
 
 import { LESSON_ROUTE_CSS } from '../lesson-css.js';
-import { getProvider } from '../contract.js';
+import { getProvider, toScreenInstruction } from '../contract.js';
 import { estimateTitleLines } from './practice.js';
 import {
     ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, fitsAt, planItem, gridPart, instructionKeyOf,
-    instructionText, assemble, poolItems, topicOf, labelStyleOf, rng, shuffle, deriveSeed, stripExtraMm,
+    instructionText, assemble, poolItems, topicOf, labelStyleOf, rng, shuffle, deriveSeed, stripExtraMm, textEm,
 } from './compose.js';
 import { slotScore } from '../paginate.js';
-import { rowCapMm } from '../layout.js';
+import { rowCapMm, cellWidthMm, LIVE_W_MM } from '../layout.js';
+import { hasCell } from '../registry.js';
 import { roleCapacity } from '../role-capacity.js';
 
 export const ROLE_ID = 'pre-skill-check';
@@ -44,7 +45,23 @@ const PER_QUAD = 4;
 /** The characters a strip keeps between its instruction and a shared strip's scores (the gap, the blanks' width, a margin). */
 export const STRIP_SCORE_PAD = 8;
 
-export function sources(skills, { earlier }) {
+/** PSC-REVIEW (card design/cards/psc-review): the Quick review's domain rotation, its instruction and the pool id of one candidate. */
+export const REVIEW_DOMAINS = Object.freeze(['CC', 'OA', 'NBT', 'NF', 'MD-m', 'MD-d', 'G']);
+export const REVIEW_INSTRUCTION_KEY = 'quick-review';
+const REVIEW_POOL = /^rv\|/;
+export function sources(skills, { earlier, review } = {}) {
+    const checks = checkSources(skills, { earlier });
+    // (the Quick review: one pool of one item per candidate skill, per domain - the bridge's `review` lists them, passed skills
+    // first, never the lesson skill nor a prerequisite; a lesson's routed check takes none)
+    if (typeof review !== 'function' || skills.length !== 1) return checks;
+    const cand = review(skills[0], checks.flatMap((p) => p.skills)) || {};
+    const out = checks.slice();
+    for (const d of REVIEW_DOMAINS) for (const [k, c] of (cand[d] || []).entries()) {
+        out.push({ id: `rv|${d}|${k}`, skills: [{ categoryId: c.categoryId, skillId: c.skillId }], probe: 1, review: { domain: d, k, tag: c.tag, short: c.short || '', skill: `${c.categoryId}:${c.skillId}`, allowed: REVIEW_DOMAINS.filter((x) => cand[x]) } });
+    }
+    return out;
+}
+function checkSources(skills, { earlier }) {
     let list;
     if (skills.length >= 2) list = skills.slice(0, 4);
     else {
@@ -59,7 +76,100 @@ export function sources(skills, { earlier }) {
     // quadrants (a first skill checks itself once) rather than repeating one skill four times.
     return list.slice(0, 4).map((sk, i) => ({ id: `q${i}`, skills: [sk] }));
 }
-export const measureCols = () => [1, 2, 4];
+/**
+ * REVIEW-INSTR (lf-roles critic qreview r1, 2026-11-21): a Quick review item prints its OWN short prompt at the top of its cell -
+ * its skill's library instruction (instructionKeyOf / instructionText, never label text: PSC-INSTR), since the band's line
+ * "Quick review. Solve each one." says nothing of "Shade", "Is it a fact family?" or "Circle a.m. or p.m.". A pure compute
+ * instruction (REVIEW_PROMPT_PLAIN) relies on the band line. The prompt is drawn by the item's render, so the bridge MEASURES it
+ * into the cell's height and ink (the content is never shrunk); it starts right of the number tab (TAB-CLEAR). The screen
+ * takes the screen verb (toScreenInstruction). '' when the item needs none.
+ */
+export const REVIEW_PROMPT_PLAIN = /^(?:Solve|Add|Subtract|Multiply|Divide)\.(?:\s+Write the answer\.)?$/;
+export function reviewPromptOf(it, skills) {
+    let text = '';
+    try { text = String(instructionText(instructionKeyOf([it], skills || []), [it]) || '').trim(); } catch (e) { text = ''; }
+    return !text || REVIEW_PROMPT_PLAIN.test(text) ? '' : text;
+}
+/**
+ * A skill's library instruction covers every task form it deals ("Write the fraction, or circle the model that shows it."), and the band
+ * prints ONE item: the prompt of its own form, '' when the skill's instruction already says it (critic qreview r4 F1; REVIEW-FORM reads
+ * the whole pool). Pure.
+ */
+export function formPrompt(template, p) {
+    if (template === 'frac-model') {
+        if (p.task === 'pick') return 'Circle the model that shows the fraction.';
+        if (p.task === 'part') return `Write the ${p.part === 'd' ? 'denominator' : 'numerator'}.`;
+        if (p.task === 'write') return 'Write the fraction.';
+    }
+    if (template === 'coins' && p.kind === 'order') return `Write 1, 2, 3${(p.notes || []).length === 4 ? ', 4' : ''} under the notes. Start with the least.`;
+    if (template === 'timeline' && p.mode === 'earlier') return 'Use the time line. Write the start time.';
+    return '';
+}
+/** The three numbers of the fact an item is built on, as one key ('' when it is not one fact): a band never prints a fact twice (r4 F2). Pure. */
+export function reviewFact(q) {
+    const n = [...new Set((`${(q && q.text) || ''} ${JSON.stringify((q && q.ans) ?? '')}`.match(/\d+/g) || []).map(Number))].sort((x, y) => x - y);
+    return n.length === 3 && (n[0] + n[1] === n[2] || n[0] * n[1] === n[2]) ? n.join(',') : '';
+}
+/** One answer, one number: a prompt that says "numbers" / "each number" over a single gap is said in the singular (critic qreview r2 F6). Pure. */
+export function onePrompt(text, it) {
+    const q = (it && it.q) || {};
+    const p = (q.cell && q.cell.payload) || {};
+    // (critic qreview r3: a sign answer names its signs - "Complete the number sentence." left < and > open beside a key of \u2260)
+    if (/= or \u2260/.test(String(q.text || '')) && !/\u2260/.test(text)) return text.replace(/Complete the number sentence\./, 'Write =\u00a0or\u00a0\u2260.');
+    const form = formPrompt(q.cell && q.cell.template, p);
+    if (form) return form;
+    // (one graph question on a band item; the equal / not-equal signs never part at a line end)
+    text = text.replace('Answer the questions.', p.question ? 'Answer the question.' : 'Answer the questions.').replace('= or \u2260', '=\u00a0or\u00a0\u2260');
+    const slots = q.keyParts || p.blanks || p.chips || [];
+    if (!Array.isArray(slots) || slots.length !== 1) return text;
+    return text.replace('Write the missing numbers', 'Write the missing number').replace('Mark each number', 'Mark the number');
+}
+/**
+ * A review item the band never prints (critic qreview r2; the band deals ANY live skill, so a cell's own fault lands on this page):
+ * a column story with its unit-word bank (filler words the story never says, VQ-3, and a write line no prompt explains), and one ten
+ * under "One rod is one ten." (the rule says the answer, over "1 tens"). Pure.
+ */
+export function reviewBarred(q) {
+    const c = (q && q.cell) || {};
+    const p = c.payload || {};
+    if (c.template === 'word-work' && !p.layout && Array.isArray(p.bank) && p.bank.length) return true;
+    // (and "Count the coins" over ONE coin: the total is printed on it)
+    if (c.template === 'coins' && p.kind === 'count' && (p.coins || []).length + (p.notes || []).length === 1) return true;
+    return p.kind === 'tens' && Number(p.ans) === 1;
+}
+const promptEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** The bridge's per-item hook: a review pool's item (info.review) takes its prompt; every other item is returned untouched. */
+export function prepare(it, info = {}) {
+    if (!info || !info.review || !it || typeof it.render !== 'function') return it;
+    if (reviewBarred(it.q)) return null;
+    // (a two-way choice never parts at a line end: "yes or / no", critic qreview r5 F1)
+    const text = onePrompt(reviewPromptOf(it, info.skills), it).replace(/\b(yes) or (no)\b|(a\.m\.) or (p\.m\.)/gi, (m) => m.replace(/ /g, '\u00a0'));
+    if (!text) return it;
+    const r0 = it.render;
+    it.render = (c, o) => {
+        const mt = (c && c.metrics) || {};
+        const tab = Number.isFinite(mt.tabMm) ? mt.tabMm : 5;
+        const words = c && c.mode === 'screen' ? toScreenInstruction(text) : text;
+        // (the words in their own span: the bridge reads a cell's ink from its LEAVES, so the stretched line box would have read as
+        // ink across the whole cell and let a one-sided item past the side rule - EB-SIDE 35.9 % on number_word_form, div_facts M)
+        return `<div class="ws-revprompt" data-review-prompt style="align-self:stretch;margin:0 0 1.5mm ${(2 * tab - 1).toFixed(1)}mm;font-size:${mt.textPt || 13}pt;line-height:1.25;text-align:left;color:#000;"><span>${promptEsc(words)}</span></div>${r0(c, o)}`;
+    };
+    it.reviewPrompt = text;
+    it.cellCls = [it.cellCls || '', 'mq-revcell'].join(' ').trim();
+    return it;
+}
+// (lead ruling A24 item 1a, 2026-11-21: a 3-column choice for the stacked check bands and the Quick review rows)
+export const measureCols = () => [1, 2, 3, 4];
+/** A stacked check band's columns: the widest that fit; 3 only when it takes fewer rows than 2 (4 items stay 2 + 2, never 3 + 1).
+ *  A lesson's check (perQuestion) keeps 4 / 2 / 1. Pure. */
+export function checkColsOf(q0, ctx, perQuestion) {
+    const n = q0.length;
+    for (const c of [4, 3, 2, 1]) {
+        if (c === 3 && (perQuestion || !(Math.ceil(n / 3) < Math.ceil(n / 2)))) continue;
+        if (fitsAt(q0, c, ctx)) return c;
+    }
+    return 1;
+}
 /** A check draws its items at level 0 (PAGE_TYPES 2.10: no supports), so it measures them at level 0 too (critic r1 D8). */
 export const MEASURE_LEVEL = () => 0;
 // The detailed lesson's check grows its rows to fill the body (critic r3 R7: no bordered empty strip
@@ -174,7 +284,7 @@ const routedCheck = (input) => !!(input && input.perQuestion && Array.isArray(in
 // to twice its share of the ceiling (one prerequisite: the whole ceiling), plus a row's spare for items passed over. `plan` keeps only what each page holds.
 export const ceilingOf = (ctx) => { const c = roleCapacity(ROLE_ID); return (c && (c[ctx.size] || c.M)) || PER_QUAD * 4; };
 const fillDeal = (input, n) => { const cap = ceilingOf(ctxOf(input)); return Math.max(PER_QUAD, Math.min(cap, Math.ceil((2 * cap) / Math.max(1, n)))) + PER_QUAD; };
-export const counts = (pools, input) => { const ids = Object.keys(pools); return Object.fromEntries(ids.map((id) => [id, routedCheck(input) ? PER_QUAD : input && input.perQuestion ? perQuad(input, Number(String(id).replace(/\D/g, '')) || 0) : fillDeal(input, ids.length)])); };
+export const counts = (pools, input) => { const all = Object.keys(pools); const ids = all.filter((id) => !REVIEW_POOL.test(id)); const rv = Object.fromEntries(all.filter((id) => REVIEW_POOL.test(id)).map((id) => [id, 1])); return Object.assign(rv,  Object.fromEntries(ids.map((id) => [id, routedCheck(input) ? PER_QUAD : input && input.perQuestion ? perQuad(input, Number(String(id).replace(/\D/g, '')) || 0) : fillDeal(input, ids.length)]))); };
 
 export function plan(input = {}) {
     if (!(Array.isArray(input.routes) && input.routes.some(Boolean))) return planCheck(input, 1);
@@ -452,6 +562,9 @@ function planCheck(input, cut) {
     };
     const pages = [];
     let kept = 0;
+    let reviewMeta = null;
+    let reviewN = 0;
+    let reviewFit = null;
     let routedFoot = null;
     let routedUnits = null;
     let routedFits = true;
@@ -512,7 +625,7 @@ function planCheck(input, cut) {
             routedFits = lay.fits;
             routedUnits = lay.units.map((u) => ({ qs: u.qs.map((q) => q.length), cols: u.cols, rows: u.rows, h0: +u.h0.toFixed(1), cap: +u.cap.toFixed(1), h: +u.h.toFixed(1), slack: u.slack }));
         } else for (const [j, q0] of quads.entries()) {
-            const cols = [4, 2, 1].find((c) => fitsAt(q0, c, ctx)) || 1;
+            const cols = checkColsOf(q0, ctx, input.perQuestion);
             // (ROW-STRETCH CAP stage 2: the grown row never passes what it draws + its writing room, layout.rowCapMm; hMinAt is the
             // measure + 2 mm, the cell draws its measure)
             const h0 = hMinAt(q0, cols, ctx);
@@ -542,6 +655,27 @@ function planCheck(input, cut) {
                 pgs = paginateBands(stacked, m.budget, 0);
             }
             fillBands(pgs, stacked, m, TAG, ctx, ceilingOf(ctx));
+            // PSC-REVIEW (card design/cards/psc-review): the Quick review rows under the check - on the LAST page first; then (lead
+            // A24 item 1b, 2026-11-21) on page 1 of a two-page check whose page 1 is still over REVIEW_PAGE_WHITE empty, from the
+            // domains the last page did not take (one domain cycle over the sheet). Chosen before the bands are drawn, so the
+            // numbering runs on in page order.
+            const reviewAt = new Map();
+            if (!routed && pgs.length) {
+                const lastPg = pgs[pgs.length - 1];
+                const fitOut = {};
+                const rv = reviewRows(Object.assign({}, input, { reviewFitOut: fitOut }), ctx, m, m.budget - (lastPg.used || 0));
+                reviewFit = fitOut.fit || null;
+                if (rv) reviewAt.set(lastPg, rv);
+                const p0 = pgs[0];
+                if (pgs.length === 2 && (m.budget - (p0.used || 0)) / m.budget > REVIEW_PAGE_WHITE) {
+                    const taken = rv ? rv.items.map((it) => it.reviewDomain) : [];
+                    const rv0 = reviewRows(Object.assign({}, input, { reviewSkipDomains: taken }), ctx, m, m.budget - (p0.used || 0));
+                    if (reviewFit) reviewFit.page1 = { room: +(m.budget - (p0.used || 0)).toFixed(1), items: rv0 ? rv0.items.length : 0 };
+                    if (rv0) reviewAt.set(p0, rv0);
+                }
+            }
+            const reviewItems = [];
+            let rStart = start + pgs.reduce((t, pg) => t + pg.sections.reduce((u, j) => u + stacked[j].its.length, 0), 0);
             // (the bands are drawn only now, in order, at their filled counts: numbering runs on across the pages)
             // (critic d2d5 r1 D-1: two neighbouring bands of one instruction SHARE one strip - one instruction for one task
             // kind, never a label tail; the later band's grid joins the earlier band under it, each keeping its own score)
@@ -567,6 +701,23 @@ function planCheck(input, cut) {
                     delete sec.joined;
                 }
                 pg.sections = secs;
+                // (the page's Quick review band, whole rows only; each band scores its own items, "Review __/k")
+                const rv = reviewAt.get(pg);
+                if (rv) {
+                    // (PSC-REVIEW-ORDER, critic qreview r1: the review is numbered after the LAST check item, even on page 1 of a
+                    // two-page check - rStart, not the running check number)
+                    const grids = rv.rows.map((r) => { const g = gridPart(r.its.map((it) => planItem(Object.assign({}, it, { keyTag: (it.keyTagAt && it.keyTagAt.text) || it.reviewTag, keyTagAt: it.keyTagAt }), { cols: r.cols, level: 0 })), { cols: r.cols, rows: 1, cellH: r.h, labels, start: rStart }); rStart += r.its.length; return g; });
+                    reviewItems.push(...rv.items);
+                    pg.sections.push({ kind: 'band', label: '', instr: instructionText(REVIEW_INSTRUCTION_KEY, rv.items), instructionKey: REVIEW_INSTRUCTION_KEY, cls: 'mq-pscreview', reviewBand: true, extra: `<span class="mq-quadscore">Review __/${slotScore(rv.items)}</span>`, contents: grids });
+                    pg.used = (pg.used || 0) + rv.used;
+                }
+            }
+            if (reviewItems.length) {
+                reviewMeta = reviewItems.map((it) => ({ skill: it.reviewSkill, domain: it.reviewDomain, n: slotScore([it]), tag: it.reviewTag, ...(it.keyTagAt ? { label: it.keyTagAt } : {}) }));
+                reviewN = slotScore(reviewItems);
+                // (the check's own score names it, "Check __/n", when the check prints under one strip - PSC-SCORES S1)
+                const checkBands = pgs.flatMap((pg) => pg.sections).filter((x) => x.kind === 'band' && x.cls !== 'mq-pscreview');
+                if (checkBands.length === 1) checkBands[0].extra = `<span class="mq-quadscore">Check __/${kept}</span>`;
             }
             pages.push(...pgs);
         }
@@ -590,15 +741,198 @@ function planCheck(input, cut) {
         for (const b of bs) delete b.pscParts;
     }
     const n = kept || slotScore(all);
-    const finalFrame = n === slotScore(all) ? frame : frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form }),
-        tabId: `Check ${form}`, title: titleOf(), score: n, twoLine: false });
+    // (with a Quick review the header's Score is the whole page: the check and the review - PSC-SCORES)
+    const finalFrame = n === slotScore(all) && !reviewN ? frame : frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form }),
+        tabId: `Check ${form}`, title: titleOf(), score: n + reviewN, twoLine: false });
     const rp = routed ? routePlan(input, routeRows) : null;
     // (lead ruling R13: a check that runs to a second page prints the FULL header on every page - name, date, score, title)
     return assemble(ROLE_ID, Object.assign({}, input, { form }), finalFrame, pages.map((p, i) => (p.fullHeader && i > 0 ? { header: finalFrame.header, sections: p.sections } : { sections: p.sections })), {
         scaffoldLevel: 0,
-        meta: Object.assign({ bands: pscBands, foot: routedFoot, units: routedUnits, fitsPage: routedFits, items: n, scoreOutOf: n, form, quadrants: quadFits && pages.length === 1, fits: [{ cols: quadFits ? 2 : 4, rows: 2, line: `Fits: ${quads.length} prerequisite skills, ${all.length} items.` }] },
+        meta: Object.assign({ bands: pscBands, foot: routedFoot, units: routedUnits, fitsPage: routedFits, items: n, scoreOutOf: n + reviewN, form,
+            prereqs: [...new Set(quads.flat().map((it) => it.skill).filter(Boolean))], ...(reviewMeta ? { review: reviewMeta, reviewItems: reviewN } : {}), ...(reviewFit ? { reviewFit } : {}), quadrants: quadFits && pages.length === 1, fits: [{ cols: quadFits ? 2 : 4, rows: 2, line: `Fits: ${quads.length} prerequisite skills, ${all.length} items.` }] },
             rp ? { routePlan: rp, routes: routeRows } : {}),
     });
+}
+
+/**
+ * PSC-REVIEW (card design/cards/psc-review, signed 2026-11-20): the Quick review's rows in `room` mm, or null. Items come from the
+ * review pools (one item a candidate skill, `input.pools[].review`), at most ONE per domain (REVIEW_DOMAINS, the grade's allowed
+ * ones), so no domain repeats before every allowed domain has appeared. A row is whole: 4, 3 or 2 cells of like height (within
+ * REVIEW_ROW_SPREAD), each fitting its column width with ink across most of it (REVIEW_INK_MIN, EB-SIDE), at its measured height
+ * - never stretched, never shrunk. A cell too tall for the room is passed over. The rows chosen hold the most items, then fill
+ * the most room, then use the earliest candidates (8/10-passed skills first). The rows print in domain order. Pure, so seeded
+ * and reproducible.
+ */
+export const REVIEW_ROW_SPREAD = 1.25;
+/** Page 1 of a two-page check takes review rows too when more than this share of its body is empty (EB-PAGE's 30 %). */
+export const REVIEW_PAGE_WHITE = 0.3;
+/** A review row's room over its measure (hMinAt is the measure + 2 mm): 1 mm more keeps the ink off the row's rule (EB-CLIP) and
+ *  stays within the row-stretch cap (drawn + 3 mm). */
+export const REVIEW_ROW_PAD_MM = 1;
+/** A review cell's ink fills at least this share of its cell's inner width at the band's columns (EB-SIDE: no side band of 30 %),
+ *  when the bridge did not read the ink's side room (slackMm). */
+export const REVIEW_INK_MIN = 0.72;
+/** ... and, where it did, the WIDER of the two empty sides beside the ink (the cell's width less the ink and the narrower side,
+ *  from the bridge's measure) stays under this share of the cell's width: EB-SIDE's own 30 % with 3 points to spare. A centred
+ *  fact (26 mm of ink in a 46.5 mm cell, 10 mm a side) passes; the same ink pinned to one side does not. (lead A24 item 1, the
+ *  white filled with review items.) */
+export const REVIEW_SIDE_MAX = 0.27;
+/** ... and the cell's horizontal white in all (both sides beside the ink) stays under half its width (lf-roles critic qreview r1:
+ *  the 27 % side rule alone lets a narrow centred item stand in 26 % + 26 % of white - half an empty cell reads as a missing part). */
+export const REVIEW_EMPTY_MAX = 0.5;
+// (templates the review passes over: a legacy cell is no kit cell (card: each item its own kit cell); word-work at L draws its
+// number tab 1.6 mm from the story (TAB-CLEAR, also red on sub_wp_20's own L check on master - a template defect, not this band's)
+// (a review label is two digits - 9 to 20 - and these cells draw into a two-digit tab's gutter: fraction_number_line's line
+// touches tab "14" at M, TAB-CLEAR; a template fix, not this band's)
+// (the fraction wall's "1 whole" bar draws into a two-digit tab's gutter - TAB-CLEAR 0.0 mm on tab "13" at L, measured
+// 2026-11-21 when the side rule let composing:compose_whole into the review; a template fix, routed with the others)
+const REVIEW_SKIP_TEMPLATES = { M: new Set(['legacy', 'frac-wall']), L: new Set(['legacy', 'word-work', 'frac-wall']) };
+const REVIEW_SKIP_SKILLS = new Set(['composing:fraction_number_line']);
+const REVIEW_KEEP_PER_SET = 3;
+/**
+ * KEYLABEL-CLEAR (lead A24 item 5, 2026-11-21): where a review answer's grey key label lies - in the clear strip UNDER the ink
+ * (the cell's foot, critic qreview r2 F5: one place on the whole key), with REVIEW_LABEL_GAP_MM to spare - from the bridge's measure of the ink's top and bottom in the blank and the answered cell (measured[cols]
+ * .inkTopMm / inkBotMm) in a cell `h` mm tall. {at: 'bottom', off} (mm from that edge, inside the border), or null when
+ * the foot does not hold it (the review passes the item over: the cell's content is never moved for its label). An item the bridge
+ * did not measure keeps the foot. The label's width is estimated at REVIEW_LABEL_EM of its letter size a character. Pure.
+ */
+export const REVIEW_LABEL_GAP_MM = 0.2;
+export const REVIEW_LABEL_EM = 0.52;
+// (critic qreview r1: the key's measured foot under the ink, in the DOM, was 0.4-0.5 mm less than the bridge's measure on
+// fact_family_sort, equiv_frac_visual and time_hour at L - 0.6 mm comes off; KEYLABEL-CLEAR proves each label in the DOM)
+export const REVIEW_LABEL_DRAW_MM = 1.6;
+export const REVIEW_LABEL_TAIL_EM = 0.28;
+export const REVIEW_LABEL_SIDE_MM = 3;
+export const REVIEW_BAND_MAX = 0.27;
+// the letters' tails hang below a line-height 1 box (Andika's descent): the box stands 0.28 em above the cell's border
+const labelFootOff = (lineMm) => +Math.max(0.3, REVIEW_LABEL_TAIL_EM * lineMm).toFixed(2);
+/** The room a review cell takes over its measured minimum so that its key label's one line fits under the ink (critic qreview r2 F5:
+ *  every label in the foot, one place on the whole key), never under REVIEW_ROW_PAD_MM. Pure. */
+export function reviewPadMm(it, cols, hMin, ctx) {
+    const me = it && it.measured && it.measured[cols];
+    if (!me || !Number.isFinite(me.inkBotMm)) return REVIEW_ROW_PAD_MM;
+    const lineMm = (((ctx && ctx.s) || {}).letterPt || 9) * PT_MM;
+    const need = REVIEW_LABEL_DRAW_MM + lineMm + labelFootOff(lineMm) + REVIEW_LABEL_GAP_MM + 0.05;
+    return Math.max(REVIEW_ROW_PAD_MM, need - (hMin - me.inkBotMm));
+}
+export function keyTagPlace(it, cols, h, ctx) {
+    // (lf-roles critic qreview r1 KEYLABEL-WORDS, lead ruling A32-2: the label is ONE line in the foot strip
+    // - never a side column, where 11-12 mm widths broke "Operat/ions"; the full "<domain> · <skill>" first, then the
+    // short tag (the domain name alone); an item the foot cannot hold is passed over. Widths on Andika's advance widths (textEm) + 5 %.)
+    const me = it && it.measured && it.measured[cols];
+    const s = (ctx && ctx.s) || {};
+    const pt = s.letterPt || 9;
+    const lineMm = pt * PT_MM;
+    const texts = [String(it.reviewTag || it.keyTag || ''), String(it.reviewShort || '')].filter(Boolean);
+    const wOf = (t) => textEm(t) * pt * PT_MM * 1.05;
+    const nominal = cellWidthMm(cols, LIVE_W_MM, ctx && ctx.look).nominal;
+    const border = 0.3;
+    const G = REVIEW_LABEL_GAP_MM;
+    const footOff = labelFootOff(lineMm);
+    const footW = nominal - 3 - 2 * border;
+    // (the drawn cell stands up to 0.5 mm shorter than its row and its content up to 0.8 mm lower than the measure read it -
+    // measured on div_facts L, Analog and Digital Time: REVIEW_LABEL_DRAW_MM comes off the foot's strip)
+    const footFree = me && Number.isFinite(me.inkBotMm) ? h - me.inkBotMm - REVIEW_LABEL_DRAW_MM : null;
+    for (const text of texts) {
+        const w = wOf(text);
+        // (an item the bridge did not measure keeps the foot, on one line where it fits the width)
+        if (footFree === null) { if (w <= footW) return { at: 'bottom', off: 0.8, text }; continue; }
+        // (the foot's label stands `footOff` above the cell's bottom edge, so the strip under the ink less that and the gap holds it)
+        // (at 0.3 mm the letters' tails sat on the cell's border and ws-cell-checks read OVERFLOW on every key)
+        if (w <= footW && footFree - lineMm - footOff >= G) return { at: 'bottom', off: footOff, text };
+    }
+    return null;
+}
+export function reviewRows(input, ctx, m, room) {
+    const pools = (input.pools || []).filter((p) => p && p.review && REVIEW_POOL.test(p.id));
+    // (the fit record says the room even when it is too small for the band's strip: ws-psc-review reads a page with no room as ruled)
+    if (pools.length && input.reviewFitOut && !(room > m.strip)) input.reviewFitOut.fit = { room: +room.toFixed(1), strip: +m.strip.toFixed(1), cands: [] };
+    if (!pools.length || !(room > m.strip)) return null;
+    // (a second review band - page 1 of a two-page check - takes only the domains the first did not: lead A24 item 1b)
+    const skipD = new Set(input.reviewSkipDomains || []);
+    const allowed = (pools[0].review.allowed || REVIEW_DOMAINS).filter((d) => REVIEW_DOMAINS.includes(d) && !skipD.has(d));
+    const cands = [];
+    for (const p of pools.slice().sort((a, b) => REVIEW_DOMAINS.indexOf(a.review.domain) - REVIEW_DOMAINS.indexOf(b.review.domain) || a.review.k - b.review.k)) {
+        const it = poolItems(input, p.id)[0];
+        if (it && allowed.includes(p.review.domain)) cands.push(Object.assign({}, it, { reviewSkill: p.review.skill, reviewDomain: p.review.domain, reviewTag: p.review.tag, reviewShort: p.review.short || '', reviewRank: p.review.k }));
+    }
+    const space = room - m.strip;
+    const skipT = REVIEW_SKIP_TEMPLATES[ctx.size] || REVIEW_SKIP_TEMPLATES.M;
+    const tplOf = (it) => { const c = it && it.q && it.q.cell; return c && c.template && hasCell(c.template) ? c.template : 'legacy'; };
+    const fit = { room: +room.toFixed(1), strip: +m.strip.toFixed(1), cands: cands.map((it) => ({ skill: it.reviewSkill, d: it.reviewDomain, tag: it.reviewTag, ans: it.q ? String(it.q.ans) : '', cell: it.q && it.q.cell ? JSON.stringify(it.q.cell.payload || '').slice(0, 200) : '', tpl: tplOf(it),
+        h4: fitsAt([it], 4, ctx) ? +hMinAt([it], 4, ctx).toFixed(1) : null, h3: fitsAt([it], 3, ctx) ? +hMinAt([it], 3, ctx).toFixed(1) : null, h2: fitsAt([it], 2, ctx) ? +hMinAt([it], 2, ctx).toFixed(1) : null,
+        bot2: it.measured && it.measured[2] && Number.isFinite(it.measured[2].inkBotMm) ? +(hMinAt([it], 2, ctx) + REVIEW_ROW_PAD_MM - it.measured[2].inkBotMm).toFixed(1) : null, top2: it.measured && it.measured[2] && Number.isFinite(it.measured[2].inkTopMm) ? +it.measured[2].inkTopMm.toFixed(1) : null,
+        ink3: it.measured && it.measured[3] && it.measured[3].inkMm ? +it.measured[3].inkMm.toFixed(1) : null, ink2: it.measured && it.measured[2] && it.measured[2].inkMm ? +it.measured[2].inkMm.toFixed(1) : null })) };
+    if (input.reviewFitOut) input.reviewFitOut.fit = fit;
+    // 1. the rows that can be drawn: per set of domains, the few earliest-ranked rows of distinct height
+    const factOf = new Map(cands.map((it) => [it, reviewFact(it.q)]));
+    const sameFact = (a, b) => !!factOf.get(a) && factOf.get(a) === factOf.get(b);
+    const rowsBySet = new Map();
+    for (const cols of [4, 3, 2]) {
+        const { inner, nominal } = cellWidthMm(cols, LIVE_W_MM, ctx.look);
+        const hOf = (it) => { const h0 = hMinAt([it], cols, ctx); return h0 + reviewPadMm(it, cols, h0, ctx); };
+        const ok = cands.filter((it) => {
+            if (skipT.has(tplOf(it)) || REVIEW_SKIP_SKILLS.has(it.reviewSkill) || !fitsAt([it], cols, ctx) || hOf(it) > space) return false;
+            // (KEYLABEL-CLEAR: its key label must have a clear strip at its own height - a taller row only adds room at the foot)
+            if (!keyTagPlace(it, cols, hOf(it), ctx)) return false;
+            const me = it.measured && it.measured[cols];
+            const w = me && me.inkMm;
+            if (!(w > 0)) return true;
+            // (and the two empty sides TOGETHER under REVIEW_EMPTY_MAX: two 26 % sides each pass EB-SIDE yet leave half the cell white)
+            if (Number.isFinite(me.slackMm) && me.slackMm >= 0) return nominal - w - me.slackMm < REVIEW_SIDE_MAX * nominal && nominal - w < REVIEW_EMPTY_MAX * nominal;
+            return w >= REVIEW_INK_MIN * inner;
+        });
+        const pick = (from, k, acc) => {
+            if (acc.length === k) {
+                const hs = acc.map(hOf);
+                if (Math.max(...hs) > Math.min(...hs) * REVIEW_ROW_SPREAD) return;
+                const h = Math.max(hMinAt(acc, cols, ctx) + REVIEW_ROW_PAD_MM, ...hs);
+                if (h > space) return;
+                // (EB-BAND, measured 2026-11-21 on mult_facts M: a 20.5 mm equation cell under a 3 mm row room left 33.9 % empty under its
+                // ink - every cell of the row keeps its empty band under REVIEW_BAND_MAX of the row, from the measured ink bottom)
+                if (acc.some((it) => { const me = it.measured && it.measured[cols]; return me && Number.isFinite(me.inkBotMm) && h - me.inkBotMm >= REVIEW_BAND_MAX * h; })) return;
+                const key = acc.map((it) => it.reviewDomain).join('+');
+                const list = rowsBySet.get(key) || [];
+                list.push({ its: acc.slice(), cols, h, domains: acc.map((it) => it.reviewDomain), rank: acc.reduce((t, it) => t + it.reviewRank, 0) });
+                rowsBySet.set(key, list);
+                return;
+            }
+            for (let i = from; i < ok.length; i++) {
+                if (acc.some((x) => x.reviewDomain === ok[i].reviewDomain || sameFact(x, ok[i]) || REVIEW_DOMAINS.indexOf(x.reviewDomain) > REVIEW_DOMAINS.indexOf(ok[i].reviewDomain))) continue;
+                acc.push(ok[i]); pick(i + 1, k, acc); acc.pop();
+            }
+        };
+        pick(0, cols, []);
+        fit[`ok${cols}`] = ok.map((it) => it.reviewSkill.split(":")[1]).join(" ");
+    }
+    const rows = [];
+    for (const list of rowsBySet.values()) {
+        list.sort((a, b) => a.rank - b.rank || a.h - b.h);
+        const kept = [];
+        for (const r of list) if (kept.length < REVIEW_KEEP_PER_SET && !kept.some((k) => Math.abs(k.h - r.h) < 2)) kept.push(r);
+        rows.push(...kept);
+    }
+    fit.rows = rows.length;
+    fit.body = +Number(m.budget).toFixed(1);
+    // 2. the best set of rows with no domain twice: most items, then the most room filled, then the earliest candidates
+    let best = null;
+    const better = (a, b) => (!b || a.n > b.n || (a.n === b.n && (a.used > b.used + 0.05 || (Math.abs(a.used - b.used) <= 0.05 && a.rank < b.rank))));
+    const dfs = (from, chosen, used, n, rank, seen) => {
+        const cur = { rows: chosen.slice(), n, used, rank };
+        if (n && better(cur, best)) best = cur;
+        for (let i = from; i < rows.length; i++) {
+            const r = rows[i];
+            if (used + r.h > space || r.domains.some((d) => seen.has(d)) || chosen.some((c) => c.its.some((x) => r.its.some((y) => sameFact(x, y))))) continue;
+            r.domains.forEach((d) => seen.add(d)); chosen.push(r);
+            dfs(i + 1, chosen, used + r.h, n + r.its.length, rank + r.rank, seen);
+            chosen.pop(); r.domains.forEach((d) => seen.delete(d));
+        }
+    };
+    dfs(0, [], 0, 0, 0, new Set());
+    if (!best) return null;
+    const ordered = best.rows.slice().sort((a, b) => REVIEW_DOMAINS.indexOf(a.domains[0]) - REVIEW_DOMAINS.indexOf(b.domains[0]))
+        .map((r) => Object.assign({}, r, { its: r.its.map((it) => Object.assign({}, it, { keyTagAt: Object.assign({ cols: r.cols, h: +r.h.toFixed(1), inkTop: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkTopMm : null, inkBot: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkBotMm : null, inkR: it.measured && it.measured[r.cols] ? it.measured[r.cols].inkRightMm : null }, keyTagPlace(it, r.cols, r.h, ctx) || { at: 'bottom', off: 0.8, text: it.reviewShort || it.reviewTag }) })) }));
+    return { rows: ordered, n: best.n, used: best.used + m.strip, items: ordered.flatMap((r) => r.its) };
 }
 
 /**

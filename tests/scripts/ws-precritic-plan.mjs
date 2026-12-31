@@ -311,12 +311,14 @@ function ctx() {
     };
     // the page roles a skill's signed card offers (tests/lib/ws-card-plan.mjs; ws-empty-band renders them all when given no --roles)
     const cardCache = new Map();
+    const DEFAULT_ROLES = ((/const DEFAULT_ROLES = \[([^\]]*)\]/.exec(readFileSync(join(ROOT, 'tests/scripts/ws-empty-band.cjs'), 'utf8')) || [])[1] || '').split(',').map((x) => x.trim().replace(/'/g, '')).filter(Boolean);
     const cardRolesOf = (skills) => {
         const sets = skills.map((k) => {
             if (!cardCache.has(k)) {
                 const r = spawnSync(process.execPath, [join(ROOT, 'tests/lib/ws-card-plan.mjs'), '--skill', k, '--root', ROOT], { cwd: ROOT, encoding: 'utf8', maxBuffer: 8 << 20 });
-                let roles = [];
-                try { const pl = JSON.parse(r.stdout)[0]; if (pl && pl.cards && pl.cards.length) roles = pl.roles || []; } catch (e) { roles = []; }
+                // (a skill with no signed card: ws-empty-band renders its own DEFAULT_ROLES, lesson among them)
+                let roles = DEFAULT_ROLES;
+                try { const pl = JSON.parse(r.stdout)[0]; if (pl && pl.cards && pl.cards.length) roles = pl.roles || []; } catch (e) { /* the default roles */ }
                 cardCache.set(k, roles);
             }
             return cardCache.get(k);

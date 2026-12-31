@@ -13,7 +13,10 @@
 //                       are the same when template and skeleton are equal and the number lists are equal, or every
 //                       position that differs swaps ONE number for ONE other (the varying factor masked: "11 × 6 is 11
 //                       groups of 6" and "11 × 9 is 11 groups of 9" are the same opener; "3 × 4" and "6 × 7" are not).
-//                       A one-number opener is the same only when the number is equal too.
+//                       A one-number opener is the same only when the number is equal too. With equal numbers the cells must
+//                       also DRAW the same (opener.art); one swapped number is another item when the numbers that stay
+//                       are named in both lessons' titles ("... by 10"). A real pair waiting for its lane is listed in
+//                       tests/fixtures/lesson-pages/opener-known.json: printed, not counted. The list only shrinks.
 //                       Reported as pairs, with each lesson's skill.
 //   STEPS-PANEL-EMPTY   no lesson page prints a Steps panel with no step text (lf-ops, lead 2026-11-21: the
 //                       multiplication:mult_2by1_column lesson at M, seed 506061, drew its "Steps:" band beside Guided Practice
@@ -82,13 +85,23 @@ export function openerSig(op) {
     const t = text.replace(/(\d),(?=\d{3}\b)/g, '$1');
     return { template: String(op.template || ''), skeleton: t.replace(/\d+/g, '#'), numbers: t.match(/\d+/g) || [] };
 }
-export function sameOpener(a, b) {
+/** `titles`: the two lessons' titles. An opener may carry `art`: sorted hashes of what its cell draws (SUMMARISE). */
+export function sameOpener(a, b, titles = []) {
     const x = openerSig(a), y = openerSig(b);
     if (!x || !y || x.template !== y.template || x.skeleton !== y.skeleton || x.numbers.length !== y.numbers.length) return false;
     // the varying factor masked: every position that differs swaps the SAME number for the same other number (6 -> 9 in
     // "11 × 6 is 11 groups of 6" vs "11 × 9 is 11 groups of 9"); a second, different change makes it another item
     const swaps = new Set(x.numbers.map((n, k) => (n !== y.numbers[k] ? `${n}>${y.numbers[k]}` : null)).filter(Boolean));
-    return swaps.size === 0 || (swaps.size === 1 && x.numbers.length >= 2);
+    // the words alone cannot tell two items apart when the item is a drawing or its digits are not read (5 misfires,
+    // lf-engine-lessonfirst CRITIC-READY 2026-11-20): with the same numbers the cells must also DRAW the same. The art is a
+    // sorted set, so the same figure with its options A-D in another order is still the same item.
+    if (swaps.size === 0) return !(a.art && b.art) || JSON.stringify(a.art) === JSON.stringify(b.art);
+    if (swaps.size > 1 || x.numbers.length < 2) return false;
+    // one number swapped: another item when every number that stays is what BOTH lessons are about ("335 ÷ 10" then "436 ÷ 10"
+    // under two "... by 10" titles); "11 × 6" then "11 × 9" under "by 6" and "by 9" is still the table's edge fact twice
+    const named = titles.map((t) => new Set(String(t || '').match(/\d+/g) || []));
+    const fixed = [...new Set(x.numbers.filter((n, k) => n === y.numbers[k] && Number(n) > 1))];
+    return !(named.length === 2 && fixed.length && fixed.every((n) => named[0].has(n) && named[1].has(n)));
 }
 /** The pages (1-based, 'key p' for a key page) printing a Steps panel with no step text. */
 export function emptyStepsPages(lesson) {
@@ -98,6 +111,8 @@ export function emptyStepsPages(lesson) {
 export function roleSet(lesson) {
     return [...new Set((lesson.pages || []).map((p) => (p.key ? 'key:' : '') + (p.sheet || '?')))].sort();
 }
+const KNOWN_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../fixtures/lesson-pages/opener-known.json');
+const loadKnown = () => { try { return JSON.parse(fs.readFileSync(KNOWN_FILE, 'utf8')).pairs || {}; } catch (e) { return {}; } };
 const stepNo = (s) => { const m = /\.S(\d+)$/.exec(String(s || '')); return m ? Number(m[1]) : 0; };
 /** → [{rule, msg, ids}]  (`pins`: LESSON-ROLE-SET's {'cat:skill/size': [roles]}) */
 export function judge(lessons, rules = ALL_RULES, pins = {}) {
@@ -133,7 +148,7 @@ export function judge(lessons, rules = ALL_RULES, pins = {}) {
             for (let k = 1; k < s.length; k++) {
                 const a = s[k - 1], b = s[k];
                 if (a.id === b.id) continue;   // (one step listed twice: its sequence row and a site lesson)
-                if (sameOpener(a.opener, b.opener)) out.push({ rule: 'LESSON-OPENER-SAME', ids: [a.id, b.id], msg: `${a.id} (${a.skill}) and ${b.id} (${b.skill}) open on the same model item: [${a.opener.template}] "${openerSig(a.opener).skeleton}" (${openerSig(a.opener).numbers.join(',')} vs ${openerSig(b.opener).numbers.join(',')})` });
+                if (sameOpener(a.opener, b.opener, [a.title, b.title])) out.push({ rule: 'LESSON-OPENER-SAME', ids: [a.id, b.id], msg: `${a.id} (${a.skill}) and ${b.id} (${b.skill}) open on the same model item: [${a.opener.template}] "${openerSig(a.opener).skeleton}" (${openerSig(a.opener).numbers.join(',')} vs ${openerSig(b.opener).numbers.join(',')})` });
             }
         }
     }
@@ -164,6 +179,10 @@ function selfTest() {
         ['a pinned lesson printing its roles passes', [Object.assign(L('m/M', [Object.assign(P(4, 30), { sheet: 'lesson-sheet' }), Object.assign(P(4, 30), { sheet: 'lesson-sheet', key: true })], null, 'x:y'), { size: 'M' })], 'LESSON-ROLE-SET', 0],
         ['a pinned lesson losing a role fails', [Object.assign(L('m/M', [], null, 'x:y'), { size: 'M' })], 'LESSON-ROLE-SET', 1],
         ['an unpinned lesson is not judged', [Object.assign(L('m/L', [Object.assign(P(1, 9), { sheet: 'lesson-chart' })], null, 'x:y'), { size: 'L' })], 'LESSON-ROLE-SET', 0],
+        ['the same words over different drawings pass', [L('Y9.B1.S2', [P(1, 1)], { template: 'legacy', text: 'Classify this triangle', art: ['a', 'b'] }), L('Y9.B1.S3', [P(1, 1)], { template: 'legacy', text: 'Classify this triangle', art: ['a', 'c'] })], 'LESSON-OPENER-SAME', 0],
+        ['the same words over the same drawing fail', [L('Y9.B1.S2', [P(1, 1)], { template: 'legacy', text: 'rotated 90°', art: ['a', 'b'] }), L('Y9.B1.S3', [P(1, 1)], { template: 'legacy', text: 'rotated 90°', art: ['a', 'b'] })], 'LESSON-OPENER-SAME', 1],
+        ['one number changes, the other is both lessons\' own: passes', [Object.assign(L('Y9.B1.S2', [P(1, 1)], { template: '', text: '335 ÷ 10 =' }), { title: 'Divide a 1-digit number by 10' }), Object.assign(L('Y9.B1.S3', [P(1, 1)], { template: '', text: '436 ÷ 10 =' }), { title: 'Divide a 2-digit number by 10' })], 'LESSON-OPENER-SAME', 0],
+        ['one number changes, the other is only one lesson\'s: fails', [Object.assign(L('Y9.B1.S2', [P(1, 1)], { template: 'fact', text: '11 × 10' }), { title: '11 times-table' }), Object.assign(L('Y9.B1.S3', [P(1, 1)], { template: 'fact', text: '11 × 12' }), { title: '12 times-table' })], 'LESSON-OPENER-SAME', 1],
         ['one-number openers differ when the number differs', [L('Y9.B1.S2', [P(1, 1)], { template: 'count', text: 'Count 5' }), L('Y9.B1.S3', [P(1, 1)], { template: 'count', text: 'Count 7' })], 'LESSON-OPENER-SAME', 0],
     ];
     const bad = [];
@@ -215,7 +234,15 @@ const SUMMARISE = `(res) => {
         const y = c0.cloneNode(true);
         y.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { e.textContent = ''; });
         y.querySelectorAll('.ws-modeltab, [data-ws-label], .ws-letter').forEach((e) => e.remove());
-        opener = { template: c0.getAttribute('data-ws-cell') || '', text: y.textContent.replace(/\\s+/g, ' ').trim().slice(0, 240) };
+        // (each text node apart: "1" and "10" side by side used to read as 110)
+        const words = (el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const t = []; while (w.nextNode()) t.push(w.currentNode.nodeValue); return t.join(' ').replace(/\\s+/g, ' ').trim(); };
+        const z = c0.cloneNode(true);
+        z.querySelectorAll('.ws-modeltab, [data-ws-label], .ws-letter, style').forEach((e) => e.remove());
+        const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+        const plain = (h) => h.replace(/\\s(id|for|name|aria-[a-z]+|data-[a-z0-9-]+)="[^"]*"/g, '').replace(/url\\([^)]*\\)|href="#[^"]*"/g, '').replace(/\\s+/g, ' ');
+        const art = [...z.querySelectorAll('svg')].filter((e) => !e.parentElement.closest('svg')).map((e) => { const h = hash(plain(e.outerHTML)); e.remove(); return h; });
+        art.push(hash(words(z)), hash(plain(z.innerHTML)));
+        opener = { template: c0.getAttribute('data-ws-cell') || '', text: words(y).slice(0, 240), art: art.sort() };
     }
     host.remove();
     // (LESSON-EMPTY-FIRST judges the pupil pages; STEPS-PANEL-EMPTY both; LESSON-ROLE-SET both, by role: one key page
@@ -303,7 +330,11 @@ async function main() {
     if (arg('dump')) fs.writeFileSync(path.resolve(arg('dump')), JSON.stringify({ about: `${TOOL} page summaries (grade ${arg('grade', '3')}, size M, seed 4242, request ${arg('req', 'packet')})`, lessons }, null, 1) + '\n');
     if (has('pin-roles')) console.log(JSON.stringify(Object.fromEntries(lessons.filter((l) => !l.error).map((l) => [`${l.skill}/${l.size}`, roleSet(l)])), null, 1));
     const errs = lessons.filter((l) => l.error);
-    const found = judge(lessons.filter((l) => !l.error), RULES, loadPins());
+    const known = has('no-known') ? {} : loadKnown();
+    const all = judge(lessons.filter((l) => !l.error), RULES, loadPins());
+    const isKnown = (x) => x.rule === 'LESSON-OPENER-SAME' && known[x.ids.join('/')];
+    const found = all.filter((x) => !isKnown(x));
+    for (const x of all.filter(isKnown)) console.log(`  KNOWN ${x.rule} ${x.ids.join('/')}: ${known[x.ids.join('/')]}`);
     for (const e of errs) console.log(`  ERROR ${e.id} (${e.skill}): buildSheet threw: ${e.error}`);
     for (const r of RULES) {
         const f = found.filter((x) => x.rule === r);

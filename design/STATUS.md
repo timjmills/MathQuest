@@ -1060,3 +1060,35 @@ for all of them was built and then reverted from the Steps-box / hint branch; se
 - 404 of 843 White Rose lessons printed an EMPTY "Steps:" panel beside Guided Practice. A lesson with no worked steps now draws no Steps band; the Guided cells take the page's width (often one more guided problem fits). Row growth counts from the drawn height (EB-STRETCH).
 - Gates: STEPS-PANEL-EMPTY 0 of 843; lesson baseline 2700 identical (no re-pin); both backtest rows PASS; deploy session 1 compared with master, no new red. In this container cdn.jsdelivr.net is blocked, so every gate that counts console errors is red here on master too. Sessions 2, 3, 5 and 6 (screen sweeps, matrix, option shots) not run: the change is one print lesson composer.
 - Found red on master, not from this deploy: ws-node-lint 72, ws-text-vs-gen 9, ws-codec-registry 2, ws-providers-unit 1, ws-plain-words / ws-lessons-first-queue stale, ws-no-size-s --browser 1, ws-content-audit, ws-print-lint --baseline 29 skills.
+
+## 2026-12-31 — Deploy lf-builds chart lessons: the "+ mixed" page, H4 / F1, build time
+- The "+ mixed" page of the two hundreds chart lessons (composing:chart_to_120, composing:hundreds_chart_fill) printed six copies of one window and re-asked every answer. It now prints four different windows and one earlier skill on one full page; no answer twice.
+- H4 (the 100-chart practice page, passed critic r8 on 2026-11-21) goes live with it; F1 confirmed over seeds 1-40. A chart lesson builds in 1-3 s.
+- Critic (independent, fresh seeds): charts to 100 and 120, practice and Mixed pages, M and L: 24 of 24 pass. The short charts (Numbers to 20 / 30 / 40 / 50) are NOT at 8/10: no worse than before (no window prints another's answer now), follow-up in design/status/lf-builds.md.
+- Gates: sessions 1 and 4 compared with master f2601c894: no new red. Lesson baseline identical (no re-pin). Backtests c120b-lesson-mixed / -lesson-bands / -build-time PASS. Pupil option pin re-written on purpose: "Numbers to fill in" is offered on the two chart skills (tiles 18 -> 20). Sessions 2, 3, 5 and 6 not run in full; screen-slots and chromebook-fit run on the three chart skills: every row ok.
+- ws-cell-checks --card-opts found one page worse than live: Guided at L on the chart to 10 lost its bottom border (guidedTight on a one-row chart); fixed before the deploy. The every-role option sweep (precritic role cover) was stopped part-way: chart to 10, rows of ten and whole chart compared with master, no other new red.
+- Master moved twice during the gates (lesson player, What to send; Quick review). On the merged head: lesson baseline, ws-guided-echo on both chart lessons, ws-psc-review, ws-boot-smoke and the node gates run again and compared with master.
+## 2026-12-31 — Deploy lf-wrmsend (What to send + Add to a set on lesson pages)
+- The lesson page asks "What to send": this lesson, its skills, or both; Print, Share, Add to tray and Add to a set each say what goes. A set can hold a lesson, and it stays with the set wherever the set is opened, printed, sent or quizzed. The tray says what is from this lesson and what is from earlier.
+- Independent critic: r1 5/4/6/8, r2 8/6/8/8, r3 8/6/8/8, r4 8/7/8/8, r5 PASS 8/8/8/8 (design/wrm-send/).
+- Bug fixed on the way (older, live before): after opening another set from Home, Save in the tray wrote its skills over the set held before.
+- Left: R3 (a set holding only a lesson with no skills; no real lesson can reach it). Known on master, not from this deploy: the "..." menu of a left-hand card in My sets opens under the side menu.
+
+## 2026-12-31 - Deploy: Quick review on the Pre-skill check (lf-roles)
+- A Pre-skill check whose items leave room now ends in a "Quick review" band: up to four items from other domains, the pupil's grade down to two below, with its own score, and each item's skill named on the key. Critic r5 PASS (M 8 / 9 / 8 / 9, L 8 / 9 / 8 / 9). Findings and queue: design/status/lf-roles.md.
+- Gates: sessions 1 to 4 on the branch merged with f2601c894, every red compared with master and none new (cdn.jsdelivr.net is blocked in the container). After db03519f8 (teacher screens) and f55daae83 (lesson player) landed: node gates, boot, detailed lessons and ws-psc-review again on the merged head. ws-screen-ink-size --passed did not finish in 15 minutes there (no screen code changed).
+
+## 2026-12-31 — Deploy lesson player slice 2: Warm-up and We do (board and pupil)
+- The lesson player plays Warm-up and We do, for a class (board) and for one pupil. Independent critics: board PASS, pupil PASS, every criterion >= 8 at 1280 / 1366 x 768 / 1366 x 650 / 820 / 1024 (board also 1920). 7 new checks in ws-lesson-player, each with a backtest row.
+- 45 library lessons: Warm-up plays in 20, We do in 5; the other parts say "coming soon". You do and Exit ticket are slice 3. Pupil mode needs the on-screen keypad before pupils use it.
+- Gates: ws-lesson-player all modes OK; lesson baseline identical (session 4 OK); session 1 and the screen-slots / chromebook-fit shards of session 2 compared with master, no new red. Not run: the dark and big-board sweeps of session 2, the matrix and performance gates of session 3, sessions 5 and 6 (Options panel): the change is the player's own files plus data the lesson composer hands to it.
+- Found red on master, not from this deploy: ws-chromebook-fit, 5 quiz pages with the answer box 6 to 10 px under the fold (add_column_multi, perimeter_intro at 1366 x 650; tape_diagram, time_hour, time_quarter at 1280 x 600); ws-detailed-lesson --check on 6 lessons; ws-student-opts; backtest rows sibling-compare-unpinned-pilot, frame-title-ident-planted.
+
+
+## 2026-12-31 — Deploy: the missing automatic checks (design/status/speed-audit.md, 14 rows taken off the list)
+- New or stricter checks: ws-code-tail (one share code, one skill; run by every ws-merge-master), gate lines with `--note-check`, `--only` and session 7 in ws-deploy-gates, TOUCH-WIDTH / SAVE-LATE (ws-my-worksheets), STUDENT-OPTS-WORDS (ws-student-opts), NON-LIVE-ID (buildSheet refuses an unknown skill id), LINE-ORPHAN / GUIDED-TAB (ws-guided-cellfit), STATE-PROGRESS-MODEL / STEP-CASE (ws-patterns-cells), MIN-PT (ws-print-lint), SOL-DROPPED (ws-solution-text), LESSON-OPENER-SAME reads drawings, and the browser queue refuses a nested slot. Faults already on master are pinned shrink-only.
+- App fixes: the Error Analysis page of rounding:"Mixed Rounding & Estimation" prints again; the My Worksheets bar and its Save dialog; pupil words for the option caps.
+- gate lines: head 8dee07d81, 2026-12-31T07:08Z (25 of 91 gates, on master ec0e467da)
+  FAIL | ws-providers-unit | ws-providers-unit: FAIL (1 of 105719 checks)
+  FAIL | ws-layout-unit | ws-layout-unit: FAIL (31 of 1748)
+- Both reds are the same on master ec0e467da (SAY-AGREE composing:number_chart_fill; the 31 known layout rows). ws-lesson-player, ws-teacher-wrm (both ways) and ws-teacher-library passed one merge earlier (ef5c4487f, before the chart lessons). Not run: sessions 2, 3, 5 and 6; `ws-backtest --kind fixture` was stopped part way; session 7's backtest rows were stopped after 30 rows, all PASS.

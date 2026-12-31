@@ -9,6 +9,15 @@
 # MQ_BROWSER_SLOTS overrides the slot count (default 2); MQ_BROWSER_WAIT_LOG=1 prints the wait on stderr.
 set -u
 [ $# -ge 1 ] || { echo "usage: mq-browser-run.sh <command> [args...]" >&2; exit 2; }
+# Nested slots are refused (process rule 8a): the outer call holds a slot while the inner one queues for another, and two such
+# commands at once wait for each other without end. MQ_BROWSER_NEST=1 is the one meant exception: ws-deploy-gates' exclusive
+# gate, which takes both slots on purpose while nothing else runs. ws-backtest and ws-precritic take the slots themselves.
+if [ -n "${MQ_BROWSER_SLOT:-}" ] && [ "${MQ_BROWSER_NEST:-0}" != 1 ]; then
+  echo "mq-browser-run: FAIL (nested: this process already holds browser slot $MQ_BROWSER_SLOT; run the command directly: $*)" >&2; exit 64
+fi
+case " $* " in *ws-backtest.mjs\ *|*ws-precritic.cjs\ *)
+  echo "mq-browser-run: FAIL (ws-backtest and ws-precritic take the browser slots themselves; run them without mq-browser-run.sh)" >&2; exit 64 ;;
+esac
 SLOTS=${MQ_BROWSER_SLOTS:-2}
 start=$(date +%s)
 exec {qfd}>>/tmp/mq-browser-queue.lock

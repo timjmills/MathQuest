@@ -25,7 +25,7 @@ import { buildSheet, sheetDocument, LESSON_SIZE_NOTE, blankBack, lessonPartSeed 
 import { PART_OPT_IDS, PART_OPT_NAMES, PREREQ_FEW_WARNING, PREREQ_WARN_BELOW, allPartLimits, offeredValues, normalizePartOpts, partOptsFromSection, partsListOf, partRowText, sheetCaption, snapNote, totalPages } from './sheet/part-opts.js';
 import { lessonById, practiceRef } from './lessons/library.js';
 import {
-    icon, esc, toast, skillCatalogue, findSkill, levelText, currentSet, savedSets, printDefaults,
+    icon, esc, toast, skillCatalogue, findSkill, levelText, currentSet, savedSets, setLessonEntries, currentLessons, printDefaults,
     optionsSummary, optionsReadOnlyHTML, readStore, writeStore, PRINTS_KEY, PRINT_DEFAULTS_KEY, fmtDay,
 } from './teacher-ui.js';
 import { tvpAttrs, infoButtonHTML } from './teacher-preview.js';
@@ -453,6 +453,9 @@ function onClick(e) {
             for (const k of src) if (!s.skills.some((x) => x.categoryId === k.categoryId && x.skillId === k.skillId)) s.skills.push({ categoryId: k.categoryId, skillId: k.skillId, opts: k.opts, weight: k.weight || 1 });
             s.menu = '';
             renderWhat(); scheduleBuild();
+            // a lesson the set holds is not a skill (lf-wrmsend): say where it prints
+            const ls = d.set === '__current' ? currentLessons() : setLessonEntries(savedSets().find((x) => x.id === d.set));
+            if (ls.length) toast(`${src.length ? 'Added the set\'s skills' : 'This set has no skills'}. Print ${ls.length === 1 ? ls[0].name : 'its lessons'} from My sets.`);
             break;
         }
         case 'clear-section': sec(d.sec).skills = []; sec(d.sec).menu = ''; renderWhat(); scheduleBuild(); break;
