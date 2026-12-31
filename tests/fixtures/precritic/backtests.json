@@ -16395,7 +16395,7 @@
    "id": "sizes-n-chart-pages",
    "check": "ws-empty-band EB-CHART on the lesson role: CHART-PAGES - an anchor chart of 4 or fewer step panels takes at most 2 pages; CHART-FILL - no chart page past the first is 35 % or more empty under its last block",
    "kind": "commit-pair",
-   "rule": "lf-ops-sizes critic r2 N5 (H5 wasted space: the F8 fix moved the chart overflow into page count - 3 chart pages, p2 / p3 one panel each and 40-45 % blank)",
+   "rule": "ws-empty-band EB-CHART; lf-ops-sizes critic r2 N5 (H5 wasted space: the F8 fix moved the chart overflow into page count - 3 chart pages, p2 / p3 one panel each and 40-45 % blank)",
    "browser": true,
    "fail": {
     "commit": "5c2ae8707",
@@ -16834,6 +16834,86 @@
     "state": "the 8/10 chip is the toggle on both bars"
    },
    "command": "node tests/scripts/ws-lessons-browse.mjs --only PASS-CHIP-FILTER --widths 1366",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3-lesson-fit",
+   "check": "ws-empty-band EB-LFIT on the lesson role (--lesson-fit): PAGE-FILL no lesson page 35 % or more empty; PRACTICE-WHOLE every Practice page the same number of problems; GUIDED-EDGE a Guided problem's ink 1.5 mm inside its cell; VOCAB-LINE a number-sentence picture on one line",
+   "kind": "commit-pair",
+   "rule": "ws-empty-band EB-LFIT (opt-in lf-ops-sizes); lf-ops-sizes critic r3 (lessons): the wide area model touched the Guided frame, Practice printed 4 + 2, pages over 35 % blank, 684 + 2,280 = 2,964 on two lines",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the 62 mm Steps zone kept beside any drawing; practiceShapes one shape; the vocabulary sentence at full type"
+   },
+   "pass": {
+    "commit": "023af6507",
+    "state": "guidedFit / warmFill / growAll, practiceShapes per size, picture fit"
+   },
+   "command": "node tests/scripts/ws-empty-band.cjs --skill multiplication:mult_4by1_column,multiplication:mult_3by2_standard,multiplication:mult_2by2_standard,multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --roles lesson --hosts none --only EB-LFIT --lesson-fit --no-baseline",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3-lesson-topstart",
+   "check": "ws-print-lint L-TOPSTART on the lesson role: a long multiplication on the Practice page starts at the top of its cell",
+   "kind": "commit-pair",
+   "rule": "ws-print-lint L-TOPSTART CL-4b; lf-ops-sizes critic r3 (LESSON_PM_CENTRE_CSS centred every Practice cell, the written-down kinds too)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "12 long multiplications a lesson centred down their cells"
+   },
+   "pass": {
+    "commit": "023af6507",
+    "state": "LESSON_LONGMULT_TOP_CSS on the pages that draw one"
+   },
+   "command": "node tests/scripts/ws-print-lint.cjs --source kit --size M --roles lesson --skills multiplication:mult_3by2_standard,multiplication:mult_2by2_standard --lints L-TOPSTART",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3-lesson-overflow",
+   "check": "ws-print-lint L-OVERFLOW on the lesson role at L: the Guided area model stays inside its cell",
+   "kind": "commit-pair",
+   "rule": "ws-print-lint L-OVERFLOW; lf-ops-sizes critic r3 (the area model ran 9.7-13.6 mm past the Guided cell at L)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the L area model beside the 62 mm Steps zone"
+   },
+   "pass": {
+    "commit": "023af6507",
+    "state": "guidedFit: under 50 mm of room the steps go over the cell as a strip"
+   },
+   "command": "node tests/scripts/ws-print-lint.cjs --source kit --size L --roles lesson --skills multiplication:area_model_4by1,multiplication:area_model_3by2 --lints L-OVERFLOW",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3-pre-size-below",
+   "check": "ws-node-lint PRE-SIZE-BELOW: the Pre-skill check of a size preset names its skills, one of them one digit smaller in the same family, none as big or bigger",
+   "kind": "commit-pair",
+   "rule": "ws-node-lint PRE-SIZE-BELOW (opt-in lf-ops-sizes); lf-ops-sizes critic F9 (4-digit x 1-digit items checked before 2 x 2: the page took the skills listed before it)",
+   "browser": false,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "no list named: the category-order fallback"
+   },
+   "pass": {
+    "commit": "023af6507",
+    "state": "lesson records name preSkills (lessons/library.js lessonPreSkills)"
+   },
+   "command": "node tests/scripts/ws-node-lint.mjs --skill multiplication:mult_4by1_column,multiplication:mult_3by2_standard,multiplication:mult_2by2_standard,multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --rules PRE-SIZE-BELOW --no-baseline",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
