@@ -1742,6 +1742,21 @@ async function keypadTouch() {
                 if ((await val()).join('') !== two) no(`${at}: 5, ${how}, 3 writes "${(await val()).join('|')}"`);
                 if (how === 'turn') { await page.setViewport({ width: w, height: hh, deviceScaleFactor: 1, hasTouch: true }); await sleep(500); }
             }
+            // a wrong answer half put right, the tablet turned: the next digit still goes to the box it was meant for
+            const ans = String((await state(page)).itemAns);
+            if (boxes > 1 && ans.length === 2) {
+                await empty(); for (const d of [...ans].reverse()) await tap((Number(d) + 1) % 10);
+                await act(page, 'check'); await tap(ans[1]);
+                await page.setViewport({ width: hh, height: w, deviceScaleFactor: 1, hasTouch: true }); await sleep(500);
+                await tap(ans[0]);
+                if ((await val()).join('') !== ans) no(`${at}: ${ans} put right digit by digit with a turn between writes "${(await val()).join('|')}"`);
+                await page.setViewport({ width: w, height: hh, deviceScaleFactor: 1, hasTouch: true }); await sleep(500);
+            }
+            // Check answers a tap while a hand rests on the question, once
+            await empty(); await tap(3);
+            const chk = Object.assign(await spot('.mq-lp-check'), { id: 1 });
+            await touch('touchStart', [palm]); await touch('touchStart', [palm, chk]); await touch('touchEnd', [palm]); await touch('touchEnd', []); await sleep(120);
+            if (!(await state(page)).checked) no(`${at}: with a hand resting on the screen, Check does nothing`);
             // Delete from the ones box empties the whole answer
             await empty(); await tap(3); await tap(5); await tapBox(page);
             for (let q = 0; q < 2; q++) await tap('del');

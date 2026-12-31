@@ -188,9 +188,18 @@ function mountShell({ title, mode }) {
         const b = e.target.closest('[data-part]');
         if (b && !r.dataset.idle) goPart(b.dataset.part);
     });
+    // (critic keypad r2 K2: a pupil's Check answers the finger as it lands, as the keys do - a hand resting on the question
+    // stops the browser's click; the click of the same touch is then not a second Check)
+    let touched = 0;
+    r.querySelector('.mq-lp-check').addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch' || !S || S.launch.mode !== 'pupil') return;
+        touched = Date.now();
+        checkItem();
+    });
     r.querySelector('.mq-lp-bar').addEventListener('click', (e) => {
         const b = e.target.closest('[data-act]');
         if (!b) return;
+        if (b.dataset.act === 'check' && touched && Date.now() - touched < 3000) { touched = 0; return; }
         if (b.dataset.act === 'next') next();
         else if (b.dataset.act === 'back') back();
         else if (b.dataset.act === 'read') readAloud();
@@ -871,6 +880,9 @@ function caretBox() {
     const byRight = ins.slice().sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right);
     const wrong = byRight.filter((x) => x.dataset.mqLp === 'bad');
     if (wrong.length) return wrong[wrong.length - 1];
+    // (the box the pupil was in, unless nothing is typed yet)
+    const was = ins[(S.caret || {})[`${S.part}:${S.pos[S.part] || 0}`]];
+    if (was && valueOf()) return was;
     const empty = byRight.filter((x) => !x.value);
     return empty.length ? empty[empty.length - 1] : byRight[0];
 }
@@ -1011,18 +1023,21 @@ function bindPad(pad) {
     // (critic keypad r1 F1: a key writes as the finger lands, each finger for itself - the browser makes a click only of one
     // clean tap, so two thumbs, a resting hand or a finger that slides lost the digit; a click with no finger behind it is
     // assistive technology's. A press never takes the caret out of its box)
-    const pressed = new Set();
+    const pressed = new Map();
     const keyAt = (e) => { const b = e.target.closest('[data-key]'); return b && !b.disabled ? b : null; };
     pad.addEventListener('pointerdown', (e) => {
         const b = keyAt(e);
         if (!b || e.button > 0) return;
-        pressed.add(b);
+        pressed.set(b, Infinity);
         b.classList.add('is-down');
         setTimeout(() => b.classList.remove('is-down'), 160);
         padKey(b.dataset.key);
     });
     pad.addEventListener('mousedown', (e) => e.preventDefault());
-    pad.addEventListener('click', (e) => { const b = keyAt(e); if (b && !pressed.delete(b)) padKey(b.dataset.key); });
+    // (the click of a press comes just after it ends; a later one is a press of its own)
+    const lift = () => pressed.forEach((t, b) => { if (t === Infinity) pressed.set(b, Date.now()); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => pad.addEventListener(t, lift));
+    pad.addEventListener('click', (e) => { const b = keyAt(e); if (b && !(Date.now() - pressed.get(b) < 500)) padKey(b.dataset.key); });
 }
 function padKey(key) {
     const ins = cellInputs();
@@ -1080,6 +1095,7 @@ function adoptSlots(root, want, part, i) {
         inp.setAttribute('inputmode', hasPad() ? 'none' : 'numeric'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('maxlength', String(digit ? 2 : max));
         inp.setAttribute('aria-label', label);
         inp.dataset.want = wantV; if (digit) inp.dataset.digit = '1';
+        inp.addEventListener('focus', () => { if (S) (S.caret = S.caret || {})[`${part}:${i}`] = cellInputs().indexOf(inp); });
         inp.addEventListener('input', (e) => {
             const v = inp.value.replace(/[^0-9]/g, '');
             const typed = String(e.data || '').replace(/[^0-9]/g, '');
