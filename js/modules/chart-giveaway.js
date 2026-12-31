@@ -107,6 +107,43 @@ let ASKED = null;
 export const setChartAsked = (v) => { ASKED = v && v.size ? v : null; };
 export const chartAsked = () => ASKED;
 export const chartPageGrid = () => PAGE_GRID;
+/* The piece of a short chart (10 to 50) a lesson's practice block prints - 0, 1 - or null: the next one the page has not dealt. */
+let PIECE = null;
+export const setChartPiece = (v) => { PIECE = Number.isInteger(v) ? v : null; };
+export const chartPiece = () => PIECE;
+/* The 1 / 10 more or less sentence a short chart's practice page asks next ({n, step, dir}), or null (gen-pv.js genMoreLess). */
+let SENTENCE = null;
+export const setChartSentence = (v) => { SENTENCE = v || null; };
+export const chartSentence = () => SENTENCE;
+/**
+ * The `count` sentences read off a chart of 1 to `top` whose `gaps` are empty: 1 more, 1 less, 10 more, 10 less in turn (`steps`
+ * names one step alone). Each starts on a printed number; no two have one answer, and none asks a number the chart asks, while the
+ * chart holds enough (a matching of sentences to squares, `rnd` 0..1 seeded by the caller, so a page is the same page every time).
+ */
+export function chartSentences({ top, gaps, count, step = 0, rnd }) {
+    const moves = step ? [[step, 'more'], [step, 'less']] : [[1, 'more'], [1, 'less'], [10, 'more'], [10, 'less']];
+    const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const given = mix(Array.from({ length: top }, (_, i) => i + 1).filter((n) => !gaps.has(n)));
+    const taken = new Map();   // (answer -> sentence)
+    const out = new Array(count).fill(null);
+    const ansOf = ([s, d], n) => (d === 'more' ? n + s : n - s);
+    for (const open of [false, true]) for (let i = 0; i < count; i++) {
+        if (out[i]) continue;
+        const tried = new Set();
+        const place = (k) => {
+            const mv = moves[k % moves.length];
+            for (const n of given) {
+                const a = ansOf(mv, n);
+                if (a < 1 || a > top || tried.has(a) || (!open && gaps.has(a))) continue;
+                tried.add(a);
+                if (!taken.has(a) || place(taken.get(a))) { taken.set(a, k); out[k] = { n, step: mv[0], dir: mv[1] }; return true; }
+            }
+            return false;
+        };
+        place(i);
+    }
+    return out;
+}
 /* A LESSON packet is being dealt (critic blanks r2, STEP-COVER and LESSON-TWIN on every band): its pages print the Steps band
  * (left +1, up +10, top row: down -10), so every gap keeps a neighbour one of those steps reads, and no pupil window repeats
  * another window's squares on any page. Set by buildSheet for role 'lesson', `false` elsewhere. */

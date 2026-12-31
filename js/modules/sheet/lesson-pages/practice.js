@@ -205,11 +205,11 @@ export function practiceBlocksOf(data) {
 /**
  * The sections of a block Practice page: each the lesson's practice skill ref `sk` with the block's `opts` merged over its
  * own, the block's grid [count, cols] as its own page ceiling, and `blockShare` (its rows) - the body under the strip is
- * shared by rows (print-sheet.js buildSheet).
+ * shared by rows (print-sheet.js buildSheet). A block's own `skill` ref (a chart lesson's 1 / 10 more and less) replaces the lesson's.
  */
 export function practiceBlockSections(blocks, sk) {
     return blocks.map((b) => {
-        const skill = b.opts ? Object.assign({}, sk, { opts: Object.assign({}, (sk && sk.opts) || {}, b.opts) }) : sk;
+        const skill = b.skill ? b.skill : b.opts ? Object.assign({}, sk, { opts: Object.assign({}, (sk && sk.opts) || {}, b.opts) }) : sk;
         const [count, cols] = b.shape;
         return Object.assign({ skills: [skill], count, columns: cols, noCap: true, pageCap: count, blockShare: Math.ceil(count / cols) },
             skill && skill.instructionKey ? { instructionKey: skill.instructionKey } : {});

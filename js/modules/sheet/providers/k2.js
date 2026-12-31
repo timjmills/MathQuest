@@ -491,6 +491,8 @@ const HC_DEF = {
         sayFrame: chartSayFrame,
     };
 const HC_DEF_120 = { ...HC_DEF, iCan: 'I Can find missing numbers on a chart to 120' };
+/** The charts to 20, 30, 40 and 50 name themselves too, from the option (no hundreds chart is on the page). */
+const HC_SHORT = Object.fromEntries([20, 30, 40, 50].map((b) => [b, { ...HC_DEF, iCan: `I Can find missing numbers on a chart to ${b}` }]));
 /** Band 120: from the option (an item-less page, L28), the item's window (rows past 9) or its label. */
 function chartTo120(ref = {}) {
     if (Number(ref && ref.opts && ref.opts.band) === 120) return true;
@@ -501,7 +503,7 @@ function chartTo120(ref = {}) {
 }
 
 registerSkill('composing:hundreds_chart_fill', {
-    strings: stringsBy((t, ref) => (chartTo120(ref) ? HC_DEF_120 : null), HC_DEF),
+    strings: stringsBy((t, ref) => (chartTo120(ref) ? HC_DEF_120 : HC_SHORT[Number(ref && ref.opts && ref.opts.band)] || null), HC_DEF),
     misconceptions: ['wrong-row', 'reversed-digits', 'one-less'],
     workedSteps: chartSteps,
     wrongAnswer: (q) => chartWrong(q, (t) => {
