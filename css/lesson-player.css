@@ -321,3 +321,49 @@ body.mq-lp-open { overflow: hidden; }
 .mq-lp[data-mode="pupil"] .mq-lp-work[data-stack] .mq-lp-wordsbox { order: 1; }
 .mq-lp[data-mode="pupil"] .mq-lp-work[data-stack] .mq-lp-hops { order: 2; }
 .mq-lp[data-mode="pupil"] .mq-lp-qcell .mq-lp-work[data-stack] .mq-lp-wordsbox { order: -1; }
+
+/* =========================================================================
+   The on-screen keypad (pupil mode, Warm-up / We do): chrome beside the cell, or under it on a tablet held upright.
+   ========================================================================= */
+.mq-lp { --lp-key: max(64px, calc(76px * var(--lp-k))); --lp-keygap: max(8px, calc(10px * var(--lp-k))); }
+.mq-lp-pad {
+    align-self: start; display: grid; gap: var(--lp-keygap);
+    grid-template-columns: repeat(3, var(--lp-key)); grid-auto-rows: minmax(64px, 1fr); height: var(--lp-cellh, auto);
+}
+.mq-lp-key {
+    min-width: 64px; min-height: 64px; margin: 0; padding: 0; border: 2px solid var(--lp-chrome); border-radius: 12px;
+    background: #fff; color: var(--lp-chrome); font: 700 calc(40px * var(--lp-k)) "Andika", sans-serif; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.mq-lp-key-del { grid-column: span 2; font-size: max(18px, calc(22px * var(--lp-k))); }
+.mq-lp-key-del svg { width: 1.5em; height: 1.1em; flex: none; }
+.mq-lp-key:active { background: #ffd166; }
+.mq-lp-key:disabled { opacity: 0.45; cursor: default; }
+.mq-lp-stage-item.has-pad { grid-template-columns: minmax(0, 1fr) auto; }
+.mq-lp-stage-wedo.has-pad { grid-template-columns: calc(260px * var(--lp-k)) minmax(0, 1fr) auto; }
+@media (max-width: 1199px) {
+    .mq-lp-stage-wedo.has-pad { grid-template-columns: minmax(0, 1fr) auto; }
+    .mq-lp-stage-wedo.has-pad .mq-lp-steps { grid-column: 1 / -1; }
+}
+.mq-lp[data-chips] .mq-lp-stage-wedo.has-pad { grid-template-columns: minmax(0, 1fr) auto; }
+.mq-lp[data-chips] .mq-lp-stage-wedo.has-pad .mq-lp-steps { grid-column: 1 / -1; }
+@media (orientation: portrait) {
+    .mq-lp-stage-item.has-pad, .mq-lp-stage-wedo.has-pad, .mq-lp[data-chips] .mq-lp-stage-wedo.has-pad { grid-template-columns: minmax(0, 1fr); }
+    .mq-lp-stage-warmup.has-pad { grid-template-rows: minmax(0, 1fr) auto; }
+    .mq-lp-stage-wedo.has-pad { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .mq-lp-pad { justify-self: stretch; height: auto; grid-template-columns: repeat(6, minmax(64px, 1fr)); grid-auto-rows: var(--lp-key); }
+    /* 1 2 3 4 5 Delete / 6 7 8 9 0 Delete: counting order, Delete two rows tall at the end */
+    .mq-lp-key-del { grid-column: 6; grid-row: 1 / span 2; flex-direction: column; }
+}
+@media (min-width: 1600px) { .mq-lp { --lp-key: 92px; } }
+/* beside the cell: the strip runs under the cell and the keys (its long messages keep to one line), so the cell keeps its height */
+@media (orientation: landscape) {
+    .mq-lp-stage-item.has-pad .mq-lp-cellwrap { grid-column: -3 / -1; grid-row: 1; }
+    .mq-lp-stage-item.has-pad .mq-lp-pad { grid-column: -2 / -1; grid-row: 1; }
+    .mq-lp-stage-item.has-pad .mq-lp-cell { margin-right: calc(3 * var(--lp-key) + 2 * var(--lp-keygap) + 20px * var(--lp-k)); }
+    .mq-lp[data-chips] .mq-lp-stage-wedo.has-pad .mq-lp-cellwrap, .mq-lp[data-chips] .mq-lp-stage-wedo.has-pad .mq-lp-pad { grid-row: 2; }
+}
+@media (orientation: landscape) and (max-width: 1199px) {
+    .mq-lp-stage-wedo.has-pad .mq-lp-cellwrap, .mq-lp-stage-wedo.has-pad .mq-lp-pad { grid-row: 2 !important; }
+}

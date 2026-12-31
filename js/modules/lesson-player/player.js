@@ -757,6 +757,7 @@ function wordsOf(i) { const it = partPlan('wedo').items[i] || {}; return rungOf(
 
 function syncButtons(r) {
     const item = isItemPart(S.part);
+    if (item) syncPad(r);
     const show = (a, on) => { const b = r.querySelector(`.mq-lp-bar [data-act="${a}"]`); if (b) b.hidden = !on; };
     const kNow = `${S.part}:${S.pos[S.part] || 0}`;
     const missed2 = (S.wrongs[kNow] || 0) >= 2;
@@ -990,6 +991,46 @@ function stepBox(inp, d) {
     return true;
 }
 
+/**
+ * The on-screen keypad (pupil mode, Warm-up / We do; lead ruling A30): 1-9 in counting order, 0 and Delete, chrome outside
+ * the cell. A key writes into the caret's box exactly as the same key on a keyboard does (one 'input' path, adoptSlots), and
+ * the boxes keep the device's own keyboard down (inputmode none), so nothing ever covers the question.
+ */
+const hasPad = () => !!S && S.launch.mode === 'pupil';
+const DEL_ICON = '<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M9 2h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9L2 10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 6.5l7 7M20 6.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function padHtml() {
+    const key = (d) => `<button type="button" class="mq-lp-key" data-key="${d}" tabindex="-1">${d}</button>`;
+    return `<div class="mq-lp-pad" role="group" aria-label="Number keys" aria-live="off">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(key).join('')}<button type="button" class="mq-lp-key mq-lp-key-del" data-key="del" tabindex="-1" aria-label="Delete">${DEL_ICON}<span>Delete</span></button></div>`;
+}
+function bindPad(pad) {
+    // (a press never takes the caret out of its box)
+    pad.addEventListener('mousedown', (e) => e.preventDefault());
+    pad.addEventListener('click', (e) => { const b = e.target.closest('[data-key]'); if (b && !b.disabled) padKey(b.dataset.key); });
+}
+function padKey(key) {
+    const ins = cellInputs();
+    if (!ins.includes(document.activeElement)) focusCaret(true);
+    let inp = document.activeElement;
+    if (!ins.includes(inp)) return;
+    if (key === 'del') {
+        // (one press, one digit: from an empty digit box it takes the one typed before it, a place to the right)
+        for (let j = ins.indexOf(inp); !inp.value && ins[j + 1];) inp = ins[j += 1];
+        if (!inp.value) return;
+        try { inp.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
+        inp.value = inp.value.slice(0, -1);
+        inp.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContentBackward' }));
+        return;
+    }
+    const a = inp.selectionStart, b = inp.selectionEnd;
+    inp.value = a !== b ? inp.value.slice(0, a) + key + inp.value.slice(b) : inp.value + key;
+    inp.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: key }));
+}
+/** The keys rest once the answer is right, as the caret does: a stray tap cannot undo it. */
+function syncPad(r) {
+    const off = S.checked[`${S.part}:${S.pos[S.part] || 0}`] === 'right';
+    r.querySelectorAll('.mq-lp-pad [data-key]').forEach((b) => { b.disabled = off; });
+}
+
 /** An answer being changed is no longer checked or shown: its verdict, ring and words go, and a shown answer's other digits. */
 function retouch(inp) {
     if (!S || !isItemPart(S.part) || !inp.isConnected) return;
@@ -1015,7 +1056,7 @@ function adoptSlots(root, want, part, i) {
         const inp = document.createElement('input');
         inp.type = 'text'; inp.className = 'mq-lp-in'; inp.id = id;
         // (a digit box takes one more character than it keeps, so a digit typed in a full box replaces the old one)
-        inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('maxlength', String(digit ? 2 : max));
+        inp.setAttribute('inputmode', hasPad() ? 'none' : 'numeric'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('maxlength', String(digit ? 2 : max));
         inp.setAttribute('aria-label', label);
         inp.dataset.want = wantV; if (digit) inp.dataset.digit = '1';
         inp.addEventListener('input', (e) => {
@@ -1109,7 +1150,8 @@ function renderItem(r, part) {
     </div>
   </div>
   <div class="mq-lp-fb" aria-live="polite"></div>
-</section>`;
+</section>${hasPad() ? padHtml() : ''}`;
+    if (hasPad()) { st.classList.add('has-pad'); bindPad(st.querySelector('.mq-lp-pad')); }
     const draw = st.querySelector('.mq-lp-draw');
     adoptSlots(draw, it.ans, part, i);
     const saved = S.vals[k];
@@ -1141,6 +1183,8 @@ function fitItem(r, part, i) {
     // (a Steps strip taller than the stage would push the cell and the strip off the screen: it becomes the chip row)
     delete r.dataset.chips;
     const st = r.querySelector('.mq-lp-stage'), steps = r.querySelector('.mq-lp-steps');
+    // (the keypad's height follows the cell: an older cell's height must not hold the stage open while this one is measured)
+    st.style.removeProperty('--lp-cellh');
     if (steps && steps.getBoundingClientRect().bottom > st.getBoundingClientRect().bottom - 4) r.dataset.chips = '1';
     if (!cell || !work || !zoomEl) return;
     const k = kOf(r);
@@ -1166,7 +1210,7 @@ function fitItem(r, part, i) {
     sizer.querySelectorAll('.mq-lp-sz').forEach((el) => widenPlaces(el, minW));
     widenPlaces(r.querySelector('.mq-lp-draw'), minW);
     // (a tall stage - a tablet held upright - puts a counting picture's answer box under the picture, not beside it)
-    const portrait = wrap.clientHeight > wrap.clientWidth * 1.1;
+    const portrait = wrap.clientHeight > wrap.clientWidth * (hasPad() ? 0.85 : 1.1);
     r.querySelectorAll('.mq-lp-draw, .mq-lp-sizer').forEach((el) => { if (portrait) el.dataset.portrait = '1'; else delete el.dataset.portrait; });
     wD = 1; hD = 1;
     sizer.querySelectorAll('.mq-lp-sz > .mq-lp-zoom').forEach((el) => { const q = el.getBoundingClientRect(); wD = Math.max(wD, q.width); hD = Math.max(hD, q.height); });
@@ -1220,7 +1264,8 @@ function fitItem(r, part, i) {
     let best = null;
     for (let z = cap; z >= 0.2; z *= 0.985) {
         const dw = wD * z, dh = hD * z;
-        if (dw > availW + 0.5) continue;
+        // (a Warm-up box's mark sits at its bottom-right corner: it stays inside the cell too)
+        if (dw + (part === 'warmup' ? Math.max(0, 0.68 * base * z - padX) : 0) > availW + 0.5) continue;
         if (wb) {
             const sw = Math.min(natW, availW - gap - dw);
             if (sw >= Math.min(natW, 220 * k)) { const h = Math.max(dh, wordsAt(sw)); if (h <= availH + 0.5) { best = { z, stack: false, sw, h }; break; } }
@@ -1241,6 +1286,8 @@ function fitItem(r, part, i) {
     let full = stageH - fbH;
     if (portrait) full = Math.min(full, Math.max(0.7 * full, best.h / 0.48 + instrH + bw));
     cell.style.height = `${Math.floor(full)}px`;
+    // (the keypad beside the cell is as tall as the cell: css reads it)
+    st.style.setProperty('--lp-cellh', `${Math.floor(full)}px`);
     r.dataset.digitPx = String(Math.round(base * best.z));
     r.dataset.digitTarget = String(Math.round(digitTarget(r)));
 }

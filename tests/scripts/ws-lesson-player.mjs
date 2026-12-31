@@ -88,6 +88,11 @@
 //   --screen-words  no paper verb (BD-11), lesson code or clicker key on a pupil's item; the ones-first cue; the equal-numbers
 //                   note only where the numbers are equal; We do Steps of a division lesson carry neither the I do's numbers
 //                   nor the answer
+//   ON-SCREEN KEYPAD (lead ruling A30: before pupils use pupil mode):
+//   --keypad        pupil, Warm-up / We do, every width + 1366 x 650: 0-9 and Delete, each >= 64 px, named, clear of the cell, the
+//                   strip, the Steps and the bars; the device's own keyboard stays down; every item answered with taps alone
+//                   (touch taps at 820 / 1024), a wrong one put right with Delete, the caret kept in its box; nothing typed after
+//                   Right; the keyboard still works. No keypad on the board, in I do or in a part that is not built
 //   --exit / --sheet-to-play / packet page ids: later slices (3, 5 / 4) - reported NOT IN THIS SLICE, never passed
 //
 //   --widths 1280,1920   override the widths (default SCREEN_WIDTHS + 1920)   --shots <dir>  write PNGs (dsf 2)
@@ -118,7 +123,7 @@ let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
 // SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
 // checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
-const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render' };
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render', keypad: 'hints' };
 const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
 if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
 const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
@@ -194,8 +199,8 @@ function checkIdo(mods, exampleQ) {
 }
 
 /* ================================================================ browser */
-async function openPlayer(width, part = 'ido', extra = '') {
-    const h = await H.open({ viewport: { width, height: HEIGHT(width), deviceScaleFactor: SHOTS ? 2 : 1 }, pagePath: `/index.html?lesson=${encodeURIComponent((/&lesson=([^&]+)/.exec(extra) || [])[1] || LESSON)}&part=${part}${/[?&]?mode=/.test(extra) ? '' : '&mode=board'}${extra}`, lock: TOOL });
+async function openPlayer(width, part = 'ido', extra = '', view = {}) {
+    const h = await H.open({ viewport: Object.assign({ width, height: HEIGHT(width), deviceScaleFactor: SHOTS ? 2 : 1 }, view), pagePath: `/index.html?lesson=${encodeURIComponent((/&lesson=([^&]+)/.exec(extra) || [])[1] || LESSON)}&part=${part}${/[?&]?mode=/.test(extra) ? '' : '&mode=board'}${extra}`, lock: TOOL });
     try {
         // (fail fast where no player exists - a tree before slice 1 - then give the lesson build its time)
         await H.waitFor(h.page, () => typeof window.openLessonPlayer === 'function' && !!document.getElementById('mqLessonPlayer'), 15000, 'lesson player opened');
@@ -372,7 +377,7 @@ function measureInPage() {
         const area = (q) => Math.max(0, Math.min(q.right, R) - Math.max(q.left, L)) * Math.max(0, Math.min(q.bottom, B) - Math.max(q.top, T));
         const stp = r.querySelector('.mq-lp-steps');
         const pq = stp ? stp.getBoundingClientRect() : null;
-        const fbs = [...r.querySelectorAll('.mq-lp-stage .mq-lp-fb')].filter((e) => e.offsetParent !== null).map((e) => e.getBoundingClientRect());
+        const fbs = [...r.querySelectorAll('.mq-lp-stage .mq-lp-fb, .mq-lp-stage .mq-lp-pad')].filter((e) => e.offsetParent !== null).map((e) => e.getBoundingClientRect());
         out.stageEmpty = 1 - (area(cr) + (pq ? area(pq) : 0) + fbs.reduce((a, q) => a + area(q), 0)) / Math.max(1, (R - L) * (B - T));
         out.stageTopD = cr.top - T;
         out.cellOut = Math.max(0, sq.left - cr.left, cr.right - sq.right, sq.top - cr.top, cr.bottom - sq.bottom);
@@ -1495,7 +1500,7 @@ async function pupilFill(all = false) {
                     const T = r.querySelector('.mq-lp-top').getBoundingClientRect().bottom, B = r.querySelector('.mq-lp-bar').getBoundingClientRect().top;
                     const W = window.innerWidth;
                     const area = (q) => Math.max(0, Math.min(q.right, W) - Math.max(q.left, 0)) * Math.max(0, Math.min(q.bottom, B) - Math.max(q.top, T));
-                    const used = [...r.querySelectorAll('.mq-lp-stage .mq-lp-cell, .mq-lp-stage .mq-lp-steps, .mq-lp-stage .mq-lp-fb')].filter((e) => e.offsetParent !== null).reduce((a, e) => a + area(e.getBoundingClientRect()), 0);
+                    const used = [...r.querySelectorAll('.mq-lp-stage .mq-lp-cell, .mq-lp-stage .mq-lp-steps, .mq-lp-stage .mq-lp-fb, .mq-lp-stage .mq-lp-pad')].filter((e) => e.offsetParent !== null).reduce((a, e) => a + area(e.getBoundingClientRect()), 0);
                     return { empty: 1 - used / Math.max(1, W * (B - T)), digit: Number(r.dataset.digitPx) || 0 };
                 });
                 const tag = `pupil ${w} ${part}`;
@@ -1602,6 +1607,92 @@ async function retry() {
         } catch (e) { no(`${mode} ${part}: ${e.message}`); } finally { await h.close(); }
     }));
     if (!bad) ok(M, 'a wrong answer is put right by a tap, by typing over it and by Backspace, in both parts and modes; its verdict goes');
+}
+
+/** The keypad and what it must keep clear of, as drawn. */
+const padLook = (page) => page.evaluate(() => {
+    const R = (e) => { const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom, w: q.width, h: q.height }; };
+    const seen = (e) => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden';
+    const keys = [...document.querySelectorAll('.mq-lp-pad [data-key]')].filter(seen);
+    return {
+        keys: keys.map((e) => Object.assign(R(e), { key: e.dataset.key, name: e.getAttribute('aria-label') || e.textContent.trim(), off: e.disabled, font: parseFloat(getComputedStyle(e).fontSize) })),
+        clear: ['.mq-lp-top', '.mq-lp-bar', '.mq-lp-cell', '.mq-lp-fb', '.mq-lp-steps'].flatMap((q) => [...document.querySelectorAll(q)].filter(seen).map((e) => Object.assign(R(e), { q }))),
+        modes: [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')].map((e) => e.getAttribute('inputmode')),
+        W: innerWidth, H: innerHeight,
+    };
+});
+
+async function keypad() {
+    const M = 'keypad';
+    let bad = 0;
+    const no = (m) => { fail(M, m); bad++; };
+    const views = [...WIDTHS.filter((w) => w !== BOARD_W).map((w) => [w, HEIGHT(w)]), [1366, 650]];
+    const one = async ([w, hh, part]) => {
+        const at = `pupil ${w}x${hh} ${part}`, touch = w < 1200;
+        const h = await openPlayer(w, part, '&mode=pupil', { height: hh, hasTouch: touch });
+        try {
+            const { page } = h;
+            const tap = async (key) => {
+                const e = await page.$(`.mq-lp-pad [data-key="${key}"]`);
+                if (!e) throw new Error(`no ${key} key`);
+                if (touch) await e.tap(); else await e.click();
+                await sleep(40);
+            };
+            const tapAns = async (ans) => { const n = (await inputsOf(page)).length; for (const d of n > 1 ? [...ans].reverse() : [...ans]) await tap(d); };
+            const p = await padLook(page);
+            if (p.keys.map((k) => k.key).sort().join() !== '0,1,2,3,4,5,6,7,8,9,del') { no(`${at}: the keypad shows [${p.keys.map((k) => k.key).join(' ')}], not 0-9 and Delete`); return; }
+            for (const k of p.keys) {
+                if (k.w < 63.5 || k.h < 63.5) no(`${at}: key ${k.key} is ${k.w.toFixed(0)} x ${k.h.toFixed(0)} px (>= 64)`);
+                if (k.font < 28 && k.key !== 'del') no(`${at}: key ${k.key} is written at ${k.font} px (>= 28)`);
+                if (!k.name) no(`${at}: key ${k.key} has no name`);
+                if (k.x < 0 || k.y < 0 || k.r > p.W || k.b > p.H) no(`${at}: key ${k.key} is cut by the window`);
+                for (const c of p.clear) if (Math.min(k.r, c.r) - Math.max(k.x, c.x) > 0.5 && Math.min(k.b, c.b) - Math.max(k.y, c.y) > 0.5) no(`${at}: key ${k.key} lies over ${c.q}`);
+                for (const o of p.keys) if (o !== k && Math.min(k.r, o.r) - Math.max(k.x, o.x) > -5.5 && Math.min(k.b, o.b) - Math.max(k.y, o.y) > -5.5) no(`${at}: keys ${k.key} and ${o.key} are under 6 px apart`);
+            }
+            const n = (await state(page)).items;
+            for (let i = 0; i < n; i++) {
+                const it = `${at} item ${i + 1}`, ans = String((await state(page)).itemAns), wrong = offBy(ans);
+                const l0 = await padLook(page);
+                if (l0.modes.some((m) => m !== 'none')) no(`${it}: the device's own keyboard would open over the question (inputmode ${l0.modes.join()})`);
+                await tapAns(wrong);
+                const a = await boxLook(page);
+                if (Number(a.v.join('')) !== Number(wrong)) no(`${it}: tapping ${wrong} writes "${a.v.join('|')}"`);
+                if (a.focus < 0) no(`${it}: a tap on the keypad takes the caret out of its box`);
+                await act(page, 'check');
+                if ((await state(page)).checked !== 'wrong') no(`${it}: "${wrong}" is not told as wrong`);
+                // Delete: one press takes one digit off, the last one typed first, until the answer is empty
+                await tapBox(page, Math.max(0, a.v.filter(Boolean).length - 1));
+                for (let q = 0; q < a.v.length + 2; q++) {
+                    const b0 = (await boxLook(page)).v.join('').length;
+                    if (!b0) break;
+                    await tap('del');
+                    const b1 = (await boxLook(page)).v.join('').length;
+                    if (b1 !== b0 - 1) { no(`${it}: one Delete takes ${b0 - b1} digits off`); break; }
+                }
+                if ((await boxLook(page)).v.join('')) no(`${it}: Delete does not empty the answer`);
+                // the caret lost (a tap on empty stage): the next key still writes
+                await page.evaluate(() => { if (document.activeElement) document.activeElement.blur(); });
+                await tapAns(ans);
+                await act(page, 'check');
+                const r = await state(page);
+                if (r.checked !== 'right') no(`${it}: ${ans} by taps is judged "${r.checked}" (${(await boxLook(page)).v.join('|')})`);
+                const done = await padLook(page);
+                if (done.keys.some((k) => !k.off)) no(`${it}: the keys stay on after Right`);
+                if (i < n - 1) { await act(page, 'next'); if ((await padLook(page)).keys.some((k) => k.off)) no(`${it}: the keys stay off on the next item`); }
+            }
+            await act(page, 'back');
+            await page.evaluate(() => document.querySelectorAll('.mq-lp-cell input.mq-lp-in').forEach((x) => { x.value = ''; x.dispatchEvent(new Event('input', { bubbles: true })); }));
+            await tapBox(page); await page.keyboard.type('4');
+            if (!/4/.test((await boxLook(page)).v.join(''))) no(`${at}: the keyboard no longer types`);
+            for (const q of ['ido', 'youdo']) { await gotoPart(page, q); if ((await padLook(page)).keys.length) no(`${at}: a keypad shows in ${q}`); }
+            if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await gotoPart(page, part); await page.screenshot({ path: join(SHOTS, `keypad-${w}x${hh}-${part}.png`) }); }
+        } catch (e) { no(`${at}: ${e.message}`); } finally { await h.close(); }
+    };
+    const jobs = views.flatMap(([w, hh]) => ['warmup', 'wedo'].map((part) => [w, hh, part]));
+    await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await one(jobs.shift()); }));
+    const b = await openPlayer(1280, 'warmup', '&mode=board');
+    try { if ((await padLook(b.page)).keys.length) no('board: a keypad shows'); if ((await padLook(b.page)).modes.some((m) => m !== 'numeric')) no('board: the answer boxes lost their own keyboard'); } finally { await b.close(); }
+    if (!bad) ok(M, 'pupil: every item answered, put right and emptied with taps on the keypad alone, at every size; none on the board or outside Warm-up / We do');
 }
 
 /** Every wrong pattern of a two-box answer, three misses each: the words end in something to do. */
@@ -1858,30 +1949,32 @@ async function everyLesson() {
     const ids = Object.keys(L.LESSONS);
     let bad = 0;
     const played = { warmup: 0, wedo: 0 };
-    const run = async (list) => {
+    const run = async (list, mode) => {
         const h = await H.open({ viewport: { width: 1366, height: 650, deviceScaleFactor: 1 } });
         try {
             const { page } = h;
             for (const id of list) for (const part of ['warmup', 'wedo']) {
-                await page.evaluate(async (l, p) => { const m = await import('/js/modules/lesson-player/player.js'); await m.openLessonPlayer({ raw: l, lesson: l, part: p, partGiven: true, mode: 'board' }); window.__lp = m.lessonPlayerState; }, id, part);
+                await page.evaluate(async (l, p, md) => { const m = await import('/js/modules/lesson-player/player.js'); await m.openLessonPlayer({ raw: l, lesson: l, part: p, partGiven: true, mode: md }); window.__lp = m.lessonPlayerState; }, id, part, mode);
                 const n = await page.evaluate(() => window.__lp().items || 0);
                 if (!n) {
                     if (!(await page.evaluate(() => !!document.querySelector('.mq-lp-soon')))) { fail(M, `${id} ${part}: no items and no "coming soon"`); bad++; }
                     continue;
                 }
-                played[part]++;
+                if (mode === 'board') played[part]++;
                 for (let i = 0; i < n; i++) {
                     const m = await page.evaluate(insideInPage);
                     const ans = await page.evaluate(() => String(window.__lp().itemAns));
                     if (!m.boxes) m.out.push('no answer box');
                     if (!/^\d+$/.test(ans)) m.out.push(`the answer "${ans}" cannot be typed`);
-                    for (const o of m.out) { fail(M, `${id} ${part} item ${i + 1}: ${o}`); bad++; }
+                    for (const o of m.out) { fail(M, `${mode === 'pupil' ? 'pupil ' : ''}${id} ${part} item ${i + 1}: ${o}`); bad++; }
                     if (i < n - 1) await page.evaluate(() => document.querySelector('.mq-lp-next').click());
                 }
             }
         } finally { await h.close(); }
     };
-    await Promise.all([0, 1].map((k) => run(ids.filter((x, i) => i % 2 === k))));
+    // (pupil too, with its keypad beside the cell; a backtest checkout from before the keypad judges the board alone)
+    const md = process.env.MQ_ROOT ? ['board'] : ['board', 'pupil'];
+    await Promise.all(md.flatMap((m) => [0, 1].map((k) => run(ids.filter((x, i) => i % 2 === k), m))));
     if (!bad) ok(M, `${ids.length} library lessons: Warm-up plays in ${played.warmup}, We do in ${played.wedo}, every other one says "coming soon"`);
 }
 
@@ -1976,6 +2069,7 @@ async function slotFrame() {
         if (r1On('board-keys')) await boardKeys();
         if (r1On('warmup-live')) await warmupLive();
         if (r1On('retry')) await retry();
+        if (r1On('keypad')) await keypad();
         if (r1On('help-stays')) await helpStays();
         if (r1On('screen-words')) await screenWords();
         if (r1On('short-window')) await shortWindow();
