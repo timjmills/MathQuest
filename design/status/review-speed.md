@@ -3,10 +3,10 @@ Title: Split, grouped and narrow reviews
 Session: —
 Branch: claude/project-thread-y1l60r
 Owner of files: tests/scripts/ws-review-plan.mjs; the review sections of RUBRIC.md; design/lessons-first/briefs/critic-*.md
-State: critic
+State: pass
 Updated: 2026-12-31
 Builder profile: mq-opus-medium
-Critic rounds: 3, FAIL (lowest 6, one finding); root cause fixed with its check, see r3
+Critic rounds: 3, FAIL (lowest 6, one finding); then confirmed after the fixes: PASS 9 / 8 / 9 / 8 at 3008aa22
 
 ## Now
 - Items 2-4 of the review speed-ups the owner approved on 2026-12-31. Item 1 (missing checks) is another lane.
@@ -77,4 +77,6 @@ and build from the plan, instead of closing the holes a critic happens to find.
 |---|---|---|
 | W1 a re-check that widens could not record its extra pages, so a 6 was lost | the render also writes `grade-sheet-rest.jsonl` with the standing pages' keys; named in the brief | harm-table row; the two sheets hold every page once |
 | W2 a wrong key was ignored in a review with no sample file | a key that is given is always compared | harm-table row |
-| W3 the 1366 x 768 card of multiplication:multiply once gave two pictures | open: six fresh renders were identical; costs one extra page to grade, never a false OK | - |
+| W3 the 1366 x 768 card of multiplication:multiply once gave two pictures | open: two states with `notation: across`; six renders of the card alone were identical; costs one extra page to grade, never a false OK | - |
+
+**Final confirmation (3008aa22): PASS 9 / 8 / 9 / 8**, by the r3 critic, on the fixes since r3 only. W3 stays open (one extra page to grade at most).
