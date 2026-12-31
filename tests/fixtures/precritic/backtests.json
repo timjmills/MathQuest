@@ -18360,6 +18360,26 @@
    }
   },
   {
+   "id": "sizes-r5-psc-foot",
+   "check": "ws-psc-review PSC-FOOT-SKILLS: the teacher footer names no more skills than the page prints",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r5 R5-2",
+   "browser": true,
+   "fail": {
+    "commit": "342b4a64e",
+    "state": "a page of presets fell back on every pool: 56 skills in the footer"
+   },
+   "pass": {
+    "commit": "443a085f6",
+    "state": "the footer falls back on the pools dealt"
+   },
+   "command": "node tests/scripts/ws-psc-review.mjs --skills multiplication:area_model_4by1 --sizes M --only PSC-FOOT-SKILLS",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "sizes-c-key-carries",
    "check": "ws-guided-echo KEY-CARRIES: a key fills the carry boxes of every column multiplication by one digit that regroups",
    "kind": "commit-pair",
