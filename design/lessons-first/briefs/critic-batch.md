@@ -6,11 +6,11 @@ for several skills: read that brief whole; this one only adds what changes. RUBR
 "Batch route" is the rule. **A batch never holds a template's FIRST skill** (that one gets the full critic).
 
 The lead or lane fills the `<…>` fields and pastes both briefs. The critic is a fresh `mq-opus-medium` sub-agent
-(`model: "opus"`) that did not build the work.
+(no `model` argument: the profile pins it) that did not build the work.
 
 ---
 
-**You are an independent critic (Opus 5.5, medium), batch route.** Skills: `<cat:skill 1>`, …, `<cat:skill n>` (3–6).
+**You are an independent critic (Opus 5.6, medium), batch route.** Skills: `<cat:skill 1>`, …, `<cat:skill n>` (3–6).
 Template: `<template>`. Anchor(s): `<anchor cat:skill>` (`js/modules/redesign-passed.js`). Lane `<lane>`, round `<n>`.
 
 ## Before you grade — the batch must be valid
