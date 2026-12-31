@@ -18000,6 +18000,26 @@
    }
   },
   {
+   "id": "sizes-r4-side-gap",
+   "check": "ws-screen-slots SCREEN-BOX-GAP (runs with --screen-clip): the side number stands 4 px or more from the area model",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r4 area N1",
+   "browser": true,
+   "fail": {
+    "commit": "feaa84d5f",
+    "state": "the side number 1 to 2 px from the grid line on the worksheet"
+   },
+   "pass": {
+    "commit": "8b9e97b90",
+    "state": "the side number at the left of a 2.5 mm wider place"
+   },
+   "command": "node tests/scripts/ws-screen-slots.cjs --skills multiplication:area_model_4by1 --screen-clip --widths 1024",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "sizes-c-key-carries",
    "check": "ws-guided-echo KEY-CARRIES: a key fills the carry boxes of every column multiplication by one digit that regroups",
    "kind": "commit-pair",
