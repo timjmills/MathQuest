@@ -3716,7 +3716,11 @@ async function buildSheetDeal(req = {}) {
     const build = (sectionIdx, sec, count, baseSeed, extra = {}) => {
         const gen0 = generateRun(sec.skills, count, baseSeed, Object.assign({ itemCount: sec.count || null }, extra));
         const gen1 = sec.divFade ? gen0.map((g, _i, all) => factFade(g, sec, fadeFactEm(all))) : gen0.map((g) => (sec.divUnder ? factUnder(g, { plain: true }) : KEEPOUT_ROLES.has(n.role) ? factKeepout(g) : g));
-        const gen = divUnderTabSection(sec, n.size) ? gen1.map(factUnderTab) : gen1;
+        const gen2 = divUnderTabSection(sec, n.size) ? gen1.map(factUnderTab) : gen1;
+        // (an example above the problems: the two ways of mult_three_two_ways side by side, one problem a row - equation.js `beside`)
+        const besideOk = anchorMode === 'sections' && !(Number(sec.columns) >= 2);
+        const gen = besideOk ? gen2.map((g) => { const cl = g && g.q && g.q.cell; return cl && cl.payload && cl.payload.chain && cl.payload.form === 'both'
+            ? Object.assign({}, g, { q: Object.assign({}, g.q, { cell: Object.assign({}, cl, { payload: Object.assign({}, cl.payload, { beside: true }) }) }) }) : g; }) : gen2;
         const mix = { key: sectionIdx, count: n.sections.length, sheet: n.mix, alt: sec.supportAlt, stage: sec.fadeStage };
         return gen.map((g) => settlePrompts([hostItem(g, sectionIdx, n.size, { mix })], sec.instructionKey || metaOf(g.skill).instructionKey)[0]);
     };
@@ -3726,6 +3730,7 @@ async function buildSheetDeal(req = {}) {
     // band to the compact band; a pair taller than the page even so (a whole multiplication chart
     // above a chart) gets no example, and the dialog says so.
     const bandInstead = [];
+    const bandChosen = [];      // (of those: the band holds more problems, the twin is not too wide)
     anchorSets.forEach((set, si) => {
         if (!set || !set.items.length) return;
         const sec = n.sections[si];
@@ -3760,7 +3765,11 @@ async function buildSheetDeal(req = {}) {
                 const wideTwin = set.items.every((a) => a.measured && a.measured[2] && a.measured[2].fits === false);
                 const onePair = 2 * (twinMm(set) + pr) > G;
                 const sentenceStory = set.items.every((a) => { const cl = a.source && a.source.q && a.source.q.cell; return !!(cl && cl.template === 'word-work' && cl.payload && cl.payload.layout === 'sentence'); });
-                if ((!s4.ok && s4.band >= SIDE4_BAND) || SIDE_BAND_ONLY.includes(key) || (wideTwin && (onePair || sentenceStory))) bandInstead.push(metaOf(sec.skills[0]).label);
+                // (three numbers both ways: six lines beside a three-line example left half its cell white; the missing factor: the few easy
+                // number sets left over gave the same two examples again and again beside five problems - critic layouts-r1 LY5)
+                const chainBand = probe.every((it) => { const cl = it.q && it.q.cell; return !!(cl && cl.payload && cl.payload.chain && (cl.payload.form === 'both' || cl.payload.form === 'missing')); });
+                if (chainBand) bandChosen.push(metaOf(sec.skills[0]).label);
+                if (chainBand || (!s4.ok && s4.band >= SIDE4_BAND) || SIDE_BAND_ONLY.includes(key) || (wideTwin && (onePair || sentenceStory))) bandInstead.push(metaOf(sec.skills[0]).label);
             }
             return;
         }
@@ -3779,7 +3788,9 @@ async function buildSheetDeal(req = {}) {
     });
     if (anchorMode === 'side' && bandInstead.length) {
         const res = await buildSheetDeal(Object.assign({}, req, { anchors: 'sections' }));
-        const note = `${bandInstead.join(', ')}: the worked example is too wide to stand beside its problem, so it prints in a band above the problems.`;
+        const wide = bandInstead.filter((l) => !bandChosen.includes(l));
+        const note = [wide.length ? `${wide.join(', ')}: the worked example is too wide to stand beside its problem, so it prints in a band above the problems.` : '',
+            bandChosen.length ? `${bandChosen.join(', ')}: the worked example prints in a band above the problems, so that more problems fit on the page.` : ''].filter(Boolean).join(' ');
         res.anchors = Object.assign({}, res.anchors, { mode: 'sections', asked: 'side', notes: ((res.anchors && res.anchors.notes) || []).concat(note) });
         res.notes = [...new Set((res.notes || []).concat(anchorNotes, note))];
         return res;

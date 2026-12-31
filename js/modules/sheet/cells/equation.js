@@ -446,6 +446,12 @@ function chainRender(p, ctx, marks = p.marks || null) {
         // (the two chains stacked: side by side they overran a lesson cell - ws-cell-checks OVERFLOW)
         // (a thin rule between the two ways, and white over and under it: read as one six-line chain, "= 60" ran on into the second
         // way - critic D8; ws-cell-checks WAYS-GAP holds the step between the ways to 1.5 times the step inside one)
+        // (`beside`: a page with an example above its problems gives each one the full width and stands the two ways side by side, three
+        // lines tall - stacked, two problems were all that fitted under the example and a third of the page stood white, critic layouts-r1 LY4)
+        if (p.beside && roomy) {
+            return `<div class="ws-mt-both" data-ws-chain="both" data-ws-beside="1" style="display:grid;grid-template-columns:1fr auto 1fr;width:100%;align-items:stretch"><span style="display:flex;justify-content:center">${one(true, S.inner, S.answer)}</span>`
+                + `<span class="ws-mt-rule" style="display:block;border-left:0.75pt solid #000"></span><span style="display:flex;justify-content:center">${one(false, S.inner2, S.answer2)}</span></div>`;
+        }
         const rule = p.half ? '' : '<span class="ws-mt-rule" style="display:block;align-self:stretch;border-top:0.75pt solid #000"></span>';
         return `<div class="ws-mt-both" data-ws-chain="both" style="display:flex;flex-direction:column;align-items:flex-start;row-gap:${both.way}em">${p.half === 'R' ? '' : one(true, S.inner, S.answer)}${rule}${p.half === 'L' ? '' : one(false, S.inner2, S.answer2)}</div>`;
     }
@@ -484,12 +490,13 @@ function chainFootprint(p, ctx) {
         const w = em * (0.58 * (2 + String(chainProduct(p)).length) + 3 + 0.8) + blankWidth(1, ctx.size) + 12;
         return { wMm: Math.ceil(w), hMm: Math.ceil(2 * em * 1.3 + (missingWhite(ctx).gap + missingWhite(ctx).foot) * em + 6), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesRow: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
     }
-    const lines = p.form === 'both' ? 6 : (p.form === 'choose' || p.bracket === false) ? 3 : 4;
+    const beside = p.form === 'both' && p.beside;
+    const lines = beside ? 3 : p.form === 'both' ? 6 : (p.form === 'choose' || p.bracket === false) ? 3 : 4;
     // the widest line: '(a × b) × c' (3 digits, two × tracks, two brackets), or '= [ ] × [ ]' (two boxes)
     const chainW = 1.28 * em + Math.max(em * (3 * 0.58 + 2 + 0.8 + 6 * 0.14), B + blankWidth(1, ctx.size) + em * (1 + 2 * 0.14) + 2);
-    const wMm = chainW + 6;
+    const wMm = beside ? 2 * chainW + 12 : chainW + 6;
     const hMm = lines * em * 1.15 + (lines - 1) * 0.3 * em + (p.form === 'both' ? 0.3 * em : 0) + 4;
     // (the chain stands at the TOP of its cell: centred in a stretched cell, the white above it read as drawn height - ws-empty-band
     // EB-FOOT 12-17 % on Independent / More practice; lf-algebra rebuild 2026-11-20)
-    return { wMm: Math.ceil(wMm), hMm: Math.ceil(hMm), factLike: false, measure: true, hardCap: true, maxCols: 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
+    return { wMm: Math.ceil(wMm), hMm: Math.ceil(hMm), factLike: false, measure: true, hardCap: true, maxCols: beside ? 1 : 2, guidedTight: true, guidedFitMax: true, statesAcross: true, noTabRoom: true, panelKo: true, stretchCap: STRETCH_CAP.equation };
 }
