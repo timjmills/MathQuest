@@ -17138,6 +17138,206 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "sizes-r3a-vocab-one",
+   "check": "ws-guided-echo VOCAB-ONE: at most one picture of a vocabulary match is a product equation",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F1",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "\"part\" and \"area model\" / \"product\" were both drawn as \"a × b = c\""
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "the shaded box, the whole model, the boxed answer: one right picture a word"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1 --seeds 1 --sizes M --only VOCAB-ONE --screen-seeds 0 --score-roles lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-chart-one-step",
+   "check": "ws-guided-echo CHART-ONE-STEP: each anchor-chart panel holds one step and its drawing, on 2 pages at most",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F2 / F3",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "three steps over one drawing; 2 by 2 and 3 by 2 on 3 pages"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "one picture a step, 2 pages"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1 --seeds 1 --sizes M --only CHART-ONE-STEP --screen-seeds 0 --score-roles lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-eq-wrap",
+   "check": "ws-guided-echo EQ-WRAP: no equation of the chart or the Scripted Model breaks over two lines",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F2",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "\"3,000 + 540 + 50 + 9 = 3,599\" broke after \"=\""
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "no-break spaces in equations; the sum stands on the work lines"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_2by2 --seeds 1 --sizes M --only EQ-WRAP --screen-seeds 0 --score-roles lesson,scripted-model",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-area-white",
+   "check": "ws-guided-echo AREA-WHITE: no lesson or Guided page leaves over 30 % of its body blank",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F3 / F4",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "lesson page 1 41 %, Guided L 33-36 %"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "15 % and 10 % at most"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_2by2 --seeds 1 --sizes M,L --only AREA-WHITE --screen-seeds 0 --score-roles lesson,guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-hint-whole",
+   "check": "ws-guided-echo HINT-WHOLE: a Guided hint is whole sentences or whole gaps; the key leaves no gap",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F5",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "\"Split 93 into __ + __. Split 21 into 20 + 1.\""
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "edge numbers are given, so the hint is whole; the key writes every number"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_2by2 --seeds 3 --sizes M --only HINT-WHOLE --screen-seeds 0 --score-roles guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-step-side",
+   "check": "ws-guided-echo STEP-SIDE: the Steps of a two-row model name its side parts",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F6",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "\"Read the parts at the top\" only"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "\"See the top and side parts.\""
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_2by2 --seeds 1 --sizes M --only STEP-SIDE --screen-seeds 0 --score-roles guided,opener",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-num-comma",
+   "check": "ws-guided-echo NUM-COMMA: every 4+ digit number of an area page and its key takes a comma",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F7 (VA-42)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "part boxes and work lines wrote 12000, 18239"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "grouped in boxes, work lines, totals and the Error analysis answer"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_3by2 --seeds 1 --sizes M --only NUM-COMMA --screen-seeds 0 --score-roles guided,error-analysis",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-wp-frame",
+   "check": "ws-guided-echo WP-FRAME: a word problem's model stands 2 mm inside its work space, and the key's frames lie on the pupil page's",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F10 (AK-1)",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "the model 0.5 mm from the border"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "6 mm clear, frames equal"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1 --seeds 1 --sizes M --only WP-FRAME --screen-seeds 0 --score-roles word-problems",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-rule-drawn",
+   "check": "ws-guided-echo RULE-DRAWN: an area-model cell draws its own rule (the grid gap prints none in the PDF)",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F4",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "the frame had no foot and no rule between tries"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "an outline on each area-model cell"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_2by2 --seeds 1 --sizes L --only RULE-DRAWN --screen-seeds 0 --score-roles guided",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-r3a-box-gap",
+   "check": "ws-screen-slots SCREEN-BOX-GAP (runs with --screen-clip): an area model answer box stands 4 px or more from its grid lines, the model 8 px or more inside its cell",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r3 area F14 / F15",
+   "browser": true,
+   "fail": {
+    "commit": "0f349a7dd",
+    "state": "worksheet boxes 1 px from the grid lines at 1280"
+   },
+   "pass": {
+    "commit": "3863b15eb",
+    "state": "parts at least 60 px high on screen"
+   },
+   "command": "node tests/scripts/ws-screen-slots.cjs --skills multiplication:area_model_2by2 --screen-clip --widths 1280",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
