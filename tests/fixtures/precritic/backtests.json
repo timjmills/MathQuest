@@ -17063,6 +17063,26 @@
    }
   },
   {
+   "id": "mysets-menu-reach",
+   "check": "SET-MENU-REACH: every item of a saved set's ... menu is on screen with nothing over it, at 1366, 1280, 1024 and 820",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-library SET-MENU-REACH (live bug found by lf-wrmsend, 2026-12-31)",
+   "browser": true,
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "master: a left-hand card's menu opens under the side menu"
+   },
+   "pass": {
+    "commit": "7cce0186d",
+    "state": "the fix"
+   },
+   "command": "node tests/scripts/ws-teacher-library.cjs --only SET-MENU-REACH",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "wrmsend-save-right-set",
    "check": "SEND-USE: SAVE-RIGHT-SET (Save in the tray never offers the set held before), PRACTICE-WEIGHT",
    "kind": "commit-pair",
