@@ -1264,8 +1264,8 @@ function fitItem(r, part, i) {
     let best = null;
     for (let z = cap; z >= 0.2; z *= 0.985) {
         const dw = wD * z, dh = hD * z;
-        // (a Warm-up box's mark sits at its bottom-right corner: it stays inside the cell too)
-        if (dw + (part === 'warmup' ? Math.max(0, 0.68 * base * z - padX) : 0) > availW + 0.5) continue;
+        // (one answer box's mark sits at its bottom-right corner: it stays inside the cell too)
+        if (dw + (!digitBoxes() ? Math.max(0, 0.68 * base * z - padX) : 0) > availW + 0.5) continue;
         if (wb) {
             const sw = Math.min(natW, availW - gap - dw);
             if (sw >= Math.min(natW, 220 * k)) { const h = Math.max(dh, wordsAt(sw)); if (h <= availH + 0.5) { best = { z, stack: false, sw, h }; break; } }
