@@ -261,7 +261,7 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     'pattern-find-rule': 'Find the rule. Write the missing numbers and the rule.',
     'chart-fill-all': 'Fill in the whole multiplication chart.',
     'chart-headers': 'Fill in the missing row and column numbers.',
-    'shade-multiples': 'Shade every multiple of {n}.',
+    'shade-multiples': 'Shade every multiple of the number.',
     'shade-even': 'Shade every even product.',
     'chart-row-rule': 'Fill in the row. Write the rule.',
     'hop-draw': 'Draw the hops on the line. Write the product.',

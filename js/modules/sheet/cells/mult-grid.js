@@ -124,6 +124,8 @@ export function factGridMini(a, b, pt = 14) {
         + `<tr>${td(`<b>${a}</b>`, 'border-right:1.5pt solid #000;')}${td(String(a * b), 'outline:1.5pt solid #000;outline-offset:-1.5mm;')}</tr></table>`;
 }
 
+/** A shade chart that names its number: every shade chart but the even-products one. */
+const asksNumber = (p) => Number(p.shade) > 0 && !p.shadeSlots;
 
 register('mult-grid', {
     render(p, ctx) {
@@ -209,8 +211,12 @@ register('mult-grid', {
                 + `${p.ruleBox.post ? `<span>${esc(p.ruleBox.post)}</span>` : ''}</div>`;
         }
         // Paper: a band above the chart keeps the cell's item letter off its corner line.
-        const scroll = isTwin(ctx) ? 'overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;' : `padding-top:${L(ctx, 4.5)};`;
-        return root(ctx, 'k2-multgrid-cell', `<div data-mq-join=", " data-mq-scroll style="${scroll}">${table}${ruleFrame}</div>`);
+        // A chart asks for its own number (the charts of a page ask for different ones), so its own line names it on paper. The
+        // screen card prints the question above the chart already; an even-products chart has no number to name.
+        const ask = !isTwin(ctx) && asksNumber(p)
+            ? `<div class="k2-multgrid-ask" style="text-align:center;font-size:${P(ctx, textPt(ctx))};line-height:1.2;margin-bottom:${L(ctx, 1.5)};">Shade the multiples of <b>${Number(p.shade)}</b>.</div>` : '';
+        const scroll = isTwin(ctx) ? 'overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;' : `padding-top:${L(ctx, ask ? 1 : 4.5)};`;   // (its own line is that band)
+        return root(ctx, 'k2-multgrid-cell', `<div data-mq-join=", " data-mq-scroll style="${scroll}">${ask}${table}${ruleFrame}</div>`);
     },
     answerKey(p) {
         const slots = gridSlots(p);
@@ -226,7 +232,7 @@ register('mult-grid', {
         const nc = ((p && p.cols) || []).length + 1, nr = ((p && p.rows) || []).length + 1;
         const c = cellMm(nc, size);
         const w = nc * c + 4;
-        const h = nr * rowMm(nc, size) + (p && p.ruleBox ? S(ctx || {}).writeMm + 9 : 0) + 4 + 4.5;
+        const h = nr * rowMm(nc, size) + (p && p.ruleBox ? S(ctx || {}).writeMm + 9 : 0) + 4 + 4.5 + (p && asksNumber(p) ? 4.5 : 0);
         return { wMm: Math.ceil(w), hMm: Math.ceil(h), measure: true, factLike: false, maxCols: w <= 90 ? 2 : 1 };
     },
     inputs(p) {
