@@ -142,7 +142,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `make_ten` Make 10 (Visual) | K | compact | number | (none) | ready | ready | basic | basic | author | basic | wrap | n/a | V | k-counting (reviewed) | fact-layouts, flashcards, todays-number, k-one-page |
 | `teen_compose` Teen Numbers: 10 + Ones (Visual) | K | standard | number | (none) | ready | ready | basic | basic | author | basic | wrap | n/a | V | k-counting (reviewed) | todays-number, k-one-page |
 | `tens_foundation_visual` How Many Tens? (Visual) | K | medium | number | tens-foundation | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid (reviewed) | todays-number, k-one-page |
-| `hundreds_chart_fill` Hundreds Chart - Find the Missing Number (Visual) | 1 | medium | text, number | hundreds-chart-fill | ready | ready | basic | author | author | author | wrap | n/a | V | chart-table (reviewed) | todays-number, k-one-page |
+| `hundreds_chart_fill` Hundreds Chart - Find the Missing Number (Visual) | 1 | medium | text | hundreds-chart-fill | ready | ready | basic | author | author | author | wrap | n/a | V | chart-table (reviewed) | todays-number, k-one-page |
 | `ten_frame_build` Build a Number on a Ten Frame | K | wide | ten-frame-build | ten-frame-build | ready | ready | basic | basic | author | basic | wrap | n/a | V | k-counting (reviewed) | todays-number, k-one-page |
 | `ten_frame_build_teen` Build a Teen Number on Two Ten Frames | K | wide | ten-frame-build | ten-frame-build | ready | ready | basic | basic | author | basic | wrap | n/a |  | k-counting (reviewed) | todays-number, k-one-page |
 | `base10_build` Build a Number with Base-10 Blocks | 1 | wide | base10-build | base10-build | ready | ready | basic | basic | author | basic | wrap | n/a | V | visual-grid (reviewed) | todays-number, k-one-page |
@@ -157,7 +157,7 @@ Columns: grade, print size class, answer types, print formats, then role readine
 | `mixed_composing` Mixed Number Sense | M | standard | ten-frame-build, text, number, base10-build, compose-fraction-tiles | ten-frame-build, hundreds-chart-fill, (none), odd-even, base10-build, compose-fraction-tiles, tens-foundation | ready | ready | basic | author | author | author | wrap | n/a | V | visual-grid (reviewed) |  |
 | `number_chart_fill` Number Chart - Find the Missing Number (to 1,000 and beyond) | M | medium | text, number | hundreds-chart-fill | ready | ready | basic | author | author | author | wrap | n/a | V | chart-table |  |
 | `write_numbers_in_words` Write Numbers in Words | 2 | standard | text | (none) | ready | ready | basic | author | author | author | wrap | n/a |  | equation-drill |  |
-| `chart_to_120` Count to 120 on the Chart | 1 | medium | text, number | hundreds-chart-fill | ready | ready | basic | author | author | author | wrap | n/a | V | chart-table | k-one-page |
+| `chart_to_120` Count to 120 on the Chart | 1 | medium | text | hundreds-chart-fill | ready | ready | basic | author | author | author | wrap | n/a | V | chart-table | k-one-page |
 
 ### counting_mixed
 

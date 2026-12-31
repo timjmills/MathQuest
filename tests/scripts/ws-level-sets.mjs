@@ -52,6 +52,14 @@ if (on('OLD-SAME')) {
     for (const k of Object.keys(now)) if (pin[k] !== now[k]) fail('OLD-SAME', `placevalue:compare ${k}: the items of an old page changed`);
 }
 
+// ---- EQ-EARLY: a page of the newer levels (10,000,000, decimals, several ticked) deals an equal pair within its first five items: a
+// lesson's practice page holds as few as five same-length pairs, and it teaches "All the same? Write =." (critic r11 D3)
+if (on('EQ-EARLY')) for (const [skill, o] of [['compare_to_ten_million', {}], ['compare', { band: [9999999] }], ['compare', { band: [99, 9999999] }], ['compare', { dp: [2], lengths: 'equal' }]]) {
+    let none = 0;
+    for (let k = 0; k < 40; k++) if (!deal('placevalue', skill, o, 5, `eq${k}`).some((q) => q.ans === '=')) none++;
+    if (none) fail('EQ-EARLY', `placevalue:${skill} ${JSON.stringify(o)}: ${none} of 40 pages have no "=" in their first five items`);
+}
+
 // ---- the skills with level sets
 const live = [];
 for (const [cat, list] of Object.entries(data.SKILLS)) for (const s of Array.isArray(list) ? list : []) {

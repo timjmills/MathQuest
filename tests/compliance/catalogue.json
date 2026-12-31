@@ -953,8 +953,7 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "text": 9,
-    "number": 3
+    "text": 12
    },
    "printFormats": {
     "hundreds-chart-fill": 12
@@ -966,7 +965,7 @@
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 3,
+   "numericAns": 0,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -984,19 +983,19 @@
    "samples": [
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "34, 37",
+     "ans": "24, 27, 37, 45, 48",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "17, 25",
+     "ans": "6, 8, 16, 26, 29",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "26, 38, 47",
+     "ans": "28, 36, 39, 45, 48",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     }
@@ -1929,7 +1928,7 @@
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "75, 83",
+     "ans": "63, 67, 74, 77, 87",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
@@ -2001,19 +2000,19 @@
    "samples": [
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "177, 186, 188",
+     "ans": "177, 187, 197",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
      "text": "What number goes in the empty box?",
-     "ans": "177",
+     "ans": "102",
      "fmt": "hundreds-chart-fill",
      "type": "number"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "112, 125",
+     "ans": "120, 140",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     }
@@ -2123,8 +2122,7 @@
    "errors": [],
    "empty": 0,
    "answerTypes": {
-    "text": 9,
-    "number": 3
+    "text": 12
    },
    "printFormats": {
     "hundreds-chart-fill": 12
@@ -2136,7 +2134,7 @@
    "options": 0,
    "hint": 12,
    "keyAns": 12,
-   "numericAns": 3,
+   "numericAns": 0,
    "abop": 0,
    "maxDigits": 0,
    "maxOperand": 0,
@@ -2154,19 +2152,19 @@
    "samples": [
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "105, 107, 117",
+     "ans": "93, 96, 104, 107, 117",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     },
     {
-     "text": "What number goes in the empty box?",
-     "ans": "106",
+     "text": "Write the missing numbers in the empty boxes.",
+     "ans": "94, 96, 106, 115, 118",
      "fmt": "hundreds-chart-fill",
-     "type": "number"
+     "type": "text"
     },
     {
      "text": "Write the missing numbers in the empty boxes.",
-     "ans": "105, 111",
+     "ans": "92, 94, 101, 104, 114",
      "fmt": "hundreds-chart-fill",
      "type": "text"
     }
@@ -59189,14 +59187,5 @@
    }
   }
  ],
- "consoleProblems": [
-  {
-   "type": "console.error",
-   "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-  },
-  {
-   "type": "console.error",
-   "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-  }
- ]
+ "consoleProblems": []
 }
