@@ -90,12 +90,36 @@ export function reviewPromptOf(it, skills) {
     try { text = String(instructionText(instructionKeyOf([it], skills || []), [it]) || '').trim(); } catch (e) { text = ''; }
     return !text || REVIEW_PROMPT_PLAIN.test(text) ? '' : text;
 }
+/**
+ * A skill's library instruction covers every task form it deals ("Write the fraction, or circle the model that shows it."), and the band
+ * prints ONE item: the prompt of its own form, '' when the skill's instruction already says it (critic qreview r4 F1; REVIEW-FORM reads
+ * the whole pool). Pure.
+ */
+export function formPrompt(template, p) {
+    if (template === 'frac-model') {
+        if (p.task === 'pick') return 'Circle the model that shows the fraction.';
+        if (p.task === 'part') return `Write the ${p.part === 'd' ? 'denominator' : 'numerator'}.`;
+        if (p.task === 'write') return 'Write the fraction.';
+    }
+    if (template === 'coins' && p.kind === 'order') return `Write 1, 2, 3${(p.notes || []).length === 4 ? ', 4' : ''} under the notes. Start with the least.`;
+    if (template === 'timeline' && p.mode === 'earlier') return 'Use the time line. Write the start time.';
+    return '';
+}
+/** The three numbers of the fact an item is built on, as one key ('' when it is not one fact): a band never prints a fact twice (r4 F2). Pure. */
+export function reviewFact(q) {
+    const n = [...new Set((`${(q && q.text) || ''} ${JSON.stringify((q && q.ans) ?? '')}`.match(/\d+/g) || []).map(Number))].sort((x, y) => x - y);
+    return n.length === 3 && (n[0] + n[1] === n[2] || n[0] * n[1] === n[2]) ? n.join(',') : '';
+}
 /** One answer, one number: a prompt that says "numbers" / "each number" over a single gap is said in the singular (critic qreview r2 F6). Pure. */
 export function onePrompt(text, it) {
     const q = (it && it.q) || {};
     const p = (q.cell && q.cell.payload) || {};
     // (critic qreview r3: a sign answer names its signs - "Complete the number sentence." left < and > open beside a key of \u2260)
-    if (/= or \u2260/.test(String(q.text || '')) && !/\u2260/.test(text)) return text.replace(/Complete the number sentence\./, 'Write = or \u2260.');
+    if (/= or \u2260/.test(String(q.text || '')) && !/\u2260/.test(text)) return text.replace(/Complete the number sentence\./, 'Write =\u00a0or\u00a0\u2260.');
+    const form = formPrompt(q.cell && q.cell.template, p);
+    if (form) return form;
+    // (one graph question on a band item; the equal / not-equal signs never part at a line end)
+    text = text.replace('Answer the questions.', p.question ? 'Answer the question.' : 'Answer the questions.').replace('= or \u2260', '=\u00a0or\u00a0\u2260');
     const slots = q.keyParts || p.blanks || p.chips || [];
     if (!Array.isArray(slots) || slots.length !== 1) return text;
     return text.replace('Write the missing numbers', 'Write the missing number').replace('Mark each number', 'Mark the number');
@@ -840,6 +864,8 @@ export function reviewRows(input, ctx, m, room) {
         ink3: it.measured && it.measured[3] && it.measured[3].inkMm ? +it.measured[3].inkMm.toFixed(1) : null, ink2: it.measured && it.measured[2] && it.measured[2].inkMm ? +it.measured[2].inkMm.toFixed(1) : null })) };
     if (input.reviewFitOut) input.reviewFitOut.fit = fit;
     // 1. the rows that can be drawn: per set of domains, the few earliest-ranked rows of distinct height
+    const factOf = new Map(cands.map((it) => [it, reviewFact(it.q)]));
+    const sameFact = (a, b) => !!factOf.get(a) && factOf.get(a) === factOf.get(b);
     const rowsBySet = new Map();
     for (const cols of [4, 3, 2]) {
         const { inner, nominal } = cellWidthMm(cols, LIVE_W_MM, ctx.look);
@@ -871,7 +897,7 @@ export function reviewRows(input, ctx, m, room) {
                 return;
             }
             for (let i = from; i < ok.length; i++) {
-                if (acc.some((x) => x.reviewDomain === ok[i].reviewDomain || REVIEW_DOMAINS.indexOf(x.reviewDomain) > REVIEW_DOMAINS.indexOf(ok[i].reviewDomain))) continue;
+                if (acc.some((x) => x.reviewDomain === ok[i].reviewDomain || sameFact(x, ok[i]) || REVIEW_DOMAINS.indexOf(x.reviewDomain) > REVIEW_DOMAINS.indexOf(ok[i].reviewDomain))) continue;
                 acc.push(ok[i]); pick(i + 1, k, acc); acc.pop();
             }
         };
@@ -895,7 +921,7 @@ export function reviewRows(input, ctx, m, room) {
         if (n && better(cur, best)) best = cur;
         for (let i = from; i < rows.length; i++) {
             const r = rows[i];
-            if (used + r.h > space || r.domains.some((d) => seen.has(d))) continue;
+            if (used + r.h > space || r.domains.some((d) => seen.has(d)) || chosen.some((c) => c.its.some((x) => r.its.some((y) => sameFact(x, y))))) continue;
             r.domains.forEach((d) => seen.add(d)); chosen.push(r);
             dfs(i + 1, chosen, used + r.h, n + r.its.length, rank + r.rank, seen);
             chosen.pop(); r.domains.forEach((d) => seen.delete(d));

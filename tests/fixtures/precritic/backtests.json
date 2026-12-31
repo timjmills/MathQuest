@@ -16578,6 +16578,126 @@
     "state": "review grids start after the whole check (rStart): sub_wp_20 L page 1 review 15-16, page 2 check 9-14"
    },
    "browser": true
+  },
+  {
+   "id": "psc-review-bank",
+   "kind": "commit-pair",
+   "check": "REVIEW-BANK (critic qreview r2 F1): a review story prints no word bank holding a word its story never says",
+   "rule": "ws-psc-review REVIEW-BANK",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-BANK",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_decimal M item 9: \"beads, boxes, days\" beside a story of beads"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "a column story with a unit bank is never a review item (reviewBarred)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-giveaway",
+   "kind": "commit-pair",
+   "check": "REVIEW-GIVEAWAY (critic qreview r2 F2): no one-ten rod item under \"One rod is one ten.\", no single coin to count",
+   "rule": "ws-psc-review REVIEW-GIVEAWAY",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-GIVEAWAY",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "sub_facts L item 10: one rod, \"1 tens\""
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "one ten is dealt again (reviewBarred)"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-plural",
+   "kind": "commit-pair",
+   "check": "REVIEW-PLURAL (critic qreview r2 F6): a prompt that says \"numbers\" / \"each number\" has two or more answers",
+   "rule": "ws-psc-review REVIEW-PLURAL",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-PLURAL",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_facts M item 14: \"Write the missing numbers.\" over one box"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "onePrompt says it in the singular over one gap"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-prompt-top",
+   "kind": "commit-pair",
+   "check": "REVIEW-PROMPT-TOP (critic qreview r2 F4): the prompts of one review row start within 1 mm of one height",
+   "rule": "ws-psc-review REVIEW-PROMPT-TOP",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-PROMPT-TOP",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "add_facts M: prompts 3.0 / 11.5 mm under the cell top"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": ".mq-revcell: the prompt stands at the cell top, no tab spacer above it"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-keylabel-foot",
+   "kind": "commit-pair",
+   "check": "KEYLABEL-FOOT (critic qreview r2 F5): every review key label stands in its cell foot",
+   "rule": "ws-psc-review KEYLABEL-FOOT",
+   "command": "node tests/scripts/ws-psc-review.mjs --only KEYLABEL-FOOT",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4b8fe8c5",
+    "state": "sub_facts L, add_decimal L: labels at the cell top"
+   },
+   "pass": {
+    "commit": "f33ad975",
+    "state": "reviewPadMm gives every review cell the room its label needs in the foot"
+   },
+   "browser": true
+  },
+  {
+   "id": "psc-review-varies",
+   "kind": "commit-pair",
+   "check": "REVIEW-VARIES (critic qreview r3): over 8 seeds a review skill deals more than one item",
+   "rule": "ws-psc-review REVIEW-VARIES",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-VARIES --skills addition:add_facts --sizes M",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "4a0635a31",
+    "state": "the pool starts at place 0 of the page deal: Time to the Hour 12:00 and Time to Half Hour 12:30 on every seed"
+   },
+   "pass": {
+    "commit": "c8329957b",
+    "state": "a review pool starts at a seeded place 1-6 of a fresh page deal"
+   },
+   "browser": true
   }
  ]
 }
