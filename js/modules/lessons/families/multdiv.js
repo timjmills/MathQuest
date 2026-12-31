@@ -55,8 +55,8 @@ export const ROUTINES = Object.freeze({
         steps: [
             { icon: 'look', text: 'Multiply the pair in brackets.' },
             { icon: 'write', text: 'Multiply by the last number.' },
-            { icon: 'turn', text: 'Move the brackets. Multiply that pair.' },
-            { icon: 'check', text: 'Multiply by the first number. Same product?' },
+            { icon: 'turn', text: 'Move the brackets. Multiply the pair.' },
+            { icon: 'check', text: 'Multiply. Same product?' },
         ],
         practiceShapes: [[6, 2], [4, 2]],
         chant: 'Brackets first. Two ways, one product.',
