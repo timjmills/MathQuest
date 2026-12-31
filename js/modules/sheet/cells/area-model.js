@@ -227,9 +227,9 @@ register('area-model', {
         const labels = parts.map((v) => `<span style="flex:0 0 ${g.em(colMm)};text-align:center;font-weight:700">${esc(grp(v))}</span>`).join('');
         const rects = parts.map((v, i) => `<span class="${NOWRAP}" style="flex:0 0 ${g.em(colMm)};height:${g.em(hMm)};${twin ? ROW_PX : ''}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
             + `${i ? `border-left:${HAIR} solid ${INK.ink};` : ''}">${partSlot(i)}</span>`).join('');
-        // (SCREEN-BOX-GAP, lf-ops sizes r3 critic F15: on screen a four-part model gives its side factor 1 mm of white, not 5 - at the
+        // (SCREEN-BOX-GAP, lf-ops sizes r3 critic F15: on screen a four-part model gives its side factor 2.5 mm of white, not 5 (1 mm set it on the worksheet grid line, critic r4 N1) - at the
         // quiz's 820 px the 4th part lay on the cell's border)
-        const mulMm = String(p.multiplier).length * 0.62 * g.E + (twin && parts.length >= 4 ? 1 : 5);
+        const mulMm = String(p.multiplier).length * 0.62 * g.E + (twin && parts.length >= 4 ? 2.5 : 5);
         const totalW = boxMm(g, String(total).length + 1);
         const totalSlot = twin
             ? `<input type="text" class="area-model-total" inputmode="numeric" autocomplete="off" data-area-idx="${uid}-total" data-answer="${total}" data-ws-slot="total" data-ws-shape="box" aria-label="total" `
@@ -264,7 +264,7 @@ register('area-model', {
         const model = `<div style="display:inline-flex;flex-direction:column;align-items:flex-start;white-space:nowrap${twin ? '' : `;padding-top:${g.em(3)}`}">`
             + `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;margin-left:${g.em(mulMm)};margin-bottom:0.1em">${labels}</div>`
             + `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:center">`
-            + `<span style="flex:0 0 ${g.em(mulMm)};text-align:center;font-weight:700">${esc(p.multiplier)}</span>`
+            + `<span style="flex:0 0 ${g.em(mulMm)};text-align:${twin && parts.length >= 4 ? 'left' : 'center'};font-weight:700">${esc(p.multiplier)}</span>`
             + `<span class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;border:${HAIR} solid ${INK.ink}">${rects}</span></div>`
             + workRow
             + `<div class="${NOWRAP}" style="display:flex;flex-wrap:nowrap;align-items:center;gap:0.28em;margin-top:0.45em;white-space:nowrap">`

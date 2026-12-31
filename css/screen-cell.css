@@ -2315,3 +2315,11 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
    type is half the digit size, so at 1280 px the box fell to its 48 px floor inside a 53 px track: gaps and open sides.
    The box fills its track. Additive; screen only. */
 html .mq-scell .mq-kit .rg[data-ws-seg] > input.mq-carry { width: 100% !important; }
+
+/* A long multiplication in the quiz on a short screen (1024 x 768; critic sizes r4 S1): the pinned Previous / Next bar lay on the
+   foot of the answer strip. The white over the problem gives way, never the digits or boxes. */
+@media screen and (max-height: 800px) {
+    .qt-question-card .mq-qtpaper:has(.ws-ops-longmult) { margin-top: 0; padding-top: 0; }
+    .qt-question-card .mq-qtpaper:has(.ws-ops-longmult) .mq-instr { padding-bottom: 2px; }
+    .qt-question-card .ws-ops-longmult { margin-top: -14px; }
+}

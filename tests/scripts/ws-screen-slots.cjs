@@ -268,6 +268,13 @@ function MEASURE_BOX_GAP(rootSel) {
             const f = frame.getBoundingClientRect(), w = parseFloat(getComputedStyle(frame).borderRightWidth);
             for (const e of parts) side = Math.min(side, f.right - w - e.parentElement.getBoundingClientRect().right);
         }
+        // (critic sizes r4 N1: the side factor stood 1 to 2 px from the model's left line on the worksheet)
+        const rail = parts[0].parentElement.parentElement, lab = rail.previousElementSibling;
+        if (lab && lab.textContent.trim()) {
+            const rg = document.createRange(); rg.selectNodeContents(lab);
+            const gap = rail.getBoundingClientRect().left - rg.getBoundingClientRect().right;
+            if (gap < 4) out.push({ what: 'the side number to the grid line', px: Math.round(gap * 10) / 10 });
+        }
         if (box < 4) out.push({ what: 'an answer box to its grid line', px: Math.round(box * 10) / 10 });
         if (side < 8) out.push({ what: 'the model to the cell border', px: Math.round(side * 10) / 10 });
     }

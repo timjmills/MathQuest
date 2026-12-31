@@ -543,7 +543,7 @@ export const LESSONS = Object.freeze({
         prereqsPending: 'Lane lf-ops sizes: the Warm-up (the size below and the facts) until the G4-Y5.B5 Prerequisite Check is written (LR-17).',
         warmup: [
             { key: 'multiplication:mult_3by1_column', why: 'The same column steps with three digits.' },
-            { key: 'multiplication:mult_facts', why: 'Each place is a times fact: 6 × 4.' },
+            { key: 'multiplication:mult_2by1_column', why: 'The same column steps with two digits; each place is a times fact.' },
         ],
         preSkills: [
             { key: 'multiplication:mult_3by1_column', why: 'The size below: one digit fewer on top.' },
