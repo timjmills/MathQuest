@@ -515,8 +515,8 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                         }
                         // LESSON-BANDS: every shorter chart's lesson still prints its windows (first seed; band 10 has one window)
                         if (role === 'lesson' && on('LESSON-BANDS') && skillId === 'hundreds_chart_fill' && s === seedFrom) for (const b of [20, 30, 40, 50]) {
-                            let rb = null;
-                            try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: { band: b } }] }], size, paper: 'A4', seed: s, key: false }); } catch (e) { out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
+                            let rb = null; const t2 = performance.now();
+                            try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: { band: b } }] }], size, paper: 'A4', seed: s, key: false }); slow(`${key} band ${b} lesson ${size} seed ${s}`, performance.now() - t2); } catch (e) { out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
                             const d = document.createElement('div'); d.innerHTML = rb.pupilHtml;
                             const same = (rb.partPlans || []).filter((x) => x.part === 'teach' || x.part === 'practice').flatMap((x) => (x.plans || []).flatMap((pl) => planPages(pl)).flatMap((pg) => { const ks = pupilWins(pg.items).map((w) => w.gaps.slice().sort((x1, y1) => x1 - y1).join(', ')); return ks.filter((k, i) => ks.indexOf(k) !== i); }));
                             if (same.length) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: two windows of a page ask the same answers (${same.join(' ; ')})`);
@@ -593,7 +593,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 const cg = out.splice(n0).filter((f) => { const m = f.match(/window (\d+)'s missing .* window (\d+)/); return m && Number(m[1]) > base && Number(m[2]) > base; });
                                 cg.forEach((f) => out.push(`${L} ${f.replace(/^CROSS-GIVEAWAY /, 'CROSS-GIVEAWAY ')}`));
                                 const n1 = out.length;
-                                judgeBlanks(`${key} lesson mixed page ${size} seed ${s}`, mItems, (w, b) => (w.rows.length === 3 && w.cols.length === 10 ? b.length : tilesWant));
+                                judgeBlanks(`${key} lesson mixed page ${size} seed ${s}`, mItems, (w, b) => (w.rows.length === 3 && w.cols.length === 10 ? b.length : size === 'L' && !tilesOpt ? 4 : tilesWant));   // (4 at L: DN-1, 20 answers a page)
                                 out.splice(n1).forEach((f) => out.push(`${L} ${f}`));
                             }
                         }

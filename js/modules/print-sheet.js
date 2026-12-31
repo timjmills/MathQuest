@@ -1074,7 +1074,7 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
                 if (_cwForceFirst && i === 0 && _cwPart === 'sheet' && key === _cwForceFirst.key) return Object.assign({}, _cwForceFirst.q, { cwExample: true });
                 setChartSheet(_cwAll(seen));
                 if (_cwMixPrior) setChartAsked(k < 200 ? _cwMixAsked : null);
-                try { cand = generateQuestionFor(Object.assign({ category: sk.categoryId, skill: sk.skillId, opts: CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && (_cwRoleTiles || (_cwEdge && _cw120(sk))) ? Object.assign({}, sk.opts, { tiles: _cwRoleTiles || 3 }) : _cwLessonFew && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && !(sk.opts && sk.opts.tiles) ? Object.assign({}, sk.opts, { tiles: 3 }) : sk.opts, seed, itemIndex: edgeWant || rotate ? itemIndex + k : at, itemCount: perSkill ? perSkill.get(key) : undefined }, sk.range ? { range: sk.range } : {})); } catch (e) { cand = null; if (e && /rows-of-ten grid/.test(String(e.message))) _rowsErr = String(e.message); } finally { if (pin) setDealPin(null); setChartSheet(null); }
+                try { cand = generateQuestionFor(Object.assign({ category: sk.categoryId, skill: sk.skillId, opts: CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && (_cwRoleTiles || (_cwEdge && _cw120(sk))) ? Object.assign({}, sk.opts, { tiles: _cwRoleTiles || 3 }) : _cwLessonFew && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && !(sk.opts && sk.opts.tiles) ? Object.assign({}, sk.opts, { tiles: _cwLessonFew }) : sk.opts, seed, itemIndex: edgeWant || rotate ? itemIndex + k : at, itemCount: perSkill ? perSkill.get(key) : undefined }, sk.range ? { range: sk.range } : {})); } catch (e) { cand = null; if (e && /rows-of-ten grid/.test(String(e.message))) _rowsErr = String(e.message); } finally { if (pin) setDealPin(null); setChartSheet(null); }
                 if (!cand) continue;
                 if (!_cwMixOk(cand, seen, k)) continue;
                 // A lesson's skill ref (lessons r2-r3): floors on what the packet deals. Not skill
@@ -5366,7 +5366,7 @@ async function buildLesson(n, metaOf) {
     // the practice page came out with no window on it. There each PAGE is its own sheet: no window gives another on its page away)
     const _cwb = Number(sk.opts && sk.opts.band);
     const cwShort = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && _cwb > 0 && _cwb < 100;
-    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L'; }
+    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? 3 : 0; }
     // 1. The anchor chart (always L) and the teaching sheet: Vocabulary, Warm-up, Guided, Independent.
     let chart = await buildRoleSheet(Object.assign({}, nz, {
         size: 'L', role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'chart' }),
@@ -5623,11 +5623,13 @@ async function buildLesson(n, metaOf) {
             walk(pg);
         }
         _cwMixPrior = cwShort ? null : priorW.concat([..._cwAll(new Set())].map(cwParse).filter((w) => w && !w.shows));
+        const few0 = _cwLessonFew;
+        if (n.size === 'L') _cwLessonFew = 4;
         _cwMixAsked = _cwMixPrior ? new Set(_cwMixPrior.flatMap((w) => w.gaps)) : null;
         _cwSheet.clear();
         _cwEdge = false; setChartEdge(false); setChartPart('mixed');
         let res;
-        try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
+        try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwLessonFew = few0; _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
         parts.push({ part: 'mixed', role: 'mixed-practice', res });
         // (lf-partopts §8a: `partOpts.mixed.n` is the total - a whole number of Mixed pages, each its own sheet that fills its page,
         // each dealt avoiding the pages before it)
@@ -6715,7 +6717,8 @@ let _cwForceFirst = null;
 // blanks, on the columns either side of the worked example's five: rows 91-120 hold one shown window and five pupil windows then)
 let _cwEdge = false;
 // (a lesson on a chart of 20 to 50 at L: 3 blanks a window unless the teacher chose - six windows of 5 passed DN-1's 20 answers a page)
-let _cwLessonFew = false;
+// (and 4 on the four windows of a Mixed page at L, beside the other skill's 2 or 3 answers)
+let _cwLessonFew = 0;
 // (LESSON-MIXED, lead ruling A11: while a lesson's Mixed page deals, the windows the earlier pages printed - {rows, cols, gaps})
 let _cwMixPrior = null;
 let _cwMixAsked = null;   // (their gaps)
@@ -6747,7 +6750,7 @@ export function buildSheet(req = {}) {
     _cwShowFirst = !!(req && ['guided', 'scripted-model'].includes(req.role));
     _cwRoleTiles = req && req.role === 'guided' ? 3 : null;
     _cwForceFirst = null;
-    _cwLessonFew = false;
+    _cwLessonFew = 0;
     _cwEdge = false; setChartEdge(false); setChartPageGrid(null); setChartPart(null); setChartLesson(!!(req && req.role === 'lesson'));
     _cwSheet.clear();
     // The DETAILED lesson maker (V22, 2026-10-16): a whole teacher + pupil pack of its own (outside the

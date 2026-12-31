@@ -393,8 +393,8 @@ const hcf100ModelOk = (r, c) => HCF100_LAYOUT[`${r}${c}`] !== undefined;
 const _chartAny = new Map();
 const _row5 = Array.from({ length: 32 }, (_, m) => m).filter((m) => !(m & (m << 1)));   // a row's gap sets, no two side by side
 const _bits = (m) => { let n = 0; for (let x = m; x; x &= x - 1) n++; return n; };
-function chartFits({ R, kept, want, rowHi, per5, edge, lesson, step, lay, top }) {
-    const key = [R, want, rowHi, per5, edge, lesson, step, top, lay ? lay.join(';') : '', kept.map((k) => `${k.rows}|${k.cols}|${k.gaps}|${k.shows}|${k.ext}`).join('/')].join('#');
+function chartFits({ R, kept, want, rowHi, per5, edge, lesson, page, step, lay, top }) {
+    const key = [R, want, rowHi, per5, edge, lesson, page, step, top, lay ? lay.join(';') : '', kept.map((k) => `${k.rows}|${k.cols}|${k.gaps}|${k.shows}|${k.ext}`).join('/')].join('#');
     if (_chartAny.has(key)) return _chartAny.get(key);
     if (_chartAny.size > 500) _chartAny.clear();
     const N = R * 5, lo = Math.floor(want / R), more = want % R;
@@ -421,11 +421,14 @@ function chartFits({ R, kept, want, rowHi, per5, edge, lesson, step, lay, top })
             if (_bits(a) + _bits(b) + _bits(c) !== want) continue;
             // (a gap in the first column reads its square above, or - top row - the one below: STEP-COVER)
             if (step && (((a & 1) && (b & 1)) || ((b & 1) && (a & 1)) || ((c & 1) && (b & 1)))) continue;
-            if (!lesson) return true;
+            // (page: a short chart's lesson page - one gap a column where the windows share their rows, no answer set twice)
+            if (page && per5 && ((a & b) || (a & c) || (b & c))) continue;
+            if (!lesson && !page) return true;
             const gs = all.filter((n, i) => [a, b, c][Math.floor(i / 5)] & (1 << (i % 5)));
             if (!kept.some((k) => {
                 if (k.shows) return false;
                 if (k.gaps.slice().sort((x, y) => x - y).join() === gs.join()) return true;
+                if (page) return false;
                 const sh = all.filter((n) => inK(k, n));
                 return sh.length * 10 >= Math.max(k.rows.length * k.cols.length, N) * 6 && sh.some((n) => gs.includes(n));
             })) return true;
@@ -1197,7 +1200,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // deals to learn it - a chart lesson took 10-27 s to build. The rules are exact, so the answer is worked out once a sheet;
         // when no window can be dealt the search is skipped, and what it can deal is dealt exactly as before)
         const _fits = !big && kept.length && _gaps === 'scatter' && !_lessonRows && (R === 2 || R === 3) && C === 5
-            ? chartFits({ R, kept, want, rowHi, per5: _sameRows, edge: _to120 && chartEdge(), lesson: chartLesson() === true, step: !!chartLesson() || (_to120 && chartEdge()), lay: _lay100, top: _to120 && _lp !== 'teach' && _lp !== 'mixed' ? 9 : 0 }) : null;
+            ? chartFits({ R, kept, want, rowHi, per5: _sameRows, edge: _to120 && chartEdge(), lesson: chartLesson() === true, page: chartLesson() === 'page', step: !!chartLesson() || (_to120 && chartEdge()), lay: _lay100, top: _to120 && _lp !== 'teach' && _lp !== 'mixed' ? 9 : 0 }) : null;
         const _dead = !!_fits && !_fits.any();
         if (_dead && chartLesson() === 'page') throw new Error('hundreds chart lesson: no window left on this chart');
         if (_dead) { const win = pickWin(); rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1; }
