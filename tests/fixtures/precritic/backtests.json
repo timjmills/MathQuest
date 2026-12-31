@@ -12503,8 +12503,8 @@
     "state": "skill-options.js has no pupilOptionsFor: no curated pupil subset (a pupil would see every teacher option)"
    },
    "pass": {
-    "commit": "52a9b2499",
-    "state": "742 live skills, 690 with pupil options (difficulty 1,241, facts 5); no teacher option; the pin holds"
+    "commit": "c142aa072",
+    "state": "742 live skills, 675 with pupil options; no teacher option; the pin and the wording rules hold (52a9b2499, the first pass state, no longer matches the pin or WORDS)"
    }
   },
   {
@@ -12542,8 +12542,8 @@
     "state": "pupilOptionsFor returned the teacher wording: 1,712 hits, 529 distinct (\"What the items ask\", \"Use the Max Number setting\", \"As dealt (follows the Max Number setting)\", \"What the pupil reads\")"
    },
    "pass": {
-    "commit": "9107164a3",
-    "state": "0 hits: the pupil-option-words.js layer (PUPIL_WORDS, PUPIL_WITHHOLD, plain())"
+    "commit": "c142aa072",
+    "state": "0 hits (9107164a3, the first pass state, now FAILs the catalogue-tag and one-label rules of critic r2 N1)"
    }
   },
   {
@@ -15387,8 +15387,8 @@
     "state": "the signed card only: no sheet store, no My Worksheets screen, no Save on the print hosts, no ?sheet= link"
    },
    "pass": {
-    "commit": "c7bbb5a9c",
-    "state": "48 px controls (#teacherApp .mws .mws-b), the 900 px fold"
+    "commit": "c142aa072",
+    "state": "48 px controls, the 900 px fold, one 48 px top bar (c7bbb5a9c, the first pass state, now FAILs the top bar rule of critic r2 N1)"
    }
   },
   {
@@ -15587,8 +15587,8 @@
     "state": "the round-1 build the critic failed (35bc9ebb5): the online worksheet's Save is 70 x 44"
    },
    "pass": {
-    "commit": "6190e015a",
-    "state": "min-height and min-width 48 px"
+    "commit": "c142aa072",
+    "state": "min-height and min-width 48 px, one 48 px top bar (6190e015a, the first pass state, now FAILs the top bar rule of critic r2 N1)"
    }
   },
   {
@@ -16377,6 +16377,66 @@
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
+   }
+  },
+  {
+   "id": "mws-bar-height",
+   "kind": "commit-pair",
+   "browser": true,
+   "check": "Every button of the online worksheet's top bar (the bar #wsSaveSheet sits in) is one height, 48 px or more, at 820 and 1024",
+   "rule": "ws-my-worksheets TOUCH-WIDTH (My Worksheets critic r2 N1)",
+   "command": "node tests/scripts/ws-my-worksheets.cjs --only TOUCH-WIDTH --widths 1024,820",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "Back, Check answers and New sheet 44 px beside a 48 px Save to My Worksheets"
+   },
+   "pass": {
+    "commit": "c142aa072",
+    "state": "all four 48 px (css/play-teacher.css)"
+   }
+  },
+  {
+   "id": "mws-save-late",
+   "kind": "commit-pair",
+   "browser": true,
+   "check": "pageOneItems held back 5 s, an answer at 4.5 s, then Save: page 1 of the saved sheet is the sheet on screen, or a message the teacher can see says it is not; no such message on a sheet dealt in time",
+   "rule": "ws-my-worksheets SAVE-LATE (My Worksheets critic r2 N2)",
+   "command": "node tests/scripts/ws-my-worksheets.cjs --only SAVE-LATE --widths 1280",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "the swap is skipped once a problem is answered; Save keeps another sheet and says nothing"
+   },
+   "pass": {
+    "commit": "c142aa072",
+    "state": "the Save dialog says \"The saved worksheet will have new problems, not the ones on screen.\""
+   }
+  },
+  {
+   "id": "student-opts-members",
+   "kind": "commit-pair",
+   "browser": false,
+   "check": "A name in a mixed skill's \"Which skills\" list carries no catalogue tag (\"B&W\", \"mc\", \"q<digit>\", \", visual\"), and one concept has one label (\"Numbers to\" / \"Numbers up to\"); pinned at 0",
+   "rule": "ws-student-opts STUDENT-OPTS-WORDS (student-opts critic r2 N1)",
+   "command": "node tests/scripts/ws-student-opts.cjs --unit --only WORDS",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "fail": {
+    "commit": "65f4876d4",
+    "state": "146 names with a catalogue tag; \"Numbers to\" 206 beside \"Numbers up to\" 68, \"Area to\" 2 beside \"Area up to\" 1"
+   },
+   "pass": {
+    "commit": "c142aa072",
+    "state": "0 hits: memberNames() and two PUPIL_WORDS labels in pupil-option-words.js"
    }
   },
   {

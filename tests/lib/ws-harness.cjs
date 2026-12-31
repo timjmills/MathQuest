@@ -74,7 +74,7 @@ async function openUnlocked({ seed, viewport, pagePath, protocolTimeout }, relea
   await page.setViewport(viewport);
   const problems = [];
   page.on('pageerror', e => problems.push({ type: 'pageerror', text: e.message }));
-  page.on('console', m => { if (m.type() === 'error') problems.push({ type: 'console.error', text: m.text() }); });
+  page.on('console', m => { if (m.type() === 'error') problems.push({ type: 'console.error', text: m.text(), url: (m.location() || {}).url || '' }); });
   // A font load (a .woff/.woff2 file or its css/fonts/ stylesheet) the browser cancels (net::ERR_ABORTED: the document reloaded or was replaced mid-load) is not a missing
   // file; ws-teacher-shell failed 4 of 6 timed deploy runs on aborted Andika loads (2026-10-23). Any other failure counts.
   page.on('requestfailed', r => {
