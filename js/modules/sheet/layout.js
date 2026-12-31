@@ -1261,7 +1261,10 @@ export function rowShape(items, cols, rows, cellH, fillRefH = 0) {
     // the page's share: a 64 mm pair stood in a 106 mm row, 40 % empty, once the centring was gone)
     const noStr = items.every((it) => it && it.footprint && it.footprint.noStretch);
     if (noStr) {
-        const Hn = evenRows(w, w.map((x, r) => Math.max(x, Math.min(k * x, NO_STRETCH_ROOM * mins[r]))));
+        // (a partition row obeys the ROW-STRETCH CAP here too: rows of unequal height took a tenth of their own height, 4-5 mm past
+        // it - ws-empty-band EB-STRETCH, Review M of mixed_numbers_intro with "split into ones"; the other templates keep their pages)
+        const capped = items.every((it) => templateOf(it) === 'frac-model');
+        const Hn = evenRows(w, w.map((x, r) => Math.max(x, Math.min(k * x, NO_STRETCH_ROOM * mins[r], capped ? rowCapMm(x, items.slice(r * cols, (r + 1) * cols)) : Infinity))));
         const tn = Hn.reduce((a, b) => a + b, 0);
         return { rowsTpl: Hn.map((x) => `${Math.round(x * 10) / 10}fr`).join(' '), heightMm: Math.round(tn * 100) / 100 };
     }

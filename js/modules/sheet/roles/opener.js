@@ -335,8 +335,12 @@ export function plan(input = {}) {
                 content: gridPart(indep.map((it) => planItem(it, { cols: g.gc, level: 1 })), { cols: g.gc, rows: Math.max(1, Math.ceil(indep.length / g.gc)), cellH: iCell, labels: labelStyleOf(ctx.look, input.labels), start: 1 }) });
         }
     }
+    // (the row is capped on the item it PLACES: the fit reckons the first of the deal, and a taller spare left a partition row 6 mm over
+    // its cap - ws-empty-band EB-STRETCH, "split into ones" at M)
+    const gRow = g.rowMm !== undefined ? g.rowMm : g.gH + g.grow;
+    const gRowMm = guided.length && guided.every((it) => it && it.template === 'frac-model') ? Math.min(gRow, rowCapMm(drawnRowMm(guided, g.gc) || gRow, guided)) : gRow;
     if (!g.spill) sections.push({ kind: 'band', label: 'Guided Practice:', instr: instructionText(key, items),
-        content: gridPart(guided.map((it, i) => guidedItem(it, i, g.gc)), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: g.rowMm !== undefined ? g.rowMm : g.gH + g.grow, labels: 'none' }) });
+        content: gridPart(guided.map((it, i) => guidedItem(it, i, g.gc)), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: gRowMm, labels: 'none' }) });
     if (indep.length && !g.spill) {
         sections.push({ kind: 'band', label: 'Independent Practice:', instr: instructionText(key, items),
             content: gridPart(indep.map((it) => planItem(it, { cols: g.gc, level: 1 })), { cols: g.gc, rows: Math.max(1, Math.ceil(indep.length / g.gc)), cellH: g.rowMm !== undefined ? g.rowMm : g.gH + g.grow, labels: labelStyleOf(ctx.look, input.labels), start: 1 }) });

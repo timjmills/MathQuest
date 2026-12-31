@@ -4888,7 +4888,9 @@ async function buildRoleSheet(n, metaOf) {
      */
     // (`noTurnaround` refs - a lesson Warm-up of two sources of the same facts, multiply_three_numbers: 10 x 9 came from both. A later
     // such pool keeps off the pairs an earlier one dealt; every pool without the flag deals as before)
-    const turnFree = (p) => p.skills.length > 0 && p.skills.every((k) => k.noTurnaround) && pools.filter((x) => x.skills.every((k) => k.noTurnaround)).length > 1;
+    // (`crossTurn`, set with a Warm-up entry's own flag only: every lesson's cells carry noTurnaround, and asking for that alone changed
+    // the stories of a live long lesson, g1-oa1-bar-model-wp-20; ws-lesson-baseline)
+    const turnFree = (p) => p.skills.length > 0 && p.skills.every((k) => k.crossTurn) && pools.filter((x) => x.skills.every((k) => k.crossTurn)).length > 1;
     const turnedBefore = (p, dealt) => (turnFree(p) && dealt.some((its) => its && its.turnPairs) ? dealt.flatMap((its) => (its && its.turnPairs) || []) : null);
     const flagsFor = (count) => (typeof mod.wrongFlags === 'function' ? mod.wrongFlags(count, n.seed) : []);
     const dealPool = (pool, pi, want, seen0 = null, pageFam = null) => {

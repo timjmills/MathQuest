@@ -1,6 +1,6 @@
 <!-- spec-card
-{"card":"mixed-partition","kind":"template","template":"frac-model","families":["fractions"],"match":{"templates":["frac-model"]},"config":"design/cards/mixed-partition/card.json","indexSha":"5eb60f823a61d7bfbe0dd3dace6970f20a184b09","bodySha":"eb3ae0a870a9e578","format":2,"configSha":"55108a49fb4b"}
-{"cited":"AX-4 H1 H2 H4 H5 H7 H8 H10 H11 H12 H13 INK-5 L1 L6 L10 OC1 OC4 OC14 PT-RSN-1 RP-90 RP-91 SC-3 SP-2 SP-3 TY-7","rules":"AK-1 a0cc12 2 d4709f H13 36f579 RP-60 89c323 92 114d99 93 1c0c0e TY-7 e3e1e1 VQ-1 dea36a 2 f15b47 3 db17cc 4 b89965 9 0b5532 10 2ed85c RP-90 45cbc9 91 6e8da5 71 55103e 72 b10450 LS-3 62bf3d INK-1 0e2b59 3 b9f1f1 10 7755c0 SL-2 f404d5 3 f5cbcc 4 911174 7 1c59c4 11 fc569a CL-4 1a96ce 5 75480a 6 102a92 P-1 5a3076 7 aa3040 10 256ad3 SCC-01 8aa70b SCC-T15 fc9373 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H6 e90105 8 44c23b 14 395d48 15 cfa87a 16 ad15de 17 eabdac L1 4f7d0c 2 885b43 3 901e56 6 6e19d8 10 d2ca35 C1 a670d9 2 a51365 3 075ae0 4 e59efd AX-4 2eb6c1 H4 464c24 H5@RUBRIC b3892d H7 3d3d38 10 fbd802 11 bef034 12 2de4f7 INK-5 631a6d OC1 01f283 4 00a5e1 14 719519 PT-RSN-1 a3e2c1 SC-3 8e1ff4 SP-2 1f2df0 3 7b7bfb DN-10 91ac9d INK-20 fd5154 21 94038b 22 8838dd RP-1 d529bd 2 86e460 5 598d89","entries":"D%3AmnTask%3Dpartition bcefeb D%3AmnTask%3Dones bcefeb D%3AmnTask%3Dcompose bcefeb D%3AmnTask%3Dname bcefeb D%3AmnDenoms%3Dhalves-quarters 972948 D%3AmnDenoms%3Dto-8 972948 D%3AmnWholes%3D1 972948 D%3AmnWholes%3D2 972948 D%3AmnWholes%3D3 972948 D%3AmnWholes%3D5 972948 D%3Amodel%3Dbar 972948 D%3Amodel%3Dnone 972948 D%3AmnForm%3Ddiagram 972948 D%3AmnForm%3Deq 972948 D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Aopener 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Alesson 972948 D%3Arole%3Aword-problems 11baa8 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card 972948 D%3Ahost%3Aonline-worksheet 972948 D%3Ahost%3Aquiz 972948 D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
+{"card":"mixed-partition","kind":"template","template":"frac-model","families":["fractions"],"match":{"templates":["frac-model"]},"config":"design/cards/mixed-partition/card.json","indexSha":"0c273008db6719f8c7750a5100ce1fa20a484a3b","bodySha":"d43d0dc8cd8bbf9c","format":2,"configSha":"55108a49fb4b"}
+{"cited":"AX-4 H1 H2 H4 H5 H7 H8 H10 H11 H12 H13 INK-5 L1 L6 L10 OC1 OC4 OC14 PT-RSN-1 RP-90 RP-91 SC-3 SP-2 SP-3 TY-7","rules":"AK-1 a0cc12 2 d4709f H13 36f579 RP-60 89c323 92 114d99 93 1c0c0e TY-7 e3e1e1 VQ-1 dea36a 2 f15b47 3 db17cc 4 b89965 9 0b5532 10 2ed85c RP-90 45cbc9 91 6e8da5 71 55103e 72 b10450 LS-3 62bf3d INK-1 0e2b59 3 b9f1f1 10 7755c0 SL-2 f404d5 3 f5cbcc 4 911174 7 1c59c4 11 fc569a CL-4 1a96ce 5 75480a 6 102a92 P-1 5a3076 7 aa3040 10 256ad3 SCC-01 8aa70b SCC-T15 fc9373 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H6 e90105 8 44c23b 14 395d48 15 cfa87a 16 ad15de 17 eabdac L1 4f7d0c 2 885b43 3 901e56 6 6e19d8 10 d2ca35 C1 a670d9 2 a51365 3 075ae0 4 e59efd AX-4 2eb6c1 H4 464c24 H5@RUBRIC b3892d H7 3d3d38 10 fbd802 11 bef034 12 2de4f7 INK-5 631a6d OC1 01f283 4 00a5e1 14 719519 PT-RSN-1 a3e2c1 SC-3 8e1ff4 SP-2 1f2df0 3 7b7bfb CL-14 3e2519 DN-10 91ac9d INK-20 fd5154 21 94038b 22 8838dd RP-1 d529bd 2 86e460 5 598d89","entries":"D%3AmnTask%3Dpartition bcefeb D%3AmnTask%3Dones bcefeb D%3AmnTask%3Dcompose bcefeb D%3AmnTask%3Dname bcefeb D%3AmnDenoms%3Dhalves-quarters 972948 D%3AmnDenoms%3Dto-8 972948 D%3AmnWholes%3D1 972948 D%3AmnWholes%3D2 972948 D%3AmnWholes%3D3 972948 D%3AmnWholes%3D5 972948 D%3Amodel%3Dbar 972948 D%3Amodel%3Dnone 972948 D%3AmnForm%3Ddiagram 972948 D%3AmnForm%3Deq 972948 D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Aopener 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Alesson 972948 D%3Arole%3Aword-problems 11baa8 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card 972948 D%3Ahost%3Aonline-worksheet 972948 D%3Ahost%3Aquiz 972948 D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
 -->
 <!-- rulings
 {"v": 1, "card": "mixed-partition",
@@ -116,7 +116,7 @@ Template `frac-model` — `js/modules/sheet/cells/frac-model.js`; also A NEW DRA
 
 ## 4. Rules that apply
 
-From the rule-id index (`design/cards/rule-index.json`, sha `5eb60f823a61`). An id written `ID@SRC` is defined in more than one standard.
+From the rule-id index (`design/cards/rule-index.json`, sha `0c273008db67`). An id written `ID@SRC` is defined in more than one standard.
 
 ### 4a. Core rules — apply every one (7 rules; ✱ = quoted in full, the rest cut at a sentence)
 
@@ -133,7 +133,7 @@ From the rule-id index (`design/cards/rule-index.json`, sha `5eb60f823a61`). An 
 - **RP-93** (WDS) Shade-it and partition-it items: parts are empty; each part is at least 6 mm at mid-radius or across. Denominator caps: circle 8 / 10 / 12 at S / M / L; bar 8 in 3 columns, 12 in 2 columns. Partition items show guide dots on the circumference (dotted semantics), never the partition lines. <!-- nos: S token value (compact layout / decode alias), not an offered size -->
 - **TY-7** (WDS) Fractions are always stacked over a bar, including inside story text. A slash fraction is a defect.
 
-### 4b. Also applies — ids only (67 rules)
+### 4b. Also applies — ids only (68 rules)
 
 Each id's full text is in `design/cards/rule-index.json` (look it up by id) and in the standard it names; open it when the rule is in play. Grouped by the heading that defines them:
 
@@ -144,6 +144,7 @@ Each id's full text is in `design/cards/rule-index.json` (look it up by id) and 
 - WDS · 5. Line-style and corner semantics — `LS-3`
 - WDS · 6.1 Blank width function — `SL-2` `SL-3` `SL-4` `SL-7` `SL-11`
 - WDS · 7.1 Cell construction — `CL-4` `CL-5` `CL-6`
+- WDS · 7.2 Quiet letter label — `CL-14`
 - WDS · 11.1 Rules for every drawing — `RP-1` `RP-2` `RP-5`
 - WDS · 11.9 Schema diagrams — `RP-71` `RP-72`
 - WDS · 11.11 Fractions and decimals — `RP-90` `RP-91`
@@ -262,7 +263,7 @@ Each runs as `node tests/scripts/<script> …`.
 10. **The model row leaves white right of the diagram at M (EB-SIDE risk). Fix?** Recommended: Centre the diagram in the width after the bars (as on the mock) and measure EB-SIDE; if a side still passes 30 %, widen the part-whole spacing (gap 22 -> 30 mm) rather than shrink anything.
 11. **The four new instruction strings and the iCan as worded in section 3?** Recommended: Yes.
 
-Signed: owner, 2026-11-21
+Signed: owner, 2026-12-31
 
 <!-- informational: not signed. Not hashed, not compared, never read by any check. -->
 ## 7b. What the repo offers today (informational, not signed)

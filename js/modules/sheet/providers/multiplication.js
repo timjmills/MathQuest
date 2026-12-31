@@ -834,7 +834,8 @@ function mtSteps(q) {
         return [
             // (one line each beside the cell; the hint names the move and never gives its answer)
             Object.assign(step(mtNb(`Multiply: ${known[0]} × ${known[1]} = ${k}.`), [{ slot: 'inner', value: String(k) }]), { hint: 'Multiply the two you know.' }),
-            step(mtNb(`Think: ${k} × what = ${m.P}?`)),
+            // (glued as "12 × what" and "= 48?": beside a cell at L the line may break before the =, never after a sign, WRAP-OP)
+            step(`Think: ${k}\u00a0×\u00a0what =\u00a0${m.P}?`),
             step(`Write ${m.f[m.at]}.`, [{ slot: 'answer', value: String(m.f[m.at]) }]),
             step(mtNb(`Check: ${a} × ${b} × ${c} = ${m.P}.`)),
         ];
@@ -928,15 +929,20 @@ function mtOpen(q) {
     const near = (w) => { const p = mtAsk(w); return Math.abs(p[0] * p[1] - 10); };
     const ex = all.find((w) => w.join(',') === own) || all.slice().sort((x, y) => near(x) - near(y))[0];
     const rest = all.filter((w) => w !== ex);
-    const [x, y] = mtAsk(ex);
+    // (two of the pupil's ways as equation frames, the easy pair in the brackets: number boxes, no written "why", P-TH-19)
+    const frames = rest.slice(0, 2).map((w) => {
+        const [x, y] = mtAsk(w);
+        const left = w.slice(); left.splice(left.indexOf(x), 1); left.splice(left.indexOf(y), 1);
+        return { parts: ['(', '_', '×', '_', ')', '×', '_', '=', String(N)], ans: [x, y, left[0]] };
+    });
     const rules = `${lo === 2 ? 'No 1s.' : 'You can use 1.'} ${MT_ORDER}`;
     if (m.form === 'missing') {
         const row = ([a, b, c]) => [a, b, a * b, c, N];
         return Object.assign({
-            prompt: [`${ex[0]} × ${ex[1]} × ? = ${N}. The missing factor is ${ex[2]}.`, `Pick two other numbers to make ${N}. Find the missing factor.`, rules],
+            prompt: [`${ex[0]} × ${ex[1]} × ? = ${N}. The missing factor is ${ex[2]}.`, `Pick two other numbers. Find the missing factor that makes ${N}.`, rules],
             columns: ['Number', 'Number', 'They make', 'Missing factor', 'Product'],
             example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
-            ask: 'How do you find a missing factor?', askKey: `Example: ${ex[0]} × ${ex[1]} = ${ex[0] * ex[1]}. Then ${ex[0] * ex[1]} times what makes ${N}?`,
+            ask: 'Check two of your ways. Multiply all three numbers.', frames: rest.slice(0, 2).map((w) => ({ parts: ['_', '×', '_', '×', '_', '=', String(N)], ans: w })),
         }, shared);
     }
     if (m.form !== 'both') {
@@ -945,7 +951,7 @@ function mtOpen(q) {
             prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers.`, rules],
             columns: ['Number', 'Number', 'Number', 'Product'],
             example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
-            ask: 'Which pair do you multiply first in one of your ways? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
+            ask: 'Pick two of your ways. Put the easy pair in the brackets.', frames,
         }, shared);
     }
     const row = ([a, b, c]) => [a, b, c, a * b, b * c, N];
@@ -953,7 +959,7 @@ function mtOpen(q) {
         prompt: [`${ex.join(' × ')} = ${N}.`, `Find other ways to make ${N} with three numbers.`, 'Write what each pair makes.', rules],
         columns: ['Number', 'Number', 'Number', 'First pair', 'Last pair', 'Product'],
         example: row(ex), keyRows: rest.map(row), rule: `× = ${N}`, total: all.length,
-        ask: 'Which pair is easier to multiply first? Why?', askKey: `Example: ${x} × ${y} = ${x * y}. It is an easy pair.`,
+        ask: 'Pick two of your ways. Put the easy pair in the brackets.', frames,
     }, shared);
 }
 

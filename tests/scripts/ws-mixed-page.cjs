@@ -64,7 +64,7 @@ const add = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) finds.push
                     const words = p.innerText || p.textContent;
                     const diag = [...p.querySelectorAll('.fm-pw')];
                     return {
-                        over: Math.max(0, ...cells.map((c) => R(c).bottom - footTop)) / mm,
+                        over: Math.max(0, ...cells.map((c) => R(c).bottom - footTop), ...[...p.querySelectorAll('.mq-askline,.mq-closing')].map((l) => R(l).bottom + 2 * mm - R(l.closest('.ws-cell') || p).bottom)) / mm,
                         clipped: cells.filter((c) => { for (let x = c.parentElement; x && x !== p; x = x.parentElement) { const cs = V.getComputedStyle(x); if (/hidden|clip/.test(cs.overflowY) && R(c).bottom > R(x).bottom + 2) return true; } return false; }).length,
                         words,
                         title: ((p.querySelector('.ws-title, h1, .ws-ican') || {}).textContent || '').trim(),
@@ -90,7 +90,7 @@ const add = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) finds.push
                             const cell = (td) => { const fr = td.querySelector('.mq-frac'); if (!fr) return td.textContent.trim(); const parts = [...fr.children].map((x) => x.textContent.trim()); const all = td.textContent.trim(); const whole = all.slice(0, all.indexOf(parts[0] + parts[1])).trim(); return `${whole ? whole + ' ' : ''}${parts[0]}/${parts[1]}`; };
                             const trs = [...t.querySelectorAll('tr')].filter((r) => r.querySelector('td'));
                             return { cols: [...trs[0].children].map((c) => R(c).width / mm), rowH: Math.min(...trs.map((r) => R(r).height)) / mm, rows: trs.map((r) => [...r.children].map(cell)), prompt: (p.querySelector('.mq-prompt') || {}).textContent || '',
-                                found: ((p.querySelector('[data-ws-slot="st-found"]') || {}).textContent || '').trim(), all: !!(p.querySelector('[data-ws-slot="st-all"]') || { textContent: '' }).textContent.trim() };
+                                also: p.querySelectorAll('.mq-stalso > span').length ? p.querySelectorAll('.mq-stalso > span').length - 1 : 0, found: ((p.querySelector('[data-ws-slot="st-found"]') || {}).textContent || '').trim(), all: !!(p.querySelector('[data-ws-slot="st-all"]') || { textContent: '' }).textContent.trim() };
                         })(),
                     };
                 });
@@ -156,6 +156,11 @@ const add = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) finds.push
                 if (Math.abs(P.cols[1] - T.cols[1]) > 1) add('STRETCH-TABLE', at, 'the key\'s columns are not the pupil page\'s');
                 if (P.rowH < (size === 'L' ? 19 : 14.9)) add('STRETCH-TABLE', at, `rows ${P.rowH.toFixed(1)} mm`);
                 const v = T.rows.map((x) => x.map(valOf));
+                // (critic stretch-r6 SX1, P-TH-17: the key lists every way, up to 12 - in the table or beside "I found")
+                const F0 = /^(?:(\d+)\s*)?(\d+)\/(\d+)$/.exec(String(T.rows[0][2] || '').trim());
+                const ways = F0 ? Math.floor((Number(F0[1] || 0) * Number(F0[3]) + Number(F0[2])) / 2) : 0;
+                if (!ways) add('STRETCH-COUNT', at, `no number in the check column ("${T.rows[0][2]}")`);
+                else if (ways <= 12 && T.rows.length + T.also !== ways) add('STRETCH-COUNT', at, `the key lists ${T.rows.length + T.also} of ${ways} ways`);
                 const worded = T.rows.flat().find((x) => /[a-z]/i.test(x));
                 if (worded) add('STRETCH-TABLE', at, `parts in words: "${worded}"`);
                 if (v.some((x) => x.some((y) => !y))) { add('STRETCH-COUNT', at, 'a part that is no number'); continue; }

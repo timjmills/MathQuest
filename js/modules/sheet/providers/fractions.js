@@ -748,11 +748,15 @@ function mnOpen(q, info = {}) {
     const few = Number(p.most) === 1 && p.dens === 'halves-quarters';
     if (rows.length < (few ? 2 : 3)) return null;
     const units = (FRAC_NAME[d] || [])[1] || 'equal parts';
+    const whole = `${w} ${n}/${d}`;
     return {
-        prompt: [`Break ${w} ${n}/${d} into two parts in different ways.`, `Use wholes and ${units}. Write one way in each row.`],
-        columns: ['part', 'part'], example, keyRows: rows, total, fractions: true, minRows: few ? 2 : 3,
+        prompt: [`Break ${w} ${n}/${d} into two parts in different ways.`, `Use wholes and ${units}. A new order is not a new way.`],
+        columns: ['Part', 'Part', 'Add to check'], example: [...example, whole], keyRows: rows.map((r) => [...r, whole]), total, fractions: true, minRows: few ? 2 : 3,
         // the number's bars in one row over the table: the pupil shares them out (none past 3 wholes, as on every page)
         figure: w <= 3 ? { template: 'frac-model', payload: { task: 'partition', w, n, d, form: 'bars', _barsRow: 170, _barTall: true, answer: { w, n, d } } } : null,
+        // (P-TH-18: the third column is the pupil's check, so the table is as wide as the cell; the written question it had
+        // for a day broke P-TH-19, critic stretch-r5 ST1)
+        wide: true,
     };
 }
 

@@ -93,6 +93,9 @@ for (const form of ['solve', 'both', 'missing']) for (const band of [30, 60, 100
             ok(N <= band, 'MT-STRETCH', `${at}: Stretch makes ${N}`);
             if (form === 'missing') ok(/missing/i.test(text + t.columns.join(' ')), 'MT-STRETCH', `${at}: no missing factor in the Stretch ("${text}")`);
             const real = ways(N, k, no1 ? 2 : 1).length;
+            // (critic stretch-r5 ST1, P-TH-19: under the table stand number boxes, never a question to answer in words)
+            ok(!t.ask || (t.frames && t.frames.length && !/\?|why|how do/i.test(t.ask)), 'MT-STRETCH', `${at}: "${t.ask}" asks for writing`);
+            for (const f of t.frames || []) ok(f.ans.length === f.parts.filter((x) => x === '_').length && f.ans.reduce((x, y) => x * y, 1) === N, 'MT-STRETCH', `${at}: the frame ${f.ans.join(' × ')} does not make ${N}`);
             const rows = Math.min(t.keyRows.length, 6) + 1;
             ok(t.total === real, 'MT-STRETCH', `${at}: ${N} has ${real} ways of ${k} numbers${no1 ? '' : ' (1 is not excluded)'}, the key counts ${t.total}`);
             ok(new Set([t.example, ...t.keyRows].map((r) => (form === 'missing' ? [r[0], r[1], r[3]] : r.slice(0, k)).slice().sort((x, y) => x - y).join())).size === t.keyRows.length + 1, 'MT-STRETCH', `${at}: a way is listed twice (${rows})`);
