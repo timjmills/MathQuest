@@ -198,6 +198,8 @@ function mountShell({ title, mode }) {
         else if (b.dataset.act === 'check') checkItem();
         else if (b.dataset.act === 'show') showAnswer();
     });
+    // (a pupil's caret stays in its box while a button is pressed, so the next digit typed still lands)
+    r.querySelector('.mq-lp-bar').addEventListener('mousedown', (e) => { if (S && S.launch.mode === 'pupil' && cellInputs().includes(document.activeElement)) e.preventDefault(); });
     document.removeEventListener('keydown', onKey, true);
     document.addEventListener('keydown', onKey, true);
     window.removeEventListener('resize', onResize);
@@ -300,7 +302,9 @@ function currentSpeech() {
     if (isItemPart(S.part)) {
         const i = S.pos[S.part] || 0;
         const it = partPlan(S.part).items[i] || {};
-        return S.part === 'wedo' ? wordsOf(i) : [screenInstruction(it.instr || ''), plainQ(it.text)].filter(Boolean).join(' ');
+        const fb = S.fb && S.fb[`${S.part}:${i}`];
+        // (the item itself, the help it shows, and a Show me still in the strip)
+        return [S.part === 'wedo' ? '' : screenInstruction(it.instr || ''), plainQ(it.text), S.part === 'wedo' ? wordsOf(i) : '', fb && fb.kind === 'show' ? fb.text : ''].filter(Boolean).join(' ');
     }
     if (S.part !== 'ido') return `${(partOf(S.part) || {}).name || ''}. Coming soon.`;
     const p = idoPart();
@@ -429,7 +433,7 @@ function renderIdo(r) {
     const pc = statePieces(cur ? cur.group : 0);
     const stepsHtml = p.steps.map((s, i) => {
         const cls = i === k ? 'is-now' : i > k ? 'is-later' : 'is-done';
-        return `<li class="mq-lp-step ${cls}"${i === k ? ' aria-current="step"' : ''}><span class="mq-lp-n">${stepMarker(i + 1)}</span><span class="mq-lp-t">${esc(s.name)}</span></li>`;
+        return `<li class="mq-lp-step ${cls}"${i === k ? ' aria-current="step"' : ''}><span class="mq-lp-n">${stepMarker(i + 1)}</span><span class="mq-lp-t">${esc(String(s.name).replace(/\u00a0/g, ' '))}</span></li>`;
     }).join('');
     const chant = p.chant ? `<p class="mq-lp-chant"><b>Rule:</b> ${esc(p.chant)}</p>` : '';
     // (critic r1 F3 / F4: every box keeps the size of its LARGEST state from step 1 - the drawing, the words, the hops and
@@ -567,7 +571,8 @@ function setLayout(r, { chips, stack }) {
 
 // A26 (lead ruling 2026-11-20; critic r3 F1): stacked, the hops' top margin under the drawing - with the group's gap,
 // 0.6 of a drawn digit, so they read as the count-on under the sum's answer, never as a row of the sum.
-const hopsDrop = (z, k) => Math.max(0, 0.6 * basePxOf() * z - 14 * k);
+// (pupil: the words stand between the sum and the hops, so no drop is needed)
+const hopsDrop = (z, k) => (S && S.launch.mode === 'pupil' ? 0 : 1) * Math.max(0, 0.6 * basePxOf() * z - 14 * k);
 
 function solveFit(r) {
     const p = idoPart();
@@ -731,12 +736,15 @@ async function dealOwn(l, warmQs, weDoQs) {
     return { warmQs, weDoQs };
 }
 
+/** P-ON-7: a right item = one rung less help on the next; still wrong = the same rung; two misses on it = one rung more help. */
+const fadeOf = (i) => { const n = S.wrongs[`wedo:${i}`] || 0; return n >= 2 ? -1 : S.checked[`wedo:${i}`] === 'right' ? 1 : 0; };
+
 /** We do: the item's rung now (P-ON-7). Board: the plan's (item i at i+1); pupil: one down per item answered right. */
 function startRung(i) {
     if (S.starts[i] !== undefined) return S.starts[i];
     const plan = partPlan('wedo').items;
     let r = (plan[i] && plan[i].rung) || 1;
-    if (S.launch.mode === 'pupil') r = i === 0 ? 1 : Math.max(1, Math.min(3, startRung(i - 1) + (S.checked[`wedo:${i - 1}`] === 'right' ? 1 : 0)));
+    if (S.launch.mode === 'pupil') r = i === 0 ? 1 : Math.max(1, Math.min(3, startRung(i - 1) + fadeOf(i - 1)));
     S.starts[i] = r;
     return r;
 }
@@ -790,7 +798,10 @@ function hint() {
     // (the button gives up the focus before it can be switched off, or the browser takes the caret out of the box with it)
     if (document.activeElement && rootEl().contains(document.activeElement)) document.activeElement.blur();
     render();
-    if (S.launch.mode === 'pupil') { const t = wordsOf(i); try { speakExplanation(t); } catch (e) { /* no voice */ } }
+    // (Show me gives the whole help at once: the marks of rung 1 and the next step's words in the strip)
+    const more = (S.wrongs[`wedo:${i}`] || 0) >= 2 ? showText() : '';
+    if (more) feedback(more, 'show');
+    if (S.launch.mode === 'pupil') { const t = [wordsOf(i), more].filter(Boolean).join(' '); try { speakExplanation(t); } catch (e) { /* no voice */ } }
 }
 
 function cellInputs() { const r = rootEl(); return r ? [...r.querySelectorAll('.mq-lp-cell input.mq-lp-in')] : []; }
@@ -822,22 +833,27 @@ function judge(ans) {
  * of the strip (its height is reserved, so a long message costs the drawing its size).
  */
 const HINT_TAIL = ' Try again, or ask for a hint.';
+const BLANK_WORDS = 'Type your answer first.';
 const RETRY_TAIL = ' Try again.';
 const SHOW_TAIL = ' Try again, or press Show me.';
 function wrongWords(wrongs) {
     const names = (why) => wrongs.filter((w) => w.why === why).map((w) => w.place).reverse();
     const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
-    const say = [['digit', 'digit is not right', 'digits are not right'], ['empty', 'box is empty', 'boxes are empty'], ['extra', 'box should be empty', 'boxes should be empty']]
-        .map(([why, one, many]) => { const a = names(why); return a.length ? `the ${list(a)} ${a.length > 1 ? many : one}` : ''; }).filter(Boolean);
-    const t = say.join(' and ');
-    return t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}.` : 'Look at the box with the cross.';
+    const bad = names('digit'), empty = names('empty'), extra = names('extra');
+    // (what is wrong, then what to DO: every message ends in an action)
+    const out = [];
+    if (bad.length) out.push(`The ${list(bad)} ${bad.length > 1 ? 'digits are' : 'digit is'} not right.`);
+    if (empty.length && extra.length && !bad.length) out.push(`Type the number in the ${list(empty)} ${empty.length > 1 ? 'boxes' : 'box'}.`);
+    else if (empty.length) out.push(bad.length ? `Fill the ${list(empty)} box.` : `The ${list(empty)} ${empty.length > 1 ? 'boxes are' : 'box is'} empty. Type a digit there.`);
+    else if (extra.length) out.push(`Clear the ${list(extra)} ${extra.length > 1 ? 'boxes' : 'box'}.`);
+    return out.join(' ');
 }
 
 /** The whole wrong-answer message (the strip adds the drawn cross). A hint is offered only while there is one: not at rung 1. */
 function wrongMsg(wrongs, part, it, canHint = true, missed2 = false) {
     // (the lesson code is for the teacher: board only)
     const miss = part === 'warmup' && S.launch.mode === 'board' && it && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
-    return `Not yet. ${wrongWords(wrongs)}${wrongs.length > 1 ? '' : missed2 && it && it.show ? SHOW_TAIL : part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`;
+    return `Not yet. ${wrongWords(wrongs)}${wrongs.length > 1 ? (wrongs.every((w) => w.why === 'digit') ? RETRY_TAIL : '') : wrongs.length && wrongs[0].why !== 'digit' ? '' : missed2 && it && it.show ? SHOW_TAIL : part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`.replace('.  ', '. ');
 }
 
 /** SP-32: the caret's box - after a wrong Check the right-most wrong box, else the ones box (the right-most). */
@@ -866,7 +882,7 @@ function checkItem() {
     const v = valueOf();
     // (the board: the keys belong to the teacher's clicker, so a Check always leaves the boxes; a pupil's caret goes to a box)
     if (S.launch.mode === 'board') releaseBox();
-    if (!v) { feedback('Type your answer first.', ''); if (S.launch.mode === 'pupil') focusCaret(false); return; }
+    if (!v) { feedback(BLANK_WORDS, ''); if (S.launch.mode === 'pupil') focusCaret(false); return; }
     const jd = judge(it.ans);
     const right = jd.right;
     S.checked[k] = right ? 'right' : 'wrong';
@@ -973,7 +989,8 @@ function stepBox(inp, d) {
 function retouch(inp) {
     if (!S || !isItemPart(S.part) || !inp.isConnected) return;
     const i = S.pos[S.part] || 0, k = `${S.part}:${i}`;
-    if (!S.checked[k] && !S.shown[k]) return;
+    const old = S.fb && S.fb[k];
+    if (!S.checked[k] && !S.shown[k]) { if (old && old.text === BLANK_WORDS) feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), ''); return; }
     if (S.shown[k]) cellInputs().forEach((x) => { delete x.dataset.mqShown; if (x !== inp) x.value = ''; });
     delete S.checked[k]; S.shown[k] = false;
     const wrap = rootEl().querySelector('.mq-lp-cellwrap');
@@ -1163,7 +1180,7 @@ function fitItem(r, part, i) {
         fb.style.minHeight = '';
         let hm = fb.getBoundingClientRect().height;
         const n = cellInputs().length;
-        const worst = Array.from({ length: Math.max(1, n) }, (x, j) => ({ place: PLACE_NAMES[j] || 'digit', why: j ? 'extra' : 'digit' }));
+        const worst = Array.from({ length: Math.max(1, n) }, (x, j) => ({ place: PLACE_NAMES[j] || 'digit', why: 'digit' }));
         const it = partPlan(part).items[i] || {};
         for (const t of [wrongMsg(n > 1 ? worst : [], part, it), wrongMsg(n > 1 ? worst.slice(0, 1) : [], part, it), wrongMsg(n > 1 ? worst : [], part, it, false, true), it.show || '']) {
             fb.dataset.kind = 'wrong';
@@ -1215,8 +1232,9 @@ function fitItem(r, part, i) {
     draw.style.width = `${Math.ceil(wD * best.z)}px`;
     draw.style.height = `${Math.ceil(hD * best.z)}px`;
     if (side && wb) { side.style.width = `${Math.ceil(best.sw)}px`; wb.style.width = `${Math.ceil(best.sw)}px`; wb.style.minHeight = `${Math.ceil(wordsAt(best.sw))}px`; }
-    // the cell fills the stage, its content centred
-    const full = stageH - fbH;
+    // the cell fills the stage, its content centred - on a tablet held upright only as far as its bands stay small (H13)
+    let full = stageH - fbH;
+    if (portrait) full = Math.min(full, Math.max(0.7 * full, best.h / 0.48 + instrH + bw));
     cell.style.height = `${Math.floor(full)}px`;
     r.dataset.digitPx = String(Math.round(base * best.z));
     r.dataset.digitTarget = String(Math.round(digitTarget(r)));

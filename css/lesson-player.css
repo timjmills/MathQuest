@@ -314,3 +314,10 @@ body.mq-lp-open { overflow: hidden; }
 /* Warm-up: Show me waits after the count, so its kept room is not a hole between the buttons */
 .mq-lp[data-part="warmup"] .mq-lp-btn[data-act="hint"] { order: 1; }
 .mq-lp[data-part="warmup"] .mq-lp-btn.mq-lp-next { order: 2; }
+/* a button switched off lets the press through to the bar, which keeps the caret in its box */
+.mq-lp-bar .mq-lp-btn:disabled { pointer-events: none; }
+@media (max-width: 900px) { .mq-lp[data-mode="pupil"] .mq-lp-btn.mq-lp-next { min-width: 160px; font-size: 18px; } }
+/* pupil I do, stacked: the words sit under the answer row, above the hops they speak of - two small rooms, not one big band (H13) */
+.mq-lp[data-mode="pupil"] .mq-lp-work[data-stack] .mq-lp-wordsbox { order: 1; }
+.mq-lp[data-mode="pupil"] .mq-lp-work[data-stack] .mq-lp-hops { order: 2; }
+.mq-lp[data-mode="pupil"] .mq-lp-qcell .mq-lp-work[data-stack] .mq-lp-wordsbox { order: -1; }

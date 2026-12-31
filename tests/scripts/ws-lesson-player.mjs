@@ -1104,10 +1104,11 @@ async function hintsS2() {
             ok(M, `board: items open at rungs ${seen.join(', ')}, Hint lowers the rung and writes nothing, Show answer reveals`);
         } finally { await h.close(); }
     }
-    // WARM-UP (pupil): Check marks it; a miss shows the "If missed" line (the Prerequisite Check's route), in chrome
+    // WARM-UP (board): Check marks it; a miss shows the "If missed" line (the Prerequisite Check's route), in chrome. It names a
+    // lesson code for the teacher; a pupil gets Show me instead (--help-stays, --screen-words; critic pupil r1 F7)
     {
         let h;
-        try { h = await openPlayer(1280, 'warmup', '&mode=pupil'); } catch (e) { h = null; fail(M, 'pupil Warm-up did not open'); }
+        try { h = await openPlayer(1280, 'warmup', '&mode=board'); } catch (e) { h = null; fail(M, 'board Warm-up did not open'); }
         if (h) try {
             const { page } = h;
             let st = await state(page);
@@ -1603,6 +1604,22 @@ async function retry() {
     if (!bad) ok(M, 'a wrong answer is put right by a tap, by typing over it and by Backspace, in both parts and modes; its verdict goes');
 }
 
+/** Every wrong pattern of a two-box answer, three misses each: the words end in something to do. */
+async function wrongWordsAct(no) {
+    const h = await openPlayer(1366, 'wedo', '&mode=board');
+    try {
+        const { page } = h;
+        const ans = String((await state(page)).itemAns), bad1 = offBy(ans);
+        await act(page, 'check'); await tapBox(page); await page.keyboard.type(bad1);
+        if (/Type your answer first/.test((await boxLook(page)).fb)) no('board wedo: "Type your answer first." stays after a digit is typed');
+        for (const v of [['', bad1], [ans, ''], [bad1, bad1], ['1', ans]]) for (let k = 0; k < 3; k++) {
+            await setBoxes(page, v); await act(page, 'check');
+            const t = (await boxLook(page)).fb;
+            if (!/(Try again|Type|Clear|Fill|press Show me|ask for a hint)[^.]*\.$/.test(t)) no(`board wedo: "${v.join('|')}" miss ${k + 1} ends with nothing to do ("${t}")`);
+        }
+    } finally { await h.close(); }
+}
+
 async function helpStays() {
     const M = 'help-stays';
     let bad = 0;
@@ -1613,8 +1630,20 @@ async function helpStays() {
             const { page } = h;
             const bar = () => page.evaluate(() => { const q = (s) => document.querySelector(s).getBoundingClientRect(); return { h: Math.round(q('.mq-lp-bar').height), over: q('.mq-lp-fb').bottom - q('.mq-lp-bar').top }; });
             const n = (await state(page)).items;
+            let bar0 = 0;
             for (let i = 0; i < n; i++) {
                 const tag = `${w} ${part} item ${i + 1}`;
+                for (const a of ['read', 'hint']) {
+                    if (part === 'warmup' && a === 'hint') continue;
+                    if (a === 'hint' && (await state(page)).rung > 1) continue;
+                    await tapBox(page);
+                    const q = await page.evaluate((x) => { const e = document.querySelector(`.mq-lp-bar [data-act="${x}"]`).getBoundingClientRect(); return [e.x + e.width / 2, e.y + e.height / 2]; }, a);
+                    await page.mouse.click(q[0], q[1]); await sleep(80); await page.keyboard.type('7');
+                    if (!(await inputsOf(page)).join('').includes('7')) no(`${tag}: after ${a} a typed digit goes nowhere`);
+                    if (a === 'read' && !(await state(page)).spoke.includes(String((await state(page)).itemText).replace(/<[^>]*>/g, '').trim().slice(0, 5))) no(`${tag}: Read aloud does not say the question ("${(await state(page)).spoke}")`);
+                    for (let z = 0; z < 3; z++) await page.keyboard.press('Backspace');
+                }
+                if (!bar0) bar0 = (await bar()).h; else if ((await bar()).h !== bar0) no(`${tag}: the bar is ${(await bar()).h} px high, ${bar0} px on item 1`);
                 const st = await state(page), ans = String(st.itemAns), h0 = (await bar()).h;
                 if (part === 'wedo' && st.rung > 1) {
                     await page.click('.mq-lp-bar [data-act="hint"]'); await sleep(150);
@@ -1626,20 +1655,22 @@ async function helpStays() {
                 if (!b.on || b.t !== 'Show me') no(`${tag}: no Show me after two wrong Checks ("${b.t}", ${b.on ? 'on' : 'off'})`);
                 else {
                     const v0 = (await inputsOf(page)).join('|');
-                    while ((await state(page)).rung > 1) { await page.click('.mq-lp-bar [data-act="hint"]'); await sleep(120); }
                     await page.click('.mq-lp-bar [data-act="hint"]'); await sleep(120);
                     const s = await boxLook(page);
                     if (/Not yet/.test(s.fb) || s.fb.length < 8) no(`${tag}: Show me says nothing new ("${s.fb}")`);
+                    if (new RegExp(`(=|\\bis)\\s*${ans}(?!\\d)`).test(s.fb)) no(`${tag}: Show me states the answer ("${s.fb}")`);
                     if ((await inputsOf(page)).join('|') !== v0) no(`${tag}: Show me writes in a box`);
                     if (i === 0) ok(M, `${tag}: Show me says "${s.fb}"`);
                 }
                 const z = await bar();
+                if (part === 'wedo' && i < n - 1) { const r0 = st.rung; await tapBox(page); await typeAns(page, ans); await act(page, 'check'); await act(page, 'next'); const r1 = (await state(page)).rung; if (r1 > r0) no(`${tag}: after two misses the next item starts with less help (rung ${r0} -> ${r1})`); await act(page, 'back'); }
                 if (z.h !== h0 || z.over > 0.5) no(`${tag}: the bar went ${h0} -> ${z.h} px; the strip runs ${Math.round(z.over)} px under it`);
                 if (i < n - 1) await act(page, 'next');
             }
         } catch (e) { no(`${w} ${part}: ${e.message}`); } finally { await h.close(); }
     }));
-    if (!bad) ok(M, 'Hint keeps the caret; Show me comes after two wrong Checks in both parts; the bar keeps its height');
+    await wrongWordsAct(no);
+    if (!bad) ok(M, 'Every wrong answer ends in an action; Hint and Read aloud keep the caret; Show me comes after two wrong Checks in both parts; the bar keeps its height');
 }
 
 async function screenWords() {
