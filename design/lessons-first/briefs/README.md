@@ -93,3 +93,5 @@ have no skill list follow the same four steps by hand: one critic per 2-3 indepe
 | `critic-batch.md` | 3–6 copy-light skills on ONE passed template (`ws-precritic --batch k1,k2,…`) — one run, per-skill verdicts, one shared sample |
 
 Copy-light and batch never apply to a template's FIRST skill or a new drawing (full critic); any layout defect they find escalates to a full critic.
+
+**Trial, one group only (owner, 2026-12-31):** `critic-white-space-trial.md`. White space alone does not block that group; every other lane keeps the full rule.
