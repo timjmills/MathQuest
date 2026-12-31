@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T18:45:14.060Z",
- "head": "020c9a27a",
+ "generated": "2026-12-31T20:43:06.799Z",
+ "head": "f61e953bd",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -972,14 +972,14 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "020c9a27a",
+   "rev": "f61e953bd",
    "skills": 748,
    "retired": 10,
    "presets": 136,
    "core": 602,
    "corePassed": 29,
    "passed": 40,
-   "gates": 184,
+   "gates": 186,
    "backtests": 986,
    "ledger": 831,
    "lessons": 64,
@@ -1065,7 +1065,7 @@
    "added": {
     "skills": 6,
     "passed": 7,
-    "gates": 6,
+    "gates": 8,
     "backtests": 165,
     "lessons": 7,
     "lessonsPassed": 0,

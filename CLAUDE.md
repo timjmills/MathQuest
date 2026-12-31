@@ -88,6 +88,7 @@ node tests/scripts/ws-content-audit.cjs     # GATE: do + - x / skills match thei
 node tests/scripts/ws-stamp-assets.cjs      # BEFORE EVERY DEPLOY: cache-bust index.html (--check to verify)
 node tests/scripts/ws-search-terms.cjs       # GATE: every skill is findable (>= 5 search terms, 230+ real queries hit their top 5)
 node tests/scripts/ws-precritic.cjs --skill cat:skill --strict   # GATE before any critic (rule 0b): every machine check of what a lane touched
+node tests/scripts/ws-precritic.cjs --skill cat:skill --between  # BETWEEN review rounds: only the checks the fix affects (add --dry-run to see which and why)
 node tests/scripts/ws-precritic.cjs --role lesson --strict       #   ... and per page role (H13 on lesson Warm-up cells)
 node tests/scripts/ws-spec-card.mjs --check-signed design/cards/<family>/<family>.md   # GATE at build start: card signed, every hosts-and-roles line decided
 node tests/scripts/ws-backtest.mjs           # every check FAILS on the state a critic failed and PASSES on its fix, and is on precritic's path (ws-precritic-plan)
@@ -99,6 +100,16 @@ node tests/scripts/ws-pace.cjs --write        # EVERY WEEK after the Thursday re
 ```
 
 "Clean before critic" means precritic `--strict` plus the unit gates green on the lane branch MERGED WITH the current main branch.
+
+**Between review rounds, run only the checks a fix affects; run the full set once before going live (owner, 2026-12-31; the
+8/10 bar is unchanged).** Every lane, every time:
+1. **Before round 1:** the full `ws-precritic --skill … --strict`. It remembers every result.
+2. **After each fix:** commit, then the same command with `--between` in place of `--strict`. The tool picks the checks: it
+   compares every page and screen of the skills before and after the fix and runs only what the change can reach. Never pick by hand,
+   and never repeat the full set between rounds. `ws-precritic --between` green is "clean before critic" for round 2 and later.
+3. **Before going live, once:** the full `--strict` run on the tree merged with master, after the last review passed, then
+   `ws-deploy-gates.sh`. If that run finds a fault, fix it and use `--between` until green; the full set is not started again.
+Rule and reasons: LESSONS_LEARNED process rule 0d.
 
 **A new skill must get search terms (`js/modules/search-terms.js`: a `CONCEPT_RULES` hit, plus `SKILL_TERMS` when its
 label is vague) in the same change; `ws-search-terms` is the gate.** Every skill search box calls `js/modules/skill-finder.js`
