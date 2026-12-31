@@ -208,10 +208,10 @@ const SCREEN_CLIP = has('screen-clip') || SCREEN_DIGIT;
 /** In the page: the area-model answer inputs under `rootSel` that draw a caret while empty. */
 function MEASURE_CARET(rootSel) {
     const root = document.querySelector(rootSel);
-    return root ? [...root.querySelectorAll('[data-ws-cell="area-model"] input[data-ws-slot]')].filter((e) => {
+    return root ? [...root.querySelectorAll('input.area-model-input, input.area-model-total')].filter((e) => {
         if (e.value || !e.getBoundingClientRect().width || getComputedStyle(e).textAlign !== 'center') return false;
         const c = getComputedStyle(e).caretColor;
-        return !(c === 'transparent' || /,\s*0\)$/.test(c));
+        return !(c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c));
     }).map((e) => e.getAttribute('data-ws-slot')) : [];
 }
 /** In the page: the cells under `rootSel` whose ink a clipping box (or the root) cuts - [{tmpl, by, mm}] (empty when none). */

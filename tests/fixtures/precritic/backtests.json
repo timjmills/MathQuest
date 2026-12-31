@@ -16432,6 +16432,166 @@
    }
   },
   {
+   "id": "sizes-p-model-pages",
+   "check": "ws-guided-echo MODEL-PAGES: a Scripted Model of 6 or fewer states of a multiplication step template takes at most 2 pages at M and 3 at L, and no page before its last leaves room for the state the next page opens with",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r1 F11 (H5: area_model_4by1 Model 3 pages at M and 4 at L, 2by2 / 3by2 L one state a page on 4 pages, mult_4by1_column M 3 + 2)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "every state drew the empty add lines and a two-line text band; five column states stood beside their text, 3 + 2"
+   },
+   "pass": {
+    "commit": "106e16bdf",
+    "state": "fitLayout (one-line band, the add lines from the last state on) and two column states across: M 1-2 pages, L 2-3"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column,multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --seeds 1 --sizes M,L --only MODEL-PAGES --screen-seeds 0 --score-roles scripted-model",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-wp-fill",
+   "check": "ws-guided-echo WP-FILL: at M a word problem whose work space draws an area model stands two or more to a page",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes sizes critic (Word problems M: area_model_2by2 / 3by2 printed one story a page)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the two-row model with both add rows and the total made one cell taller than half the page"
+   },
+   "pass": {
+    "commit": "106e16bdf",
+    "state": "the work space draws the model and a blank strip to add in: 2 a page"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_2by2,multiplication:area_model_3by2 --seeds 1 --sizes M --only WP-FILL --screen-seeds 0 --score-roles word-problems",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-step-parse",
+   "check": "ws-guided-echo STEP-PARSE: every Scripted Model step text of a multiplication skill ends its sentence and runs no number straight into the next",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r1 F10 (multiply, Set by Max Number: the step list was the popup's joined lines)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "multiply without a size took the default adapter's steps, its lines run together"
+   },
+   "pass": {
+    "commit": "82c92ab0b",
+    "state": "plainMultSteps: groups, count by, write"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:multiply --seeds 2 --sizes M --only STEP-PARSE --screen-seeds 0 --score-roles scripted-model",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-story-role",
+   "check": "ws-guided-echo STORY-ROLE: a story of a 4-digit by 1-digit or 3-digit by 2-digit item counts the smaller number as the groups, the larger as the size of one",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r1 F13 (thousands of rows of 2 flowers)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the shared x stories took the factors in the order written"
+   },
+   "pass": {
+    "commit": "82c92ab0b",
+    "state": "stories.js bigGroups: smaller factor first, stories whose groups are that big"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column,multiplication:mult_3by2_standard,multiplication:area_model_4by1,multiplication:area_model_3by2 --seeds 2 --sizes M --only STORY-ROLE --screen-seeds 0 --score-roles word-problems",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-num-fmt",
+   "check": "ws-guided-echo NUM-FMT: a page and its key write 4+ digit numbers of running text one way (digit tracks and answer boxes excluded)",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r1 F14 (24976 and 24,976 on one page)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "step texts, Say lines and sentence frames each chose their own format"
+   },
+   "pass": {
+    "commit": "82c92ab0b",
+    "state": "provider groupText: commas in all running text"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:mult_4by1_column,multiplication:area_model_4by1,multiplication:area_model_3by2 --seeds 1 --sizes M --only NUM-FMT --screen-seeds 0 --score-roles scripted-model,true-false,reason-it",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-size-title",
+   "check": "ws-guided-echo SIZE-TITLE: a preset whose label names a size pair prints that pair in its I Can title",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r1 F15 (every area preset printed the host's title)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the area strings were the host's"
+   },
+   "pass": {
+    "commit": "82c92ab0b",
+    "state": "areaStrings names the size chosen (21 / 31 / 41 / 22 / 23)"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2,multiplication:area_model_2by1 --seeds 1 --sizes M --only SIZE-TITLE --screen-seeds 0 --score-roles error-analysis",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-ea-area-kinds",
+   "check": "ws-guided-echo EA-WRONG-KIND, area models of 4 or more parts: the wrong works of a skill's Error analysis, True or False? and Reason It pages at one seed and size are two kinds or more",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r2 N4 (always 'left out the last part')",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the kind came from an item hash, the left-out part was always the last"
+   },
+   "pass": {
+    "commit": "82c92ab0b",
+    "state": "the role chooses the kind (wrongPick), the part varies from item to item"
+   },
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills multiplication:area_model_4by1,multiplication:area_model_2by2,multiplication:area_model_3by2 --seeds 5 --sizes M,L --only EA-WRONG-KIND --screen-seeds 0 --score-roles error-analysis,true-false,reason-it",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "sizes-p-screen-caret",
+   "check": "ws-screen-slots SCREEN-CARET (runs with --screen-digit / --screen-clip): no empty area-model box draws a caret down its middle",
+   "kind": "commit-pair",
+   "rule": "lf-ops-sizes critic sizes r2 N6 (the focused part box showed a vertical divider)",
+   "browser": true,
+   "fail": {
+    "commit": "0736ab60e",
+    "state": "the caret, a black line as tall as the box, stood in the centred empty input"
+   },
+   "pass": {
+    "commit": "0506ec3fb",
+    "state": "screen-cell.css hides it for the part and total boxes; the focus ring marks the box"
+   },
+   "command": "node tests/scripts/ws-screen-slots.cjs --skills multiplication:area_model_4by1 --screen-clip 2>&1 | grep -E '^ws-screen-slots: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "pass-chip-filter-skills",
    "check": "owner 2026-11-21 (lead ruling A33, critic r1 D1-D6): the Skills bar's 8/10 chip filters (aria-pressed, a count 8/10 · N skills) in EVERY view: pressed, Maths area shows exactly REDESIGN_PASSED; White Rose, Standard, MAP and My sets show no empty step / standard / grade grid or header, every Add all / Add whole grade carries passed keys only, every Show all N / + Add all N equals what it then lists, the Standard view shows exactly each standard's passed skills, MAP is filtered or the chip is disabled with its note, at most one empty note; unpress returns the same card ids; 'What does 8/10 mean?' on the chip's row at 1366/1280/1024/820; 48 px",
    "kind": "commit-pair",
