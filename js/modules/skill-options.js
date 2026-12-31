@@ -724,7 +724,7 @@ const _pvLengths = () => ({
 // old one-value code decodes as that one tick. 9,999,999 (numbers to ten million) is appended.
 const _pvCompareBand = () => {
     const base = _pvBand([99, 999, 9999, 99999, 999999, 9999999], 999,
-        'How big the numbers are, from 2 digits up to 7 digits. Tick more than one and the page mixes them, smallest first.');
+        'How big the numbers are, from 2 digits up to 7 digits. A mixed page starts with the smallest.');
     // (each value is the biggest number dealt, as before; the teacher reads the round number it stops below)
     return levelSetOption({ ...base, values: base.values.map((x) => ({ v: x.v, l: (x.v + 1).toLocaleString('en-US') })),
         mixWords: (labels) => `numbers to ${labels}` });
@@ -4323,7 +4323,7 @@ export function levelSetDefs(categoryId, skillId) {
 
 /**
  * Every combination of the ticked levels, easiest first: [{id: value, ...}], ordered by the sum of the values' positions in
- * their defs (ties: the first level set's position first). One combination when every level set has one tick.
+ * their defs (ties: the first level set's position first); with two level sets the first ones cover every tick. One combination when every level set has one tick.
  */
 export function levelCombos(categoryId, skillId, opts) {
     const defs = levelSetDefs(categoryId, skillId);
@@ -4339,7 +4339,19 @@ export function levelCombos(categoryId, skillId, opts) {
     const sum = (r) => r.reduce((a, b) => a + b, 0);
     const lex = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
     combos.sort((x, y) => sum(x.rank) - sum(y.rank) || lex(x.rank, y.rank));
-    return combos.map(k => k.c);
+    const sorted = combos.map(k => k.c);
+    if (defs.length < 2) return sorted;
+    // Two level sets ticked: the first combinations dealt cover every tick (100 whole, then 10,000,000 with 2 places), so a
+    // short page - a lesson - never holds the small sizes only; the rest follow, easiest first.
+    const out = [], left = sorted.slice(), seen = new Set();
+    const fresh = (c) => Object.entries(c).filter(([id, v]) => !seen.has(`${id}=${v}`)).length;
+    while (left.length) {
+        const top = Math.max(...left.map(fresh));
+        const c = left.splice(top ? left.findIndex((x) => fresh(x) === top) : 0, 1)[0];
+        Object.entries(c).forEach(([id, v]) => seen.add(`${id}=${v}`));
+        out.push(c);
+    }
+    return out;
 }
 
 /** True when any level set of the skill has two or more ticks. */

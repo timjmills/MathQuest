@@ -1073,14 +1073,16 @@ function genCompare(q, skill, o0) {
     const dp = Array.isArray(o.dp) ? Number(o.dp[0]) || 0 : 0;
     // (several levels ticked: how many the page mixes and which one this item is - the roles keep every one, evenly)
     const nLevels = [o0.band, o0.dp].reduce((n, l) => n * (Array.isArray(l) && l.length > 1 ? l.length : 1), 1);
-    const levelMix = nLevels > 1 ? { of: nLevels, key: `${o.band}|${dp}` } : null;
-    if (dp > 0) { genCompareDecimal(q, skill, o, dp, lvAt); q.pv.decimals = true; if (levelMix) q.pv.levelMix = levelMix; return; }
+    const levelMix = nLevels > 1 ? { of: nLevels, key: `${o.band}|${dp}`, axes: [o0.band, o0.dp].map((l) => (Array.isArray(l) ? l.length : 1)) } : null;
+    // (what the page's Steps and Remember line are true of: `missing` - some pairs have different numbers of places - and `most`)
+    const decPage = { decimals: true, missing: o0.lengths !== 'equal', most: Math.max(0, ...[].concat(o0.dp || 0).map(Number)) };
+    if (dp > 0) { genCompareDecimal(q, skill, o, dp, lvAt); Object.assign(q.pv, decPage); if (levelMix) q.pv.levelMix = levelMix; return; }
     if (o.lengths === 'some') o.lengths = [0, 1, 1, 0, 0, 1][((lvAt % 6) + 6) % 6] === 1 ? 'mixed' : 'equal';
     const atAll = _at;
     _at = lvAt;
     try { genCompareWhole(q, skill, o, atAll); } finally { _at = atAll; }
     // (a whole-number item of a page that also deals decimals: the page's steps must be true of both)
-    if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) q.pv.decimals = true;
+    if (q.pv && Array.isArray(o0.dp) && o0.dp.some((d) => Number(d) > 0)) Object.assign(q.pv, decPage);
     if (q.pv && levelMix) q.pv.levelMix = levelMix;
 }
 

@@ -207,6 +207,22 @@ export const IN_PLACE_FILL = 1.12;
  */
 export const tightRows = (infos) => Array.isArray(infos) && infos.length > 0
     && infos.every((i) => !!i && !!((i.fp || i.footprint || {}).tightRows));
+
+/** The ticked levels an item was dealt for (gen `pv.levelMix`: {of, key 'size|places', axes [sizes ticked, kinds ticked]}), or null. */
+export const levelMixOf = (it) => (it && it.q && it.q.pv && it.q.pv.levelMix) || null;
+/**
+ * A page of several ticked levels: is `it` one too many of a level while the places left (`want` in all, `out` taken) are
+ * only just enough for the ticks not on the page yet? Judged per option, so 4 sizes x 3 kinds need four places, not twelve.
+ */
+export const crowdsLevels = (out, it, want) => {
+    const lm = levelMixOf(it);
+    if (!lm || !(lm.of > 1)) return false;
+    const parts = String(lm.key).split('|');
+    return (lm.axes || []).some((n, i) => {
+        const seen = new Set(out.map(levelMixOf).filter(Boolean).map((m) => String(m.key).split('|')[i]));
+        return n > 1 && seen.has(parts[i]) && n - seen.size > 0 && n - seen.size >= want - out.length;
+    });
+};
 /**
  * CL-4d (lead, delegated approval, 2026-11-13; lf-placevalue compare r3): does a row of `rowMm` stretch this item by 30 % or more?
  * The room inside the cell's pads (CL-8: 3 mm a side) against the item's one-line ink (`footprint.inkHMm`, the compare line's

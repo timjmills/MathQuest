@@ -41,7 +41,7 @@ import { plan as morePracticePlan, letterSeed } from './sheet/roles/more-practic
 import { normKeyOptions, shortKeyRows, renderShortKey, tagKeyAnswers, answerText } from './sheet/roles/key-short.js';
 import { composePractice, renderPlan, SHEET_ENGINE_CSS, skillWords, splitCellH, splitPairH, fineSplit, GRID_BORDERS_MM } from './sheet/roles/practice.js';
 import { onePageRows, setOnePagePaper, ONE_PAGE_ITEMS } from './count-rows.js';
-import { resolveSectionLayout, resolveBandedLayout, cellWidthMm, LIVE_W_MM, bodyHeightMm, instructionMm, autoFitsAt, itemInfo, itemCap, DENSE_MAX_COLS_AT, DENSE_MAX_COLS, groupByHeight, packByHeight, measuredH, NO_STRETCH_ROOM } from './sheet/layout.js';
+import { resolveSectionLayout, resolveBandedLayout, cellWidthMm, LIVE_W_MM, bodyHeightMm, instructionMm, autoFitsAt, itemInfo, itemCap, DENSE_MAX_COLS_AT, DENSE_MAX_COLS, groupByHeight, packByHeight, measuredH, NO_STRETCH_ROOM, crowdsLevels } from './sheet/layout.js';
 import { paginate } from './sheet/paginate.js';
 import { ROLE_MODULES, ROLE_ALIASES } from './sheet/roles/index.js';
 import { tagLine as lessonTagLine, CASE_TESTS as LESSON_CASE_TESTS } from './sheet/roles/lesson.js';
@@ -4564,7 +4564,7 @@ const EARLIER_STEPS = Object.freeze({
     // (critic cbt r2 m2: in boxes - number_seq_fill's default mixes circles and hexagons beside the count rows' boxes)
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
     // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
-    'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }],
+    'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
@@ -4785,6 +4785,8 @@ async function buildRoleSheet(n, metaOf) {
             if (keepPrompts) it.stripPrompt = false;
             // Error analysis never falls back to an "Answer:" line under the cell: the shown work
             // must sit in the cell's own slot, or the pupil sees two answer places (C1).
+            // (one worked example on a page that ticks decimals models a decimal pair: the new thing, and what the teacher line says)
+            if (n.role === 'scripted-model' && pass < 3 && g.q && g.q.pv && g.q.pv.decimals && !(Number(g.q.pv.dp) > 0)) return false;
             if (needsShow && (pass < 3 || strictShow) && !it.canShow()) return false;
             const rk = noRepeat ? repeatKeys(g.q) : null;
             const xk = noRepeat ? exactKeys(g.q) : null;
@@ -4807,10 +4809,7 @@ async function buildRoleSheet(n, metaOf) {
             const lm = pass < 3 && g.q && g.q.pv && g.q.pv.levelMix;
             if (lm && lm.of > 1 && out.filter((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key === lm.key).length >= Math.ceil(want / lm.of)) return false;
             // (and the places left are kept for the levels not on the page yet: four problems of three levels never came out 2 + 2 + 0)
-            if (lm && lm.of > 1) {
-                const seen = new Set(out.map((x) => x.q && x.q.pv && x.q.pv.levelMix && x.q.pv.levelMix.key).filter(Boolean));
-                if (seen.has(lm.key) && lm.of - seen.size >= want - out.length) return false;
-            }
+            if (pass < 3 && crowdsLevels(out, g, want)) return false;
             const prepared = typeof mod.prepare === 'function'
                 ? mod.prepare(it, { index: k, seed: n.seed, wrong: !!flags[k], size: n.size, look: n.look })
                 : it;

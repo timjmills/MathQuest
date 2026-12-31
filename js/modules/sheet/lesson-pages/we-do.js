@@ -27,6 +27,13 @@ import { stripHtml } from './practice.js';
 export const guidedRowsOf = (data) => (data && Number(data.guidedRows) === 1 ? 1 : Math.max(2, Math.min(4, Number(data && data.guidedRows) || 2)));
 
 /** The Guided ("we do") items: the example's kind first (same strategy, same digit shape). */
+const padDecides = (it) => {
+    const p = it && it.q && it.q.pv;
+    if (!p || !p.missing || !(Number(p.dp) > 0)) return false;
+    const [wa, fa = ''] = String(p.a).split('.'), [wb, fb = ''] = String(p.b).split('.');
+    const n = Math.min(fa.length, fb.length);
+    return Number(wa) === Number(wb) && fa.length !== fb.length && fa.slice(0, n) === fb.slice(0, n);
+};
 export function pickWeDo(items, example, data, n, others = []) {
     const re = data && data.example && data.example.match ? new RegExp(data.example.match, 'i') : null;
     const ex = sigOf(example);
@@ -50,6 +57,9 @@ export function pickWeDo(items, example, data, n, others = []) {
     // after them, so it is dealt only when the pool has too few of the example's. A one-kind pool keeps its order; a lesson's own
     // named cases (`guidedWants`, `guided`, the div_facts Mix forms) still lead - they are the lesson's chosen set.
     order = oneKindFirst(order, example);
+    // (a compare page with different numbers of decimal places: the second Guided cell is a pair the missing 0 decides - 76.6
+    // and 76.60, 12 and 12.3 - so the Rule "No digit there? It is 0." is guided before Independent asks for it)
+    if (order.length > 1 && order.some(padDecides)) { const pad = order.find((it, i) => i > 0 && padDecides(it)); if (pad) order = [order[0] === pad ? order[1] : order[0], pad, ...order.slice(1).filter((it) => it !== pad)]; }
     // (`guidedWants` - the detailed lesson maker, lesson 2: the Guided cells' cases, in order, first)
     if (data && Array.isArray(data.guidedWants)) {
         const lead = [];

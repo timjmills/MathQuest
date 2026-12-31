@@ -16,6 +16,10 @@
 // TWO-COLS      a page never stands in one column when its widest problem takes under 45 % of the row (critic r1 D1).
 // SIGN-ROOM     on Reason It the numbers stand 2.4 mm or more from the circle, and every problem of a page has one layout (r1 D4).
 // (MIX-ON-PAGE runs six seeds on Error analysis and Reason It, whose few problems missed a level on half the seeds, r1 D6)
+// ZERO-RULE     a page prints "No digit there? It is 0." when, and only when, it can deal pairs with different numbers of places
+//               (critic r2 N1: a lesson asked 76.6 ( ) 76.60 and never taught it; N3: the step on a page with no such pair).
+// FOOT-CLEAR    nothing at the foot of a page overlaps: a three-line teacher line pushed the page number onto the copyright (N2).
+// SKIP-CLEAR    in a quiz at 1366 the Skip button covers neither the question number nor the skill tag (M1).
 // Prints `ws-level-pages: OK` / `FAIL (n)` last; exits 1 on FAIL.
 const H = require('../lib/ws-harness.cjs');
 const argv = process.argv.slice(2);
@@ -32,6 +36,9 @@ const CASES = [
     ['millions and decimal', 'compare', { band: [9999999], dp: [0, 1] }],
     ['ten million', 'compare_to_ten_million', {}],
     ['every size', 'compare', { band: [99, 999, 9999, 99999, 999999] }],
+    ['decimals, some shorter', 'compare', { dp: [1, 3], lengths: 'mixed' }],
+    ['both options', 'compare', { band: [99, 9999999], dp: [0, 2] }],
+    ['both, with gaps', 'compare', { band: [99, 999, 99999, 9999999], dp: [0, 2, 3] }],
     ['one size', 'compare', { band: [9999] }],
 ];
 const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: d, n: s.split('.')[0].replace(/,/g, '').length }; };
@@ -87,8 +94,20 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
                 shapes.add(getComputedStyle(ab).gridTemplateColumns.split(' ').length);
                 ab.querySelectorAll('.pv-compare').forEach((l) => { const [a, s, z] = [...l.children].map(box); const gap = Math.min(s.left - a.right, z.left - s.right) / mm; if (gap < 2.4) tight.push(`${l.innerText.replace(/\s+/g, ' ')} ${gap.toFixed(1)} mm`); });
             });
-            return { spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
+            const foot = [];
+            document.querySelectorAll('.ws-page').forEach((p) => {
+                const f = p.querySelector('.ws-foot') || p.querySelector('footer'); if (!f) { foot.push('no foot found'); return; }
+                const rs = []; const tw = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+                for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) rs.push([q, n]); }
+                for (const [a, x] of rs) for (const [b, y] of rs) if (x !== y && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 3 && b.top < a.bottom - 3) foot.push(`"${x.textContent.trim().slice(0, 24)}" on "${y.textContent.trim().slice(0, 24)}"`);
+            });
+            return { foot, spill, oneCol, tight, shapes: shapes.size, pairs, out: [...new Set(out)], text: document.body.innerText.replace(/\s+/g, ' '), pages: pages.length };
         });
+        if (on('FOOT-CLEAR') && got.foot.length) bad.push(`FOOT-CLEAR ${at}: ${got.foot[0]}`);
+        if (on('ZERO-RULE') && /^(lesson|guided|opener)$/.test(role)) {
+            const says = /It is 0\./.test(got.text), can = (opts.dp || []).some((d) => d > 0) && !!opts.lengths && opts.lengths !== 'equal';
+            if (says !== can) bad.push(`ZERO-RULE ${at}: ${can ? 'pairs with a missing place, and no "No digit there? It is 0."' : 'the missing-0 step, and no pair that needs it'}`);
+        }
         if (on('CELL-CLOSED') && got.spill.length) bad.push(`CELL-CLOSED ${at}: ${got.spill.slice(0, 2).join(', ')}`);
         if (on('TWO-COLS') && got.oneCol.length) bad.push(`TWO-COLS ${at}: ${got.oneCol[0]}`);
         if (on('SIGN-ROOM') && (got.tight.length || got.shapes > 1)) bad.push(`SIGN-ROOM ${at}: ${got.tight[0] || 'two layouts on one page'}`);
@@ -100,7 +119,12 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
             for (const d of opts.dp || [0]) for (const b of opts.band || [skillId === 'compare' ? 999 : 9999999]) want.push([d, b]);
             const has = ([d, b]) => uniq.some(([x, y]) => Math.max(x.dp, y.dp) === d && Math.max(x.n, y.n) === Math.max(1, String(b).length - (d ? 1 : 0)));
             const miss = want.filter((w) => !has(w));
-            if (uniq.length >= want.length && miss.length) bad.push(`MIX-ON-PAGE ${at}: ${uniq.length} problems, none with ${miss.map(([d, b]) => `${d} places to ${b}`).join(' / ')}`);
+            const both = (opts.dp || []).length > 1 && (opts.band || []).length > 1;
+            if (both) {   // two options mixed: every TICK is on the page (4 sizes x 3 kinds are 12 combinations, more than a page shows evenly)
+                const hit = want.filter(has);
+                const lost = [...opts.band.filter((b) => !hit.some((w) => w[1] === b)).map((b) => `numbers to ${b}`), ...opts.dp.filter((d) => !hit.some((w) => w[0] === d)).map((d) => `${d} places`)];
+                if (uniq.length >= Math.max(opts.band.length, opts.dp.length) && lost.length) bad.push(`MIX-ON-PAGE ${at}: ${uniq.length} problems, none with ${lost.join(' / ')}`);
+            } else if (uniq.length >= want.length && miss.length) bad.push(`MIX-ON-PAGE ${at}: ${uniq.length} problems, none with ${miss.map(([d, b]) => `${d} places to ${b}`).join(' / ')}`);
         }
         if (on('TRUE-WORDS') && dec && (/More digits wins/i.test(got.text) || /(?<!whole parts: )more digits is bigger/i.test(got.text))) bad.push(`TRUE-WORDS ${at}: "${(got.text.match(/.{0,30}more digits (?:wins|is bigger).{0,20}/i) || [''])[0]}"`);
         const mixed = Object.values(opts).some((v) => Array.isArray(v) && v.length > 1);
@@ -121,6 +145,26 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         if (!r.length) bad.push(`ONE-LINE ${tag} ${w}: no compare card on the worksheet`);
         const w0 = r.find((x) => x.off > 6);
         if (w0) bad.push(`ONE-LINE ${tag} ${w}: "${w0.t}" is on two lines`);
+    }
+    if (on('SKIP-CLEAR')) {
+        const q = await H.open({ student: true });
+        for (const w of [1366, 1280, 820]) {
+            await q.page.setViewport({ width: w, height: 768 });
+            const r = await q.page.evaluate(async () => {
+                document.body.classList.add('student-mode');
+                const qs = [0, 1].map((i) => ({ id: i, skillId: 'compare_to_ten_million', points: 1, questionData: window.quizQuestionData(window.generateQuestionFor({ category: 'placevalue', skill: 'compare_to_ten_million', seed: 7 + i, itemIndex: i })) }));
+                window.handleQuizURL(window.compressTestForURL({ id: null, name: 'Q', sections: [{ id: 0, label: 'A', layout: { columns: 2, spacing: 'normal' }, instructions: '', questions: qs }], settings: { timeLimit: null, randomOrder: false, showFeedback: 'end', allowRetry: false, passingScore: 70, sectionMode: 'sequential', shuffleWithinSections: false, printVersions: 1 } }));
+                const n = document.getElementById('qtStudentName'); if (!n) return 'no quiz';
+                n.value = 'A'; n.dispatchEvent(new Event('input')); window.startQuizTest();
+                await new Promise((f) => setTimeout(f, 400));
+                const box = (sel) => { const e = document.querySelector('#quizTakeView ' + sel); return e && e.getBoundingClientRect(); };
+                const k = box('.qt-skip-btn'); if (!k || !k.width) return 'no Skip button';
+                for (const sel of ['.qt-q-num', '.qt-q-skill', '.qt-flag-btn', '.qt-cell']) { const b = box(sel); if (b && b.width && k.left < b.right && b.left < k.right && k.top < b.bottom && b.top < k.bottom) return `Skip covers ${sel}`; }
+                return '';
+            });
+            if (r) bad.push(`SKIP-CLEAR ${w}: ${r}`);
+            if (process.env.SHOT) await q.page.screenshot({ path: `${process.env.SHOT}_${w}.png` });
+        }
     }
     bad.forEach((b) => console.log(`  FAIL ${b}`));
     console.log(bad.length ? `ws-level-pages: FAIL (${bad.length})` : `ws-level-pages: OK (${built} pages)`);

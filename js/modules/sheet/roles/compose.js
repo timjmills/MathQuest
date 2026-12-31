@@ -28,7 +28,7 @@ import {
 } from '../index.js';
 import { paperOf, bodyHeightMm, instructionMm, resolveSectionLayout, fitsLine, LIVE_W_MM, itemCap } from '../layout.js';
 import {
-    skillWords, mixNote, levelLine, gradeWords, instructionHtml, estimateTitleLines, styleBlock, hookClasses,
+    skillWords, mixNote, withMix, levelLine, gradeWords, instructionHtml, estimateTitleLines, styleBlock, hookClasses,
     STRAND_BY_CATEGORY, sectionInstructionKey, resolveInstruction, varsOfItems,
 } from './practice.js';
 
@@ -103,7 +103,7 @@ export function frameOf({ skills = [], input = {}, tabId, title, twoLine = false
     // A lesson packet prints its own tags on every sheet (header.footerLeft, roles/lesson.js).
     const left0 = footerLeft || (typeof h.footerLeft === 'string' && h.footerLeft) || [idText, gradeWords(skills.flatMap((s) => s.grades || [s.grade])), ccss].filter(Boolean).join(' · ');
     // Several ticked levels of one option: the teacher line names the mix (`skills[].levelMix`, or a lesson's `header.levelMix`)
-    const left = left0 + mixNote(skills, h.levelMix);
+    const left = withMix(left0, mixNote(skills, h.levelMix));
     const on = (k) => h[k] !== false;
     const tab = h.tab === false ? false : tabLines;
     const size = (input.ctx && SIZES[input.ctx.size]) ? input.ctx.size : DEFAULT_SIZE;

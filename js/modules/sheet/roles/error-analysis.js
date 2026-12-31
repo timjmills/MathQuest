@@ -38,7 +38,7 @@ import {
     labelStyleOf, resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, wrongOf, wrongPattern,
     checkLine, slotKey, slotOnly, JUDGE_LABELS, esc, blank, judgeGroup, opOf, opGlyphOf, operandsOf, isProseAnswer, equationStemOf,
 } from './compose.js';
-import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk } from '../layout.js';
+import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk, crowdsLevels, levelMixOf } from '../layout.js';
 import { scorePoints } from '../paginate.js';
 import { coinSVG } from '../cells/tmkit.js';
 import { gridSlots } from '../cells/mult-grid.js';
@@ -980,10 +980,12 @@ const sigOf = (it) => String(it.fixSig || (it.thinking && it.thinking.kind) || '
  * right) still has room. null when fewer than n fit.
  */
 function pick(items, cols, rows, G, mode) {
-    return pickOf(items, cols, rows, G, mode, true) || pickOf(items, cols, rows, G, mode, false);
+    // (every ticked level on the page: where the first pick runs out - four sizes and half the answers wrong - it starts further on)
+    if (items.some((it) => levelMixOf(it))) {
+        for (let i = 0; i < items.length; i++) { const got = pickOf(items.slice(i).concat(items.slice(0, i)), cols, rows, G, mode, true); if (got) return got; }
+    }
+    return pickOf(items, cols, rows, G, mode, false);
 }
-
-const levelMixOf = (it) => (it.q && it.q.pv && it.q.pv.levelMix) || null;
 
 /** (`levels`: on a page of several ticked levels the last places are kept for the levels not picked yet) */
 function pickOf(items, cols, rows, G, mode, levels) {
@@ -997,11 +999,7 @@ function pickOf(items, cols, rows, G, mode, levels) {
         if (heightAt(it, cols, mode) > h) continue;
         const bad = !!(it.thinking && it.thinking.isWrong);
         if (bad ? w >= wantWrong : out.length - w >= n - wantWrong) continue;
-        const lm = levels ? levelMixOf(it) : null;
-        if (lm) {
-            const seen = new Set(out.map((x) => (levelMixOf(x) || {}).key));
-            if (seen.has(lm.key) && lm.of - seen.size >= n - out.length) continue;
-        }
+        if (levels && crowdsLevels(out, it, n)) continue;
         out.push(it);
         if (bad) w++;
     }
