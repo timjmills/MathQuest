@@ -57,8 +57,8 @@
 //                   are graded WRONG (per column, never the boxes joined); a wrong digit keeps the We do rung (P-ON-7)
 //   --board-ink     board 1920 / 1366 / 1024, every We do item: no black mark moves > 1 px on any rung change (Hint, Show me)
 //   --showme        pupil: after two wrong Checks on an item the Hint control reads "Show me" and opens rung 1 (P-ON-7)
-//   --rung1-marks   board: every We do item at rung 1 draws only the grey kinds the chart's state 1 (I do step 1) draws -
-//                   never a later step's mark such as the dot card
+//   --rung1-marks   board: every We do item at rung 1 draws the chart's state-1 grey kinds and keeps all that rung 2 drew (the
+//                   dot card); nothing else (critic s2 r2 replaced r1 F4: the most-helped rung may not show less help)
 //   --feedback      pupil: a wrong Check is told in words with no colour word, with a non-colour mark (a drawn tick / cross)
 //                   in the feedback strip; an unused box (blank is right) never carries a cross
 //   --warmup-bond   board, every width, every Warm-up item: digits >= the signed size (no "takes the whole stage" pass) and
@@ -80,6 +80,14 @@
 //                   words, every mark and the cell inside the stage, no mark over another box
 //   --every-lesson  every library lesson at 1366 x 650: a part is either answerable - each item has its inputs, none over a
 //                   printed digit, the Steps, cell and strip inside the stage - or says "coming soon"
+//   SLICE 2 critic board r2 / pupil r1 checks:
+//   --retry         a wrong answer can be put right with ordinary taps and keys: tap the box, or type over it, or Backspace;
+//                   changing it clears the verdict; a shown answer can be typed over (board)
+//   --help-stays    pupil: Hint keeps the caret; after two wrong Checks Show me is offered in both parts and says something
+//                   without writing in a box; the bar never changes height (820 too)
+//   --screen-words  no paper verb (BD-11), lesson code or clicker key on a pupil's item; the ones-first cue; the equal-numbers
+//                   note only where the numbers are equal; We do Steps of a division lesson carry neither the I do's numbers
+//                   nor the answer
 //   --exit / --sheet-to-play / packet page ids: later slices (3, 5 / 4) - reported NOT IN THIS SLICE, never passed
 //
 //   --widths 1280,1920   override the widths (default SCREEN_WIDTHS + 1920)   --shots <dir>  write PNGs (dsf 2)
@@ -110,7 +118,7 @@ let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
 // SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
 // checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
-const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render' };
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render' };
 const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
 if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
 const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
@@ -187,7 +195,7 @@ function checkIdo(mods, exampleQ) {
 
 /* ================================================================ browser */
 async function openPlayer(width, part = 'ido', extra = '') {
-    const h = await H.open({ viewport: { width, height: HEIGHT(width), deviceScaleFactor: SHOTS ? 2 : 1 }, pagePath: `/index.html?lesson=${encodeURIComponent(LESSON)}&part=${part}${/[?&]?mode=/.test(extra) ? '' : '&mode=board'}${extra}`, lock: TOOL });
+    const h = await H.open({ viewport: { width, height: HEIGHT(width), deviceScaleFactor: SHOTS ? 2 : 1 }, pagePath: `/index.html?lesson=${encodeURIComponent((/&lesson=([^&]+)/.exec(extra) || [])[1] || LESSON)}&part=${part}${/[?&]?mode=/.test(extra) ? '' : '&mode=board'}${extra}`, lock: TOOL });
     try {
         // (fail fast where no player exists - a tree before slice 1 - then give the lesson build its time)
         await H.waitFor(h.page, () => typeof window.openLessonPlayer === 'function' && !!document.getElementById('mqLessonPlayer'), 15000, 'lesson player opened');
@@ -1381,14 +1389,17 @@ async function rung1Marks() {
         let bad = 0;
         for (let i = 0; i < st.items; i++) {
             st = await state(page);
-            while (st.rung > 1) { if (!(await act(page, 'hint'))) break; st = await state(page); }
+            let two = [];
+            while (st.rung > 1) { two = await greyKinds(page); if (!(await act(page, 'hint'))) break; st = await state(page); }
             const k = await greyKinds(page);
-            const extra = k.filter((x) => !chart1.includes(x));
+            const extra = k.filter((x) => !chart1.includes(x) && x !== 'cue');
+            const lost = two.filter((x) => !k.includes(x));
+            if (lost.length) { fail(M, `item ${i + 1}: the last hint takes ${lost.join(', ')} away`); bad++; }
             if (!k.length) { fail(M, `item ${i + 1} rung 1 draws no grey working`); bad++; }
             if (extra.length) { fail(M, `item ${i + 1} rung 1 draws grey ${extra.join(', ')} - the chart's state 1 draws only ${chart1.join(', ') || 'nothing'}`); bad++; }
             if (i < st.items - 1) await act(page, 'next');
         }
-        if (!bad) ok(M, `every We do item at rung 1 draws only the chart's state-1 marks (${chart1.join(', ')})`);
+        if (!bad) ok(M, `every We do item at rung 1 keeps the help of the rung before and adds the chart's state-1 marks (${chart1.join(', ')})`);
     } finally { await h.close(); }
 }
 
@@ -1533,6 +1544,157 @@ async function boardKeys() {
         } finally { await h.close(); }
     }
     if (!bad) ok(M, 'board: Next works after a blank, wrong and right Check; Answer clears the verdict and hides again');
+}
+
+/** The answer boxes, left to right, and their verdict. */
+const boxLook = (page) => page.evaluate(() => ({ v: [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')].map((x) => x.value), verdict: document.querySelector('.mq-lp-cellwrap').dataset.verdict || '', fb: document.querySelector('.mq-lp-fb').textContent, focus: document.activeElement && document.activeElement.matches('.mq-lp-in') ? [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')].indexOf(document.activeElement) : -1 }));
+/** Click box j (from the right, 0 = ones) with one real tap. */
+const tapBox = async (page, j = 0) => { const ins = await page.$$('.mq-lp-cell input.mq-lp-in'); await ins[ins.length - 1 - j].click(); };
+/** Type an answer the way the screen asks: ones first in digit boxes, else as read. */
+const typeAns = async (page, ans) => { const n = (await inputsOf(page)).length; await page.keyboard.type(n > 1 ? [...ans].reverse().join('') : ans); };
+const offBy = (ans) => ans.slice(0, -1) + String((Number(ans.slice(-1)) + 1) % 10);
+
+async function retry() {
+    const M = 'retry';
+    let bad = 0;
+    const no = (m) => { fail(M, m); bad++; };
+    await Promise.all([['pupil', 'warmup'], ['pupil', 'wedo'], ['board', 'warmup'], ['board', 'wedo']].map(async ([mode, part]) => {
+        const h = await openPlayer(1366, part, `&mode=${mode}`);
+        try {
+            const { page } = h, at = (i) => `${mode} ${part} item ${i + 1}`;
+            const n = (await state(page)).items;
+            for (let i = 0; i < n; i++) {
+                const ans = String((await state(page)).itemAns), wrong = offBy(ans);
+                await tapBox(page); await typeAns(page, wrong);
+                await act(page, 'check');
+                if ((await state(page)).checked !== 'wrong') no(`${at(i)}: "${wrong}" is not told as wrong`);
+                await tapBox(page);
+                const a = await boxLook(page);
+                if (a.v[a.v.length - 1]) no(`${at(i)}: a tap on the wrong box does not empty it`);
+                if (a.verdict || /Not yet/.test(a.fb)) no(`${at(i)}: the old verdict stays while the answer is changed`);
+                for (let q = 0; q < 3; q++) await page.keyboard.press('Backspace');
+                await tapBox(page); await typeAns(page, ans.length > 1 && a.v.length > 1 ? ans.slice(-1) : ans);
+                await act(page, 'check');
+                const b = await state(page);
+                if (b.checked !== 'right') no(`${at(i)}: the right answer after a tap is judged "${b.checked}" (boxes ${(await boxLook(page)).v.join('|')})`);
+                if (mode === 'board') {
+                    await act(page, 'show'); await tapBox(page); await typeAns(page, wrong);
+                    const c = await boxLook(page);
+                    if (c.v.join('') !== wrong) no(`${at(i)}: a shown answer cannot be typed over (${c.v.join('|')})`);
+                }
+                if (i < n - 1) await act(page, 'next');
+            }
+            if (mode === 'pupil' && part === 'wedo') {
+                while ((await state(page)).item > 0) await act(page, 'back');
+                const ans = String((await state(page)).itemAns), ones = ans.slice(-1), bad1 = String((Number(ones) + 1) % 10);
+                for (const [how, keys] of [['typed over', []], ['after Backspace', ['Backspace']]]) {
+                    await page.evaluate(() => document.querySelectorAll('.mq-lp-cell input.mq-lp-in').forEach((x) => { x.value = ''; x.dispatchEvent(new Event('input', { bubbles: true })); }));
+                    await tapBox(page); await page.keyboard.type(bad1);
+                    for (const x of keys) await page.keyboard.press(x);
+                    await page.keyboard.type(ones);
+                    const v = (await boxLook(page)).v;
+                    if (v[v.length - 1] !== ones || (v.length > 1 && ans.length === 1 && v[v.length - 2])) no(`${at(0)}: a wrong digit ${how} leaves ${v.join('|')}`);
+                }
+                const v0 = await boxLook(page);
+                if (v0.v.length > 1 && v0.focus === v0.v.length - 2) { await page.keyboard.press('Backspace'); if ((await boxLook(page)).focus !== v0.v.length - 1) no(`${at(0)}: Backspace in the empty tens box does not go back to the ones (SP-20)`); }
+            }
+        } catch (e) { no(`${mode} ${part}: ${e.message}`); } finally { await h.close(); }
+    }));
+    if (!bad) ok(M, 'a wrong answer is put right by a tap, by typing over it and by Backspace, in both parts and modes; its verdict goes');
+}
+
+async function helpStays() {
+    const M = 'help-stays';
+    let bad = 0;
+    const no = (m) => { fail(M, m); bad++; };
+    await Promise.all([[1366, 'wedo'], [820, 'wedo'], [820, 'warmup']].map(async ([w, part]) => {
+        const h = await openPlayer(w, part, '&mode=pupil');
+        try {
+            const { page } = h;
+            const bar = () => page.evaluate(() => { const q = (s) => document.querySelector(s).getBoundingClientRect(); return { h: Math.round(q('.mq-lp-bar').height), over: q('.mq-lp-fb').bottom - q('.mq-lp-bar').top }; });
+            const n = (await state(page)).items;
+            for (let i = 0; i < n; i++) {
+                const tag = `${w} ${part} item ${i + 1}`;
+                const st = await state(page), ans = String(st.itemAns), h0 = (await bar()).h;
+                if (part === 'wedo' && st.rung > 1) {
+                    await page.click('.mq-lp-bar [data-act="hint"]'); await sleep(150);
+                    const f = await boxLook(page);
+                    if (f.focus < 0) no(`${tag}: Hint takes the caret out of the box`);
+                }
+                for (let k = 0; k < 2; k++) { await page.evaluate(() => document.querySelectorAll('.mq-lp-cell input.mq-lp-in').forEach((x) => { x.value = ''; x.dispatchEvent(new Event('input', { bubbles: true })); })); await tapBox(page); await typeAns(page, offBy(ans)); await page.click('.mq-lp-bar [data-act="check"]'); await sleep(80); }
+                const b = await page.evaluate(() => { const x = document.querySelector('.mq-lp-bar [data-act="hint"]'); return { t: x.textContent, on: !x.disabled && getComputedStyle(x).visibility === 'visible' && x.offsetWidth > 0 }; });
+                if (!b.on || b.t !== 'Show me') no(`${tag}: no Show me after two wrong Checks ("${b.t}", ${b.on ? 'on' : 'off'})`);
+                else {
+                    const v0 = (await inputsOf(page)).join('|');
+                    while ((await state(page)).rung > 1) { await page.click('.mq-lp-bar [data-act="hint"]'); await sleep(120); }
+                    await page.click('.mq-lp-bar [data-act="hint"]'); await sleep(120);
+                    const s = await boxLook(page);
+                    if (/Not yet/.test(s.fb) || s.fb.length < 8) no(`${tag}: Show me says nothing new ("${s.fb}")`);
+                    if ((await inputsOf(page)).join('|') !== v0) no(`${tag}: Show me writes in a box`);
+                    if (i === 0) ok(M, `${tag}: Show me says "${s.fb}"`);
+                }
+                const z = await bar();
+                if (z.h !== h0 || z.over > 0.5) no(`${tag}: the bar went ${h0} -> ${z.h} px; the strip runs ${Math.round(z.over)} px under it`);
+                if (i < n - 1) await act(page, 'next');
+            }
+        } catch (e) { no(`${w} ${part}: ${e.message}`); } finally { await h.close(); }
+    }));
+    if (!bad) ok(M, 'Hint keeps the caret; Show me comes after two wrong Checks in both parts; the bar keeps its height');
+}
+
+async function screenWords() {
+    const M = 'screen-words';
+    let bad = 0;
+    const no = (m) => { fail(M, m); bad++; };
+    const seen = (page) => page.evaluate(() => [...document.querySelectorAll('.mq-lp-instr, .mq-lp-step .mq-lp-t, .mq-lp-words, .mq-lp-note, .mq-lp-fb, .mq-lp-keys')].filter((e) => e.offsetWidth > 0).map((e) => e.textContent.trim()));
+    await Promise.all(['pupil', 'board'].map(async (mode) => {
+        const h = await openPlayer(1366, 'warmup', `&mode=${mode}`);
+        try {
+            const { page } = h;
+            for (const part of ['warmup', 'wedo']) {
+                await gotoPart(page, part);
+                const n = (await state(page)).items;
+                for (let i = 0; i < n; i++) {
+                    const first = await seen(page);
+                    if (mode === 'pupil' && (await inputsOf(page)).length > 1 && !first.some((t) => /ones digit first/.test(t))) no(`pupil ${part} item ${i + 1}: nothing says to type the ones first`);
+                    await tapBox(page); await typeAns(page, offBy(String((await state(page)).itemAns))); await act(page, 'check');
+                    for (const t of [...first, ...await seen(page)]) {
+                        if (/(^|[.?!]\s+|\b(then|and)\s+)(write|circle|draw|shade|underline)\b/i.test(t)) no(`${mode} ${part} item ${i + 1}: paper verb in "${t}"`);
+                        if (mode === 'pupil' && /Y\d\.B\d|clicker/i.test(t)) no(`pupil ${part} item ${i + 1}: teacher words in "${t}"`);
+                    }
+                    if (i < n - 1) await act(page, 'next');
+                }
+            }
+            if (mode === 'pupil') {
+                await gotoPart(page, 'ido');
+                const st = await state(page), t = (await seen(page)).join(' / '), m = /(\d+)\s*\+\s*(\d+)/.exec(st.example);
+                if (/clicker/.test(t)) no('pupil I do: the clicker key legend shows');
+                if (m && m[1] !== m[2] && /Same numbers/.test(t)) no(`pupil I do: "Same numbers?" on ${m[0]}`);
+            }
+        } catch (e) { no(`${mode}: ${e.message}`); } finally { await h.close(); }
+    }));
+    const h = await openPlayer(1366, 'ido', '&mode=board&lesson=skill:division:div_facts').catch(() => null);
+    if (h) {
+        try {
+            const { page } = h;
+            await gotoPart(page, 'wedo');
+            const n = (await state(page)).items || 0;
+            for (let i = 0; i < n; i++) {
+                const st = await state(page);
+                const own = [...(String(st.itemText).match(/\d+/g) || []), ...String(st.words).match(/\d+/g) || []];
+                const steps = await page.evaluate(() => [...document.querySelectorAll('.mq-lp-step .mq-lp-t')].map((e) => ({ t: e.textContent, over: e.getBoundingClientRect().right - e.closest('.mq-lp-steps').getBoundingClientRect().right })));
+                if (new Set(steps.map((s) => s.t)).size < steps.length) no(`division We do item ${i + 1}: two Steps say the same (${steps.map((s) => s.t).join(' / ')})`);
+                for (const s of steps) {
+                    const nums = s.t.match(/\d+/g) || [];
+                    if (nums.includes(String(st.itemAns)) && !own.includes(String(st.itemAns))) no(`division We do item ${i + 1}: a Step tells the answer ("${s.t}")`);
+                    if (nums.some((x) => Number(x) > 12 && !own.includes(x))) no(`division We do item ${i + 1}: a Step carries another sum's numbers ("${s.t}" for ${st.itemText})`);
+                    if (s.over > -4) no(`division We do item ${i + 1}: "${s.t}" runs past the Steps box`);
+                }
+                if (i < n - 1) await act(page, 'next');
+            }
+        } finally { await h.close(); }
+    }
+    if (!bad) ok(M, 'screen verbs, no lesson codes or clicker keys for a pupil, the ones-first cue, each item its own Steps');
 }
 
 async function warmupLive() {
@@ -1728,6 +1890,9 @@ async function slotFrame() {
         if (r1On('slot-frame')) await slotFrame();
         if (r1On('board-keys')) await boardKeys();
         if (r1On('warmup-live')) await warmupLive();
+        if (r1On('retry')) await retry();
+        if (r1On('help-stays')) await helpStays();
+        if (r1On('screen-words')) await screenWords();
         if (r1On('short-window')) await shortWindow();
         if (r1On('every-lesson')) await everyLesson();
     } catch (e) { fail('run', e.stack || String(e)); }

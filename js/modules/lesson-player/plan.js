@@ -143,7 +143,16 @@ const qRef = (q) => ({ text: String((q && q.text) || ''), ans: q ? q.ans : '', s
  * lesson sheet's Warm-up band deals (`warmQs`, one list per skill; P-ON-5: screen = paper), each with its library
  * instruction and, where the lesson's Prerequisite Check routes that skill, its "If missed" lesson.
  */
-export function planWarmup(warmQs = [], data = null, instr = []) {
+/**
+ * "Show me" after two wrong Checks (P-ON-7, SP-40): the item's worked steps in words from step `from`, at most two; the step
+ * that writes the answer is never one of them (P-ON-8).
+ */
+const ansStep = (s) => (s.marks || []).some((m) => m && /^(ans|answer)/.test(String(m.slot || '')));
+/** A worked step's words for the screen: the only box is the answer's, so working that paper writes is said here. */
+const said = (s, t = s.text) => (ansStep(s) ? String(t || '') : String(t || '').replace(/(^|[.:] )Write\b/g, '$1Say'));
+const showOf = (steps, from = 0) => (steps || []).slice(from).filter((s) => !ansStep(s) && s.text).slice(0, 2).map((s) => said(s)).join(' ');
+
+export function planWarmup(warmQs = [], data = null, instr = [], stepsOf = () => []) {
     const pre = (data && Array.isArray(data.prereqs) ? data.prereqs : []);
     const items = [];
     (warmQs || []).forEach((list, k) => {
@@ -153,9 +162,22 @@ export function planWarmup(warmQs = [], data = null, instr = []) {
         const keyOf = (p) => p.key || (p.ref ? `${p.ref.categoryId}:${p.ref.skillId}` : '');
         const route = pre.find((p) => p && keyOf(p) === key && p.lesson) || null;
         const why = ((data && data.skills) || []).find((s) => s && s.key === key);
-        items.push(Object.assign(qRef(q), { instr: String(instr[k] || ''), why: (why && why.why) || '', ifMissed: route ? { lesson: route.lesson, title: route.title || '' } : null }));
+        items.push(Object.assign(qRef(q), { instr: String(instr[k] || ''), why: (why && why.why) || '', ifMissed: route ? { lesson: route.lesson, title: route.title || '' } : null, show: showOf(stepsOf(q)) || (route && route.title ? `Ask your teacher for help with “${route.title}”.` : 'Ask your teacher for help.') }));
     });
     return { part: 'warmup', items };
+}
+
+/** The Steps strip of one We do item: its OWN step names (a name may carry the item's numbers), the answer never told. */
+function namesOf(q, steps, data0) {
+    let named = [];
+    try { named = steps.length ? namedSteps(steps, fitLessonData(data0, { q })) : []; } catch (e) { named = []; }
+    const ans = String(q && q.ans !== undefined ? q.ans : '').trim();
+    // (told = the answer's number stands in the step more often than in the question itself: 144 ÷ 12 already shows a 12)
+    const times = (t) => (String(t || '').replace(/<[^>]*>/g, ' ').match(/\d+/g) || []).filter((x) => x === ans).length;
+    return steps.map((s, i) => {
+        const name = (named[i] && named[i].name) || s.text || '';
+        return /\d/.test(name) && (ansStep(s) || times(name) > times(q && q.text)) ? 'Write the answer.' : said(s, name).replace(/\u00a0/g, ' ');
+    }).filter((x, i, a) => x && x !== a[i - 1]);
 }
 
 /**
@@ -164,13 +186,12 @@ export function planWarmup(warmQs = [], data = null, instr = []) {
  * next step is the item's first worked step (the pupil starts each item at the beginning); its sentence is the provider's
  * own words for THIS item (L6). A step that only writes the answer is never the hint (P-ON-8: no hint gives the answer).
  */
-export function planWeDo(weDoQs = [], stepsOf = () => [], instr = '') {
+export function planWeDo(weDoQs = [], stepsOf = () => [], instr = '', data = null) {
     const items = (weDoQs || []).slice(0, WEDO_MAX).map((q, i) => {
         const steps = stepsOf(q) || [];
-        const ansStep = (s) => (s.marks || []).some((m) => m && /^(ans|answer)/.test(String(m.slot || '')));
         let h = steps.findIndex((s) => !ansStep(s));
         if (h < 0) h = 0;
-        return Object.assign(qRef(q), { rung: Math.min(3, i + 1), hintStep: h, sentence: steps[h] ? String(steps[h].text || '') : '', steps: steps.length });
+        return Object.assign(qRef(q), { rung: Math.min(3, i + 1), hintStep: h, sentence: steps[h] ? said(steps[h]) : '', steps: steps.length, show: showOf(steps, h + 1) || (steps[h] ? said(steps[h]) : ''), names: namesOf(q, steps, data) });
     });
     return { part: 'wedo', items, instr: String(instr || '') };
 }
@@ -182,14 +203,21 @@ export function planLesson(id, { seed, mode = 'board', example = null, title = '
     const l = lessonById(lid);
     const S = seed === undefined || seed === null ? lessonSeedOf(lid) : Number(seed) >>> 0;
     const data = lessonData(lid);
+    const ido = planIdo(example, data);
+    // (a pupil alone reads a note as an instruction for THIS sum: the equal-numbers note shows only where the numbers are equal;
+    // on the board the teacher says it, as the printed chart does)
+    if (ido && mode === 'pupil') {
+        const m = /(\d+)\s*\+\s*(\d+)/.exec(String((example && example.text) || '').replace(/<[^>]*>/g, ' '));
+        if (m && m[1] !== m[2]) ido.steps.forEach((s) => { if (/^Same numbers\?/.test(s.note)) s.note = ''; });
+    }
     return {
         id: lid, slug: l.slug || '', title: title || '',
         seed: S, variant: lessonVariantOf(lid), mode: MODES.includes(mode) ? mode : 'board',
         practice: practiceRef(lid),
         parts: PLAYER_PARTS.map((p) => (p.id === 'ido'
-            ? Object.assign({ name: p.name, built: true }, planIdo(example, data) || { part: 'ido', steps: [], say: '', chant: '', worked: false })
-            : p.id === 'warmup' ? Object.assign({ name: p.name, built: true }, planWarmup(warmQs || [], data, warmInstr))
-                : p.id === 'wedo' ? Object.assign({ name: p.name, built: true }, planWeDo(weDoQs || [], stepsOf || ((q) => workedStepsOf({ q })), weDoInstr))
+            ? Object.assign({ name: p.name, built: true }, ido || { part: 'ido', steps: [], say: '', chant: '', worked: false })
+            : p.id === 'warmup' ? Object.assign({ name: p.name, built: true }, planWarmup(warmQs || [], data, warmInstr, stepsOf || ((q) => workedStepsOf({ q }))))
+                : p.id === 'wedo' ? Object.assign({ name: p.name, built: true }, planWeDo(weDoQs || [], stepsOf || ((q) => workedStepsOf({ q })), weDoInstr, data))
                     : { part: p.id, name: p.name, built: false, slice: p.slice })),
     };
 }

@@ -35,6 +35,7 @@ import { panelHops } from '../sheet/lesson-arch/fact.js';
 import { lessonData } from '../lessons/library.js';
 import { stepMarker, stateGroups } from '../sheet/lesson-pages/common.js';
 import { resolveCtx } from '../sheet/index.js';
+import { toScreenInstruction as screenInstruction } from '../sheet/contract.js';
 import { SHEET_ENGINE_CSS } from '../sheet/roles/practice.js';
 import { workedStepsOf } from '../sheet/anchors.js';
 
@@ -168,7 +169,7 @@ function mountShell({ title, mode }) {
   <button type="button" class="mq-lp-btn mq-lp-check" data-act="check" aria-label="Check the answer" hidden>Check</button>
   <button type="button" class="mq-lp-btn" data-act="show" aria-label="Show the answer" hidden>Answer</button>
   <span class="mq-lp-count" aria-live="polite"></span>
-  <div class="mq-lp-keys" aria-hidden="true">→ / Space / clicker: next · ← back<br>R read · H hint${mode === 'pupil' ? '' : ' · A answer'} · Esc leave</div>
+  <div class="mq-lp-keys" aria-hidden="true"${mode === 'pupil' ? ' hidden' : ''}>→ / Space / clicker: next · ← back<br>R read · H hint${mode === 'pupil' ? '' : ' · A answer'} · Esc leave</div>
   <button type="button" class="mq-lp-btn mq-lp-next" data-act="next"></button>
 </footer>`;
     document.body.appendChild(r);
@@ -299,7 +300,7 @@ function currentSpeech() {
     if (isItemPart(S.part)) {
         const i = S.pos[S.part] || 0;
         const it = partPlan(S.part).items[i] || {};
-        return S.part === 'wedo' ? wordsOf(i) : [it.instr, plainQ(it.text)].filter(Boolean).join(' ');
+        return S.part === 'wedo' ? wordsOf(i) : [screenInstruction(it.instr || ''), plainQ(it.text)].filter(Boolean).join(' ');
     }
     if (S.part !== 'ido') return `${(partOf(S.part) || {}).name || ''}. Coming soon.`;
     const p = idoPart();
@@ -679,6 +680,8 @@ function answerable(part) {
     const box = document.createElement('div');
     return items.length > 0 && items.every((it, i) => {
         if (!/^\d+$/.test(String(it.ans).trim())) return false;
+        // (an answer that is drawn, not typed, needs its own tool)
+        if (/^\s*(Draw|Shade|Colou?r|Trace|Cut|Glue|Sort|Join|Match)\b/i.test(part === 'wedo' ? partPlan(part).instr || it.text : it.instr || it.text)) return false;
         box.innerHTML = itemDrawing(part, i, 2);
         const slots = [...box.querySelectorAll('[data-ws-slot]')].filter((e) => e.getAttribute('data-ws-slot') !== 'draw');
         return slots.length === 1 && /^(ans|answer)$/.test(slots[0].getAttribute('data-ws-slot')) && !slots[0].textContent.trim();
@@ -738,34 +741,54 @@ function startRung(i) {
     return r;
 }
 function rungOf(i) { return S.rungs[i] !== undefined ? S.rungs[i] : startRung(i); }
-function wordsOf(i) { const it = partPlan('wedo').items[i] || {}; return rungOf(i) >= 3 ? RUNG3_WORDS : (it.sentence || ''); }
+function wordsOf(i) { const it = partPlan('wedo').items[i] || {}; return rungOf(i) >= 3 ? RUNG3_WORDS : screenInstruction(it.sentence || ''); }
 
 function syncButtons(r) {
     const item = isItemPart(S.part);
     const show = (a, on) => { const b = r.querySelector(`.mq-lp-bar [data-act="${a}"]`); if (b) b.hidden = !on; };
-    show('hint', item && S.part === 'wedo');
+    const kNow = `${S.part}:${S.pos[S.part] || 0}`;
+    const missed2 = (S.wrongs[kNow] || 0) >= 2;
+    // (Warm-up is a probe: no hint, but "Show me" after two wrong Checks (SP-40); its room is kept so the bar never re-wraps)
+    show('hint', item);
     show('check', item);
     show('show', item && S.launch.mode === 'board');
     const sb = r.querySelector('.mq-lp-bar [data-act="show"]');
     if (sb && item) { const on = !!S.shown[`${S.part}:${S.pos[S.part] || 0}`]; sb.textContent = on ? 'Hide' : 'Answer'; sb.setAttribute('aria-label', on ? 'Hide the answer' : 'Show the answer'); }
+    const hb = r.querySelector('.mq-lp-bar [data-act="hint"]');
     if (S.part === 'wedo') {
         const i = S.pos.wedo || 0;
-        const hb = r.querySelector('.mq-lp-bar [data-act="hint"]');
-        // (P-ON-7: after two wrong Checks the app offers "Show me" - rung 1 for that item)
-        hb.textContent = (S.wrongs[`wedo:${i}`] || 0) >= 2 && rungOf(i) > 1 ? 'Show me' : 'Hint';
-        hb.disabled = rungOf(i) <= 1;
+        // (P-ON-7: after two wrong Checks the app offers "Show me" - rung 1 for that item, then its next step in words)
+        hb.textContent = missed2 && (rungOf(i) > 1 || canShow()) ? 'Show me' : 'Hint';
+        hb.disabled = rungOf(i) <= 1 && !(missed2 && canShow());
+        delete hb.dataset.wait;
+    } else if (item) {
+        hb.textContent = 'Show me';
+        const on = missed2 && canShow();
+        hb.disabled = !on;
+        if (on) delete hb.dataset.wait; else hb.dataset.wait = '1';
     }
 }
 
 /** Hint (H; the board's rung control): one rung more help on this item; never writes into a box (P-ON-8). */
+const showText = () => { const it = partPlan(S.part).items[S.pos[S.part] || 0] || {}; return it.show || ''; };
+const canShow = () => !!showText();
 function hint() {
-    if (!S || S.part !== 'wedo' || !isItemPart('wedo')) return;
+    if (!S || !isItemPart(S.part)) return;
+    const i = S.pos[S.part] || 0;
+    if (S.part !== 'wedo' || rungOf(i) <= 1) {
+        // "Show me" with no rung left: the item's next step in words, in the strip and read aloud - never in a box (P-ON-8)
+        if ((S.wrongs[`${S.part}:${i}`] || 0) < 2 || !canShow()) return;
+        try { stopSpeaking(); } catch (e) { /* no speech */ }
+        feedback(showText(), 'show');
+        if (S.launch.mode === 'pupil') { focusCaret(true); try { speakExplanation(showText()); } catch (e) { /* no voice */ } }
+        return;
+    }
     try { stopSpeaking(); } catch (e) { /* no speech */ }
-    const i = S.pos.wedo || 0;
-    if (rungOf(i) <= 1) return;
     keepVals();
     // (P-ON-7, critic s2 r1 F3: after two wrong Checks the control is "Show me" - rung 1 for that item, not one rung down)
     S.rungs[i] = (S.wrongs[`wedo:${i}`] || 0) >= 2 ? 1 : rungOf(i) - 1;
+    // (the button gives up the focus before it can be switched off, or the browser takes the caret out of the box with it)
+    if (document.activeElement && rootEl().contains(document.activeElement)) document.activeElement.blur();
     render();
     if (S.launch.mode === 'pupil') { const t = wordsOf(i); try { speakExplanation(t); } catch (e) { /* no voice */ } }
 }
@@ -799,6 +822,8 @@ function judge(ans) {
  * of the strip (its height is reserved, so a long message costs the drawing its size).
  */
 const HINT_TAIL = ' Try again, or ask for a hint.';
+const RETRY_TAIL = ' Try again.';
+const SHOW_TAIL = ' Try again, or press Show me.';
 function wrongWords(wrongs) {
     const names = (why) => wrongs.filter((w) => w.why === why).map((w) => w.place).reverse();
     const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0]);
@@ -809,9 +834,10 @@ function wrongWords(wrongs) {
 }
 
 /** The whole wrong-answer message (the strip adds the drawn cross). A hint is offered only while there is one: not at rung 1. */
-function wrongMsg(wrongs, part, it, canHint = true) {
-    const miss = part === 'warmup' && it && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
-    return `Not yet. ${wrongWords(wrongs)}${part === 'wedo' && canHint && wrongs.length < 2 ? HINT_TAIL : ''}${miss}`;
+function wrongMsg(wrongs, part, it, canHint = true, missed2 = false) {
+    // (the lesson code is for the teacher: board only)
+    const miss = part === 'warmup' && S.launch.mode === 'board' && it && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
+    return `Not yet. ${wrongWords(wrongs)}${wrongs.length > 1 ? '' : missed2 && it && it.show ? SHOW_TAIL : part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`;
 }
 
 /** SP-32: the caret's box - after a wrong Check the right-most wrong box, else the ones box (the right-most). */
@@ -850,7 +876,7 @@ function checkItem() {
     cellInputs().forEach((x) => markInput(x, true));
     const cell = rootEl().querySelector('.mq-lp-cell');
     if (cell) cell.closest('.mq-lp-cellwrap').dataset.verdict = S.checked[k];
-    feedback(right ? 'Right!' : wrongMsg(jd.wrongs, S.part, it, S.part === 'wedo' && rungOf(i) > 1), right ? 'right' : 'wrong');
+    feedback(right ? 'Right!' : wrongMsg(jd.wrongs, S.part, it, S.part === 'wedo' && rungOf(i) > 1, S.wrongs[k] >= 2), right ? 'right' : 'wrong');
     syncButtons(rootEl());
     if (!right && S.launch.mode === 'pupil') focusCaret(true);
 }
@@ -887,7 +913,7 @@ function fillBoxes(ins, val) {
 }
 
 /** The strip's words before a Check. */
-const promptOf = (part, rung) => (S.launch.mode === 'pupil' ? 'Type your answer, then press Check.'
+const promptOf = (part, rung) => (S.launch.mode === 'pupil' ? (digitBoxes() ? 'Type the ones digit first. Then press Check.' : 'Type your answer, then press Check.')
     : part !== 'wedo' ? 'Answer together, then Check.' : rung > 1 ? 'Work it together. Hint gives more help.' : 'Work it together, then Check.');
 
 function feedback(text, kind) {
@@ -935,6 +961,28 @@ function markInput(el, final) {
     if (b) { b.dataset.mark = m; b.innerHTML = m === 'ok' ? BADGE_OK : BADGE_BAD; }
 }
 
+/** Move the caret `d` places along the digit boxes (-1 = one place left); true when there was a box to go to. */
+function stepBox(inp, d) {
+    const ins = cellInputs(), to = ins[ins.indexOf(inp) + d];
+    if (!inp.isConnected || !to) return false;
+    try { to.focus({ preventScroll: true }); to.select(); } catch (e) { /* no focus */ }
+    return true;
+}
+
+/** An answer being changed is no longer checked or shown: its verdict, ring and words go, and a shown answer's other digits. */
+function retouch(inp) {
+    if (!S || !isItemPart(S.part) || !inp.isConnected) return;
+    const i = S.pos[S.part] || 0, k = `${S.part}:${i}`;
+    if (!S.checked[k] && !S.shown[k]) return;
+    if (S.shown[k]) cellInputs().forEach((x) => { delete x.dataset.mqShown; if (x !== inp) x.value = ''; });
+    delete S.checked[k]; S.shown[k] = false;
+    const wrap = rootEl().querySelector('.mq-lp-cellwrap');
+    if (wrap) delete wrap.dataset.verdict;
+    cellInputs().forEach((x) => { if (S.part === 'wedo') markInput(x, false); else clearMark(x); });
+    feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), '');
+    syncButtons(rootEl());
+}
+
 /** The answer slot of a kit drawing becomes the pupil's input(s) in place: one per digit place where the slot has them. */
 function adoptSlots(root, want, part, i) {
     const slots = [...root.querySelectorAll('[data-ws-slot]')].filter((e) => /^(ans|answer)$/.test(e.getAttribute('data-ws-slot')));
@@ -944,13 +992,31 @@ function adoptSlots(root, want, part, i) {
     const mk = (id, label, digit, wantV, max) => {
         const inp = document.createElement('input');
         inp.type = 'text'; inp.className = 'mq-lp-in'; inp.id = id;
-        inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('maxlength', String(max));
+        // (a digit box takes one more character than it keeps, so a digit typed in a full box replaces the old one)
+        inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('maxlength', String(digit ? 2 : max));
         inp.setAttribute('aria-label', label);
         inp.dataset.want = wantV; if (digit) inp.dataset.digit = '1';
-        inp.addEventListener('input', () => {
-            inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, max); delete inp.dataset.mqShown; if (part === 'wedo') markInput(inp, false); else clearMark(inp); keepVals();
-            // (column entry, ones first: a digit typed moves the caret to the next place on the left, if any)
-            if (digit && inp.value && inp.isConnected) { const ins = cellInputs(); const j = ins.indexOf(inp); if (j > 0) { try { ins[j - 1].focus({ preventScroll: true }); ins[j - 1].select(); } catch (e) { /* no focus */ } } }
+        inp.addEventListener('input', (e) => {
+            const v = inp.value.replace(/[^0-9]/g, '');
+            const typed = String(e.data || '').replace(/[^0-9]/g, '');
+            inp.value = v.length > max && digit ? (typed.slice(-1) || v.slice(-1)) : v.slice(0, max);
+            retouch(inp);
+            if (part === 'wedo') markInput(inp, false); else clearMark(inp);
+            keepVals();
+            // (SP-20, column entry, ones first: a digit moves the caret one place left - but a digit marked wrong keeps it, so
+            // the next digit typed replaces it)
+            if (digit && inp.value && inp.dataset.mqLp !== 'bad') stepBox(inp, -1);
+        });
+        // (SP-32: a tap on a wrong or a shown box empties it; a right box never changes)
+        inp.addEventListener('click', () => {
+            if (!inp.value || (inp.dataset.mqLp !== 'bad' && !inp.dataset.mqShown)) return;
+            inp.value = ''; retouch(inp); clearMark(inp); keepVals();
+        });
+        // (SP-20: Backspace in an empty box goes back one place to the right)
+        inp.addEventListener('keydown', (e) => {
+            if (!digit) return;
+            const d = e.key === 'Backspace' && !inp.value ? 1 : e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+            if (d && stepBox(inp, d)) e.preventDefault();
         });
         return inp;
     };
@@ -959,7 +1025,7 @@ function adoptSlots(root, want, part, i) {
     if (places.length >= w.length && places.length > 1) {
         slot.classList.add('mq-lp-slot-digits');
         const pad = places.length - w.length;
-        places.forEach((sp, j) => { sp.classList.add('mq-lp-place'); sp.appendChild(mk(`mqlp-${part}-${i}-${j}`, `answer, digit ${j + 1} of ${places.length}`, true, j >= pad ? w.charAt(j - pad) : '', 1)); });
+        places.forEach((sp, j) => { sp.classList.add('mq-lp-place'); sp.appendChild(mk(`mqlp-${part}-${i}-${j}`, `answer, ${PLACE_NAMES[places.length - 1 - j] || 'next'} digit`, true, j >= pad ? w.charAt(j - pad) : '', 1)); });
         return places.length;
     }
     slot.textContent = '';
@@ -975,9 +1041,7 @@ function itemDrawing(part, i, rung) {
     const ctx = drawCtx();
     let html = '';
     try { html = part === 'wedo' ? weDoRender(it, rung <= 1 ? 0 : 1, 170)(ctx, { cols: 2 }) : it.render(ctx, { cols: 2 }); } catch (e) { console.warn('[lesson-player] item', e); return ''; }
-    // (critic s2 r1 F4: rung 1 = the chart's state 1 - step 1's marks only; the dot card is step 2's cue, so it keeps its
-    // room (no black mark moves between rungs) but is not drawn)
-    if (part === 'wedo' && rung <= 1) html = html.replace(/class="mq-cue(?=[ "])/g, 'class="mq-cue mq-lp-cue-off');
+    // (each rung keeps the help of the one above it: rung 1 adds step 1's marks to the dot card, it never takes the card away)
     return screenBond(html);
 }
 
@@ -1006,11 +1070,11 @@ function renderItem(r, part) {
     st.className = `mq-lp-stage mq-lp-stage-item mq-lp-stage-${part}`;
     if (!n) { st.innerHTML = '<div class="mq-lp-msg"><h2>No items</h2><p>This lesson deals nothing for this part.</p></div>'; setBar(''); return; }
     const rung = part === 'wedo' ? rungOf(i) : 0;
-    const instr = part === 'wedo' ? (pp.instr || '') : (it.instr || plainQ(it.text));
+    const instr = screenInstruction(part === 'wedo' ? (pp.instr || '') : (it.instr || plainQ(it.text)));
     const ido = idoPart();
-    const stepsHtml = part === 'wedo' && ido.steps.length ? `<aside class="mq-lp-steps" aria-label="Steps"><h2>Steps</h2><ol>${ido.steps.map((s0, j) => {
+    const stepsHtml = part === 'wedo' && ido.steps.length ? `<aside class="mq-lp-steps" aria-label="Steps"><h2>Steps</h2><ol>${(it.names && it.names.length ? it.names : ido.steps.map((s0) => s0.name)).map((name, j) => {
         const now = rung >= 3 && j === (it.hintStep || 0);
-        return `<li class="mq-lp-step${now ? ' is-now' : ''}"${now ? ' aria-current="step"' : ''}><span class="mq-lp-n">${stepMarker(j + 1)}</span><span class="mq-lp-t">${esc(s0.name)}</span></li>`;
+        return `<li class="mq-lp-step${now ? ' is-now' : ''}"${now ? ' aria-current="step"' : ''}><span class="mq-lp-n">${stepMarker(j + 1)}</span><span class="mq-lp-t">${esc(screenInstruction(name))}</span></li>`;
     }).join('')}</ol>${ido.chant ? `<p class="mq-lp-chant"><b>Rule:</b> ${esc(ido.chant)}</p>` : ''}</aside>` : '';
     const words = part === 'wedo' ? `<div class="mq-lp-side"><div class="mq-lp-wordsbox"><p class="mq-lp-words">${esc(wordsOf(i))}</p></div></div>` : '';
     const k = `${part}:${i}`;
@@ -1031,7 +1095,7 @@ function renderItem(r, part) {
     if (S.shown[k]) cellInputs().forEach((x) => { x.dataset.mqShown = '1'; });
     if (S.checked[k] || (part === 'wedo' && !S.shown[k])) cellInputs().forEach((x) => markInput(x, !!S.checked[k]));
     const fbs = S.fb && S.fb[k];
-    if (fbs && fbs.kind) feedback(rung <= 1 ? fbs.text.replace(HINT_TAIL, '') : fbs.text, fbs.kind);
+    if (fbs && fbs.kind) feedback(rung <= 1 ? fbs.text.replace(HINT_TAIL, RETRY_TAIL) : fbs.text, fbs.kind);
     else feedback(promptOf(part, rung), '');
     const label0 = `Item ${i + 1} of ${n}`;
     setBar(esc(label0));
@@ -1101,7 +1165,7 @@ function fitItem(r, part, i) {
         const n = cellInputs().length;
         const worst = Array.from({ length: Math.max(1, n) }, (x, j) => ({ place: PLACE_NAMES[j] || 'digit', why: j ? 'extra' : 'digit' }));
         const it = partPlan(part).items[i] || {};
-        for (const t of [wrongMsg(n > 1 ? worst : [], part, it), wrongMsg(n > 1 ? worst.slice(0, 1) : [], part, it)]) {
+        for (const t of [wrongMsg(n > 1 ? worst : [], part, it), wrongMsg(n > 1 ? worst.slice(0, 1) : [], part, it), wrongMsg(n > 1 ? worst : [], part, it, false, true), it.show || '']) {
             fb.dataset.kind = 'wrong';
             fb.innerHTML = `<span class="mq-lp-fbmark">${BADGE_BAD}</span><span class="mq-lp-fbtext"></span>`;
             fb.lastChild.textContent = t;
@@ -1127,7 +1191,7 @@ function fitItem(r, part, i) {
     // so its width, and the centred group with it, never change when the rung does: no black mark moves)
     const wordsNow = wb ? wb.innerHTML : '';
     const pi = part === 'wedo' ? (partPlan('wedo').items[i] || {}) : {};
-    const wordSets = wb ? [...new Set([pi.sentence || '', RUNG3_WORDS, wordsOf(i)].filter(Boolean))].map((t) => `<p class="mq-lp-words">${esc(t)}</p>`) : [];
+    const wordSets = wb ? [...new Set([screenInstruction(pi.sentence || ''), RUNG3_WORDS, wordsOf(i)].filter(Boolean))].map((t) => `<p class="mq-lp-words">${esc(t)}</p>`) : [];
     const wordsAt = (w) => { if (!wb) return 0; wb.style.width = `${Math.max(40, Math.floor(w))}px`; let hh = 0; wordSets.forEach((x) => { wb.innerHTML = x; hh = Math.max(hh, wb.getBoundingClientRect().height); }); wb.innerHTML = wordsNow; return hh; };
     let natW = 0;
     if (wb) { wb.style.width = 'max-content'; wordSets.forEach((x) => { wb.innerHTML = x; natW = Math.max(natW, wb.getBoundingClientRect().width + 2); }); wb.innerHTML = wordsNow; }
