@@ -2,7 +2,7 @@
 
 Owner rule (2026-11-13, CLAUDE.md "Fastest-implementation plan" item 2): the FIRST skill on a template gets the full critic.
 Every later skill on an ALREADY-PASSED template gets the machine gates plus a NARROW critic on its own content only, on a
-sample of pages. This is that narrow critic. RUBRIC.md "How a page counts as graded" → "Copy-light route" is the rule.
+sample of pages. This is that narrow critic (the owner switched it on for every skill it fits, 2026-12-31). RUBRIC.md "How a page counts as graded" → "Copy-light route" is the rule.
 
 The lead or lane fills the `<…>` fields and pastes the brief whole. The critic is a fresh `mq-opus-medium` sub-agent
 (no `model` argument: the profile pins it) that did not build the work.
@@ -16,13 +16,28 @@ Template: `<template>`. Anchor: `<anchor cat:skill>`, which passed this template
 ## Before you grade — the route must be valid
 
 1. `node tests/scripts/ws-precritic.cjs --skill <cat:skill> --copy-light --strict` ran on the lane branch merged with the
-   integration branch, and its table is green; the `ws-copy-light` row reads ELIGIBLE and names the anchor above. If the row
-   reads NOT ELIGIBLE, or is missing, STOP: this skill needs the full critic.
+   integration branch, and its table is green; the `ws-copy-light` row reads ELIGIBLE (= nominated) and names the anchor above.
+   If the row reads NOT ELIGIBLE, or is missing, STOP: this skill needs the full critic.
 2. The sample is `<logs>/copy-light-sample.json` (written by that run). Grade EXACTLY its pages: each entry
    `{n, role, size, seed, host, width, option, value, opts}` is one page (print: `role` at `size` with `seed`, `opts`; a screen
    host: `host` at `width` px with `opts`). Render exactly those pages with
    `node tests/scripts/ws-grade-render.cjs --sample <logs>/copy-light-sample.json --out <dir>` (one directory per page,
    `<skill>__ep<n>`, its meta.json naming the seed and width). Each page's key is part of the page.
+
+## Step 1 — same drawing? (before you grade anything)
+
+The tool only NOMINATES this skill; you decide. Open each of the skill's pages beside the anchor's same page (role, size, host,
+width): the plan rendered them under `critic-<n>-anchor/`; without a plan, render `<logs>/copy-light-sample-anchor.json` the same
+way. Look first at the drawings listed "to confirm by eye" (in the brief the plan
+wrote, or in the `ws-copy-light` row).
+
+- **Same drawing** = the same parts in the same places: only numbers, words, picture icons and the count of repeated parts differ.
+- **Different drawing** = a part added or missing (a carry row, a tick label, a third row, a dashed segment), another operator,
+  another kind of model or answer place. Name the part and the page, write `ESCALATE: full critic (different drawing: <part>)`
+  for this skill, add its escalate line to the grades file
+  (`{"skill":"<cat:skill>","escalate":"full critic: <part>"}`) and stop grading it. When in doubt it is different.
+
+Write one line per skill: `same drawing as <anchor>: yes | no (<part>, <page>)`.
 
 ## What you grade — the skill's OWN content only
 
@@ -48,15 +63,14 @@ these names to RUBRIC's.) **8 or more on all four criteria on every sampled page
 
 > **Legibility is scored.** Anything you notice that is small, hard to read, cramped, faint or thin (dots, digits, labels,
 > strokes, a tall narrow drawing in a wide cell) is a numbered defect with its criterion and hard cap, never an "unscored note".
-> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC "How a page counts as
-> graded".)
+> A page or host carrying one does not pass. (Owner, 2026-11-13; LESSONS_LEARNED process rule 10; RUBRIC section 4.1.)
 
 ## Escalation to a full critic
 
 **Any layout or drawing defect you find → this skill goes to a FULL critic** (RUBRIC route 1 at every size, role and host).
 A layout defect is anything the anchor's pass should have covered: overflow or a clipped cell, an empty band, a wrong size,
 stroke or grey, a slot shape, a host that cuts content, a legibility defect. File it with its criterion and cap, write
-`ESCALATE: full critic (<defect ids>)` at the top of the report, and still grade the content you saw. If the same defect is
+`ESCALATE: full critic (<defect ids>)` at the top of the report, add the skill's escalate line to the grades file, and still grade the content you saw. If the same defect is
 on the anchor's own renders, say so: the anchor's certificate may need re-grading (RUBRIC "a page below 8 fails the batch").
 
 ## Report

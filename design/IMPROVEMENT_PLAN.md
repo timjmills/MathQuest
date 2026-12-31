@@ -105,7 +105,7 @@ v20.4 applies its optional corrections. The current review state is in
 | 7 | Fewer lanes, each owning its files | **KEEP + extend** | per-lane status files; only the deploy step stamps index.html |
 | 8 | (new) Spec card per template / skill | ADD | builders read 3–5 KB of the right rules instead of 740 KB |
 | 9 | (new) Lint without a browser (the pure kit under node) | ADD | seconds instead of minutes for L3, L6, L10, text ≠ generator |
-| 10 | (new) Near-miss re-check | ADD | under the safeguards of §1.3 |
+| 10 | (new) Near-miss re-check | ADD | under the safeguards of §1.3; widened to every fix by the owner on 2026-12-31 (RUBRIC "Narrow re-check") |
 | 11 | (new) Builder report = precritic output | ADD | stops self-grades of 8 that critics mark 5–6 (L9) |
 | 12 | (new) Metrics per lane | ADD | so the next audit has numbers |
 

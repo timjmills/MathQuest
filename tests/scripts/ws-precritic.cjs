@@ -412,6 +412,9 @@ if (has('self-test')) {   // the mention matcher (lf-vocab 2026-11-13) - more ca
     const cl = spawnSync(process.execPath, [path.join(SCRIPTS, 'ws-copy-light.mjs'), '--self-test'], { cwd: ROOT, encoding: 'utf8' });
     const clLine = String(cl.stdout || '').trim().split('\n').pop();
     if (cl.status !== 0) { bad.push(['copy-light', clLine, 'OK']); console.log(String(cl.stdout || '').trim()); }
+    // ... the review split, the narrow re-check and the 8-or-more verdict (owner 2026-12-31) in ws-review-plan --self-test
+    const rv = spawnSync(process.execPath, [path.join(SCRIPTS, 'ws-review-plan.mjs'), '--self-test'], { cwd: ROOT, encoding: 'utf8' });
+    if (rv.status !== 0) { bad.push(['review-plan', String(rv.stdout || '').trim().split('\n').pop(), 'OK']); console.log(String(rv.stdout || '').trim()); }
     // ... and the drawing key's skeleton cases (critic lf-tools r2 D1) in ws-drawing-key --self-test
     const dk = spawnSync(process.execPath, [path.join(SCRIPTS, 'ws-drawing-key.mjs'), '--self-test'], { cwd: ROOT, encoding: 'utf8' });
     const dkLine = String(dk.stdout || '').trim().split('\n').pop();

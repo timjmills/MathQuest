@@ -7155,8 +7155,8 @@
     "state": "115 fields on 38 templates change the skeleton but not the key (stack.op '+' -> '-', stack.unknown, stack.regroup, ...)"
    },
    "pass": {
-    "commit": "fdc35fb99",
-    "state": "the key is template + the skeleton hash: 0 findings on 46 judged templates"
+    "commit": "895f31b1",
+    "state": "the key is template + the skeleton hash, and the skeleton keeps the signs: 0 findings (fdc35fb99, the pass state until review-speed, read x and ÷ as letters, so 6 fields such as fact.op changed the drawing but not its key)"
    },
    "command": "node tests/scripts/ws-drawing-key.mjs --root {root}",
    "expect": {
@@ -18374,6 +18374,46 @@
    "skills": [
     "number_sense:mixed_number_sense"
    ]
+  },
+  {
+   "id": "copy-light-glyph-mult-div",
+   "check": "critic lf-tools r3 E1: the drawing key read × and ÷ as letters, so division:div_facts (÷ facts) anchored multiplication:mult_facts (× facts); the two must not share a drawing",
+   "kind": "commit-pair",
+   "rule": "ws-drawing-skeleton glyphsOf keeps × and ÷ (read through ws-copy-light)",
+   "browser": false,
+   "fail": {
+    "commit": "65f4876d",
+    "state": "mult_facts shows anchor division:div_facts"
+   },
+   "pass": {
+    "commit": "895f31b1",
+    "state": "no anchor: × facts share no drawing with ÷ facts"
+   },
+   "command": "o=$(node {root}/tests/scripts/ws-copy-light.mjs --root {root} --skill multiplication:mult_facts 2>&1); echo \"$o\" | grep -q '^ws-copy-light: OK' && ! echo \"$o\" | grep -q 'anchor: division:div_facts' && echo 'glyphs: OK' || echo 'glyphs: FAIL'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "recheck-ruleset-lane-log",
+   "check": "owner 2026-12-31 (narrow re-checks): every lane appends its findings to LESSONS_LEARNED after a round; hashed whole, that made every score of the round stale and the next re-check graded all pages again. A lane log must not move the rule-set version; a new failure class must",
+   "kind": "commit-pair",
+   "rule": "ws-golden ruleSetVersion / gradingText (used by ws-grade-render --golden diff --recheck)",
+   "browser": false,
+   "fail": {
+    "commit": "65f4876d",
+    "state": "one appended lane-log line changes the rule-set version"
+   },
+   "pass": {
+    "commit": "895f31b1",
+    "state": "the lane log leaves it alone; an added failure-class row changes it"
+   },
+   "command": "node -e \"const fs=require('fs'),os=require('os'),path=require('path');const root=process.argv[1];const G=require(root+'/tests/lib/ws-golden.cjs');const t=fs.mkdtempSync(path.join(os.tmpdir(),'rs-'));for(const f of G.RULE_SET_FILES){fs.mkdirSync(path.dirname(path.join(t,f)),{recursive:true});fs.copyFileSync(path.join(root,f),path.join(t,f))}const L=path.join(t,'design/audit/LESSONS_LEARNED.md');const v0=G.ruleSetVersion(t).version;const s=fs.readFileSync(L,'utf8');fs.writeFileSync(L,s+'\\n## a lane round (log)\\n- one finding\\n');const v1=G.ruleSetVersion(t).version;fs.writeFileSync(L,s.replace('| L1 |','| L0 | new class | rule | check |\\n| L1 |'));const v2=G.ruleSetVersion(t).version;fs.rmSync(t,{recursive:true});console.log(v0===v1&&v0!==v2?'rule-set: OK':'rule-set: FAIL')\" {root} # tests/scripts/ws-grade-render.cjs",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   },
   {
    "id": "mult-size-presets",
