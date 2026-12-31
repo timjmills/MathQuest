@@ -16684,7 +16684,7 @@
    "kind": "commit-pair",
    "check": "REVIEW-VARIES (critic qreview r3): over 8 seeds a review skill deals more than one item",
    "rule": "ws-psc-review REVIEW-VARIES",
-   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-VARIES --skills addition:add_facts --sizes M",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-VARIES",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -16704,7 +16704,7 @@
    "kind": "commit-pair",
    "check": "REVIEW-FORM (critic qreview r4 F1, F3): over every skill the band can deal, the prompt says what this item asks",
    "rule": "ws-psc-review REVIEW-FORM",
-   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-FORM --skills multiplication:mult_facts --sizes L",
+   "command": "node tests/scripts/ws-psc-review.mjs --only REVIEW-FORM",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
