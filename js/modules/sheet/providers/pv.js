@@ -810,6 +810,56 @@ const compareDec = (missing, most) => Object.assign({}, COMPARE_WHOLE, {
     lessonSteps: ['Compare the whole parts.', 'Find the first different digit.', 'Write <,\u00a0>\u00a0or\u00a0=.'],
 });
 
+/** The worked steps of one compare item (whole or decimal), each with the marks it draws. */
+function compareSteps(q) {
+    const p = pvOf(q);
+    if (p.a === undefined) return [];
+    if (isDecimalItem(p)) {
+        const dd = decimalDecision(p.a, p.b);
+        const A = f(p.a), B = f(p.b);
+        const rel = (x, s2, y) => `${x}\u00a0${s2}\u00a0${y}`;
+        const answer = { slot: 'answer', value: String(q.ans) };
+        const win = Number(p.a) > Number(p.b) ? 'a' : 'b';
+        if (dd.kind === 'whole') {
+            return [step(`The whole parts differ: ${rel(fmt(dd.wa), dd.wa > dd.wb ? '>' : '<', fmt(dd.wb))}.`, [{ slot: 'win', value: win }]),
+                step(`Write ${rel(A, q.ans, B)}.`, [answer])];
+        }
+        if (dd.kind === 'equal') {
+            return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
+                step(`Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
+                step(`Write ${rel(A, '=', B)}.`, [answer])];
+        }
+        const wDigits = String(dd.wa).length;
+        const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
+        return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
+            step(`The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []),
+            step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: win }, answer])];
+    }
+    const d = compareDecision(p.a, p.b);
+    const A = f(p.a), B = f(p.b);
+    // (critic compare r3 N9, the wrap class a second time: EVERY relation a step writes is one unbreakable unit - "Write
+    // 501,765 > / 179,619." broke at band 999,999; ws-pv-compare-pages WRAP-SIGN runs the wide bands too)
+    const rel = (x, s, y) => `${x}\u00a0${s}\u00a0${y}`;
+    const count = { slot: 'count', value: `${d.la},${d.lb}` };
+    const answer = { slot: 'answer', value: String(q.ans) };
+    if (d.kind === 'length') {
+        return [step(`${A} has ${COUNT_WORD[d.la] || d.la} digits. ${B} has ${COUNT_WORD[d.lb] || d.lb}.`, [count]),
+            step(`More digits is bigger: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
+            step(`Write ${rel(A, q.ans, B)}.`, [answer])];
+    }
+    if (d.kind === 'equal') {
+        return [step(`Both have ${COUNT_WORD[d.la] || d.la} digits.`, [count]),
+            // (critic r2 N7: the step names the digits it judges, so the Guided cue - hintOf, the first step that names a number
+            // - is this step, the one that decides "=", never "Both have three digits.")
+            step(`Every digit is the same: ${A} and ${B}.`, [{ slot: 'digits', value: 'all' }]),
+            step(`Write ${rel(A, '=', B)}.`, [answer])];
+    }
+    return [step(`Both have ${COUNT_WORD[d.la] || d.la} digits.`, [count]),
+        // (critic r2: "7 >" / "5." broke over two lines - the sign is held to its digits with no-break spaces; ws-pv-compare-pages WRAP-SIGN)
+        step(`The ${d.place} digits differ: ${d.da}\u00a0${d.da > d.db ? '>' : '<'}\u00a0${d.db}.`, [{ slot: 'digits', value: String(d.i) }]),
+        step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: d.da > d.db ? 'a' : 'b' }, answer])];
+}
+
 registerSkill('placevalue:compare', {
     // (compare r4, critic r2 N1: an item M6 gets right - "=", a pair the ones place decides - names no error on purpose; a True
     // or False? False slot skips it, as Error analysis does, instead of printing it True: 12-33 % false, PT-TOF-1 asks 40-60 %)
@@ -837,53 +887,11 @@ registerSkill('placevalue:compare', {
             say: `${A} is ___ ${B}.`,
         };
     },
+    // (a whole-number item of a page that also deals decimals: its first step is the page's own - compare the whole parts - never a
+    // count of the digits, which is no rule for decimals)
     workedSteps: (q) => {
-        const p = pvOf(q);
-        if (p.a === undefined) return [];
-        if (isDecimalItem(p)) {
-            const dd = decimalDecision(p.a, p.b);
-            const A = f(p.a), B = f(p.b);
-            const rel = (x, s2, y) => `${x}\u00a0${s2}\u00a0${y}`;
-            const answer = { slot: 'answer', value: String(q.ans) };
-            const win = Number(p.a) > Number(p.b) ? 'a' : 'b';
-            if (dd.kind === 'whole') {
-                return [step(`The whole parts differ: ${rel(fmt(dd.wa), dd.wa > dd.wb ? '>' : '<', fmt(dd.wb))}.`, [{ slot: 'win', value: win }]),
-                    step(`Write ${rel(A, q.ans, B)}.`, [answer])];
-            }
-            if (dd.kind === 'equal') {
-                return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
-                    step(`Put a 0 on: ${fmt(dd.wa)}.${dd.fa.padEnd(dd.n, '0')} and ${fmt(dd.wb)}.${dd.fb.padEnd(dd.n, '0')} are the same.`, [{ slot: 'digits', value: 'all' }]),
-                    step(`Write ${rel(A, '=', B)}.`, [answer])];
-            }
-            const wDigits = String(dd.wa).length;
-            const both = dd.i < dd.fa.length && dd.i < dd.fb.length;
-            return [step(`Same whole part: ${fmt(dd.wa)}.`, []),
-                step(`The ${dd.place} digits differ: ${dd.da}\u00a0${dd.da > dd.db ? '>' : '<'}\u00a0${dd.db}.`, both ? [{ slot: 'digits', value: String(wDigits + dd.i) }] : []),
-                step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: win }, answer])];
-        }
-        const d = compareDecision(p.a, p.b);
-        const A = f(p.a), B = f(p.b);
-        // (critic compare r3 N9, the wrap class a second time: EVERY relation a step writes is one unbreakable unit - "Write
-        // 501,765 > / 179,619." broke at band 999,999; ws-pv-compare-pages WRAP-SIGN runs the wide bands too)
-        const rel = (x, s, y) => `${x}\u00a0${s}\u00a0${y}`;
-        const count = { slot: 'count', value: `${d.la},${d.lb}` };
-        const answer = { slot: 'answer', value: String(q.ans) };
-        if (d.kind === 'length') {
-            return [step(`${A} has ${COUNT_WORD[d.la] || d.la} digits. ${B} has ${COUNT_WORD[d.lb] || d.lb}.`, [count]),
-                step(`More digits is bigger: ${d.la > d.lb ? A : B}.`, [{ slot: 'win', value: d.la > d.lb ? 'a' : 'b' }]),
-                step(`Write ${rel(A, q.ans, B)}.`, [answer])];
-        }
-        if (d.kind === 'equal') {
-            return [step(`Both have ${COUNT_WORD[d.la] || d.la} digits.`, [count]),
-                // (critic r2 N7: the step names the digits it judges, so the Guided cue - hintOf, the first step that names a number
-                // - is this step, the one that decides "=", never "Both have three digits.")
-                step(`Every digit is the same: ${A} and ${B}.`, [{ slot: 'digits', value: 'all' }]),
-                step(`Write ${rel(A, '=', B)}.`, [answer])];
-        }
-        return [step(`Both have ${COUNT_WORD[d.la] || d.la} digits.`, [count]),
-            // (critic r2: "7 >" / "5." broke over two lines - the sign is held to its digits with no-break spaces; ws-pv-compare-pages WRAP-SIGN)
-            step(`The ${d.place} digits differ: ${d.da}\u00a0${d.da > d.db ? '>' : '<'}\u00a0${d.db}.`, [{ slot: 'digits', value: String(d.i) }]),
-            step(`Write ${rel(A, q.ans, B)}.`, [{ slot: 'win', value: d.da > d.db ? 'a' : 'b' }, answer])];
+        const steps = compareSteps(q);
+        return pvOf(q).decimals && !isDecimalItem(pvOf(q)) && steps.length ? [step('Compare the whole parts.', []), ...steps.slice(1)] : steps;
     },
     wrongAnswer: (q) => {
         const p = pvOf(q);

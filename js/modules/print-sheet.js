@@ -4786,7 +4786,7 @@ async function buildRoleSheet(n, metaOf) {
             // Error analysis never falls back to an "Answer:" line under the cell: the shown work
             // must sit in the cell's own slot, or the pupil sees two answer places (C1).
             // (one worked example on a page that ticks decimals models a decimal pair: the new thing, and what the teacher line says)
-            if (n.role === 'scripted-model' && pass < 3 && g.q && g.q.pv && g.q.pv.decimals && !(Number(g.q.pv.dp) > 0)) return false;
+            if (n.role === 'scripted-model' && pass < 3 && g.q && g.q.pv && g.q.pv.decimals && (!(Number(g.q.pv.dp) > 0) || String(g.q.pv.a).split('.')[0] !== String(g.q.pv.b).split('.')[0])) return false;   // (same whole part: all three steps happen)
             if (needsShow && (pass < 3 || strictShow) && !it.canShow()) return false;
             const rk = noRepeat ? repeatKeys(g.q) : null;
             const xk = noRepeat ? exactKeys(g.q) : null;

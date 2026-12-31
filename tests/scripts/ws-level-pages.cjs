@@ -106,6 +106,8 @@ const levelOf = (s) => { const d = (s.split('.')[1] || '').length; return { dp: 
         if (on('FOOT-CLEAR') && got.foot.length) bad.push(`FOOT-CLEAR ${at}: ${got.foot[0]}`);
         if (on('ZERO-RULE') && /^(lesson|guided|opener)$/.test(role)) {
             const says = /It is 0\./.test(got.text), can = (opts.dp || []).some((d) => d > 0) && !!opts.lengths && opts.lengths !== 'equal';
+            const uneven = got.pairs.filter((p) => p.length === 2 && p.some((x) => x.includes('.')) && (p[0].split('.')[1] || '').length !== (p[1].split('.')[1] || '').length);
+            if (uneven.length && !says) bad.push(`ZERO-RULE ${at}: asks ${uneven[0].join(' and ')} and never says "No digit there? It is 0."`);
             if (says !== can) bad.push(`ZERO-RULE ${at}: ${can ? 'pairs with a missing place, and no "No digit there? It is 0."' : 'the missing-0 step, and no pair that needs it'}`);
         }
         if (on('CELL-CLOSED') && got.spill.length) bad.push(`CELL-CLOSED ${at}: ${got.spill.slice(0, 2).join(', ')}`);
