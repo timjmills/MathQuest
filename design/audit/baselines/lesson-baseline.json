@@ -16,72 +16,6 @@
    }
   },
   {
-   "id": "add",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_facts",
-    "opts": {
-     "band": 10,
-     "constant": [
-      1,
-      2,
-      3
-     ]
-    }
-   }
-  },
-  {
-   "id": "add",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_facts",
-    "opts": {
-     "band": 10,
-     "constant": [
-      1,
-      2,
-      3
-     ]
-    }
-   }
-  },
-  {
-   "id": "add",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_facts",
-    "opts": {
-     "band": 10,
-     "constant": [
-      1,
-      2,
-      3
-     ]
-    }
-   }
-  },
-  {
-   "id": "sub",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_regroup"
-   }
-  },
-  {
-   "id": "sub",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_regroup"
-   }
-  },
-  {
-   "id": "sub",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_regroup"
-   }
-  },
-  {
    "id": "sub",
    "skill": {
     "categoryId": "subtraction",
@@ -90,48 +24,6 @@
   },
   {
    "id": "round",
-   "skill": {
-    "categoryId": "number_sense",
-    "skillId": "nearest_10"
-   }
-  },
-  {
-   "id": "round",
-   "skill": {
-    "categoryId": "number_sense",
-    "skillId": "nearest_10"
-   }
-  },
-  {
-   "id": "round",
-   "skill": {
-    "categoryId": "number_sense",
-    "skillId": "nearest_10"
-   }
-  },
-  {
-   "id": "round",
-   "skill": {
-    "categoryId": "number_sense",
-    "skillId": "nearest_10"
-   }
-  },
-  {
-   "id": "number_sense:nearest_10",
-   "skill": {
-    "categoryId": "number_sense",
-    "skillId": "nearest_10"
-   }
-  },
-  {
-   "id": "number_sense:nearest_10",
-   "skill": {
-    "categoryId": "number_sense",
-    "skillId": "nearest_10"
-   }
-  },
-  {
-   "id": "number_sense:nearest_10",
    "skill": {
     "categoryId": "number_sense",
     "skillId": "nearest_10"
@@ -152,73 +44,10 @@
    }
   },
   {
-   "id": "placevalue:identify",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "identify"
-   }
-  },
-  {
-   "id": "placevalue:identify",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "identify"
-   }
-  },
-  {
-   "id": "placevalue:identify",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "identify"
-   }
-  },
-  {
    "id": "placevalue:value",
    "skill": {
     "categoryId": "placevalue",
     "skillId": "value"
-   }
-  },
-  {
-   "id": "placevalue:value",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "value"
-   }
-  },
-  {
-   "id": "placevalue:value",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "value"
-   }
-  },
-  {
-   "id": "placevalue:value",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "value"
-   }
-  },
-  {
-   "id": "placevalue:expand",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "expand"
-   }
-  },
-  {
-   "id": "placevalue:expand",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "expand"
-   }
-  },
-  {
-   "id": "placevalue:expand",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "expand"
    }
   },
   {
@@ -236,48 +65,6 @@
    }
   },
   {
-   "id": "placevalue:combine",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "combine"
-   }
-  },
-  {
-   "id": "placevalue:combine",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "combine"
-   }
-  },
-  {
-   "id": "placevalue:combine",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "combine"
-   }
-  },
-  {
-   "id": "placevalue:unit_form",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "unit_form"
-   }
-  },
-  {
-   "id": "placevalue:unit_form",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "unit_form"
-   }
-  },
-  {
-   "id": "placevalue:unit_form",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "unit_form"
-   }
-  },
-  {
    "id": "placevalue:unit_form",
    "skill": {
     "categoryId": "placevalue",
@@ -292,45 +79,10 @@
    }
   },
   {
-   "id": "placevalue:compare",
+   "id": "placevalue:compare_to_ten_million",
    "skill": {
     "categoryId": "placevalue",
-    "skillId": "compare"
-   }
-  },
-  {
-   "id": "placevalue:compare",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "compare"
-   }
-  },
-  {
-   "id": "placevalue:compare",
-   "skill": {
-    "categoryId": "placevalue",
-    "skillId": "compare"
-   }
-  },
-  {
-   "id": "composing:number_word_form",
-   "skill": {
-    "categoryId": "composing",
-    "skillId": "number_word_form"
-   }
-  },
-  {
-   "id": "composing:number_word_form",
-   "skill": {
-    "categoryId": "composing",
-    "skillId": "number_word_form"
-   }
-  },
-  {
-   "id": "composing:number_word_form",
-   "skill": {
-    "categoryId": "composing",
-    "skillId": "number_word_form"
+    "skillId": "compare_to_ten_million"
    }
   },
   {
@@ -348,73 +100,10 @@
    }
   },
   {
-   "id": "addition:add_facts",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_facts"
-   }
-  },
-  {
-   "id": "addition:add_facts",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_facts"
-   }
-  },
-  {
-   "id": "addition:add_facts",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_facts"
-   }
-  },
-  {
    "id": "subtraction:sub_100_regroup",
    "skill": {
     "categoryId": "subtraction",
     "skillId": "sub_100_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_50_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_50_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_50_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_50_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_50_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_50_no_regroup"
    }
   },
   {
@@ -432,73 +121,10 @@
    }
   },
   {
-   "id": "subtraction:sub_100_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100_no_regroup"
-   }
-  },
-  {
    "id": "subtraction:sub_2d_1d",
    "skill": {
     "categoryId": "subtraction",
     "skillId": "sub_2d_1d"
-   }
-  },
-  {
-   "id": "subtraction:sub_2d_1d",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_2d_1d"
-   }
-  },
-  {
-   "id": "subtraction:sub_2d_1d",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_2d_1d"
-   }
-  },
-  {
-   "id": "subtraction:sub_2d_1d",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_2d_1d"
-   }
-  },
-  {
-   "id": "subtraction:sub_1k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_1k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_1k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_1k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_1k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_1k_no_regroup"
    }
   },
   {
@@ -516,73 +142,10 @@
    }
   },
   {
-   "id": "subtraction:sub_10k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_10k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_10k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_10k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_10k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_10k_no_regroup"
-   }
-  },
-  {
    "id": "subtraction:sub_100k_no_regroup",
    "skill": {
     "categoryId": "subtraction",
     "skillId": "sub_100k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_100k_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_100k_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_1m_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_1m_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_1m_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_1m_no_regroup"
-   }
-  },
-  {
-   "id": "subtraction:sub_1m_no_regroup",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_1m_no_regroup"
    }
   },
   {
@@ -600,73 +163,10 @@
    }
   },
   {
-   "id": "multiplication:mult_4by1_column",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_4by1_column"
-   }
-  },
-  {
-   "id": "multiplication:mult_4by1_column",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_4by1_column"
-   }
-  },
-  {
-   "id": "multiplication:mult_4by1_column",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_4by1_column"
-   }
-  },
-  {
    "id": "multiplication:area_model_2by2",
    "skill": {
     "categoryId": "multiplication",
     "skillId": "area_model_2by2"
-   }
-  },
-  {
-   "id": "multiplication:area_model_2by2",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_2by2"
-   }
-  },
-  {
-   "id": "multiplication:area_model_2by2",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_2by2"
-   }
-  },
-  {
-   "id": "multiplication:area_model_2by2",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_2by2"
-   }
-  },
-  {
-   "id": "multiplication:mult_2by2_standard",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_2by2_standard"
-   }
-  },
-  {
-   "id": "multiplication:mult_2by2_standard",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_2by2_standard"
-   }
-  },
-  {
-   "id": "multiplication:mult_2by2_standard",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_2by2_standard"
    }
   },
   {
@@ -684,73 +184,10 @@
    }
   },
   {
-   "id": "multiplication:mult_3by2_standard",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_3by2_standard"
-   }
-  },
-  {
-   "id": "multiplication:mult_3by2_standard",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_3by2_standard"
-   }
-  },
-  {
-   "id": "multiplication:mult_3by2_standard",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_3by2_standard"
-   }
-  },
-  {
    "id": "algebra:function_table_easy",
    "skill": {
     "categoryId": "algebra",
     "skillId": "function_table_easy"
-   }
-  },
-  {
-   "id": "algebra:function_table_easy",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "function_table_easy"
-   }
-  },
-  {
-   "id": "algebra:function_table_easy",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "function_table_easy"
-   }
-  },
-  {
-   "id": "algebra:function_table_easy",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "function_table_easy"
-   }
-  },
-  {
-   "id": "patterns:number_patterns_rule",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "number_patterns_rule"
-   }
-  },
-  {
-   "id": "patterns:number_patterns_rule",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "number_patterns_rule"
-   }
-  },
-  {
-   "id": "patterns:number_patterns_rule",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "number_patterns_rule"
    }
   },
   {
@@ -768,73 +205,10 @@
    }
   },
   {
-   "id": "patterns:notice_patterns",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "notice_patterns"
-   }
-  },
-  {
-   "id": "patterns:notice_patterns",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "notice_patterns"
-   }
-  },
-  {
-   "id": "patterns:notice_patterns",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "notice_patterns"
-   }
-  },
-  {
    "id": "patterns:pattern_features",
    "skill": {
     "categoryId": "patterns",
     "skillId": "pattern_features"
-   }
-  },
-  {
-   "id": "patterns:pattern_features",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "pattern_features"
-   }
-  },
-  {
-   "id": "patterns:pattern_features",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "pattern_features"
-   }
-  },
-  {
-   "id": "patterns:pattern_features",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "pattern_features"
-   }
-  },
-  {
-   "id": "patterns:growing_shape_patterns",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "growing_shape_patterns"
-   }
-  },
-  {
-   "id": "patterns:growing_shape_patterns",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "growing_shape_patterns"
-   }
-  },
-  {
-   "id": "patterns:growing_shape_patterns",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "growing_shape_patterns"
    }
   },
   {
@@ -852,73 +226,10 @@
    }
   },
   {
-   "id": "patterns:follow_given_rule",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "follow_given_rule"
-   }
-  },
-  {
-   "id": "patterns:follow_given_rule",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "follow_given_rule"
-   }
-  },
-  {
-   "id": "patterns:follow_given_rule",
-   "skill": {
-    "categoryId": "patterns",
-    "skillId": "follow_given_rule"
-   }
-  },
-  {
    "id": "algebra:multi_step_word",
    "skill": {
     "categoryId": "algebra",
     "skillId": "multi_step_word"
-   }
-  },
-  {
-   "id": "algebra:multi_step_word",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "multi_step_word"
-   }
-  },
-  {
-   "id": "algebra:multi_step_word",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "multi_step_word"
-   }
-  },
-  {
-   "id": "algebra:multi_step_word",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "multi_step_word"
-   }
-  },
-  {
-   "id": "algebra:multi_step_word_plain",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "multi_step_word_plain"
-   }
-  },
-  {
-   "id": "algebra:multi_step_word_plain",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "multi_step_word_plain"
-   }
-  },
-  {
-   "id": "algebra:multi_step_word_plain",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "multi_step_word_plain"
    }
   },
   {
@@ -936,73 +247,10 @@
    }
   },
   {
-   "id": "algebra:two_step_mult_div_first",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_mult_div_first"
-   }
-  },
-  {
-   "id": "algebra:two_step_mult_div_first",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_mult_div_first"
-   }
-  },
-  {
-   "id": "algebra:two_step_mult_div_first",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_mult_div_first"
-   }
-  },
-  {
    "id": "algebra:two_step_add_then_mult",
    "skill": {
     "categoryId": "algebra",
     "skillId": "two_step_add_then_mult"
-   }
-  },
-  {
-   "id": "algebra:two_step_add_then_mult",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_add_then_mult"
-   }
-  },
-  {
-   "id": "algebra:two_step_add_then_mult",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_add_then_mult"
-   }
-  },
-  {
-   "id": "algebra:two_step_add_then_mult",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_add_then_mult"
-   }
-  },
-  {
-   "id": "algebra:two_step_add_then_div",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_add_then_div"
-   }
-  },
-  {
-   "id": "algebra:two_step_add_then_div",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_add_then_div"
-   }
-  },
-  {
-   "id": "algebra:two_step_add_then_div",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_add_then_div"
    }
   },
   {
@@ -1020,73 +268,10 @@
    }
   },
   {
-   "id": "algebra:two_step_letter_equation",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_letter_equation"
-   }
-  },
-  {
-   "id": "algebra:two_step_letter_equation",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_letter_equation"
-   }
-  },
-  {
-   "id": "algebra:two_step_letter_equation",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_letter_equation"
-   }
-  },
-  {
    "id": "algebra:two_step_estimate_check",
    "skill": {
     "categoryId": "algebra",
     "skillId": "two_step_estimate_check"
-   }
-  },
-  {
-   "id": "algebra:two_step_estimate_check",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_estimate_check"
-   }
-  },
-  {
-   "id": "algebra:two_step_estimate_check",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_estimate_check"
-   }
-  },
-  {
-   "id": "algebra:two_step_estimate_check",
-   "skill": {
-    "categoryId": "algebra",
-    "skillId": "two_step_estimate_check"
-   }
-  },
-  {
-   "id": "addition:add_wp_10",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_10"
-   }
-  },
-  {
-   "id": "addition:add_wp_10",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_10"
-   }
-  },
-  {
-   "id": "addition:add_wp_10",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_10"
    }
   },
   {
@@ -1104,73 +289,10 @@
    }
   },
   {
-   "id": "addition:add_wp_10_plain",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_10_plain"
-   }
-  },
-  {
-   "id": "addition:add_wp_10_plain",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_10_plain"
-   }
-  },
-  {
-   "id": "addition:add_wp_10_plain",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_10_plain"
-   }
-  },
-  {
    "id": "subtraction:sub_wp_10",
    "skill": {
     "categoryId": "subtraction",
     "skillId": "sub_wp_10"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_10",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_10"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_10",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_10"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_10",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_10"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_10_plain",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_10_plain"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_10_plain",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_10_plain"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_10_plain",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_10_plain"
    }
   },
   {
@@ -1188,73 +310,10 @@
    }
   },
   {
-   "id": "addition:add_wp_20",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_20"
-   }
-  },
-  {
-   "id": "addition:add_wp_20",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_20"
-   }
-  },
-  {
-   "id": "addition:add_wp_20",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_20"
-   }
-  },
-  {
    "id": "addition:add_wp_20_plain",
    "skill": {
     "categoryId": "addition",
     "skillId": "add_wp_20_plain"
-   }
-  },
-  {
-   "id": "addition:add_wp_20_plain",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_20_plain"
-   }
-  },
-  {
-   "id": "addition:add_wp_20_plain",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_20_plain"
-   }
-  },
-  {
-   "id": "addition:add_wp_20_plain",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "add_wp_20_plain"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_20",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_20"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_20",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_20"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_20",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_20"
    }
   },
   {
@@ -1272,73 +331,10 @@
    }
   },
   {
-   "id": "subtraction:sub_wp_20_plain",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_20_plain"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_20_plain",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_20_plain"
-   }
-  },
-  {
-   "id": "subtraction:sub_wp_20_plain",
-   "skill": {
-    "categoryId": "subtraction",
-    "skillId": "sub_wp_20_plain"
-   }
-  },
-  {
    "id": "addition:fact_family_sort",
    "skill": {
     "categoryId": "addition",
     "skillId": "fact_family_sort"
-   }
-  },
-  {
-   "id": "addition:fact_family_sort",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "fact_family_sort"
-   }
-  },
-  {
-   "id": "addition:fact_family_sort",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "fact_family_sort"
-   }
-  },
-  {
-   "id": "addition:fact_family_sort",
-   "skill": {
-    "categoryId": "addition",
-    "skillId": "fact_family_sort"
-   }
-  },
-  {
-   "id": "division:div_facts",
-   "skill": {
-    "categoryId": "division",
-    "skillId": "div_facts"
-   }
-  },
-  {
-   "id": "division:div_facts",
-   "skill": {
-    "categoryId": "division",
-    "skillId": "div_facts"
-   }
-  },
-  {
-   "id": "division:div_facts",
-   "skill": {
-    "categoryId": "division",
-    "skillId": "div_facts"
    }
   },
   {
@@ -1356,73 +352,10 @@
    }
   },
   {
-   "id": "multiplication:arrays_groups",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "arrays_groups"
-   }
-  },
-  {
-   "id": "multiplication:arrays_groups",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "arrays_groups"
-   }
-  },
-  {
-   "id": "multiplication:arrays_groups",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "arrays_groups"
-   }
-  },
-  {
    "id": "multiplication:count_by_tables",
    "skill": {
     "categoryId": "multiplication",
     "skillId": "count_by_tables"
-   }
-  },
-  {
-   "id": "multiplication:count_by_tables",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "count_by_tables"
-   }
-  },
-  {
-   "id": "multiplication:count_by_tables",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "count_by_tables"
-   }
-  },
-  {
-   "id": "multiplication:count_by_tables",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "count_by_tables"
-   }
-  },
-  {
-   "id": "multiplication:mult_properties",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_properties"
-   }
-  },
-  {
-   "id": "multiplication:mult_properties",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_properties"
-   }
-  },
-  {
-   "id": "multiplication:mult_properties",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "mult_properties"
    }
   },
   {
@@ -1440,48 +373,6 @@
    }
   },
   {
-   "id": "vocabulary:vocab_grade_pictures",
-   "skill": {
-    "categoryId": "vocabulary",
-    "skillId": "vocab_grade_pictures"
-   }
-  },
-  {
-   "id": "vocabulary:vocab_grade_pictures",
-   "skill": {
-    "categoryId": "vocabulary",
-    "skillId": "vocab_grade_pictures"
-   }
-  },
-  {
-   "id": "vocabulary:vocab_grade_pictures",
-   "skill": {
-    "categoryId": "vocabulary",
-    "skillId": "vocab_grade_pictures"
-   }
-  },
-  {
-   "id": "vocabulary:vocab_pick3_words",
-   "skill": {
-    "categoryId": "vocabulary",
-    "skillId": "vocab_pick3_words"
-   }
-  },
-  {
-   "id": "vocabulary:vocab_pick3_words",
-   "skill": {
-    "categoryId": "vocabulary",
-    "skillId": "vocab_pick3_words"
-   }
-  },
-  {
-   "id": "vocabulary:vocab_pick3_words",
-   "skill": {
-    "categoryId": "vocabulary",
-    "skillId": "vocab_pick3_words"
-   }
-  },
-  {
    "id": "vocabulary:vocab_pick3_words",
    "skill": {
     "categoryId": "vocabulary",
@@ -1493,48 +384,6 @@
    "skill": {
     "categoryId": "multiplication",
     "skillId": "area_model_4by1"
-   }
-  },
-  {
-   "id": "multiplication:area_model_4by1",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_4by1"
-   }
-  },
-  {
-   "id": "multiplication:area_model_4by1",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_4by1"
-   }
-  },
-  {
-   "id": "multiplication:area_model_4by1",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_4by1"
-   }
-  },
-  {
-   "id": "multiplication:area_model_3by2",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_3by2"
-   }
-  },
-  {
-   "id": "multiplication:area_model_3by2",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_3by2"
-   }
-  },
-  {
-   "id": "multiplication:area_model_3by2",
-   "skill": {
-    "categoryId": "multiplication",
-    "skillId": "area_model_3by2"
    }
   },
   {
@@ -1913,46 +762,86 @@
  "placevalue:unit_form/L/1/key-p4": "41e3fe2e037f6e542b7a4734e1d7cf0f139bff0d",
  "placevalue:unit_form/L/1/pupilHtml": "021916de95b2c12b545cba45ffba638dce8b0673",
  "placevalue:unit_form/L/1/keyHtml": "17e3b957a5c63df1f8ead2f2d3be53bd3c45662d",
- "placevalue:compare/M/4242/pupil-p1": "9fb09b026f35b80bbe6fe01bb04c73b849860210",
- "placevalue:compare/M/4242/pupil-p2": "30dd95c5f68d757026a0d7876c008dde038cd274",
- "placevalue:compare/M/4242/pupil-p3": "f56145d576d05a9822a3f23b88fe500ae5d6c2e1",
- "placevalue:compare/M/4242/pupil-p4": "17933a2697213b47e45dfa80b6b894385231b894",
- "placevalue:compare/M/4242/key-p1": "33c9da49ac940011f98391055e9bf6e003f4e317",
- "placevalue:compare/M/4242/key-p2": "cdab296772add9f74c01741d53efc384f87284bd",
- "placevalue:compare/M/4242/key-p3": "97071738e9a82356b66f0e3d70e02bfdf4663849",
- "placevalue:compare/M/4242/key-p4": "0bea0d181eb0a5fc814873248bced9ce9169f937",
- "placevalue:compare/M/4242/pupilHtml": "533189730ac0192696ef3c4e65ae5c3d1972e189",
- "placevalue:compare/M/4242/keyHtml": "59c4612836a1e40d23cd956d67479f706b454c20",
- "placevalue:compare/M/1/pupil-p1": "0ff60224ab5c60db3b32ff2fbd2ba13bde586c75",
- "placevalue:compare/M/1/pupil-p2": "5c2727e081ab7e895d54af30ce9853977083eaa6",
- "placevalue:compare/M/1/pupil-p3": "c4a4aba60d68e2497398a2a9fb210c78cbb09287",
- "placevalue:compare/M/1/pupil-p4": "e38deda1a5c4da1c8d40b530de08d2025f49538b",
- "placevalue:compare/M/1/key-p1": "cd0fac4a260e8d711dcefcbb9d5e592b2d423759",
- "placevalue:compare/M/1/key-p2": "5e746531b61b21cc880b6d134471aee617269e9a",
- "placevalue:compare/M/1/key-p3": "cdbc792985d9adc0085615959db6ab7eeb6bdfb1",
- "placevalue:compare/M/1/key-p4": "d4ff4df738c23bfa5093cbce5dcb963e3e7666da",
- "placevalue:compare/M/1/pupilHtml": "21fdb97658bfdf3180b3e6a63c370a2f93f396e5",
- "placevalue:compare/M/1/keyHtml": "c2784d38052870b71db95b16b06d2afc4c648c1b",
- "placevalue:compare/L/4242/pupil-p1": "9fb09b026f35b80bbe6fe01bb04c73b849860210",
- "placevalue:compare/L/4242/pupil-p2": "e0140b7248f045957a4cbd0ba667a41758842a6b",
- "placevalue:compare/L/4242/pupil-p3": "f56145d576d05a9822a3f23b88fe500ae5d6c2e1",
- "placevalue:compare/L/4242/pupil-p4": "be4bcd2a812b75a5a369c4a6aba3c1fa1b5b0177",
- "placevalue:compare/L/4242/key-p1": "33c9da49ac940011f98391055e9bf6e003f4e317",
- "placevalue:compare/L/4242/key-p2": "b4c820b479e0692f83b1907cf8907f3dce6c4b36",
- "placevalue:compare/L/4242/key-p3": "97071738e9a82356b66f0e3d70e02bfdf4663849",
- "placevalue:compare/L/4242/key-p4": "3a20fdbb66407738ffcaa115c6d1dc23acf3b2b6",
- "placevalue:compare/L/4242/pupilHtml": "7dac60fd62d5e6956dd0d7eec8c348f9e493c6d0",
- "placevalue:compare/L/4242/keyHtml": "dab4fb6a81a7c868ff2eadd3dd8492d099620f2e",
- "placevalue:compare/L/1/pupil-p1": "0ff60224ab5c60db3b32ff2fbd2ba13bde586c75",
- "placevalue:compare/L/1/pupil-p2": "d68209b7cd5530e43937e9b36607a7b631582490",
- "placevalue:compare/L/1/pupil-p3": "c4a4aba60d68e2497398a2a9fb210c78cbb09287",
- "placevalue:compare/L/1/pupil-p4": "ea32a99895a4f13c43b3e8218a0231d6ba4f3be8",
- "placevalue:compare/L/1/key-p1": "cd0fac4a260e8d711dcefcbb9d5e592b2d423759",
- "placevalue:compare/L/1/key-p2": "9bcd54c7ff4f8ff891e061697419e73bf1dff3fe",
- "placevalue:compare/L/1/key-p3": "cdbc792985d9adc0085615959db6ab7eeb6bdfb1",
- "placevalue:compare/L/1/key-p4": "1b05247f969973a5d40914140ad1d094e0005535",
- "placevalue:compare/L/1/pupilHtml": "65ef40b7e0f1a8f900f21d42a6e59e2aad1f5cfb",
- "placevalue:compare/L/1/keyHtml": "0f2f7c73090ddc716b33f8f4b4a52d21bc60b1eb",
+ "placevalue:compare/M/4242/pupil-p1": "e35b2e90013f4690664eca77de9e34a8807a86cb",
+ "placevalue:compare/M/4242/pupil-p2": "b68e6140375ebba12513f44c8ecf8334760efc6f",
+ "placevalue:compare/M/4242/pupil-p3": "00fd50a56cabe8cceaac811ead794f93ad4ec565",
+ "placevalue:compare/M/4242/pupil-p4": "c0a97e010d3be31ffb36278e8f905d7b5d3a2f26",
+ "placevalue:compare/M/4242/key-p1": "c14d4f4c7140ec3689a163f52c68e81e1dad0959",
+ "placevalue:compare/M/4242/key-p2": "054e2ae9c7d37b3c7fd5ffb3bf3d464d63104ca2",
+ "placevalue:compare/M/4242/key-p3": "68700359c1fb7b565a27b7cdf36ca8818efcf3e6",
+ "placevalue:compare/M/4242/key-p4": "69383b1b610fdb3f26ad02a8418e3377e32e1591",
+ "placevalue:compare/M/4242/pupilHtml": "4c64d5682af61da65aa4af6f253ffd0f8ab29246",
+ "placevalue:compare/M/4242/keyHtml": "c9cf6502c55de95e0cd97ccb24aa26eda696b7fd",
+ "placevalue:compare/M/1/pupil-p1": "0fe2e4d7c05226470184402b98f1fd91bbbf0eb3",
+ "placevalue:compare/M/1/pupil-p2": "0825f24adb6e2519b72f0389ec502b0beae8b06b",
+ "placevalue:compare/M/1/pupil-p3": "8623f53349ba8c296ec715876691706fd59b2de5",
+ "placevalue:compare/M/1/pupil-p4": "6607ad567efb502a00e54b0478098b28b4104904",
+ "placevalue:compare/M/1/key-p1": "7799932224d77f0987064fc01dd2e1be81e51ddc",
+ "placevalue:compare/M/1/key-p2": "33e4b00065aa0b2b5796cf4f33cd23760956ae47",
+ "placevalue:compare/M/1/key-p3": "701521dc88605f2ff95b53e861e2a754c13b3d5a",
+ "placevalue:compare/M/1/key-p4": "fc5fd6d8f0c7273cc64f85a318b184b3430b1e94",
+ "placevalue:compare/M/1/pupilHtml": "54c0f1eadf5fed9967caeab04957764214dfbf97",
+ "placevalue:compare/M/1/keyHtml": "e19cc4ab6abc0dc4ba09356d07a2f9509fc481f4",
+ "placevalue:compare/L/4242/pupil-p1": "e35b2e90013f4690664eca77de9e34a8807a86cb",
+ "placevalue:compare/L/4242/pupil-p2": "4a5f618fc14bc4681f7b36c63e6fc8b1deeae2f0",
+ "placevalue:compare/L/4242/pupil-p3": "cf3d097cf77a32c1179c485ecdf3825596943c70",
+ "placevalue:compare/L/4242/pupil-p4": "ae8bc208c64ed7e35702ef149eb340f16ac5be3e",
+ "placevalue:compare/L/4242/key-p1": "c14d4f4c7140ec3689a163f52c68e81e1dad0959",
+ "placevalue:compare/L/4242/key-p2": "3426fdbd3050e80d795fb02837f5e253d169f02b",
+ "placevalue:compare/L/4242/key-p3": "6a33ff14d5d0cd9f7316f4cacdbe9cd72968218f",
+ "placevalue:compare/L/4242/key-p4": "035a3d3201f0b080cb0a28ee2d4916114cc4f274",
+ "placevalue:compare/L/4242/pupilHtml": "a9ca6257f98f82cb9a7f560955208a3b574e91f1",
+ "placevalue:compare/L/4242/keyHtml": "fb14895de6393c0c0adaf936e6212797e2a969e4",
+ "placevalue:compare/L/1/pupil-p1": "0fe2e4d7c05226470184402b98f1fd91bbbf0eb3",
+ "placevalue:compare/L/1/pupil-p2": "4bf79207dc20a7c3653f4047ea699b24dd4712ba",
+ "placevalue:compare/L/1/pupil-p3": "940e26ffe15cce8940c4a45fe50c5f538a6649ac",
+ "placevalue:compare/L/1/pupil-p4": "e8cd67958814748e42226bf010196ec66e00ef02",
+ "placevalue:compare/L/1/key-p1": "7799932224d77f0987064fc01dd2e1be81e51ddc",
+ "placevalue:compare/L/1/key-p2": "66efd275f7dab7860aa0a2a7945a8f2da004cbad",
+ "placevalue:compare/L/1/key-p3": "fc46550670e13a06c892011b3d4a3e9c8144b8d5",
+ "placevalue:compare/L/1/key-p4": "5ca5209dfdb9539e0502d6467f5ec37b0b92a48d",
+ "placevalue:compare/L/1/pupilHtml": "c09376bca79c3994c4b9d69623fc7c7c28d233df",
+ "placevalue:compare/L/1/keyHtml": "51e5c0a71ff2656f04093b8ed6e923dfdfcf1fc4",
+ "placevalue:compare_to_ten_million/M/4242/pupil-p1": "1e8fabd8775e6a4e881a6fda19bb3c8a7f74d080",
+ "placevalue:compare_to_ten_million/M/4242/pupil-p2": "e6c139d602c9850c0efd4b78dfe0dcdb501b5d38",
+ "placevalue:compare_to_ten_million/M/4242/pupil-p3": "013f35dffe6f214cd7ae19fa326e5033f6f8afd4",
+ "placevalue:compare_to_ten_million/M/4242/pupil-p4": "8f688995c2dd00b3eb16fec5079797adcb574d24",
+ "placevalue:compare_to_ten_million/M/4242/key-p1": "6f73d740fab998895004ea2efe9b6f76c6dcd3f9",
+ "placevalue:compare_to_ten_million/M/4242/key-p2": "aa4a4b05b14b60386ef67ce07f7da2653a0b038c",
+ "placevalue:compare_to_ten_million/M/4242/key-p3": "33c9be0956128fb554dff990ae1163b8bf7b6881",
+ "placevalue:compare_to_ten_million/M/4242/key-p4": "0fca563106753fa895c2e3e62422418f5abb0c5a",
+ "placevalue:compare_to_ten_million/M/4242/pupilHtml": "d3eef25f56358479dc56e3ace18f9aecebdb2d26",
+ "placevalue:compare_to_ten_million/M/4242/keyHtml": "3fe94a18f51a66b235cc5b8933bda4f1132136b0",
+ "placevalue:compare_to_ten_million/M/1/pupil-p1": "08a8ea6897a6c68a9ce594c72fee21eefadce02b",
+ "placevalue:compare_to_ten_million/M/1/pupil-p2": "a34b09b304c3c2380cccc7d9fe67900fe0805d3f",
+ "placevalue:compare_to_ten_million/M/1/pupil-p3": "a3482676a1013b051d2d357f4e7cb46ee6570ba3",
+ "placevalue:compare_to_ten_million/M/1/pupil-p4": "c551fa57ca123e7331035d3c19c4710abcb7f451",
+ "placevalue:compare_to_ten_million/M/1/key-p1": "14e72eede9a08a09e1a6f05f5f7cbd220e38d4c4",
+ "placevalue:compare_to_ten_million/M/1/key-p2": "70dddfb716a16fb2af971e1b00af7f4f9b5e0530",
+ "placevalue:compare_to_ten_million/M/1/key-p3": "62eb61d795b0a86f1018beef3d6c6a1ecb594afa",
+ "placevalue:compare_to_ten_million/M/1/key-p4": "4fdda97cfc6bc1fcd355f3a9701bfb96709988c5",
+ "placevalue:compare_to_ten_million/M/1/pupilHtml": "b3d80a42db23d46ee6e8a9eb9718a6be40156e53",
+ "placevalue:compare_to_ten_million/M/1/keyHtml": "5fa26c30052b42c55e0ad9d61d14611fd3aa9e2f",
+ "placevalue:compare_to_ten_million/L/4242/pupil-p1": "1e8fabd8775e6a4e881a6fda19bb3c8a7f74d080",
+ "placevalue:compare_to_ten_million/L/4242/pupil-p2": "c426bf8e2e60be30a818ee80b85d55873cfd1a29",
+ "placevalue:compare_to_ten_million/L/4242/pupil-p3": "f4721cbb8b103c73fec486889cc9aadf96e422e1",
+ "placevalue:compare_to_ten_million/L/4242/pupil-p4": "36f459bdde6193fe0ee6ff87992d38fb1f2e8dc2",
+ "placevalue:compare_to_ten_million/L/4242/key-p1": "6f73d740fab998895004ea2efe9b6f76c6dcd3f9",
+ "placevalue:compare_to_ten_million/L/4242/key-p2": "df3fdd6822df3b257ad9ad6599cff05f9ec11118",
+ "placevalue:compare_to_ten_million/L/4242/key-p3": "2edf9eaff0712b01ec3261c5a986f776e03524c5",
+ "placevalue:compare_to_ten_million/L/4242/key-p4": "677c261834bc8757e08ca06c3f1d28e2df230cfd",
+ "placevalue:compare_to_ten_million/L/4242/pupilHtml": "cb66a3f5029f55c98300f5fa4abefb04fd968889",
+ "placevalue:compare_to_ten_million/L/4242/keyHtml": "07b4d117d219ba88f90b13343c8f0889a70b6cb2",
+ "placevalue:compare_to_ten_million/L/1/pupil-p1": "08a8ea6897a6c68a9ce594c72fee21eefadce02b",
+ "placevalue:compare_to_ten_million/L/1/pupil-p2": "c348535028bf2b1a19ec6db0718632f79dbb3a76",
+ "placevalue:compare_to_ten_million/L/1/pupil-p3": "0572cc8594b8014ad2478c3550b20e3fa0df4b49",
+ "placevalue:compare_to_ten_million/L/1/pupil-p4": "4ec258fb320d8f79872f229a089f679bc228ed3e",
+ "placevalue:compare_to_ten_million/L/1/key-p1": "14e72eede9a08a09e1a6f05f5f7cbd220e38d4c4",
+ "placevalue:compare_to_ten_million/L/1/key-p2": "5cc1fdf748644eaca373a3940065ffd77e52b2b4",
+ "placevalue:compare_to_ten_million/L/1/key-p3": "13597e5f47f9b3882a4acdb976a42aad295bd210",
+ "placevalue:compare_to_ten_million/L/1/key-p4": "db2b542cffc7da693a952f1e1d5153ba01455f3a",
+ "placevalue:compare_to_ten_million/L/1/pupilHtml": "5299abf68edf0c9f36a143f2482668b4fb9e6e66",
+ "placevalue:compare_to_ten_million/L/1/keyHtml": "12db893489bbaf65beda2d2a5460e8ad1f3cdb38",
  "composing:number_word_form/M/4242/pupil-p1": "bb143d7ec4b4684732481fcdbe55592c46021bff",
  "composing:number_word_form/M/4242/pupil-p2": "4a6de3a32f12fb63da6b386183a7c704938a9711",
  "composing:number_word_form/M/4242/pupil-p3": "985478df69688e8e36862028d9f06e8ba66a1fd0",
