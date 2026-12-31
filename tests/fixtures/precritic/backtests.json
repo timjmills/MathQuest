@@ -16420,6 +16420,186 @@
    }
   },
   {
+   "id": "wrmsend-send-what",
+   "check": "SEND-WHAT: each What-to-send choice x Print / Share / Tray / Set receives exactly the stated items with their options; labels and toasts name what goes (1280 clicks, 820 taps)",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-WHAT (lf-wrmsend, owner ruling A34)",
+   "browser": true,
+   "fail": {
+    "commit": "48bca8da2",
+    "state": "master: no What-to-send choice; Print / Share / Add to tray send only the ticked skills, no Add to a set"
+   },
+   "pass": {
+    "commit": "62b4b036b",
+    "state": "the choice, the labels, the four actions and the toasts"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send what",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-set-lesson",
+   "check": "SET-LESSON: a set holding a lesson round-trips (reload, Home, My sets, play, link encode/decode); old sets and old links load unchanged",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SET-LESSON (lf-wrmsend, owner ruling A34)",
+   "browser": true,
+   "fail": {
+    "commit": "48bca8da2",
+    "state": "master: the lesson entry is dropped from the link and not shown in Home / My sets"
+   },
+   "pass": {
+    "commit": "62b4b036b",
+    "state": "entries {kind:'lesson', key} kept, shown and carried by the link field e"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send set",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-tray-source",
+   "check": "TRAY-SOURCE-LABEL: the lesson page's tray bar says its older skills are from earlier, one-tap Clear tray empties it; the What-to-send card stays in view after scrolling at 1280/1366/1024 and is in flow at 820",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm TRAY-SOURCE-LABEL (lf-wrmsend, owner ruling A34)",
+   "browser": true,
+   "fail": {
+    "commit": "48bca8da2",
+    "state": "master: no source label, the button says Clear, the action card scrolls away"
+   },
+   "pass": {
+    "commit": "62b4b036b",
+    "state": "the source label, Clear tray, the card sticky at >= 1024"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send tray",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-uncovered",
+   "check": "SEND-UNCOVERED: while the What-to-send card sticks (1280 / 1366 / 1024) its heading, every choice and every action is what a click on it hits",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-UNCOVERED (lf-wrmsend, merge with the lessons browser)",
+   "browser": true,
+   "fail": {
+    "commit": "7506b350",
+    "state": "merged with the lessons browser: its sticky All lessons bar lies over the choice"
+   },
+   "pass": {
+    "commit": "8e208243",
+    "state": "the card sticks under the bar (--tvw-top-h)"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send tray",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-use",
+   "check": "SEND-USE: the set list is on screen at any scroll with whole rows; a lesson in a set survives Send and Edit > Save and is usable alone; a changed set drops its old link; the tray's source line and Clear tray after a direct load; no control focused under the card",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r1 D1-D14)",
+   "browser": true,
+   "fail": {
+    "commit": "21c16d3e9",
+    "state": "the head critic r1 failed (5 / 4 / 6 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r1 to r4 fixes (the check grew each round, so earlier fixes no longer pass it)"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-held",
+   "check": "SEND-USE (r2 part): TRAY-ADD-KEEPS-LESSON, TRAY-SOURCE-SET, TRAY-TARGETS, SET-RING-CLIP, PRINT-LESSON-ROW, BUILDER-NAMES-LESSON",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r2 N1-N7)",
+   "browser": true,
+   "fail": {
+    "commit": "c197d0f04",
+    "state": "the head critic r2 failed (8 / 6 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r2 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-follows-set",
+   "check": "SEND-USE (r3 part): LESSON-FOLLOWS-SET, SET-BUILDER-LINK, TRAY-SENDS-PRACTICE, RUN-NAMES-LESSON",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r3 M1-M4)",
+   "browser": true,
+   "fail": {
+    "commit": "3ca7d7bc6",
+    "state": "the head critic r3 failed (8 / 6 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r3 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-one-way",
+   "check": "SEND-USE (r4 part): TRAY-SENDS-PRACTICE with a part-held lesson, SET-ONLY-USABLE from the builder's own menu, LESSON-FOLLOWS-SET through the builder's Print and quiz links",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r4 Q1-Q3)",
+   "browser": true,
+   "fail": {
+    "commit": "7b07fd2f2",
+    "state": "the head critic r4 failed (8 / 7 / 8 / 8)"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the critic r4 fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "wrmsend-save-right-set",
+   "check": "SEND-USE: SAVE-RIGHT-SET (Save in the tray never offers the set held before), PRACTICE-WEIGHT",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-wrm SEND-USE (lf-wrmsend, critic r5 R1 and an older bug it found)",
+   "browser": true,
+   "fail": {
+    "commit": "272f77d40",
+    "state": "the head critic r5 passed, with the older overwrite bug still in"
+   },
+   "pass": {
+    "commit": "3db85688c",
+    "state": "the bug fixes"
+   },
+   "command": "node tests/scripts/ws-teacher-wrm.cjs --send use",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "psc-review-band",
    "kind": "commit-pair",
    "check": "card design/cards/psc-review (owner ruling 2026-11-20): a Pre-skill Check with room under its check prints a Quick review band of earlier skills, one per CCSS domain in turn (the grade's), never the lesson skill or a prerequisite, seeded; two scores Check __/n and Review __/m; the key labels each review answer <domain> · <skill>",
