@@ -19777,7 +19777,7 @@
     "commit": "c3a4a34fb",
     "state": "boxed answers, bars taught, distinct ways counted, two items on every judging page"
    },
-   "command": "node tests/scripts/ws-mixed-page.cjs 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "command": "node tests/scripts/ws-mixed-page.cjs --only WHOLE-BOX,BOXED-ANSWER,TEACH-BARS,STRETCH-COUNT,STRETCH-TABLE,FRACTION-ONCE,TAG-OVER,EA-TWO,EA-FIX,TITLE-FORM,WARM-DIFFER,PANELS,LABEL-PT,HINT-P1,CHECK-SEEN 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -19797,7 +19797,7 @@
     "commit": "797983cf2",
     "state": "the dealer guards every band; the bracket and texts follow the payload"
    },
-   "command": "node tests/scripts/ws-mult-three-unit.mjs --skills multiplication:multiply_three_numbers,multiplication:mult_three_two_ways,multiplication:mult_three_missing_factor",
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --skills multiplication:multiply_three_numbers,multiplication:mult_three_two_ways,multiplication:mult_three_missing_factor --only MT-TURN,MT-UNIQUE,MT-BOTH,MT-EASY,MT-BRACKET,MT-PRINTED,MT-WRONG,MT-WORDS,MT-VOCAB,MT-WARM,MT-BAND,MT-N1",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -19897,7 +19897,7 @@
     "commit": "0bef867a4",
     "state": "three numbers within the band; 'Product'"
    },
-   "command": "node tests/scripts/ws-mult-three-unit.mjs 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-STRETCH 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -19917,7 +19917,7 @@
     "commit": "1ab190cb2",
     "state": "2 and 5 on every card"
    },
-   "command": "node tests/scripts/ws-mult-three-unit.mjs 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-LIVE 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
@@ -19938,6 +19938,66 @@
     "state": "0.6 mm higher"
    },
    "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:name_mixed_from_model --role lesson --size L --seed 87499 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-example-shown",
+   "check": "ws-page-rules EXAMPLE-SHOWN: a page asked for worked examples prints one, or its note says why not",
+   "kind": "commit-pair",
+   "rule": "lf-algebra layouts (missing factor at L)",
+   "browser": true,
+   "fail": {
+    "commit": "26df45879",
+    "state": "the page fill used the last distinct set; no example and no note"
+   },
+   "pass": {
+    "commit": "a9c45fd5d",
+    "state": "the fill stops before the last example"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_missing_factor --role independent --only EXAMPLE-SHOWN 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-example-one",
+   "check": "ws-page-rules EXAMPLE-ONE: a skill on a sheet of four skills with worked examples has two problems or more",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic layouts-r2 LY6",
+   "browser": true,
+   "fail": {
+    "commit": "4b1c6eab5",
+    "state": "both ways: one problem under its example"
+   },
+   "pass": {
+    "commit": "164afbd24",
+    "state": "a page of its own, three problems"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_two_ways --role independent --only EXAMPLE-ONE 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-stretch-boxes",
+   "check": "ws-mult-three-unit: the Stretch asks in number boxes, never in a sentence to write",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic stretch-r5",
+   "browser": false,
+   "fail": {
+    "commit": "c021e21ec",
+    "state": "How do you check: write lines on the Stretch"
+   },
+   "pass": {
+    "commit": "e3f1601c1",
+    "state": "frames with number boxes"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-ASK 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"

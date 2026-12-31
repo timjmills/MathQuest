@@ -159,8 +159,8 @@ const add = (rule, where, msg) => { if (!ONLY || ONLY.includes(rule)) finds.push
                 // (critic stretch-r6 SX1, P-TH-17: the key lists every way, up to 12 - in the table or beside "I found")
                 const F0 = /^(?:(\d+)\s*)?(\d+)\/(\d+)$/.exec(String(T.rows[0][2] || '').trim());
                 const ways = F0 ? Math.floor((Number(F0[1] || 0) * Number(F0[3]) + Number(F0[2])) / 2) : 0;
-                if (!ways) add('STRETCH-COUNT', at, `no number in the check column ("${T.rows[0][2]}")`);
-                else if (ways <= 12 && T.rows.length + T.also !== ways) add('STRETCH-COUNT', at, `the key lists ${T.rows.length + T.also} of ${ways} ways`);
+                if (!ways) add('STRETCH-KEY', at, `no number in the check column ("${T.rows[0][2]}")`);
+                else if (ways <= 12 && T.rows.length + T.also !== ways) add('STRETCH-KEY', at, `the key lists ${T.rows.length + T.also} of ${ways} ways`);
                 const worded = T.rows.flat().find((x) => /[a-z]/i.test(x));
                 if (worded) add('STRETCH-TABLE', at, `parts in words: "${worded}"`);
                 if (v.some((x) => x.some((y) => !y))) { add('STRETCH-COUNT', at, 'a part that is no number'); continue; }

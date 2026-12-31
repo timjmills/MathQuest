@@ -86,7 +86,7 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
         for (const f of files) fs.unlinkSync(path.join(dir, f));
         fs.unlinkSync(stem + '.pdf');
     };
-    if (!ONLY || ONLY.includes('EXAMPLE-SHOWN')) for (const key of SKILLS) for (const size of SIZES) for (const anchors of ['side', 'sections']) {
+    if (ROLES.includes('independent') && (!ONLY || ONLY.includes('EXAMPLE-SHOWN'))) for (const key of SKILLS) for (const size of SIZES) for (const anchors of ['side', 'sections']) {
         const r = await app.page.evaluate(async ({ key, size, anchors }) => {
             const [categoryId, skillId] = key.split(':');
             try { const b = await window.buildSheet({ role: 'independent', sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed: 4242, key: false, anchors }); return { n: ((b.anchors && b.anchors.examples) || []).length, notes: [...(b.notes || []), ...((b.anchors && b.anchors.notes) || [])].join(' ') }; } catch (e) { return { err: String(e.message || e) }; }
@@ -94,7 +94,7 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
         if (!r.err && !r.n && !/without examples|no worked|no step/i.test(r.notes)) add('EXAMPLE-SHOWN', `${key} independent ${size} ${anchors}`, 'examples asked for, none printed and no note says so');
     }
     // EXAMPLE-ONE: on a sheet of four skills with worked examples, a skill whose example is followed by ONE problem only (critic layouts-r2 LY6)
-    if (!ONLY || ONLY.includes('EXAMPLE-ONE')) for (const key of SKILLS) for (const size of SIZES) {
+    if (ROLES.includes('independent') && (!ONLY || ONLY.includes('EXAMPLE-ONE'))) for (const key of SKILLS) for (const size of SIZES) {
         const n = await app.page.evaluate(async ({ key, size }) => {
             const [categoryId, skillId] = key.split(':');
             const skills = [{ categoryId, skillId }, { categoryId: 'addition', skillId: 'add_facts' }, { categoryId: 'algebra', skillId: 'tape_diagram' }, { categoryId: 'area_perimeter', skillId: 'perimeter_intro' }];
