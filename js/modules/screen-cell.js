@@ -647,16 +647,16 @@ let _badgeRO = null;
 let _badgeRaf = 0;
 let _measureCtx = null;
 /** Where the pupil's digits are in a box (viewport px): the text's width, and the cap height about the middle. */
-function _writtenRect(el, r) {
+function _writtenRect(el, r, u = 1) {
     const v = String(el.value || '');
     if (!v) return null;
     try {
         _measureCtx = _measureCtx || document.createElement('canvas').getContext('2d');
         const cs = getComputedStyle(el);
         _measureCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        const tw = _measureCtx.measureText(v).width;
-        const fs = parseFloat(cs.fontSize) || 16;
-        const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, bw = parseFloat(cs.borderLeftWidth) || 0;
+        const tw = _measureCtx.measureText(v).width * u;
+        const fs = (parseFloat(cs.fontSize) || 16) * u;
+        const pl = (parseFloat(cs.paddingLeft) || 0) * u, pr = (parseFloat(cs.paddingRight) || 0) * u, bw = (parseFloat(cs.borderLeftWidth) || 0) * u;
         const left = /left|start/.test(cs.textAlign) ? r.left + bw + pl : r.left + pl + (r.width - pl - pr) / 2 - tw / 2;
         return { l: left, r: left + tw, t: r.top + r.height / 2 - 0.36 * fs, b: r.top + r.height / 2 + 0.36 * fs };
     } catch (e) { return null; }
@@ -668,9 +668,9 @@ const _BADGE_SKIP = '.mq-wsbar, .hint-popup, button, .mq-live-badge, .mq-sr, scr
 
 /** What a badge must not sit on in this item (viewport rects): the digits written in the box, other answer
  *  boxes, drawn arcs and lines, text (labels, numbers, signs) and the rules and bars (element borders). */
-function _obstacles(host, el, r) {
+function _obstacles(host, el, r, u = 1) {
     const out = [];
-    const w = _writtenRect(el, r);
+    const w = _writtenRect(el, r, u);
     if (w) out.push(w);
     host.querySelectorAll('input:not([type="hidden"]), textarea').forEach((o) => {
         if (o === el) return;
@@ -727,8 +727,8 @@ function _obstacles(host, el, r) {
 /** Where the badge goes: as near the box's top-right corner as it can sit without touching anything. The
  *  band around the box (and its inside, if the box is roomy) is searched in 3 px steps, nearest the corner
  *  first, outside the box before inside; the position with no overlap is taken, else the least overlap. */
-function _badgeSpot(el, r, host) {
-    const w = r.width, h = r.height;
+function _badgeSpot(el, r, host, u = 1) {
+    const w = r.width / u, h = r.height / u;
     const cands = [];
     for (let L = -19; L <= w + 1; L += 3) {
         for (let T = -19; T <= h + 1; T += 3) {
@@ -740,10 +740,10 @@ function _badgeSpot(el, r, host) {
         }
     }
     cands.sort((x, y) => x.d - y.d);
-    const obs = _obstacles(host, el, r);
+    const obs = _obstacles(host, el, r, u);
     let best = [w - 12, -11], bestArea = Infinity;
     for (const { c } of cands) {
-        const box = { l: r.left + c[0], r: r.left + c[0] + 18, t: r.top + c[1], b: r.top + c[1] + 18 };
+        const box = { l: r.left + c[0] * u, r: r.left + (c[0] + 18) * u, t: r.top + c[1] * u, b: r.top + (c[1] + 18) * u };
         let area = 0;
         for (const o of obs) { area += _overlapArea(box, o); if (area >= bestArea) break; }
         if (area < bestArea) { best = c; bestArea = area; if (area === 0) break; }
@@ -751,6 +751,11 @@ function _badgeSpot(el, r, host) {
     return best;
 }
 
+/** How much larger than its own css px a card is drawn (css zoom, a lesson's enlarged card): 1 on the plain screen. */
+function _drawnScale(host, hr) {
+    const z = host.offsetWidth > 0 ? hr.width / host.offsetWidth : 1;
+    return Math.abs(z - 1) < 0.01 || !(z > 0) ? 1 : z;
+}
 function _badgePlace(el) {
     const rec = BADGES.get(el);
     if (!rec) return;
@@ -772,10 +777,10 @@ function _badgePlace(el) {
     }
     if (!r.width || !r.height || clipped) { b.style.display = 'none'; return; }
     b.style.display = '';
-    const c = _badgeSpot(el, r, host);
-    const hr = host.getBoundingClientRect();
-    b.style.left = Math.round(r.left + c[0] - hr.left - host.clientLeft + host.scrollLeft) + 'px';
-    b.style.top = Math.round(r.top + c[1] - hr.top - host.clientTop + host.scrollTop) + 'px';
+    const hr = host.getBoundingClientRect(), u = _drawnScale(host, hr);
+    const c = _badgeSpot(el, r, host, u);
+    b.style.left = Math.round((r.left - hr.left) / u + c[0] - host.clientLeft + host.scrollLeft) + 'px';
+    b.style.top = Math.round((r.top - hr.top) / u + c[1] - host.clientTop + host.scrollTop) + 'px';
 }
 function _badgeDrop(el) {
     const rec = BADGES.get(el);
@@ -851,7 +856,7 @@ function _mirrorPlace(el) {
     if (!m) return;
     const host = m.parentElement;
     if (!el.isConnected || !host || !host.isConnected) { _mirrorDrop(el); return; }
-    const r = el.getBoundingClientRect(), hr = host.getBoundingClientRect(), cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect(), hr = host.getBoundingClientRect(), cs = getComputedStyle(el), u = _drawnScale(host, hr);
     // a box inside its own swipe row (a count-by row): the digits are clipped to the row's window
     let clip = 'none';
     for (let a = el.parentElement; a && a !== host; a = a.parentElement) {
@@ -859,14 +864,14 @@ function _mirrorPlace(el) {
         if ((ox === 'auto' || ox === 'scroll' || ox === 'hidden') && a.scrollWidth > a.clientWidth + 1) {
             const q = a.getBoundingClientRect();
             const L = Math.max(0, q.left - r.left), R = Math.max(0, r.right - q.right);
-            clip = (L + R >= r.width) ? 'inset(0 100% 0 0)' : 'inset(0 ' + Math.round(R) + 'px 0 ' + Math.round(L) + 'px)';
+            clip = (L + R >= r.width) ? 'inset(0 100% 0 0)' : 'inset(0 ' + Math.round(R / u) + 'px 0 ' + Math.round(L / u) + 'px)';
             break;
         }
     }
     Object.assign(m.style, {
-        left: Math.round(r.left - hr.left - host.clientLeft + host.scrollLeft) + 'px',
-        top: Math.round(r.top - hr.top - host.clientTop + host.scrollTop) + 'px',
-        width: Math.round(r.width) + 'px', height: Math.round(r.height) + 'px', clipPath: clip,
+        left: Math.round((r.left - hr.left) / u - host.clientLeft + host.scrollLeft) + 'px',
+        top: Math.round((r.top - hr.top) / u - host.clientTop + host.scrollTop) + 'px',
+        width: Math.round(r.width / u) + 'px', height: Math.round(r.height / u) + 'px', clipPath: clip,
         fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing,
         paddingLeft: cs.paddingLeft, paddingRight: cs.paddingRight,
         justifyContent: /center/.test(cs.textAlign) ? 'center' : /right|end/.test(cs.textAlign) ? 'flex-end' : 'flex-start',
