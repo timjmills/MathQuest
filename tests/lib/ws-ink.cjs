@@ -12,14 +12,15 @@
 //   const r = await inkScan(page, window.sheetDocument(res.pupilHtml, 'x'));
 //   r.pages[0].cells -> [{x, y, w, h, top, bottom, left, right, empty}], r.pages[0].strip
 'use strict';
+const SHEET = require('./ws-sheet-page.cjs');
 
 async function inkScan(page, docHtml, { dark = 140 } = {}) {
     const tab = await page.browser().newPage();
     try {
         await tab.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-        await tab.goto(page.url(), { waitUntil: 'domcontentloaded' });
+        await SHEET.openBlank(tab, page.url());
         await tab.emulateMediaType('print');
-        await tab.setContent(docHtml, { waitUntil: 'networkidle0', timeout: 60000 });
+        await SHEET.setSheet(tab, docHtml);
         await tab.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
         await tab.evaluate(() => document.fonts && document.fonts.ready);
         await tab.addStyleTag({ content: '.ws-letter,.ws-tab,.ws-modeltab,[data-ws-label]{visibility:hidden!important}' });
