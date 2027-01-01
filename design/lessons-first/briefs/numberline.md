@@ -55,3 +55,11 @@ Check grades, CCSS and EE against `design/BUILD_LIST.md` `nl_20` and `data/curri
 ## Record
 
 `design/status/numberline.md`: the trial table, one row per round, written as it happens.
+
+## Lead rulings after the first build (2027-01-01)
+
+- **The numbers under the marks are the problem, not labels.** Naming them `data-ws-label` on screen switched SCREEN-DIGIT and TEXT-SIZE off for them. That is undone: a check
+  is never made green by hiding what it measures. RP-50: numerals are the working digit size when the line is itself the problem. So: working digit size
+  (22 / 28 pt) wherever every wanted numeral fits with 1.5 mm between, which it does on lines to 10, 50 and 100. Longer numbers thin out first (every 2nd, every 5th), and
+  only then step down, never under 13 / 15 pt. On screen they meet the host's digit floor where that fits; where it cannot fit, the red stays red and the
+  status file gives the measured size, line by line, for the critic.
