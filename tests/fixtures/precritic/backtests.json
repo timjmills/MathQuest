@@ -20209,6 +20209,46 @@
     "fail": "FAIL",
     "pass": "OK"
    }
+  },
+  {
+   "id": "psc-title-fit",
+   "check": "ws-psc-review PSC-TITLE-FIT: a Pre-skill check's title prints on exactly the lines its plan reserved, inside the live width",
+   "kind": "commit-pair",
+   "rule": "found bug 2026-12-31: a long title lost the Quick review band",
+   "browser": true,
+   "fail": {
+    "commit": "0c33694a9",
+    "state": "one-line titles reserved two lines by letter count"
+   },
+   "pass": {
+    "commit": "9578f6422",
+    "state": "the title is measured"
+   },
+   "command": "node tests/scripts/ws-psc-review.mjs --only PSC-TITLE-FIT",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-title",
+   "check": "ws-mult-three-unit MT-TITLE: the page title follows the Task ticked, on the host and both presets",
+   "kind": "commit-pair",
+   "rule": "found bug 2027-01-01: one way or a missing factor kept \"both ways\"",
+   "browser": false,
+   "fail": {
+    "commit": "0c33694a9",
+    "state": "a preset set to another Task kept its own title"
+   },
+   "pass": {
+    "commit": "9578f6422",
+    "state": "the title reads the Task"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-TITLE",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
   }
  ]
 }
