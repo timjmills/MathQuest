@@ -17783,6 +17783,26 @@
    }
   },
   {
+   "id": "chart-fixit-in-box",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-chart-fixit FIX-FITS / FIX-FEW / SPLIT-FAST",
+   "check": "the Fix it boxes of a multiplication chart stay on the Error Analysis page, and a long shaded list never freezes it",
+   "command": "node tests/scripts/ws-chart-fixit.mjs",
+   "fail": {
+    "commit": "3ef2a2f79",
+    "state": "one box for every empty square, about 100 mm off the page"
+   },
+   "pass": {
+    "commit": "ed5c1794d",
+    "state": "one box with its caption (misdrawn charts, 2027-01-01)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "tape-one-bar",
    "kind": "commit-pair",
    "browser": true,
