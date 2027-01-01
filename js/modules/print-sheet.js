@@ -3862,7 +3862,7 @@ async function buildSheetDeal(req = {}) {
      * N rows were placed one skill after another, a page a row: 4 skills on 2 pages printed 5 pages, the first one row tall.
      */
     const pagePlans = [];
-    const sharedFill = { used: false, asked: 0 };   // (asked: the pages the grouped sections were asked for)
+    const sharedFill = { used: false, asked: 0, lone: new Map() };   // (asked: the pages the grouped sections were asked for; lone: the count a skill alone on its page had before it was filled)
     const shareFree = n.sections.map((sec) => !!sec.freeRows);
     // (S3: a side section's least is one ROW OF PAIRS as it prints - the twin's own measured
     // pair, two- or four-column, whichever is shorter - not the layout's hMin; a shared page
@@ -4007,6 +4007,13 @@ async function buildSheetDeal(req = {}) {
                 sharePage(j < own.length ? g : { members: g.members, body: bodyCont }, Math.floor(j / own.length));
                 plans.unshift(g.members.map((si) => ({ si, count: out[si], gridH: n.sections[si].gridH, freeRows: n.sections[si].freeRows })));
             }
+            // (a page filled by one skill holds at most twice the fewest problems of the group's other pages: DN-2, no page under half used)
+            const held = plans.map((pg) => pg.reduce((a, x) => a + x.count, 0));
+            const most = 2 * Math.min(...held);
+            for (const pg of plans) for (const x of pg) {
+                const f = sharedFill.lone.get(x.si);
+                if (f && x.count > most) { x.count = Math.max(f.was, most - most % f.cols); out[x.si] = x.count; }   // (whole rows)
+            }
             if (all.some((si) => (n.sections[si].pages || 1) > 1)) pagePlans.push(...plans);
         }
         return out;
@@ -4021,8 +4028,9 @@ async function buildSheetDeal(req = {}) {
         // rows, and the short problems' page fill - never as a one-skill "share", which left three short rows on a white page)
         if (members.length === 1 && morePages) {
             const si = members[0], sec = n.sections[si];
-            const cap = capFromL(sec, si, layoutOf(n.role, Object.assign({}, sec, { gridH: undefined, sharedPage: undefined }), probesOf(si), n, lctx));
-            if (cap > out[si]) { sec.gridH = undefined; out[si] = cap; sharedFill.used = true; }
+            const L = layoutOf(n.role, Object.assign({}, sec, { gridH: undefined, sharedPage: undefined }), probesOf(si), n, lctx);
+            const cap = capFromL(sec, si, L);
+            if (cap > out[si]) { sharedFill.lone.set(si, { was: out[si], cols: Math.max(1, L.cols) }); sec.gridH = undefined; out[si] = cap; sharedFill.used = true; }
             return;
         }
         if (new Set(members.map((j) => (n.sections[j].skills || []).map((x) => `${x.categoryId}:${x.skillId}`).join(','))).size < 2) return;
