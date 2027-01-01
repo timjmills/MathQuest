@@ -201,7 +201,11 @@ export function extras(input = {}) {
     if (zSteps.length) { out.push(stepsItem(remOff && data ? Object.assign({}, data, { chant: '' }) : data, zSteps)); out.push(stripItem(data, zSteps)); }
     // The Independent rows are drawn at level 1, but the pool was measured at the Guided cells'
     // level 3 (heads, grey boxes): a level-1 twin of each item is measured for the rows' height.
-    for (const it of main) if (it !== ex) out.push(Object.assign({}, it, { measured: null, measureLevel: 1, lessonIndepOf: it, pool: 'extra' }));
+    // (a times-table fact written across is drawn there without the empty height a practice cell holds under it: held, it was the
+    // row that fell off the lesson sheet at L)
+    const tight = (it) => (data && data.timesTable && it.q && it.q.cell && it.q.cell.template === 'fact' && typeof it.render === 'function'
+        ? { render: (...a) => String(it.render(...a)).replace(/min-height:[\d.]+em;/, '') } : {});
+    for (const it of main) if (it !== ex) out.push(Object.assign({}, it, tight(it), { measured: null, measureLevel: 1, lessonIndepOf: it, pool: 'extra' }));
     return out;
 }
 

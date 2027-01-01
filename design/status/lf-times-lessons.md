@@ -16,3 +16,14 @@ Seventeen White Rose steps (Y2.B5 S9 S13 S15; Y3.B3 S6 S8 S9 S11 S12 S14; Y4.B4 
 Open, none blocking: the 12s' dots are 2.3 mm on the chart and 2.5 mm in Guided; at L the division answer line sits under the sentence; a second
 lesson still asks two of the first one's three Independent facts; the lessons are not entered in `lessons-passed.js`, whose stamps cover only the
 three sample lessons. Shared engine: "Multiplying Multiply." on Mixed, and the Steps strip over its Division band.
+
+## Stopped here (owner, 2027-01-01): what is left
+
+- Full `ws-precritic --strict` was stopped before its end. It found two faults of this lane, both changed after it ran and not re-checked by it:
+  a dot of negative size in a discarded trial layout (`ws-frame-title`), and arrays over their boxes on the lesson with `notation: across`
+  (`ws-cell-checks`, 40 findings). The across pages were only looked at (M and L, seed 4242), not graded.
+- The last edits (`roles/lesson.js` twins drawn on the Independent row, `practice.js`, `cells/fact.js`, `times.js`) came after the page
+  comparison (3,350 pages, none differ) and after the reviews: re-run `ws-times-lessons`, `ws-lesson-baseline`, `ws-frame-title`, `ws-cell-checks`.
+- Same result as master: ws-dealer-uniform, ws-empty-band (7), ws-print-lint supports all / array, fact-probe L and the capped roles at L,
+  ws-screen-support-eq (194). Not compared with master: ws-sibling-compare, ws-role-cover (two shards), the second ws-cell-checks row.
+- `multiplication:mult_facts` is not pinned in `lesson-baseline.json` yet. No pull request is open.

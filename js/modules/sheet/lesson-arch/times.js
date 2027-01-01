@@ -112,11 +112,11 @@ export function timesMarks(html, it, groups, k, table, { cols = 0 } = {}) {
     const last = Math.max(...((groups[k] || {}).steps || [k]));
     const first = Math.min(...((groups[k] || {}).steps || [k]));
     const inkOf = (s) => (s > last ? null : s >= first ? 'trace' : 'solid');
-    // (beside a vertical fact; under a division sentence, which is as wide as the panel)
-    const under = isShare(it);
+    // (beside a vertical fact; under a division sentence or a fact written across, which are as wide as the panel)
+    const share = isShare(it), under = share || /^horiz/.test(String((it.q.cell.payload || {}).notation || ''));
     const room = 186 / Math.max(2, cols || 2) - 9;
-    const svg = tableArraySvg({ groups: g.groups, size: g.size, dots: inkOf(0) || 'solid', count: inkOf(1), ring: inkOf(2), count1: under, maxW: under ? Math.min(60, room) : Math.min(52, room - 32) });
-    return `<div class="mq-tfact" style="display:flex;flex-direction:${under ? 'column' : 'row'};align-items:center;justify-content:center;gap:${under ? 1.5 : 3}mm">${html}${svg}</div>`;
+    const svg = tableArraySvg({ groups: g.groups, size: g.size, dots: inkOf(0) || 'solid', count: inkOf(1), ring: inkOf(2), count1: share, maxW: under ? Math.min(60, room) : Math.min(52, room - 32) });
+    return `<div class="mq-tfact" style="display:flex;flex-direction:${under ? 'column' : 'row'};align-items:center;justify-content:center;gap:${under ? 1.5 : 3}mm">${share ? html : html.replace(/min-height:[\d.]+em;/, '')}${svg}</div>`;
 }
 
 export default { CASES, TABLES, tableGroups, tableArraySvg, timesMarks };

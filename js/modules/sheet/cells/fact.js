@@ -423,7 +423,8 @@ register('fact', {
             // `across: 'beside'` holds no spare height: the one line stands in the MIDDLE of its cell
             // (margin:auto), so a row stretched to share the page splits its spare above and below
             // (wave 1 lane D: the line pinned to the top of a cell half empty under it).
-            const hold = ctx.mode === 'screen' ? '' : p.across === 'beside' ? 'margin:auto 0;' : `min-height:${VERT_FACT_EM}em;`;
+            // (a times-table lesson's fact with its dots under it holds none either: the dots follow the answer line)
+            const hold = ctx.mode === 'screen' ? '' : p.across === 'beside' ? 'margin:auto 0;' : p.guideCue && p.cue ? '' : `min-height:${VERT_FACT_EM}em;`;
             if (acrossForm(p, ctx, pt) === 'below') {
                 // DN-22's "answer stacked below": the sentence on one line with tighter operator
                 // tracks, the same answer line under it, centred. Its width is the sentence

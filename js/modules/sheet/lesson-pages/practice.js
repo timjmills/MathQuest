@@ -160,7 +160,7 @@ export function independentBand({ input, ctx, m, data, main, example, example2, 
             // passed a 30 % band, div_facts; the standard sheet keeps its fill)
             // (ROW-STRETCH CAP, layout.rowCapMm: rows of declared templates stop at their drawn height + writing room)
             const cellH = Math.min(room / r, hTop * (freed ? 1.0 : 1.15), rowCapMm(hTop, indep));
-            const grid = gridPart(indep.map((it) => planItem(it, { cols: ic })), { cols: ic, rows: r, cellH, labels, start: letter });
+            const grid = gridPart(indep.map((it) => planItem(data && data.timesTable ? twins.get(it) || it : it, { cols: ic })), { cols: ic, rows: r, cellH, labels, start: letter });
             cur.sections.push({
                 kind: 'band', label: 'Independent Practice:', instr: instructionText(instructionKeyOf(indep, input.skills), indep),
                 content: grid,
