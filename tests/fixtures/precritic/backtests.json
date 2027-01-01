@@ -19868,8 +19868,8 @@
     "multiplication:mult_chart_shade",
     "shapes_early:partition_shapes"
    ]
-   },
-   {
+  },
+  {
    "id": "lesson-player-keypad",
    "check": "ws-lesson-player --keypad: pupil Warm-up / We do carry 0-9 and Delete, >= 64 px, clear of the question; every item answered by taps",
    "kind": "commit-pair",
@@ -20204,6 +20204,26 @@
     "state": "all in sight, card home as lent"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --card-in-lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "times-lessons",
+   "check": "ws-times-lessons (TIMES-LESSON): every times-table step has its own lesson; the arrays hold the table, are big enough to count and stand in the middle; the ringed number is the answer; no fact twice on a page; the second lesson of a table is not the first one again",
+   "kind": "commit-pair",
+   "rule": "critic times-lessons r1 (vocabulary rows, second lesson, ring, side), r2 (dots, ring gap, answer edge), r3 (Independent row)",
+   "browser": true,
+   "fail": {
+    "commit": "26613dc31",
+    "state": "5 dots a row in every table, the second lesson the first one again, the division rings its total"
+   },
+   "pass": {
+    "commit": "aeec80e40",
+    "state": "all 18 lessons pass"
+   },
+   "command": "node tests/scripts/ws-times-lessons.cjs --sizes M --lessons Y3.B3.S6,Y3.B3.S8,Y4.B4.S2",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"

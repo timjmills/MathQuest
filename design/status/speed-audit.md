@@ -1265,3 +1265,10 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Lost rounds: r1 failed the chart page, which the fix had not looked at: a page the packet prints is graded whether or not the change touched it. r2 failed on a chart printed twice in one packet: the rules read one page at a time.
 - Checks landed: PARTNER-RANGE, BAND-REASK (also across pages), BAND-SOLVE, BAND-FOOT, each proved on the state the critic failed.
 - Speed-up: two critics side by side took about 3 minutes a round; a rule about repeats is written for the whole packet from the start.
+
+### lf-times-lessons, 17 times-table lessons on one routine, r1 to r3 (2027-01-01)
+- Lost rounds: r1 failed on the second lesson of a table being the first one again (seen in seconds by comparing the pages' text, before any critic); r2 on
+  2 mm dots, a size no check read. r3 found a row lost at L on the one lesson the check did not cover.
+- Checks landed: TIMES-LESSON (own lesson, array = table, ring = answer, dot size, ring gap, empty side, answer edge, no repeat, second lesson differs).
+- Speed-up: reviewers got pictures already made and needed no browser, so a round over 136 pages took about 3 minutes. Do not edit the tree while
+  `ws-lesson-baseline` runs: it reads the files live; run it in a second worktree.

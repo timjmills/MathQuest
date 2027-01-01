@@ -13,12 +13,12 @@ render changed after that pass (re-grade due); **failed** when a page failed; **
 |---|---|---|---|---|
 | R | PK | 119 | 0 | 0 |
 | Y1 | K | 116 | 1 | 0 |
-| Y2 | 1 | 124 | 2 | 0 |
-| Y3 | 2 | 134 | 1 | 0 |
-| Y4 | 3 | 129 | 2 | 0 |
-| Y5 | 4 | 136 | 0 | 0 |
+| Y2 | 1 | 124 | 5 | 0 |
+| Y3 | 2 | 134 | 7 | 0 |
+| Y4 | 3 | 129 | 11 | 0 |
+| Y5 | 4 | 136 | 4 | 0 |
 | Y6 | 5 | 114 | 0 | 0 |
-| **All** | | **872** | **6** | **0** |
+| **All** | | **872** | **28** | **0** |
 
 ## Lessons
 
@@ -27,21 +27,92 @@ render changed after that pass (re-grade due); **failed** when a page failed; **
 | Y1.B2.S9 (add-within-10) | Addition - add more | K | addsub | fact | `addition:add_facts` | **stale** | lessons-r4 passed; the render has changed since (re-grade due) |
 | Y2.B2.S17 | Subtract two 2-digit numbers (not across a 10) | 1 | addsub | column | `subtraction:sub_100_no_regroup` | **draft** | no critic round yet |
 | Y2.B2.S18 (subtract-2-digit-regroup) | Subtract two 2-digit numbers (across a 10) | 1 | addsub | column | `subtraction:sub_100_regroup` | **stale** | lessons-r4 passed; the render has changed since (re-grade due) |
+| Y2.B5.S9 | The 2 times-table | 1 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y2.B5.S13 | The 10 times-table | 1 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y2.B5.S15 | The 5 times-table | 1 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
 | Y3.B2.S12 | Subtract two numbers (no exchange) | 2 | addsub | column | `subtraction:sub_1k_no_regroup` | **draft** | no critic round yet |
+| Y3.B3.S6 | Multiply by 3 | 2 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y3.B3.S8 | The 3 times-table | 2 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y3.B3.S9 | Multiply by 4 | 2 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y3.B3.S11 | The 4 times-table | 2 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y3.B3.S12 | Multiply by 8 | 2 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y3.B3.S14 | The 8 times-table | 2 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
 | Y4.B1.S14 (round-nearest-10) | Round to the nearest 10 | 3 | placevalue | line | `number_sense:nearest_10` | **stale** | lessons-r4 passed; the render has changed since (re-grade due) |
 | Y4.B2.S5 | Subtract two 4-digit numbers - no exchange | 3 | addsub | column | `subtraction:sub_10k_no_regroup` | **draft** | no critic round yet |
+| Y4.B4.S2 | Multiply and divide by 6 | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S3 | 6 times-table and division facts | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S4 | Multiply and divide by 9 | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S5 | 9 times-table and division facts | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S7 | Multiply and divide by 7 | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S8 | 7 times-table and division facts | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S9 | 11 times-table and division facts | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B4.S10 | 12 times-table and division facts | 3 | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| Y4.B7.S3 | Partition a mixed number | 3 | fractions | partwhole | `fractions:mixed_numbers_intro` | **draft** | no critic round yet |
+| Y5.B5.S1 | Multiply up to a 4-digit number by a 1-digit number | 4 | multdiv | column | `multiplication:mult_4by1_column` | **draft** | no critic round yet |
+| Y5.B5.S2 | Multiply a 2-digit number by a 2-digit number (area model) | 4 | multdiv | groups | `multiplication:area_model_2by2` | **draft** | no critic round yet |
+| Y5.B5.S3 | Multiply a 2-digit number by a 2-digit number | 4 | multdiv | column | `multiplication:mult_2by2_standard` | **draft** | no critic round yet |
+| Y5.B5.S4 | Multiply a 3-digit number by a 2-digit number | 4 | multdiv | column | `multiplication:mult_3by2_standard` | **draft** | no critic round yet |
+| skill:addition:add_wp_10 | skill:addition:add_wp_10 |  | addsub | story | `addition:add_wp_10` | **draft** | no critic round yet |
+| skill:addition:add_wp_10_plain | skill:addition:add_wp_10_plain |  | addsub | story | `addition:add_wp_10_plain` | **draft** | no critic round yet |
+| skill:addition:add_wp_20 | skill:addition:add_wp_20 |  | addsub | story | `addition:add_wp_20` | **draft** | no critic round yet |
+| skill:addition:add_wp_20_plain | skill:addition:add_wp_20_plain |  | addsub | story | `addition:add_wp_20_plain` | **draft** | no critic round yet |
+| skill:addition:fact_family_sort | skill:addition:fact_family_sort |  | addsub | partwhole | `addition:fact_family_sort` | **draft** | no critic round yet |
+| skill:algebra:function_table_easy | skill:algebra:function_table_easy |  | algebra | partwhole | `algebra:function_table_easy` | **draft** | no critic round yet |
+| skill:algebra:multi_step_word | skill:algebra:multi_step_word |  | algebra | story | `algebra:multi_step_word` | **draft** | no critic round yet |
+| skill:algebra:multi_step_word_plain | skill:algebra:multi_step_word_plain |  | algebra | story | `algebra:multi_step_word_plain` | **draft** | no critic round yet |
+| skill:algebra:two_step_add_then_div | skill:algebra:two_step_add_then_div |  | algebra | story | `algebra:two_step_add_then_div` | **draft** | no critic round yet |
+| skill:algebra:two_step_add_then_mult | skill:algebra:two_step_add_then_mult |  | algebra | story | `algebra:two_step_add_then_mult` | **draft** | no critic round yet |
+| skill:algebra:two_step_estimate_check | skill:algebra:two_step_estimate_check |  | algebra | story | `algebra:two_step_estimate_check` | **draft** | no critic round yet |
+| skill:algebra:two_step_letter_equation | skill:algebra:two_step_letter_equation |  | algebra | story | `algebra:two_step_letter_equation` | **draft** | no critic round yet |
+| skill:algebra:two_step_mult_div_first | skill:algebra:two_step_mult_div_first |  | algebra | story | `algebra:two_step_mult_div_first` | **draft** | no critic round yet |
+| skill:composing:number_word_form | skill:composing:number_word_form |  | placevalue | pv | `composing:number_word_form` | **draft** | no critic round yet |
+| skill:division:div_facts | skill:division:div_facts |  | multdiv | fact | `division:div_facts` | **draft** | no critic round yet |
+| skill:fractions:name_mixed_from_model | skill:fractions:name_mixed_from_model |  | fractions | partwhole | `fractions:name_mixed_from_model` | **draft** | no critic round yet |
+| skill:fractions:write_mixed_from_parts | skill:fractions:write_mixed_from_parts |  | fractions | partwhole | `fractions:write_mixed_from_parts` | **draft** | no critic round yet |
+| skill:multiplication:area_model_3by2 | skill:multiplication:area_model_3by2 |  | multdiv | groups | `multiplication:area_model_3by2` | **draft** | no critic round yet |
+| skill:multiplication:area_model_4by1 | skill:multiplication:area_model_4by1 |  | multdiv | groups | `multiplication:area_model_4by1` | **draft** | no critic round yet |
+| skill:multiplication:arrays_groups | skill:multiplication:arrays_groups |  | multdiv | groups | `multiplication:arrays_groups` | **draft** | no critic round yet |
+| skill:multiplication:count_by_tables | skill:multiplication:count_by_tables |  | multdiv | count | `multiplication:count_by_tables` | **draft** | no critic round yet |
+| skill:multiplication:mult_facts | skill:multiplication:mult_facts |  | multdiv | fact | `multiplication:mult_facts` | **draft** | no critic round yet |
+| skill:multiplication:mult_properties | skill:multiplication:mult_properties |  | multdiv | groups | `multiplication:mult_properties` | **draft** | no critic round yet |
+| skill:multiplication:mult_three_missing_factor | skill:multiplication:mult_three_missing_factor |  | multdiv | fact | `multiplication:mult_three_missing_factor` | **draft** | no critic round yet |
+| skill:multiplication:mult_three_two_ways | skill:multiplication:mult_three_two_ways |  | multdiv | fact | `multiplication:mult_three_two_ways` | **draft** | no critic round yet |
+| skill:multiplication:multiply_three_numbers | skill:multiplication:multiply_three_numbers |  | multdiv | fact | `multiplication:multiply_three_numbers` | **draft** | no critic round yet |
+| skill:patterns:follow_given_rule | skill:patterns:follow_given_rule |  | algebra | partwhole | `patterns:follow_given_rule` | **draft** | no critic round yet |
+| skill:patterns:growing_shape_patterns | skill:patterns:growing_shape_patterns |  | algebra | partwhole | `patterns:growing_shape_patterns` | **draft** | no critic round yet |
+| skill:patterns:notice_patterns | skill:patterns:notice_patterns |  | algebra | partwhole | `patterns:notice_patterns` | **draft** | no critic round yet |
+| skill:patterns:number_patterns_rule | skill:patterns:number_patterns_rule |  | algebra | partwhole | `patterns:number_patterns_rule` | **draft** | no critic round yet |
+| skill:patterns:pattern_features | skill:patterns:pattern_features |  | algebra | partwhole | `patterns:pattern_features` | **draft** | no critic round yet |
+| skill:placevalue:combine | skill:placevalue:combine |  | placevalue | pv | `placevalue:combine` | **draft** | no critic round yet |
+| skill:placevalue:compare | skill:placevalue:compare |  | placevalue | pv | `placevalue:compare` | **draft** | no critic round yet |
+| skill:placevalue:compare_to_ten_million | skill:placevalue:compare_to_ten_million |  | placevalue | pv | `placevalue:compare_to_ten_million` | **draft** | no critic round yet |
+| skill:placevalue:expand | skill:placevalue:expand |  | placevalue | pv | `placevalue:expand` | **draft** | no critic round yet |
+| skill:placevalue:identify | skill:placevalue:identify |  | placevalue | pv | `placevalue:identify` | **draft** | no critic round yet |
+| skill:placevalue:unit_form | skill:placevalue:unit_form |  | placevalue | pv | `placevalue:unit_form` | **draft** | no critic round yet |
+| skill:placevalue:value | skill:placevalue:value |  | placevalue | pv | `placevalue:value` | **draft** | no critic round yet |
 | skill:subtraction:sub_100k_no_regroup | skill:subtraction:sub_100k_no_regroup |  | addsub | column | `subtraction:sub_100k_no_regroup` | **draft** | no critic round yet |
 | skill:subtraction:sub_1m_no_regroup | skill:subtraction:sub_1m_no_regroup |  | addsub | column | `subtraction:sub_1m_no_regroup` | **draft** | no critic round yet |
 | skill:subtraction:sub_2d_1d | skill:subtraction:sub_2d_1d |  | addsub | column | `subtraction:sub_2d_1d` | **draft** | no critic round yet |
 | skill:subtraction:sub_50_no_regroup | skill:subtraction:sub_50_no_regroup |  | addsub | column | `subtraction:sub_50_no_regroup` | **draft** | no critic round yet |
+| skill:subtraction:sub_wp_10 | skill:subtraction:sub_wp_10 |  | addsub | story | `subtraction:sub_wp_10` | **draft** | no critic round yet |
+| skill:subtraction:sub_wp_10_plain | skill:subtraction:sub_wp_10_plain |  | addsub | story | `subtraction:sub_wp_10_plain` | **draft** | no critic round yet |
+| skill:subtraction:sub_wp_20 | skill:subtraction:sub_wp_20 |  | addsub | story | `subtraction:sub_wp_20` | **draft** | no critic round yet |
+| skill:subtraction:sub_wp_20_plain | skill:subtraction:sub_wp_20_plain |  | addsub | story | `subtraction:sub_wp_20_plain` | **draft** | no critic round yet |
+| skill:vocabulary:vocab_grade_pictures | skill:vocabulary:vocab_grade_pictures |  | multdiv | fact | `vocabulary:vocab_grade_pictures` | **draft** | no critic round yet |
+| skill:vocabulary:vocab_pick3_words | skill:vocabulary:vocab_pick3_words |  | multdiv | fact | `vocabulary:vocab_pick3_words` | **draft** | no critic round yet |
 
 ## Archetypes
 
 | Archetype | Lessons | Passed | Certified by |
 |---|---|---|---|
 | line | 1 | 0 | - |
-| fact | 1 | 0 | - |
-| column | 8 | 0 | - |
+| pv | 8 | 0 | - |
+| fact | 25 | 0 | - |
+| column | 11 | 0 | - |
+| story | 15 | 0 | - |
+| partwhole | 10 | 0 | - |
+| groups | 5 | 0 | - |
+| count | 1 | 0 | - |
 
 ## CCSS by lessons
 
@@ -52,11 +123,25 @@ Only codes a lesson touches are listed; every other code is a gap by lessons.
 |---|---|---|---|---|
 | K.OA.A.2 | full | 1 | 0 | gap |
 | 1.NBT.C.6 | partial | 2 | 0 | gap |
+| 2.OA.C.3 | partial | 1 | 0 | gap |
+| 2.OA.C.4 | partial | 4 | 0 | gap |
+| 2.NBT.A.2 | full | 2 | 0 | gap |
 | 2.NBT.B.5 | full | 2 | 0 | gap |
 | 2.NBT.B.7 | partial | 1 | 0 | gap |
+| 3.OA.A.1 | full | 3 | 0 | gap |
+| 3.OA.B.5 | full | 3 | 0 | gap |
+| 3.OA.B.6 | full | 5 | 0 | gap |
+| 3.OA.C.7 | full | 17 | 0 | gap |
 | 3.NBT.A.1 | full | 1 | 0 | gap |
 | 3.NBT.A.2 | full | 1 | 0 | gap |
+| 3.NF.A.1 | full | 1 | 0 | gap |
 | 4.NBT.B.4 | full | 1 | 0 | gap |
+| 4.NBT.B.5 | partial | 4 | 0 | gap |
+| 4.NF.B.3a | full | 1 | 0 | gap |
+| 4.NF.B.3b | full | 1 | 0 | gap |
+| 4.NF.B.3c | full | 1 | 0 | gap |
+| 4.NF.B.3d | full | 1 | 0 | gap |
+| 5.NBT.B.5 | partial | 2 | 0 | gap |
 
 0 of 219 CCSS codes and parts are FULL by lessons.
 
@@ -65,11 +150,19 @@ Only codes a lesson touches are listed; every other code is a gap by lessons.
 | EE | Skills verdict | Lessons tagged | Passed | By lessons |
 |---|---|---|---|---|
 | M.EE.1.NBT.6 | partial | 2 | 0 | gap |
+| M.EE.2.OA.3 | partial | 1 | 0 | gap |
+| M.EE.2.OA.4 | full | 4 | 0 | gap |
+| M.EE.2.NBT.2 | partial | 2 | 0 | gap |
 | M.EE.2.NBT.5 | partial | 2 | 0 | gap |
 | M.EE.2.NBT.7 | full | 1 | 0 | gap |
+| M.EE.3.OA.1 | full | 3 | 0 | gap |
+| M.EE.3.OA.6 | full | 17 | 0 | gap |
 | M.EE.3.NBT.1 | full | 1 | 0 | gap |
 | M.EE.3.NBT.2 | full | 1 | 0 | gap |
+| M.EE.3.NF.1 | full | 1 | 0 | gap |
 | M.EE.4.NBT.4 | full | 1 | 0 | gap |
+| M.EE.4.NF.3 | full | 1 | 0 | gap |
+| M.EE.5.NBT.5 | full | 2 | 0 | gap |
 
 0 of 117 Essential Elements are FULL by lessons.
 
@@ -90,6 +183,14 @@ These lessons keep their Warm-up (`prereqsPending`) or declare no cases (`casesP
 
 | Lesson | Pending | Why |
 |---|---|---|
+| skill:placevalue:identify | Prerequisite Check | Ported from master (lf-placevalue) with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:value | Prerequisite Check | Ported from master (lf-placevalue) with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:expand | Prerequisite Check | Ported from master (lf-placevalue) with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:combine | Prerequisite Check | Ported from master (lf-placevalue) with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:unit_form | Prerequisite Check | Ported from master (lf-placevalue) with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:compare | Prerequisite Check | New with lf-placevalue compare: its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:compare_to_ten_million | Prerequisite Check | New: its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:composing:number_word_form | Prerequisite Check | New with lf-placevalue w2: its Warm-up until its Prerequisite Check is written (LR-17). |
 | skill:subtraction:sub_50_no_regroup | Prerequisite Check | The SU-C pilot lesson keeps its Warm-up (its rung below and the facts within 10) until its Prerequisite Check is written (LR-17). |
 | Y2.B2.S17 | Prerequisite Check | The SU-C pilot lesson keeps its Warm-up (its rung below and the facts within 10) until its Prerequisite Check is written (LR-17). |
 | skill:subtraction:sub_2d_1d | Prerequisite Check | The SU-C pilot lesson keeps its Warm-up (its rung below and the facts within 10) until its Prerequisite Check is written (LR-17). |
@@ -97,6 +198,72 @@ These lessons keep their Warm-up (`prereqsPending`) or declare no cases (`casesP
 | Y4.B2.S5 | Prerequisite Check | The SU-C pilot lesson keeps its Warm-up (its rung below and the facts within 10) until its Prerequisite Check is written (LR-17). |
 | skill:subtraction:sub_100k_no_regroup | Prerequisite Check | The SU-C pilot lesson keeps its Warm-up (its rung below and the facts within 10) until its Prerequisite Check is written (LR-17). |
 | skill:subtraction:sub_1m_no_regroup | Prerequisite Check | The SU-C pilot lesson keeps its Warm-up (its rung below and the facts within 10) until its Prerequisite Check is written (LR-17). |
+| skill:addition:add_wp_10 | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:addition:add_wp_10_plain | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:subtraction:sub_wp_10 | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:subtraction:sub_wp_10_plain | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:addition:add_wp_20 | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:addition:add_wp_20_plain | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:subtraction:sub_wp_20 | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:subtraction:sub_wp_20_plain | Prerequisite Check | Ported from the visual-quality lane with its Warm-up (the facts the story is solved with) until its Prerequisite Check is written (LR-17). |
+| skill:addition:fact_family_sort | Prerequisite Check | Ported from the visual-quality lane with its Warm-up until its Prerequisite Check is written (LR-17). |
+| Y2.B5.S9 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y2.B5.S13 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y2.B5.S15 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y3.B3.S6 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y3.B3.S8 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y3.B3.S9 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y3.B3.S11 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y3.B3.S12 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y3.B3.S14 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S2 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S3 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S4 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S5 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S7 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S8 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S9 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| Y4.B4.S10 | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| skill:multiplication:mult_facts | Prerequisite Check | The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17). |
+| skill:division:div_facts | Prerequisite Check | Ported from Lane D with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:multiplication:arrays_groups | Prerequisite Check | Ported from lane lf-ops build #4 with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:multiplication:count_by_tables | Prerequisite Check | Lane lf-ops build #4 r5 (node-lint LESSON-DATA): a Warm-up of the skip counts it extends until its Prerequisite Check is written (LR-17). |
+| skill:multiplication:mult_properties | Prerequisite Check | Ported from lane lf-ops build #4 with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:multiplication:multiply_three_numbers | Prerequisite Check | Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17). |
+| skill:multiplication:mult_three_two_ways | Prerequisite Check | Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17). |
+| skill:multiplication:mult_three_missing_factor | Prerequisite Check | Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17). |
+| skill:vocabulary:vocab_grade_pictures | Prerequisite Check | Lane lf-vocab: a vocabulary skill opens other lessons (the lesson part vocab-page); its Warm-up is the table the words describe. |
+| skill:vocabulary:vocab_pick3_words | Prerequisite Check | Lane lf-vocab: a vocabulary skill opens other lessons (the lesson part vocab-page); its Warm-up is the matching step before it. |
+| Y5.B5.S1 | Prerequisite Check | Lane lf-ops sizes: the Warm-up (the size below and the facts) until the G4-Y5.B5 Prerequisite Check is written (LR-17). |
+| skill:multiplication:area_model_4by1 | Prerequisite Check | Lane lf-ops sizes: the Warm-up (the size below and the facts) until the G4-Y5.B5 Prerequisite Check is written (LR-17). |
+| Y5.B5.S2 | Prerequisite Check | Lane lf-ops sizes: the Warm-up (the 1-digit area model and tens times tens) until the G4-Y5.B5 Prerequisite Check is written (LR-17). |
+| Y5.B5.S3 | Prerequisite Check | Lane lf-ops sizes: the Warm-up (the 1-digit column and the area model) until the G4-Y5.B5 Prerequisite Check is written (LR-17). |
+| Y5.B5.S4 | Prerequisite Check | Lane lf-ops sizes: the Warm-up (the size below) until the G4-Y5.B5 Prerequisite Check is written (LR-17). |
+| skill:multiplication:area_model_3by2 | Prerequisite Check | Lane lf-ops sizes: the Warm-up (the 2 x 2 area model and tens times hundreds) until the G4-Y5.B5 Prerequisite Check is written (LR-17). |
+| Y4.B7.S3 | Prerequisite Check | lf-algebra mixed-partition build (2026-11-20): the Warm-up deals the fraction and whole skills it stands on, until its Prerequisite Check is written (LR-17). |
+| skill:fractions:write_mixed_from_parts | Prerequisite Check | lf-algebra mixed-partition build (2026-11-20): the Warm-up deals the fraction and whole skills it stands on, until its Prerequisite Check is written (LR-17). |
+| skill:fractions:name_mixed_from_model | Prerequisite Check | lf-algebra mixed-partition build (2026-11-20): the Warm-up deals the fraction and whole skills it stands on, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:function_table_easy | Prerequisite Check | lf-algebra lesson moved from prereqs.js with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:patterns:number_patterns_rule | Prerequisite Check | lf-algebra lesson moved from prereqs.js with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:patterns:notice_patterns | Prerequisite Check | lf-algebra lesson moved from prereqs.js with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:patterns:pattern_features | Prerequisite Check | lf-algebra lesson moved from prereqs.js with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:patterns:growing_shape_patterns | Prerequisite Check | lf-algebra lesson moved from prereqs.js with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:patterns:follow_given_rule | Prerequisite Check | lf-algebra lesson moved from prereqs.js with its Warm-up until its Prerequisite Check is written (LR-17). |
+| skill:algebra:multi_step_word | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:multi_step_word_plain | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:two_step_mult_div_first | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:two_step_add_then_mult | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:two_step_add_then_div | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:two_step_letter_equation | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:algebra:two_step_estimate_check | Prerequisite Check | lf-algebra two-step build (2026-11-13): the Warm-up deals the one-step facts each step is, until its Prerequisite Check is written (LR-17). |
+| skill:placevalue:identify | cases | Ported from master (lf-placevalue) unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:placevalue:value | cases | Ported from master (lf-placevalue) unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:placevalue:expand | cases | Ported from master (lf-placevalue) unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:placevalue:combine | cases | Ported from master (lf-placevalue) unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:placevalue:unit_form | cases | Ported from master (lf-placevalue) unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:placevalue:compare | cases | New with lf-placevalue compare: its cases are declared when the lesson is carded (lessons-first). |
+| skill:placevalue:compare_to_ten_million | cases | New with lf-placevalue compare: its cases are declared when the lesson is carded (lessons-first). |
+| skill:composing:number_word_form | cases | New with lf-placevalue w2; its cases are declared when the lesson is carded (lessons-first). |
 | skill:subtraction:sub_50_no_regroup | cases | The SU-C pilot routine was graded before LR-1 cases were declared; its cases are declared when the no-regrouping ladder is next re-graded. |
 | Y2.B2.S17 | cases | The SU-C pilot routine was graded before LR-1 cases were declared; its cases are declared when the no-regrouping ladder is next re-graded. |
 | skill:subtraction:sub_2d_1d | cases | The SU-C pilot routine was graded before LR-1 cases were declared; its cases are declared when the no-regrouping ladder is next re-graded. |
@@ -104,6 +271,64 @@ These lessons keep their Warm-up (`prereqsPending`) or declare no cases (`casesP
 | Y4.B2.S5 | cases | The SU-C pilot routine was graded before LR-1 cases were declared; its cases are declared when the no-regrouping ladder is next re-graded. |
 | skill:subtraction:sub_100k_no_regroup | cases | The SU-C pilot routine was graded before LR-1 cases were declared; its cases are declared when the no-regrouping ladder is next re-graded. |
 | skill:subtraction:sub_1m_no_regroup | cases | The SU-C pilot routine was graded before LR-1 cases were declared; its cases are declared when the no-regrouping ladder is next re-graded. |
+| skill:addition:add_wp_10 | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:addition:add_wp_10_plain | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:subtraction:sub_wp_10 | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:subtraction:sub_wp_10_plain | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:addition:add_wp_20 | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:addition:add_wp_20_plain | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:subtraction:sub_wp_20 | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:subtraction:sub_wp_20_plain | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:addition:fact_family_sort | cases | Ported from the visual-quality lane unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| Y2.B5.S9 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y2.B5.S13 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y2.B5.S15 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y3.B3.S6 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y3.B3.S8 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y3.B3.S9 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y3.B3.S11 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y3.B3.S12 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y3.B3.S14 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S2 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S3 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S4 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S5 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S7 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S8 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S9 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| Y4.B4.S10 | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| skill:multiplication:mult_facts | cases | Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules. |
+| skill:division:div_facts | cases | Ported from Lane D unchanged; its cases are declared when the lesson is carded (lessons-first). |
+| skill:multiplication:arrays_groups | cases | Ported from lane lf-ops build #4 (ops-tables card 9 Q3, signed 2026-11-07); its cases are declared when the lesson is carded (lessons-first). |
+| skill:multiplication:count_by_tables | cases | Lane lf-ops build #4 r5 (node-lint LESSON-DATA): written from the count-row card (signed 2026-11-12) and the provider steps; its cases are declared when the lesson is carded (lessons-first). |
+| skill:multiplication:mult_properties | cases | Ported from lane lf-ops build #4 (ops-tables card 9 Q3, signed 2026-11-07); its cases are declared when the lesson is carded (lessons-first). |
+| skill:multiplication:multiply_three_numbers | cases | Built with the multiply-three card (2026-11-20); its cases are declared when the lesson is carded (lessons-first). |
+| skill:multiplication:mult_three_two_ways | cases | Built with the multiply-three card (2026-12-31); its cases are declared when the lesson is carded (lessons-first). |
+| skill:multiplication:mult_three_missing_factor | cases | Built with the multiply-three card (2026-12-31); its cases are declared when the lesson is carded (lessons-first). |
+| skill:vocabulary:vocab_grade_pictures | cases | Lane lf-vocab: the cases are the lesson word sets (sheet/lesson-pages/vocab-words.js); carded in design/cards/vocabulary. |
+| skill:vocabulary:vocab_pick3_words | cases | Lane lf-vocab: the cases are the lesson word sets (sheet/lesson-pages/vocab-words.js); carded in design/cards/vocabulary. |
+| Y5.B5.S1 | cases | Lane lf-ops sizes (card mult-sizes): the 4-digit column lesson; its cases (a place with no regrouping, a regrouped place, a 0 digit) are declared when unit G4-Y5.B5 is carded. |
+| skill:multiplication:area_model_4by1 | cases | Lane lf-ops sizes (card mult-sizes): the 4-digit area model; its cases (a 0 digit, a part of 10 or more) are declared when the lesson is carded. |
+| Y5.B5.S2 | cases | Lane lf-ops sizes (card mult-sizes): the 2-row area model; its cases (a 0 digit, a 2 x 3 grid) are declared when the lesson is carded. |
+| Y5.B5.S3 | cases | Lane lf-ops sizes (card mult-sizes): the long-multiplication lesson; its cases (regrouping in a row / in the sum, a multiplier ending in 0) are declared when unit G4-Y5.B5 is carded. |
+| Y5.B5.S4 | cases | Lane lf-ops sizes (card mult-sizes): the long-multiplication lesson; its cases (regrouping in a row / in the sum, a multiplier ending in 0) are declared when unit G4-Y5.B5 is carded. |
+| skill:multiplication:area_model_3by2 | cases | Lane lf-ops sizes (card mult-sizes): the 2-row area model; its cases (a 0 digit, a 2 x 3 grid) are declared when the lesson is carded. |
+| Y4.B7.S3 | cases | lf-algebra mixed-partition build (2026-11-20): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:fractions:write_mixed_from_parts | cases | lf-algebra mixed-partition build (2026-11-20): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:fractions:name_mixed_from_model | cases | lf-algebra mixed-partition build (2026-11-20): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:function_table_easy | cases | lf-algebra lesson (2026-11-07), moved from prereqs.js; its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:patterns:number_patterns_rule | cases | lf-algebra lesson (2026-11-07), moved from prereqs.js; its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:patterns:notice_patterns | cases | lf-algebra lesson (2026-11-07), moved from prereqs.js; its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:patterns:pattern_features | cases | lf-algebra lesson (2026-11-07), moved from prereqs.js; its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:patterns:growing_shape_patterns | cases | lf-algebra lesson (2026-11-07), moved from prereqs.js; its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:patterns:follow_given_rule | cases | lf-algebra lesson (2026-11-07), moved from prereqs.js; its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:multi_step_word | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:multi_step_word_plain | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:two_step_mult_div_first | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:two_step_add_then_mult | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:two_step_add_then_div | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:two_step_letter_equation | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
+| skill:algebra:two_step_estimate_check | cases | lf-algebra two-step build (2026-11-13, card decision 11): its cases are declared when the lesson passes its critic (lessons-first). |
 
 ## Detailed lessons: Prerequisite Check (LR-17)
 
@@ -117,6 +342,8 @@ their routes on the teacher key (T6); the same rules hold (3-4 questions, a titl
 | g3-oa5-mult-properties | 3 | 2.NBT.A.2 Count by 5s; 3.OA.C.7 Multiply by 2; 2.OA.C.4 Use arrays | sound |
 | g3-oa9-mult-table-patterns | 3 | 2.OA.C.3 Even numbers: count by 2s; 3.OA.C.7 Multiply by 2 and 4; 3.OA.C.7 Read the multiplication chart | sound |
 | g3-oa9-input-output-rule | 3 | 2.OA.B.2 Add within 20; 2.OA.B.2 Subtract within 20; 3.OA.C.7 Multiply by 2, 3, 5 and 10 | sound |
+| g4-nbt1-ten-times-value | 4 | 4.NBT.A.2 Name the place of a digit; 4.NBT.A.2 The value of a digit; 3.NBT.A.3 Multiply by 10; 4.NBT.B.6 Divide by 10 | sound |
+| g3-oa8-two-step-wp | 3 | 3.OA.A.3 Equal-groups stories; 3.OA.A.3 Sharing stories; Y2 B4 S10 Two-step problems | sound |
 
 ## Needs (skills, options and lessons that lessons wait for)
 
@@ -142,10 +369,10 @@ their routes on the teacher key (T6); the same rules hold (3-4 questions, a titl
 | algebra | 10 | 6 |
 | data | 28 | 9 |
 | early | 130 | 68 |
-| fractions | 167 | 113 |
+| fractions | 166 | 113 |
 | geometry | 97 | 42 |
 | measure | 99 | 41 |
-| multdiv | 118 | 88 |
+| multdiv | 97 | 69 |
 | placevalue | 73 | 45 |
 | timemoney | 61 | 34 |
 
@@ -155,6 +382,7 @@ The full list is `seed-db.js` (every step with its family, archetype guess and t
 
 | Round | Lessons | Pages graded (cert. seed) | Pages passed | Robustness rows (other seeds) |
 |---|---|---|---|---|
+| lessons-phase0-r1 | 0 | 0 | 0 | - |
 | lessons-r1 | 3 | 48 | 4 | - |
 | lessons-r2 | 3 | 48 | 22 | - |
 | lessons-r3 | 3 | 48 | 38 | - |
