@@ -1,0 +1,631 @@
+{
+ "id": "part-whole",
+ "kind": "template",
+ "title": "Partition a number in different ways: a part-whole diagram with one part missing (placevalue:flexible_partition and five presets, NEW)",
+ "template": {
+  "id": "part-whole",
+  "source": "js/modules/sheet/cells/part-whole.js",
+  "also": "A NEW DRAWING in its own file (kit template `part-whole`). Generator js/modules/gen-flex-partition.js; provider js/modules/sheet/providers/part-whole.js (strings, workedSteps, wrongAnswer, open, footprint). The grammar is RP-60 (whole box above, part boxes below, 0.75 pt joins), as the fractions drawing `partition` (card mixed-partition) uses it. `bond` stays as it is: its boxes are 16 / 20 mm squares, too narrow for a 6-digit number. Shared files are appended to, never restyled. One drawing on paper, key and screen."
+ },
+ "families": [
+  "placevalue"
+ ],
+ "findingsMatch": {
+  "templates": [
+   "part-whole"
+  ]
+ },
+ "skills": {
+  "include": [
+   "placevalue:flexible_partition",
+   "placevalue:flex_partition_1000",
+   "placevalue:flex_partition_10000",
+   "placevalue:flex_partition_million",
+   "placevalue:flex_partition_three",
+   "placevalue:flex_partition_ways"
+  ]
+ },
+ "excerptChars": 140,
+ "sourceChars": 300,
+ "summary": "SIX skills on one drawing. The host, placevalue:flexible_partition \"Partition Numbers in Different Ways\", prints a number in the whole box and one part in a part box; the pupil writes the missing part (45 = 30 + [15]). Base-10 blocks of the whole with a ring round the given part stand beside it to 999: a hint that fades. Five presets open the same host: numbers to 1,000, 10,000 and 1,000,000; three parts (625 = 500 + [110] + 15); and one number, many ways (45 = 40 + [ ], 30 + [ ], 20 + [ ]). The given parts are whole tens, hundreds or thousands, so the work is place value and a ten, hundred or thousand that moves, never subtraction with exchange.",
+ "teaches": "1.NBT.B.2 (a two-digit number is tens and ones) for numbers to 99; 2.NBT.A.1 and 2.NBT.A.3 (hundreds, tens, ones; a number written as a sum) to 999; 4.NBT.A.2 (multi-digit numbers as sums of their parts) above 999. EE: M.EE.1.NBT.2; M.EE.2.NBT.1 and M.EE.2.NBT.3; M.EE.4.NBT.2 (each the Essential Element linked to its code in data/standards/ee-math.json). WRM: Y2.B1.S7 (host), Y3.B1.S7 (1,000), Y4.B1.S7 (10,000) and Y5.B1.S8 (1,000,000, with placevalue:expand for the standard split) in full; three parts is part of Y3.B1.S7 and Y4.B1.S7, many ways part of Y2.B1.S7; the host also strengthens Y3.B1.S2. Decimals (Y4.B9.S4) are not on this card.",
+ "research": "Searched 2027-01-01 (web search and public pages only; no logins, nothing copied). White Rose mixed-age Y3/Y4 Autumn Block 1 guidance (opened, public PDF): the same number as different sums, base 10, counters, place value charts and part-whole models; exchange is the idea behind each new split; missing parts, other ways to partition the same number, odd one out, explain why two splits match; a named error is writing the parts' digits side by side. Oak National \"Partition 3-digit numbers in different ways\" (opened): two or three parts, base-ten blocks or a bar model, missing part; the hard case is a split that breaks both the hundreds and the tens. IXL grade 2 public skill list (opened, names only): \"Regroup tens and ones - ways to make a number\", \"Regroup hundreds, tens, and ones - ways to make a number\". NCETM \"Typical progression: composition\" (opened): part-whole understanding, a number split into two parts and then into more than two, and the different ways one number can be seen; its page does not name flexible partitioning. MathWorksheets4Kids (the primary reference): only page titles were found by search (2-digit and 3-digit place value, bundles of tens and ones, standard and expanded form); no flexible-partition set was found, and its member pages and worksheets were NOT opened. IXL question pages, the Oak worksheets and videos, and the Classroom Secrets and NCETM assessment pages were NOT opened either. Sequence taken, not pacing: blocks beside the part-whole -> one ten moved -> more than one -> the other part missing -> three parts -> bigger numbers without blocks. Where our standards win: black and white, Andika, one problem a boxed cell, one missing part a cell, no free \"find your own split\" on a practice page (open answers go to Stretch).",
+ "problemTypes": [
+  "part (default): the whole and one part printed, the other part box empty (45 = 30 + [15]; 245 = 240 + [5]; 250,000 = 150,000 + [100,000]).",
+  "three: three part boxes, one empty (625 = 500 + [110] + 15).",
+  "ways: the number once, then three number sentences under it, each with one part missing; the round part goes down one step a line (45 = 40 + [5], 30 + [15], 20 + [25]), so the pupil sees a ten move. The three boxes are one graded answer area.",
+  "right or wrong? (Error Analysis, True or False? and Reason It only, from the provider): a printed split with one error of section 6, or a correct split that is not the standard one.",
+  "open (Stretch only, from the provider): find different ways to split one number; the last column is a check the pupil can work out."
+ ],
+ "progression": [
+  "One new thing a step: numbers to 99 -> 999 -> 9,999 -> 99,999 -> 999,999 (band); how much moves, one ten / hundred / thousand -> one or more (fpMove); which part is missing, the rest -> the round part -> either (fpGap); the blocks fade (fpHelp).",
+  "A new task (three, ways) starts again on numbers the pupil knows: three parts opens to 999, many ways to 99.",
+  "Structural (stay on every item): the diagram or bar, its boxes, its joins. Hint (fades): the blocks with the ring. Above 999 there is no picture and the panel hides the choice."
+ ],
+ "drawing": {
+  "sizes": "Digits at the working size 22 / 28 pt (M / L). Box width from the widest number of the chosen band, the same for every box whatever the answer, so the width never tells the answer (SL-2). Whole box 1.5 pt, part boxes 0.75 pt, joins 0.75 pt (RP-60); the empty box is solid, never dashed (LS-3). Blocks: gridded base-10 (RP-30), quick-draw (RP-31) where gridded does not fit; the ring is a 1.5 pt line round the part that is given. Nothing shrinks to fit.",
+  "notes": [
+   "Item rules: the round part is whole tens (30), hundreds or tens (200, 240), thousands (5,000) or ten / hundred thousands (150,000); the rest is what is left. Standard splits (40 + 5) are at most one in four. No part is 0; no part comes back in another item on the page; the same whole does not come back on a page.",
+   "Widest first: 999,999 in the whole box and 6-digit parts, two and three parts, M and L, on every page type, before anything else is drawn.",
+   "Support: the number of blocks outside the ring is the pupil's work, so it is never printed anywhere on the cell, the help or the page.",
+   "Look: the part-whole diagram or a bar model (whole bar over its parts). The bar's parts are the same width whatever their value, so the lengths give nothing away.",
+   "Answer places: one graded answer area a cell. Key: the same cell with the missing part written in its own box (AK-1, AK-2).",
+   "Screen: the same drawing; the empty box is a typed input with a 48 px touch target; 1280-1366 px and 820-1024 px. A written answer is never turned into a choice.",
+   "Steps (8 words or fewer): Read the whole number. Look at the part you have. What is left? Write it. Check: do the parts make the whole?",
+   "Say frame: \"45 is 30 and 15.\" In the help the answer stays a blank for the pupil to say.",
+   "How many fit a page is measured when it is built (ws-empty-band, ws-options-verify --render); never by making the digits smaller."
+  ]
+ },
+ "ruleGroups": [
+  {
+   "title": "Key and the one answer place (quoted)",
+   "core": true,
+   "chars": 400,
+   "rules": [
+    "AK-1",
+    "AK-2",
+    "H13"
+   ]
+  },
+  {
+   "title": "The part-whole and the blocks (quoted)",
+   "core": true,
+   "chars": 380,
+   "rules": [
+    "RP-60",
+    "RP-30",
+    "RP-31",
+    "LS-3",
+    "SL-2"
+   ]
+  },
+  {
+   "title": "Visual quality bar",
+   "chars": 160,
+   "rules": [
+    "VQ-1",
+    "VQ-2",
+    "VQ-3",
+    "VQ-4",
+    "VQ-9",
+    "VQ-10"
+   ]
+  },
+  {
+   "title": "Drawing, ink and slots",
+   "chars": 140,
+   "rules": [
+    "INK-1",
+    "INK-3",
+    "INK-10",
+    "SL-3",
+    "SL-4",
+    "SL-7",
+    "SL-11",
+    "CL-4",
+    "CL-5",
+    "CL-6",
+    "TY-25"
+   ]
+  },
+  {
+   "title": "Pedagogy and screen",
+   "chars": 120,
+   "rules": [
+    "P-1",
+    "P-7",
+    "P-10",
+    "SCC-01",
+    "SCC-T15"
+   ]
+  },
+  {
+   "title": "Cited by critics (rubric caps)",
+   "chars": 100,
+   "rules": [
+    "H1@RUBRIC",
+    "H2@RUBRIC",
+    "H3@RUBRIC",
+    "H6",
+    "H8",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "L1",
+    "L2",
+    "L3",
+    "L6",
+    "L10",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ]
+  }
+ ],
+ "ownerRulings": [
+  {
+   "date": "2026-10-17",
+   "ruling": "A distinct option is ALSO a findable skill (a preset of the host with those option values).",
+   "source": "CLAUDE.md governing rules"
+  },
+  {
+   "date": "2026-11-07",
+   "ruling": "No owner sign-off of skill cards in the lessons-first program: lanes decide from the standards, the lead signs on the recommended answers under the owner's delegation.",
+   "source": "lead brief 2026-11-07; design/STATUS.md"
+  },
+  {
+   "date": "2026-11-13",
+   "ruling": "Two print sizes, M and L; S dropped. Screens: print, computer 1280-1366 px and tablet 820-1024 px; no 390 px.",
+   "source": "CLAUDE.md fastest-implementation plan items 7 and 9"
+  },
+  {
+   "date": "2026-10-02",
+   "ruling": "'Within N' bounds the answer, never the operands; a skill's NAME is its declaration.",
+   "source": "CLAUDE.md governing rules"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: new template part-whole in its own file; boxes as wide as the widest number of the chosen size, the same whatever the answer; shared files appended to only.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 1"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: three tasks (missing part; three parts; many ways), default the first only, one graded answer area a cell.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 2"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: place value, never subtraction with exchange; the round part is whole tens, hundreds or thousands; standard splits at most one in four; no part 0; no repeated part or whole on a page.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 3"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: one new thing a step: size of number, how much moves, which part is missing, then the blocks fade.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 4"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: base-10 blocks with a ring round the given part, to 999 only; the count outside the ring is never printed; above 999 the panel hides the choice.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 5"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: two looks, part-whole diagram and bar model; widest numbers (999,999) drawn first at M and L on every page type; nothing shrinks.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 6 and 7"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: the steps and the Say frame as worded in section 3.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 9"
+  },
+  {
+   "date": "2027-01-01",
+   "ruling": "Lead: decimals are not built here; expand, unit_form, combine and number_bonds stay as they are.",
+   "source": "design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" 10 and 11"
+  }
+ ],
+ "rulings": {
+  "rulings": [
+   {
+    "id": "R-N-99",
+    "source": "§7 (band: numbers to 99)",
+    "skills": [
+     "placevalue:flexible_partition"
+    ],
+    "assert": "range",
+    "of": "payload.n",
+    "min": 10,
+    "max": 99
+   },
+   {
+    "id": "R-N-999",
+    "source": "§7 (band: numbers to 999)",
+    "skills": [
+     "placevalue:flex_partition_1000"
+    ],
+    "assert": "range",
+    "of": "payload.n",
+    "min": 100,
+    "max": 999
+   },
+   {
+    "id": "R-N-9999",
+    "source": "§7 (band: numbers to 9999)",
+    "skills": [
+     "placevalue:flex_partition_10000"
+    ],
+    "assert": "range",
+    "of": "payload.n",
+    "min": 1000,
+    "max": 9999
+   },
+   {
+    "id": "R-N-999999",
+    "source": "§7 (band: numbers to 999999)",
+    "skills": [
+     "placevalue:flex_partition_million"
+    ],
+    "assert": "range",
+    "of": "payload.n",
+    "min": 100000,
+    "max": 999999
+   },
+   {
+    "id": "R-N-THREE",
+    "source": "§7 (band: numbers to 999)",
+    "skills": [
+     "placevalue:flex_partition_three"
+    ],
+    "assert": "range",
+    "of": "payload.n",
+    "min": 100,
+    "max": 999
+   },
+   {
+    "id": "R-N-WAYS",
+    "source": "§7 (band: numbers to 99)",
+    "skills": [
+     "placevalue:flex_partition_ways"
+    ],
+    "assert": "range",
+    "of": "payload.n",
+    "min": 10,
+    "max": 99
+   },
+   {
+    "id": "R-PART-99",
+    "source": "§3 (no part is 0)",
+    "skills": [
+     "placevalue:flexible_partition"
+    ],
+    "assert": "range",
+    "of": "ans",
+    "min": 1,
+    "max": 89
+   },
+   {
+    "id": "R-PART-999",
+    "source": "§3 (no part is 0)",
+    "skills": [
+     "placevalue:flex_partition_1000"
+    ],
+    "assert": "range",
+    "of": "ans",
+    "min": 1,
+    "max": 899
+   }
+  ],
+  "notOffered": []
+ },
+ "misconceptions": [
+  {
+   "id": "M-PW1",
+   "error": "splits the number into its digits",
+   "wrong": "45 = 4 + 5"
+  },
+  {
+   "id": "M-PW2",
+   "error": "thinks only the standard split is right",
+   "wrong": "says 45 = 30 + 15 is wrong"
+  },
+  {
+   "id": "M-PW3",
+   "error": "keeps the ones and forgets the ten that moved",
+   "wrong": "45 = 30 + 5"
+  },
+  {
+   "id": "M-PW4",
+   "error": "puts the moved ten or hundred in the wrong place",
+   "wrong": "245 = 100 + 45"
+  }
+ ],
+ "options": [
+  "fpTask (What to do; tick one or more): part (default) | three | ways. band (numbers to): 99 (default) | 999 | 9999 | 99999 | 999999. fpMove (how much moves): one | more. fpGap (which part is missing): rest | round | either. fpHelp (help): blocks | none, to 999 only. fpLook (look): diagram | bar.",
+  "Rule of 2026-10-17, option by option: band 999, 9999 and 999999 are harder number sizes with a White Rose step of their own, so each is also a preset skill; 99999 is the step between two presets and stays an option. fpTask three and ways are tasks of their own, so each is also a preset skill. fpMove, fpGap, fpHelp and fpLook are small steps, a fading hint and a look: plain options.",
+  "Presets: flex_partition_1000 (band 999), flex_partition_10000 (band 9999), flex_partition_million (band 999999), flex_partition_three (fpTask three, band 999), flex_partition_ways (fpTask ways, band 99)."
+ ],
+ "gates": [
+  {
+   "cmd": "node tests/scripts/ws-maths-first.mjs --skill placevalue:flexible_partition",
+   "note": "and the five presets, before anything is drawn: the parts make the whole"
+  },
+  {
+   "cmd": "node tests/scripts/ws-precritic.cjs --skill placevalue:flexible_partition --strict",
+   "note": "host all the way first, then the five presets"
+  },
+  {
+   "cmd": "node tests/scripts/ws-content-audit.cjs --skill placevalue:flexible_partition",
+   "note": "numbers inside the band of the name"
+  },
+  {
+   "cmd": "node tests/scripts/ws-options-verify.cjs --render --skill placevalue:flexible_partition",
+   "note": "every value changes print and screen"
+  },
+  {
+   "cmd": "node tests/scripts/ws-empty-band.cjs --skill placevalue:flexible_partition",
+   "note": "blocks beside the diagram; the bar look"
+  },
+  {
+   "cmd": "node tests/scripts/ws-presets-unit.mjs",
+   "note": "each preset opens the host with its values"
+  },
+  {
+   "cmd": "node tests/scripts/ws-standards.cjs",
+   "note": "six SKILL_STANDARDS entries"
+  },
+  {
+   "cmd": "node tests/scripts/ws-wrm.cjs --report-only",
+   "note": "and ws-wrm-page-unit.mjs: direct, before and related links"
+  },
+  {
+   "cmd": "node tests/scripts/ws-search-terms.cjs",
+   "note": "all six findable"
+  },
+  {
+   "cmd": "node tests/scripts/ws-code-snapshot.mjs",
+   "note": "append only: the count rises, nothing moved"
+  },
+  {
+   "cmd": "node tests/scripts/ws-spec-card.mjs --check-signed design/cards/part-whole/part-whole.md",
+   "note": "build-start gate"
+  }
+ ],
+ "openQuestions": [
+  {
+   "q": "Is Y5.B1.S8 full once the 1,000,000 skill exists?",
+   "recommended": "Yes: placevalue:expand already deals the standard split to 999,999, and the only part recorded as missing was the other splits and the part-whole / bar model. Counters to exchange above 999 are not drawn; that is a picture, not a clause of the step."
+  },
+  {
+   "q": "Part boxes: RP-60 says square corners, SL-11 rounds every writing box. Which wins?",
+   "recommended": "As on the mixed-partition card: SL-11 on the empty box the pupil writes in; printed boxes stay square."
+  },
+  {
+   "q": "Stretch pages?",
+   "recommended": "Offered, from the provider's own open problem (find different ways to split one number). Without it the app withholds the page with its reason."
+  }
+ ],
+ "decisions": {
+  "options": [
+   {
+    "option": "fpTask",
+    "values": [
+     "part",
+     "three",
+     "ways"
+    ],
+    "d": "offered",
+    "source": "this card section 7; design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" ",
+    "why": "the task; three and ways are also preset skills"
+   },
+   {
+    "option": "band",
+    "values": [
+     "99",
+     "999",
+     "9999",
+     "99999",
+     "999999"
+    ],
+    "d": "offered",
+    "source": "this card section 7; design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" ",
+    "why": "the size of the number; 999, 9999 and 999999 are also preset skills"
+   },
+   {
+    "option": "fpMove",
+    "values": [
+     "one",
+     "more"
+    ],
+    "d": "offered",
+    "source": "this card section 7; design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" ",
+    "why": "how much moves: one ten (hundred, thousand), then one or more"
+   },
+   {
+    "option": "fpGap",
+    "values": [
+     "rest",
+     "round",
+     "either"
+    ],
+    "d": "offered",
+    "source": "this card section 7; design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" ",
+    "why": "which part is missing"
+   },
+   {
+    "option": "fpHelp",
+    "values": [
+     "blocks",
+     "none"
+    ],
+    "d": "offered",
+    "source": "this card section 7; design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" ",
+    "why": "the fading hint; only where the numbers stop at 999"
+   },
+   {
+    "option": "fpLook",
+    "values": [
+     "diagram",
+     "bar"
+    ],
+    "d": "offered",
+    "source": "this card section 7; design/lessons-first/briefs/flexpart.md, \"Decided by the lead\" ",
+    "why": "the look; White Rose Year 4 and 5 use both"
+   },
+   {
+    "option": "calculator",
+    "values": [
+     "true",
+     "false"
+    ],
+    "d": "out of scope",
+    "source": "skill-options.js play controls",
+    "why": "a play control on every skill; graded by ws-options-verify, not by this card"
+   },
+   {
+    "option": "skipAfter",
+    "values": [
+     "*"
+    ],
+    "d": "out of scope",
+    "source": "skill-options.js play controls",
+    "why": "a play control on every skill; graded by ws-options-verify, not by this card"
+   }
+  ],
+  "roles": [
+   {
+    "key": "role:independent",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the pass bar"
+   },
+   {
+    "key": "role:more-practice",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the pass bar"
+   },
+   {
+    "key": "role:test",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the pass bar; the blocks are off"
+   },
+   {
+    "key": "role:opener",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "any skill on any page type"
+   },
+   {
+    "key": "role:scripted-model",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the four steps of section 3, then the Say band"
+   },
+   {
+    "key": "role:guided",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the four steps; the blocks on the Model, fading over the tries"
+   },
+   {
+    "key": "role:error-analysis",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "errors M-PW1, M-PW3 and M-PW4; M-PW2 cannot print a wrong number, so it is used on True or False? and Reason It"
+   },
+   {
+    "key": "role:review",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "any skill on any page type"
+   },
+   {
+    "key": "role:pre-skill-check",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the skills before it: tens and ones in blocks, expanded form, and the size before for a preset"
+   },
+   {
+    "key": "role:mixed-practice",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "any skill on any page type"
+   },
+   {
+    "key": "role:true-false",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "right splits that are not the standard one, and the errors of section 6"
+   },
+   {
+    "key": "role:reason-it",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "\"Ben says 45 = 30 + 15 is wrong. Is he right?\" from the errors of section 6"
+   },
+   {
+    "key": "role:stretch",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the provider's own open problem: find different ways to split one number (as decided for mixed-partition and multiply-three)"
+   },
+   {
+    "key": "role:lesson",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "the pass bar; lesson data written in the build"
+   },
+   {
+    "key": "role:word-problems",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "a split of a printed number is not a story skill"
+   },
+   {
+    "key": "role:fact-rows",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "not a fact skill: the page type reports it is not available"
+   },
+   {
+    "key": "role:fact-probe",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "not a fact skill: the page type reports it is not available"
+   }
+  ],
+  "hosts": [
+   {
+    "key": "host:practice-card",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "one drawing with print; the pass bar (1280, 1366, 820 and 1024 px)"
+   },
+   {
+    "key": "host:online-worksheet",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "one drawing with print; the pass bar"
+   },
+   {
+    "key": "host:quiz",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "one drawing with print; the pass bar"
+   },
+   {
+    "key": "host:boss",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "a game or display screen draws the same cell; graded by ws-chromebook-fit and ws-screen-slots, not by this card's critic"
+   },
+   {
+    "key": "host:race",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "a game or display screen draws the same cell; graded by ws-chromebook-fit and ws-screen-slots, not by this card's critic"
+   },
+   {
+    "key": "host:map",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "a game or display screen draws the same cell; graded by ws-chromebook-fit and ws-screen-slots, not by this card's critic"
+   },
+   {
+    "key": "host:mode-dark",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "a game or display screen draws the same cell; graded by ws-chromebook-fit and ws-screen-slots, not by this card's critic"
+   },
+   {
+    "key": "host:mode-bigboard",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key)",
+    "why": "a game or display screen draws the same cell; graded by ws-chromebook-fit and ws-screen-slots, not by this card's critic"
+   }
+  ]
+ }
+}
