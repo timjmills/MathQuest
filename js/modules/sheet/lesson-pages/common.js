@@ -42,6 +42,13 @@ export const sigOf = (it) => {
     const q = (it && it.q) || {};
     return `${String(q.text || '')}|${JSON.stringify(q.ans)}|${JSON.stringify((q.cell && q.cell.payload) || {})}`;
 };
+/** A page of 1- AND 2-digit first numbers (place_value_10x `digits: '1-2'`): the items taking turns by size, 1 digit first, so
+ *  Guided holds one of each and Independent never runs on one size. Any other list comes back as it was. */
+export function sizeTurns(items) {
+    if (!items.length || !items.every((it) => it && it.q && it.q.pv && it.q.pv.digits === '1-2')) return items;
+    const one = items.filter((it) => it.q.pv.n < 10), two = items.filter((it) => it.q.pv.n >= 10);
+    return Array.from({ length: Math.max(one.length, two.length) }, (_, i) => [one[i], two[i]]).flat().filter(Boolean);
+}
 export const digitsOfOps = (it) => operandsOf((it && it.q) || {}).map((v) => String(Math.abs(Math.trunc(v))).length).join(',');
 
 /**

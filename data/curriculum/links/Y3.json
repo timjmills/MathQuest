@@ -10503,7 +10503,7 @@
        "to_words",
        "to_number"
       ],
-      "range": 1000
+      "band": 1000
      }
     },
     {

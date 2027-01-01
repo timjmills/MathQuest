@@ -2723,10 +2723,10 @@ whatever happens to the WRM gaps.
   Skills: Place Decimals on a Number Line (`decimals:decimal_nl_drag`)  
   Vocabulary: interval, start, end point  
 - **Y4.B8.S5** Divide a 1-digit number by 10 — covered. _4.NF.C.6, 5.NBT.A.2, M.EE.5.NBT.2_  
-  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on}  
+  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on, 1-digit numbers}  
   Vocabulary: tenth, divide by 10, placeholder  
 - **Y4.B8.S6** Divide a 2-digit number by 10 — covered. _4.NF.C.6, 5.NBT.A.2, M.EE.5.NBT.2_  
-  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on}  
+  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on, 2-digit numbers}  
   Vocabulary: partition, tenths, one place right  
 - **Y4.B8.S7** Hundredths as fractions — covered. _3.NF.A.1, 4.NF.C.5, M.EE.3.NF.1_  
   Skills: Fractions /10 as /100 (Visual) (`fraction_operations:frac_10_100`)  
@@ -2738,7 +2738,7 @@ whatever happens to the WRM gaps.
   Proposal: Tenths and Hundredths in a Place-Value Chart  
   Vocabulary: tenths, hundredths, exchange  
 - **Y4.B8.S10** Divide a 1- or 2-digit number by 100 — covered. _4.NF.C.6, 5.NBT.A.2, M.EE.5.NBT.2_  
-  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 100, decimals on}  
+  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 100, decimals on, 1- and 2-digit numbers}  
   Vocabulary: divide by 100, place, right  
 
 #### Y4.B9 Summer Block 1: Decimals B

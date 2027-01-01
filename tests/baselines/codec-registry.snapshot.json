@@ -494,7 +494,9 @@
     },
     "digits": {
       "1": "1",
-      "2": "2"
+      "2": "2",
+      "any": "A",
+      "1-2": "B"
     },
     "units": {
       "0": "0",
@@ -940,7 +942,8 @@
     "dp": "decimal",
     "mtBracket": "bool",
     "mtBand": "decimal",
-    "mnWholes": "decimal"
+    "mnWholes": "decimal",
+    "msChoose": "bool"
   },
   "subranges": {
     "3B-3M": "build lane k2 (BUILD_LIST.md)",
