@@ -18216,7 +18216,7 @@
     "args": "--no-pins"
    },
    "pass": {
-    "commit": "c0a6a718e",
+    "commit": "10b1095e9",
     "state": "the fix: lines wrap by sentence, the last two words together",
     "args": "--no-pins"
    },
@@ -18238,7 +18238,7 @@
     "args": "--no-pins"
    },
    "pass": {
-    "commit": "c0a6a718e",
+    "commit": "10b1095e9",
     "state": "the fix: no tab gutter on a Guided cell",
     "args": "--no-pins"
    },
