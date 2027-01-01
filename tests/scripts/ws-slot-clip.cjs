@@ -59,6 +59,7 @@
 //   exit 1 on FAIL, 2 on a usage or setup error. A selection that prints nothing is a FAIL, never OK.
 'use strict';
 const fs = require('fs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const os = require('os');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
@@ -215,11 +216,11 @@ async function probePhase(manifestFile) {
                     page.on('requestfailed', (r) => { if (/stylesheet|font/.test(r.resourceType())) failed.push(r.url()); });
                     page.on('response', (r) => { if (r.status() >= 400 && /stylesheet|font/.test(r.request().resourceType())) failed.push(`${r.status()} ${r.url()}`); });
                     await page.setViewport({ width: 794, height: 1100, deviceScaleFactor: 1 });
-                    await page.goto(`${srv.base}/index.html`, { waitUntil: 'domcontentloaded' });
+                    await SHEET.openBlank(page, `${srv.base}/index.html`);
                     await page.emulateMediaType('print');
                     failed.length = 0;
                     const html = fs.readFileSync(path.join(job.dir, f), 'utf8').replace(/https?:\/\/(?:127\.0\.0\.1|localhost):\d+\//g, `${srv.base}/`);
-                    await page.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
+                    await SHEET.setSheet(page, html);
                     if (failed.length) throw new Error(`${f}: stylesheet / font requests failed: ${failed.slice(0, 3).join(', ')}`);
                     try { await page.waitForFunction(() => document.fonts.status === 'loaded', { timeout: 8000 }); } catch (e) { /* measured anyway */ }
                     const p = await page.evaluate(PROBE, PROBE_CFG);
@@ -422,10 +423,10 @@ async function docFixture(file) {
     try {
         const page = await browser.newPage();
         await page.setViewport({ width: 794, height: 1100, deviceScaleFactor: 1 });
-        await page.goto(`${srv.base}/index.html`, { waitUntil: 'domcontentloaded' });
+        await SHEET.openBlank(page, `${srv.base}/index.html`);
         await page.emulateMediaType('print');
         const html = fs.readFileSync(path.resolve(file), 'utf8').replace(/https?:\/\/(?:127\.0\.0\.1|localhost):\d+\//g, `${srv.base}/`);
-        await page.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
+        await SHEET.setSheet(page, html);
         try { await page.waitForFunction(() => document.fonts.status === 'loaded', { timeout: 8000 }); } catch (e) { /* measured anyway */ }
         o = await page.evaluate(OPT_PROBE, cfg);
     } finally { await browser.close(); srv.server.close(); }
