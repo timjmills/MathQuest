@@ -132,6 +132,15 @@ function partWrongs(q) {
     return out;
 }
 
+/** The screen's "Here is how" and hint: the item's own whole and the part it gives, never the part to find. */
+function partScreen(q) {
+    const p = partsOf(q);
+    if (!p) return null;
+    const have = (l) => and(l.filter((_, i) => i !== p.blank).map(fmt));
+    if (p.task === 'ways') return { steps: [`Read the whole number: ${fmt(p.n)}.`, ...p.lines.map((l, i) => `Line ${i + 1}: take away ${have(l)}. Write what is left.`), `Check: does each line make ${fmt(p.n)}?`] };
+    return { steps: [`Read the whole number: ${fmt(p.n)}.`, `Look at the ${p.parts.length > 2 ? 'parts' : 'part'} you have: ${have(p.parts)}.`, `Take ${have(p.parts)} away from the whole. Write what is left.`, `Check: do the parts make ${fmt(p.n)}?`] };
+}
+
 /** Stretch: every way to split the item's number into a round part and the rest at its biggest place that has three or more. */
 function partOpen(q) {
     const p = partsOf(q);
@@ -156,18 +165,19 @@ registerSkill('placevalue:flexible_partition', {
     modelFit: true,
     misconceptions: ['splits-digits', 'forgets-moved', 'wrong-place', 'only-standard', 'whole-again'],
     workedSteps: partSteps,
+    screenHelp: partScreen,
     wrongAnswer: (q) => chooseWrong(q, partWrongs(q)),
     wrongAnswers: (q) => partWrongs(q).map((c) => chooseWrong(q, [c], { rotate: false })).filter(Boolean),
     open: partOpen,
     // (the blocks are help: a Test, a quiz and the judging pages - Error Analysis, True or False?, Reason It - never draw them)
     // (a judging page past 1,000 judges ONE line: three lines of 4 to 6 digits need three correction boxes of 30 to 48 mm beside them, and
     // the page held one item that ran out of its cell. Reason It past 10,000 judges two parts, not three, for the same reason: A and B do
-    // not stand side by side. Every writing page keeps its own task at every size)
+    // not stand side by side. True or False? judges one line past 100: its three answer lines broke over two rows at L. Every writing page keeps its own task at every size)
     roleOpts: (role, opts, { skillId = '' } = {}) => {
         const judge = /^(error-analysis|check-it|true-false|reason)/.test(String(role)), reason = /^reason/.test(String(role));
         if (!judge && !/^test/.test(String(role))) return null;
         const o = Object.assign({}, opts, { fpHelp: 'none' }), own = OWN[skillId] || {}, band = Number(o.band || own.band || 99);
-        const t = [].concat(o.fpTask || own.task || 'part'), wide = (x) => (x === 'ways' && band > 999) || (x === 'three' && band > 9999 && reason);
+        const t = [].concat(o.fpTask || own.task || 'part'), tf = /^(check-it|true-false)/.test(String(role)), wide = (x) => (x === 'ways' && band > (tf ? 99 : 999)) || (x === 'three' && band > 9999 && reason);
         // (Reason It: A and B of three lines stand over their answer, the diagrams beside it - one page keeps one layout)
         if (reason && t.length > 1 && t.includes('ways')) o.fpTask = t.filter((x) => x !== 'ways').map((x) => (wide(x) ? 'part' : x)).filter((x, i, a) => a.indexOf(x) === i);
         else if (judge && t.some(wide)) o.fpTask = [...new Set(t.map((x) => (wide(x) ? 'part' : x)))];
@@ -190,6 +200,5 @@ registerSkill('placevalue:flexible_partition', {
         ];
     },
     // (on screen the steps teach the route and leave the answer as the Say line's one gap)
-    screenHelp: (q) => { const p = partsOf(q); return p ? { steps: BY_TASK[p.task].steps } : null; },
     footprint: { kind: 'picture', factLike: false, maxCols: 2, measure: true },
 });

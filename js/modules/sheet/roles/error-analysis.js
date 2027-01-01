@@ -46,7 +46,9 @@ import { gridSlots } from '../cells/mult-grid.js';
 import { getProvider, resolveCtx, getCell, hasCell } from '../index.js';
 
 /** Templates whose fix-it letters stand outside the answer box (critic lf-ops r1 D-MP-5 / D-AG-3). */
-const TAG_OUTSIDE = new Set(['arrays', 'arrays-turn', 'part-whole']);
+const TAG_OUTSIDE = new Set(['arrays', 'arrays-turn']);
+/** ... a partition's lines: the letter takes its own place in the line, before its box (never ink in the answer box). A bar's wide segment holds it. */
+const tagBefore = (it) => it.template === 'part-whole' && !!it.q && !!it.q.cell && it.q.cell.payload.look !== 'bar';
 
 export const ROLE_ID = 'error-analysis';
 // The item and its judgement centre in a cell the page's row stretches (the cell's height is the page's, not the item's): the
@@ -727,6 +729,7 @@ export function prepare(it, info = {}) {
                 // (lane lf-ops critic r1 D-MP-5 / D-AG-3: in an array's small answer boxes the letter printed over the grey
                 // made-up number; there it stands OUTSIDE the box, left of it, in room the box keeps for it)
                 const out = TAG_OUTSIDE.has(it.template) ? ' mq-tagout' : '';
+                if (tagBefore(it)) { body = body.replace(re, (m0, open) => `<i class="mq-slottag" style="position:static;flex:none;margin-right:-1.2mm">${'ABCDEF'[i]}</i>${open} data-ws-tagged="1">`); return; }
                 body = body.replace(re, (m0, open) => `${open} data-ws-tagged="1"><i class="mq-slottag${out}">${'ABCDEF'[i]}</i>`);
             });
         }

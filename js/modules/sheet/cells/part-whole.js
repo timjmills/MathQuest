@@ -158,7 +158,7 @@ function diagram(p, ctx) {
         + p.parts.map((_, i) => `<line data-pw-join="1" x1="50" y1="0" x2="${n2(((i + 0.5) / n) * 100)}" y2="10" stroke="${INK}" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('') + '</svg>';
     const cols = p.parts.map((v, i) => `<span style="display:flex;justify-content:center;">${i === p.blank ? slotFace(p, ctx, 'answer') : face(p, ctx, 'given', fmtN(v))}</span>`).join('');
     return `<div class="pw-diagram" style="display:flex;flex-direction:column;align-items:center;flex:0 1 ${L(ctx, showsBlocks(p, ctx) && besideOf(p) ? least : most)};min-width:${twin ? 'min-content' : L(ctx, tight)};max-width:100%;${twin ? D2(ctx) : ''}">`
-        + `<span style="display:flex;justify-content:center;width:${twin ? '100%' : `calc((100% - ${(n - 1) * NARROW_GAP}mm) / ${n})`};">${face(p, ctx, 'whole', fmtN(p.n))}</span>${joins}<span style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));width:100%;column-gap:${gap};">${cols}</span></div>`;
+        + `<span style="display:flex;justify-content:center;width:${twin ? '100%' : `calc((100% - ${(n - 1) * NARROW_GAP}mm) / ${n})`};">${face(p, ctx, 'whole', fmtN(p.n))}</span>${joins}<span style="display:grid;grid-template-columns:repeat(${n},minmax(${twin ? 'max-content' : '0'},1fr));width:100%;column-gap:${gap};">${cols}</span></div>`;
 }
 const D2 = (ctx) => `font-size:${D(ctx, digitPt(ctx))};`;
 
@@ -166,10 +166,12 @@ const D2 = (ctx) => `font-size:${D(ctx, digitPt(ctx))};`;
 function barRow(p, ctx, parts, blank, id) {
     return parts.map((v, i) => { const extra = { flush: `margin-top:-${B(ctx, 0.75)};${i ? `margin-left:-${B(ctx, 0.75)};width:calc(100% + ${B(ctx, 0.75)});` : ''}` }; return i === blank ? slotFace(p, ctx, id, extra) : face(p, ctx, 'given', fmtN(v), extra); }).join('');
 }
+/** White in a bar's narrowest part, mm: three bars keep room for a letter beside each number (Error Analysis). */
+const barRoom = (p) => (p.task === 'ways' ? 8 : 1);
 function bars(p, ctx) {
     const size = sizeKey(ctx), w = partBoxMm(p, size), twin = isTwin(ctx);
     const rows = p.task === 'ways' ? p.lines : [p.parts];
-    const n = rows[0].length, least = n * (w + 4), tight = n * (narrowMm(p, ctx) + 1), most = n * (w + 26);
+    const n = rows[0].length, least = n * (w + 4), tight = n * (narrowMm(p, ctx) + barRoom(p)), most = n * (w + 26);
     return `<div class="pw-bars" style="flex:0 1 ${L(ctx, showsBlocks(p, ctx) && besideOf(p) ? least : most)};min-width:${twin ? 'min-content' : L(ctx, tight)};max-width:100%;${twin ? D2(ctx) : ''}">`
         + face(p, ctx, 'whole', fmtN(p.n), { flush: 'display:flex;' })
         + rows.map((r, j) => `<div data-pw-bar="1" style="display:grid;grid-template-columns:repeat(${n},minmax(${twin ? `${n2(boxEm(p))}em` : '0'},1fr));">${barRow(p, ctx, r, p.blank, p.task === 'ways' ? `b${j}` : 'answer')}</div>`).join('') + '</div>';
@@ -222,7 +224,7 @@ function tightMm(p, ctx) {
     const n = p.parts ? p.parts.length : 2;
     if (p.task === 'ways' && p.look !== 'bar') return widthMm(p, ctx);
     const on = showsBlocks(p, ctx), nar = narrowMm(p, ctx), bw = on ? blocksW(p, sizeKey(ctx)) : 0;
-    const main = p.look === 'bar' ? n * (nar + 1) : n * nar + (n - 1) * NARROW_GAP;
+    const main = p.look === 'bar' ? n * (nar + barRoom(p)) : n * nar + (n - 1) * NARROW_GAP;
     return on && besideOf(p) ? widthMm(p, ctx) : Math.max(main, bw);
 }
 
