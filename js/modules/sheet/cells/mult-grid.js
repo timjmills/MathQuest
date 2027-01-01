@@ -51,7 +51,9 @@ function cellMm(n, size) {
  * Row height (mm). The whole 12 x 12 chart keeps its 14 mm columns (three digits, RUBRIC H9) but
  * takes 13 mm rows at L, so its 13 rows stand in the guided page's shorter cell as well.
  */
-function rowMm(n, size) {
+function rowMm(n, size, rule = false) {
+    // (the 10 x 10 chart with its rule line under it: 14.5 mm rows at L, so Error Analysis keeps its boxes on the page)
+    if (rule && n === 11 && size === 'L') return 14.5;
     if (n >= 12) return { S: 12, M: 12.5, L: 13 }[size];
     // R3 (critic round 3): a 4 x 5 window in 14 mm rows was a hair too tall for three charts to
     // a page, so two stood in cells with a 45% empty band. 12.5 mm rows (still taller than the
@@ -185,7 +187,7 @@ register('mult-grid', {
         const size = sizeOf(ctx);
         const rows = p.rows || [], cols = p.cols || [];
         const c = cellMm(cols.length + 1, size);
-        const rh = rowMm(cols.length + 1, size);
+        const rh = rowMm(cols.length + 1, size, !!p.ruleBox);
         const slots = gridSlots(p);
         const vals = shownValues(p, ctx, slots);
         const ink = inkOf(ctx);
@@ -286,7 +288,7 @@ register('mult-grid', {
         const nc = ((p && p.cols) || []).length + 1, nr = ((p && p.rows) || []).length + 1;
         const c = cellMm(nc, size);
         const w = nc * c + 4;
-        const h = nr * rowMm(nc, size) + (p && p.ruleBox ? S(ctx || {}).writeMm + 9 : 0) + 4 + 4.5;
+        const h = nr * rowMm(nc, size, !!(p && p.ruleBox)) + (p && p.ruleBox ? S(ctx || {}).writeMm + 9 : 0) + 4 + 4.5;
         return { wMm: Math.ceil(w), hMm: Math.ceil(h), measure: true, factLike: false, maxCols: w <= 90 ? 2 : 1 };
     },
     inputs(p) {
