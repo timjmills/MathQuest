@@ -4220,7 +4220,10 @@ Object.assign(SKILL_OPTIONS, LF_ALGEBRA_MIXED_OPTIONS);
 SKILL_OPTIONS['number_theory:common_lists'] = [
     {
         id: 'clTask', label: 'Task', type: 'enum', default: 'factors', group: 'difficulty',
-        values: [{ v: 'factors', l: 'Common factors' }, { v: 'multiples', l: 'Common multiples' }],
+        // ('greatest' / 'least': hidden, never offered. An old YY / YZ use whose `forms` was ONLY "find the greatest common factor" / "find
+        // the least common multiple" still opens that task: the fold below reads it, oldTaskHost() names the skill that deals it)
+        values: [{ v: 'factors', l: 'Common factors' }, { v: 'multiples', l: 'Common multiples' },
+            { v: 'greatest', l: 'Greatest common factor', hidden: true }, { v: 'least', l: 'Least common multiple', hidden: true }],
         addsDrawingValues: ['multiples'],
         helpShort: 'Two lists, one under the other, then the numbers that are in both.',
         help: 'One task a page. Common factors: every factor of two numbers, then the factors in both lists. Common multiples: the first '
@@ -4228,7 +4231,7 @@ SKILL_OPTIONS['number_theory:common_lists'] = [
     },
     {
         id: 'band', label: 'Numbers within', type: 'enum', default: 40, group: 'difficulty',
-        values: [{ v: 24, l: '24' }, { v: 40, l: '40' }, { v: 100, l: '100' }],
+        values: [{ v: 24, l: '24' }, { v: 40, l: '40' }, { v: 100, l: '100' }, { v: 20, l: '20', hidden: true }, { v: 30, l: '30', hidden: true }],
         appliesTo: (cur) => cur.clTask !== 'multiples', appliesBase: { clTask: 'factors' },
         help: 'Common factors: both numbers are at most this. No number has more than 8, 9 or 10 factors, so a list is one row.',
     },
@@ -4247,17 +4250,32 @@ SKILL_OPTIONS['number_theory:common_lists'] = [
         help: 'Printed: the pupil only compares. Started: the first and last factor, or the first 3 multiples, are printed. Empty: the pupil '
             + 'writes both lists. The number of boxes is always printed. Only the common numbers are marked; the lists are working.',
     },
+    // (retired: the two kinds of gcf_easy / lcm. In the model so an old link is read; the fold below uses it up and it is never written again)
+    { id: 'forms', label: 'Kind (old links)', type: 'set', default: [], hidden: true, group: 'difficulty', values: [{ v: 0, l: 'Find one number' }, { v: 1, l: 'Find every number' }] },
 ];
-// An old YY / YZ link (made while common_factors opened gcf_easy and common_multiples opened lcm) may carry "Numbers to" 20 or 30: read as
-// the first size here (factors: within 24; multiples: 2 to 6, whose least common multiples stop at 20). Its `forms` and Max Number have no
-// meaning here and are dropped by the codec. 20 and 30 are never values of this host, so a new link is never rewritten.
+// An old YY / YZ use (made while common_factors opened gcf_easy and common_multiples opened lcm) may carry `forms` and "Numbers to" 20 or
+// 30. `forms` exactly [0] was "find the greatest common factor" / "find the least common multiple" alone: it keeps that task and its
+// band. Any other `forms` asked for every common number: the two lists, 20 and 30 read as the first size here (factors: within 24;
+// multiples: 2 to 6, whose least common multiples stop at 20).
+const _clOld = (t) => t === 'greatest' || t === 'least';
 OPTION_FOLDS['number_theory:common_lists'] = (raw, skillId) => {
-    if (![20, 30].includes(Number(raw.band))) return raw;
     const o = { ...raw };
+    const forms = o.forms === undefined || o.forms === null ? null : [].concat(o.forms).map(Number);
+    delete o.forms;
+    if (forms && forms.length === 1 && forms[0] === 0 && (skillId === 'common_factors' || skillId === 'common_multiples')) {
+        o.clTask = skillId === 'common_multiples' ? 'least' : 'greatest';
+    }
+    if (_clOld(o.clTask) || ![20, 30].includes(Number(o.band))) return o;
     delete o.band;
-    if (skillId === 'common_multiples') { if (!('clTo' in o)) o.clTo = 6; } else o.band = 24;
+    if (skillId === 'common_multiples') { if (!('clTo' in raw) || raw.clTo === undefined) o.clTo = 6; } else o.band = 24;
     return o;
 };
+/** The skill an old use really asks for, `{skillId, opts}`, or null: the two-lists host never deals a greatest / least itself. */
+export function oldTaskHost(categoryId, skillId, opts) {
+    if (categoryId !== 'number_theory' || skillId !== 'common_lists' || !opts || !_clOld(opts.clTask)) return null;
+    const { level, calculator, skipAfter } = opts;
+    return { skillId: opts.clTask === 'least' ? 'lcm' : 'gcf_easy', opts: { forms: [0], band: [20, 30].includes(opts.band) ? opts.band : null, level, calculator, skipAfter } };
+}
 
 /** The option definitions for a skill: its own, then the measured ones, then the universal ones. */
 export function optionsFor(categoryId, skillId) {

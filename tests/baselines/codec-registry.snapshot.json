@@ -890,7 +890,9 @@
     },
     "clTask": {
       "factors": "F",
-      "multiples": "M"
+      "multiples": "M",
+      "greatest": "G",
+      "least": "L"
     },
     "clLists": {
       "given": "G",

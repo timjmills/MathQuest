@@ -15,7 +15,7 @@ import { generateCountingQuestion } from './gen-counting.js';
 import { generateVocabularyQuestion } from './gen-vocabulary.js';
 import { resolveSkill } from './skill-aliases.js';
 import { presetOf } from './skill-presets.js';
-import { normalizeOptions, pvRefusal, optionsFor, p12RouteFor } from './skill-options.js';
+import { normalizeOptions, pvRefusal, optionsFor, p12RouteFor, oldTaskHost } from './skill-options.js';
 import { registerVariantOverride } from './variant-cycler.js';
 // L10: the page dealer. Every choice dealt down a page goes through it; reset at item 0.
 import { dealIndex, resetPageDeals, setRedraw } from './page-deal.js';
@@ -335,6 +335,14 @@ export function generateQuestion() {
             state.skill = saved.skill;
             state.skillOptions = saved.skillOptions;
         }
+    }
+    // (an old saved use that asks for a task its host does not deal: the skill that deals it stands in for this one call)
+    const old = oldTaskHost(state.category, state.skill, state.skillOptions);
+    if (old) {
+        const saved = { skill: state.skill, skillOptions: state.skillOptions };
+        state.skillOptions = normalizeOptions(state.category, old.skillId, old.opts);
+        state.skill = old.skillId;
+        try { return generateQuestion(); } finally { state.skill = saved.skill; state.skillOptions = saved.skillOptions; }
     }
     if (state.skillOptions == null) {
         const fromSet = lookupSetOptions(state.category, state.skill);

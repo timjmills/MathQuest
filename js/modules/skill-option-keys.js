@@ -351,7 +351,7 @@ export const VALUE_TOKENS = Object.freeze({
     mnDenoms: Object.freeze({ 'halves-quarters': 'H', 'to-8': 'E' }),
     mnForm: Object.freeze({ diagram: 'D', eq: 'E' }),
     // common_lists (2027-01-01)
-    clTask: Object.freeze({ factors: 'F', multiples: 'M' }),
+    clTask: Object.freeze({ factors: 'F', multiples: 'M', greatest: 'G', least: 'L' })   /* G / L: old links only */,
     clLists: Object.freeze({ given: 'G', started: 'S', empty: 'E' }),
     // lane lf-vocab (2026-11-07)
     vocabTask: Object.freeze({ match3: 'M', pick3: 'P' }),

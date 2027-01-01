@@ -10,7 +10,8 @@
 //   CL-UNIQUE   no pair twice on a page, while the size has that many pairs
 //   CL-VARY     a page of 6 does not lean on one number (at most 3 problems hold it; 4 on multiples, whose sizes have 8 to 24 pairs)
 //   CL-WORDS    no GCF / LCM / greatest / least in the pupil's words; at most 12 words in the instruction; the help never states the answer
-//   CL-OLD      an old YY / YZ link opens the new host and deals, whatever options it carried
+//   CL-OLD      an old YY / YZ link opens the new host and deals, whatever options it carried; one that asked ONLY for the greatest
+//               common factor / least common multiple (`forms` [0]) still deals that, inside its band, as a link and as saved options
 //
 //   node tests/scripts/ws-common-lists-unit.mjs        prints `ws-common-lists-unit: OK | FAIL (n)`
 import path from 'node:path';
@@ -79,10 +80,10 @@ ok(rate > 0.05 && rate < 0.15, 'CL-TWO', `only 1 in common: ${(100 * rate).toFix
 
 // old links: what gcf_easy (YY) and lcm (YZ) could write into a payload before 2027-01-01
 const OLD = [
-    ['YY', '', 'factors', 40], ['YY', 'B20', 'factors', 24], ['YY', 'B30', 'factors', 24], ['YY', '_5B0', 'factors', 40], ['YY', '_5B01', 'factors', 40],
-    ['YY', '_5B', 'factors', 40], ['YY', 'B20_5B0', 'factors', 24], ['YY', 'M10', 'factors', 40], ['YY', 'M20_B30_5B01', 'factors', 24], ['YY', 'L2', 'factors', 40],
-    ['YZ', '', 'multiples', 10], ['YZ', 'B20', 'multiples', 6], ['YZ', 'B30', 'multiples', 6], ['YZ', '_5B0', 'multiples', 10], ['YZ', '_5B01', 'multiples', 10],
-    ['YZ', 'M10', 'multiples', 10], ['YZ', 'B30_5B0', 'multiples', 6], ['YZ', '_6X1', 'multiples', 10],
+    ['YY', '', 'factors', 40], ['YY', 'B20', 'factors', 24], ['YY', 'B30', 'factors', 24], ['YY', '_5B01', 'factors', 40],
+    ['YY', '_5B', 'factors', 40], ['YY', 'M10', 'factors', 40], ['YY', 'M20_B30_5B01', 'factors', 24], ['YY', 'L2', 'factors', 40],
+    ['YZ', '', 'multiples', 10], ['YZ', 'B20', 'multiples', 6], ['YZ', 'B30', 'multiples', 6], ['YZ', '_5B01', 'multiples', 10],
+    ['YZ', 'M10', 'multiples', 10], ['YZ', '_6X1', 'multiples', 10],
 ];
 for (const [code, pay, task, size] of OLD) {
     const s = CODE_TO_SKILL[code];
@@ -97,6 +98,20 @@ for (const [code, pay, task, size] of OLD) {
     // a saved worksheet or quiz holds the options themselves, not a payload
     const saved = deal(s.skillId, { forms: [1], ...(pay.includes('B20') ? { band: 20 } : {}) }, 0, 12);
     ok(saved && saved.cell.payload.task === task, 'CL-OLD', `${code}: a saved set with the old options does not deal`);
+}
+
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+for (const [code, band] of [['YY', null], ['YY', 20], ['YY', 30], ['YZ', null], ['YZ', 20], ['YZ', 30]]) {
+    const s = CODE_TO_SKILL[code], name = `${code} greatest / least only, band ${band}`;
+    const o = decodeOptionPayload(s.categoryId, s.skillId, `${band ? `B${band}` : ''}_5B0`);
+    const again = encodeOptionPayload(s.categoryId, s.skillId, o);
+    ok(eq(decodeOptionPayload(s.categoryId, s.skillId, again), o), 'CL-OLD', `${name}: re-shared as ${again}, which reads otherwise`);
+    for (const opts of [o, { forms: [0], band, level: [1], calculator: false, skipAfter: 5 }, { forms: [0], ...(band ? { band } : {}) }]) for (let i = 0; i < 12; i++) {
+        const q = deal(s.skillId, opts, i, 400 + i);
+        const ns = (String(q && q.text).replace(/<[^>]+>/g, ' ').match(/\d+/g) || []).map(Number), g = ns.length === 2 ? gcd(ns[0], ns[1]) : 0;
+        const want = code === 'YY' ? g : ns[0] * ns[1] / g;
+        ok(g && !q.cell?.payload?.rows && Number(q.ans) === want && (!band || (code === 'YY' ? Math.max(...ns) : want) <= band), 'CL-OLD', `${name}: ${q && q.text} = ${q && q.ans}`);
+    }
 }
 
 for (const [rule, list] of bad) log(`  ${rule}: ${list.length}\n    ${list.slice(0, 4).join('\n    ')}`);
