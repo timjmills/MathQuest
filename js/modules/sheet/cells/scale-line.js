@@ -114,11 +114,14 @@ export function blanksFit(p, blanks, pt = labelPt(p, 'L')) {
     return blanks.every((i, j) => j === 0 || X(i) - X(blanks[j - 1]) >= w + 5);   // (5 mm: an error page's letter stands between two boxes)
 }
 
+/** A box over the first marks starts this far inside the drawing: clear of the question's number in the cell's corner (CL-40). */
+const edgeMm = (p) => (p.gapMm ? 0 : 3);
+
 /** Where an error page's "<Name> wrote:" stands: the centre of the first box (or the printed number), mm from the drawing's left. */
 export function workCentreMm(p, size) {
     const { W, X } = frame(p, size);
     const half = Math.max(boxWmm(p, size) / 2, 14);
-    return p.task === 'mark' ? W / 2 : n2(Math.max(half, Math.min(W - half, X(p.task === 'missing' ? p.blanks[0] : p.at))));
+    return p.task === 'mark' ? W / 2 : n2(Math.max(half, boxWmm(p, size) / 2 + edgeMm(p), Math.min(W - half, X(p.task === 'missing' ? p.blanks[0] : p.at))));
 }
 
 /** The task in words, printed in the cell when a page mixes tasks (the library's strings, sheet/contract.js). */
@@ -203,7 +206,7 @@ function render(p, ctx) {
     // ---- a writing box, centred on its mark and kept inside the drawing (on paper in the row's flow: the box is the cell's first ink)
     let lastX = 0;
     const box = (id, i, value, expect, hook) => {
-        const cx = Math.max(boxW / 2, Math.min(W - boxW / 2, X(i)));
+        const cx = Math.max(boxW / 2 + edgeMm(p), Math.min(W - boxW / 2, X(i)));
         const place = twin ? `position:absolute;top:0;left:${n2((cx / W) * 100)}%;transform:translateX(-50%);` : `position:relative;flex:none;margin-left:${n2(((cx - boxW / 2 - lastX) / W) * 100)}%;`;
         lastX = cx + boxW / 2;
         const face = `${place}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
@@ -236,7 +239,7 @@ function render(p, ctx) {
         if (p.task === 'estimate' && state === 'answered') {
             // the range stands beside the box, on the side with room: out of the flow, so the key keeps the page's rows
             const right = X(p.at) < W / 2;
-            const edge = n2((Math.max(boxW / 2, Math.min(W - boxW / 2, X(p.at))) + (right ? 1 : -1) * (boxW / 2 + 2)) / W * 100);
+            const edge = n2((Math.max(boxW / 2 + edgeMm(p), Math.min(W - boxW / 2, X(p.at))) + (right ? 1 : -1) * (boxW / 2 + 2)) / W * 100);
             note = `<span class="sl-range" data-ws-note="range" style="position:absolute;top:50%;${right ? `left:${edge}%` : `right:${n2(100 - edge)}%`};transform:translateY(-50%);font-size:${P(ctx, textPt(ctx))};white-space:nowrap;line-height:1.25;text-align:left;color:${INK};">${fmtN(p.range[0])} to${p.digits > 4 ? '<br>' : ' '}${fmtN(p.range[1])} is right</span>`;
         }
         body = (noBox ? '' : row(box('answer', p.at, shownVal('answer', v), v, 'blank') + note)) + svg;

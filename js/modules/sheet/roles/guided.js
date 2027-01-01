@@ -197,7 +197,7 @@ const drawnMm = (it, cols, level) => {
     const m = it && it.measured && it.measured[cols];
     if (!m || !Number.isFinite(m.hMm)) return 0;
     const at = m.atLevel && Number(m.atLevel[level]);
-    return (level < 3 && Number.isFinite(at) && at > 0 ? Math.min(m.hMm, at) : m.hMm) + (it.template === 'scale-line' && level > 1 ? 2 : 1);   // (a line fills its row: the grid's own frame lines need their room, or the last one is covered)
+    return (level < 3 && Number.isFinite(at) && at > 0 ? Math.min(m.hMm, at) : m.hMm) + (it.template === 'scale-line' && (level > 1 || ((it.q && it.q.cell && it.q.cell.payload) || {}).help) ? 2 : 1);   // (a line fills its row: the grid's own frame lines need their room, or the last one is covered)
 };
 /**
  * The probe the page is chosen from: wider than the page, so a mixed pool offers the Model's kind
@@ -634,7 +634,10 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
         const nMD = mixModels(items);
         const dh = drawn && slice.length ? slice.map((it, k) => drawnMm(it, cols, from + k < nMD ? 3 : from + k < pEndD ? 2 : 1)) : null;
         const h = dh && dh.every((x) => x > 0) ? Math.max(...dh) : slice.length ? hMinAt(slice, cols, ctx) : all;
-        return slice.length < n ? Math.max(h, drawn ? 0 : all) : h;
+        // (lane numberline: a line's row is counted at the height it draws - a plain try with its hint is taller than the measure alone,
+        // and four of them ran 2-6 mm over page 2)
+        const hl = !drawn && slice.length && slice.every((it) => it && it.template === 'scale-line') ? Math.max(h, ...slice.map((it) => drawnMm(it, cols, 1) + 0.75)) : h;
+        return slice.length < n ? Math.max(hl, drawn ? 0 : all) : hl;
     };
     const pages = [];
     let total = 0;
