@@ -197,10 +197,11 @@ export function goHome() {
     showView("homeView");
 }
 
-export function exitGame() {
+/** Leave a run (Exit). `ask: false`: the lesson player's Leave, which is already the pupil's choice. */
+export function exitGame({ ask = true } = {}) {
     // Confirm exit if student is mid-game
     const isStudent = document.body.classList.contains('student-mode');
-    if (isStudent && state.qCount > 0 && state.gameMode !== 'worksheet') {
+    if (ask && isStudent && state.qCount > 0 && state.gameMode !== 'worksheet') {
         if (!confirm('Exit game? Your progress will be saved.')) return;
     }
 

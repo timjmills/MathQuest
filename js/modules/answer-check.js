@@ -1471,7 +1471,7 @@ export function submitAnswer() {
                 feedback.style.display = "block";
                 feedback.className = "feedback-area incorrect";
                 feedback.innerHTML = (attempts >= 2)
-                    ? `❌ Not quite — try asking your teacher for help. Click <strong>Next →</strong> when ready.`
+                    ? `❌ Not quite — try asking your teacher for help. Or press <strong>Skip</strong>.`
                     : `❌ Not quite — try again! Make sure you've selected ALL the factors.`;
             }
             if (card) {
@@ -2804,7 +2804,7 @@ export function submitFactorPairs() {
         feedback.style.display = 'block';
         feedback.className = 'feedback-area incorrect';
         feedback.innerHTML = (attempts >= 2)
-            ? 'Not quite — try asking your teacher for help. Click <strong>Next →</strong> when ready.'
+            ? 'Not quite — try asking your teacher for help. Or press <strong>Skip</strong>.'
             : 'Not quite — check the red boxes and try again.';
     }
     if (card) {
@@ -2966,7 +2966,7 @@ export function submitTchartCells() {
         feedback.style.display = 'block';
         feedback.className = 'feedback-area incorrect';
         feedback.innerHTML = (attempts >= 2)
-            ? 'Not quite — try asking your teacher for help. Click <strong>Next →</strong> when ready.'
+            ? 'Not quite — try asking your teacher for help. Or press <strong>Skip</strong>.'
             : 'Not quite — check the red boxes and try again.';
     }
     if (card) {
@@ -3115,7 +3115,7 @@ export function submitMultChartCells() {
         feedback.style.display = 'block';
         feedback.className = 'feedback-area incorrect';
         feedback.innerHTML = (attempts >= 2)
-            ? 'Not quite — check the red cells. Click <strong>Next →</strong> when ready.'
+            ? 'Not quite — check the red cells. Or press <strong>Skip</strong>.'
             : 'Not quite — check the red cells and try again.';
     }
     if (card) {
@@ -3311,7 +3311,7 @@ export function submitInlineBlanks() {
         feedback.style.display = 'block';
         feedback.className = 'feedback-area incorrect';
         feedback.innerHTML = (attempts >= 2)
-            ? 'Not quite — try asking your teacher for help. Click <strong>Next →</strong> when ready.'
+            ? 'Not quite — try asking your teacher for help. Or press <strong>Skip</strong>.'
             : 'Not quite — check the red boxes and try again.';
     }
     if (card) {

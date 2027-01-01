@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T00:42:45.444Z",
- "head": "72f3ac200",
+ "generated": "2027-01-01T01:22:18.577Z",
+ "head": "c4d571187",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -1061,7 +1061,7 @@
    },
    "todoChecks": 9,
    "liveRecorded": true,
-   "ledgerAdded": 89,
+   "ledgerAdded": 91,
    "added": {
     "skills": 6,
     "passed": 7,
@@ -1078,7 +1078,7 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "72f3ac200",
+   "rev": "c4d571187",
    "skills": 748,
    "retired": 10,
    "presets": 136,
@@ -1086,8 +1086,8 @@
    "corePassed": 29,
    "passed": 40,
    "gates": 189,
-   "backtests": 994,
-   "ledger": 835,
+   "backtests": 997,
+   "ledger": 837,
    "lessons": 64,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1172,7 +1172,7 @@
     "skills": 0,
     "passed": 0,
     "gates": 3,
-    "backtests": 6,
+    "backtests": 9,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
@@ -2487,6 +2487,13 @@
    }
   ],
   "2026-12-31": [
+   {
+    "date": "2027-01-01",
+    "title": "Deploy: lesson player You do and Exit ticket",
+    "detail": "",
+    "kind": "lesson",
+    "from": "git"
+   },
    {
     "date": "2026-12-31",
     "title": "gates for the My sets menu fix; gate timings",
