@@ -37,6 +37,7 @@ import {
 } from './sheet/index.js';
 import { SKILLS } from './data.js';
 import { withOwnDeals } from './page-deal.js';
+import { ANSWER_WIDTHS } from './answer-widths.js';
 import { VOCAB_WORDS, vocabExplainLine, vocabHowSteps } from './sheet/lesson-pages/vocab-words.js';
 
 export const INK = '#000000';
@@ -205,11 +206,12 @@ export function instructionForKind(k) {
 const _ansLen = (q) => String(q && q.ans != null ? q.ans : '').replace(/,/g, '').length;
 const _ansNumeric = (q) => !!q && ((q.answerType || 'number') === 'number' || typeof q.ans === 'number');
 const WIDEST = new Map();             // skill + options + range -> the longest answer it deals, in characters
-const WIDEST_DEALS = 80;
+const WIDEST_DEALS = 40;
 /**
- * SL-2 on screen: the longest answer the item's SKILL deals (a fixed sample of its problems, looked at once), so the
- * width of the one answer place never says how many digits this answer has. An item whose skill is not known (an old
- * saved quiz) keeps its own length.
+ * SL-2 on screen: the longest answer the item's SKILL deals, so the width of the one answer place never says how many
+ * digits this answer has. With the skill's default options it is read from the generated table (answer-widths.js); with
+ * a teacher's own options or Max Number a fixed sample of its problems is looked at, once. An item whose skill is not
+ * known (an old saved quiz) keeps its own length.
  */
 function _widestAnswer(q, at) {
     const own = _ansLen(q), st = window.state || {};
@@ -218,13 +220,19 @@ function _widestAnswer(q, at) {
         .find(([c, s]) => live(c, s));
     if (!id || typeof window.generateQuestionFor !== 'function') return own;
     const numeric = _ansNumeric(q);
-    const key = JSON.stringify([id, numeric, q.skillOptions || null, (st.skillOptionsBySkill || {})[id.join(':')] || null, st.range, st.decimalPlaces]);
+    const opts = q.skillOptions || (st.skillOptionsBySkill || {})[id.join(':')] || null;
+    const key = JSON.stringify([id, numeric, opts, st.range, st.decimalPlaces]);
+    const known = WIDEST.has(key) ? undefined : (ANSWER_WIDTHS[id[0]] || {})[id[1]];
+    if (known !== undefined && (st.range || 100) === 100 && !st.decimalPlaces
+        && (!opts || JSON.stringify(normalizeOptions(id[0], id[1], opts)) === JSON.stringify(normalizeOptions(id[0], id[1], {})))) {
+        WIDEST.set(key, [].concat(known)[numeric ? 0 : 1] || 0);
+    }
     if (!WIDEST.has(key)) {
         let n = 0;
         withOwnDeals(() => {
             for (let k = 1; k <= WIDEST_DEALS; k++) {
                 let t = null;
-                try { t = window.generateQuestionFor({ category: id[0], skill: id[1], opts: q.skillOptions || undefined, seed: k, itemIndex: k }); } catch (e) { /* ws-content-audit's job */ }
+                try { t = window.generateQuestionFor({ category: id[0], skill: id[1], opts: opts || undefined, seed: k, itemIndex: k }); } catch (e) { /* ws-content-audit's job */ }
                 if (t && !(t.options && t.options.length) && _ansNumeric(t) === numeric && /^(number|text)$/.test(t.answerType || 'number')) n = Math.max(n, _ansLen(t));
             }
         });
