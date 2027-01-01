@@ -1407,6 +1407,10 @@ function buildPlan(ctx) {
         if (keys.some((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k))) {
             add(gate('mult-three-unit', 'ws-mult-three-unit (multiply three numbers: item guards, bracket, words, warm-up, stretch)', scope, 'node', 'ws-mult-three-unit', ['--skills', keys.filter((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k)).join(',')]));
         }
+        // ---- common-lists card (2027-01-01): the item rules of the two-lists skills (every factor / first 10 multiples, the numbers in both, no
+        // pair twice on a page, at most a fifth with only 1, what is printed at each support level, old links) whenever one is in scope
+        const clKeys = keys.filter((k) => /^number_theory:common_(lists|factors|multiples|factors_write_lists)$/.test(k));
+        if (clKeys.length) add(gate('common-lists-unit', 'ws-common-lists-unit (two lists and the numbers in both: keys, pairs, support levels, old links)', clKeys.join(', '), 'node', 'ws-common-lists-unit', []));
         // ---- lane lf-vocab (2026-11-07; design/cards/vocabulary): the picture vocabulary rules V1-V7 (every word drawn, one
         // right answer an item, no word twice on a page, every lesson set splits into two clash-free trios) whenever a picture
         // vocabulary skill is in scope. Default parse: its last "ws-vocab-unit: OK|FAIL" line and its exit code.

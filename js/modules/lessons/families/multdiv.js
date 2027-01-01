@@ -48,7 +48,7 @@ export const ROUTINES = Object.freeze({
     // ------------------------------------------------------------- Common factors and common multiples (common-lists card, 2027-01-01)
     // Y5.B3.S2 / S4, Y6.B2.S2 / S3; 6.NS.B.4, 4.OA.B.4: two labelled lists, then the numbers in both.
     'common-in-both-lists': {
-        archetype: 'concept',
+        archetype: 'fact',
         casesPending: 'Built with the common-lists card (2027-01-01); its cases are declared when the lesson is carded (lessons-first).',
         concepts: [
             { id: 'both', text: 'A common number is in both lists.' },
@@ -83,7 +83,7 @@ export const ROUTINES = Object.freeze({
         example: { match: 'both lists|circled' },
     },
     'common-in-given-lists': {
-        archetype: 'concept',
+        archetype: 'fact',
         casesPending: 'Built with the common-lists card (2027-01-01); its cases are declared when the lesson is carded (lessons-first).',
         concepts: [
             { id: 'both', text: 'A common number is in both lists.' },

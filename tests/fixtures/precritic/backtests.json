@@ -19950,6 +19950,26 @@
    }
   },
   {
+   "id": "common-lists-unit",
+   "check": "ws-common-lists-unit: every factor / first 10 multiples in the lists, the numbers in both, no pair twice on a page, support levels, and an old greatest- or least-only link still opens that task",
+   "kind": "commit-pair",
+   "rule": "common-lists card, coordinator phase 2: a saved link keeps its meaning",
+   "browser": false,
+   "fail": {
+    "commit": "58781591c",
+    "state": "an old \"find the greatest common factor\" only link opens the two lists"
+   },
+   "pass": {
+    "commit": "38e32e896",
+    "state": "the fold keeps the old task and its band"
+   },
+   "command": "node tests/scripts/ws-common-lists-unit.mjs",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "mt-ways-gap",
    "check": "ws-cell-checks WAYS-GAP: the second way of one problem starts at least 1.5 line pitches under the first",
    "kind": "commit-pair",
