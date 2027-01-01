@@ -662,7 +662,14 @@ async function verifyInPage({ categoryId, skillId, label, n, baseSeed, bigRange,
                     st.currentQ = q;
                     const at = (k) => { st.currentQAttempts = k; return W.isSkipAvailable(); };
                     if (value === 0) { if (at(0) || at(5) || at(99)) fail('screen/practice', 'skipAfter 0 must never show Skip'); }
-                    else if (at(value - 1) || !at(value) || !at(value + 3)) fail('screen/practice', `Skip must appear at exactly ${value} wrong tries`);
+                    else {
+                        // (skip-rule.js, owner request 2026-11-19: the practice card shows Skip from the first moment unless the option is 0;
+                        // the count of wrong tries still rules a game against the clock, boss and race)
+                        if (!at(0) || !at(value + 3)) fail('screen/practice', 'Skip must show from the first moment (skipAfter is not 0)');
+                        st.gameMode = 'boss';
+                        if (at(value - 1) || !at(value) || !at(value + 3)) fail('screen/boss', `Skip must appear at exactly ${value} wrong tries`);
+                        st.gameMode = 'practice';
+                    }
                 }
                 if (def.id === 'skipAfter') {
                     // online worksheet: the per-card Skip obeys the same value, counted per card.
@@ -708,9 +715,9 @@ async function verifyInPage({ categoryId, skillId, label, n, baseSeed, bigRange,
                             }
                             for (let k = 2; k <= value + 1 && ok; k++) { ok = wrong(k); if (ok) seen.push(shown()); }
                             if (!ok) warn('screen/worksheet', 'no card is graded by a typed entry: worksheet per-card count not exercised');
-                            else if (seen.slice(0, value - 1).some(Boolean) || !seen[value - 1]) fail('screen/worksheet', `per-card Skip must appear at exactly ${value} wrong checks on card ${ci} (saw ${JSON.stringify(seen)})`);
+                            else if (!seen.every(Boolean)) fail('screen/worksheet', `per-card Skip must show from the first moment and stay on card ${ci} (saw ${JSON.stringify(seen)})`);
                             const other = document.querySelector(`#ws_card_${ci === 0 ? 1 : 0} .ws-skip-btn`);
-                            if (ok && other && getComputedStyle(other).display !== 'none') fail('screen/worksheet', `card ${ci === 0 ? 1 : 0} Skip showed from card ${ci} wrong checks`);
+                            if (ok && other && getComputedStyle(other).display === 'none') fail('screen/worksheet', `card ${ci === 0 ? 1 : 0} Skip is hidden (it shows from the first moment on every card)`);
                         }
                     } finally { try { W.showView('homeView'); } catch (_) {} st.gameMode = 'practice'; }
                 }

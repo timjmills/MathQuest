@@ -188,7 +188,11 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const hasStepState = (id) => { try { return !!(REG && REG.hasCell(id) && typeof REG.getCell(id).stepState === 'function'); } catch (e) { return false; } };
             // MODEL-STATE-MARKS: states = [{text, drawn: Map(value -> ink)}] in order
             const writeVals = (t) => { const m = String(t).match(/\bWrite ((?:\d[\d,]*)(?:(?:, | and )\d[\d,]*)*)\./); return m ? m[1].split(/, | and /).map((x) => x.replace(/,/g, '')) : []; };
-            const drawnOf = (el) => { const d = new Map(); el.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { const v = e.textContent.replace(/[,\s]/g, ''); if (!v) return; const inkEl = e.hasAttribute('data-ws-ink') ? e : e.querySelector('[data-ws-ink]'); d.set(v, inkEl ? inkEl.getAttribute('data-ws-ink') : (/949494/i.test(e.getAttribute('style') || '') ? 'trace' : 'solid')); });
+            const drawnOf = (el) => { const d = new Map(), places = new Map(); Object.defineProperty(d, 'places', { value: places });
+                // (places: value -> [places it is written in, of them solid]: a number may be written again in a NEW place - the two ways of
+                // one product, a whole in the mixed number and then in its part - and that second place is rightly trace)
+                const put = (v, ink) => { const c = places.get(v) || [0, 0]; places.set(v, [c[0] + 1, c[1] + (ink === 'trace' ? 0 : 1)]); d.set(v, ink); };
+                el.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { const v = e.textContent.replace(/[,\s]/g, ''); if (!v) return; const inkEl = e.hasAttribute('data-ws-ink') ? e : e.querySelector('[data-ws-ink]'); put(v, inkEl ? inkEl.getAttribute('data-ws-ink') : (/949494/i.test(e.getAttribute('style') || '') ? 'trace' : 'solid')); });
                 // (lf-ops sizes r2: a stack / long-multiplication writes a step's digits as ink marks inside ONE slot - each digit in its
                 // own place box - so the marks are read too: every ink mark, the newest (trace) digits joined in reading order - "Write
                 // 13." over two place boxes - and the state's ink signature, which MODEL-STATE-CHANGE compares)
@@ -198,7 +202,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                 Object.defineProperty(d, 'sig', { value: inks.map(([v, ink]) => `${v}:${ink}`).join('|') });
                 return d; };
             const judgeStates = (label, states, stepTpl) => {
-                let prev = new Map();
+                let prev = new Map(); prev.places = new Map();
                 states.forEach((st, k) => {
                     // MODEL-STATE-CHANGE (stepState templates): a state whose step does arithmetic ("4 × 4 = 16", "Write ...")
                     // draws something the state before it did not - the Model's states change step by step
@@ -206,7 +210,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                     if (stepTpl && k > 0 && /=|\bWrite\b/.test(st.text) && sameAsPrev) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: "${st.text}" draws nothing new - its drawing is state ${k}'s`);
                     const miss = writeVals(st.text).filter((v) => !st.drawn.has(v) && !(st.drawn.inkVals && st.drawn.inkVals.has(v)) && !(st.drawn.traceJoin || '').includes(v));
                     if (miss.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: "${st.text}" but its drawing shows no ${miss.join(', ')}`);
-                    const oldGrey = [...st.drawn].filter(([v, ink]) => prev.has(v) && ink === 'trace').map(([v]) => v);
+                    const oldGrey = [...st.drawn].filter(([v]) => prev.has(v) && st.drawn.places.get(v)[1] < prev.places.get(v)[0]).map(([v]) => v);
                     const newSolid = [...st.drawn].filter(([v, ink]) => !prev.has(v) && ink !== 'trace' && writeVals(st.text).includes(v)).map(([v]) => v);
                     if (oldGrey.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: ${oldGrey.join(', ')} (written in an earlier state) is still trace grey - one new mark group a state, earlier marks solid`);
                     if (newSolid.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: ${newSolid.join(', ')} is new in this state but not trace grey`);
@@ -875,6 +879,12 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 // places. A number the key prints as a label - a rounding line's midpoint, a compared number its boxed digit
                                 // splits - is not work left empty.)
                                 const all = toks(rd), have = toks(fin), want = new Map();
+                                // (two ways of one product, a chart panel pair a way: what the second way's last panel does not draw stands worked in
+                                // the first way's last panel, so the panels before the last count too)
+                                if (role === 'lesson' && q.cell.payload && q.cell.payload.chain && q.cell.payload.form === 'both') {
+                                    const ps = [...d.querySelectorAll('.mq-cstate:not(.mq-ctailp) .mq-cdraw')];
+                                    if (ps.length === 4) for (const [t, n] of toks(ps[1])) have.set(t, (have.get(t) || 0) + n);
+                                }
                                 rd.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { if (!(e.parentElement && e.parentElement.closest('[data-ws-slot], [data-ws-aslot]'))) for (const [t] of toks(e)) want.set(t, all.get(t)); });
                                 const miss = [];
                                 for (const [t, n] of want) if ((have.get(t) || 0) < n) miss.push(n - (have.get(t) || 0) > 1 ? `${t} x${n - (have.get(t) || 0)}` : t);

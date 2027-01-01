@@ -43,7 +43,7 @@
 import { LESSONS as LIBRARY_LESSONS, engineRecord, lessonData, lessonIdOf } from './library.js';
 
 /** The action icons a step may use (drawn by sheet/lesson-icons.js). */
-export const STEP_ICONS = Object.freeze(['look', 'start', 'count', 'write', 'regroup', 'subtract', 'subOnes', 'subTens', 'ends', 'decide', 'check', 'say', 'part1', 'part2', 'part3', 'part4', 'row1', 'row2', 'add']);
+export const STEP_ICONS = Object.freeze(['look', 'start', 'count', 'write', 'regroup', 'subtract', 'subOnes', 'subTens', 'ends', 'decide', 'check', 'say', 'part1', 'part2', 'part3', 'part4', 'row1', 'row2', 'add', 'turn']);
 
 /**
  * The lesson data by practice skill: each skill's default lesson (library defaultLessonForSkill: the
@@ -96,6 +96,8 @@ export function skillRef(entry) {
     const ref = entry.opts ? { categoryId, skillId, opts: Object.assign({}, entry.opts) } : { categoryId, skillId };
     // `minOperand` (lessons r2): the packet's floor on every operand (2-digit addition only).
     if (entry.minOperand !== undefined) ref.minOperand = entry.minOperand;
+    // `noTurnaround` (opt-in, multiply_three_numbers): a Warm-up of two sources never prints a fact twice, turned round or not.
+    if (entry.noTurnaround) { ref.noTurnaround = true; ref.crossTurn = true; }
     return ref;
 }
 
