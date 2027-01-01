@@ -7,6 +7,10 @@
 //   TIMES-KEY      10 times / one tenth: every box of a True or False, Reason It and Error Analysis page holds ONE value, one
 //                  choice is ringed, nothing leaves its cell, and the key's fix (or its A / B) is the right answer, worked out here
 //                  from the underlined digits; the same box rule on the lesson (its last line ran onto the panel's rule).
+//   FORM-FIT       the value lessons at M and L, in the default and the unit form: every chart, line and answer box stays inside its
+//                  cell on the lesson, its Mixed page and Reason It (unit form charts crossed their boxes; at L the Mixed page's
+//                  number-tab drop pushed the last answer box out of the row), and the key's
+//                  answer fits its line ("8 thousands" ran over "The answer is"). FORM-WORDS: a unit form page asks for no circle.
 //
 //   node tests/scripts/ws-page-faults.cjs                      # MQ_ROOT=<tree> reads another checkout
 // Prints `ws-page-faults: OK` / `FAIL (n)` last; exits 1 on FAIL.
@@ -54,6 +58,38 @@ const SEEDS = [11, 4242];
             read += r.n;
             if (!r.n) bad.push(`CHART-CLIP ${k} seed ${seed}: no drawing read`);
             r.out.forEach((m) => bad.push(`CHART-CLIP ${k} seed ${seed}: ${m}`));
+        }
+        const FORMS = [];
+        for (const size of ['M', 'L']) {
+            for (const k of ['one_tenth_value', 'ten_times_value']) for (const role of ['lesson', 'reason-it']) {
+                FORMS.push([k, role, size, { form: 'unit' }]);
+                if (role === 'lesson') FORMS.push([k, role, size, {}]);
+            }
+            FORMS.push(['digit_value_unit_form', 'lesson', size, {}]);
+        }
+        for (const [k, role, size, opts] of FORMS) {
+            const r = await run(async (k, role, size, opts) => {
+                const s = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId: k, opts }] }], size, seed: 4242, key: true, ...(role === 'lesson' ? { mixed: true, practicePages: 1 } : {}) });
+                const out = []; let n = 0;
+                for (const [side, html] of [['pupil', s.pupilHtml], ['key', s.keyHtml]]) {
+                    const d = await window.__lay(html);
+                    if (opts.form === 'unit' && !d.querySelector('.pv-times') && /Circle 10 times/.test(d.body.textContent)) out.push(`FORM-WORDS ${side}: asks for a circle, with nothing to circle`);
+                    d.querySelectorAll('.ws-cell').forEach((c, i) => {
+                        const b = c.getBoundingClientRect();
+                        c.querySelectorAll('svg, table, [data-ws-slot]').forEach((e) => {
+                            const x = e.getBoundingClientRect(); if (!x.width) return; n++;
+                            const past = Math.max(x.bottom - b.bottom, x.right - b.right, b.left - x.left);
+                            if (side === 'key' && e.matches('[data-ws-slot]') && e.scrollWidth > e.clientWidth + 2) out.push(`FORM-FIT key cell ${i + 1}: the answer "${e.textContent.trim()}" is wider than its place`);
+                            if (past > 1) out.push(`FORM-FIT ${side} ${(c.closest('.ws-page') || c).dataset.wsSheet || ''} cell ${i + 1}: ${e.tagName.toLowerCase()} runs ${(past * 25.4 / 96).toFixed(1)} mm past its cell`);
+                        });
+                    });
+                }
+                return { out, n };
+            }, k, role, size, opts);
+            const at = `${k} ${role} ${size} ${JSON.stringify(opts)}`;
+            read += r.n;
+            if (!r.n) bad.push(`FORM-FIT ${at}: no drawing read`);
+            r.out.forEach((m) => bad.push(`${m} (${at})`));
         }
         for (const k of ['add_decimal', 'sub_decimal']) for (const role of ['pre-skill-check', 'independent']) for (const seed of SEEDS) {
             const r = await run(async (k, role, seed) => {

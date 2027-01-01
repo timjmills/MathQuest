@@ -407,6 +407,11 @@ function frameHTML(ctx, text, key, digits, ghostExpr = '') {
     return `<div class="ws-eq pv-frame" style="font-weight:700;">${body}</div>`;
 }
 
+/** The width (mm) of a `slotChars` box: that many handwritten letters at the size's writing height. */
+/** A filled `slotChars` box of a Reason It panel: nobody writes in it, so it is as wide as the longest place word in print ("thousands" at L). */
+const PANEL_SLOT_MM = 41;
+const slotCharsMm = (p, ctx) => Math.ceil(Number(p.slotChars) * 0.5 * ((ctx.metrics && ctx.metrics.writeMm) || 8) + 4);
+
 /**
  * lf-placevalue r1 (F8, F10, F19, F20): the frame of the five read-and-write skills (`inPlace`). Each slot is one unit
  * with the words that follow it up to the next sign ("[ ] hundreds", "[ ] × 100"), so a place word or the closing
@@ -428,7 +433,7 @@ function unitBlanksHTML(ctx, p, keys, floor) {
         const spec = { id: `b${i}`, kind: num ? 'number' : 'text', shape: 'box', digits: num ? width : Math.max(1, k.length || 1),
             graded: true, order: i, scopes: ['full', 'answer-only'] };
         // (`slotChars`: a word's box, as wide as that many handwritten letters at this size's writing height)
-        if (Number(p.slotChars) > 0) spec.widthMm = Math.ceil(Number(p.slotChars) * 0.5 * (ctx.metrics.writeMm || 8) + 4);
+        if (Number(p.slotChars) > 0) spec.widthMm = p.panelSlots ? Math.min(PANEL_SLOT_MM, slotCharsMm(p, ctx)) : slotCharsMm(p, ctx);
         const b = blank(spec, ctx, k);
         if (!labels || !labels[i]) return b;
         return `<span class="pv-labslot" style="display:inline-flex;flex-direction:column;align-items:center;">`
@@ -1111,7 +1116,13 @@ register('pv', {
             // and left 102 / 89 mm white under the grid. A ghost frame at S is held to three across, its write line two digits
             // longer there (wide3), on every role.)
             if (p.kind === 'frame' && p.ghost && ctx.size === 'S') return { wMm: 93, hMm: null, measure: true, factLike: false, maxCols: 3, denseRoom: 1, inPlace: true, hardCap: true, ...tight };
-            return { wMm: wideIn ? 186 : 93, hMm: null, measure: true, factLike: false, maxCols: wideIn ? 1 : 2, denseRoom: 1, inPlace: true, ...(wideIn ? { hardCap: true } : {}), ...tight };
+            // (unit form's "worth [how many] [place]": its two boxes, each as wide as the longest place word, never part, so the row names
+            // its true width. Reason It lays A and B out by it, and past half a page a lesson chart gives the drawing its own full-width
+            // line: "thousands" ran 4 mm out of both at M and L)
+            const boxes = p.kind === 'blanks' && p.oneLine && Number(p.slotChars) > 0 ? (String(p.frame || '').match(/____/g) || []).length : 0;
+            const inkWMm = boxes * slotCharsMm(p, ctx) + 3;
+            const ink = boxes ? { inkWMm, panelInkWMm: boxes * Math.min(PANEL_SLOT_MM, slotCharsMm(p, ctx)) + 3, ...(inkWMm > 72 ? { chartFull: true } : {}) } : {};
+            return { wMm: wideIn ? 186 : 93, hMm: null, measure: true, factLike: false, maxCols: wideIn ? 1 : 2, denseRoom: 1, inPlace: true, ...ink, ...(wideIn ? { hardCap: true } : {}), ...tight };
         }
         return { wMm: wide ? 186 : 93, hMm: null, measure: true, factLike: false, maxCols: wide ? 1 : 2 };
     },

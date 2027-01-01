@@ -87,7 +87,7 @@ export function prepare(it, info = {}) {
     const wrongSlots = wrong.slots && typeof wrong.slots === 'object' ? wrong.slots : null;
     // (a one-line compare: its own 4 mm gaps in the panel, where the three-across gap left 1.5 mm each side of the circle at L)
     const line = !!(it.footprint && it.footprint.inkHMm);
-    let work = (c, o, v, slots) => it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: twoCol ? 1 : sentence || column ? 2 : 3, shown: v, prompt: false }, slots ? { shownSlots: slots } : {}, sentence || column ? { payload: { noStory: true } } : line ? { payload: { gapMm: Number((it.footprint || {}).inkWMm) > 110 ? 2.6 : 4 } } : {}, amStacked ? { payload: { noWork: true } } : {}));
+    let work = (c, o, v, slots) => it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: twoCol ? 1 : sentence || column ? 2 : 3, shown: v, prompt: false }, slots ? { shownSlots: slots } : {}, sentence || column ? { payload: { noStory: true } } : line ? { payload: { gapMm: Number((it.footprint || {}).inkWMm) > 110 ? 2.6 : 4 } } : (it.footprint || {}).panelInkWMm ? { payload: { panelSlots: true } } : {}, amStacked ? { payload: { noWork: true } } : {}));
     const story = (c) => (pwBarsOnce ? `<div class="mq-abstory" style="margin:0 0 3mm;padding:max(0mm, var(--ws-koin, 0mm)) 0 0">${it.render(Object.assign({}, c, { state: 'blank' }), { cols: 1, prompt: false, payload: { form: 'bars', _barsRow: LIVE_W_MM - 16 } })}</div>` : sentence || column ? `<div class="mq-abstory" style="margin-bottom:3mm;">${it.render(Object.assign({}, c, { state: 'blank' }), { cols: 2, prompt: false, payload: column ? { storyOnly: true } : { noFrame: true, bar: false } })}</div>` : '');
     // A worked line wider than half the room beside the response (an across "72 ÷ 9 = 8" at L:
     // div_facts' Standard form, critic R1 follow-up) puts B UNDER A, so neither runs out of its
@@ -111,7 +111,7 @@ export function prepare(it, info = {}) {
     // true width, but BESIDE it the response column is wider than its 52 mm floor - "The answer is" and a 5-6 box strip, ~78 mm at
     // L - so the 52.8 mm grid ran 3.7 mm out of each 45 mm panel. It counts the panel pads and that wider column: at L the grid takes
     // the UNDER layout (one a page, ruled capacity); at M its narrower grid still fits beside, two a page.)
-    const workW0 = (partition && Number(fp.pwInkMm)) || Number(fp.inkWMm) || (TRUE_W.has(it.template) ? Number(fp.wMm) || 0 : it.template === 'long-multiplication' ? (Number(fp.wMm) || 0) + 12
+    const workW0 = (partition && Number(fp.pwInkMm)) || Number(fp.panelInkWMm) || Number(fp.inkWMm) || (TRUE_W.has(it.template) ? Number(fp.wMm) || 0 : it.template === 'long-multiplication' ? (Number(fp.wMm) || 0) + 12
         // (the ten-times chart over its sentence, 60-76 mm: A | B take half the cell each, the letters under them)
         : it.template === 'pv-times' && !pl.story ? 76 : 0);
     // Three layouts (critic r6c D1 / D3): beside (A | B | response) when the work fits half of the room left of the response
@@ -121,6 +121,7 @@ export function prepare(it, info = {}) {
     // (a true INK width - footprint.inkWMm - is held to the panel's INNER width, less its 2 mm pads and rules: 61 mm compare ink
     // crossed the box rules at S under the 62 mm outer width, lf-placevalue 2026-11-13; a footprint wMm already carries its own pads,
     // so it keeps the outer width - sub_100k's 45 mm stack fits beside at M)
+    // (`footprint.panelInkWMm`: its width with the boxes of a filled panel, which need no writing room - value in unit form held one a page at L)
     const halfBeside = (LIVE_W_MM - 52 - 10) / 2 - (Number(fp.inkWMm) ? 4.5 : 0);
     const halfCell = (LIVE_W_MM - 5) / 2 - 4;
     // (a sentence story is a story too: its number sentence fits half the cell, so it lays out like a column story - it stacked,
@@ -183,7 +184,7 @@ export function prepare(it, info = {}) {
     // the A / B block centres in a cell its row stretches (the cell is 57 / 76 / 113.5 mm by PT-RSN-1 whatever the problem's
     // height): the white splits above and below, never one band under short work (critic r1/r2 R11; owner CL-4b, 2026-11-12)
     const abStyle = full ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
-        : under ? `margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:${onesRow ? 1 : 4}mm`
+        : under ? `margin-top:auto;margin-bottom:auto;grid-template-columns:1fr 1fr;row-gap:${onesRow ? 1 : fp.panelInkWMm ? 3 : 4}mm`
         : twoCol ? 'margin-top:0;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : stackWide ? 'margin-top:auto;margin-bottom:auto;grid-template-columns:1fr;row-gap:3mm'
         : wide ? `${legacy ? 'margin-top:auto;margin-bottom:auto' : 'margin-top:0;margin-bottom:auto'};grid-template-columns:1fr ${!legacy && place.kind !== 'one' ? 'auto' : 'minmax(52mm,auto)'};row-gap:3mm`

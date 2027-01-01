@@ -153,6 +153,8 @@ function chartDataOf(data, example) {
     const full = fp.maxCols === 1 || Number(fp.wMm) > 93;
     // (CHART-CLIP: four rounding panels, each a numeral over its number line, are taller than the page: the last line's end
     // labels ran under the Say band. The "look" step joins the step it prepares, so three panels hold the four steps.)
+    // (`footprint.chartFull`: a drawing that fits the Guided column but not half a chart page - only its chart panels take full rows)
+    if (fp.chartFull && !full && !(data && data.chartWide)) return Object.assign({}, data || {}, { chartFull: true });
     if (!data) return full ? { chartWide: true, chartRow: false, ...(isRound(example) ? { chartMaxStates: 3 } : {}), ...(example && example.template === 'pv-times' ? { chartStack: true } : {}) } : data;
     // (an authored record decides chartWide itself; a drawing too wide for a half panel is chart.js chartPage's to see -
     // chartFull - CELL-FITS 2026-11-20); a template that knows its drawing is wider than a chart row's half says so itself

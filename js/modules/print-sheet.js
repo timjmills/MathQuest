@@ -1842,6 +1842,12 @@ const LESSON_PM_CENTRE_CSS = `<style data-mq-lpmcentre>${LESSON_PM_SEL}:not(.bla
     // under the tab - at M / S they clear it sideways, and a 22 mm row has no room to drop them. Practice rows are tall:
     // their centred content clears the tab already.)
     + `.ws-page.ws-L[data-ws-sheet="lesson-mixed"] .ws-grid>.ws-cell:has(>.ws-tab)>.pv-cell{margin-top:calc(var(--ws-tab, 5mm) - 0.5mm)}</style>`;
+// (TAB-CLEAR's drop is a spacer that gives way: the row is sized without it, so the fixed 5.5 mm pushed the last answer box 1 to 1.9 mm past
+// its cell, one_tenth_value / digit_value_unit_form L; the cell lends it 2 mm of its foot. Carried only by an L Mixed page that draws one.)
+const PV_DROP_SEL = '.ws-page.ws-L[data-ws-sheet="lesson-mixed"] .ws-grid>.ws-cell:has(>.ws-tab):has(>.pv-cell)';
+const LESSON_PV_DROP_CSS = `<style data-mq-lpmpv>${PV_DROP_SEL}{padding-bottom:1mm}`
+    + `${PV_DROP_SEL}::before{content:"";flex:0 1 calc(var(--ws-tab, 5mm) - 0.5mm);min-height:0}`
+    + `${PV_DROP_SEL}>.pv-cell{margin-top:0;flex-shrink:0}</style>`;
 // (CL-4b, L-TOPSTART - lf-ops sizes 2026-12-31: a long multiplication is written DOWN from its two numbers, so its Practice cell starts
 // at the top of its box like every other page's; the working goes under it. Carried only by a page that draws one.)
 const LESSON_LONGMULT_TOP_CSS = `<style data-mq-lpmtop>${LESSON_PM_SEL}[data-ws-cell="long-multiplication"]:not(.blankrun){justify-content:flex-start !important}`
@@ -3000,7 +3006,10 @@ function nameDealtLevels(skills, items) {
 }
 
 // (+ mixed_numbers_intro, lf-algebra 2026-11-20: its title and instruction follow mnTask - compose / name write the mixed number)
-const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro']);
+// (+ the value of a digit and its presets: "one tenth" set to unit form kept its title and "Circle 10 times or one tenth" over a page
+// with nothing to circle; they follow "How the value is written")
+const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro',
+    'value', 'digit_value_unit_form', 'digit_value_notation', 'ten_times_value', 'one_tenth_value', 'ten_times_story']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 function skillMeta(sk, q) {
     // A ranged + / − id whose band (or regrouping, on a _mixed id) is set below its own name
@@ -5969,6 +5978,17 @@ async function buildLesson(n, metaOf) {
         }
         // The strip never pushes a page overleaf: without room for it the page prints without it.
         if (!res) res = await buildSheetInner(practiceReq(practicePages, false, undefined, seed, sec));
+        // (LESSON-FILL, one_tenth_value L: one problem more than the page holds - 6 where 5 fit - split 3 + 3 over two half-empty pages.
+        // The Practice page prints the 4 or more its one column holds and stops, with the step strip where that leaves room for it)
+        const f1 = !facts && !blocks && res.pageCount > practicePages && res.fits && res.fits.sections && res.fits.sections[0];
+        const per = f1 && f1.cols === 1 && !f1.overflow ? Number(f1.perPage) || 0 : 0;
+        if (per >= 4 && Math.ceil((res.items || []).length / res.pageCount) < per) {
+            for (const withStrip of [true, false]) {
+                const r = await buildSheetInner(practiceReq(practicePages, withStrip, [per, 1], seed, sec));
+                practiceTried.push({ shape: [per, 1], pages: r.pageCount, strip: withStrip });
+                if (r.pageCount <= practicePages) return r;
+            }
+        }
         return res;
     };
     if (!(Array.isArray(n.practiceSheets) && n.practiceSheets.length) && built.includes('practice')) {
@@ -6113,7 +6133,7 @@ async function buildLesson(n, metaOf) {
     const tagSheets = (html, first, rest) => {
         const out0 = tagSheets0(html, first, rest);
         // live-pm r2 (findings 1, 2, 4, 5): a library lesson's Practice / Mixed pages centre every cell kind (additive)
-        return !n.lessonData && (first === 'lesson-mixed' || first === 'lesson-practice') && /<main class="ws-body">/.test(out0) ? out0.replace(/<main class="ws-body">/g, `<main class="ws-body">${LESSON_PM_CENTRE_CSS}${/data-ws-cell="long-multiplication"/.test(out0) ? LESSON_LONGMULT_TOP_CSS : ''}`) : out0;
+        return !n.lessonData && (first === 'lesson-mixed' || first === 'lesson-practice') && /<main class="ws-body">/.test(out0) ? out0.replace(/<main class="ws-body">/g, `<main class="ws-body">${LESSON_PM_CENTRE_CSS}${/data-ws-cell="long-multiplication"/.test(out0) ? LESSON_LONGMULT_TOP_CSS : ''}${first === 'lesson-mixed' && /class="[^"]*\bws-L\b/.test(out0) && /class="pv-cell\b/.test(out0) ? LESSON_PV_DROP_CSS : ''}`) : out0;
     };
     const tagSheets0 = (html, first, rest) => {
         let k = 0;
