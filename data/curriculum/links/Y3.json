@@ -581,6 +581,10 @@
     {
      "key": "placevalue:flex_partition_1000",
      "why": "Y3.B1.S7 Flexible partitioning of numbers to 1,000 (next step: the same number split another way, 245 = 230 + 15)"
+    },
+    {
+     "key": "placevalue:flex_partition_three",
+     "why": "Y3.B1.S7 (next step): a 3-digit number in three parts that are not hundreds, tens and ones (625 = 500 + 110 + 15)"
     }
    ],
    "note": ""

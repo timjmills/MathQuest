@@ -541,6 +541,10 @@
      "opts": {
       "band": 9999
      }
+    },
+    {
+     "key": "placevalue:flex_partition_three",
+     "why": "Y3.B1.S7 Flexible partitioning of numbers to 1,000: three parts (625 = 500 + 110 + 15) before three parts of a 4-digit number"
     }
    ],
    "preBuild": [],
