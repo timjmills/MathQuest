@@ -56,7 +56,7 @@
 #            are checked or the newest is over 24 h old, FAIL on that age once all 28 are; it never runs the pin);
 #            and the browser gates, two at a time: ws-presets-unit, ws-anchors-unit, ws-boot-smoke, ws-content-audit,
 #            ws-print-lint --source kit (--baseline design/audit/baselines/print-lint.json when it exists; else the
-#            accepted limit MQ_PRINT_LINT_LIMIT, default 461 findings / 33 documents), ws-screen-answer,
+#            accepted limit MQ_PRINT_LINT_LIMIT, default 461 findings / 33 documents), ws-screen-answer, ws-progress-saved,
 #            ws-share-options, ws-teacher-shell, -library, -preview, -quiz, ws-pdf-preview, ws-simple-print, ws-student-explorer, ws-student-opts, ws-my-worksheets, ws-teacher-wrm, ws-teacher-wrm --fallback, ws-lessons-browse (+ node: ws-lessons-passed, ws-pacing),
 #            and ws-detailed-lesson --lesson <id> --repeats for every lesson in js/modules/lessons/detailed/, plus
 #            ws-detailed-lesson --lesson <id> --check for every PASSED long lesson (data/curriculum/detailed-lessons.json
@@ -944,6 +944,7 @@ build_list() {
   # the lessons browser (lf-checks, card design/cards/lessons-browser 2026-11-20; ~3 min): LESSON-DOMAIN, AREA-LABELS, FILTER-PASSED, LESSON-BROWSE
   browser_gate 1 ws-lessons-browse ws-lessons-browse.mjs
   browser_gate 1 ws-screen-answer ws-screen-answer.cjs
+  browser_gate 1 ws-progress-saved ws-progress-saved.cjs   # 2027-01-01: every answer kind, right and wrong, is saved to the skill's progress (~2 min)
   browser_gate 1 ws-teacher-shell ws-teacher-shell.cjs
   browser_gate 1 ws-teacher-library ws-teacher-library.cjs
   browser_gate 1 ws-teacher-preview ws-teacher-preview.cjs
