@@ -194,6 +194,9 @@ export function stateDrawing(it, steps, groups, k, c) {
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
         // (critic cbt r1 D8: a count row in a full-width chart panel takes two lines - count-row arcsGeom `twoLines`)
         if (it.q.cell.template === 'count-row' && c.chartTwoLines) payload.twoLines = true;
+        // (the ten-times chart stands over its sentence at every zoom: beside it at zoom 1 and under it once grown, the panel was
+        // measured short and its last line ran onto the rule. `chartStack`: only the lesson with no record of its own, roles/lesson.js)
+        if (it.q.cell.template === 'pv-times' && c.chartStack) payload.stacked = true;
         let html = t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k }));
         if (it.q.cell.template === 'fact') html = factMarks(html, it, steps, groups, k, !!c.hops);
         return unslot(html);
@@ -302,7 +305,7 @@ export function stateItems(example, data) {
             // 15-jump rows wrapped into 77 mm at 13 pt, 60 % of the panel)
             const rowFit = v === 'col' && cols <= 1 && !!(data && data.chartRowFit);
             const cellLiveMm = ((rowFit ? ROWFIT_DRAW_MM : v === 'row' ? 186 * 0.42 - 4 : 186 / Math.max(1, cols || (data && data.chartWide ? 1 : 2)) - 16)) / z;
-            const cz = Object.assign({}, c, { cellLiveMm }, v === 'row' ? {} : { hops: true }, data && data.chartWide ? { chartTwoLines: true } : {});
+            const cz = Object.assign({}, c, { cellLiveMm }, v === 'row' ? {} : { hops: true }, data && data.chartWide ? { chartTwoLines: true } : {}, data && data.chartStack ? { chartStack: true } : {});
             const draw = `<div class="mq-cdraw" style="zoom:${z}">${drawing(k, cz)}</div>`;
             return v === 'row'
                 ? `<div class="mq-cstate mq-cstate-row">${draw}<div class="mq-cside"><div class="mq-cheads">${heads}</div>${wordsHtml}${hops}</div></div>`

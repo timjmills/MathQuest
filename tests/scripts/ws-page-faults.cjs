@@ -1,9 +1,12 @@
-// ws-page-faults — three faults that reached printed pages (2026-12-31), each read off the built page:
+// ws-page-faults — faults that reached printed pages (2026-12-31 on), each read off the built page:
 //   CHART-CLIP     rounding on a number line: every number line of the lesson (its end labels too) lies inside its cell; the
 //                  last chart panel's labels ran under the Say band, a Guided cell drew a second line over the next problem.
 //   DECIMAL-KEY    + and - decimals in columns: ONE answer place a problem (no extra "Answer: ____"), and the digits the key
 //                  writes there read as the answer (it wrote 5.2 + 4.8 = 1.0). DECIMAL-TITLE: "adding decimals".
 //   STORY-PICTURE  How Many Times as Many?: the place chart shows the story's own two numbers, and no other numeral.
+//   TIMES-KEY      10 times / one tenth: every box of a True or False, Reason It and Error Analysis page holds ONE value, one
+//                  choice is ringed, nothing leaves its cell, and the key's fix (or its A / B) is the right answer, worked out here
+//                  from the underlined digits; the same box rule on the lesson (its last line ran onto the panel's rule).
 //
 //   node tests/scripts/ws-page-faults.cjs                      # MQ_ROOT=<tree> reads another checkout
 // Prints `ws-page-faults: OK` / `FAIL (n)` last; exits 1 on FAIL.
@@ -93,6 +96,66 @@ const SEEDS = [11, 4242];
             read += r.n;
             if (!r.n) bad.push(`STORY-PICTURE ${role} seed ${seed}: no story read`);
             r.out.forEach((m) => bad.push(`STORY-PICTURE ${role} seed ${seed}: ${m}`));
+        }
+        const TIMES = [];
+        for (const k of ['one_tenth_value', 'ten_times_value']) for (const size of ['M', 'L']) for (const seed of SEEDS) {
+            for (const role of ['true-false', 'reason-it', 'error-analysis', 'lesson']) TIMES.push([k, role, size, seed, {}]);
+            TIMES.push([k, 'reason-it', size, seed, { tenValues: false, tenChoice: 'four' }]);
+        }
+        for (const [k, role, size, seed, opts] of TIMES) {
+            const r = await run(async (k, role, size, seed, opts) => {
+                const s = await window.buildSheet({ role, sections: [{ skills: [{ categoryId: 'placevalue', skillId: k, opts }] }], size, seed, key: true });
+                const d = await window.__lay(s.keyHtml);
+                const out = []; let n = 0;
+                const txt = (e) => e.textContent.replace(/\s+/g, ' ').trim();
+                const ringed = (e) => { const b = d.defaultView.getComputedStyle(e); return parseFloat(b.borderTopWidth) > 0 && !/rgba\(0, 0, 0, 0\)|transparent/.test(b.borderTopColor); };
+                // one drawing: what its underlined digits are worth, and what its boxes and its ring say
+                const read = (w) => {
+                    const rows = [...w.querySelectorAll('.pv-times-chart tr')].slice(1).map((tr) => {
+                        const ds = [...tr.children].filter((td) => !td.querySelector('[data-ws-slot]') && /^\d$/.test(txt(td)));
+                        const i = ds.findIndex((td) => td.querySelector('span'));
+                        return Number(txt(ds[i])) * 10 ** (ds.length - 1 - i);
+                    });
+                    return { rows, rel: rows[0] > rows[1] ? '10 times' : 'one tenth of', boxes: [...w.querySelectorAll('[data-ws-slot^="v"]')].map(txt), rings: [...w.querySelectorAll('.pv-choice')].filter(ringed).map(txt) };
+                };
+                const num = (t) => Number(t.replace(/,/g, ''));
+                const right = (x) => x.boxes.every((b, i) => num(b) === x.rows[i]) && x.rings[0] === x.rel;
+                d.querySelectorAll('.ws-cell').forEach((c, i) => {
+                    // (the lesson's Warm-up too: "worth [ ] x [ ]" wrapped at L and its boxes ran into the next band)
+                    if (role === 'lesson' && [...c.querySelectorAll('[data-ws-slot]')].some((e) => e.getBoundingClientRect().bottom > c.getBoundingClientRect().bottom + 1)) out.push(`cell ${i + 1}: an answer box runs out of its cell`);
+                    const works = [...c.querySelectorAll('.pv-times')].filter((w) => w.querySelector('.pv-times-chart'));
+                    if (!works.length) return;
+                    const say = (m) => out.push(`cell ${i + 1}: ${m}`);
+                    works.forEach((w) => {
+                        n++;
+                        const b = (w.closest('.mq-abbox') || c).getBoundingClientRect();
+                        const over = [...w.querySelectorAll('td, .pv-times-say > div, .pv-choice')].filter((e) => { const x = e.getBoundingClientRect(); return x.bottom > b.bottom - 1 || x.right > b.right + 1 || x.left < b.left - 1; });
+                        if (over.length) say(`"${txt(over[0])}" runs out of its box`);
+                    });
+                    if (role === 'lesson') return;
+                    const got = works.map(read);
+                    got.forEach((x) => {
+                        x.boxes.forEach((t) => { if (!/^\d{1,3}(,\d{3})*$/.test(t)) say(`a worth box reads "${t}", not one value`); });
+                        if (x.rings.length !== 1) say(`${x.rings.length} choices ringed`);
+                    });
+                    const marked = (id) => { const e = c.querySelector(`[data-ws-slot="${id}"]`); return !!(e && e.hasAttribute('data-ws-key-ans')); };
+                    if (role === 'reason-it') {
+                        if (marked('ri-a') !== right(got[0]) || marked('ri-b') !== right(got[1]) || right(got[0]) === right(got[1])) say('the key circles the wrong one of A and B');
+                        return;
+                    }
+                    const id = role === 'true-false' ? 'tf' : 'ea';
+                    const ok = right(got[0]);
+                    if (marked(id === 'tf' ? 'tf-true' : 'ea-ok') !== ok) say('the key judges the work wrongly');
+                    const fix = [...c.querySelectorAll(`[data-ws-slot^="${id}-ans"]`)].filter((e) => e.hasAttribute('data-ws-key-ans')).map(txt);
+                    const want = ok ? '' : [...got[0].rows.map((v) => v.toLocaleString('en-US')), got[0].rel].join(' | ');
+                    if (fix.join(' | ') !== want) say(`the key's fix reads "${fix.join(' | ')}", not "${want}"`);
+                });
+                return { out, n };
+            }, k, role, size, seed, opts);
+            const at = `${k} ${role} ${size}${opts.tenChoice ? ' four choices' : ''} seed ${seed}`;
+            read += r.n;
+            if (!r.n) bad.push(`TIMES-KEY ${at}: no drawing read`);
+            r.out.forEach((m) => bad.push(`TIMES-KEY ${at}: ${m}`));
         }
     } finally { await app.close(); }
     bad.forEach((m) => console.log(m));

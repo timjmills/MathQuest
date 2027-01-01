@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T03:26:16.765Z",
- "head": "134a4d96f",
+ "generated": "2027-01-01T09:14:05.666Z",
+ "head": "65fd4dec0",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -972,16 +972,16 @@
    "done": true,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "1e7c64cd8",
+   "rev": "dc413109e",
    "skills": 748,
    "retired": 10,
    "presets": 136,
    "core": 602,
    "corePassed": 29,
    "passed": 40,
-   "gates": 186,
-   "backtests": 988,
-   "ledger": 833,
+   "gates": 188,
+   "backtests": 987,
+   "ledger": 831,
    "lessons": 64,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1065,8 +1065,8 @@
    "added": {
     "skills": 6,
     "passed": 7,
-    "gates": 8,
-    "backtests": 167,
+    "gates": 10,
+    "backtests": 166,
     "lessons": 7,
     "lessonsPassed": 0,
     "wrmCovered": 1
@@ -1078,7 +1078,7 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "134a4d96f",
+   "rev": "65fd4dec0",
    "skills": 754,
    "retired": 10,
    "presets": 140,
@@ -1086,7 +1086,7 @@
    "corePassed": 31,
    "passed": 46,
    "gates": 192,
-   "backtests": 1009,
+   "backtests": 1010,
    "ledger": 865,
    "lessons": 70,
    "lessonsPassed": 0,
@@ -1171,8 +1171,8 @@
    "added": {
     "skills": 6,
     "passed": 6,
-    "gates": 6,
-    "backtests": 21,
+    "gates": 4,
+    "backtests": 23,
     "lessons": 6,
     "lessonsPassed": 0,
     "wrmCovered": 2
@@ -2492,6 +2492,13 @@
     "title": "Deploy: lesson player You do and Exit ticket",
     "detail": "",
     "kind": "lesson",
+    "from": "git"
+   },
+   {
+    "date": "2027-01-01",
+    "title": "deploy note for the maths-first fixes",
+    "detail": "",
+    "kind": "other",
     "from": "git"
    },
    {

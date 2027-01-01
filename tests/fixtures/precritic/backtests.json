@@ -19844,6 +19844,32 @@
    ]
   },
   {
+   "id": "maths-first-choices",
+   "check": "ws-maths-first CHOICES, ANSWER and REPEATS: a choice printed twice, a right answer marked wrong, a chart with no multiple to shade, one place dealing one problem on every seed",
+   "kind": "commit-pair",
+   "rule": "ws-maths-first CHOICES",
+   "browser": false,
+   "fail": {
+    "commit": "0ccd8c575",
+    "state": "3/4 twice; 1/3 x 2/2 marked wrong beside 1/2 x 2/3; Tap every multiple of 11 on a chart with none"
+   },
+   "pass": {
+    "commit": "de8fd4b8c",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-maths-first.mjs --skill fractions:select_equiv_frac,fraction_operations:mult_frac_frac,multiplication:mult_chart_shade,shapes_early:partition_shapes --n 600 --per-value 24 --no-baseline",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "fractions:select_equiv_frac",
+    "fraction_operations:mult_frac_frac",
+    "multiplication:mult_chart_shade",
+    "shapes_early:partition_shapes"
+   ]
+   },
+   {
    "id": "lesson-player-keypad",
    "check": "ws-lesson-player --keypad: pupil Warm-up / We do carry 0-9 and Delete, >= 64 px, clear of the question; every item answered by taps",
    "kind": "commit-pair",
