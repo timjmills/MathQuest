@@ -714,7 +714,7 @@ function x10Small(p) {
         const size = { 1: 'a 1-digit number', 2: 'a 2-digit number', '1-2': 'a 1- or 2-digit number' }[p.digits];
         X10_SMALL[key] = { ...X10_BASE,
             ...(p.one ? { iCan: `I Can ${p.op === 'x' ? 'multiply' : 'divide'} ${size} by ${f(p.power)}` } : {}),
-            ...(p.one && p.op === '/' ? { steps: ['Count the zeros.', 'Divide: each digit moves right one place for each zero.', p.digits === '2' && p.power === 10 ? 'The point comes after the ones.' : 'No digit in the ones? Write 0 there.'] } : {}) };
+            ...(p.one && p.op === '/' ? { steps: ['Count the zeros.', 'Divide: each digit moves right one place for each zero.', p.digits === '2' && p.power === 10 ? 'The point comes after the ones.' : p.power === 10 ? 'No digit in the ones? Write 0 there.' : p.power === 100 ? 'Empty ones or tenths? Write 0 there.' : 'Empty ones, tenths or hundredths? Write 0 there.'] } : {}) };
     }
     return X10_SMALL[key];
 }
@@ -734,10 +734,16 @@ registerSkill('placevalue:place_value_10x', {
         const k = Math.round(Math.log10(p.power));
         const ans = num(q.ans);
         if (x10Small(p) && p.op === '/') {
+            // (the digits land first, then the 0s: 8 ÷ 100 is ". _ 8", then "0.08" - each Model state draws what its words say)
+            const text = f(ans);
+            const zeros = (/^0\.(0*)/.exec(text) || [])[1];
+            const moved = zeros === undefined ? text : ` .${text.slice(2).replace(/^0+/, (z) => ' '.repeat(z.length))}`;
+            const PLACE = ['tenths', 'hundredths', 'thousandths'];
             return [step(`${f(p.power)} has ${k} zero${k === 1 ? '' : 's'}.`),
-                step(`Divide: every digit moves ${k} place${k === 1 ? '' : 's'} to the right.`),
-                step(ans < 1 ? 'No digit is left in the ones. Write 0 there.' : `${Math.trunc(ans)} is in the ones now. The point comes after it.`),
-                step(`Write ${f(ans)}.`, [{ slot: 'answer', value: f(ans) }])];
+                step(`Divide: every digit moves ${k} place${k === 1 ? '' : 's'} to the right.`, [{ slot: 'digits', value: moved }]),
+                zeros === undefined ? step(`${Math.trunc(ans)} is in the ones now. The point comes after it.`)
+                    : step(zeros ? `The ones and ${PLACE.slice(0, zeros.length).join(' and ')} are empty. Write 0 in each.` : 'No digit is left in the ones. Write 0 there.', [{ slot: 'zeros', value: `0.${zeros}` }]),
+                step(`Write ${text}.`, [{ slot: 'answer', value: text }])];
         }
         return [step(`${f(p.power)} has ${k} zero${k === 1 ? '' : 's'}.`),
             step(`${p.op === 'x' ? 'Times' : 'Divide'}: every digit moves ${k} place${k === 1 ? '' : 's'} to the ${p.op === 'x' ? 'left' : 'right'}.`),

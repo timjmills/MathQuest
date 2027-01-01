@@ -79,6 +79,23 @@ function blockOrder(L) {
     return Array.from({ length: L }, (_, i) => i).sort((a, b) => key(a) - key(b) || a - b);
 }
 
+/**
+ * The `turn`-th number of a page that deals 1 to 9, each once before any comes back, in no counting order: three items in a
+ * row never go 4, 5, 6 (or 6, 5, 4), within a round or from one round to the next.
+ */
+function oneDigit(turn) {
+    const t = Math.max(0, turn), block = Math.floor(t / 9);
+    let s = ((Number.isFinite(state.itemSeed) ? state.itemSeed - _at : _liveRun) * 2654435761 + (block + 1) * 40503) >>> 0;
+    const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    const near = (a, b) => Math.abs(a - b) === 1;
+    for (;;) {
+        const o = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        for (let i = 8; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+        if (near(o[0], o[1]) || near(o[7], o[8]) || o.some((v, i) => i > 1 && near(v, o[i - 1]) && v - o[i - 1] === o[i - 1] - o[i - 2])) continue;
+        return o[t % 9];
+    }
+}
+
 function optsOf(cat, skill) {
     // A mixed parent's options (only `level`) never name a member's own options, so the member's
     // stand-alone defaults fill in (ruling R2).
@@ -806,7 +823,7 @@ function genTimesTen(q, skill, o) {
     if (small) {
         // (1 digit: 1 to 9 each once before any comes back, so a page never asks 7 ÷ 10 twice while 4 ÷ 10 waits)
         const turn = o.digits === '1-2' ? Math.floor(_at / 2) : _at;
-        n = small === 1 ? blockOrder(9)[((turn % 9) + 9) % 9] + 1 : 10 * randInt(1, 9);
+        n = small === 1 ? oneDigit(turn) : 10 * randInt(1, 9);
         // (two different digits: in 44 ÷ 10 nobody sees which 4 moved)
         if (small === 2) { const o1 = randInt(1, 8); n += o1 >= n / 10 ? o1 + 1 : o1; }
         if (o.decimals && op === 'x') n = n / 10;
@@ -859,6 +876,7 @@ function genTimesTen(q, skill, o) {
         // (one chart for every item of the page, T O . tth hth, so its width never tells how long the answer is)
         if (decChart) { shift.hi = 1; shift.dp = Math.max(2, Math.round(Math.log10(Math.max(...powers)))); }
         q.visual = `<div style="text-align:center;">${shiftChartHTML(shift, { size: '1.25em' })}</div>`;
+        if (decChart) q.screenInstr = 'Move each digit. Type the answer.';   // (the screen types into the chart: shiftTwin)
         q.cell = { template: 'pv-support', v: 1, payload: { picture: 'shift', shift, base: { keyValue: q.ans, kind: 'frame', frame: q.printText } } };
         q.printFormat = 'pv-cell';
         return;

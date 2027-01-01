@@ -1255,6 +1255,8 @@ html body .mq-scell.mq-scell .mq-kit :is(.ab, .rg)[data-ws-seg] > input.mq-live-
 /* the place-value chart twin: each column's cell holds one digit box */
 .mq-scell .mq-kittwin .pv-chartfill td { padding: 2px !important; }
 .mq-scell .mq-kittwin .mq-cellbox.mq-cellbox--chart { width: max(48px, 1.1em); height: max(52px, 1.3em); margin: 0 auto; display: block; }
+/* the decimal shift chart (shiftTwin): the typed box inside its place keeps the 48 px touch width */
+.mq-scell .mq-kittwin .pv-shift-dec .mq-cellbox.mq-cellbox--chart { width: max(52px, 1.1em); }
 @media (max-width: 480px) { .mq-scell .mq-kittwin .pv-chartfill td { width: auto !important; } }
 
 /* ---- R3-4b. A number line's tick is at least as wide as its label plus a gap, so labels never run
