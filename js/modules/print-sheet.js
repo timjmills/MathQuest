@@ -3000,7 +3000,7 @@ function nameDealtLevels(skills, items) {
 // (+ mixed_numbers_intro, lf-algebra 2026-11-20: its title and instruction follow mnTask - compose / name write the mixed number)
 const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
-function skillMeta(sk, q) {
+export function skillMeta(sk, q) {
     // A ranged + / − id whose band (or regrouping, on a _mixed id) is set below its own name
     // deals a lower rung: the page is titled and labelled by that rung, never by a band it is not
     // printing (OPTIONS-CRITIC-R2 §5 #15). Every other skill names itself.

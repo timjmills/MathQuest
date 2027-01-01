@@ -42,6 +42,8 @@
 //   its edge case at a page's first place, so Time to the Hour printed 12:00 on every sheet. Read on every candidate (meta.reviewFit.cands).
 // PSC-FOOT-SKILLS: the teacher footer names no more skills than the page prints.
 // KEYLABEL-FOOT: every key label stands in its cell's foot, one place on the whole key.
+// PSC-TITLE-FIT (2027-01-01): the title stays inside the live width and prints on exactly the lines the plan reserved for it. A check
+//   guessed the lines from the letter count: titles that print on one line gave up 6 mm, and some the Quick review with it.
 // The R1 exemption: a page may stay without a band only while it is under 30 % white AND no whole row can be drawn (meta.reviewFit.rows).
 import { createRequire } from 'module';
 import path from 'path';
@@ -110,6 +112,26 @@ export function judge(b, own, grade) {
     const labels = ((b.key || '').match(/data-review-label[^>]*>[^<]+</g) || []).length;
     if (!rev || labels < rev.length) F('PSC-SCORES', `S3 the key labels ${labels} of ${rev ? rev.length : 0} review answers with "<domain> · <skill>"`);
     return out;
+}
+
+/** PSC-TITLE-FIT: `t` {text, lines, wMm, liveMm} as drawn, `reserved` the plan's title lines. Returns [{rule, msg}]. Pure. */
+export function titleFitBad(t, reserved) {
+    if (!t) return [{ rule: 'PSC-TITLE-FIT', msg: 'no title was read on the page' }];
+    const out = [];
+    if (t.wMm > t.liveMm + 0.5) out.push({ rule: 'PSC-TITLE-FIT', msg: `the title "${t.text}" is ${t.wMm.toFixed(1)} mm wide, the page holds ${t.liveMm.toFixed(1)} mm` });
+    if (t.lines !== reserved) out.push({ rule: 'PSC-TITLE-FIT', msg: `the title "${t.text}" prints on ${t.lines} line(s), the plan reserved ${reserved}` });
+    return out;
+}
+/** The first page's title as drawn: its words' line boxes (runs in the browser). */
+function measureTitle() {
+    const el = document.querySelector('.ws-page .ws-title');
+    if (!el) return null;
+    const mm = 96 / 25.4, r = document.createRange();
+    r.selectNodeContents(el);
+    const rects = [...r.getClientRects()].filter((q) => q.width > 1);
+    const tops = [];
+    for (const q of rects) if (!tops.some((y) => Math.abs(y - q.top) < 4)) tops.push(q.top);
+    return { text: el.textContent.trim(), lines: tops.length, wMm: (Math.max(...rects.map((q) => q.right)) - Math.min(...rects.map((q) => q.left))) / mm, liveMm: el.closest('.ws-head').getBoundingClientRect().width / mm };
 }
 
 /** KEYLABEL-CLEAR (lead A24 item 5, 2026-11-21): on every review answer in the key, the grey "<domain> · <skill>" label box
@@ -353,6 +375,9 @@ function selfTest() {
         ['PROMPT-TOP uneven row fails', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 10, promptT: 18 }]).length, 1],
         ['PROMPT-TOP two rows pass', promptTopBad([{ n: 1, cellT: 10, promptT: 13 }, { n: 2, cellT: 60, promptT: 63 }]).length, 0],
         ['KEYLABEL-FOOT top label fails', keyLabelFootBad([{ n: 1, label: { t: 1, b: 4 }, cell: { b: 50 } }, { n: 2, label: { t: 45, b: 49 }, cell: { b: 50 } }]).length, 1],
+        ['title: one line, one reserved', titleFitBad({ text: 't', lines: 1, wMm: 150, liveMm: 186 }, 1).length, 0],
+        ['title: one line, two reserved', titleFitBad({ text: 't', lines: 1, wMm: 180, liveMm: 186 }, 2).length, 1],
+        ['title: past the page', titleFitBad({ text: 't', lines: 1, wMm: 233, liveMm: 186 }, 1).length, 1],
         ['no drawable row under 30 % white: no fault', judge({ plan: { meta: { items: 8 } }, pupil: '__/8', key: '', again: '__/8', reviewFit: { room: 60, body: 230, rows: 0, strip: 9, cands: [{ h2: 25 }, { h2: 25 }] } }, [], 1).length, 0],
         ['no drawable row over 30 % white: a fault', judge({ plan: { meta: { items: 8 } }, pupil: '__/8', key: '', again: '__/8', reviewFit: { room: 90, body: 230, rows: 0, strip: 9, cands: [{ h2: 25 }, { h2: 25 }] } }, [], 1).length > 0, true],
         ['KEYLABEL beside the ink passes', keyLabelBad([{ n: 1, label: { l: 41, t: 1, r: 45, b: 4 }, ink: { l: 5, t: 0, r: 40, b: 40 } }]).length, 0],
@@ -376,7 +401,10 @@ async function main() {
             { k: 'decimals:add_decimal', size: 'M', seed: 724556 }, { k: 'decimals:add_decimal', size: 'L' }, { k: 'subtraction:sub_facts', size: 'M' }, { k: 'subtraction:sub_facts', size: 'L', seed: 683953 },
             { k: 'conversions:f_to_d', size: 'L' }, { k: 'area_perimeter:perimeter_intro', size: 'L' }, { k: 'fractions:identify', size: 'L' },
             // (critic sizes r5: no review room, and items that name another skill id than their pool)
-            { k: 'multiplication:area_model_4by1', size: 'M' }];
+            { k: 'multiplication:area_model_4by1', size: 'M' },
+            // (PSC-TITLE-FIT: a one-line title once counted as two, two real two-line titles, and two whose second line cost the review)
+            { k: 'multiplication:mult_zeros', size: 'M' }, { k: 'division:div_2by1_long', size: 'M' }, { k: 'multiplication:area_model_4by1', size: 'L' }, { k: 'multiplication:mult_2by2_standard', size: 'M' },
+            { k: 'division:div_facts_15', size: 'L' }, { k: 'composing:hundreds_chart_fill', size: 'L' }];
     // (--only R1,R2: the rules to judge - an older backtest row pins the rules it was written for)
     const only = arg('only', null) ? new Set(arg('only').split(',')) : null;
     const seed = Number(arg('seed', '7'));
@@ -388,7 +416,7 @@ async function main() {
             const req = { role: 'pre-skill-check', sections: [{ skills: [{ categoryId: a.c, skillId: a.s }] }], size: a.size, paper: 'A4', seed: a.seed, key: true };
             const r = await window.buildSheet(req); const r2 = await window.buildSheet(req);
             const meta = r.plan && r.plan.meta ? r.plan.meta : {};
-            return { plan: { meta: { items: meta.items, review: meta.review || null, prereqs: meta.prereqs || [] } }, pupil: r.pupilHtml, key: r.keyHtml, again: r2.pupilHtml,
+            return { titleLines: (r.plan.header || {}).titleLines, plan: { meta: { items: meta.items, review: meta.review || null, prereqs: meta.prereqs || [] } }, pupil: r.pupilHtml, key: r.keyHtml, again: r2.pupilHtml,
                 keyDoc: r.keyHtml ? window.sheetDocument(r.keyHtml, 'key', { paper: 'A4' }) : null,
                 bands: (meta.bands || []).map((x) => ({ instr: x.instr, shared: !!x.shared })), reviewFit: meta.reviewFit || null,
                 // (REVIEW-TAG-ID: each review skill's own label, from SKILLS by category AND id, cleaned as SKILL_FULL_LABELS cleans it)
@@ -417,6 +445,7 @@ async function main() {
                 await kp.setContent(b.keyDoc, { waitUntil: 'networkidle0', timeout: 60000 });
                 await kp.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
                 await kp.emulateMediaType('print');
+                out.push(...titleFitBad(await kp.evaluate(measureTitle), b.titleLines));
                 const kl = await kp.evaluate(measureKeyLabels);
                 out.push(...keyLabelBad(kl, ''));
                 out.push(...keyLabelGreyBad(kl), ...keyLabelWordsBad(kl), ...promptTopBad(kl), ...keyLabelFootBad(kl));

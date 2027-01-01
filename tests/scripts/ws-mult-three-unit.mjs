@@ -11,6 +11,8 @@
 //   MT-WORDS    (D3)  no step or chant sends the pupil to "the last one" (the number left may stand first)
 //   MT-LIVE     (r3 P1) with no place on a page (practice card, quiz) the default pair is 2 and 5 on every question
 //   MT-VOCAB    (D4)  the picture for "factor" rings one number
+//   MT-TITLE          the page title follows the Task ticked, on the host and on both presets (2027-01-01: a preset set to another
+//                     Task kept its own title)
 //   MT-WARM     (D5)  no fact twice in a Warm-up of two sources (the `noTurnaround` refs)
 //   MT-STRETCH  (D14, MT3) every row and N in the band and with the skill's own count of factors; the key's count is the true count of
 //                     every way, 1s included unless the prompt excludes them; the missing-factor Stretch names a missing factor
@@ -33,6 +35,7 @@ const load = (f) => import(pathToFileURL(path.join(ROOT, f)).href);
 const { generateQuestionFor } = await load('js/modules/generate-question.js');
 const { resetPageDeals } = await load('js/modules/page-deal.js');
 const { getProvider } = await load('js/modules/sheet/index.js');
+const { skillMeta } = await load('js/modules/print-sheet.js');
 const { ROUTINES, LESSONS } = await load('js/modules/lessons/families/multdiv.js');
 console.log = log;
 
@@ -121,6 +124,12 @@ for (const id of ['mult-three-easy-pair', 'mult-three-two-ways', 'mult-three-mis
 for (const t of getProvider('multiplication', SKILL.solve).strings({ opts: {} }).steps) ok(!/last one/i.test(t), 'MT-WORDS', `provider: "${t}"`);
 for (const id of Object.values(SKILL)) {
     ok(LESSONS[`skill:multiplication:${id}`].warmup.every((w) => w.noTurnaround), 'MT-WARM', `${id}: two Warm-up sources of the same facts, and nothing stops one fact from printing twice`);
+}
+
+const TITLE = { solve: 'I Can multiply three numbers', both: 'I Can multiply three numbers both ways', missing: 'I Can find a missing factor in three numbers' };
+for (const [own, id] of Object.entries(SKILL)) for (const form of [undefined, ...Object.keys(TITLE)]) {
+    const got = skillMeta({ categoryId: 'multiplication', skillId: id, opts: form ? { mtForm: form } : undefined }).iCan;
+    ok(got === TITLE[form || own], 'MT-TITLE', `${id}, Task ${form || 'not set'}: titled "${got}", not "${TITLE[form || own]}"`);
 }
 
 for (const [rule, list] of bad) { log(`  FAIL ${rule} (${list.length})`); for (const m of [...new Set(list)].slice(0, 4)) log(`       ${m}`); }
