@@ -175,6 +175,8 @@ export function stateDrawing(it, steps, groups, k, c) {
     const merged = groups.map((g) => ({ marks: g.marks }));
     // (`cellLiveMm`, lf-ops-props: the panel's own width travels past resolveCtx, which keeps only the kit's own keys)
     const ctx = Object.assign(resolveCtx(Object.assign({}, c, { state: 'blank', scaffoldLevel: 3, metrics: undefined })), Number(c.cellLiveMm) > 0 ? { cellLiveMm: Number(c.cellLiveMm) } : {});
+    // (a merged panel - `chartMaxStates` - shows the state after its LAST step)
+    if (isRound(it) && steps.length === 4 && groups.length < 4) k = groups[k].steps[groups[k].steps.length - 1];
     if (isRound(it)) return unslot(roundState(it, k, ctx, Number(c.chartLineMm) > 0 ? Number(c.chartLineMm) : ({ S: 44, M: 52, L: 58 }[c.size] || 58)));
     if (isExpand(it)) return unslot(expandState(it, merged, k, c));
     // (an even-products window, detailed lesson 4: its own step states - the rows, then the columns, then odd x odd)

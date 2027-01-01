@@ -8015,7 +8015,10 @@ function formatProblemForPrintRouted(problem, index, columns = 2, sizeCategory =
         const aDecPos = aStr.indexOf('.');
         const bDecPos = bStr.indexOf('.');
 
-        const maxIntLen = Math.max(aDecPos, bDecPos);
+        // An addition always has one more whole-number place than its addends (9.29 + 9.74 = 19.03), whatever its sum is, so
+        // the answer row holds every sum and never hints at its length. No regroup box stands over that place.
+        const spare = isSub ? 0 : 1;
+        const maxIntLen = Math.max(aDecPos, bDecPos) + spare;
         const maxDecLen = Math.max(aStr.length - aDecPos - 1, bStr.length - bDecPos - 1);
         const cols = maxIntLen + 1 + maxDecLen;
 
@@ -8037,12 +8040,12 @@ function formatProblemForPrintRouted(problem, index, columns = 2, sizeCategory =
         const bDigits = formatDigits(b);
 
         const rgRow = Array.from({ length: cols }, (_, i) => {
-            if (i === maxIntLen) return `<span></span>`;
+            if (i === maxIntLen || i < spare) return `<span></span>`;
             return `<span class="rg-box"></span>`;
         }).join('');
 
         const blanksRow = Array.from({ length: cols }, (_, i) => {
-            if (i === maxIntLen) return `<span class="digit">.</span>`;
+            if (i === maxIntLen) return `<span class="digit" data-ws-point="1">.</span>`;
             return `<span class="blank"></span>`;
         }).join('');
 

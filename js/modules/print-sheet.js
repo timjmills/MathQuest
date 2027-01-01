@@ -1405,6 +1405,23 @@ export function legacyKeyFill(html, q, key, { ink = 'solid', shown = false } = {
 
     // 1. A stacked answer row: one `.blank` per digit track, filled right-aligned (VA-3).
     const stacks = html.match(/<div class="stack-answer"[^>]*>[\s\S]*?<\/div>/g) || [];
+    // 1a. The same row with a printed point (decimals in columns): the digits line up on the point, every place after it filled
+    // (4.18 + 6.32 is written 10.50). Right-aligned without the point, the key wrote 5.2 + 4.8 = 10 as "1.0".
+    const pointRow = stacks.length === 1 && /data-ws-point="1"/.test(stacks[0]);
+    if (pointRow) {
+        const row = stacks[0];
+        const [left, right] = row.split(/<span class="digit" data-ws-point="1">/);
+        const count = (s) => (s.match(/<span class="blank"[^>]*><\/span>/g) || []).length;
+        const nInt = count(left), nDec = count(right);
+        const [ip, fp = ''] = digits.split('.');
+        if (!/^\d+(?:\.\d+)?$/.test(digits) || ip.length > nInt || fp.length > nDec) return null;
+        const chars = (ip.padStart(nInt, ' ') + fp.padEnd(nDec, '0')).split('');
+        let k = 0;
+        return html.replace(row, row.replace(/<span class="blank"([^>]*)><\/span>/g, (m, attrs) => {
+            const d = chars[k++].trim();
+            return d ? `<span class="blank"${attrs} data-ws-ink="${inkAttr}" style="${INK_STYLE}">${d}</span>` : m;
+        }));
+    }
     if (stacks.length === 1 && /^\d+$/.test(digits)) {
         const row = stacks[0];
         const blanks = row.match(/<span class="blank"[^>]*><\/span>/g) || [];
