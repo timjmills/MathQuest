@@ -185,7 +185,8 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             // the drawing the lesson anchor chart uses - are judged too; the Model drew their states blank and the check never looked)
             let REG = null;
             try { REG = await import(new URL('js/modules/sheet/registry.js', location.href).href); } catch (e) { REG = null; }
-            const hasStepState = (id) => { try { return !!(REG && REG.hasCell(id) && typeof REG.getCell(id).stepState === 'function'); } catch (e) { return false; } };
+            // (a template that draws states for SOME payloads says which, as anchors.js stepTemplateOf reads it: pv-support draws them on the decimal chart only)
+            const hasStepState = (id, payload) => { try { const t = REG && REG.hasCell(id) && REG.getCell(id); return !!(t && typeof t.stepState === 'function' && (!payload || typeof t.hasStepState !== 'function' || t.hasStepState(payload))); } catch (e) { return false; } };
             // MODEL-STATE-MARKS: states = [{text, drawn: Map(value -> ink)}] in order
             const writeVals = (t) => { const m = String(t).match(/\bWrite ((?:\d[\d,]*)(?:(?:, | and )\d[\d,]*)*)\./); return m ? m[1].split(/, | and /).map((x) => x.replace(/,/g, '')) : []; };
             const drawnOf = (el) => { const d = new Map(), places = new Map(); Object.defineProperty(d, 'places', { value: places });
@@ -774,7 +775,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                         if (on('BLANK-COUNT')) judgeBlanks(`${key} ${role} ${size} seed ${s}`, packet ? packet.flatMap((pg) => pg.items).filter((it) => it && it.q && !it.anchor && !it.model) : pp.flatMap((pg) => pg.items), role === 'guided' ? 3 : lesson120 ? (w, b) => (w.rows.length === 3 && w.cols.length === 10 ? b.length : 3) : role === 'lesson' && /chart/.test(skillId) ? (w, b) => (w.rows.length === 3 && w.cols.length === 10 ? b.length : tilesWant) : tilesWant);
                         const modelIt = pp.flatMap((pg) => pg.items).find((it) => it && it.q && it.q.cell);
                         const modelTpl = modelIt && modelIt.q.cell.template;
-                        if (on('MODEL-STATE-MARKS') && (role === 'scripted-model' || role === 'lesson') && modelTpl && (!TRACE || TRACE.has(modelTpl) || hasStepState(modelTpl))) {
+                        if (on('MODEL-STATE-MARKS') && (role === 'scripted-model' || role === 'lesson') && modelTpl && (!TRACE || TRACE.has(modelTpl) || hasStepState(modelTpl, role === 'scripted-model' ? modelIt.q.cell.payload : null))) {
                             const d = new DOMParser().parseFromString(`<div>${r.pupilHtml}</div>`, 'text/html');
                             const states = [];
                             if (role === 'lesson') {
@@ -789,7 +790,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                     else if (t && states.length && !states[states.length - 1].text) states[states.length - 1].text = t.textContent.trim();
                                 });
                             }
-                            if (states.length >= 2) judgeStates(`${key} ${role} ${size} seed ${s}`, states, role === 'scripted-model' && !!TRACE && !TRACE.has(modelTpl) && hasStepState(modelTpl));
+                            if (states.length >= 2) judgeStates(`${key} ${role} ${size} seed ${s}`, states, role === 'scripted-model' && !!TRACE && !TRACE.has(modelTpl) && hasStepState(modelTpl, modelIt.q.cell.payload));
                         }
                         // COLUMN-NO-GROUP (lf-ops sizes N-round, critic r2 N2): no comma or other grouping mark is drawn in a digit row of a
                         // column template (stack, long-multiplication) - on the pupil page and on its key. "2 1 , 7 6 3": the comma took a

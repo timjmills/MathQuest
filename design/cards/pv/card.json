@@ -536,6 +536,19 @@
         "proposed": true
       },
       {
+        "option": "digits",
+        "values": [
+          "any",
+          "1",
+          "2",
+          "1-2"
+        ],
+        "d": "offered",
+        "source": "skill-options.js",
+        "why": "place_value_10x: how many digits the first number has, for the lessons that name it (1-digit, 2-digit)",
+        "proposed": true
+      },
+      {
         "option": "support",
         "values": [
           "shift",
