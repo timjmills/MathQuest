@@ -128,6 +128,9 @@ function generateScales(q) {
     q.printText = TEXT[task].print;
     q.screenInstr = TEXT[task].screen;
     q.skillLabel = 'Numbers on a Number Line';
+    // (the help's Say line leaves the answer for the pupil to say; the number to mark is given, so it is said whole)
+    q.sayText = task === 'mark' ? `The arrow is at ${scaleDisplay(p)}.` : task === 'estimate' ? 'The arrow is at about ___.'
+        : task === 'read' ? 'The arrow is at ___.' : p.blanks.length > 1 ? `The missing numbers are ${p.blanks.map(() => '___').join(', ').replace(/, ___$/, ' and ___')}.` : 'The missing number is ___.';
     q.hint = task === 'estimate'
         ? `Find halfway first: it is ${(p.lo + (p.hi - p.lo) / 2).toLocaleString('en-US')}. Is the arrow before or after it?`
         : `The line has ${p.n} equal spaces. Find what one space is worth. Then count the spaces.`;
