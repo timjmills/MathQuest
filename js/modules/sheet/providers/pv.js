@@ -681,6 +681,16 @@ registerSkill('placevalue:pv_digit_drag', {
         const p = pvOf(q);
         const places = arr(p.places).map(Number);
         if (!places.length) return [];
+        // (five places and more: one step for each group of three, so every digit is worked and the panels fit one page)
+        if (places.length > 4) {
+            const slots = (lo, hi) => places.map((pl, i) => ({ pl, i })).filter((x) => x.pl >= lo && x.pl < hi);
+            const group = (name, xs) => (xs.length ? [step(`${name}: ${xs.map((x) => digitAt(p.n, x.pl)).join(', ')}.`, xs.map((x) => ({ slot: `d${x.i}`, value: String(digitAt(p.n, x.pl)) })))] : []);
+            const last = group('Hundreds, tens, ones', slots(1, 1e3));
+            const done = step(`The chart shows ${f(p.n)}.`, [{ slot: 'answer', value: f(p.n) }]);
+            // (at millions the sum takes two lines: three panels fit the page, four do not)
+            const end = places.length > 6 ? [step(`${last[0].text} The chart shows ${f(p.n)}.`, [...last[0].marks, ...done.marks])] : [...last, done];
+            return [...group('Millions', slots(1e6, 1e9)), ...group('Thousands', slots(1e3, 1e6)), ...end];
+        }
         const out = places.slice(0, 5).map((pl, i) => step(`${LETTER[pl]}: ${digitAt(p.n, pl)}.`, [{ slot: `d${i}`, value: String(digitAt(p.n, pl)) }]));
         out.push(step(`The chart shows ${f(p.n)}.`, [{ slot: 'answer', value: f(p.n) }]));
         return clampSteps(out);
@@ -773,7 +783,7 @@ const WORD_NAME_BASE = {
     iCan: 'I Can match a number to its word name',
     instructionKey: 'word-name',
     say: '__ is __.',
-    sayValues: (q) => [pvOf(q).n !== undefined ? f(pvOf(q).n) : (String(q.text || '').replace(/[^\d,]/g, '') || '?'), q.ans],
+    sayValues: (q) => [pvOf(q).n !== undefined ? f(pvOf(q).n) : (String(q.text || '').replace(/[^\d,]/g, '') || '?'), String(q.ans).replace(/\.$/, '')],
 };
 const WORD_NAME_SMALL = { ...WORD_NAME_BASE,
     steps: ['Read the hundreds digit. Say the word hundred.', 'Read the tens and ones together.', 'Find the choice with the same words.'] };
@@ -787,6 +797,12 @@ registerSkill('placevalue:number_word_names', {
     screenHelp: wordNameScreen,
     workedSteps: (q) => {
         const n = wordNameN(q);
+        // (six digits and more: the four long choices need the page's height, so reading and circling share one panel)
+        if (n >= 100000) {
+            const groups = [[Math.floor(n / 1e6), ' million'], [Math.floor(n / 1000) % 1000, ' thousand'], [n % 1000, '']].filter(([v]) => v);
+            const read = `Read each group: ${groups.map(([v, w]) => `${v}${w}`).join(', ')}.`;
+            return [step(`${read} Circle the choice with the same words.`, [{ slot: 'answer', value: String(q.ans) }])];
+        }
         const first = n >= 1000
             ? [step(`Read the thousands group first: ${f(Math.floor(n / 1000))} thousand.`), step(`Then read the rest: ${f(n % 1000)}.`)]
             : [step(`Read the hundreds: ${Math.floor(n / 100)} hundred.`), step(`Then read the tens and ones: ${n % 100}.`)];

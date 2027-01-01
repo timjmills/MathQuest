@@ -104,6 +104,11 @@ export function skillRef(entry) {
 /** The earlier steps (Warm-up and Mixed review) of a skill set to SMALL numbers, or null. Without this the skills listed before it in
  *  its category are taken at their own size: "Divide a 1-digit number by 10" warmed up on 958,304. Held by ws-lesson-numbers. */
 export function earlierByOption(categoryId, skillId, opts) {
+    // (a ten frame kept to 4 and 5 warmed up on "3 tens" and 10 + 3; a count kept to 10 to 13, on 20 objects)
+    const only = opts && opts.only && opts.only !== 'any' ? opts.only : '';
+    const count = (o) => ({ categoryId: 'counting', skillId: 'count_objects', opts: o });
+    if (only && skillId === 'ten_frame_build') return [count({ only }), count({ only, objects: 'dice' })];
+    if (only === '10-13' && skillId === 'count_sequence') return [count({ only: '9-10' }), { categoryId: 'counting', skillId: 'count_sequence', opts: { band: 10 } }];
     if (`${categoryId}:${skillId}` !== 'placevalue:place_value_10x' || !opts || !opts.digits || opts.digits === 'any') return null;
     const facts = opts.op === '/' ? { categoryId: 'division', skillId: 'div_facts', opts: { constant: [10] } }
         : { categoryId: 'multiplication', skillId: 'mult_facts', opts: { constant: [10] } };

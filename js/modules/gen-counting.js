@@ -591,8 +591,8 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
             questionText = `What number goes between ${answer - 1} and ${answer + 1}?`;
             blankPos = 2;
         }
-        // (the five-box path stays in the group too; a group of four starts one box early: 9 to 13)
-        const start = _csOnly ? Math.max(Math.min(answer - blankPos, _csOnly[1] - 4), Math.min(_csOnly[0], _csOnly[1] - 4)) : answer - blankPos;
+        // (the five-box path stays in the group too; a group of four has boxes before it: 7, 8, 9, 10, _)
+        const start = _csOnly ? Math.max(Math.min(answer - blankPos, _csOnly[1] - 4), _csOnly[1] - _csOnly[0] >= 4 ? _csOnly[0] : 0) : answer - blankPos;
         const pathNums = [0, 1, 2, 3, 4].map(i => start + i);
 
         const boxW = 54, boxH = 46, gap = 8, pad = 6;

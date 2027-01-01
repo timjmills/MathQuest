@@ -1386,8 +1386,10 @@ export function numbersTitle(categoryId, skillId, opts) {
         : o.lengths === 'same' ? `${add ? 'add' : 'subtract'} two ${d}-digit numbers`
             : add ? `add a ${d}-digit and a ${d - 1}-digit number` : `subtract a ${d - 1}-digit number from a ${d}-digit number`;
     const rg = m[3] === 'regroup' ? 'always' : o.regroup;
+    // (the long form wraps the title line, so with a regrouping phrase a subtraction names only the number taken away)
+    const short = !add && o.lengths === 'shorter';
     const how = o.exchanges === 'one' ? ': regroup one time' : o.exchanges === 'more' ? ': regroup two or more times' : rg === 'always' ? ' with regrouping' : rg === 'none' ? ' without regrouping' : '';
-    return `I Can ${what}${how}`;
+    return `I Can ${short && how ? `subtract a ${d - 1}-digit number` : what}${short && how === ' with regrouping' ? ' and regroup' : how}`;
 }
 /** Wave 1 lane C: the number-grid options (grid size, which squares are empty). Hoisted so P11_K2_OPTIONS can spread it. */
 function _gridOptions() {

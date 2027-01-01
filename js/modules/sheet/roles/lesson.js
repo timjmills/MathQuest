@@ -150,7 +150,10 @@ export function fitLessonData(data, example) {
 function chartDataOf(data, example) {
     if (!example) return data;
     const fp = example.footprint || {};
-    const full = fp.maxCols === 1 || Number(fp.wMm) > 93;
+    // (a count of 4 or more stands in rows wider than a half panel leaves beside its answer box: the box hid the 4th object)
+    const p = example.payload || (example.q && example.q.cell && example.q.cell.payload) || {};
+    const row = example.template === 'counters' && p.kind === 'count' && Number(p.n) >= 4;
+    const full = row || fp.maxCols === 1 || Number(fp.wMm) > 93;
     // (CHART-CLIP: four rounding panels, each a numeral over its number line, are taller than the page: the last line's end
     // labels ran under the Say band. The "look" step joins the step it prepares, so three panels hold the four steps.)
     if (!data) return full ? { chartWide: true, chartRow: false, ...(isRound(example) ? { chartMaxStates: 3 } : {}), ...(example && example.template === 'pv-times' ? { chartStack: true } : {}) } : data;

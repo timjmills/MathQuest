@@ -759,7 +759,8 @@ function _sizedColumnPair(maxVal, regroupType, isAdd, rng) {
     const span = (d) => [d === 1 ? 2 : 10 ** (d - 1), 10 ** d - 1];
     for (let t = 0; t < 4000; t++) {
         const [aLo, aHi] = span(D), [bLo, bHi] = span(len === 'same' ? D : len === 'shorter' ? D - 1 : rng(Math.max(2, D - 1), D));
-        const a = rng(aLo, Math.min(aHi, maxVal - (isAdd ? bLo : 0)));
+        // (2-digit − 1-digit starts at 20: 12 − 9 is a fact, not a column)
+        const a = rng(!isAdd && D === 2 && len === 'shorter' ? 20 : aLo, Math.min(aHi, maxVal - (isAdd ? bLo : 0)));
         const b = rng(bLo, Math.min(bHi, isAdd ? maxVal - a : a - 1));
         if (b < bLo || b % 10 === 0 || (isAdd ? a + b > maxVal : b >= a)) continue;
         const n = _exchangeCount(a, b, isAdd);
