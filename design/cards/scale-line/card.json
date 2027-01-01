@@ -1,0 +1,787 @@
+{
+  "id": "scale-line",
+  "kind": "template",
+  "title": "Numbers on a Number Line, any scale (`scale-line`)",
+  "template": {
+    "id": "scale-line",
+    "source": "js/modules/sheet/cells/scale-line.js",
+    "also": "Generator `js/modules/gen-number-line.js`; provider `js/modules/sheet/providers/number-line.js`; screen `js/modules/scale-line-tap.js` (tap the line) and `js/modules/range-answer.js` (the accepted range of an estimate). The five presets (number_line_to_20, number_line_to_1000, number_line_to_10000, number_line_to_million, number_line_estimate) open this host with option values and are added to section 1 when they are registered."
+  },
+  "families": [
+    "number_sense"
+  ],
+  "findingsMatch": {
+    "templates": [
+      "scale-line"
+    ]
+  },
+  "skills": {
+    "include": [
+      "number_sense:number_line_scales"
+    ]
+  },
+  "excerptChars": 140,
+  "summary": "One number line a cell, 0 to the top number or a part of it, in equal spaces. Four tasks: write the number at the arrow (default); write the two or three missing numbers; draw the arrow to a given number; estimate a number on a line with only its ends numbered. Paper, key and the three screen hosts are one drawing. The method is always the same: find what one space is worth, then count the spaces.",
+  "teaches": "2.MD.B.6 (whole numbers as lengths from 0 on a number line), 1.NBT.A.1 and 2.NBT.A.1 (numbers to 120 and 1,000 in tens and hundreds). EE M.EE.2.MD.6, M.EE.1.NBT.1, M.EE.2.NBT.1. White Rose Y1.B6.S6, Y1.B12.S4, Y2.B1.S9, Y2.B1.S10, Y3.B1.S3; the presets close the other steps of build-list `nl_20`.",
+  "research": "Repo sources only (no site logins in this container): build-list `nl_20` and its spec, data/curriculum/links/Y1.json to Y5.json, design/wrm-visuals number-line rows. The published forms (arrow to a mark, missing numbers on a line, mark the number, estimate between two ends) are taken as problem types only; nothing was copied. Ours prints one line a cell with large numerals and one answer place.",
+  "problemTypes": [
+    "read: an arrow points at a mark that has no number; write the number in the box over the arrow.",
+    "missing: two or three marks have a box over them, joined by a thin line; write each number.",
+    "mark: the number is printed over the line; draw the arrow (screen: tap the line).",
+    "estimate: no marks between the ends; write a number near the arrow. Any number within one tenth of the line is right."
+  ],
+  "progression": [
+    "Numbers to: 10 -> 20 -> 50 -> 100 -> 1,000 -> 10,000 -> 100,000 -> 1,000,000 -> 10,000,000 (one change a step, P-1)",
+    "What one space is worth: 1 -> 10 -> 100 ... -> 4 or 5 spaces (a space of 20, 25, 200, 250)",
+    "Numbers on the line: every mark -> every 5th -> only the ends -> estimate, no marks"
+  ],
+  "drawing": {
+    "sizes": "The drawing is 172 mm wide (160 mm in a Reason It panel); M and L, one column. Numerals under the line 16 / 20 pt to 100, 13 / 15 pt for to 20 (21 marks) and from 1,000 up; never smaller. Labels thin out (every mark, every 2nd, every 5th, the ends) until no two come closer than 1.5 mm at L. Numbered marks 5 mm at 1.5 pt, others 3 mm at 0.75 pt (RP-50). Answer box 13 / 15 mm high, as wide as the line's longest number in handwriting. Screen: box at least 48 px, the whole line one tap target.",
+    "notes": [
+      "Payload {task, band, lo, hi, n, step, every, at, blanks[], digits, help, range?, mixed?}. The number asked for is never printed on the line (RP-1).",
+      "On a mark item up to three more marks lose their numeral, so the gap in the row is never the answer; asked marks keep the height of a numbered mark.",
+      "The box width follows the longest number of the line, never this answer.",
+      "The 10,000,000 line is about 149 mm long at L: its end numerals need the rest of the width.",
+      "Hints: 'One space = [ ]' or 'halfway', on Model and Guided pages by themselves, by option elsewhere, never on a test.",
+      "A page that mixes tasks prints the task in each cell and the title 'I Can use a number line'.",
+      "On screen no number is shown under the placed arrow, so the pupil still counts."
+    ]
+  },
+  "ruleGroups": [
+    {
+      "title": "Visual quality bar (WORKSHEET_DESIGN_STANDARD section 18, quoted in full)",
+      "core": true,
+      "full": true,
+      "rules": [
+        "VQ-1",
+        "VQ-2",
+        "VQ-3",
+        "VQ-6",
+        "VQ-8"
+      ]
+    },
+    {
+      "title": "Key and the one answer place (quoted)",
+      "core": true,
+      "chars": 400,
+      "rules": [
+        "AK-1",
+        "AK-2",
+        "H13"
+      ]
+    },
+    {
+      "title": "Visual quality, the rest",
+      "chars": 120,
+      "rules": [
+        "VQ-4",
+        "VQ-5",
+        "VQ-7",
+        "VQ-9",
+        "VQ-10"
+      ]
+    },
+    {
+      "title": "Cell, slots, density, pedagogy and screen",
+      "chars": 120,
+      "rules": [
+        "CL-40",
+        "SL-11",
+        "SP-1",
+        "SCC-01",
+        "P-1",
+        "P-10"
+      ]
+    },
+    {
+      "title": "Lessons learned and rubric caps",
+      "chars": 100,
+      "rules": [
+        "C1",
+        "C2",
+        "H1@RUBRIC",
+        "H2@RUBRIC",
+        "H3@RUBRIC",
+        "H4@RUBRIC",
+        "H5@RUBRIC",
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "H10",
+        "H11",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L10"
+      ]
+    },
+    {
+      "title": "Number line drawing (quoted)",
+      "core": true,
+      "chars": 500,
+      "rules": [
+        "RP-1",
+        "RP-50",
+        "RP-51",
+        "RP-52"
+      ]
+    },
+    {
+      "title": "Cited by critics on this family",
+      "chars": 100,
+      "rules": [
+        "AX-4",
+        "BD-11",
+        "DN-1",
+        "DN-1a",
+        "INK-3",
+        "OC3",
+        "OC4",
+        "OC11",
+        "OC14",
+        "PT-GDP-1",
+        "PT-REV-3"
+      ]
+    }
+  ],
+  "ownerRulings": [
+    {
+      "date": "2026-12-31",
+      "ruling": "White space and spacing alone do not block this group (trial); everything else does.",
+      "source": "owner decision card, via lead brief"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "Drawing: one new kit template `scale-line`, its own file, generator and provider; the same drawing on paper, key and screen.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "Tasks: number at the arrow (default), missing numbers, mark the number, estimate; tick one or more.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "One new thing per step; the arrow never points at a numbered mark or an end, and its number is never printed.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "1,000,000 and 10,000,000 fit at M and L: thin the labels out, never shrink them.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "An estimate is right within one tenth of the line each side; the key prints the exact place and the range; every host accepts the same range; an error-page answer is always outside it.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "The halfway mark and the 'One space = __' strip are hints and fade; marks and numerals are structural.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "Say frame 'Each space is __. The arrow is at __.'; instructions from the library.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    },
+    {
+      "date": "2027-01-01",
+      "ruling": "number_sense:place_on_number_line stays as it is and is listed as related.",
+      "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M-SL1",
+      "error": "counts the marks, not the spaces (the first mark is counted as 1)",
+      "wrong": "0 to 100, arrow at 70: 80"
+    },
+    {
+      "id": "M-SL2",
+      "error": "takes every space as 1",
+      "wrong": "0 to 100, arrow at 70: 7"
+    },
+    {
+      "id": "M-SL3",
+      "error": "counts from the wrong end",
+      "wrong": "0 to 100, arrow at 70: 30"
+    },
+    {
+      "id": "M-SL4",
+      "error": "(estimate) does not look at halfway first",
+      "wrong": "0 to 100, arrow at 70: 40"
+    }
+  ],
+  "options": [
+    "lineTask: tick one or more of read | missing | mark | estimate, default read; share key 6G, tokens R / X / K / E.",
+    "band 'Numbers to': 10 | 20 | 50 | 100 | 1,000 | 10,000 | 100,000 | 1,000,000 | 10,000,000, default 100; the shared key B; bounds every number on the page.",
+    "lineSpan 'The line': tick whole | part | parts, default whole + part; share key 6H, tokens W / P / F.",
+    "ticks 'Numbers on the line': every mark | every 5th | only the ends, default every mark.",
+    "lineHelp 'Hint': none | one space = __ | halfway, default none; share key 6I, tokens N / S / H."
+  ],
+  "rulings": {
+    "rulings": [
+      {
+        "id": "R-SL-DEFAULT",
+        "source": "§7 (Numbers to 100 bounds every number on the line)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "assert": "range",
+        "of": "payload.hi",
+        "min": 10,
+        "max": 100
+      },
+      {
+        "id": "R-SL-PLACE",
+        "source": "§5.4 (the arrow is never at an end)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "assert": "range",
+        "of": "payload.at",
+        "min": 1,
+        "max": 9
+      },
+      {
+        "id": "R-SL-SPACES",
+        "source": "§2 (ten equal spaces on the default lines)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "assert": "range",
+        "of": "payload.n",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "id": "R-SL-10",
+        "source": "§7 (Numbers to 10)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "band": 10
+        },
+        "assert": "range",
+        "of": "payload.hi",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "id": "R-SL-20",
+        "source": "§7 (Numbers to 20)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "band": 20
+        },
+        "assert": "range",
+        "of": "payload.hi",
+        "min": 1,
+        "max": 20
+      },
+      {
+        "id": "R-SL-1000",
+        "source": "§7 (Numbers to 1,000)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "band": 1000
+        },
+        "assert": "range",
+        "of": "payload.hi",
+        "min": 10,
+        "max": 1000
+      },
+      {
+        "id": "R-SL-1000000",
+        "source": "§7 (Numbers to 1,000,000)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "band": 1000000
+        },
+        "assert": "range",
+        "of": "payload.hi",
+        "min": 10000,
+        "max": 1000000
+      },
+      {
+        "id": "R-SL-10000000",
+        "source": "§7 (Numbers to 10,000,000)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "band": 10000000
+        },
+        "assert": "range",
+        "of": "payload.hi",
+        "min": 100000,
+        "max": 10000000
+      },
+      {
+        "id": "R-SL-WHOLE",
+        "source": "§2 (whole line and part line dealt evenly)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "assert": "minShare",
+        "when": {
+          "eq": [
+            "payload.lo",
+            0
+          ]
+        },
+        "min": 0.4
+      },
+      {
+        "id": "R-SL-BLANKS",
+        "source": "brief decision 2 (two or three boxes)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "lineTask": [
+            "missing"
+          ]
+        },
+        "assert": "range",
+        "of": "payload.blanks.length",
+        "min": 2,
+        "max": 3
+      },
+      {
+        "id": "R-SL-EST",
+        "source": "§2 (estimates stand clear of the ends)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "opts": {
+          "lineTask": [
+            "estimate"
+          ]
+        },
+        "assert": "range",
+        "of": "payload.at",
+        "min": 2,
+        "max": 18
+      }
+    ],
+    "notOffered": [
+      {
+        "id": "N-SL-NLPANE",
+        "source": "§3 (the cell is a number line: no second line under it)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "option": "nlOn"
+      },
+      {
+        "id": "N-SL-PICTURES",
+        "source": "§3 (one black-and-white look)",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "option": "pictures"
+      }
+    ]
+  },
+  "gates": [
+    {
+      "cmd": "node tests/scripts/ws-precritic.cjs --skill number_sense:number_line_scales --strict",
+      "note": "every machine check; white-space reds are listed, not fixed (trial)"
+    },
+    {
+      "cmd": "node tests/scripts/ws-maths-first.mjs --skill number_sense:number_line_scales",
+      "note": "every key worked out again from the drawn line"
+    },
+    {
+      "cmd": "node tests/scripts/ws-range-answer-unit.mjs",
+      "note": "the accepted range at both edges"
+    },
+    {
+      "cmd": "node tests/scripts/ws-card-rulings.mjs --card design/cards/scale-line/scale-line.md",
+      "note": "300 seeded items a ruling"
+    },
+    {
+      "cmd": "node tests/scripts/ws-screen-answer.cjs --skills number_sense:number_line_scales",
+      "note": "the right answer entered on each screen host"
+    }
+  ],
+  "openQuestions": [],
+  "sourceChars": 90,
+  "decisions": {
+    "options": [
+      {
+        "option": "lineTask",
+        "values": [
+          "read",
+          "missing",
+          "mark",
+          "estimate"
+        ],
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "source": "lead brief design/lessons-first/briefs/numberline.md, 'Decided by the lead'",
+        "why": "what the pupil does; default read",
+        "proposed": false
+      },
+      {
+        "option": "band",
+        "values": [
+          "10",
+          "20",
+          "50",
+          "100",
+          "1000",
+          "10000",
+          "100000",
+          "1000000",
+          "10000000"
+        ],
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "source": "brief decision 3; §5.3",
+        "why": "the biggest number on the page",
+        "proposed": false
+      },
+      {
+        "option": "lineSpan",
+        "values": [
+          "whole",
+          "part",
+          "parts"
+        ],
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "source": "brief decision 3",
+        "why": "what one space is worth follows from the line",
+        "proposed": false
+      },
+      {
+        "option": "ticks",
+        "values": [
+          "one",
+          "some",
+          "ends"
+        ],
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "source": "brief decision 3",
+        "why": "which marks carry a number",
+        "proposed": false
+      },
+      {
+        "option": "lineHelp",
+        "values": [
+          "none",
+          "space",
+          "half"
+        ],
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "source": "brief decision 7",
+        "why": "the hint that fades",
+        "proposed": false
+      },
+      {
+        "option": "calculator",
+        "values": [
+          "true",
+          "false"
+        ],
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "source": "universal play control",
+        "why": "not part of the item",
+        "proposed": false
+      },
+      {
+        "key": "skipAfter=*",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "universal play control",
+        "why": "when Skip appears; not part of the item"
+      }
+    ],
+    "roles": [
+      {
+        "key": "role:independent",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "the skill's own items"
+      },
+      {
+        "key": "role:more-practice",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "the skill's own items"
+      },
+      {
+        "key": "role:opener",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "one model, one guided item"
+      },
+      {
+        "key": "role:scripted-model",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "provider workedSteps: ends, one space, count, write"
+      },
+      {
+        "key": "role:guided",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "worked steps read from the item; the hint strip shows by itself"
+      },
+      {
+        "key": "role:error-analysis",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "provider wrongAnswer from the named misconceptions; a marked line is drawn again on a clean line"
+      },
+      {
+        "key": "role:review",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "earlier skills plus this one"
+      },
+      {
+        "key": "role:test",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "the skill's own items, no hint"
+      },
+      {
+        "key": "role:pre-skill-check",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "earlier skills"
+      },
+      {
+        "key": "role:true-false",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "provider wrongAnswer"
+      },
+      {
+        "key": "role:reason-it",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "workedSteps + wrongAnswer, A over B at full width"
+      },
+      {
+        "key": "role:stretch",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "the skill's own items at harder option values"
+      },
+      {
+        "key": "role:lesson",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md: any skill on any page type, every page with a key",
+        "why": "own lesson data: lessons/families/placevalue.js, warm-up count by 1 and by 10"
+      },
+      {
+        "key": "role:word-problems",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md (fact layouts are for fact skills); mixed-pages lane",
+        "why": "no stories: a line, not a word problem"
+      },
+      {
+        "key": "role:fact-rows",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md (fact layouts are for fact skills); mixed-pages lane",
+        "why": "not a fact skill"
+      },
+      {
+        "key": "role:mixed-practice",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md (fact layouts are for fact skills); mixed-pages lane",
+        "why": "graded on the mixed-pages card"
+      },
+      {
+        "key": "role:fact-probe",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md (fact layouts are for fact skills); mixed-pages lane",
+        "why": "not a fact skill: the role reports unsupported"
+      }
+    ],
+    "hosts": [
+      {
+        "key": "host:practice-card",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "the same kit cell; type in the box or tap the line"
+      },
+      {
+        "key": "host:online-worksheet",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "the same kit cell"
+      },
+      {
+        "key": "host:quiz",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "the same kit cell; the accepted range travels with the question"
+      },
+      {
+        "key": "host:mode-dark",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "the cell stays black on white inside its card"
+      },
+      {
+        "key": "host:mode-bigboard",
+        "d": "offered",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "the same cell, scaled"
+      },
+      {
+        "key": "host:boss",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "draws the practice card's cell; graded there"
+      },
+      {
+        "key": "host:race",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "as boss"
+      },
+      {
+        "key": "host:map",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "brief: the three screen hosts",
+        "why": "graded on the MAP cards"
+      }
+    ]
+  }
+}

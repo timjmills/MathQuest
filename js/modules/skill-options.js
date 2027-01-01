@@ -4129,7 +4129,7 @@ const NUMBERLINE_OPTIONS = {
             ],
             addsDrawingValues: ['missing', 'mark', 'estimate'],
             helpShort: 'Tick one, or more to mix them on a page.',
-            help: 'Write: an arrow points at a mark, the pupil writes its number. Missing: two or three numbers under the line are boxes. Mark: a number is given, the pupil draws the arrow. '
+            help: 'Write: an arrow points at a mark, the pupil writes its number. Missing: two or three marks have an empty box over them. Mark: a number is given, the pupil draws the arrow. '
                 + 'Estimate: no marks between the ends; any number within one tenth of the line is right, and the key prints the range.',
         },
         {
