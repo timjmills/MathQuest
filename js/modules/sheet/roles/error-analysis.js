@@ -220,6 +220,10 @@ export function splitLike(value, glue, n) {
         return ch.length === n ? ch.split('') : null;
     }
     if (inner.some((g) => !g.trim())) return null;
+    // Too few separators can never split into n parts. Said here, in one pass: the pattern below tries every way to place them, and on
+    // the 15 or more multiples of a whole chart with one left out it never came back (the print screen froze).
+    const seps = inner.map((g) => g.trim());
+    if (seps.some((g) => v.split(g).length - 1 < seps.filter((x) => x === g).length)) return null;
     const re = (t) => t.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
     let src = `^\\s*${re(glue[0])}\\s*`;
     for (let i = 0; i < n; i++) src += `(.+?)\\s*${re(glue[i + 1])}\\s*`;
@@ -589,7 +593,23 @@ export function prepare(it, info = {}) {
     let tagged = null;
     // (the ten-times items: a box for each worth, and the two printed choices to ring again)
     const ring = ringPartsOf(it, correct);
+    // (a multiplication chart with more than four empty squares or shaded numbers: a mistake there is in ONE number, so the fix is one
+    // box for it. A box for each square ran 100 mm and more off the page on a whole chart. Even products are the exception - a whole
+    // row or every odd square goes wrong - so that chart is shaded again.)
+    const gridP = it.template === 'mult-grid' && P && P.parts.length > 4 ? q.cell.payload : null;
+    const oneFix = !!gridP && !gridP.shadeSlots;
+    let fixOne = '';
+    if (oneFix && isWrong) {
+        const right = P.parts.map((x) => String(x.value));
+        const diff = Number(gridP.shade) > 0
+            ? (() => { const w = String(wrong.display || wrong.value).split(/\s*,\s*/); return right.filter((v) => !w.includes(v)).concat(w.filter((v) => !right.includes(v))); })()
+            : right.filter((v, i) => !sParts || String(sParts[i]) !== v);
+        if (diff.length !== 1) return null;
+        fixOne = diff[0];
+    }
     if (ring) kind = 'ring';
+    else if (oneFix) kind = 'value';
+    else if (gridP) { kind = 'redo'; redraw = 'shade'; }
     else if (DRAWN.has(it.template)) kind = 'draw';
     else if (redraw) kind = 'redo';
     else if (LINED.has(it.template)) kind = 'line';
@@ -618,7 +638,7 @@ export function prepare(it, info = {}) {
     const run = runningText(it);
     const boxPlain = run('1000') !== '1000';
     // (an area model writes its boxes grouped, so its correct answer is too - NUM-COMMA, lf-ops sizes r3 critic F7)
-    const fixText = it.template === 'area-model' ? run(correct) : !boxPlain && bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
+    const fixText = oneFix ? fixOne : it.template === 'area-model' ? run(correct) : !boxPlain && bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
     if (ring) {
         ring.numbers.forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });
@@ -766,7 +786,7 @@ export function prepare(it, info = {}) {
             const place = ownLine
                 ? blank({ id: 'ea-ans', kind: 'number', shape: 'line', widthMm: fixWidth(c.size), graded: false }, c, slotOnly(key, 'ea-ans'))
                 : box('ea-ans', fixWidth(c.size));
-            fix = `<span class="mq-ansslot mq-fixslot${ownLine ? ' mq-fixtext' : ''}">${place}<small>correct answer</small></span>`;
+            fix = `<span class="mq-ansslot mq-fixslot${ownLine ? ' mq-fixtext' : ''}">${place}<small>${!oneFix ? 'correct answer' : Number(gridP.shade) > 0 ? 'number to change' : 'correct number'}</small></span>`;
             // a fraction is written stacked over its bar, never with a slash (TY-7)
             fix = fix.replace(/>(\d+)\s*\/\s*(\d+)</, '><span class="mq-frac"><span>$1</span><span>$2</span></span><');
         } else if (kind === 'text') {
@@ -822,7 +842,7 @@ export function prepare(it, info = {}) {
             } catch (e) { zone = ''; }
             // The zone is drawing space, not a set of scored slots: its own slot marks are dropped.
             zone = zone.replace(/\sdata-ws-slot="/g, ' data-ws-part="');
-            fix = `<span class="mq-redraw mq-fixslot" data-ws-slot="ea-draw" data-ws-shape="open" data-ws-graded="0"><small>Fix it: ${kind === 'draw' || redraw === 'draw' ? 'draw' : redraw === 'mark' ? 'mark' : 'write'} it again.</small>${zone}</span>`;
+            fix = `<span class="mq-redraw mq-fixslot" data-ws-slot="ea-draw" data-ws-shape="open" data-ws-graded="0"><small>Fix it: ${kind === 'draw' || redraw === 'draw' ? 'draw' : redraw === 'mark' || redraw === 'shade' ? redraw : 'write'} it again.</small>${zone}</span>`;
         }
         // (`o.fixW`: the page's widest chart-window fix, so every cell's judgement is one width and starts at one x - EA-ROWX)
         // (a one-column page only, where the widest fix already stands beside the same work: a two-column page wraps its fixes
@@ -869,7 +889,7 @@ export function prepare(it, info = {}) {
     // never printed; the host deals another item. The key would otherwise "fix" a right answer.
     if (isWrong && !showsWrong({ it, kind, shown, shownSlots, sParts, correct, P, drawn: drewWork })) return null;
     return Object.assign({}, it, {
-        render, key, measured: null, drawsAnswer: true, answerWords: isWrong ? `Fix it: ${correct}` : 'Correct',
+        render, key, measured: null, drawsAnswer: true, answerWords: isWrong ? `Fix it: ${oneFix ? fixText : correct}` : 'Correct',
         // The judgement flows beside the work in one column and under it in two: a taller cell in
         // two columns is that layout, not markup collapsing, so the host measures each count as
         // it is and the page takes whichever holds more (critic round 3: half-empty pages).
