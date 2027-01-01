@@ -476,7 +476,9 @@ export function chartPage(input, ctx, data, example, states, draws, second, tail
     const halfTooNarrow = (d) => !!(d && d.measured && d.measured[2] && d.measured[2].fits === false && d.measured[1] && d.measured[1].fits !== false);
     const room0 = m.body - m.say - (data && data.chant ? { S: 13, M: 15, L: 17 }[ctx.size] + 1.5 : 0) - 2 - (tailItem ? Math.max(12, hOf(tailItem, 1)) + 4 * lay0.rows : 0);
     const overfull2 = lay0.cols === 2 && lay0.rows * Math.max(...states.map((st) => hOf(st, 2) + 1)) > room0;
-    const lay = overfull2 && draws.some(halfTooNarrow) ? chartLayout(n, Object.assign({}, data || {}, { chartFull: true })) : lay0;
+    // (a drawing whose footprint says it never fits half a page - `paneCols: 1`, three 6-digit sentences - takes them too, full page or not)
+    const noPane = !!(example && example.footprint && example.footprint.paneCols === 1);
+    const lay = (overfull2 && draws.some(halfTooNarrow)) || (lay0.cols === 2 && noPane) ? chartLayout(n, Object.assign({}, data || {}, { chartFull: true })) : lay0;
     const chant = data && data.chant ? data.chant : '';
     const chantH = chant ? { S: 13, M: 15, L: 17 }[ctx.size] + 1.5 : 0;
     const cols = lay.cols === 2 ? 2 : 1;

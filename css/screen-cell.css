@@ -2345,3 +2345,11 @@ html body .mq-scell .mq-chaintwin .mq-cellbox > input.mq-cellslot { height: 100%
 .mq-scell .mq-chaintwin .ws-mt-both { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.6em !important; margin: 0 auto; }
 .mq-scell .mq-chaintwin .ws-mt-rule { display: none !important; }
 .mq-scell .mq-chaintwin .ws-mt-chain, .mq-scell .mq-chaintwin .ws-mt-expr { align-items: center !important; }
+
+/* ---- flexpart: three parts of six digits (cells/part-whole.js, .pw-wide) take the wide card, as the other wide questions do; the
+   numbers keep their size. */
+#gameView #questionCard.mq-card:has(.pw-wide) #questionPaper.mq-qpaper,
+#gameView #questionCard.mq-card:has(.pw-wide) > .mq-qactions { width: min(100%, 980px); }
+.qt-question-card .mq-qtpaper:has(.pw-wide) { width: min(100%, 980px); }
+/* a bar's writing part is as tall as the parts beside it */
+html body .mq-scell.mq-scell.mq-scell.mq-scell .pw-bars [data-pw-bar][data-pw-bar] > :is(input, [data-mq-blank], .mq-slot, .mq-cellslot) { align-self: stretch !important; height: auto !important; width: auto !important; min-width: 0 !important; justify-self: stretch !important; }

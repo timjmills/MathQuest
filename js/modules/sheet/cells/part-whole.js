@@ -87,6 +87,8 @@ const KIT = Object.freeze({
     99: { M: { u: 2, gap: 1 }, L: { u: 2, gap: 1 } },   // (one size: two columns of cells at L too)
     999: { M: { sq: 6.2, sg: 1.2, st: 2.3, d: 3, gap: 1.8 }, L: { sq: 7, sg: 1.3, st: 2.5, d: 3.4, gap: 2 } },
 });
+/** The blocks stand beside the boxes (two parts, to 99) or under them, so two cells stand side by side at M and L. */
+const besideOf = (p) => p.band <= 99 && !(p.parts && p.parts.length > 2);
 /** The whole number's blocks: one group a part, ringed when the part is given (`ringInk`: none yet on a model's first step). */
 function blocksOf(p, ctx) {
     const k = KIT[p.band <= 99 ? 99 : 999][sizeKey(ctx)];
@@ -148,11 +150,11 @@ function diagram(p, ctx) {
     const size = sizeKey(ctx), g = G[size], w = partBoxMm(p, size), n = p.parts.length, twin = isTwin(ctx);
     // (in a narrow pane the boxes close to their widest number; everywhere a number is written the cell holds them at full width - footprint)
     const nar = narrowMm(p, ctx), least = n * w + (n - 1) * g.gap, tight = n * nar + (n - 1) * NARROW_GAP, most = n * (w + g.spread);
-    const gap = twin ? L(ctx, g.gap) : `${NARROW_GAP}mm`;
+    const gap = twin ? L(ctx, n > 2 && p.digits > 3 ? NARROW_GAP : g.gap) : `${NARROW_GAP}mm`;
     const joins = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none" data-ws-natural="${n2(tight)}" style="display:block;width:100%;height:${L(ctx, g.drop)};overflow:visible;">`
         + p.parts.map((_, i) => `<line data-pw-join="1" x1="50" y1="0" x2="${n2(((i + 0.5) / n) * 100)}" y2="10" stroke="${INK}" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('') + '</svg>';
     const cols = p.parts.map((v, i) => `<span style="display:flex;justify-content:center;">${i === p.blank ? slotFace(p, ctx, 'answer') : face(p, ctx, 'given', fmtN(v))}</span>`).join('');
-    return `<div class="pw-diagram" style="display:flex;flex-direction:column;align-items:center;flex:0 1 ${L(ctx, showsBlocks(p, ctx) && p.band <= 99 ? least : most)};min-width:${twin ? 'min-content' : L(ctx, tight)};max-width:100%;${twin ? D2(ctx) : ''}">`
+    return `<div class="pw-diagram" style="display:flex;flex-direction:column;align-items:center;flex:0 1 ${L(ctx, showsBlocks(p, ctx) && besideOf(p) ? least : most)};min-width:${twin ? 'min-content' : L(ctx, tight)};max-width:100%;${twin ? D2(ctx) : ''}">`
         + `<span style="display:flex;justify-content:center;width:${twin ? '100%' : `calc((100% - ${(n - 1) * NARROW_GAP}mm) / ${n})`};">${face(p, ctx, 'whole', fmtN(p.n))}</span>${joins}<span style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));width:100%;column-gap:${gap};">${cols}</span></div>`;
 }
 const D2 = (ctx) => `font-size:${D(ctx, digitPt(ctx))};`;
@@ -165,7 +167,7 @@ function bars(p, ctx) {
     const size = sizeKey(ctx), w = partBoxMm(p, size), twin = isTwin(ctx);
     const rows = p.task === 'ways' ? p.lines : [p.parts];
     const n = rows[0].length, least = n * (w + 4), tight = n * (narrowMm(p, ctx) + 1), most = n * (w + 26);
-    return `<div class="pw-bars" style="flex:0 1 ${L(ctx, showsBlocks(p, ctx) && p.band <= 99 ? least : most)};min-width:${twin ? 'min-content' : L(ctx, tight)};max-width:100%;${twin ? D2(ctx) : ''}">`
+    return `<div class="pw-bars" style="flex:0 1 ${L(ctx, showsBlocks(p, ctx) && besideOf(p) ? least : most)};min-width:${twin ? 'min-content' : L(ctx, tight)};max-width:100%;${twin ? D2(ctx) : ''}">`
         + face(p, ctx, 'whole', fmtN(p.n), { flush: 'display:flex;' })
         + rows.map((r, j) => `<div data-pw-bar="1" style="display:grid;grid-template-columns:repeat(${n},minmax(${twin ? `${n2(boxEm(p))}em` : '0'},1fr));">${barRow(p, ctx, r, p.blank, p.task === 'ways' ? `b${j}` : 'answer')}</div>`).join('') + '</div>';
 }
@@ -175,7 +177,7 @@ function sentences(p, ctx, under = '') {
     const g = G[sizeKey(ctx)], twin = isTwin(ctx), w = partBoxMm(p, sizeKey(ctx));
     const num = (v) => `<span data-pw-given="1" style="display:inline-block;text-align:right;min-width:${twin ? `${n2(boxEm(p) - 0.5)}em` : L(ctx, w - 4)};">${fmtN(v)}</span>`;
     const sign = (t) => `<span aria-hidden="${t === '=' ? 'false' : 'false'}">${t}</span>`;
-    const rows = p.lines.map((l, j) => `<div class="pw-line" style="display:flex;align-items:center;gap:${L(ctx, 2)};">${sign('=')}${l.map((v, i) => (i === p.blank ? slotFace(p, ctx, `b${j}`, { fixed: true }) : num(v))).join(sign('+'))}</div>`).join('');
+    const rows = p.lines.map((l, j) => `<div class="pw-line"${twin ? ' data-mq-nowrap="1"' : ''} style="display:flex;align-items:center;gap:${L(ctx, 2)};">${sign('=')}${l.map((v, i) => (i === p.blank ? slotFace(p, ctx, `b${j}`, { fixed: true }) : num(v))).join(sign('+'))}</div>`).join('');
     return `<div class="pw-ways" style="display:flex;align-items:center;justify-content:center;gap:${L(ctx, 3)};font-size:${twin ? D(ctx, digitPt(ctx)) : P(ctx, digitPt(ctx))};font-weight:700;line-height:1;${KEY_FEATURES}">`
         + `<div style="display:flex;flex-direction:column;align-items:center;gap:${L(ctx, 3)};">${face(p, ctx, 'whole', fmtN(p.n), { fixed: true })}${under}</div><div style="display:flex;flex-direction:column;gap:${L(ctx, g.lineGap)};">${rows}</div></div>`;
 }
@@ -184,7 +186,7 @@ function render(p, ctx) {
     const on = showsBlocks(p, ctx);
     const b = on ? blocksOf(p, ctx) : null;
     let pic = b ? svg(ctx, b.w, b.h, b.body, { cls: 'pw-blocks', label: 'base-10 blocks of the whole number', attrs: ' data-ws-hint="fade"' }) : '';
-    const ways = p.task === 'ways' && p.look !== 'bar', beside = on && (p.band <= 99 || ways);
+    const ways = p.task === 'ways' && p.look !== 'bar', beside = on && (besideOf(p) || ways);
     // (the blocks stand in a place of one width, from its left: the boxes - and the writing place - stand alike in every cell)
     if (pic && beside) pic = `<div style="flex:none;width:${L(ctx, blocksW(p, sizeKey(ctx)))};">${pic}</div>`;
     let body;
@@ -194,12 +196,13 @@ function render(p, ctx) {
         body = `<div class="pw-row" style="display:flex;${beside ? '' : 'flex-direction:column;'}align-items:center;justify-content:center;width:100%;gap:${L(ctx, 3)};">`
             + (beside ? main : `<div style="display:flex;justify-content:center;width:100%;">${main}</div>`) + (pic ? `<div style="flex:none;">${pic}</div>` : '') + '</div>';
     }
-    return root(ctx, `pw-cell pw-${p.task}`, body, { attrs: ` data-read data-pw-look="${p.look}"${p.task === 'ways' ? ' data-mq-join=", "' : ''}`, style: 'width:100%;' });
+    // (`pw-wide`: three boxes of six digits need more than the card's usual width, css/screen-cell.css)
+    return root(ctx, `pw-cell pw-${p.task}${p.task === 'three' && p.digits > 5 ? ' pw-wide' : ''}`, body, { attrs: ` data-read data-pw-look="${p.look}"${p.task === 'ways' ? ' data-mq-join=", "' : ''}`, style: 'width:100%;' });
 }
 
 /** The natural width of a cell's drawing, mm. */
 function widthMm(p, ctx) {
-    const size = sizeKey(ctx), g = G[size], w = partBoxMm(p, size), on = showsBlocks(p, ctx), beside = on && p.band <= 99;
+    const size = sizeKey(ctx), g = G[size], w = partBoxMm(p, size), on = showsBlocks(p, ctx), beside = on && besideOf(p);
     const bw = on ? blocksW(p, size) : 0;
     const main = p.task === 'ways' ? (p.look === 'bar' ? 2 * (w + 4) : Math.max(w, bw) + w - 4 + w + 20) : p.look === 'bar' ? p.parts.length * (w + 4) : p.parts.length * w + (p.parts.length - 1) * g.gap;
     return beside && !(p.task === 'ways' && p.look !== 'bar') ? main + 3 + bw : p.task === 'ways' && p.look !== 'bar' ? main : Math.max(main, bw);
@@ -211,7 +214,7 @@ function tightMm(p, ctx) {
     if (p.task === 'ways' && p.look !== 'bar') return widthMm(p, ctx);
     const on = showsBlocks(p, ctx), nar = narrowMm(p, ctx), bw = on ? blocksW(p, sizeKey(ctx)) : 0;
     const main = p.look === 'bar' ? n * (nar + 1) : n * nar + (n - 1) * NARROW_GAP;
-    return on && p.band <= 99 ? widthMm(p, ctx) : Math.max(main, bw);
+    return on && besideOf(p) ? widthMm(p, ctx) : Math.max(main, bw);
 }
 
 /** The answer as the host compares it: plain digits; `ways` joins its three ", ". */

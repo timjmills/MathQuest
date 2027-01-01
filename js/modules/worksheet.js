@@ -1006,6 +1006,9 @@ function _wsFitCard(card) {
     capDotArrays(cellEl);
     // a drawing that scrolls inside itself (a long number line) does not fit this column either
     if (Array.from(cellEl.querySelectorAll('[data-mq-scroll]')).some(s => s.scrollWidth > s.clientWidth + 1)) return false;
+    // (a number sentence that never breaks - `data-mq-nowrap`, the part-whole cell - needs its own width: the grid drops a column instead)
+    const inner = cellEl.getBoundingClientRect();
+    if (Array.from(cellEl.querySelectorAll('[data-mq-nowrap]')).some((r) => { const k = r.getBoundingClientRect(), kid = r.lastElementChild ? r.lastElementChild.getBoundingClientRect() : k; return k.left < inner.left + 2 || Math.max(k.right, kid.right) > inner.right - 2; })) return false;
     return cellEl.scrollWidth <= cellEl.clientWidth + 1;
 }
 

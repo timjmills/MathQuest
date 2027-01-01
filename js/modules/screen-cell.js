@@ -3886,7 +3886,7 @@ export function fitTwinRows(root) {
             return (cs.display === 'flex' || cs.display === 'inline-flex') && !/column/.test(cs.flexDirection) && el.children.length > 1;
         });
         rows.forEach((row) => {
-            if (row.dataset.mqWrapped === '1' || !_rowOverflows(row, box)) return;
+            if (row.dataset.mqWrapped === '1' || row.dataset.mqNowrap === '1' || !_rowOverflows(row, box)) return;   // (`data-mq-nowrap`: one number sentence, never broken)
             // (a row may name its stacking order, `data-mq-stack-dir`: a mixed-number partition puts its diagram first and its bars
             // under it, as its narrow print cells do, so the diagrams of one worksheet row stand level whatever the bars)
             row.style.setProperty('flex-wrap', row.dataset.mqStackDir === 'column-reverse' ? 'wrap-reverse' : 'wrap', 'important');
