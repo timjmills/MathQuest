@@ -70,6 +70,8 @@ async function inPage(page, fn, arg) {
     const conn = await require('puppeteer').connect({ browserWSEndpoint: app0.browser.wsEndpoint(), protocolTimeout: 0, defaultViewport: null });
     const pages = await conn.pages();
     const app = { page: pages.find((p) => p.url() === app0.page.url()) || pages[pages.length - 1], close: async () => { conn.disconnect(); await app0.close(); } };
+    // The footer prints the year of printing (frame.js copyrightLine): pinned here, or every page reads as changed each 1 January.
+    await app.page.evaluate(() => { Date.prototype.getFullYear = () => 2026; });
     const out = {};
     if (PARTS) {
         // LR-18 (lessons-phase0 step 3): each part printed alone is its page in the packet; each part refreshed
