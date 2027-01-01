@@ -5,7 +5,7 @@ import { state } from './state.js';
 import { quizLadderWrong, drawLadder, shownOf, ladderMessage } from './support-ladder.js';
 import { SKILLS } from './data.js';
 import { clearOfPinnedBar } from './touch-tap.js';
-import { shuffle } from './utils.js';
+import { shuffle, clickAllHtml } from './utils.js';
 import { timeAnswersMatch } from './answer-check.js';
 import { renderMultiSelectCheck, multiSelectMatches, multiSelectAnswerText } from './widgets/multi-select-check.js';
 import { saveResult, decompressTestFromURL, migrateTestToSections, getAllQuestionsFlat, getTotalQuestionCount } from './quiz-storage.js';
@@ -361,7 +361,7 @@ function quizFeedbackHtml(answer, qd) {
         ? '<div class="qt-feedback correct">Correct!</div>'
         : lad && lad.n && !lad.spent
             ? `<div class="qt-feedback mq-ladder-feedback">${escHtml(ladderMessage(qd))}</div>`
-            : `<div class="qt-feedback incorrect">Incorrect. The answer is: ${escHtml(quizAnswerText(qd, qd.ans))}</div>`;
+            : `<div class="qt-feedback incorrect">Incorrect. The answer is: ${clickAllHtml(qd, escHtml(quizAnswerText(qd, qd.ans)))}</div>`;
 }
 
 function renderQuizQuestion(qItem, flatIdx) {
@@ -402,7 +402,7 @@ function renderQuizQuestion(qItem, flatIdx) {
         cellBody = (qd.visual ? `<div class="qt-visual-aid">${qd.visual}</div>` : '')
             + `<div class="qt-msc-host" id="qtMscHost"></div>`
             + `<input type="hidden" id="qtAnswerInput" value="${escHtml(String(answer.studentAnswer || ''))}">`;
-        instrHtml = qd.text || '';
+        instrHtml = clickAllHtml(qd, qd.text || '');
     } else if (kind && kind.kind === 'stack') {
         // Digit boxes (right-to-left entry, SP-20) feed a hidden #qtAnswerInput, which every
         // save path of this module already reads.
@@ -1196,7 +1196,7 @@ function showQuizResults() {
                 const icon = resultIcon(a);
                 let detail = '';
                 if (a && !a.correct && test.settings.showFeedback === 'end') {
-                    detail = `<span style="font-size:0.78rem;color:var(--text-dim);">Answer: ${escHtml(quizAnswerText(q.questionData, q.questionData.ans))}</span>`;
+                    detail = `<span style="font-size:0.78rem;color:var(--text-dim);">Answer: ${clickAllHtml(q.questionData, escHtml(quizAnswerText(q.questionData, q.questionData.ans)))}</span>`;
                 }
                 breakdownHtml += `<div class="qt-result-q${a && a.skipped ? ' qt-result-skipped' : ''}">
                     ${icon}
@@ -1213,7 +1213,7 @@ function showQuizResults() {
                 const icon = resultIcon(a);
                 let detail = '';
                 if (a && !a.correct && test.settings.showFeedback === 'end') {
-                    detail = `<span style="font-size:0.78rem;color:var(--text-dim);">Answer: ${escHtml(quizAnswerText(q.questionData, q.questionData.ans))}</span>`;
+                    detail = `<span style="font-size:0.78rem;color:var(--text-dim);">Answer: ${clickAllHtml(q.questionData, escHtml(quizAnswerText(q.questionData, q.questionData.ans)))}</span>`;
                 }
                 breakdownHtml += `<div class="qt-result-q${a && a.skipped ? ' qt-result-skipped' : ''}">
                     ${icon}

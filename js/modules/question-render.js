@@ -1,4 +1,5 @@
 import { state } from './state.js';
+import { clickAllHtml } from './utils.js';
 import { calcAllowedFor } from './skip-rule.js';
 import { syncPracticeRefLine, poolHost } from './refline-screen.js';
 import { isOrderFreeFamily, familyBoxVerdict } from './number-family-check.js';
@@ -2264,8 +2265,8 @@ function _renderQuestionImpl() {
         // own code (not user input), so this is XSS-safe.
         const _formattedHtml = formatQuestionTextForScreen(q.text);
         questionTextEl.innerHTML = (typeof window !== 'undefined' && typeof window.linkVocabInText === 'function')
-            ? window.linkVocabInText(_formattedHtml)
-            : _formattedHtml;
+            ? clickAllHtml(q, window.linkVocabInText(_formattedHtml))
+            : clickAllHtml(q, _formattedHtml);
         // Clear any visually-hidden styling that the facts-column-visual
         // branch above may have applied on a previous question. Setting
         // cssText to '' removes inline style entirely so CSS rules (like

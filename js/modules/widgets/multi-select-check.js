@@ -8,6 +8,8 @@
 //
 // Pure module — no globals attached, no DOM mutation outside `container`.
 
+import { stackFractions } from '../utils.js';
+
 function _largeTargets() {
     try {
         return !!(window.state && window.state.mapFeatures && window.state.mapFeatures.largeTargets);
@@ -15,14 +17,15 @@ function _largeTargets() {
 }
 
 function _renderInner(opt) {
+    const label = opt.label != null ? stackFractions(opt.label) : '';
     if (opt.svg) {
-        return `<span class="msc-visual">${opt.svg}</span><span class="msc-label">${opt.label || ''}</span>`;
+        return `<span class="msc-visual">${opt.svg}</span><span class="msc-label">${label}</span>`;
     }
     if (opt.image) {
-        const safeLabel = opt.label ? `<span class="msc-label">${opt.label}</span>` : '';
+        const safeLabel = opt.label ? `<span class="msc-label">${label}</span>` : '';
         return `<img class="msc-image" src="${opt.image}" alt="${opt.label || ''}">${safeLabel}`;
     }
-    return `<span class="msc-label">${opt.label != null ? opt.label : ''}</span>`;
+    return `<span class="msc-label">${label}</span>`;
 }
 
 export function renderMultiSelectCheck(q, container) {
