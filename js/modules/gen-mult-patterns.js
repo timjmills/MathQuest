@@ -17,7 +17,7 @@
 
 import { state } from './state.js';
 import { dealIndex, pageConstant } from './page-deal.js';
-import { randInt, shuffle } from './utils.js';
+import { randInt, shuffle, pick } from './utils.js';
 import { optionsFor, pvCap } from './skill-options.js';
 import { normalizeRows, isPlainRow, rowValues, rowsSummary, onePagePlan } from './count-rows.js';
 import { k2Twin, renderCell } from './sheet/index.js';
@@ -524,9 +524,13 @@ export function genMultChart(q, skill) {
     } else if (task === 'shade' || task === 'even') {
         // B1 (lesson 4): 'even' shades the even products: the multiples of 2, on the same cell and check.
         const shadeOf = tabs.filter(v => v >= 2);
-        const n = task === 'even' ? 2 : shadeOf.length ? shadeOf[dealIndex('chart-shade', shadeOf.length)] : 2;
-        payload.shade = n;
         const distinct = [...new Set(rows.flatMap(r => cols.map(c => r * c)))].sort((a, b) => a - b);
+        // A window can hold no multiple of the dealt table (rows 1-4, columns 1-5 and 11): the answer would be to shade nothing.
+        // Such an item asks for a ticked table with two multiples or more on this chart.
+        const fits = shadeOf.filter(t => distinct.filter(v => v % t === 0).length >= 2);
+        const dealt = task === 'even' ? 2 : shadeOf.length ? shadeOf[dealIndex('chart-shade', shadeOf.length)] : 2;
+        const n = task === 'even' || fits.includes(dealt) ? dealt : fits.length ? pick(fits) : 2;
+        payload.shade = n;
         const opts = distinct.map((v, k) => ({ id: 'opt' + k, label: String(v), correct: v % n === 0 }));
         // The screen's own verb (the pupil taps the numbers); paper shades them (BD-11).
         q.text = `Tap every multiple of ${n}.`;

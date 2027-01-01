@@ -460,7 +460,10 @@ function unitBlanksHTML(ctx, p, keys, floor) {
     // ("worth") may stand on the line above them when the row is wider than its cell)
     if (p.oneLine && parts[0].trim() && units.length > 2) {
         const slotsOnly = units.slice(1).join('');
-        return `<div class="ws-eq pv-frame pv-blanks pv-hw" style="font-weight:700;flex-wrap:wrap;justify-content:center;row-gap:1mm;column-gap:0.3em;">`
+        // (at L "worth [ ] × [ ]" measured one line in a half-width cell and wrapped in the lesson's Warm-up, 0.3 mm narrower for
+        // its band rule: its boxes ran into the band below. The lead word stands 0.2em off them there)
+        const gap = ctx.size === 'L' ? 0.2 : 0.3;
+        return `<div class="ws-eq pv-frame pv-blanks pv-hw" style="font-weight:700;flex-wrap:wrap;justify-content:center;row-gap:1mm;column-gap:${gap}em;">`
             + `${units[0]}<span class="pv-slotgroup" style="${nb}column-gap:0.3em;">${slotsOnly}</span></div>`;
     }
     const wrap = p.oneLine || (parts.length - 1 < 4 && !/×/.test(String(p.frame || '')) && !narrow) ? 'nowrap;white-space:nowrap' : 'wrap';

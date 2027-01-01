@@ -37,6 +37,7 @@ import {
     ctxOf, frameOf, layoutHeader, planItem, gridPart, instructionPart, assemble, poolItems,
     labelStyleOf, resolveSectionLayout, LIVE_W_MM, fitsLine, answerOf, wrongOf, wrongPattern,
     checkLine, slotKey, slotOnly, JUDGE_LABELS, esc, blank, judgeGroup, opOf, opGlyphOf, operandsOf, isProseAnswer, equationStemOf, runningText, pickWrong,
+    ringPartsOf, ringChoicesHtml,
 } from './compose.js';
 import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk, crowdsLevels, levelMixOf } from '../layout.js';
 import { scorePoints } from '../paginate.js';
@@ -586,7 +587,10 @@ export function prepare(it, info = {}) {
     let kind;
     let labels = null;
     let tagged = null;
-    if (DRAWN.has(it.template)) kind = 'draw';
+    // (the ten-times items: a box for each worth, and the two printed choices to ring again)
+    const ring = ringPartsOf(it, correct);
+    if (ring) kind = 'ring';
+    else if (DRAWN.has(it.template)) kind = 'draw';
     else if (redraw) kind = 'redo';
     else if (LINED.has(it.template)) kind = 'line';
     else if (choice) kind = 'choice';
@@ -616,6 +620,10 @@ export function prepare(it, info = {}) {
     // (an area model writes its boxes grouped, so its correct answer is too - NUM-COMMA, lf-ops sizes r3 critic F7)
     const fixText = it.template === 'area-model' ? run(correct) : !boxPlain && bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
+    if (ring) {
+        ring.numbers.forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });
+        ring.choices.forEach((w, i) => { slots[`ea-ans-c${i}`] = isWrong && w === ring.ring ? w : ''; });
+    }
     if (kind === 'parts') P.parts.forEach((x, i) => { slots[`ea-ans-${i}`] = isWrong ? x.value : ''; });
     if (kind === 'line') (partsOfList(correct) || []).forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });
     if (kind === 'choice') choice.labels.forEach((lab, i) => { slots[`ea-pick-${i}`] = isWrong && i === choice.correct ? '✓' : ''; });
@@ -672,6 +680,7 @@ export function prepare(it, info = {}) {
         if (kind === 'parts' && labels) return Math.max(44, Math.max(...P.parts.map((x, i) => boxW(x, i, size) + 4)) * 2 + 4);
         if (kind === 'value' || kind === 'text' || kind === 'parts') return Math.max(44, fixWidth(size));
         if (kind === 'choice') return 48;
+        if (kind === 'ring') return 54;
         if (kind === 'draw') return Math.min(Number(fp0.wMm) || 80, 82);
         if (kind === 'line') return 60;
         return 44;
@@ -793,6 +802,11 @@ export function prepare(it, info = {}) {
             const cParts = partsOfList(correct) || [];
             const fixW = Math.max({ S: 18, M: 20, L: 22 }[c.size] || 22, room * digitMm(c.size) + 6);
             fix = `<span class="mq-fixes mq-fixslot">${cParts.map((v, i) => `<span class="mq-ansslot">${box(`ea-ans-${i}`, fixW)}<small>${i + 1}</small></span>`).join('')}</span>`;
+        } else if (ring) {
+            const w = Math.max(16, (ring.digits + 0.4) * digitMm(c.size) + 2);
+            fix = `<span class="mq-fixslot" style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:1.5mm">`
+                + (ring.numbers.length ? `<span style="display:inline-flex;gap:3mm">${ring.numbers.map((_, i) => box(`ea-ans-${i}`, w)).join('')}</span>` : '')
+                + `<span style="display:inline-flex;font-size:${c.metrics.textPt}pt;font-weight:700;margin-left:-1.5mm">${ringChoicesHtml(ring, 'ea-ans', c, key)}</span></span>`;
         } else if (kind === 'choice') {
             fix = `<span class="mq-fixchoice mq-fixslot${choice.labels.every((l) => /^[A-D]$/.test(String(l))) ? ' mq-fixletters' : ''}">${choice.labels.map((lab, i) => checkLine(`ea-pick-${i}`, String(lab), c, key, { graded: false })).join('')}</span>`;
         } else if (kind === 'draw' && drawZone) {
@@ -1159,6 +1173,7 @@ export function plan(input = {}) {
         const held = capRowsToInk(items, L.cols, rows, drawn, grid.rowsTpl || '');
         if (held) Object.assign(grid, { height: `${held.heightMm}mm`, rowsTpl: held.rowsTpl, cls: `${grid.cls || 'fixed'} mq-inkrows` });
     }
+    const ringed = items.length && items.every((it) => it.thinking && it.thinking.kind === 'ring');
     const wrongShare = items.length ? items.filter((it) => it.thinking && it.thinking.isWrong).length / items.length : 0;
     const fit = Object.assign({}, L, { items: undefined });
     // The instruction says where the fix goes (critic round 3): written, or drawn again.
@@ -1168,7 +1183,7 @@ export function plan(input = {}) {
     const checked = items.length && items.every((it) => it.thinking && it.thinking.kind === 'choice');
     // some fixes are written and some checked (a graph page: "How many?" and "Which has the most?")
     const someChecked = items.some((it) => it.thinking && it.thinking.kind === 'choice');
-    return assemble(ROLE_ID, input, frame, [{ sections: [instructionPart(drawn ? 'check-fix-draw' : marked ? 'check-fix-mark' : checked ? 'check-fix-check' : someChecked ? 'check-fix-mixed' : 'check-fix-write'), grid] }], {
+    return assemble(ROLE_ID, input, frame, [{ sections: [instructionPart(ringed ? 'check-fix-ring' : drawn ? 'check-fix-draw' : marked ? 'check-fix-mark' : checked ? 'check-fix-check' : someChecked ? 'check-fix-mixed' : 'check-fix-write'), grid] }], {
         meta: { items: items.length, scoreOutOf: scorePoints(items), wrongShare, fits: [Object.assign(fit, { line: fitsLine(fit) })], notes: L.note ? [L.note] : [] },
     });
 }
