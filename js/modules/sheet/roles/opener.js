@@ -340,7 +340,9 @@ export function plan(input = {}) {
     // (the row is capped on the item it PLACES: the fit reckons the first of the deal, and a taller spare left a partition row 6 mm over
     // its cap - ws-empty-band EB-STRETCH, "split into ones" at M)
     const gRow = g.rowMm !== undefined ? g.rowMm : g.gH + g.grow;
-    const gRowMm = guided.length && guided.every((it) => it && it.template === 'frac-model') ? Math.min(gRow, rowCapMm(drawnRowMm(guided, g.gc) || gRow, guided)) : gRow;
+    const gRowMm = guided.length && guided.every((it) => it && it.template === 'frac-model') ? Math.min(gRow, rowCapMm(drawnRowMm(guided, g.gc) || gRow, guided))
+        // (a page that mixes tasks deals number lines of two heights: the row holds the one it places)
+        : guided.length && guided.every((it) => it && it.template === 'scale-line') ? Math.max(gRow, hMinAt(guided, g.gc, ctx) + 1) : gRow;
     if (!g.spill) sections.push({ kind: 'band', label: 'Guided Practice:', instr: instructionText(key, items),
         content: gridPart(guided.map((it, i) => guidedItem(it, i, g.gc)), { cols: g.gc, rows: Math.max(1, Math.ceil(guided.length / g.gc)), cellH: gRowMm, labels: 'none' }) });
     if (indep.length && !g.spill) {

@@ -71,11 +71,11 @@ function lineStrings(ref = {}) {
 }
 lineStrings.def = STRINGS.read.def;
 
-/** "0, 10, 20, 30" - the count along the line, short enough to say: past 5 spaces the last ones only. */
+/** "0, 10, 20, 30" - the count along the line, short enough to say on one line: past 5 spaces, or 36 letters, the first two and the last. */
 function countWords(p, to) {
     const all = [];
     for (let i = 1; i <= to; i++) all.push(fmt(val(p, i)));
-    if (all.length <= 5) return all.join(', ');
+    if (all.length <= 5 && (all.length <= 2 || all.join(', ').length <= 36)) return all.join(', ');
     return `${all.slice(0, 2).join(', ')} … ${all[all.length - 1]}`;
 }
 

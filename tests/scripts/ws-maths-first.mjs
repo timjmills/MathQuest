@@ -225,7 +225,7 @@ export function lineFaults(q, page, key) {
         }
     }
     for (const v of want) if (shown.includes(v)) bad.push(`the answer ${v} is printed on the page`);
-    if (!(len > 130)) bad.push(`the line is ${len.toFixed(0)} mm long`);
+    if (!(len >= 120)) bad.push(`the line is ${len.toFixed(0)} mm long`);
     return bad;
 }
 

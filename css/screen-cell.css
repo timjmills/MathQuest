@@ -2348,3 +2348,5 @@ html body .mq-scell .mq-chaintwin .mq-cellbox > input.mq-cellslot { height: 100%
 /* lane numberline (2027-01-01): "Draw an arrow to the number" on screen (scale-line-tap.js): the whole line is one tap target. */
 .mq-scell .mq-slline, #visualAid .mq-slline { cursor: pointer; min-height: 48px; border-radius: 8px; touch-action: manipulation; }
 .mq-scell .mq-slline:focus-visible, #visualAid .mq-slline:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+/* the numerals under a number line: 28 pt on the worksheet's cards (one size a worksheet), larger on the one-question hosts where they fit (scale-line.js twinPt) */
+.mq-scell.mq-grid-cell .sl-svg [data-sl-big] { font-size: 9.88px; }

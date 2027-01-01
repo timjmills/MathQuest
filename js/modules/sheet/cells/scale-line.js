@@ -33,14 +33,14 @@ import { blankWidth } from '../tokens.js';
 export const SCALE_TEMPLATE = 'scale-line';
 export const SCALE_TASKS = Object.freeze(['read', 'missing', 'mark', 'estimate']);
 
-const FULL_W = 172;                               // the drawing's width, mm (M and L: one full-width column)
+const FULL_W = 176;                               // the drawing's width, mm (M and L: one full-width column)
 const PANEL_W = 160;                              // and inside a Reason It panel (A over B): a shorter line, the same type sizes
 const widthOf = (p) => (p.gapMm ? PANEL_W : FULL_W);
 const HEAVY = n2(1.5 * PT_MM), HAIR = n2(0.75 * PT_MM);
 const BOX_H = { M: 13, L: 15 };
 const TWIN_H = 14;                                // the screen box (never under 48 px)
 const ARC_H = 3.4;                                // the height of a model's arcs, mm
-const ARROW = { M: 9, L: 10 };                    // the arrow's length
+const ARROW = { M: 8, L: 8 };                     // the arrow's length
 const GAP = 1.5;                                  // the least white between two numerals
 /** Andika's advances in em, measured: a digit, a comma. */
 const DIGIT_EM = 0.586, COMMA_EM = 0.317;
@@ -48,40 +48,58 @@ const DIGIT_EM = 0.586, COMMA_EM = 0.317;
 export const fmtN = (v) => (Math.abs(v) >= 1000 ? Number(v).toLocaleString('en-US') : String(v));
 /** The width of a numeral in mm at a point size. */
 export const numeralMm = (v, pt) => { const s = fmtN(v); let em = 0; for (const c of s) em += c === ',' ? COMMA_EM : DIGIT_EM; return em * pt * PT_MM; };
-/** The numerals' size under the line: one size for a "Numbers to" choice, never shrunk to fit. */
-export const labelPt = (p, size) => {
-    const big = p.digits <= 3 && p.band !== 20 && p.band <= 100;
-    return size === 'M' ? (big ? 16 : 13) : (big ? 20 : 15);
+/**
+ * The numerals under the line are what the pupil reads, so they are working digits (RP-50; lead ruling 2027-01-01): 22 pt at M,
+ * 28 pt at L. Numerals that would come closer than GAP thin out first (every mark, every 2nd, every 5th). Only a line whose
+ * numerals still do not fit takes the next size down, and never one under 13 / 15 pt. Judged at L, so both sizes carry the same numerals.
+ */
+const LABEL_PT = [{ M: 22, L: 28 }, { M: 18, L: 24 }, { M: 16, L: 20 }, { M: 13, L: 15 }];
+const ticksEvery = (p, k) => { const s = []; for (let i = 0; i <= p.n; i++) if (i === 0 || i === p.n || (k && i % k === 0)) s.push(i); return s; };
+const fitsAt = (p, s, pt) => {
+    const { X } = lineAt(p, pt), v = (i) => p.lo + i * p.step;
+    return s.every((i, j) => j === 0 || X(i) - X(s[j - 1]) >= (numeralMm(v(i), pt) + numeralMm(v(s[j - 1]), pt)) / 2 + GAP);
 };
+function labelling(p) {
+    const fits = (s, pt) => fitsAt(p, s, pt);
+    if (p.task !== 'estimate' && p.every) for (const size of LABEL_PT) for (const k of [1, 2, 5]) {
+        // (k = n is the two ends alone: another step of the skill, "Numbers on the line: the ends", never the way to fit)
+        if (k >= p.every && k < p.n && p.n % k === 0 && fits(ticksEvery(p, k), size.L)) return { size, every: k };
+    }
+    return { size: LABEL_PT.find((size) => fits(ticksEvery(p, 0), size.L)) || LABEL_PT[LABEL_PT.length - 1], every: 0 };
+}
+export const labelPt = (p, size) => labelling(p).size[size === 'M' ? 'M' : 'L'];
 const sizeKey = (ctx) => (isTwin(ctx) ? 'L' : sizeOf(ctx) === 'M' ? 'M' : 'L');
 
-/** Where the line lies: x of a tick in mm. Each margin holds half its end numeral (and the arrowhead). */
-function frame(p, size) {
-    const pt = labelPt(p, size), W = widthOf(p);
-    const m = Math.max(8, numeralMm(p.lo === 0 ? 0 : p.band, pt) / 2 + 0.5);
-    const e = W - Math.max(8, numeralMm(p.band, pt) / 2 + 0.5);
-    return { W, m, e, len: e - m, X: (i) => m + (i * (e - m)) / p.n };
+/**
+ * On screen the same numerals, larger where they still fit: the one-question hosts' digit floors, 56 px (41 pt on a card's line)
+ * and 48 px (35 pt). The line keeps 120 mm and its boxes keep their room. The worksheet's cards keep 28 pt (css/screen-cell.css).
+ */
+function twinPt(p) {
+    const s = ticksEvery(p, labelling(p).every);
+    return [41, 35].find((pt) => fitsAt(p, s, pt) && lineAt(p, pt).len >= 120 && (p.task !== 'missing' || blanksFit(p, p.blanks, pt))) || labelPt(p, 'L');
 }
 
+/** Where the line lies: x of a tick in mm. Each margin holds half its end numeral, and the arrowhead. */
+function lineAt(p, pt) {
+    const W = widthOf(p);
+    const m = Math.max(p.lo === 0 ? 6 : 7, numeralMm(p.lo, pt) / 2 + 0.5);
+    const e = W - Math.max(7, numeralMm(p.hi, pt) / 2 + 0.5);
+    return { W, m, e, len: e - m, X: (i) => m + (i * (e - m)) / p.n };
+}
+const frame = (p, size) => lineAt(p, labelPt(p, size));
+
 /**
- * The marks that carry a numeral: every `every`-th one and the two ends, thinned (1 -> 2 -> 5 -> the ends) until no two
- * numerals come closer than GAP at size L. Never the asked mark of an arrow or a mark item, never an empty box.
+ * The marks that carry a numeral (`labelling`), less the asked mark of an arrow or a mark item and the marks under empty boxes.
  */
 export function shownTicks(p, all = false) {
-    const { X } = frame(p, 'L');
-    const pt = labelPt(p, 'L');
-    const v = (i) => p.lo + i * p.step;
-    const set = (k) => { const s = []; for (let i = 0; i <= p.n; i++) if (i === 0 || i === p.n || (k && i % k === 0)) s.push(i); return s; };
-    const fits = (s) => s.every((i, j) => j === 0 || X(i) - X(s[j - 1]) >= (numeralMm(v(i), pt) + numeralMm(v(s[j - 1]), pt)) / 2 + GAP);
-    let s = set(0);
-    if (p.task !== 'estimate') for (const k of [1, 2, 5]) if (p.every && k >= p.every && p.n % k === 0 && fits(set(k))) { s = set(k); break; }
+    const s = ticksEvery(p, labelling(p).every);
     if (all) return s;
     const hide = new Set(p.task === 'missing' ? p.blanks : [p.at]);
     // "Draw an arrow to the number": one gap in a full row of numerals would BE the answer (L-LEAK). Other marks lose their numeral
     // too, chosen from the line and the place, so the pupil counts spaces to find it.
     if (p.task === 'mark' && p.every === 1 && s.includes(p.at)) {
         const rest = s.filter((i) => i !== 0 && i !== p.n && i !== p.at);
-        const more = rest.length >= 6 ? 3 : rest.length >= 2 ? 1 : 0;
+        const more = rest.length >= 6 ? 3 : rest.length >= 2 ? 1 : p.at % 2;   // (one numeral between the ends: gone for half the places, so its gap tells nothing)
         for (let k = 0, j = (p.at * 2 + 1) % (rest.length || 1); k < more; k++) { hide.add(rest[j]); rest.splice(j, 1); j = (j + 2) % (rest.length || 1); }
     }
     return s.filter((i) => !hide.has(i));
@@ -90,8 +108,8 @@ export function shownTicks(p, all = false) {
 /** The width of an answer box: from the digits the line can ask for, never from this answer (L-LEAK). */
 const boxWmm = (p, size) => blankWidth(p.digits, size, p.digits > 6 ? 2 : p.digits > 3 ? 1 : 0);
 /** May these ticks be boxes side by side? (the generator asks; judged at L, where boxes are widest) */
-export function blanksFit(p, blanks) {
-    const { X } = frame(p, 'L');
+export function blanksFit(p, blanks, pt = labelPt(p, 'L')) {
+    const { X } = lineAt(p, pt);
     const w = boxWmm(p, 'L');
     return blanks.every((i, j) => j === 0 || X(i) - X(blanks[j - 1]) >= w + 5);   // (5 mm: an error page's letter stands between two boxes)
 }
@@ -122,8 +140,8 @@ function helpOf(p, ctx) {
 function render(p, ctx) {
     const twin = isTwin(ctx);
     const size = sizeKey(ctx);
-    const pt = labelPt(p, size);
-    const { W, m, e, len, X } = frame(p, size);
+    const pt = twin ? twinPt(p) : labelPt(p, size);
+    const { W, m, e, len, X } = lineAt(p, pt);
     const val = (i) => p.lo + i * p.step;
     const state = ctx.state || 'blank';
     const ink = inkOf(ctx);
@@ -145,16 +163,16 @@ function render(p, ctx) {
     g += `<path d="M${n2(e + 6.5)} ${n2(y)} l-3.2 -1.5 v3 z" fill="${INK}"/>`;
     if (p.lo !== 0) g += `<path d="M${n2(m - 6.5)} ${n2(y)} l3.2 -1.5 v3 z" fill="${INK}"/>`;
     const shown = new Set(shownTicks(p)), full = new Set(shownTicks(p, true));
-    const baseY = y + 3 + pt * PT_MM * 0.95;
+    const baseY = y + 4 + pt * PT_MM * 0.74;             // (a digit is 0.74 of its size tall: its top stands 1.5 mm under the mark)
     for (let i = 0; i <= p.n; i++) {
         const end = i === 0 || i === p.n;
         if (p.task === 'estimate' && !end) continue;
         // (the asked mark is as tall as if it had its number: its size never tells which mark is asked)
         const tall = shown.has(i) || end || (p.every === 1 && full.has(i));
         g += line(X(i), y - (tall ? 2.5 : 1.5), X(i), y + (tall ? 2.5 : 1.5), tall ? HEAVY : HAIR, INK, ` data-sl-tick="${i}"`);
-        if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ` data-sl-label="1"${twin ? ' data-ws-label="tick"' : ''}`);
+        if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ` data-sl-label="1"${twin && pt > 28 ? ' data-sl-big="1"' : ''}`);
     }
-    let h = baseY + 1.6;
+    let h = baseY + 1.9;
     if (help === 'half') {
         const mid = m + len / 2;
         if (p.task === 'estimate') g += line(mid, y - 2.5, mid, y + 2.5, HAIR, INK, ' data-sl-half="1"');
@@ -178,7 +196,7 @@ function render(p, ctx) {
     const tip = y - (p.task === 'estimate' ? 1 : 2.8);
     if (p.task === 'read' || p.task === 'estimate') g += arrow(X(p.at), tip, aLen);
     // (in a Reason It panel the box holds a printed number, never the pupil's writing: lower, so the page holds two problems)
-    const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size] - (p.gapMm && !model ? 2 : 0);
+    const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size] - (p.gapMm && !model ? 2 : ctx.chart && model ? 3 : 0);
     if (p.task === 'missing' && !(ctx.chart && model && state === 'blank')) for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
     const svg = `<svg class="sl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" role="img" aria-label="Number line from ${fmtN(p.lo)} to ${fmtN(p.hi)}${p.task === 'estimate' ? '' : ` in ${p.n} equal spaces`}" style="display:block;width:100%;height:auto;overflow:visible;">${g}</svg>`;
 
@@ -259,7 +277,7 @@ register(SCALE_TEMPLATE, {
     },
     footprint(p, ctx) {
         const size = sizeKey(ctx);
-        const svgH = (p.task === 'missing' ? 5 : ARROW[size]) + 7.4 + labelPt(p, size) * PT_MM * 0.95;
+        const svgH = (p.task === 'missing' ? 5 : ARROW[size]) + 8.7 + labelPt(p, size) * PT_MM * 0.74;
         // (inkWMm / inkHMm: one wide line of work - Reason It stands A over B at the cell's full width)
         return { wMm: FULL_W + 6, inkWMm: PANEL_W, inkHMm: n2(svgH + BOX_H[size]), hMm: null, measure: true, factLike: false, maxCols: 1, denseRoom: 1, inPlace: true };
     },

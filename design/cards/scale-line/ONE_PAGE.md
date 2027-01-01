@@ -20,7 +20,7 @@ Page width 186 mm: a half box is 93 mm, a third 62 mm, a quarter 46 mm. On scree
 
 | Skill | Problem | Needs at M / L |
 |---|---|---|
-| `number_sense:number_line_scales` | What number is the arrow pointing to? → 3000000 (`{"band":10000000}`) | 178 / 178 mm |
+| `number_sense:number_line_scales` | What number is the arrow pointing to? → 3000000 (`{"band":10000000}`) | 182 / 182 mm |
 
 Every page type at M and L, before any other skill is built: `ws-build-sheet --widest number_sense:number_line_scales --out w.json`, then `ws-grade-render --sample w.json --out <dir>`.
 
