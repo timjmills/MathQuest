@@ -996,6 +996,7 @@ build_list() {
   node_gate 1 ws-ink-unit ws-ink-unit.mjs
   node_gate 1 "ws-plain-words --check" ws-plain-words.mjs --check
   node_gate 1 ws-node-lint "$(first_of ws-node-lint.mjs ws-node-lint.cjs)"
+  node_gate 1 ws-click-all-fractions ws-click-all-fractions.mjs   # "Click ALL" items: fractions stacked, true minus, on paper and on the tiles (TY-7)
   node_gate 1 "ws-envelope --self-test" "$(first_of ws-envelope.mjs ws-envelope.cjs)" --self-test
   node_gate 1 "ws-precritic --self-test" ws-precritic.cjs --self-test   # its gate verdict reader (a mode line "tool --mode: OK"), mention matcher, copy-light and drawing-key cases (lf-ops 2026-11-13)
   node_gate 1 "ws-affected --self-test" ws-affected.cjs --self-test   # what `ws-precritic --between` may carry between review rounds (owner 2026-12-31)

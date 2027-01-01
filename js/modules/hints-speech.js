@@ -1,4 +1,5 @@
 import { state } from './state.js';
+import { clickAllHtml } from './utils.js';
 import { applyVoice } from './voice-picker.js';
 import { hintFor } from './support-ladder.js';
 
@@ -131,6 +132,7 @@ function _renderHintInline(where, titleHTML, bodyHTML) {
 }
 
 function _renderHintModal(titleHTML, bodyHTML) {
+    bodyHTML = clickAllHtml(state.currentQ, bodyHTML);
     const existing = document.getElementById('hintModal');
     if (existing && existing.classList.contains('mq-hint-inline')) {
         // Same Hint button closes the in-flow hint (toggle).
@@ -470,7 +472,7 @@ export function speakHint() {
     const body = document.querySelector('#hintModal .hint-modal-body');
     // a line break between steps is read as a sentence break (pause), never run together
     let raw = '';
-    if (body) { const c = body.cloneNode(true); c.querySelectorAll('br').forEach((br) => br.replaceWith('. ')); raw = (c.textContent || '').replace(/\.\s*\.\s/g, '. '); }
+    if (body) { const c = body.cloneNode(true); c.querySelectorAll('br').forEach((br) => br.replaceWith('. ')); c.querySelectorAll('.mq-sfrac').forEach((f) => f.replaceWith(` ${f.getAttribute('aria-label')}`)); raw = (c.textContent || '').replace(/\.\s*\.\s/g, '. '); }
     const text = raw ? _toSpeakable(raw) : '';
     if (!text) return;
     try { window.speechSynthesis.cancel(); } catch (_) {}

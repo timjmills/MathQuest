@@ -12,7 +12,7 @@
 import { skillSearchScores, onSkillSearchReady } from './skill-finder.js';
 import { state } from './state.js';
 import { DOMAINS, SKILLS, GRADE_COLORS, getSkillGrade, sortByGrade, isMixedMetaSkill } from './data.js';
-import { shuffle } from './utils.js';
+import { shuffle, clickAllHtml } from './utils.js';
 import { saveTest, loadTest, listTests, deleteTest, exportTestJSON, importTestJSON, compressTestForURL, migrateTestToSections, getAllQuestionsFlat, getTotalQuestionCount } from './quiz-storage.js';
 import { icon, cleanLabel, levelText, copyText } from './teacher-ui.js';
 import { mountSample, mountQuestion } from './teacher-preview.js';
@@ -695,7 +695,7 @@ function renderPreview(q, categoryId, skillId) {
     </div>`;
 
     html += `<div class="qb-preview-section">`;
-    html += `<div class="qb-preview-question">${q.text || ''}</div>`;
+    html += `<div class="qb-preview-question">${clickAllHtml(q, q.text || '')}</div>`;
 
     if (q.visual) {
         html += `<div class="qb-preview-visual">${q.visual}</div>`;
@@ -1208,7 +1208,7 @@ function qbRenderQuestionCard(q, sectionIdx, localIdx, globalIdx) {
     // Visual preview
     html += `<div class="qb-q-preview">`;
     if (q.questionData.text) {
-        html += `<div class="qb-q-text">${q.questionData.text}</div>`;
+        html += `<div class="qb-q-text">${clickAllHtml(q.questionData, q.questionData.text)}</div>`;
     }
     if (q.questionData.visual) {
         html += `<div class="qb-q-visual">${q.questionData.visual}</div>`;
@@ -1465,7 +1465,7 @@ function renderScreenPreview() {
             } else {
                 html += `<div class="qb-screen-question">`;
                 html += `<span class="qb-screen-q-num">Q${globalIdx}.</span> `;
-                html += `<span>${qd.text || ''}</span>`;
+                html += `<span>${clickAllHtml(qd, qd.text || '')}</span>`;
                 if (qd.visual) html += `<div class="qb-screen-q-visual">${qd.visual}</div>`;
                 if (qd.options && qd.options.length > 0 && qd.answerType === 'multiple-choice') {
                     html += `<div class="qb-screen-q-options">`;
@@ -1539,7 +1539,7 @@ function renderPrintPreview() {
                 // Standard text format for word problems, visuals, etc.
                 html += `<div class="qb-print-question">`;
                 html += `<strong style="color:#8b5cf6;">Q${globalIdx}.</strong> `;
-                html += `${qd.text || ''}`;
+                html += `${clickAllHtml(qd, qd.text || '')}`;
                 if (cols <= 2 && qd.visual) {
                     html += `<div style="margin:4px 0;">${qd.visual}</div>`;
                 }

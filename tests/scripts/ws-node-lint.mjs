@@ -713,10 +713,11 @@ const unmute = () => Object.assign(console, realConsole);
 const say = (...a) => realConsole.log(...a);
 
 mute();
-let gq, data, pg, kit, layout;
+let gq, data, pg, kit, layout, utils;
 try {
     gq = await import(M('generate-question.js'));
     data = await import(M('data.js'));
+    utils = await import(M('utils.js'));
     pg = await import(M('print-generate.js'));   // installs the legacy adapters (the legacy cell, default providers)
     kit = await import(M('sheet/index.js'));
     layout = await import(M('sheet/layout.js'));
@@ -865,7 +866,8 @@ const find = (skill, rule, item, kind, detail, sig) => findings.push({ skill, ru
 function ruleNotation(key, cells) {
     let n = 0;
     cells.forEach(({ q, html }, i) => {
-        const texts = [['cell', visibleText(html)], ['text', plainText(q.text)]];
+        // (a "Click ALL" item's text reaches every screen through clickAllHtml, which stacks its fractions: lint what is shown)
+        const texts = [['cell', visibleText(html)], ['text', plainText(utils.clickAllHtml ? utils.clickAllHtml(q, q.text) : q.text)]];
         const seen = new Set();
         for (const [where, t] of texts) {
             for (const h of notationHits(t)) {

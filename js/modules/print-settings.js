@@ -1,5 +1,5 @@
 import { DOMAINS, SKILLS, SKILL_FULL_LABELS, getSkillPrintSize, PRINT_SIZE_COLUMNS, getSkillGrade, gradeCircleHTML, getCategoryForSkill, getDomainByCategory, isMixedMetaSkill } from './data.js';
-import { randInt, shuffle } from './utils.js';
+import { randInt, shuffle, clickAllHtml } from './utils.js';
 import { generateQuestionFor as _generateQuestionFor, configuredItem } from './generate-question.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
@@ -1189,7 +1189,7 @@ export async function generateWorksheetFromSections(sections, numSets, title, pr
                 const opt = p.options.find(o => o.id === id);
                 return opt ? (opt.label || opt.id) : id;
             });
-            return labels.join(', ');
+            return clickAllHtml(p, labels.join(', '));
         }
         // dnd-generic with tiles array (ordering mode).
         if (Array.isArray(ans) && Array.isArray(p.tiles)) {

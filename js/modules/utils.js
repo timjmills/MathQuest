@@ -64,6 +64,29 @@ export function fracText(num, den) {
     return `${num}/${den}`;
 }
 
+/* ---- "Click ALL ..." items: fractions stacked over their bar (WORKSHEET_DESIGN_STANDARD TY-7), a true minus (TY-6) ---- */
+
+const _SF = 'display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .12em;font-style:normal;';
+const _sfrac = (n, d) => `<span class="mq-sfrac" role="img" aria-label="${n}/${d}" style="${_SF}"><span style="padding:0 .12em">${n}</span><span style="padding:0 .12em;border-top:1.5pt solid currentColor">${d}</span></span>`;
+// a mixed number ("2 1/2") keeps its whole beside its fraction; "n / 4" is the letter over 4; a date (3/4/2020) or a rate (km/h) is not a fraction
+const _SLASH = /(?<![\w/.,:])(?:(\d+) )?(\d+|[a-z](?= ?\/))(?:\/| \/ )(\d+)(?![\w/]|[.,]\d)/g;
+
+/** Every slash fraction in the TEXT of `html` stacked over its bar, and " - " between two values a true minus. Tags, attributes and
+ *  drawings (svg) are left as they are; text with neither comes back unchanged. Display only: q.text, labels and answers keep "3/4". */
+export function stackFractions(html) {
+    const s = String(html == null ? '' : html);
+    if (!/[\da-z] ?\/ ?\d|\d - \d/.test(s)) return s;
+    let inSvg = 0;
+    return s.split(/(<\/?[a-zA-Z][^>]*>)/).map((part, i) => {
+        if (i % 2) { if (/^<svg\b/i.test(part) && !/\/>$/.test(part)) inSvg++; else if (/^<\/svg/i.test(part)) inSvg--; return part; }
+        if (inSvg > 0) return part;
+        return part.replace(/(\d) - (?=\d)/g, '$1 \u2212 ').replace(_SLASH, (m, w, n, d) => (w ? `<span class="mq-smixed" style="white-space:nowrap">${w}${_sfrac(n, d)}</span>` : _sfrac(n, d)));
+    }).join('');
+}
+
+/** stackFractions for a "Click ALL ..." item `q`; the html of any other item is returned as is. */
+export const clickAllHtml = (q, html) => (q && q.answerType === 'multi-select-check' ? stackFractions(html) : html);
+
 export function fractionToPercent(n, d) { return Math.round((n / d) * 100) + "%"; }
 
 // ========================================

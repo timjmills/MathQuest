@@ -2640,6 +2640,7 @@
     flex: 0 0 auto;
 }
 .print-edition .opt-list.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.print-edition .opt-list.opt-stacked { gap: 4mm 5mm; }
 
 /* ---- Number / fact-family table ---- */
 .print-edition .factfam {
