@@ -145,7 +145,10 @@
     "mnTask": "6G",
     "mnDenoms": "6H",
     "mnWholes": "6J",
-    "mnForm": "6K"
+    "mnForm": "6K",
+    "clTask": "5Y",
+    "clLists": "5Z",
+    "clTo": "6L"
   },
   "blocks": {
     "0": {
@@ -884,7 +887,17 @@
     "mnForm": {
       "diagram": "D",
       "eq": "E"
-    }
+    },
+    "clTask": {
+      "factors": "F",
+      "multiples": "M"
+    },
+    "clLists": {
+      "given": "G",
+      "started": "S",
+      "empty": "E"
+    },
+    "clTo": {}
   },
   "scalarOnly": {
     "range": "decimal",
@@ -940,7 +953,9 @@
     "dp": "decimal",
     "mtBracket": "bool",
     "mtBand": "decimal",
-    "mnWholes": "decimal"
+    "mnWholes": "decimal",
+    "msChoose": "bool",
+    "clTo": "decimal"
   },
   "subranges": {
     "3B-3M": "build lane k2 (BUILD_LIST.md)",

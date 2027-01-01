@@ -2,12 +2,103 @@
 import { state } from './state.js';
 import { randInt, shuffle, pick, buildNumericOptions } from './utils.js';
 import { createFactorLinksSVG } from './svg-factors.js';
+import { freshDeal, pageConstant, blockPermutation } from './page-deal.js';
 import { COLORS, STROKE, FONTS, softFill, categoricalFill } from './design-tokens.js';
 
 const STUDENT_DEF_PRIME_COMPOSITE = `<div class="student-def"><strong>Prime</strong> = a number with exactly 2 factors: 1 and itself (like 2, 3, 5, 7). <strong>Composite</strong> = a number with more than 2 factors (like 4, 6, 8, 9). Note: 1 is neither prime nor composite.</div>`;
 const STUDENT_DEF_PRIME = `<div class="student-def"><strong>Prime</strong> = a number with exactly 2 factors: 1 and itself (like 2, 3, 5, 7).</div>`;
 
+// ================================================================ COMMON FACTORS AND COMMON MULTIPLES (two lists)
+// number_theory:common_lists (WRM Y5.B3.S2 / S4, Y6.B2.S2 / S3; 6.NS.B.4, 4.OA.B.4; card design/cards/common-lists). Two labelled lists, then
+// the numbers in both: the ONE graded answer. Factors: every factor of both numbers, within 24 / 40 / 100 (`band`), at most 8 / 9 / 10 of
+// them, so a list is one row. Multiples: the first 10 of two numbers 2 to 6 / 10 / 12 (`clTo`), at least 2 of them common.
+const CL_FACTOR_BANDS = { 24: { above: 0, cols: 8 }, 40: { above: 24, cols: 9 }, 100: { above: 40, cols: 10 } };
+const CL_MULTIPLES = 10;
+const _clFactors = (n) => { const out = []; for (let i = 1; i <= n; i++) if (n % i === 0) out.push(i); return out; };
+/** A factors number: 3 or more factors (a prime has no list to search), no prime factor past 13 (34 = 2 × 17 and 92 = 4 × 23 are no table fact). */
+const _clFactorable = (n, L) => L.length >= 3 && !L.some((v) => v > 13 && _clFactors(v).length === 2);
+const _clMultiples = (n) => Array.from({ length: CL_MULTIPLES }, (_, i) => n * (i + 1));
+// (100 is left out of the factors pages: the only three-digit number of its size, and every box is as wide as the widest number)
+const _clTop = (size) => Math.min(size, 99);
+const _CL_POOLS = new Map();
+/** Every pair a size deals, by kind: rich (3 or more in common), two (exactly 2), divides (one number divides the other), one (only 1). */
+export function commonListPools(task, size) {
+    const k = `${task}:${size}`;
+    if (_CL_POOLS.has(k)) return _CL_POOLS.get(k);
+    const pools = { rich: [], two: [], divides: [], one: [] };
+    const factors = task === 'factors';
+    const { above, cols } = factors ? CL_FACTOR_BANDS[size] : { above: 0, cols: CL_MULTIPLES };
+    const top = _clTop(size);
+    const listOf = factors ? _clFactors : _clMultiples;
+    for (let a = 2; a <= top; a++) for (let b = a + 1; b <= top; b++) {
+        if (factors && b <= above) continue;                  // a bigger size deals bigger numbers, not the last size again
+        const A = listOf(a), B = listOf(b);
+        if (factors && (!_clFactorable(a, A) || !_clFactorable(b, B) || A.length > cols || B.length > cols)) continue;
+        const common = A.filter((v) => B.includes(v));
+        if (!factors && common.length < 2) continue;
+        const kind = factors && common.length === 1 ? 'one' : b % a === 0 ? 'divides' : common.length === 2 ? 'two' : 'rich';
+        pools[kind].push({ a, b, A, B, common });
+    }
+    _CL_POOLS.set(k, pools);
+    return pools;
+}
+let _clLive = 0;      // live play has no page place: its own count
+/** The kind dealt at a page place. In every 8: one 'divides', never before the 4th (so at most 1 in 4 of any page), one 'one', never
+ *  first; of the rest about 1 in 3 shares exactly two numbers. A pool of fewer than 8 other pairs takes a second 'divides', at the 8th. */
+function _clKind(key, pools) {
+    const at = Number.isFinite(state.itemIndex) ? state.itemIndex : _clLive++;
+    const block = Math.floor(at / 8), pos = at % 8;
+    const div = 3 + pageConstant(`${key}:div:${block}`, 4);
+    if (pools.divides.length && (pos === div || (pos === 7 && pools.rich.length + pools.two.length < 8))) return 'divides';
+    const free = [1, 2, 3, 4, 5, 6, 7].filter((p) => p !== div);
+    if (pools.one.length && pos === free[pageConstant(`${key}:one:${block}`, free.length)]) return 'one';
+    // (the multiples sizes hold 2 to 4 rich pairs: those go in with the others, or 4 and 6, 6 and 9 would open every page)
+    if (pools.rich.length < 8) return 'any';
+    return blockPermutation(`${key}:two`, 3, Math.floor(at / 3))[at % 3] === 0 ? 'two' : 'rich';
+}
+function genCommonLists(q) {
+    const o = state.skillOptions || {};
+    const task = o.clTask === 'multiples' ? 'multiples' : 'factors';
+    const factors = task === 'factors';
+    const size = factors ? ([24, 40, 100].includes(Number(o.band)) ? Number(o.band) : 40) : ([6, 10, 12].includes(Number(o.clTo)) ? Number(o.clTo) : 10);
+    const lists = ['given', 'empty'].includes(o.clLists) ? o.clLists : 'started';
+    const key = `cl:${task}:${size}`;
+    const pools = commonListPools(task, size);
+    const kind = _clKind(key, pools);
+    // (fresh on the page: no pair twice, and no number or set of common numbers again while others are left. A kind that only offers numbers
+    // the page already holds goes on with the other pairs, before freshDeal relaxes its caps at 20 draws; 'divides' never does, as the other
+    // pairs of a small size are all needed)
+    const any = [...pools.rich, ...pools.two];
+    let n = 0;
+    const { a, b, A, B, common } = freshDeal(key, () => pick(kind === 'divides' || (kind !== 'any' && n++ < 12) ? pools[kind] : any), {
+        sig: (p) => `${p.a},${p.b}`, tags: (p) => [p.a, p.b, p.common.join(',')], caps: [1, 1, 1], window: 12, tries: 80,
+    });
+    const shown = (L) => (lists === 'given' ? L.map((_, i) => i) : lists === 'empty' ? [] : factors ? [0, L.length - 1] : [0, 1, 2]);
+    const cols = factors ? CL_FACTOR_BANDS[size].cols : CL_MULTIPLES;
+    // (boxes: `cols` and `widest` belong to the size, never to the item or its answer)
+    q.cell = { template: 'common-lists', v: 1, payload: {
+        task, rows: [{ n: a, list: A, shown: shown(A) }, { n: b, list: B, shown: shown(B) }], common, lists, cols,
+        widest: factors ? _clTop(size) : size * CL_MULTIPLES,
+    } };
+    q.visual = '';
+    q.selfAnswering = true;
+    q.dupKey = `${key}:${a},${b}`;
+    q.skillLabel = factors ? 'Common Factors' : 'Common Multiples';
+    const noun = factors ? 'factors' : 'multiples';
+    q.text = `Write the common ${noun} of ${a} and ${b}${factors ? '' : ` in their first ${CL_MULTIPLES} multiples`}.`;
+    q.ans = common.join(', ');
+    q.answerType = 'text';
+    q.instructionKey = `common-${noun}${lists === 'given' ? '' : `-${lists}`}`;
+    const first = lists === 'given' ? '' : lists === 'started' ? 'Finish both lists. ' : 'Write both lists. ';
+    q.printText = lists === 'given' ? `Circle the numbers in both lists. Write them.` : `${first}Write the common ${noun}.`;
+    q.screenInstr = lists === 'given' ? 'Type the numbers that are in both lists.' : `${first.replace('Write', 'Type')}Then type the common ${noun}.`;
+    q.hint = `A common ${factors ? 'factor' : 'multiple'} is in both lists. Take each number in the list for ${a}. Is it in the list for ${b} too?`;
+    q.sayText = `The common ${noun} of ${a} and ${b} are ___.`;
+    return q;
+}
+
 export function generateNumberTheoryQuestion(q, mappedSkill, helpers) {
+    if (mappedSkill === 'common_lists') return genCommonLists(q);
     const { rng, range, applyDecimals, ensureTables } = helpers;
             // Number Theory Category - Enhanced with multi-number classification
             const ntSkill = mappedSkill === "mixed" ? pick(["prime_composite", "factors_identify", "factor_tchart_easy", "factor_tchart_medium", "factor_tchart_hard", "factor_links_easy", "factor_links_medium", "factor_links_hard", "multiples", "gcf_easy", "gcf_hard", "lcm", "divisibility", "divisibility_sort", "even_odd"]) : mappedSkill;

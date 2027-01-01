@@ -396,6 +396,9 @@ export const FROZEN_SKILL_CODES = {
     // ---- 2026-11-20 lane lf-algebra, mixed-partition card: the skill and its two presets (mnTask compose / name). ZU, ZV, Z2, the
     // next free codes after ZT (re-taken at the 2026-12-31 merge, process rule 14). APPEND ONLY. ----
     "fractions:mixed_numbers_intro": "ZU", "fractions:write_mixed_from_parts": "ZV", "fractions:name_mixed_from_model": "Z2",
+    // ---- 2027-01-01 common-lists card: the host and its preset. 2A, 2B (Z3-Z9 are left to the parallel lane; the codes wrap after Z9,
+    // ws-code-tail). APPEND ONLY. ----
+    "number_theory:common_lists": "2A", "number_theory:common_factors_write_lists": "2B",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

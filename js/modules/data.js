@@ -319,6 +319,7 @@ export const SKILL_GRADES = {
     'convert_miles_to_feet': 4, 'convert_cm_to_mm': 4, 'convert_m_to_cm': 4, 'convert_m_to_mm': 4, 'convert_km_to_m': 4,
     'clock_hands': 1, 'minutes_by_fives_all': 2, 'order_notes': 1, 'money_amount_in_words': 2, 'sort_prime_composite': 4,
     'list_multiples': 4, 'missing_multiples': 4, 'common_factors': 5, 'common_multiples': 5,
+    'common_lists': 5, 'common_factors_write_lists': 5,                   // 6.NS.B.4, 4.OA.B.4 (2027-01-01, common-lists card)
     'compare_to_ten_million': 5,   // Y6.B1.S6 (2026-12-31 preset)
     'ten_times_value': 4, 'one_tenth_value': 4, 'ten_times_story': 4,   // 4.NBT.A.1 (2026-10-30 presets, detailed lesson 6)
     'notice_patterns': 3,
@@ -1444,8 +1445,12 @@ export const SKILLS = {
         { v: "sort_prime_composite", l: "Sort Numbers into Prime and Composite", presetOf: "prime_composite" },
         { v: "list_multiples", l: "List the First Multiples of a Number", presetOf: "multiples" },
         { v: "missing_multiples", l: "Fill In the Missing Multiples", presetOf: "multiples" },
-        { v: "common_factors", l: "Find Every Common Factor", presetOf: "gcf_easy" },
-        { v: "common_multiples", l: "Find Every Common Multiple", presetOf: "lcm" },
+        { v: "common_factors", l: "Find Every Common Factor", presetOf: "common_lists" },
+        { v: "common_multiples", l: "Find Every Common Multiple", presetOf: "common_lists" },
+        // APPENDED 2027-01-01 — common-lists card: two labelled lists, then the numbers in both (Y5.B3.S2 / S4, Y6.B2.S2 / S3), and the
+        // PRESET where the pupil writes both factor lists. common_factors / common_multiples above open this host since the same day.
+        { v: "common_lists", l: "Common Factors and Common Multiples (Lists)" },
+        { v: "common_factors_write_lists", l: "Common Factors: Write Both Lists", presetOf: "common_lists" },
     ],
     algebra_mixed: [
         { v: "patterns_all", l: "All Pattern Skills" },
@@ -1967,7 +1972,7 @@ export const SKILL_TIME_CATEGORY = {
     factors_identify: "quick", multiples: "quick",
     factor_tchart_easy: "extended", factor_tchart_medium: "extended", factor_tchart_hard: "extended",
     factor_links_easy: "extended", factor_links_medium: "extended", factor_links_hard: "extended",
-    gcf_easy: "extended", gcf_hard: "extended", lcm: "extended", divisibility_sort: "extended",
+    gcf_easy: "extended", gcf_hard: "extended", lcm: "extended", divisibility_sort: "extended", common_lists: "extended",
     nearest_1000: "quick",
     // Algebra
     evaluate_expression: "quick", write_expression: "extended", inequalities: "quick",
@@ -2154,7 +2159,7 @@ export const SKILL_PRINT_SIZE = {
     benchmark_fractions: "standard", round_fractions: "standard", estimate_frac_ops: "standard",
     compare_frac_lcd: "medium",
     factors_identify: "medium", multiples: "standard",
-    gcf_easy: "standard", gcf_hard: "standard", lcm: "standard",
+    gcf_easy: "standard", gcf_hard: "standard", lcm: "standard", common_lists: "wide",
     long_div_2digit: "standard",
     box_division_easy: "wide", box_division_hard: "wide",
     // Explicit add/sub by range (column format = standard 2-col)

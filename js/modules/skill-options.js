@@ -4212,6 +4212,53 @@ const LF_ALGEBRA_MIXED_OPTIONS = {
 Object.assign(SKILL_OPTIONS, LF_ALGEBRA_MIXED_OPTIONS);
 // ---- end lf-algebra mixed_numbers_intro
 
+// ===========================================================================
+// common-lists card (2027-01-01) · APPEND ONLY · number_theory:common_lists (design/cards/common-lists)
+// ===========================================================================
+// Read by gen-number-theory.js genCommonLists. Keys: clTask 5Y, clLists 5Z, clTo 6L, `band` the shared B. Presets: common_factors,
+// common_multiples (re-pointed here, codes YY / YZ kept) and common_factors_write_lists.
+SKILL_OPTIONS['number_theory:common_lists'] = [
+    {
+        id: 'clTask', label: 'Task', type: 'enum', default: 'factors', group: 'difficulty',
+        values: [{ v: 'factors', l: 'Common factors' }, { v: 'multiples', l: 'Common multiples' }],
+        addsDrawingValues: ['multiples'],
+        helpShort: 'Two lists, one under the other, then the numbers that are in both.',
+        help: 'One task a page. Common factors: every factor of two numbers, then the factors in both lists. Common multiples: the first '
+            + '10 multiples of two numbers, then the multiples in both lists.',
+    },
+    {
+        id: 'band', label: 'Numbers within', type: 'enum', default: 40, group: 'difficulty',
+        values: [{ v: 24, l: '24' }, { v: 40, l: '40' }, { v: 100, l: '100' }],
+        appliesTo: (cur) => cur.clTask !== 'multiples', appliesBase: { clTask: 'factors' },
+        help: 'Common factors: both numbers are at most this. No number has more than 8, 9 or 10 factors, so a list is one row.',
+    },
+    {
+        id: 'clTo', label: 'Multiples of', type: 'enum', default: 10, group: 'difficulty',
+        values: [{ v: 6, l: 'Numbers 2 to 6' }, { v: 10, l: 'Numbers 2 to 10' }, { v: 12, l: 'Numbers 2 to 12' }],
+        appliesTo: (cur) => cur.clTask === 'multiples', appliesBase: { clTask: 'multiples' },
+        help: 'Common multiples: the two numbers. Every pair shares at least 2 of its first 10 multiples, so 7 and 11 are not used.',
+    },
+    {
+        // (default 'started', the middle step: the presets common_factors / common_multiples open with the lists printed and
+        // common_factors_write_lists with them empty, so every one of the four opens a different page - ws-presets-unit)
+        id: 'clLists', label: 'The two lists', type: 'enum', default: 'started', group: 'support',
+        values: [{ v: 'given', l: 'Printed: find the numbers in both' }, { v: 'started', l: 'Started: the pupil finishes them' }, { v: 'empty', l: 'Empty: the pupil writes them' }],
+        helpShort: 'A support that fades: the lists are printed, then started, then empty. The boxes always stay.',
+        help: 'Printed: the pupil only compares. Started: the first and last factor, or the first 3 multiples, are printed. Empty: the pupil '
+            + 'writes both lists. The number of boxes is always printed. Only the common numbers are marked; the lists are working.',
+    },
+];
+// An old YY / YZ link (made while common_factors opened gcf_easy and common_multiples opened lcm) may carry "Numbers to" 20 or 30: read as
+// the first size here (factors: within 24; multiples: 2 to 6, whose least common multiples stop at 20). Its `forms` and Max Number have no
+// meaning here and are dropped by the codec. 20 and 30 are never values of this host, so a new link is never rewritten.
+OPTION_FOLDS['number_theory:common_lists'] = (raw, skillId) => {
+    if (![20, 30].includes(Number(raw.band))) return raw;
+    const o = { ...raw };
+    delete o.band;
+    if (skillId === 'common_multiples') { if (!('clTo' in o)) o.clTo = 6; } else o.band = 24;
+    return o;
+};
+
 /** The option definitions for a skill: its own, then the measured ones, then the universal ones. */
 export function optionsFor(categoryId, skillId) {
     const pre = _presetDefs(categoryId, skillId, optionsFor);
@@ -4368,7 +4415,7 @@ export function normalizeOptions(categoryId, skillId, opts) {
     // control that now carries them before anything else reads them (see OPTION_FOLDS).
     const preHost = presetOf(categoryId, skillId);
     const fold = OPTION_FOLDS[`${categoryId}:${preHost ? preHost.skillId : skillId}`];
-    if (fold) { try { opts = fold({ ...opts }) || opts; } catch (e) { /* keep opts as given */ } }
+    if (fold) { try { opts = fold({ ...opts }, skillId) || opts; } catch (e) { /* keep opts as given */ } }
     for (const def of defs) {
         if (!(def.id in opts)) continue;
         const v = opts[def.id];

@@ -1,0 +1,586 @@
+{
+ "id": "common-lists",
+ "kind": "template",
+ "title": "Common factors and common multiples: two labelled lists in one box grid, then the numbers in both (number_theory:common_lists, NEW host; common_factors and common_multiples re-pointed to it)",
+ "template": {
+  "id": "common-lists",
+  "source": "js/modules/sheet/cells/common-lists.js",
+  "also": "A NEW DRAWING (first build at medium effort), drawn once for paper, key and screen. Three labelled rows, one under the other, on ONE column grid: 'Factors of 12' and its boxes, 'Factors of 18' and its boxes, 'Common factors' and its boxes (or 'Multiples of 4', 'Multiples of 6', 'Common multiples'). Nearest relatives, looked at and not reused: `count-row` (one row of a count with arcs or tiles, its boxes ARE the graded answer) and `factor-pairs` (planned, not built). Generator: gen-number-theory.js genCommonLists (built in phase 1). Phase 2 files: js/modules/sheet/cells/common-lists.js; css/sheet-kit.css (ADDITIVE); a provider under js/modules/sheet/providers/; sheet/contract.js (strings); screen-cell.js (the twin); answer-check.js (the answer boxes compared as a set)."
+ },
+ "families": [
+  "number_theory"
+ ],
+ "findingsMatch": {
+  "templates": [
+   "common-lists"
+  ]
+ },
+ "skills": {
+  "include": [
+   "number_theory:common_lists",
+   "number_theory:common_factors",
+   "number_theory:common_multiples",
+   "number_theory:common_factors_write_lists"
+  ]
+ },
+ "excerptChars": 140,
+ "sourceChars": 300,
+ "summary": "One host, number_theory:common_lists 'Common Factors and Common Multiples (Lists)' (grade 5; WRM Y5.B3.S2, Y5.B3.S4, Y6.B2.S2, Y6.B2.S3). Each cell shows two numbers, a labelled row of boxes for each number's list, and one answer row. The pupil compares the two lists and writes the numbers that are in BOTH. The answer row is the only graded area; the lists are working. The support fades: lists printed, lists started, lists empty; the boxes always stay. Presets: 'Find Every Common Factor' (YY) and 'Find Every Common Multiple' (YZ), re-pointed from the legacy click-all of gcf_easy / lcm, and a new one, 'Common Factors: Write Both Lists'.",
+ "teaches": "4.OA.B.4 (find all factor pairs of a whole number in 1-100; recognise a multiple of each of its factors) and the first half of 6.NS.B.4 (the common factors and common multiples of two whole numbers, before the greatest and the least are picked out). WRM: Y5.B3.S2 Common multiples, Y5.B3.S4 Common factors (both 'partial' today: listing both sets and finding all the shared ones is missing), Y6.B2.S2 and Y6.B2.S3 (the same steps again). Closes build entry common_mf; the lead gives it a host of its own because multiples / gcf / lcm are still legacy drawings. The Venn diagram is vis_sort_diagrams (V043 stays open). To tag in phase 2: ccss ['6.NS.B.4','4.OA.B.4'] as on the two existing presets; EE M.EE.4.OA.4 as on number_theory:multiples.",
+ "research": "From the repo's own records (no site was opened this session, no login used; nothing copied): the White Rose notes in design/wrm-visuals/year-5.md (S2: multiples of two numbers, 2 x 2 table, Venn; S4: 'list both, then Venn', true / false cards, factors of 30 and 40), data/curriculum/links/Y5.json and Y6.json (what the click-all form leaves out), BUILD_LIST common_mf (problem types and misconceptions), and the drawings of count-row and the legacy gcf / lcm branches. Reference sites print the same content model as two lists with the common numbers ringed, then the greatest or least picked out. Where our standards override: one question a cell, full-width rows, 3 or 4 a page; the list boxes are printed so a pupil knows when a list is finished; no GCF / LCM on these pages (P-1: that is the next lesson).",
+ "problemTypes": [
+  "factors, lists printed (preset common_factors): ring the numbers in both lists, then write them in the answer row.",
+  "factors, lists started (host default): 1 and the number itself are printed; finish both lists, then write the common ones.",
+  "factors, lists empty (preset common_factors_write_lists): write both lists, then the common ones.",
+  "multiples, lists printed (preset common_multiples) / started (the first 3 printed) / empty: the same three steps on the first 10 multiples of each number.",
+  "true or false / reason it / error analysis, from the provider: '6 is a common factor of 12 and 18' (true); '4 is a common factor of 12 and 18' (false: in one list only); a finished answer row with one real error (section 6)."
+ ],
+ "progression": [
+  "Support (one change a step): lists printed -> started -> empty. The count of boxes is printed on every item at every step (structural); the numbers in them are the hint that fades.",
+  "Factors, size: both numbers within 24 -> 40 -> 100. A bigger size deals a larger number above the last size (25 to 40, 41 to 99).",
+  "Multiples, size: numbers 2 to 6 -> 2 to 10 -> 2 to 12.",
+  "Before it: factors of one number (factors_identify, factor T-charts), multiples of one number (count_by_tables, list_multiples). After it: the greatest common factor and the least common multiple (gcf_easy, lcm)."
+ ],
+ "drawing": {
+  "sizes": "Full-width rows (1 column). Live width 172 mm (186 less pads, as count-row). Each of the three rows: its label on a line ABOVE its boxes, left, bold, cell-text size 13 / 15 pt (M / L); then one strip of boxes. Why above and not beside: 'Common multiples' is 39 / 45 mm wide at 13 / 15 pt (measured), which would leave 12.5 mm a box at L for ten boxes. Column pitch = 172 / the SIZE's longest list, the same for every item of the page: factors within 24: 8 columns, 21.5 mm; within 40: 9, 19.1 mm; within 100: 10, 17.2 mm; multiples: 10, 17.2 mm. Box height Hw + 2 = 10 / 12 mm, 0.75 pt, the strip's outer corners at the slot radius (SL-11), dividers 0.75 pt. Printed digits 20 / 24 pt (M / L ladder steps, DN-11): the widest number, '120', is 12.4 / 14.9 mm in a 17.2 mm box. All boxes start at the same left edge and the group of three rows is centred on the longer list, so numbers line up in columns and the two sides stay even. Row height M about 57 mm, L about 70 mm.",
+  "notes": [
+   "Payload: {task: 'factors'|'multiples', rows: [{n, list: [..], shown: [index, ..]}, {n, list, shown}], common: [..], lists: 'given'|'started'|'empty', cols, widest}. `cols` and `widest` belong to the size, never to the item, so a box never hints at its number.",
+   "Multiples: how many. TEN multiples of each number at every size. Ten 2-digit boxes of 17 mm (B(2) at L) fill the 172 mm at L exactly, so nothing shrinks; eight or nine would lose 2 and 5, 4 and 10, 8 and 10 (their second common multiple is the tenth of the smaller number). The three-digit numbers are only 100 (10), 108 and 120 (12), in the last boxes: printed they fit at 24 pt; written by a pupil they have 17.2 mm against B(3) = 25 mm at L. Boxes in a strip are chart cells (SL-1 exempts them from 14 mm, floor 12 mm). Planned fallback if it looks cramped at L: band 12 only, two lines of five.",
+   "What the ten-multiple rule leaves out: every pair must share at least 2 of its first 10 multiples, so 7 and 11 never appear, and 'Numbers 2 to 12' adds only 8 and 12, 9 and 12 and three pairs where one number divides 12. The option's help says so.",
+   "Factors: a number has 3 to 8 / 9 / 10 factors (24 / 40 / 100), so a list is always one row: 60, 72, 84, 90 and 96 (12 factors) are left out; primes too (nothing to search); no prime factor past 13 (34, 38, 46, 92 are no table facts). 100 is left out: it is the only three-digit number of its size.",
+   "Deal (measured on 150 pages a size, a support level and a page length of 3, 4, 6 and 8): at least 2 in common, except 'only 1 in common' pairs, 11.9 % of factor problems, never first on a page; one number divides the other on at most 1 in 4 of any page; no pair twice on a page; no number on more than 3 of 6 factor problems.",
+   "Answer (VQ-2, SL-7): the answer row is the ONE graded area, one box for each common number. On screen the typed values are compared as a SET (any order; a number typed twice is not the full set, so it is wrong); the key writes them in order. The list boxes are working: data-ws-graded=0 on paper, typed but never marked on screen.",
+   "The number of answer boxes tells the pupil how many there are (lead's decision: the boxes are structural, on every item and at every support level). It cannot be 'the greatest only', and it does not say which numbers.",
+   "Rings: on paper the pupil rings the common numbers in the two printed lists (instruction). On screen there is no ring: the answer row is the only thing to do when the lists are printed.",
+   "Key (AK-1, AK-2): the same cell, both lists full, the common numbers ringed in both lists, the answer row filled in order, in key ink.",
+   "Capacity (PROPOSED, measured in phase 2 by ws-empty-band and ws-options-verify --render): M 4 / L 3 a page at every task and size (the wide-visual-row ceiling, WDS 12.1). M 4 needs 57 mm a row: if the three rows do not fit, M prints 3.",
+   "Side white (EB-SIDE): the shortest case is 3 and 4 boxes of 8 (4 and 9 within 24 is 3 and 3). Centring the group leaves up to 31 % each side on such an item. To measure first in phase 2; if red, a size-24 pair needs one list of 4 or more.",
+   "Screen twin: the same three rows at 1280 / 1366 / 820 / 1024; boxes 48 px or wider on the tablets (10 boxes at 820 px: about 62 px each); empty and started lists are typed working boxes; no production item becomes a choice.",
+   "Instruction strings (contract.js, NEW; printed / on screen): common-factors and common-multiples 'Circle the numbers in both lists. Write them.' / 'Type the numbers that are in both lists.'; -started 'Finish both lists. Write the common factors.' / 'Finish both lists. Then type the common factors.'; -empty 'Write both lists. Write the common factors.' / 'Type both lists. Then type the common factors.'; the same with 'multiples'. iCan: 'I can find the common factors of two numbers.' / 'I can find the common multiples of two numbers.'",
+   "Pupil words: 'A common factor is in both lists.' / 'A common multiple is in both lists.' Never GCF, LCM, greatest or least on these pages.",
+   "Say frame (the model's Say: band, oral, never a slot): '3 is a factor of 12 and a factor of 18. It is common.' / '12 is a multiple of 4 and a multiple of 6. It is common.'",
+   "Lesson routine (PROPOSED, multdiv.js): 1 Look at a number in the first list. 2 Is it in the second list? 3 Yes: circle it in both lists. 4 Write the circled numbers. Chant: 'In both lists? It is common.' For write-both-lists, first: 'Find the pairs: 1 and the number, then try 2, 3, 4 ...'",
+   "Warm-up and Pre-skill check sources: factors_identify and factor_tchart_medium (factors); count_by_tables and list_multiples (multiples). The factor sources are still legacy drawings: on a kit page they print through the legacy wrapper, to look at first in phase 2."
+  ]
+ },
+ "ruleGroups": [
+  {
+   "title": "Key and the one answer place (quoted)",
+   "core": true,
+   "chars": 400,
+   "rules": [
+    "AK-1",
+    "AK-2",
+    "H13"
+   ]
+  },
+  {
+   "title": "Boxes in a strip, one graded row (quoted)",
+   "core": true,
+   "chars": 380,
+   "rules": [
+    "SL-1",
+    "SL-2",
+    "SL-7",
+    "SL-12",
+    "CL-6"
+   ]
+  },
+  {
+   "title": "Visual quality bar",
+   "chars": 160,
+   "rules": [
+    "VQ-1",
+    "VQ-2",
+    "VQ-3",
+    "VQ-4",
+    "VQ-9",
+    "VQ-10"
+   ]
+  },
+  {
+   "title": "Slots, cells and ink",
+   "chars": 140,
+   "rules": [
+    "SL-4",
+    "SL-11",
+    "CL-2",
+    "CL-3",
+    "CL-4",
+    "CL-5",
+    "CL-40",
+    "INK-1",
+    "INK-3",
+    "INK-10",
+    "INK-11",
+    "DN-11",
+    "P-35"
+   ]
+  },
+  {
+   "title": "Pedagogy and screen",
+   "chars": 120,
+   "rules": [
+    "P-1",
+    "P-7",
+    "P-10",
+    "P-21",
+    "SCC-01",
+    "SCC-T15"
+   ]
+  },
+  {
+   "title": "Cited by critics (rubric caps)",
+   "chars": 100,
+   "rules": [
+    "H1@RUBRIC",
+    "H2@RUBRIC",
+    "H3@RUBRIC",
+    "H5@RUBRIC",
+    "H6",
+    "H8",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "L1",
+    "L2",
+    "L3",
+    "L6",
+    "L10",
+    "AX-4",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ]
+  },
+  {
+   "title": "Cited by critics on wide rows (coverage)",
+   "chars": 100,
+   "rules": [
+    "H4",
+    "H7",
+    "H9",
+    "H10",
+    "H11",
+    "H12",
+    "L5",
+    "L26",
+    "L28",
+    "L29",
+    "PG-12",
+    "PG-14",
+    "PG-20",
+    "PT-REV-3",
+    "DN-1a"
+   ]
+  }
+ ],
+ "ownerRulings": [
+  {
+   "date": "2026-10-17",
+   "ruling": "A distinct option is ALSO a findable skill (a preset of the host with those option values).",
+   "source": "CLAUDE.md governing rules"
+  },
+  {
+   "date": "2026-10-02",
+   "ruling": "'Within N' bounds the answer, never the operands; a skill's NAME is its declaration.",
+   "source": "CLAUDE.md governing rules"
+  },
+  {
+   "date": "2026-11-07",
+   "ruling": "No owner sign-off of skill cards in the lessons-first program: lanes decide from the standards, the lead signs on the recommended answers under the owner's delegation.",
+   "source": "lead brief 2026-11-07; design/STATUS.md"
+  },
+  {
+   "date": "2026-11-13",
+   "ruling": "Two print sizes, M and L; S dropped. Screens: print, computer 1280-1366 px and tablet 820-1024 px; no 390 px. Copy-light review: a later skill on an already-passed template gets the machine gates plus a narrow critic on its own content.",
+   "source": "CLAUDE.md fastest-implementation plan items 2, 7 and 9"
+  },
+  {
+   "date": "2026-12-31",
+   "ruling": "Lighter white-space rule: a trial on one other group of skills; it does not apply to this card.",
+   "source": "lead brief 2027-01-01 (common rules)"
+  },
+  {
+   "date": "2026-12-31",
+   "ruling": "Reviews are split 2-3 skills to a critic, between rounds only the affected checks, the full set once before going live; the 8/10 bar is unchanged.",
+   "source": "CLAUDE.md"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "M-CL1",
+   "error": "writes only the greatest common factor (or only the least common multiple)",
+   "wrong": "12 and 18: writes 6 only; 4 and 6: writes 12 only"
+  },
+  {
+   "id": "M-CL2",
+   "error": "stops the list early",
+   "wrong": "factors of 18: 1, 2, 3, 6, so 18 and 27 give 1, 3 (9 is missed)"
+  },
+  {
+   "id": "M-CL3",
+   "error": "gives a multiple for a factor (or a factor for a multiple)",
+   "wrong": "common factors of 12 and 18: 36"
+  },
+  {
+   "id": "M-CL4",
+   "error": "misses 1",
+   "wrong": "12 and 18: 2, 3, 6"
+  },
+  {
+   "id": "M-CL5",
+   "error": "takes a number that is in one list only",
+   "wrong": "12 and 18: 1, 2, 3, 4, 6 (4 is not a factor of 18)"
+  }
+ ],
+ "options": [
+  "Built in phase 1 (skill-options.js; keys in skill-option-keys.js): clTask 5Y (factors | multiples); band, the shared key B (24 | 40 | 100, default 40, factors only); clTo 6L (6 | 10 | 12, default 10, multiples only); clLists 5Z (given | started | empty, default started). O6 appearance: none offered, the two lists ARE the representation; the Venn look is vis_sort_diagrams.",
+  "Presets: common_factors (YY) {factors, given}; common_multiples (YZ) {multiples, given}; common_factors_write_lists (2B) {factors, empty}. The host default is 'started' so that each of the four opens a different page (ws-presets-unit fails a preset that equals its host's default).",
+  "The 2026-10-17 check, option by option: clTask is a distinct skill -> the two existing presets. clLists 'empty' with factors IS a distinct step -> a preset: with the lists printed the pupil only compares two rows; with them empty the pupil must find every factor of two numbers first (4.OA.B.4, the clause both WRM records list as missing), another skill with another main error (stopping early). clLists 'empty' with multiples is NOT: the list is a count-by row, already a skill (list_multiples), and the comparison is the same. 'started' is a half-way support; band and clTo are number sizes -> plain options.",
+  "Old links: YY and YZ keep their ids, positions, codes and labels. An old link's `forms` (find the greatest / click every) and Max Number have no meaning here and are dropped; its 'Numbers to' 20 or 30 is read as the first size (OPTION_FOLDS). One change of meaning to know: a YY link a teacher had turned to 'Find the greatest common factor' now opens the full common-factor list.",
+  "addsDrawingValues: clTask 'multiples' (ten boxes where a factor list may have fewer).",
+  "Search terms (phase 2): host 'common factors and multiples', 'two lists', 'factors in both lists', 'numbers in both lists', 'compare lists of factors', 'shared factors and multiples'; write-lists 'list the factors of two numbers', 'write both factor lists', 'list all factors then common', 'factor lists', 'find common factors by listing'."
+ ],
+ "gates": [
+  {
+   "cmd": "node tests/scripts/ws-common-lists-unit.mjs",
+   "note": "NEW (phase 1): every key worked out again by division, the deal, the support levels, old YY / YZ links. To add to precritic's path in phase 2"
+  },
+  {
+   "cmd": "node tests/scripts/ws-precritic.cjs --skill number_theory:common_lists,number_theory:common_factors,number_theory:common_multiples,number_theory:common_factors_write_lists --strict",
+   "note": "host and the three presets"
+  },
+  {
+   "cmd": "node tests/scripts/ws-maths-first.mjs --skill number_theory:common_lists,number_theory:common_factors,number_theory:common_multiples,number_theory:common_factors_write_lists",
+   "note": "ANSWER, CHOICES, WRONG, REPEATS; it cannot judge the key (two lists, not a printed sum): the unit gate above does"
+  },
+  {
+   "cmd": "node tests/scripts/ws-visual-quality.mjs --skill number_theory:common_lists",
+   "note": "VQ-ONEANSWER / VQ-LIVE / VQ-NOLEGACY"
+  },
+  {
+   "cmd": "node tests/scripts/ws-empty-band.cjs --skill number_theory:common_lists",
+   "note": "EB-SIDE on short factor lists first"
+  },
+  {
+   "cmd": "node tests/scripts/ws-options-verify.cjs --render --skill number_theory:common_lists",
+   "note": "every value changes print and screen"
+  },
+  {
+   "cmd": "node tests/scripts/ws-presets-unit.mjs",
+   "note": "each preset opens the host with its values"
+  },
+  {
+   "cmd": "node tests/scripts/ws-standards.cjs",
+   "note": "SKILL_STANDARDS entries"
+  },
+  {
+   "cmd": "node tests/scripts/ws-wrm.cjs --report-only",
+   "note": "and ws-wrm-page-unit.mjs: Y5.B3.S2 / S4, Y6.B2.S2 / S3"
+  },
+  {
+   "cmd": "node tests/scripts/ws-search-terms.cjs",
+   "note": "findable host and presets"
+  },
+  {
+   "cmd": "node tests/scripts/ws-code-snapshot.mjs",
+   "note": "append only: the count rises, nothing moved"
+  },
+  {
+   "cmd": "node tests/scripts/ws-spec-card.mjs --check-signed design/cards/common-lists/common-lists.md",
+   "note": "build-start gate"
+  }
+ ],
+ "openQuestions": [
+  {
+   "q": "Accept every role, host and option decision marked PROPOSED in section 7a?",
+   "recommended": "Yes, all as proposed."
+  },
+  {
+   "q": "The host's own default. ws-presets-unit fails a preset whose values equal its host's default, and common_factors (factors, lists printed) did. What should the host open with?",
+   "recommended": "Factors with the lists STARTED, as built: four skills, four different pages, one rung of the ladder each. Not recommended: a third task that mixes factors and multiples on one page (two new things at once)."
+  },
+  {
+   "q": "The host's name says factors AND multiples, and its default page deals factors only. Keep the name?",
+   "recommended": "Keep it: the task is the first option, and both presets are found by name."
+  },
+  {
+   "q": "Ten multiples at every size, with 100, 108 and 120 in 17.2 mm boxes at L (the formula asks 25 mm for a three-digit number written by a pupil)?",
+   "recommended": "Yes, as chart cells; look at the started and empty levels at L first in phase 2, and wrap size 12 into two lines of five if the last boxes are cramped."
+  },
+  {
+   "q": "7 and 11 never appear in common multiples (no partner shares 2 of its first ten multiples). Accept?",
+   "recommended": "Yes; the option help says so."
+  },
+  {
+   "q": "Is 'Common Factors: Write Both Lists' a preset?",
+   "recommended": "Yes, a distinct step (section 7). The same level on multiples stays an option."
+  },
+  {
+   "q": "Default sizes: factors within 40, multiples of numbers 2 to 10?",
+   "recommended": "Yes: White Rose uses 30 and 40 as well as smaller pairs (12 and 15, 20 and 24, which are in the first size), and 2 to 6 has only 9 pairs, fewer than a page of 12 with no repeat."
+  },
+  {
+   "q": "Grade for the host and the new preset?",
+   "recommended": "5, as the two existing presets (between 4.OA.B.4 and 6.NS.B.4)."
+  },
+  {
+   "q": "Labels above the boxes, not beside them as in the brief's sketch?",
+   "recommended": "Above, because ten boxes and a label do not share 172 mm at L."
+  }
+ ],
+ "decisions": {
+  "options": [
+   {
+    "option": "clTask",
+    "values": [
+     "factors",
+     "multiples"
+    ],
+    "d": "offered",
+    "source": "lead decisions 2027-01-01 (third skill group, common-lists)",
+    "why": "the task; each is ALSO a preset",
+    "proposed": true
+   },
+   {
+    "option": "band",
+    "values": [
+     "24",
+     "40",
+     "100"
+    ],
+    "d": "offered",
+    "source": "lead decisions 2027-01-01 (third skill group, common-lists)",
+    "why": "factors: the number-size ladder, both numbers within it",
+    "proposed": true
+   },
+   {
+    "option": "clTo",
+    "values": [
+     "6",
+     "10",
+     "12"
+    ],
+    "d": "offered",
+    "source": "lead decisions 2027-01-01 (third skill group, common-lists)",
+    "why": "multiples: the number-size ladder, the two numbers",
+    "proposed": true
+   },
+   {
+    "option": "clLists",
+    "values": [
+     "given",
+     "started",
+     "empty"
+    ],
+    "d": "offered",
+    "source": "lead decisions 2027-01-01 (third skill group, common-lists)",
+    "why": "the support that fades; empty with factors is ALSO a preset",
+    "proposed": true
+   },
+   {
+    "option": "calculator",
+    "values": [
+     "true",
+     "false"
+    ],
+    "d": "out of scope",
+    "source": "skill-options.js play controls",
+    "why": "a play control on every skill; graded by ws-options-verify BEHAVIOUR, not by this card",
+    "proposed": true
+   },
+   {
+    "option": "skipAfter",
+    "values": [
+     "*"
+    ],
+    "d": "out of scope",
+    "source": "skill-options.js play controls",
+    "why": "a play control on every skill; graded by ws-options-verify BEHAVIOUR",
+    "proposed": true
+   }
+  ],
+  "roles": [
+   {
+    "key": "role:independent",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "the pass bar",
+    "proposed": true
+   },
+   {
+    "key": "role:more-practice",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "the pass bar",
+    "proposed": true
+   },
+   {
+    "key": "role:test",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "the pass bar; the support level the teacher chose stays (the lists are the task's own working)",
+    "proposed": true
+   },
+   {
+    "key": "role:opener",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "any skill on any page type",
+    "proposed": true
+   },
+   {
+    "key": "role:scripted-model",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "provider workedSteps: take a number, look for it in the other list, ring it in both, write it; Say",
+    "proposed": true
+   },
+   {
+    "key": "role:guided",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "provider workedSteps; the lists' support fades down the page",
+    "proposed": true
+   },
+   {
+    "key": "role:error-analysis",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "provider wrongAnswer: M-CL1 to M-CL5",
+    "proposed": true
+   },
+   {
+    "key": "role:review",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "any skill on any page type",
+    "proposed": true
+   },
+   {
+    "key": "role:pre-skill-check",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "two short sections: factors of one number, multiples of one number (only the one the task needs)",
+    "proposed": true
+   },
+   {
+    "key": "role:mixed-practice",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "any skill on any page type",
+    "proposed": true
+   },
+   {
+    "key": "role:true-false",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "provider: 'N is a common factor of A and B', true or from M-CL5",
+    "proposed": true
+   },
+   {
+    "key": "role:reason-it",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "'Is 4 a common factor of 12 and 18? How do you know?'",
+    "proposed": true
+   },
+   {
+    "key": "role:stretch",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "open problem: two numbers with these common factors / a pair with only 1 in common, with number boxes and a check",
+    "proposed": true
+   },
+   {
+    "key": "role:lesson",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "the pass bar; lesson data with the routine in section 3",
+    "proposed": true
+   },
+   {
+    "key": "role:word-problems",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "no stories in this skill; common-multiple stories (bells every 6 and 8 seconds) belong to the LCM lesson",
+    "proposed": true
+   },
+   {
+    "key": "role:fact-rows",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "not a fact skill (fact rows draw two-number facts): the role reports unsupported",
+    "proposed": true
+   },
+   {
+    "key": "role:fact-probe",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "fact-probe is for fact skills only: the role reports unsupported",
+    "proposed": true
+   }
+  ],
+  "hosts": [
+   {
+    "key": "host:practice-card",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "one drawing with print; the pass bar (1280 / 1366 / 820 / 1024 px)",
+    "proposed": true
+   },
+   {
+    "key": "host:online-worksheet",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "one drawing with print; the pass bar",
+    "proposed": true
+   },
+   {
+    "key": "host:quiz",
+    "d": "offered",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "one drawing with print; the pass bar",
+    "proposed": true
+   },
+   {
+    "key": "host:boss",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "game / display hosts draw the same card; graded by ws-chromebook-fit, not by this card's critic",
+    "proposed": true
+   },
+   {
+    "key": "host:race",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "game / display hosts draw the same card; graded by ws-chromebook-fit, not by this card's critic",
+    "proposed": true
+   },
+   {
+    "key": "host:map",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "game / display hosts draw the same card; graded by ws-screen-slots, not by this card's critic",
+    "proposed": true
+   },
+   {
+    "key": "host:mode-dark",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "game / display hosts draw the same card; graded by ws-chromebook-fit, ws-screen-slots, not by this card's critic",
+    "proposed": true
+   },
+   {
+    "key": "host:mode-bigboard",
+    "d": "out of scope",
+    "source": "CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26",
+    "why": "game / display hosts draw the same card; graded by ws-chromebook-fit, ws-screen-slots, not by this card's critic",
+    "proposed": true
+   }
+  ]
+ }
+}

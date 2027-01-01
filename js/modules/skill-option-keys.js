@@ -238,7 +238,10 @@ export const MULTI_KEYS = Object.freeze({
     amEdges: '5V',       // area models: the numbers around the box given / pupil writes them / mixed (2026-10-16)
     amForm: '5W',        // area-model division: the problem shown as ÷ sign / long division / fraction (a set)
     mtBand: '5X',        // multiply_three_numbers (lane lf-algebra 2026-11-20; 4P-4Z full): products within 30 / 60 / 100
-    // NEXT FREE IN BLOCK 5: 5Y (5P-5U are taken above: answerSlot, winRows, winCols, minFactor, ftTrap, ftFactors; 5X mtBand).
+    clTask: '5Y',        // common_lists (2027-01-01): the task, common factors / common multiples
+    clLists: '5Z',       // common_lists: the two lists printed / started / empty (the support that fades)
+    // (common_lists' multiples size `clTo` is 6L; its factors size is the shared `band`, B)
+    // BLOCK 5 IS FULL but for 5O (never used: O reads as 0). (5P-5U are taken above: answerSlot, winRows, winCols, minFactor, ftTrap, ftFactors; 5X mtBand).
 
     // Block 6 — O2 easier / harder ladders (design/audit/OPTIONS-CRITIC-R2.md §5 #5, #13; 2026-09-25).
     // The other new ladders reuse `band` (B, a scalar: every number on the item, the answer too).
@@ -256,7 +259,8 @@ export const MULTI_KEYS = Object.freeze({
     mnDenoms: '6H',      // the denominators: halves and quarters / 2 to 8
     mnWholes: '6J',      // the most wholes: 1 / 2 / 3 / 5
     mnForm: '6K',        // the response form: the part-whole diagram / the equation frame
-    // NEXT FREE IN BLOCK 6: 6L.
+    clTo: '6L',          // common_lists: multiples of numbers 2 to 6 / 10 / 12
+    // NEXT FREE IN BLOCK 6: 6M.
     // Wave 1 lane A (sub-range 6X-6Z, pupil practice): the calculator button and the Skip rule.
     calculator: '6X',    // every skill: show the pupil a calculator button (default off)
     skipAfter: '6Y',     // every skill: wrong tries before Skip appears (default 5, 0 = off)
@@ -346,6 +350,9 @@ export const VALUE_TOKENS = Object.freeze({
     mnTask: Object.freeze({ partition: 'P', ones: 'O', compose: 'C', name: 'N' }),
     mnDenoms: Object.freeze({ 'halves-quarters': 'H', 'to-8': 'E' }),
     mnForm: Object.freeze({ diagram: 'D', eq: 'E' }),
+    // common_lists (2027-01-01)
+    clTask: Object.freeze({ factors: 'F', multiples: 'M' }),
+    clLists: Object.freeze({ given: 'G', started: 'S', empty: 'E' }),
     // lane lf-vocab (2026-11-07)
     vocabTask: Object.freeze({ match3: 'M', pick3: 'P' }),
     answerSlot: Object.freeze({ line: 'L', hto: 'H' }),
@@ -528,6 +535,8 @@ export const SCALAR_ONLY = Object.freeze({
     msChoose: 'bool',
     // lane lf-algebra (2026-11-20): the most wholes, 1 / 2 / 3 / 5
     mnWholes: 'decimal',
+    // common_lists (2027-01-01): the largest of the two numbers, 6 / 10 / 12
+    clTo: 'decimal',
 });
 
 /**

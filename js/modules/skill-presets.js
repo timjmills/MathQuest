@@ -154,8 +154,10 @@ export const SKILL_PRESETS = Object.freeze({
     'number_theory:sort_prime_composite': { skill: 'prime_composite', opts: { forms: [3] } },
     'number_theory:list_multiples': { skill: 'multiples', opts: { forms: [0] } },
     'number_theory:missing_multiples': { skill: 'multiples', opts: { forms: [3] } },
-    'number_theory:common_factors': { skill: 'gcf_easy', opts: { forms: [1] } },
-    'number_theory:common_multiples': { skill: 'lcm', opts: { forms: [1] } },
+    // (2027-01-01, lead, common-lists card: both opened gcf_easy / lcm with forms [1], a click-all; they open the two-lists host now. Ids,
+    // positions, codes YY / YZ and labels are unchanged; an old link's "Numbers to" is read by OPTION_FOLDS in skill-options.js.)
+    'number_theory:common_factors': { skill: 'common_lists', opts: { clTask: 'factors', clLists: 'given' } },
+    'number_theory:common_multiples': { skill: 'common_lists', opts: { clTask: 'multiples', clLists: 'given' } },
     // 2026-10-31 (owner, facts card Q4): the long-division bracket on division facts is its own lesson; the
     // fraction form stays an option.
     'division:div_facts_long': { skill: 'div_facts', opts: { divForm: 'long' } },
@@ -186,6 +188,9 @@ export const SKILL_PRESETS = Object.freeze({
     // (lead ruling A18 as corrected, 2026-11-20: read the bars and write the mixed number AND its parts - mnTask 'name', a
     // distinct task, a preset by the 10-17 rule)
     'fractions:name_mixed_from_model': { skill: 'mixed_numbers_intro', opts: { mnTask: 'name' } },
+    // 2027-01-01 (lead, common-lists card): writing both factor lists is its own lesson (WRM Y5.B3.S4: list every factor of each number,
+    // then compare); with the lists printed the pupil only compares. "Started" stays an option.
+    'number_theory:common_factors_write_lists': { skill: 'common_lists', opts: { clTask: 'factors', clLists: 'empty' } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */
