@@ -55,7 +55,7 @@ export function roundState(it, k, c, lineMm) {
     const ans = ink(3);
     const slotCtx = resolveCtx({ size: c.size, look: c.look, mode: 'print', state: ans === 'trace' ? 'traced' : ans ? 'answered' : 'blank' });
     const digits = String(hi).length;
-    const slot = blank({ id: 'answer', kind: 'number', shape: 'line', digits, graded: false, order: 0 }, slotCtx, ans ? { value: String(r), display: String(r) } : null);
+    const slot = blank({ id: 'answer', kind: 'number', shape: 'line', digits, graded: false, order: 0 }, slotCtx, ans ? { value: String(r), display: r.toLocaleString('en-US') } : null);
     const top = `<div class="mq-lround-top" style="font-size:${m.digitPt}pt">${num}<span style="font-weight:700">${slot}</span></div>`;
     const labPt = Math.max(12, m.zonePt);
     const svg = roundLineSvg({ lo, hi, n, r, lineMm, labPt, tens: ink(0), dot: ink(1), arrow: ink(2) });
@@ -94,7 +94,7 @@ export function roundLineSvg({ lo, hi, n, r, lineMm, labPt = 14, tens = 'solid',
     for (const [x, v] of [[pad, lo], [pad + L, hi]]) {
         const bi = emptyTens ? 'solid' : (tens || 'solid');
         body += `<rect x="${(x - boxW / 2).toFixed(2)}" y="${boxY.toFixed(2)}" width="${boxW.toFixed(2)}" height="${boxH.toFixed(2)}" rx="1.2" fill="none" stroke="${col(bi)}" stroke-width="${((bi === 'trace' ? 1 : 0.75) * PT_MM).toFixed(3)}"${bi === 'trace' ? ' data-ws-mark="trace"' : ''}/>`;
-        if (!emptyTens && tens) body += `<text x="${x.toFixed(2)}" y="${(boxY + boxH / 2 + fsz * 0.36).toFixed(2)}" text-anchor="middle" font-size="${fsz.toFixed(3)}" font-weight="700" fill="${col(tens)}" style="fill:${col(tens)}"${tens === 'trace' ? ' data-ws-ink="trace"' : ''}>${v}</text>`;
+        if (!emptyTens && tens) body += `<text x="${x.toFixed(2)}" y="${(boxY + boxH / 2 + fsz * 0.36).toFixed(2)}" text-anchor="middle" font-size="${fsz.toFixed(3)}" font-weight="700" fill="${col(tens)}" style="fill:${col(tens)}"${tens === 'trace' ? ' data-ws-ink="trace"' : ''}>${Number(v).toLocaleString('en-US')}</text>`;
     }
     if (dot) body += `<circle cx="${X(n).toFixed(2)}" cy="${axisY}" r="1.3" fill="${col(dot)}"${dot === 'trace' ? ' data-ws-ink="trace"' : ''}/>`;
     if (arrow && r !== undefined && r !== n) {
@@ -126,6 +126,9 @@ export const isRound = (it) => {
     const c = it && it.q && it.q.cell;
     return !!(c && c.template === 'pv' && c.payload && c.payload.kind === 'round' && Number.isFinite(Number(c.payload.n)));
 };
+
+/** A rounding item with no number line of its own: its Guided cell gets the chart's line under it (one line a cell, never two). */
+export const needsLine = (it) => isRound(it) && it.q.cell.payload.support !== 'line';
 
 /** The number line length (mm) of a rounding chart panel, by the panel variant and columns. */
 export function chartLineMmOf(variant, cols, size) {
