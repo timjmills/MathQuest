@@ -27,7 +27,7 @@
 
 import { register } from '../registry.js';
 import { esc } from '../cell.js';
-import { L, P, B, INK, GREY, PT_MM, n2, root, textPt, zonePt, digitPt, isTwin, sizeOf, inkOf, KEY_FEATURES, k2StepCtx } from './k2kit.js';
+import { L, P, D, B, INK, GREY, PT_MM, n2, root, textPt, zonePt, digitPt, isTwin, sizeOf, inkOf, KEY_FEATURES, k2StepCtx } from './k2kit.js';
 import { blankWidth } from '../tokens.js';
 
 export const SCALE_TEMPLATE = 'scale-line';
@@ -152,7 +152,7 @@ function render(p, ctx) {
         // (the asked mark is as tall as if it had its number: its size never tells which mark is asked)
         const tall = shown.has(i) || end || (p.every === 1 && full.has(i));
         g += line(X(i), y - (tall ? 2.5 : 1.5), X(i), y + (tall ? 2.5 : 1.5), tall ? HEAVY : HAIR, INK, ` data-sl-tick="${i}"`);
-        if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ' data-sl-label="1"');
+        if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ` data-sl-label="1"${twin ? ' data-ws-label="tick"' : ''}`);
     }
     let h = baseY + 1.6;
     if (help === 'half') {
@@ -209,7 +209,7 @@ function render(p, ctx) {
         const at = wrong ? Math.round((Number(wslot('answer')) - p.lo) / p.step) : p.at;
         const drawn = ink && Number.isFinite(at) ? arrow(X(at), tip, aLen, col) : '';
         const layer = `<svg class="sl-draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" aria-hidden="true" data-ws-slot="answer" data-ws-shape="draw"${ink ? ` data-ws-ink="${ink}"` : ''} style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;">${drawn}</svg>`;
-        const num = `<div class="sl-num" style="font-size:${P(ctx, twin ? 24 : digitPt(ctx))};font-weight:700;line-height:1.1;margin-bottom:${L(ctx, 2)};${KEY_FEATURES}">${fmtN(val(p.at))}</div>`;
+        const num = `<div class="sl-num" style="font-size:${twin ? D(ctx, 24) : P(ctx, digitPt(ctx))};font-weight:700;line-height:1.1;margin-bottom:${L(ctx, 2)};${KEY_FEATURES}">${fmtN(val(p.at))}</div>`;
         const data = twin ? ` data-mq-model="scale-line" data-sl-lo="${p.lo}" data-sl-step="${p.step}" data-sl-n="${p.n}" data-sl-x0="${(m / W).toFixed(4)}" data-sl-x1="${(e / W).toFixed(4)}" data-sl-tip="${n2(tip / h)}"` : '';
         body = `${num}<div class="sl-line"${data} style="position:relative;">${svg}${layer}</div>`;
     } else {
