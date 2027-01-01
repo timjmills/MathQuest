@@ -1331,6 +1331,7 @@ The two judge wordings are not interchangeable. A page where the pupil then writ
 | `line-missing` | Write the missing numbers on the line. | number_line_scales: two or three numbers under the line are boxes (screen: Type the missing numbers.) |
 | `line-draw-arrow` | Draw an arrow to the number on the line. | number_line_scales: the number stands over the line (screen: Tap the line where the number goes.) |
 | `line-estimate` | Estimate. Write the number at the arrow. | number_line_scales / number_line_estimate: only the ends numbered, no marks between; any number within one tenth of the line is right |
+| `line-mixed` | Do what each problem says. | number_line_scales with two or more tasks ticked: each cell prints its own task line |
 | `default-write` | Solve. Write the answer. | default adapter: skills with no provider, number or text answer |
 | `default-circle` | Circle the answer. | default adapter: choice items |
 | `default-circle-all` | Circle all the correct answers. | default adapter: multi-select items |

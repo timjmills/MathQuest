@@ -213,7 +213,7 @@ export const KIT_WORDS = {
     expression: 'an expression', fact: 'a number fact', 'fact-family': 'a fact family', family: 'a fact family', figures: 'shapes',
     'frac-model': 'shaded fraction pictures', 'function-table': 'a table', 'hop-line': 'jumps on a number line',
     'long-division': 'a long division', 'money-columns': 'money in columns', 'mult-chart': 'part of a multiplication chart',
-    'mult-grid': 'a multiplication grid', 'nl-place': 'a number line', 'number-line': 'a number line', 'perimeter-shape': 'a shape with its sides',
+    'mult-grid': 'a multiplication grid', 'nl-place': 'a number line', 'scale-line': 'a number line', 'number-line': 'a number line', 'perimeter-shape': 'a shape with its sides',
     pictograph: 'a pictograph', pv: 'a place-value chart', rcdws: 'a word problem checklist', remainder: 'a division with a remainder',
     ruler: 'a ruler', seqstrip: 'a number track', shapes: 'shapes', stack: 'a column method', 'tally-chart': 'a tally chart', tenframe: 'a ten frame',
     thermometer: 'a thermometer', timeline: 'a timeline', 'value-line': 'a number line', 'word-work': 'a short story', wordpic: 'a picture story',

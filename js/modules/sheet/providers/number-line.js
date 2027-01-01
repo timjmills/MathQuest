@@ -51,6 +51,10 @@ const BY_TASK = {
 };
 const STRINGS = Object.fromEntries(Object.entries(BY_TASK).map(([k, d]) => [k, strings({ ...d, vocabulary: k === 'estimate' ? ['number line', 'halfway', 'estimate'] : ['number line', 'space', 'mark'] })]));
 
+// A page that mixes tasks: one title and one line; each cell says its own task (scale-line.js DO).
+const MIXED = Object.fromEntries(Object.entries(BY_TASK).map(([k, d]) => [k, strings({ ...d, iCan: 'I Can use a number line', instructionKey: 'line-mixed',
+    steps: ['Look at the two ends.', 'Find one space or halfway.', 'Find the place.', 'Write or draw.'], vocabulary: ['number line', 'space', 'halfway'] })]));
+
 /** The task of a page: the item's; else the option's (one task ticked); else the first item's printFormat; else read. */
 function lineStrings(ref = {}) {
     const p = lineOf(ref && ref.q);
@@ -58,7 +62,8 @@ function lineStrings(ref = {}) {
     const own = Array.isArray(o) ? (o.length === 1 ? o[0] : null) : o;
     const f = /^scale-line-(\w+)$/.exec(String((ref && ref.printFormat) || ''));
     const t = [p && p.task, own, f && f[1], ref && ref.skillId === 'number_line_estimate' ? 'estimate' : null].find((x) => x && STRINGS[x]) || 'read';
-    return STRINGS[t](ref);
+    const mixed = (p && p.mixed) || (Array.isArray(o) && o.length > 1) || (f && f[1] === 'mixed');
+    return (mixed ? MIXED : STRINGS)[t](ref);
 }
 lineStrings.def = STRINGS.read.def;
 
@@ -88,14 +93,14 @@ function lineWorked(q) {
         const b = p.blanks;
         return clampSteps([
             ends, one,
-            step(`Count ${spaces(b[0])} from ${fmt(p.lo)}: ${countWords(p, b[0])}.`),
+            step(`Count ${spaces(b[0])} from ${fmt(p.lo)}: ${countWords(p, b[0])}.`, [{ slot: 'work', value: 'count' }]),
             step(`Write ${b.map((i) => fmt(val(p, i))).join(b.length > 2 ? '; ' : ' and ')}.`, b.map((i, k) => ({ slot: `b${k}`, value: String(val(p, i)) }))),
         ]);
     }
     const v = val(p, p.at);
     return clampSteps([
         ends, one,
-        step(`Count ${spaces(p.at)} from ${fmt(p.lo)}: ${countWords(p, p.at)}.`),
+        step(`Count ${spaces(p.at)} from ${fmt(p.lo)}: ${countWords(p, p.at)}.`, [{ slot: 'work', value: 'count' }]),
         step(p.task === 'mark' ? `Draw the arrow at ${fmt(v)}.` : `The arrow is at ${fmt(v)}. Write ${fmt(v)}.`, [{ slot: 'answer', value: String(v) }]),
     ]);
 }
@@ -141,6 +146,7 @@ function lineWrong(q) {
 
 registerSkill('number_sense:number_line_scales', {
     strings: lineStrings,
+    groupText: true,
     misconceptions: ['counts-ticks', 'space-is-one', 'wrong-end', 'ignores-halfway'],
     workedSteps: lineWorked,
     wrongAnswer: lineWrong,

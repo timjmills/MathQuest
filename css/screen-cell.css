@@ -2326,3 +2326,7 @@ html .mq-scell .mq-kit .rg[data-ws-seg] > input.mq-carry { width: 100% !importan
     .qt-question-card .mq-qtpaper:has(.ws-ops-longmult) .mq-instr { padding-bottom: 2px; }
     .qt-question-card .ws-ops-longmult { margin-top: -14px; }
 }
+
+/* lane numberline (2027-01-01): "Draw an arrow to the number" on screen (scale-line-tap.js): the whole line is one tap target. */
+.mq-scell .mq-slline, #visualAid .mq-slline { cursor: pointer; min-height: 48px; border-radius: 8px; touch-action: manipulation; }
+.mq-scell .mq-slline:focus-visible, #visualAid .mq-slline:focus-visible { outline: 3px solid #000; outline-offset: 4px; }

@@ -21,6 +21,7 @@ import {
     familyScreenVisual, FAMILY_SCREEN_INSTRUCTION, wirePlaceWordBank,
 } from './screen-cell.js';
 import { speakExplanation } from './hints-speech.js';
+import { rangeVerdict } from './range-answer.js';
 
 // Build a static (non-interactive) visual for a grid-fill question so that
 // worksheet/print modes can show the grid without the live widget. Blank
@@ -2796,8 +2797,10 @@ export function checkWorksheetAnswer(idx, settled) {
 
     // For numeric answers, use digit-count auto-check
     const isNumeric = q.answerType === "number" || typeof q.ans === "number";
-    if (isNumeric) {
-        const expectedDigits = String(q.ans).replace(/[^0-9]/g, '').length;
+    // an estimate: any number in the item's accepted range (range-answer.js)
+    const inRange = rangeVerdict(value, q);
+    if (isNumeric && inRange !== true) {
+        const expectedDigits = inRange === false ? String(q.acceptRange[1]).length : String(q.ans).replace(/[^0-9]/g, '').length;
         const userDigits = value.replace(/[^0-9]/g, '').length;
         const cleanedForZero = value.replace(/,/g, '');
 
@@ -2821,6 +2824,8 @@ export function checkWorksheetAnswer(idx, settled) {
         isCorrect = slotVerdict;
     } else if (deferVerdict === true) {
         isCorrect = true;
+    } else if (inRange !== null) {
+        isCorrect = inRange;
     } else if (isNumeric) {
         isCorrect = Number(cleanedValue) === Number(q.ans);
     } else if (isTimeSkill(state.skill)) {
@@ -3447,6 +3452,8 @@ function _checkAllWorksheetNow() {
             const slotVerdictAll = q._mqSlots || typeof wordWorkScreenFilled(value, q) === 'boolean' ? slotAnswerMatches(value, q) : null;
             if (typeof slotVerdictAll === 'boolean') {
                 isCorrect = slotVerdictAll;
+            } else if (rangeVerdict(value, q) !== null) {
+                isCorrect = rangeVerdict(value, q);
             } else if (q.answerType === "number" || typeof q.ans === "number") {
                 isCorrect = Number(cleanedValue) === Number(q.ans);
             } else if (isTimeSkill(state.skill)) {

@@ -578,6 +578,8 @@ export function prepare(it, info = {}) {
     let labels = null;
     let tagged = null;
     if (DRAWN.has(it.template)) kind = 'draw';
+    // (lane numberline: a number-line item whose answer is an ARROW is fixed on a clean line, never by writing the number it prints)
+    if (it.template === 'scale-line' && q.cell && q.cell.payload && q.cell.payload.task === 'mark') { kind = 'draw'; redraw = 'draw'; }
     else if (redraw) kind = 'redo';
     else if (LINED.has(it.template)) kind = 'line';
     else if (choice) kind = 'choice';
@@ -605,7 +607,7 @@ export function prepare(it, info = {}) {
     const run = runningText(it);
     const boxPlain = run('1000') !== '1000';
     // (an area model writes its boxes grouped, so its correct answer is too - NUM-COMMA, lf-ops sizes r3 critic F7)
-    const fixText = it.template === 'area-model' ? run(correct) : !boxPlain && bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
+    const fixText = it.template === 'area-model' || it.template === 'scale-line' ? run(correct) : !boxPlain && bigCommas && /^\d{4,}$/.test(String(correct)) ? Number(correct).toLocaleString('en-US') : correct;
     if (kind === 'value' || kind === 'text') slots['ea-ans'] = isWrong ? fixText : '';
     if (kind === 'parts') P.parts.forEach((x, i) => { slots[`ea-ans-${i}`] = isWrong ? x.value : ''; });
     if (kind === 'line') (partsOfList(correct) || []).forEach((v, i) => { slots[`ea-ans-${i}`] = isWrong ? v : ''; });

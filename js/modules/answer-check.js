@@ -1,4 +1,5 @@
 import { state } from './state.js';
+import { rangeVerdict } from './range-answer.js';
 import { recordPracticeLog } from './storage.js';
 import { skillAllowsCalculator } from './data.js';
 import { updateSkipButton, isSkipAvailable } from './skip-rule.js';
@@ -1011,6 +1012,9 @@ export function checkAnswer(userAns, btnElement) {
     if (q && q.ftCheck) {
         // A function table: every slot against the rule (a 'make your own' table has no one answer).
         isCorrect = ftAnswerMatches(userAns, q.ftCheck);
+    } else if (rangeVerdict(userAns, q) !== null) {
+        // an estimate: any number in the item's accepted range (range-answer.js)
+        isCorrect = rangeVerdict(userAns, q);
     } else if (typeof wwVerdict === 'boolean') {
         // A two-step story's letter equation / estimate is graded as on paper (the key's gradeSlots), with the answer
         // (lf-hosts 2026-11-13, two-step card decisions 7 / 8)
@@ -1345,6 +1349,8 @@ export function autoCheckOnInput() {
     // a two-step story with a graded equation / estimate: auto-submit only once every graded part is right
     const ww = wordWorkScreenVerdict(userAns, q);
     if (typeof ww === 'boolean') { if (ww) checkAnswer(userAns); return; }
+    // an estimate submits itself once it is in the accepted range (range-answer.js)
+    if (rangeVerdict(userAns, q) !== null) { if (rangeVerdict(userAns, q)) checkAnswer(userAns); return; }
 
     if (type === "number") {
         // Auto-submit ONLY when the typed value EXACTLY matches the answer.
@@ -3347,7 +3353,9 @@ function _handleReviewSubmit(userAns, btnElement) {
     // Reuse the same correctness logic as checkAnswer, condensed.
     const type = q.answerType || (typeof q.ans === 'number' ? 'number' : 'text');
     let isCorrect = false;
-    if (type === 'number') {
+    if (rangeVerdict(userAns, q) !== null) {
+        isCorrect = rangeVerdict(userAns, q);
+    } else if (type === 'number') {
         const cleaned = String(userAns).replace(/,/g, '');
         const uv = Number(cleaned);
         isCorrect = !Number.isNaN(uv) && Number(uv.toFixed(3)) === Number(Number(q.ans).toFixed(3));

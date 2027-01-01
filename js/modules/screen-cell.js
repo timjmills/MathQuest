@@ -36,6 +36,8 @@ import {
     withSupports, supportOpKey as opKey,
 } from './sheet/index.js';
 import { SKILLS } from './data.js';
+import { rangeVerdict } from './range-answer.js';
+import { mountScaleLine } from './scale-line-tap.js';
 import { VOCAB_WORDS, vocabExplainLine, vocabHowSteps } from './sheet/lesson-pages/vocab-words.js';
 
 export const INK = '#000000';
@@ -1500,7 +1502,10 @@ export function wireLiveCorrect(root, { q = null, kind = null, single = null } =
     //   n-th item of the answer; a legacy column's answer boxes: the answer's digits, right-aligned.
     n += _bindOwnBoxes(root, q);
     // 3. the host's one answer place: the whole value, never a prefix
-    if (single && !single.classList.contains('mq-cellslot-host') && single.type !== 'hidden') {
+    if (single && !single.classList.contains('mq-cellslot-host') && single.type !== 'hidden' && Array.isArray(q.acceptRange)) {
+        // an estimate turns green on any number in its range (range-answer.js)
+        if (_liveBindFn(single, (v) => rangeVerdict(v, q))) n++;
+    } else if (single && !single.classList.contains('mq-cellslot-host') && single.type !== 'hidden') {
         const a = q.ans;
         const whole = a != null && typeof a !== 'object' ? [String(a)] : [];
         if (Array.isArray(q.acceptedAnswers)) q.acceptedAnswers.forEach((x) => { if (x != null && typeof x !== 'object') whole.push(String(x)); });
@@ -3337,6 +3342,9 @@ export function slotAnswerMatches(value, q) {
     if (typeof wv === 'boolean') return wv;
     const cv = cellInputVerdict(value, q);
     if (typeof cv === 'boolean') return cv;
+    // an estimate: any number in the item's accepted range (range-answer.js)
+    const rv = rangeVerdict(value, q);
+    if (rv !== null) return rv;
     const parts = String(value == null ? '' : value).split(/\s*(?:,|\bR\b)\s*/i).map((s) => s.trim().toLowerCase());
     const eq = (a, b) => String(a).trim().toLowerCase().replace(/,/g, '') === String(b).trim().toLowerCase().replace(/,/g, '');
     const sets = q.inlineBlanksData && Array.isArray(q.inlineBlanksData.acceptedSets) ? q.inlineBlanksData.acceptedSets : null;
@@ -4753,6 +4761,7 @@ export function mountModel(root, input, { onValue = null } = {}) {
     const locked = () => !!input.disabled;
     const model = el.getAttribute('data-mq-model');
     if (model === 'nl-place') return _mountNlPlace(el, write, locked);
+    if (model === 'scale-line') return mountScaleLine(el, write, locked);
     if (model === 'shade') {
         // O6 lane AP3: a fraction model to shade (sheet/cells/frac-model.js). A tap shades a part
         // (the one grey), a tap again clears it; the count of shaded parts is the answer.

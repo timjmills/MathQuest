@@ -235,7 +235,9 @@ const QUIZ_CELL_FIELDS = ['printFormat', 'gridFill', 'clozeOptions', 'inlineBlan
     // as it does on the card and the worksheet
     'screenInstr',
     // touch round 2: the teacher's skill options (touch dots and the other supports) travel too
-    'skillOptions'];
+    'skillOptions',
+    // 2027-01-01: an estimate's accepted range (range-answer.js)
+    'acceptRange'];
 export function quizQuestionData(q) {
     if (!q) return null;
     const d = {

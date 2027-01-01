@@ -331,6 +331,7 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     'line-missing': 'Write the missing numbers on the line.',
     'line-draw-arrow': 'Draw an arrow to the number on the line.',
     'line-estimate': 'Estimate. Write the number at the arrow.',
+    'line-mixed': 'Do what each problem says.',
     // The five the DEFAULT ADAPTER may choose from, and nothing else (section 4.5).
     'default-write': 'Solve. Write the answer.',
     'default-circle': 'Circle the answer.',

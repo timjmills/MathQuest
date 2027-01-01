@@ -98,7 +98,8 @@ const TEXT = {
 function generateScales(q) {
     const o = optsOf('number_line_scales');
     const band = LINE_BANDS.includes(Number(o.band)) ? Number(o.band) : 100;
-    const task = dealPick('scale:task', list(o.lineTask, SCALE_TASKS, ['read']));
+    const tasks = list(o.lineTask, SCALE_TASKS, ['read']);
+    const task = dealPick('scale:task', tasks);
     const spans = list(o.lineSpan, ['whole', 'part', 'parts'], ['whole', 'part']).filter((s) => !(s === 'part' && band === 10));
     const span = dealPick(`scale:span:${band}`, spans.length ? spans : ['whole']);
     const every = o.ticks === 'some' ? 5 : o.ticks === 'ends' ? 0 : 1;
@@ -117,6 +118,7 @@ function generateScales(q) {
         window: 12,
     });
     if (task === 'estimate') { const tenth = (p.hi - p.lo) / 10, v = p.lo + p.at * p.step; p.range = [v - tenth, v + tenth]; }
+    if (tasks.length > 1) p.mixed = true;                  // each cell says its own task (scale-line.js DO)
     q.cell = { template: SCALE_TEMPLATE, v: 1, payload: p };
     q.ans = task === 'missing' && p.blanks.length > 1 ? scaleAnswer(p) : Number(scaleAnswer(p));
     q.answerType = task === 'missing' && p.blanks.length > 1 ? 'text' : 'number';
@@ -131,7 +133,7 @@ function generateScales(q) {
         : `The line has ${p.n} equal spaces. Find what one space is worth. Then count the spaces.`;
     q.dupKey = `scale:${task}:${p.lo}:${p.hi}:${p.n}:${task === 'missing' ? p.blanks.join('.') : p.at}`;
     try { q.visual = k2Twin(SCALE_TEMPLATE, p); } catch (e) { q.visual = ''; }
-    q.printFormat = task === 'read' ? 'scale-line' : `scale-line-${task}`;
+    q.printFormat = p.mixed ? 'scale-line-mixed' : task === 'read' ? 'scale-line' : `scale-line-${task}`;
 }
 
 /** Fill `q` for one of NUMBER_LINE_SKILLS. Returns true when it handled the skill. */

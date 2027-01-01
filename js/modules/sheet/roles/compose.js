@@ -396,6 +396,8 @@ export function answerPlace(id, correct, it = null, others = []) {
     // digits wide and the key's "hundreds" ran past it: lf-roles r10, identify Reason It key)
     const width = (v) => (/[0-9]/.test(String(v)) || !/[a-z]/i.test(String(v)) ? Math.max(2, Math.min(6, String(v).replace(/[^0-9]/g, '').length || 2)) : 6);
     if (isProseAnswer(correct)) return { kind: 'none', slots: {}, parts: null };
+    // (lane numberline: a "draw the arrow" item prints its number; "The answer is __" would only have it copied, H16)
+    if (it && it.template === 'scale-line' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'mark') return { kind: 'none', slots: {}, parts: null };
     const parts = answerListOf(correct);
     // numbers joined by unit words ("2 hundreds 9 tens 7 ones"): a line a number, its word printed after it - one value a
     // line (critic precritic r2: unit_form Reason It key wrote the whole unit form on one 2-digit line, off the cell)

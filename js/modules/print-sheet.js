@@ -4635,6 +4635,8 @@ const EARLIER_STEPS = Object.freeze({
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
     // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
     'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
+    // (lane numberline: listed just before it are estimating and rounding; its earlier step is counting on in ones and in tens)
+    'number_sense:number_line_scales': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { step: 10, dir: 'forward', shape: 'box' } }, { categoryId: 'counting', skillId: 'number_seq_fill', opts: { step: 1, dir: 'forward', shape: 'box' } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];

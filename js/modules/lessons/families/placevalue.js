@@ -255,6 +255,39 @@ export const ROUTINES = Object.freeze({
         ],
         practiceShapes: [[12, 3], [9, 3]],
     },
+    // ------------------------------------------------ Numbers on a number line (lane numberline, 2027-01-01)
+    // One method for every scale: what is one space worth, then count the spaces. The four steps are the provider's.
+    'number-line-scales': {
+        archetype: 'line',
+        casesPending: 'New with lane numberline (2027-01-01): its cases are declared when the lesson passes its critic.',
+        concepts: [
+            { id: 'equal', text: 'Every space on the line is worth the same.' },
+            { id: 'worth', text: 'Look at the numbers to find what one space is worth.' },
+            { id: 'count', text: 'Count the spaces, not the marks.' },
+        ],
+        vocab: [
+            { word: 'number line', meaning: 'numbers in order on a line', picture: { kind: 'line', lo: 0, hi: 10, mark: 7 } },
+            { word: 'space', meaning: 'from one mark to the next', picture: { kind: 'text', text: '0 → 10' } },
+            { word: 'mark', meaning: 'a short line for a number', picture: { kind: 'text', text: '|' } },
+        ],
+        steps: [
+            { icon: 'ends', text: 'Look at the two ends.' },
+            { icon: 'look', text: 'Find one space.' },
+            { icon: 'count', text: 'Count the spaces.' },
+            { icon: 'write', text: 'Write the number.' },
+        ],
+        chant: 'Find one space. Count the spaces.',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'The same four moves read a line of any size; the chant names the two that pupils skip.',
+        },
+        // the line is the page's full width: one panel a row (the first step, which writes nothing, is a line over the panels)
+        chartWide: true,
+        headFirst: true,
+        guidedRows: 1,
+        practiceShapes: [[6, 1], [5, 1], [4, 1]],
+        example: { match: 'arrow' },
+    },
 });
 
 export const LESSONS = Object.freeze({
@@ -377,6 +410,18 @@ export const LESSONS = Object.freeze({
             { key: 'placevalue:unit_form', opts: { band: 999 }, why: 'A 3-digit number is hundreds, tens and ones.' },
         ],
         mixWith: [{ key: 'placevalue:unit_form' }, { key: 'placevalue:expand' }],
+    },
+    // lane numberline (2027-01-01): the host of the number-line skills; skill: id.
+    'skill:number_sense:number_line_scales': {
+        routine: 'number-line-scales',
+        practice: { skill: 'number_sense:number_line_scales' },
+        defaultFor: true,
+        prereqsPending: 'New with lane numberline: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'counting:number_seq_fill', opts: { step: 1, dir: 'forward', shape: 'box' }, why: 'A part of the line goes up in ones.' },
+            { key: 'counting:number_seq_fill', opts: { step: 10, dir: 'forward', shape: 'box' }, why: 'The line to 100 goes up in tens.' },
+        ],
+        mixWith: [{ key: 'counting:number_seq_fill', opts: { step: 10, dir: 'forward', shape: 'box' } }, { key: 'placevalue:unit_form', opts: { band: 99 } }],
     },
 });
 

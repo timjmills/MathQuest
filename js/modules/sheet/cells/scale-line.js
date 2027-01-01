@@ -7,7 +7,7 @@
 //      |--+--+--+--+--+--+--+--+--+--|->
 //      0    20    40    60    80    100
 //
-//   missing   two or three of the numbers under the line are empty boxes, each joined to its mark by a thin line
+//   missing   two or three boxes stand over the line, each joined to its mark by a thin line; those marks have no number
 //   mark      a number stands over the line; the pupil draws the arrow (screen: taps the line)
 //   estimate  the two end numbers and no marks between; the answer is a range (exact ± one tenth of the line)
 //
@@ -27,13 +27,15 @@
 
 import { register } from '../registry.js';
 import { esc } from '../cell.js';
-import { L, P, B, INK, GREY, PT_MM, n2, root, textPt, zonePt, digitPt, isTwin, sizeOf, inkOf, KEY_FEATURES } from './k2kit.js';
+import { L, P, B, INK, GREY, PT_MM, n2, root, textPt, zonePt, digitPt, isTwin, sizeOf, inkOf, KEY_FEATURES, k2StepCtx } from './k2kit.js';
 import { blankWidth } from '../tokens.js';
 
 export const SCALE_TEMPLATE = 'scale-line';
 export const SCALE_TASKS = Object.freeze(['read', 'missing', 'mark', 'estimate']);
 
-const W = 172;                                    // the drawing's width, mm (M and L: one full-width column)
+const FULL_W = 172;                               // the drawing's width, mm (M and L: one full-width column)
+const PANEL_W = 160;                              // and inside a Reason It panel (A over B): a shorter line, the same type sizes
+const widthOf = (p) => (p.gapMm ? PANEL_W : FULL_W);
 const HEAVY = n2(1.5 * PT_MM), HAIR = n2(0.75 * PT_MM);
 const BOX_H = { M: 13, L: 15 };
 const TWIN_H = 14;                                // the screen box (never under 48 px)
@@ -52,20 +54,19 @@ export const labelPt = (p, size) => {
 };
 const sizeKey = (ctx) => (isTwin(ctx) ? 'L' : sizeOf(ctx) === 'M' ? 'M' : 'L');
 
-/** Where the line lies: x of a tick (or a fraction of it) in mm. Same margins both sides, from the widest end numeral. */
+/** Where the line lies: x of a tick in mm. Each margin holds half its end numeral (and the arrowhead). */
 function frame(p, size) {
-    const pt = labelPt(p, size);
-    const half = Math.max(numeralMm(p.lo, pt), numeralMm(p.band, pt)) / 2;
-    const m = Math.max(8, half + 0.5);
-    const len = W - 2 * m;
-    return { m, len, X: (i) => m + (i * len) / p.n };
+    const pt = labelPt(p, size), W = widthOf(p);
+    const m = Math.max(8, numeralMm(p.lo === 0 ? 0 : p.band, pt) / 2 + 0.5);
+    const e = W - Math.max(8, numeralMm(p.band, pt) / 2 + 0.5);
+    return { W, m, e, len: e - m, X: (i) => m + (i * (e - m)) / p.n };
 }
 
 /**
  * The marks that carry a numeral: every `every`-th one and the two ends, thinned (1 -> 2 -> 5 -> the ends) until no two
  * numerals come closer than GAP at size L. Never the asked mark of an arrow or a mark item, never an empty box.
  */
-export function shownTicks(p) {
+export function shownTicks(p, all = false) {
     const { X } = frame(p, 'L');
     const pt = labelPt(p, 'L');
     const v = (i) => p.lo + i * p.step;
@@ -73,6 +74,7 @@ export function shownTicks(p) {
     const fits = (s) => s.every((i, j) => j === 0 || X(i) - X(s[j - 1]) >= (numeralMm(v(i), pt) + numeralMm(v(s[j - 1]), pt)) / 2 + GAP);
     let s = set(0);
     if (p.task !== 'estimate') for (const k of [1, 2, 5]) if (p.every && k >= p.every && p.n % k === 0 && fits(set(k))) { s = set(k); break; }
+    if (all) return s;
     const hide = new Set(p.task === 'missing' ? p.blanks : [p.at]);
     return s.filter((i) => !hide.has(i));
 }
@@ -86,6 +88,8 @@ export function blanksFit(p, blanks) {
     return blanks.every((i, j) => j === 0 || X(i) - X(blanks[j - 1]) >= w + 3);
 }
 
+/** The task in words, printed in the cell when a page mixes tasks (the library's strings, sheet/contract.js). */
+const DO = { read: 'Write the number at the arrow.', missing: 'Write the missing numbers.', mark: 'Draw an arrow to the number.', estimate: 'Estimate. Write the number at the arrow.' };
 const line = (x1, y1, x2, y2, w, c = INK, a = '') => `<line x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}" stroke="${c}" stroke-width="${w}"${a}/>`;
 const text = (x, y, s, pt, c = INK, w = 400, a = '') => `<text x="${n2(x)}" y="${n2(y)}" text-anchor="middle" font-size="${n2(pt * PT_MM)}" font-weight="${w}" font-family="Andika, sans-serif" fill="${c}"${a}>${esc(s)}</text>`;
 /** A down arrow with a solid head, its tip at (x, y). */
@@ -104,29 +108,33 @@ function render(p, ctx) {
     const twin = isTwin(ctx);
     const size = sizeKey(ctx);
     const pt = labelPt(p, size);
-    const { m, len, X } = frame(p, size);
+    const { W, m, e, len, X } = frame(p, size);
     const val = (i) => p.lo + i * p.step;
     const state = ctx.state || 'blank';
     const ink = inkOf(ctx);
     const col = ink === 'trace' ? GREY : INK;
     const wrong = state === 'wrong' ? (ctx.wrong || {}) : null;
-    const wslot = (id) => (wrong && wrong.slots && wrong.slots[id] !== undefined ? String(wrong.slots[id]) : '');
-    const help = helpOf(p, ctx);
-    const work = ctx.slWork || {};
+    // (a role may hand the wrong work as slots or as one value, with or without the commas of running text)
+    const parts = wrong ? String(wrong.value === undefined || wrong.value === null ? '' : wrong.value).split(/\s*;\s*|,\s+/) : [];
+    const wslot = (id) => String(wrong && wrong.slots && wrong.slots[id] !== undefined ? wrong.slots[id] : parts[id === 'answer' ? 0 : Number(id.slice(1))] || '').replace(/,/g, '');
+    const help = ctx.slWork && p.task !== 'estimate' ? '' : helpOf(p, ctx);
+    const model = ctx.slWork || null;                                  // a model's state: arcs over the spaces, no strip
+    const work = model || {};
 
     // ---- the line itself
-    const aLen = ARROW[size];
+    const aLen = ARROW[size] - (p.gapMm ? 3 : 0);
     const arcs = work.space || work.count;
-    const y = p.task === 'missing' ? (arcs ? 7 : 3.5) : aLen + 2.8;
-    let g = line(m - (p.lo === 0 ? 0 : 4), y, W - m + 4, y, HEAVY, INK, ' data-sl-axis="1"');
-    g += `<path d="M${n2(W - m + 6.5)} ${n2(y)} l-3.2 -1.5 v3 z" fill="${INK}"/>`;
+    const y = (p.task === 'missing' && !model ? 5 : aLen) + 2.8;
+    let g = line(m - (p.lo === 0 ? 0 : 4), y, e + 4, y, HEAVY, INK, ' data-sl-axis="1"');
+    g += `<path d="M${n2(e + 6.5)} ${n2(y)} l-3.2 -1.5 v3 z" fill="${INK}"/>`;
     if (p.lo !== 0) g += `<path d="M${n2(m - 6.5)} ${n2(y)} l3.2 -1.5 v3 z" fill="${INK}"/>`;
-    const shown = new Set(shownTicks(p));
+    const shown = new Set(shownTicks(p)), full = new Set(shownTicks(p, true));
     const baseY = y + 3 + pt * PT_MM * 0.95;
     for (let i = 0; i <= p.n; i++) {
         const end = i === 0 || i === p.n;
         if (p.task === 'estimate' && !end) continue;
-        const tall = shown.has(i) || end;
+        // (the asked mark is as tall as if it had its number: its size never tells which mark is asked)
+        const tall = shown.has(i) || end || (p.every === 1 && full.has(i));
         g += line(X(i), y - (tall ? 2.5 : 1.5), X(i), y + (tall ? 2.5 : 1.5), tall ? HEAVY : HAIR, INK, ` data-sl-tick="${i}"`);
         if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ' data-sl-label="1"');
     }
@@ -147,13 +155,14 @@ function render(p, ctx) {
             const r = Math.min(4.2, len / p.n / 2);
             g += `<path data-sl-hop="1" d="M${n2(X(i))} ${n2(y - 2.7)} C${n2(X(i) + 1)} ${n2(y - 2.7 - r)} ${n2(X(i + 1) - 1)} ${n2(y - 2.7 - r)} ${n2(X(i + 1))} ${n2(y - 2.7)}" fill="none" stroke="${c}" stroke-width="${HAIR}"/>`;
         }
+        // what one space is worth, over the first arc (on its own step grey, then black)
+        g += text(Math.max(X(0.5), numeralMm(p.step, zonePt(ctx)) / 2), y - 2.7 - Math.min(4.2, len / p.n / 2) - 0.4, fmtN(p.step), zonePt(ctx), work.space === 'trace' ? GREY : INK, 700, ' data-sl-worth="1"');
     }
     // ---- the arrow
     const tip = y - (p.task === 'estimate' ? 1 : 2.8);
     if (p.task === 'read' || p.task === 'estimate') g += arrow(X(p.at), tip, aLen);
     const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size];
-    if (p.task === 'missing') for (const i of p.blanks) g += line(X(i), y + 3.2, X(i), h + 1, HAIR, INK, ` data-sl-lead="${i}"`);
-    if (p.task === 'missing') h += 1;
+    if (p.task === 'missing') for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
     const svg = `<svg class="sl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" role="img" aria-label="Number line from ${fmtN(p.lo)} to ${fmtN(p.hi)}${p.task === 'estimate' ? '' : ` in ${p.n} equal spaces`}" style="display:block;width:100%;height:auto;overflow:visible;">${g}</svg>`;
 
     // ---- a writing box, centred on its mark and kept inside the drawing
@@ -172,18 +181,18 @@ function render(p, ctx) {
     let body = '';
     if (p.task === 'missing') {
         const cells = p.blanks.map((i, k) => box(`b${k}`, i, shownVal(`b${k}`, val(i)), val(i), 'cell')).join('');
-        body = svg + row(cells);
+        body = row(cells) + svg;
     } else if (p.task === 'mark') {
         const at = wrong ? Math.round((Number(wslot('answer')) - p.lo) / p.step) : p.at;
         const drawn = ink && Number.isFinite(at) ? arrow(X(at), tip, aLen, col) : '';
         const layer = `<svg class="sl-draw" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" aria-hidden="true" data-ws-slot="answer" data-ws-shape="draw"${ink ? ` data-ws-ink="${ink}"` : ''} style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;">${drawn}</svg>`;
-        const num = `<div class="sl-num" style="font-size:${P(ctx, twin ? 24 : digitPt(ctx))};font-weight:700;line-height:1.1;${KEY_FEATURES}">${fmtN(val(p.at))}</div>`;
-        const data = twin ? ` data-mq-model="scale-line" data-sl-lo="${p.lo}" data-sl-step="${p.step}" data-sl-n="${p.n}" data-sl-x0="${n2(m / W)}" data-sl-x1="${n2(1 - m / W)}" data-sl-tip="${n2(tip / h)}"` : '';
+        const num = `<div class="sl-num" style="font-size:${P(ctx, twin ? 24 : digitPt(ctx))};font-weight:700;line-height:1.1;margin-bottom:${L(ctx, 2)};${KEY_FEATURES}">${fmtN(val(p.at))}</div>`;
+        const data = twin ? ` data-mq-model="scale-line" data-sl-lo="${p.lo}" data-sl-step="${p.step}" data-sl-n="${p.n}" data-sl-x0="${(m / W).toFixed(4)}" data-sl-x1="${(e / W).toFixed(4)}" data-sl-tip="${n2(tip / h)}"` : '';
         body = `${num}<div class="sl-line"${data} style="position:relative;">${svg}${layer}</div>`;
     } else {
         const v = val(p.at);
         let note = '';
-        if (p.task === 'estimate' && !wrong && ink) {
+        if (p.task === 'estimate' && state === 'answered') {
             // the range stands beside the box, on the side with room: out of the flow, so the key keeps the page's rows
             const right = X(p.at) < W / 2;
             const edge = n2((Math.max(boxW / 2, Math.min(W - boxW / 2, X(p.at))) + (right ? 1 : -1) * (boxW / 2 + 2)) / W * 100);
@@ -201,6 +210,8 @@ function render(p, ctx) {
             : `<span data-ws-slot="space" data-ws-shape="box" data-ws-graded="0"${sv ? ` data-ws-ink="${sInk}"` : ''} style="${face}">${sv}</span>`;
         body += `<div class="sl-space" data-ws-hint="fade" style="display:flex;justify-content:center;align-items:center;gap:${L(ctx, 2)};margin-top:${L(ctx, 2)};font-size:${P(ctx, textPt(ctx))};font-weight:700;line-height:1;"><span>One space =</span>${slot}</div>`;
     }
+    // (several kinds of task on one page: each cell says its own; on screen the card's instruction line says it)
+    if (p.mixed && !twin && !model && !p.gapMm) body = `<div class="sl-do" style="font-size:${P(ctx, textPt(ctx))};line-height:1.2;text-align:left;padding-left:${L(ctx, 6)};margin-bottom:${L(ctx, 2)};">${esc(DO[p.task])}</div>${body}`;
     const join = p.task === 'missing' ? ' data-mq-join=", "' : '';
     return root(ctx, `sl-cell sl-${p.task}`, `<div class="sl" style="width:${L(ctx, W)};max-width:100%;margin:0 auto;">${body}</div>`, { attrs: ` data-read${join}` });
 }
@@ -219,25 +230,32 @@ register(SCALE_TEMPLATE, {
     answerKey(p) {
         const value = scaleAnswer(p);
         const slots = {};
-        if (p.task === 'missing') p.blanks.forEach((i, k) => { slots[`b${k}`] = { value: String(p.lo + i * p.step), graded: true }; });
-        else slots.answer = { value, graded: true };
+        if (p.task === 'missing') p.blanks.forEach((i, k) => { slots[`b${k}`] = { value: fmtN(p.lo + i * p.step), graded: true }; });
+        else slots.answer = { value: fmtN(Number(value)), graded: true };
         return { value, display: scaleDisplay(p), slots };
     },
-    footprint() { return { wMm: W + 6, hMm: null, measure: true, factLike: false, maxCols: 1, denseRoom: 1, inPlace: true }; },
+    footprint(p, ctx) {
+        const size = sizeKey(ctx);
+        const svgH = (p.task === 'missing' ? 5 : ARROW[size]) + 7.4 + labelPt(p, size) * PT_MM * 0.95;
+        // (inkWMm / inkHMm: one wide line of work - Reason It stands A over B at the cell's full width)
+        return { wMm: FULL_W + 6, inkWMm: PANEL_W, inkHMm: n2(svgH + BOX_H[size]), hMm: null, measure: true, factLike: false, maxCols: 1, denseRoom: 1, inPlace: true };
+    },
     inputs(p) {
         if (p.task === 'missing') return p.blanks.map((_, k) => ({ id: `b${k}`, kind: 'number', shape: 'box', graded: true, order: k, scopes: ['full', 'answer-only'] }));
         return [{ id: 'answer', kind: p.task === 'mark' ? 'choice' : 'number', shape: p.task === 'mark' ? 'draw' : 'box', graded: true, order: 0, scopes: ['full', 'answer-only'] }];
     },
     layout(p) { return { card: 'card-wide-visual', checker: p && p.task === 'missing' ? 'list' : 'number', requiresVisual: true }; },
     /**
-     * The model's drawing after step k (providers/number-line.js): the ends; one space (one arc, its worth in the strip);
+     * The model's drawing after step k (providers/number-line.js): the ends; one space (one arc with its worth);
      * the spaces counted (an arc over each); the answer. The newest marks are grey.
      */
     stepState(p, steps, k, ctx) {
-        const n = Array.isArray(steps) && steps.length ? steps.length : 4;
-        const last = k >= n - 1;
-        const ink = (s) => (k === s ? 'trace' : k > s ? 'solid' : '');
-        const c = Object.assign({}, ctx, { slHelp: true, state: last ? 'traced' : 'blank', slWork: n >= 4 ? { space: ink(1), count: ink(2) } : {} });
+        const c = k2StepCtx(steps, k, ctx);
+        c.slHelp = true;
+        const space = c.stepSlots && c.stepSlots.space ? c.stepSlots.space.ink : '';
+        c.slWork = { space, count: (c.work && c.work.count) || '' };
+        const boxed = Object.keys(c.stepSlots || {}).some((id) => id === 'answer' || /^b\d/.test(id));
+        c.state = boxed ? ((c.stepSlots.answer || c.stepSlots.b0).ink === 'trace' ? 'traced' : 'answered') : 'blank';
         return this.render(p, c);
     },
 });
