@@ -188,6 +188,8 @@ export const MEASURE_LEVEL = 3;
  */
 export const MEASURE_LO = (it) => {
     const p = (it && it.q && it.q.cell && it.q.cell.payload) || {};
+    // (lane numberline: a line's Model and hinted try carry the "One space = [ ]" strip, a plain try does not)
+    if (it && it.template === 'scale-line') return [2, 1];
     return it && it.template === 'word-work' && p.layout !== 'sentence' ? [2, 1] : null;
 };
 /** An item's row height at `cols` as the page draws it at scaffold `level` (3 the Model, 2 a hinted try, 1 a plain try). */

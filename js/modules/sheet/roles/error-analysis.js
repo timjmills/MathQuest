@@ -40,6 +40,7 @@ import {
 } from './compose.js';
 import { gridHeightMm, SAFETY_H_MM, rowCapMm, capRowsToInk, crowdsLevels, levelMixOf } from '../layout.js';
 import { scorePoints } from '../paginate.js';
+import { workCentreMm } from '../cells/scale-line.js';
 import { coinSVG } from '../cells/tmkit.js';
 import { gridSlots } from '../cells/mult-grid.js';
 import { getProvider, resolveCtx, getCell, hasCell } from '../index.js';
@@ -265,7 +266,7 @@ export function intoAnswerColumn(html, extra) {
 const REDO = new Set(['seqstrip', 'count-row', 'cloze-bank']);
 // A template whose ink starts flush with its box (a count row's tiles) lifts the "<Name> wrote:" label a little more,
 // so the label's foot stays 2-4 mm over the ink (PT-ERR-4; ws-cell-checks PUPILTAG; lead order 5, 2026-11-13)
-const TAG_LIFT = { 'count-row': 0.5, 'function-table': 0.5 };
+const TAG_LIFT = { 'scale-line': 0.75, 'count-row': 0.5, 'function-table': 0.5 };
 // ... and a column multiplication's stack, whose carry boxes over the top number are its first ink, flush with the work's top
 // (lane lf-ops sizes fix 2026-11-20: mult_4by1_column Error analysis M, the label 1.8 mm over the boxes; ws-cell-checks PUPILTAG)
 // ... and an area model starts 3 mm under its box's top (the white over its part numbers), so its label comes 3 mm down (PUPILTAG, 6.4-6.9 mm)
@@ -729,7 +730,7 @@ export function prepare(it, info = {}) {
         // arrays-turn and Reason It fixes are; the work and the cell height do not move.)
         const tagLeft = kind === 'redo' && it.template === 'count-row' ? 'max(0mm, calc(var(--ws-koin, 0mm) + 0.5mm))' : '0';
         // (rowcap-s2 F3: every tag starts past the number tab, TAB_CLEAR_LEFT; master's REDO count-row inset kept - the larger wins)
-        const shownWork = `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
+        const shownWork = `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);${it.template === 'scale-line' && !q.cell.payload.mixed ? `left:${workCentreMm(q.cell.payload, c.size)}mm;transform:translateX(-50%)` : `left:max(${TAB_CLEAR_LEFT}, ${tagLeft})`}"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
             + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>';
         const box = (id, w, text) => blank({ id, kind: 'number', shape: 'box', widthMm: w, graded: false }, c, slotOnly(key, id)) + (text ? '' : '');
         let fix = '';

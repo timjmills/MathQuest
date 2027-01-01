@@ -35,6 +35,8 @@ export const ROLE_ID = 'opener';
  */
 export const MEASURE_LO = (it) => {
     const p = (it && it.q && it.q.cell && it.q.cell.payload) || {};
+    // (lane numberline: a line's Model and hinted try carry the "One space = [ ]" strip, a plain try does not)
+    if (it && it.template === 'scale-line') return [1];
     return it && it.template === 'word-work' && p.layout !== 'sentence' ? [1] : null;
 };
 /** Item 7: the first item is the Model; it wraps to the half-width Model cell (count-row reads ctx.wrapToCell). */

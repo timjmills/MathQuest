@@ -181,7 +181,7 @@ function stateHtml(it, merged, k, c, twinCols, whole, size, level = 3) {
         const payload = Object.assign({}, it.q.cell.payload || {});
         // A fact's digit size follows the fact ladder, not the preset: pin it to the anchor's size.
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
-        return unslot(t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k })));
+        return unslot(t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k, anchor: true })));
     }
     const ans = answerText(it);
     let html;

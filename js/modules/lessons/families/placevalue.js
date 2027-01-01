@@ -266,9 +266,9 @@ export const ROUTINES = Object.freeze({
             { id: 'count', text: 'Count the spaces, not the marks.' },
         ],
         vocab: [
-            { word: 'number line', meaning: 'numbers in order on a line', picture: { kind: 'line', lo: 0, hi: 10, mark: 7 } },
-            { word: 'space', meaning: 'from one mark to the next', picture: { kind: 'text', text: '0 → 10' } },
-            { word: 'mark', meaning: 'a short line for a number', picture: { kind: 'text', text: '|' } },
+            { word: 'number line', meaning: 'numbers in order on a line', picture: { kind: 'line', lo: 0, hi: 10, part: 'line' } },
+            { word: 'space', meaning: 'from one mark to the next', picture: { kind: 'line', lo: 0, hi: 10, part: 'space' } },
+            { word: 'mark', meaning: 'a short line for a number', picture: { kind: 'line', lo: 0, hi: 10, part: 'tick' } },
         ],
         steps: [
             { icon: 'ends', text: 'Look at the two ends.' },

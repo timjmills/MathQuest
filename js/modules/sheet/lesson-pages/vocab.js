@@ -140,6 +140,13 @@ export function vocabPicture(pic, c) {
             const f = (labPt * PT_MM).toFixed(3);
             b += `<text x="${pad}" y="${(H - 1.5).toFixed(2)}" text-anchor="middle" font-size="${f}" font-weight="700">${pic.lo}</text>`;
             b += `<text x="${pad + L}" y="${(H - 1.5).toFixed(2)}" text-anchor="middle" font-size="${f}" font-weight="700">${pic.hi}</text>`;
+            // (lane numberline: `part: 'space'` = an arc over one space, `part: 'tick'` = an arrow to one mark, `part: 'line'` = the line alone)
+            if (pic.part) {
+                const x = pad + (L * 3) / 10, x2 = pad + (L * 4) / 10, sw = (1.5 * PT_MM).toFixed(3);
+                if (pic.part === 'space') b += `<path d="M${x.toFixed(2)} ${axisY - 2.4} C${(x + 0.6).toFixed(2)} ${axisY - 6.5} ${(x2 - 0.6).toFixed(2)} ${axisY - 6.5} ${x2.toFixed(2)} ${axisY - 2.4}" fill="none" stroke="#000" stroke-width="${sw}"/>`;
+                if (pic.part === 'tick') b += `<line x1="${x.toFixed(2)}" y1="${axisY - 8}" x2="${x.toFixed(2)}" y2="${axisY - 4.6}" stroke="#000" stroke-width="${sw}"/><path d="M${x.toFixed(2)} ${axisY - 2.6} l-1.4 -2.8 h2.8 z" fill="#000"/>`;
+                return `<svg viewBox="0 0 ${W} ${H.toFixed(2)}" width="${mm(W)}" height="${mm(H)}" aria-hidden="true" style="font-family:'Andika',sans-serif">${b}</svg>`;
+            }
             b += `<text x="${X(pic.mark).toFixed(2)}" y="${(top - 1).toFixed(2)}" text-anchor="middle" font-size="${f}" font-weight="700">${pic.mark}</text>`;
             b += `<circle cx="${X(pic.mark).toFixed(2)}" cy="${axisY}" r="1.2" fill="#000"/>`;
             return `<svg viewBox="0 0 ${W} ${H.toFixed(2)}" width="${mm(W)}" height="${mm(H)}" aria-hidden="true" style="font-family:'Andika',sans-serif">${b}</svg>`;
@@ -236,7 +243,7 @@ export function lessonPictureAlsoShows(pic, word) {
         case 'fact': return out(['answer', 'times table', 'multiply']);
         case 'amodel': return out(pic.mark === 'part' ? ['box'] : pic.mark === 'row' ? ['line'] : ['rectangle', 'grid']);
         case 'answer': return out(['answer', 'multiply']);
-        case 'line': return out(['number line', 'between', 'middle']);
+        case 'line': return out(pic.part === 'space' ? ['space', 'jump'] : pic.part === 'tick' ? ['mark'] : ['number line', 'between', 'middle']);
         // (the marks pick the word: the drawn-round row, the turn arrow; the bar's marked whole or parts - the same bar, three marks)
         case 'array': return out(pic.mark === 'row' ? ['line', 'dots'] : pic.mark === 'turn' ? ['commutative', 'turn round'] : ['rows', 'equal groups', 'dots']);
         case 'stack': return out(['column', 'add', 'subtract']);

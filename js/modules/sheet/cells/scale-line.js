@@ -95,6 +95,13 @@ export function blanksFit(p, blanks) {
     return blanks.every((i, j) => j === 0 || X(i) - X(blanks[j - 1]) >= w + 3);
 }
 
+/** Where an error page's "<Name> wrote:" stands: the centre of the first box (or the printed number), mm from the drawing's left. */
+export function workCentreMm(p, size) {
+    const { W, X } = frame(p, size);
+    const half = Math.max(boxWmm(p, size) / 2, 14);
+    return p.task === 'mark' ? W / 2 : n2(Math.max(half, Math.min(W - half, X(p.task === 'missing' ? p.blanks[0] : p.at))));
+}
+
 /** The task in words, printed in the cell when a page mixes tasks (the library's strings, sheet/contract.js). */
 const DO = { read: 'Write the number at the arrow.', missing: 'Write the missing numbers.', mark: 'Draw an arrow to the number.', estimate: 'Estimate. Write the number at the arrow.' };
 const line = (x1, y1, x2, y2, w, c = INK, a = '') => `<line x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}" stroke="${c}" stroke-width="${w}"${a}/>`;
@@ -169,7 +176,7 @@ function render(p, ctx) {
     const tip = y - (p.task === 'estimate' ? 1 : 2.8);
     if (p.task === 'read' || p.task === 'estimate') g += arrow(X(p.at), tip, aLen);
     const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size];
-    if (p.task === 'missing') for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
+    if (p.task === 'missing' && !(model && state === 'blank')) for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
     const svg = `<svg class="sl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" role="img" aria-label="Number line from ${fmtN(p.lo)} to ${fmtN(p.hi)}${p.task === 'estimate' ? '' : ` in ${p.n} equal spaces`}" style="display:block;width:100%;height:auto;overflow:visible;">${g}</svg>`;
 
     // ---- a writing box, centred on its mark and kept inside the drawing
@@ -185,10 +192,13 @@ function render(p, ctx) {
     const row = (inner, extra = '') => `<div class="sl-row" style="position:relative;height:${rowH};${extra}">${inner}</div>`;
     const shownVal = (id, v) => (wrong ? (wslot(id) !== '' ? fmtN(Number(wslot(id))) : '') : ink ? fmtN(v) : '');
 
+    // (a model's steps before the answer is written show no box: the line and its arcs are what the step is about, and the lesson
+    // chart holds its three drawings at their own size)
+    const noBox = !!model && state === 'blank';
     let body = '';
     if (p.task === 'missing') {
-        const cells = p.blanks.map((i, k) => box(`b${k}`, i, shownVal(`b${k}`, val(i)), val(i), 'cell')).join('');
-        body = row(cells) + svg;
+        const cells = noBox ? '' : p.blanks.map((i, k) => box(`b${k}`, i, shownVal(`b${k}`, val(i)), val(i), 'cell')).join('');
+        body = (noBox ? '' : row(cells)) + svg;
     } else if (p.task === 'mark') {
         const at = wrong ? Math.round((Number(wslot('answer')) - p.lo) / p.step) : p.at;
         const drawn = ink && Number.isFinite(at) ? arrow(X(at), tip, aLen, col) : '';
@@ -205,7 +215,7 @@ function render(p, ctx) {
             const edge = n2((Math.max(boxW / 2, Math.min(W - boxW / 2, X(p.at))) + (right ? 1 : -1) * (boxW / 2 + 2)) / W * 100);
             note = `<span class="sl-range" data-ws-note="range" style="position:absolute;top:50%;${right ? `left:${edge}%` : `right:${n2(100 - edge)}%`};transform:translateY(-50%);font-size:${P(ctx, textPt(ctx))};white-space:nowrap;line-height:1.25;text-align:left;color:${INK};">${fmtN(p.range[0])} to${p.digits > 4 ? '<br>' : ' '}${fmtN(p.range[1])} is right</span>`;
         }
-        body = row(box('answer', p.at, shownVal('answer', v), v, 'blank') + note) + svg;
+        body = (noBox ? '' : row(box('answer', p.at, shownVal('answer', v), v, 'blank') + note)) + svg;
     }
     if (help === 'space') {
         const sv = (ink && !wrong) || work.space ? fmtN(p.step) : '';
@@ -263,6 +273,7 @@ register(SCALE_TEMPLATE, {
         c.slWork = { space, count: (c.work && c.work.count) || '' };
         const boxed = Object.keys(c.stepSlots || {}).some((id) => id === 'answer' || /^b\d/.test(id));
         c.state = boxed ? ((c.stepSlots.answer || c.stepSlots.b0).ink === 'trace' ? 'traced' : 'answered') : 'blank';
-        return this.render(p, c);
+        // (a worked example on a practice page - sheet/anchors.js - stands in a narrower cell: the shorter line of a Reason It panel)
+        return this.render(ctx.anchor ? Object.assign({}, p, { gapMm: 2.6 }) : p, c);
     },
 });
