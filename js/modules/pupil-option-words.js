@@ -47,6 +47,8 @@ export const PUPIL_WORDS = {
     'poolSize': null,
 
     // ---- choices
+    'lineSpan:part': 'A part of the line',
+    'lineSpan:parts': '4 or 5 spaces',
     'range:null': 'Usual',
     'decimals:null': 'Usual',
     'step:null|Mixed (set by Max Number)': 'Mixed',
