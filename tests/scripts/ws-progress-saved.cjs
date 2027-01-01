@@ -8,6 +8,7 @@
 // Each row deals one question of the kind, answers it as a pupil does (real typing and taps) and compares what was
 // added to state.skillProgress with what was added to state.practiceLog. A kind that saves nothing, or saves a
 // different count, is a finding. MIX: in a mix of skills the answer is saved under the question's own skill.
+// QUEUE plays two skills from the pupil's queue and wants each answer under its own skill.
 // It also fails when a skill deals an answer kind that has no row here. Ends `ws-progress-saved: OK` or `FAIL` (exit 1).
 const fs = require('fs');
 const path = require('path');
@@ -40,8 +41,6 @@ const KINDS = {
 // Kinds a pupil cannot hand in wrong: Submit opens only on a right model, or the boxes
 // (a word match: the pair) finish by themselves once right.
 const NO_WRONG = ['compose-fraction-tiles', 'compose-shape-blocks', 'box-division', 'grid-fill', 'factor-links', 'tchart-cells', 'col-arith', 'vocab-match'];
-// Kinds graded by checkAnswer: in a mix it saves them under the mix, as it always has, so only the count is checked there.
-const BY_CHECK_ANSWER = ['number', 'text', 'choice', 'symbol', 'multiple-choice', 'fraction-input', 'ten-frame-build', 'base10-build', 'pv-digit-drag'];
 const only = (arg('kinds', '') || '').split(',').filter(Boolean);
 if (process.argv.includes('--list')) { for (const [k, s] of Object.entries(KINDS)) console.log(k.padEnd(24), s); process.exit(0); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -157,11 +156,35 @@ async function answer(kind, right, press, planSrc) {
             if (!why && (pc !== lc || pt !== lt)) why = `progress ${pc}/${pt}, practice row ${lc}/${lt}`;
             if (!why && way !== 'wrong' && !pc) why = 'the right answer was not saved as right';
             if (!why && way === 'wrong' && pc === pt) why = 'the wrong answer was not saved as wrong';
-            if (!why && way === 'mix' && !BY_CHECK_ANSWER.includes(kind) && !s.p[k]) why = `saved under ${Object.keys(s.p)}`;
+            if (!why && way === 'mix' && !s.p[k]) why = `saved under ${Object.keys(s.p)}`;
             line.push(`${way} ${why ? 'FAIL (' + why + ')' : 'ok'}`);
             if (why) fails.push(`${kind} ${way}: ${why}`);
         }
         console.log(`${kind.padEnd(24)} ${ref.padEnd(40)} ${line.join(' | ')}`);
+    }
+    // QUEUE: a pupil plays two skills from the queue; every answer lands under its own skill, none under the mix.
+    if (!only.length || only.includes('queue')) {
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => typeof window.startGame === 'function' && !!window.state && !!window.UnifiedSkills, { timeout: 30000 });
+        const r = await page.evaluate(async () => {
+            const st = window.state, nap = (ms) => new Promise((f) => setTimeout(f, ms)), want = {};
+            st.skillProgress = {}; st.practiceLog = {};
+            window.skillQueue.splice(0, window.skillQueue.length, { categoryId: 'addition', skillId: 'add' }, { categoryId: 'subtraction', skillId: 'subtract' });
+            window.playSelectedSkills('practice');
+            await nap(700);
+            const mix = st.skill;
+            for (let i = 0; i < 6; i++) {
+                const id = st.currentQ.skillId;
+                want[id] = (want[id] || 0) + 1;
+                window.checkAnswer(String(st.currentQ.ans));
+                window.nextQuestion();
+                await nap(250);
+            }
+            return { mix, want, got: Object.fromEntries(Object.entries(st.skillProgress).map(([k, v]) => [k, v.total])) };
+        });
+        const same = r.mix === 'custom_mixed' && JSON.stringify(Object.entries(r.want).sort()) === JSON.stringify(Object.entries(r.got).sort());
+        console.log(`${'queue'.padEnd(24)} ${'addition:add, subtraction:subtract'.padEnd(40)} ${same ? 'ok' : 'FAIL'} ${JSON.stringify(r)}`);
+        if (!same) fails.push(`queue: saved ${JSON.stringify(r.got)}, answered ${JSON.stringify(r.want)}`);
     }
     if (!only.length) {
         const live = await page.evaluate(() => {
