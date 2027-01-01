@@ -711,7 +711,7 @@ export function prepare(it, info = {}) {
                 // (lane lf-ops critic r1 D-MP-5 / D-AG-3: in an array's small answer boxes the letter printed over the grey
                 // made-up number; there it stands OUTSIDE the box, left of it, in room the box keeps for it)
                 const out = TAG_OUTSIDE.has(it.template) ? ' mq-tagout' : '';
-                body = body.replace(re, (m0, open) => `${open} data-ws-tagged="1"><i class="mq-slottag${out}">${'ABCDEF'[i]}</i>`);
+                body = body.replace(re, (m0, open) => `${open} data-ws-tagged="1"><i class="mq-slottag${out}"${it.template === 'scale-line' ? ' style="left:auto;right:100%;top:0;margin-right:.6mm"' : ''}>${'ABCDEF'[i]}</i>`);
             });
         }
         // the "<Name> wrote:" label rides on the work (absolute to it, in the room above it where the cell's label used to hold it),

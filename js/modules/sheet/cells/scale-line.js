@@ -39,6 +39,7 @@ const widthOf = (p) => (p.gapMm ? PANEL_W : FULL_W);
 const HEAVY = n2(1.5 * PT_MM), HAIR = n2(0.75 * PT_MM);
 const BOX_H = { M: 13, L: 15 };
 const TWIN_H = 14;                                // the screen box (never under 48 px)
+const ARC_H = 3.4;                                // the height of a model's arcs, mm
 const ARROW = { M: 9, L: 10 };                    // the arrow's length
 const GAP = 1.5;                                  // the least white between two numerals
 /** Andika's advances in em, measured: a digit, a comma. */
@@ -92,7 +93,7 @@ const boxWmm = (p, size) => blankWidth(p.digits, size, p.digits > 6 ? 2 : p.digi
 export function blanksFit(p, blanks) {
     const { X } = frame(p, 'L');
     const w = boxWmm(p, 'L');
-    return blanks.every((i, j) => j === 0 || X(i) - X(blanks[j - 1]) >= w + 3);
+    return blanks.every((i, j) => j === 0 || X(i) - X(blanks[j - 1]) >= w + 5);   // (5 mm: an error page's letter stands between two boxes)
 }
 
 /** Where an error page's "<Name> wrote:" stands: the centre of the first box (or the printed number), mm from the drawing's left. */
@@ -136,9 +137,10 @@ function render(p, ctx) {
     const work = model || {};
 
     // ---- the line itself
-    const aLen = ARROW[size] - (p.gapMm ? 3 : 0);
+    const aLen = ARROW[size] - (p.gapMm || (ctx.chart && ctx.slWork) ? 3 : 0);
     const arcs = work.space || work.count;
-    const y = (p.task === 'missing' && !model ? 5 : aLen) + 2.8;
+    // (a model's line leaves room for what one space is worth, over its first arc and clear of the boxes)
+    const y = Math.max((p.task === 'missing' && !model ? 5 : aLen) + 2.8, arcs ? 2.7 + ARC_H + 0.9 + zonePt(ctx) * PT_MM * 0.75 : 0);
     let g = line(m - (p.lo === 0 ? 0 : 4), y, e + 4, y, HEAVY, INK, ' data-sl-axis="1"');
     g += `<path d="M${n2(e + 6.5)} ${n2(y)} l-3.2 -1.5 v3 z" fill="${INK}"/>`;
     if (p.lo !== 0) g += `<path d="M${n2(m - 6.5)} ${n2(y)} l3.2 -1.5 v3 z" fill="${INK}"/>`;
@@ -166,35 +168,38 @@ function render(p, ctx) {
         const upTo = work.count ? target : 1;
         for (let i = 0; i < upTo; i++) {
             const c = (i === 0 ? (work.space || work.count) : work.count) === 'trace' ? GREY : INK;
-            const r = Math.min(4.2, len / p.n / 2);
+            const r = Math.min(ARC_H, len / p.n / 2);
             g += `<path data-sl-hop="1" d="M${n2(X(i))} ${n2(y - 2.7)} C${n2(X(i) + 1)} ${n2(y - 2.7 - r)} ${n2(X(i + 1) - 1)} ${n2(y - 2.7 - r)} ${n2(X(i + 1))} ${n2(y - 2.7)}" fill="none" stroke="${c}" stroke-width="${HAIR}"/>`;
         }
         // what one space is worth, over the first arc (on its own step grey, then black)
-        g += text(Math.max(X(0.5), numeralMm(p.step, zonePt(ctx)) / 2), y - 2.7 - Math.min(4.2, len / p.n / 2) - 0.4, fmtN(p.step), zonePt(ctx), work.space === 'trace' ? GREY : INK, 700, ' data-sl-worth="1"');
+        g += text(Math.max(X(0.5), numeralMm(p.step, zonePt(ctx)) / 2), y - 2.7 - Math.min(ARC_H, len / p.n / 2) - 0.4, fmtN(p.step), zonePt(ctx), work.space === 'trace' ? GREY : INK, 700, ' data-sl-worth="1"');
     }
     // ---- the arrow
     const tip = y - (p.task === 'estimate' ? 1 : 2.8);
     if (p.task === 'read' || p.task === 'estimate') g += arrow(X(p.at), tip, aLen);
     const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size];
-    if (p.task === 'missing' && !(model && state === 'blank')) for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
+    if (p.task === 'missing' && !(ctx.chart && model && state === 'blank')) for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
     const svg = `<svg class="sl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" role="img" aria-label="Number line from ${fmtN(p.lo)} to ${fmtN(p.hi)}${p.task === 'estimate' ? '' : ` in ${p.n} equal spaces`}" style="display:block;width:100%;height:auto;overflow:visible;">${g}</svg>`;
 
-    // ---- a writing box, centred on its mark and kept inside the drawing
+    // ---- a writing box, centred on its mark and kept inside the drawing (on paper in the row's flow: the box is the cell's first ink)
+    let lastX = 0;
     const box = (id, i, value, expect, hook) => {
         const cx = Math.max(boxW / 2, Math.min(W - boxW / 2, X(i)));
-        const face = `position:absolute;top:0;left:${n2((cx / W) * 100)}%;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
+        const place = twin ? `position:absolute;top:0;left:${n2((cx / W) * 100)}%;transform:translateX(-50%);` : `position:relative;flex:none;margin-left:${n2(((cx - boxW / 2 - lastX) / W) * 100)}%;`;
+        lastX = cx + boxW / 2;
+        const face = `${place}box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
             + `width:${twin ? `max(48px, ${n2((boxW / W) * 100)}%)` : L(ctx, boxW)};height:${twin ? `max(48px, ${L(ctx, boxH)})` : L(ctx, boxH)};border:${B(ctx, 1.5)} solid ${INK};border-radius:${L(ctx, 1.25)};background:#fff;`
             + `font-size:${P(ctx, twin ? 22 : digitPt(ctx))};font-weight:700;line-height:1;color:${value ? col : INK};white-space:nowrap;${KEY_FEATURES}`;
         const h2 = !twin ? '' : hook === 'blank' ? ' data-mq-blank="box"' : ` data-mq-cell="1" data-mq-w="${p.digits}" data-mq-label="${esc(id === 'answer' ? 'answer' : `box ${Number(id.slice(1)) + 1}`)}"`;
         return `<span class="sl-box" data-ws-slot="${id}" data-ws-shape="box"${value && ink ? ` data-ws-ink="${ink}"` : ''}${h2} style="${face}">${esc(value)}</span>`;
     };
     const rowH = twin ? `max(48px, ${L(ctx, boxH)})` : L(ctx, boxH);
-    const row = (inner, extra = '') => `<div class="sl-row" style="position:relative;height:${rowH};${extra}">${inner}</div>`;
+    const row = (inner, extra = '') => `<div class="sl-row" style="position:relative;${twin ? '' : 'display:flex;'}height:${rowH};${extra}">${inner}</div>`;
     const shownVal = (id, v) => (wrong ? (wslot(id) !== '' ? fmtN(Number(wslot(id))) : '') : ink ? fmtN(v) : '');
 
-    // (a model's steps before the answer is written show no box: the line and its arcs are what the step is about, and the lesson
-    // chart holds its three drawings at their own size)
-    const noBox = !!model && state === 'blank';
+    // (on the lesson chart the steps before the answer is written show no box: the line and its arcs are what the step is about,
+    // and the chart holds its three drawings at their own size)
+    const noBox = !!ctx.chart && !!model && state === 'blank';
     let body = '';
     if (p.task === 'missing') {
         const cells = noBox ? '' : p.blanks.map((i, k) => box(`b${k}`, i, shownVal(`b${k}`, val(i)), val(i), 'cell')).join('');

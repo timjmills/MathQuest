@@ -194,7 +194,7 @@ export function stateDrawing(it, steps, groups, k, c) {
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
         // (critic cbt r1 D8: a count row in a full-width chart panel takes two lines - count-row arcsGeom `twoLines`)
         if (it.q.cell.template === 'count-row' && c.chartTwoLines) payload.twoLines = true;
-        let html = t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k }));
+        let html = t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k, chart: true }));
         if (it.q.cell.template === 'fact') html = factMarks(html, it, steps, groups, k, !!c.hops);
         return unslot(html);
     }

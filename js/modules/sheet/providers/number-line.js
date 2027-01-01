@@ -94,7 +94,7 @@ function lineWorked(q) {
         return clampSteps([
             ends, one,
             step(`Count ${spaces(b[0])} from ${fmt(p.lo)}: ${countWords(p, b[0])}.`, [{ slot: 'work', value: 'count' }]),
-            step(`Write ${b.map((i) => fmt(val(p, i))).join(b.length > 2 ? '; ' : ' and ')}.`, b.map((i, k) => ({ slot: `b${k}`, value: String(val(p, i)) }))),
+            step(`Write ${b.map((i) => fmt(val(p, i))).join(', ').replace(/, ([^ ]+)$/, ' and $1')}.`, b.map((i, k) => ({ slot: `b${k}`, value: String(val(p, i)) }))),
         ]);
     }
     const v = val(p, p.at);
