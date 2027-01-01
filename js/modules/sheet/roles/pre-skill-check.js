@@ -485,7 +485,24 @@ export function interleave(lists) {
     return out;
 }
 
+/** What a title's second line takes off the body (HD-14). */
+export const TITLE_LINE_MM = 6;
+/** The check reads its title's lines from the bridge's measure: not a teacher's own title (fitted already), nor a lesson's check (one line). */
+const titleMeasured = (input) => { const h = input.header || {}; return !input.perQuestion && !h.titleCustom && h.title === undefined && typeof input.titleLinesOf === 'function'; };
+/**
+ * A check whose title takes two lines and whose page has no Quick review is laid again under the fixed title "Pre-skill check", and
+ * keeps it when the line it frees holds the review (as the Review drops its topic when it does not fit one line). A long title that
+ * does print on one line gives its page TITLE_LINE_MM more than the letter count allowed: where the check's fill would spend that on
+ * one more row and leave no room for the review, the fill leaves it and the review stays. No page is added either way.
+ */
 function planCheck(input, cut) {
+    const p = planCheckAs(input, cut);
+    if (!titleMeasured(input) || p.meta.review || !(input.pools || []).some((x) => x && x.review)) return p;
+    if (estimateTitleLines(p.header.title, ctxOf(input).size) < 2) return p;
+    const other = planCheckAs(Object.assign({}, input, p.header.titleLines > 1 ? { shortTitle: true } : { fillHoldMm: TITLE_LINE_MM }), cut);
+    return other.meta.review && other.pages.length <= p.pages.length ? other : p;
+}
+function planCheckAs(input, cut) {
     const ctx = ctxOf(input);
     const form = String(input.form || 'A').toUpperCase() === 'B' ? 'B' : 'A';
     // (the base items a prerequisite starts from, as before; `extra0` the rest of its deal, which the stacked page's fill
@@ -526,7 +543,7 @@ function planCheck(input, cut) {
     const target = (routed && input.checkFor && input.checkFor.iCan) || (input.targetSkill && input.targetSkill.iCan) || ((input.skills || [])[0] || {}).iCan || '';
     // (critic r1 D13: one title spelling; the topic only while the title stays on one line)
     const titleOf = () => {
-        if (!(routed && input.checkFor)) return `Pre-skill check: ${topicOf(target)}`;
+        if (!(routed && input.checkFor)) return input.shortTitle ? 'Pre-skill check' : `Pre-skill check: ${topicOf(target)}`;
         const t = `${PREREQ_CHECK_TITLE}: ${topicOf(target)}`;
         return estimateTitleLines(t, ctx.size) <= 1 ? t : PREREQ_CHECK_TITLE;
     };
@@ -535,8 +552,12 @@ function planCheck(input, cut) {
     // fell back on EVERY pool, the Quick review's candidates too: "+53" in a three-line footer. The fallback is the pools dealt here.)
     const from = new Set((input.pools || []).filter((p) => p && !p.review && all.some((it) => it.pool === p.id)).flatMap((p) => p.of || []));
     const skillsOn = skillsDealt.length ? skillsDealt : (input.skills || []).filter((s) => from.has(`${s.categoryId}:${s.skillId}`));
-    const frame = frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form }),
-        tabId: `Check ${form}`, title: titleOf(), score: slotScore(all), twoLine: false });
+    // (PSC-TITLE-FIT, 2027-01-01: the title's lines are MEASURED, as the Review's are. Guessed from its letter count, 211 of 277 long
+    // titles that print on one line gave up 6 mm for a second, and some the Quick review with it)
+    const header0 = titleMeasured(input) ? Object.assign({}, input.header || {}, { titleLines: input.titleLinesOf(titleOf()) }) : input.header;
+    const frameFor = (score) => frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form, header: header0 }),
+        tabId: `Check ${form}`, title: titleOf(), score, twoLine: false });
+    const frame = frameFor(slotScore(all));
     const m = bandMetrics(ctx, layoutHeader(frame.header));
     const mCont = bandMetrics(ctx, layoutHeader(frame.header), { cont: true });
     const labels = labelStyleOf(ctx.look, input.labels);
@@ -661,7 +682,7 @@ function planCheck(input, cut) {
                 delete open.strip; open.h += m.strip;
                 pgs = paginateBands(stacked, m.budget, 0);
             }
-            fillBands(pgs, stacked, m, TAG, ctx, ceilingOf(ctx));
+            fillBands(pgs, stacked, input.fillHoldMm ? Object.assign({}, m, { budget: m.budget - input.fillHoldMm }) : m, TAG, ctx, ceilingOf(ctx));
             // PSC-REVIEW (card design/cards/psc-review): the Quick review rows under the check - on the LAST page first; then (lead
             // A24 item 1b, 2026-11-21) on page 1 of a two-page check whose page 1 is still over REVIEW_PAGE_WHITE empty, from the
             // domains the last page did not take (one domain cycle over the sheet). Chosen before the bands are drawn, so the
@@ -749,8 +770,7 @@ function planCheck(input, cut) {
     }
     const n = kept || slotScore(all);
     // (with a Quick review the header's Score is the whole page: the check and the review - PSC-SCORES)
-    const finalFrame = n === slotScore(all) && !reviewN ? frame : frameOf({ skills: skillsOn.length ? skillsOn : input.skills || [], input: Object.assign({}, input, { form }),
-        tabId: `Check ${form}`, title: titleOf(), score: n + reviewN, twoLine: false });
+    const finalFrame = n === slotScore(all) && !reviewN ? frame : frameFor(n + reviewN);
     const rp = routed ? routePlan(input, routeRows) : null;
     // (lead ruling R13: a check that runs to a second page prints the FULL header on every page - name, date, score, title)
     return assemble(ROLE_ID, Object.assign({}, input, { form }), finalFrame, pages.map((p, i) => (p.fullHeader && i > 0 ? { header: finalFrame.header, sections: p.sections } : { sections: p.sections })), {

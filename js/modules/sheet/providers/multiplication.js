@@ -983,7 +983,9 @@ registerSkill('multiplication:multiply_three_numbers', {
     // one "Solve." (ws-empty-band EB-BAND 36 %). The facts, times 10, then three numbers added (the same easy-pair move) - or, for the two later tasks, the
     // chain itself.
     preSkills: (sk = {}) => {
-        const later = /^mult_three_/.test(String(sk.skillId || '')) || (sk.opts && sk.opts.mtForm && sk.opts.mtForm !== 'solve');
+        // (the Task ticked decides; a preset with none ticked has its own)
+        const form = (sk.opts && sk.opts.mtForm) || (/^mult_three_/.test(String(sk.skillId || '')) ? 'later' : 'solve');
+        const later = form !== 'solve';
         const facts = { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } };
         // (two sections on every form: with times 10 between them L printed ten small items and 29 % white, critic r1 D7, r2 S3)
         return later

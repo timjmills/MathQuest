@@ -2998,7 +2998,10 @@ function nameDealtLevels(skills, items) {
 }
 
 // (+ mixed_numbers_intro, lf-algebra 2026-11-20: its title and instruction follow mnTask - compose / name write the mixed number)
-const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro']);
+// (+ the three-number skills, 2027-01-01: their title follows the Task ticked - one way, both ways, a missing factor - on the host and
+// on its two presets alike)
+const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro',
+    'multiply_three_numbers', 'mult_three_two_ways', 'mult_three_missing_factor']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 export function skillMeta(sk, q) {
     // A ranged + / − id whose band (or regrouping, on a _mixed id) is set below its own name
@@ -3640,7 +3643,8 @@ async function buildSheetDeal(req = {}) {
     // title first, from the first item of each skill.
     const firstQ = new Map();
     const metaOf = (sk) => {
-        const key = `${sk.categoryId}:${sk.skillId}`;
+        // (multiply_three_numbers' Pre-skill check holds the skill twice - its own Task in the title, the plain one among the checks)
+        const key = `${sk.categoryId}:${sk.skillId}${sk.skillId === 'multiply_three_numbers' && sk.opts && sk.opts.mtForm ? `?${sk.opts.mtForm}` : ''}`;
         if (!firstQ.has(key)) {
             let q = null;
             try { q = generateQuestionFor({ category: sk.categoryId, skill: sk.skillId, opts: sk.opts, seed: n.seed, itemIndex: 0 }); } catch (e) { q = null; }
@@ -5385,10 +5389,13 @@ async function buildRoleSheet(n, metaOf) {
     }
     const numberLine = nline ? drawNumberLine(nline, items.some((it) => nline.keys.has(String(it.skill))) ? items.filter((it) => nline.keys.has(String(it.skill))) : items, n.size, header) : null;
     if (Array.isArray(input.skills) && n.role !== 'lesson') {
+        const was = input.skills.map((x) => x && x.iCan);
         retitleByDealt(input.skills, items, n);
         nameDealtLevels(input.skills, items);
-        const t = input.targetSkill && input.skills.find((x) => x && x.categoryId === input.targetSkill.categoryId && x.skillId === input.targetSkill.skillId);
-        if (t && t.iCan) input.targetSkill = Object.assign({}, input.targetSkill, { iCan: t.iCan });
+        const ti = input.targetSkill ? input.skills.findIndex((x) => x && x.categoryId === input.targetSkill.categoryId && x.skillId === input.targetSkill.skillId) : -1;
+        const t = input.skills[ti];
+        // (only a title the deal changed: a check can hold the target's own id at other options, multiply_three_numbers)
+        if (t && t.iCan && t.iCan !== was[ti]) input.targetSkill = Object.assign({}, input.targetSkill, { iCan: t.iCan });
     }
     let plan = mod.plan(input);
     // (critic cbt r3 m1: a role that PLACES fewer count rows than it was dealt - the Opener drew 2s to 5s at M, 2s to 4s at L, of
