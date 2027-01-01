@@ -58,7 +58,7 @@ import { isRound, roundLineSvg, roundLineMm, roundLinePad } from '../lesson-arch
 import { isWordBar, chartStepsOf } from '../lesson-arch/story.js';
 import { winShare } from '../lesson-arch/grid.js';
 import { EXAMPLE_KEYS, reflowsAt, stateGroups, kindOf, generalStep, namedSteps, stepMarker, phase0On, stripStepsFor } from '../lesson-pages/common.js';
-import { pickExample, pickSecond, otherExamples, chartLayout, stateItems, finalItems, secondItems, sameFactForms, chartPage } from '../lesson-pages/chart.js';
+import { pickExample, lessonExample, pickSecond, otherExamples, chartLayout, stateItems, finalItems, secondItems, sameFactForms, chartPage } from '../lesson-pages/chart.js';
 import { vocabItem, vocabOrder } from '../lesson-pages/vocab.js';
 import { warmShape } from '../lesson-pages/warm-up.js';
 import { pickWeDo, stepsItem } from '../lesson-pages/we-do.js';
@@ -77,7 +77,7 @@ export const ROLE_ID = 'lesson';
  * The lesson skill's cells are drawn as Guided cells (level 2-3: heads, grey boxes) as well as
  * Independent ones, so they are measured at their tallest; a Warm-up cell is drawn at level 1.
  */
-export const MEASURE_LEVEL = (poolId) => (poolId === 'main' ? 3 : 1);
+export const MEASURE_LEVEL = (poolId) => (poolId === 'main' || poolId === 'xtries' ? 3 : 1);
 export const PROBE = 16;
 
 /* ============================================================================ the pools */
@@ -93,7 +93,7 @@ export function sources(skills, helpers = {}) {
     // (lesson 2 E24b / E31, lead's order 2026-11-08: a main ref with a `hardAvoid` - lesson 2 alone - gives its case pools the
     // WHOLE main ref, its avoid keys and hard bounds too, so a case example is never a fact the pack spent; absent: as before)
     const caseRef = (k) => (Array.isArray(main.hardAvoid) ? [Object.assign({}, main, data[k].ref)] : null);
-    const extra = EXAMPLE_KEYS.filter((k) => data && data[k] && data[k].ref).map((k) => caseRef(k) ? { id: `x${k}`, skills: caseRef(k) } : ({
+    const extra = ['example', 'tries', ...EXAMPLE_KEYS].filter((k) => data && data[k] && data[k].ref).map((k) => caseRef(k) ? { id: `x${k}`, skills: caseRef(k) } : ({
         id: `x${k}`, skills: [Object.assign({ categoryId: main.categoryId, skillId: main.skillId }, main.opts ? { opts: main.opts } : {}, main.minTop !== undefined ? { minTop: main.minTop } : {}, main.maxTop !== undefined ? { maxTop: main.maxTop } : {},
             // (a refreshed part avoids every other part's problems, its case pools too: LR-18)
             Array.isArray(main.avoidTexts) ? { avoidTexts: main.avoidTexts } : {}, data[k].ref)],
@@ -113,7 +113,7 @@ export function counts(pools, input) {
     for (const [id, s] of Object.entries(shape)) out[id] = s.k * (s.rows || 1);
     // (split rows per kind may fall back to the shared row in `plan`: deal enough for either)
     if (Object.values(shape).some((s) => s.split)) for (const [id, s] of Object.entries(warmShape(pools, Object.assign({}, input, { _warmShared: true })))) out[id] = Math.max(out[id] || 0, s.k * (s.rows || 1));
-    for (const id of Object.keys(pools)) if (/^x/.test(id)) out[id] = 3;
+    for (const id of Object.keys(pools)) if (/^x/.test(id)) out[id] = id === 'xtries' ? 6 : 3;   // (`tries`: three Guided facts the chart does not work)
     return out;
 }
 
@@ -170,7 +170,7 @@ export function extras(input = {}) {
     const lesson = input.lesson || {};
     const data0 = lesson.data || null;
     const main = poolItems(input, 'main');
-    const ex = pickExample(main, data0, { variant: lesson.variant });
+    const ex = lessonExample(input, data0, lesson.variant);
     const data = chartDataOf(fitLessonData(data0, ex), ex);
     // (a bar story with the lesson's own chart steps: the Steps zone and strip name those steps)
     const steps = ex ? (data && Array.isArray(data.chartSteps) && isWordBar(ex) ? chartStepsOf(ex, data) : workedStepsOf(ex)) : [];
@@ -178,7 +178,7 @@ export function extras(input = {}) {
     // (lf-ops A28: a provider with `lessonChart: false` keeps its Steps zone and strip but draws no anchor chart)
     if (ex && lessonChartAllowed(ex)) out.push(...stateItems(ex, data));
     const { ex2, ex3, ex4 } = otherExamples(input, ex, data);
-    if (ex2 && lessonChartAllowed(ex2)) out.push(...secondItems(ex2));
+    if (ex2 && lessonChartAllowed(ex2) && !(data && data.timesTable)) out.push(...secondItems(ex2));
     // Lessons r2-r3: the other examples whole (the chart shows them when the second example's row
     // of states does not fit), the third and fourth cases where the lesson names them (rounding:
     // ends in 5; the 90s round up to 100).
@@ -187,7 +187,7 @@ export function extras(input = {}) {
     // forms it deals ("the same fact, written another way"), so every form on the practice pages
     // has been modelled.
     const mixFinals = ex && !ex2 && ex.q && ex.q.divMix ? sameFactForms(ex) : [];
-    out.push(...finalItems(mixFinals.length ? mixFinals : [{ it: ex2, label: lab('second') }, { it: ex3, label: lab('third') }, { it: ex4, label: lab('fourth') }]));
+    out.push(...finalItems(mixFinals.length ? mixFinals : [{ it: ex2, label: lab('second') }, { it: ex3, label: lab('third') }, { it: ex4, label: lab('fourth') }].map((x) => (data && data.timesTable ? Object.assign(x, { table: data.timesTable }) : x))));
     // (lf-partopts: `lesson.partN.vocab` - the teacher's word count, 0 = no Vocabulary band; absent: the lesson's own)
     const vN = lesson.partN && Number.isFinite(lesson.partN.vocab) ? lesson.partN.vocab : null;
     // (at 0 the full match is still measured, flagged off: the Parts table probes the words back - roles/lesson.js sheetOffers)
@@ -368,7 +368,7 @@ function planOnce(input = {}) {
     const lesson = input.lesson || {};
     const data0 = lesson.data || null;
     const main = poolItems(input, 'main');
-    const example = pickExample(main, data0, { variant: lesson.variant });
+    const example = lessonExample(input, data0, lesson.variant);
     const data = chartDataOf(fitLessonData(data0, example), example);
     const exSteps = example ? stripStepsFor(example, workedStepsOf(example), data) : [];
     const target = input.targetSkill ? [input.targetSkill] : (input.skills || []).slice(0, 1);

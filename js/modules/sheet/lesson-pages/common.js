@@ -144,6 +144,17 @@ export function namedSteps(steps, data, { general = false } = {}) {
 /** A step marker: the outlined circle and its numeral in the lesson accent (INK-30, BD-4). */
 export const stepMarker = (n) => `<em class="mq-lnum" data-mq-accent>${n}</em>`;
 
+/**
+ * A times-table lesson (`data.timesTable`): `items` without the facts `shown` already holds, turned round or not - the table has
+ * eleven facts, so the chart's 7 x 6 would come back as a try. Every other lesson's items are returned as they are.
+ */
+export function freshFacts(items, shown, data) {
+    if (!(data && data.timesTable)) return items;
+    const pair = (it) => operandsOf((it && it.q) || {}).map(Number).sort((a, b) => a - b).join('x');
+    const seen = new Set(shown.filter(Boolean).filter((it) => !/÷/.test(String((it.q && it.q.text) || ''))).map(pair));
+    return items.filter((it) => { const k = pair(it); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
 /** A band of a banded page, with its height. */
 export const band = (h, section, grow = null) => ({ h, sections: Array.isArray(section) ? section : [section], grow });
 /** The tallest measured cell of a set at `cols` (mm, + 1 for the grid rules); 0 when unmeasured. */

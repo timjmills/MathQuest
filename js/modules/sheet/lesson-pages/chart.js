@@ -14,6 +14,7 @@ import { stepIcon } from '../lesson-icons.js';
 import { numberWords } from '../cells/words.js';
 import { CASE_TESTS } from '../lesson-arch/index.js';
 import { factMarks, panelHops } from '../lesson-arch/fact.js';
+import { timesMarks } from '../lesson-arch/times.js';
 import { checkStackOf } from '../lesson-arch/column.js';
 import { roundState, isRound, chartLineMmOf } from '../lesson-arch/line.js';
 import { pvNumberOf, isExpand, expandState } from '../lesson-arch/pv.js';
@@ -119,6 +120,23 @@ export function pickExample(items, data, opt = {}) {
 }
 
 /**
+ * The example of a lesson (the chart page's and the lesson sheet's are one). A times-table lesson (`example.groups`: how many
+ * groups each step of a run opens on) takes it from its own pool, `xexample`: `variant` picks the groups, and a lesson of the
+ * 6 times-table never opens on 6 x 6, where the groups and the group size look alike.
+ */
+export function lessonExample(input, data, variant) {
+    const main = poolItems(input, 'main');
+    const runs = data && data.example && Array.isArray(data.example.groups) ? data.example.groups : null;
+    const own = runs ? poolItems(input, 'xexample').filter((it) => workedStepsOf(it).length >= 2) : [];
+    if (!own.length) return pickExample(main, data, { variant });
+    const groupsOf = (it) => Number(operandsOf(it.q || {})[0]);
+    const v = Number.isFinite(Number(variant)) ? Math.abs(Math.floor(Number(variant))) : 0;
+    const t = Number(data.timesTable);
+    const want = [runs[v % runs.length], ...[...runs].sort((a, b) => a - b)].filter((g) => g !== t);
+    return own.find((it) => groupsOf(it) === want[0]) || own.find((it) => groupsOf(it) !== t) || own[0];
+}
+
+/**
  * The chart's SECOND worked example (lessons r1): the other case the practice pages deal - the big
  * number second, a 0 in the ones, a number that rounds down - with as many steps as the first.
  */
@@ -199,6 +217,8 @@ export function stateDrawing(it, steps, groups, k, c) {
         if (it.q.cell.template === 'pv-times' && c.chartStack) payload.stacked = true;
         let html = t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k }));
         if (it.q.cell.template === 'fact') html = factMarks(html, it, steps, groups, k, !!c.hops);
+        // (`timesTable`, lesson data: a times-table lesson's example is worked on its array - lesson-arch/times.js)
+        if (it.q.cell.template === 'fact' && c.timesTable) html = timesMarks(html, it, groups, k, c.timesTable, { cols: c.timesCols });
         return unslot(html);
     }
     // A count row (F5, lf-algebra r8 via the lead): state k draws the marks of steps 1..k in trace (`traceSlots`, as the Scripted
@@ -264,7 +284,7 @@ export function stateItems(example, data) {
     const groups = head.length ? groups0.map((g) => Object.assign({}, g, { steps: g.steps.map((i) => i + 1) })) : groups0;
     const named = namedSteps(steps, data);
     const { variant } = chartLayout(groups.length, data);
-    const drawing = (k, c) => stateDrawing(example, steps, groups, k, data && data.chartWorkLast ? Object.assign({}, c, { chartWorkLast: true }) : c);
+    const drawing = (k, c) => stateDrawing(example, steps, groups, k, data && (data.chartWorkLast || data.timesTable) ? Object.assign({}, c, data.chartWorkLast ? { chartWorkLast: true } : {}, data.timesTable ? { timesTable: data.timesTable } : {}) : c);
     // Lessons r1: a closing step that draws nothing ("Check: add back") is not squeezed into the
     // last panel: it gets a line of its own under the panels, its words beside its name.
     const marked = (i) => ((steps[i] && steps[i].marks) || []).length > 0;
@@ -370,7 +390,8 @@ export function finalItems(list) {
             const cols = (o && o.cols) || 2;
             // The line as long as the column allows (two across: 70 mm; three across, lessons r3:
             // the 90s -> 100 beside the other two, 38 mm) - drawn to the width on purpose.
-            const c2 = isRound(x.it) ? Object.assign({}, c, { chartLineMm: chartLineMmOf('col', cols, c.size) }) : c;
+            const c1 = x.table ? Object.assign({}, c, { timesTable: x.table, timesCols: cols }) : c;
+            const c2 = isRound(x.it) ? Object.assign({}, c1, { chartLineMm: chartLineMmOf('col', cols, c.size) }) : c1;
             return `<div class="mq-cfinal"><div class="mq-cfinal-h"><b>Another example:</b>${x.label ? ` <span>${esc(x.label)}</span>` : ''}</div>`
                 + `<div class="mq-cdraw" style="zoom:${z}">${finalDrawing(x.it, c2)}</div></div>`;
         },
@@ -397,7 +418,9 @@ function finalDrawing(it, c) {
     const t = stepTemplateOf(it);
     if (t && it.q.cell.template !== 'fact') {
         const merged = groups.map((g) => ({ marks: g.marks })).concat([{ marks: [] }]);
-        return unslot(t.stepState(Object.assign({}, it.q.cell.payload || {}), merged, groups.length, Object.assign({}, ctx, { step: groups.length })));
+        const html = t.stepState(Object.assign({}, it.q.cell.payload || {}), merged, groups.length, Object.assign({}, ctx, { step: groups.length }));
+        // (a times-table lesson's division fact: the same array, its rows counted)
+        return unslot(c.timesTable ? timesMarks(html, it, groups, groups.length - 1, c.timesTable, { cols: c.timesCols }) : html);
     }
     return stateDrawing(it, steps, groups, groups.length - 1, c);
 }
@@ -718,4 +741,4 @@ export function chartSizingOf(chartRes) {
     return { mode: sz.mode, zoom: sz.zoom, fallback: !!sz.fallback, ok: sz.ok !== false };
 }
 
-export default { chartSizingOf, pickExample, pickSecond, otherExamples, stateDrawing, chartLayout, stateItems, finalItems, finalDrawing, secondItems, sameFactForms, chartPage };
+export default { chartSizingOf, pickExample, lessonExample, pickSecond, otherExamples, stateDrawing, chartLayout, stateItems, finalItems, finalDrawing, secondItems, sameFactForms, chartPage };

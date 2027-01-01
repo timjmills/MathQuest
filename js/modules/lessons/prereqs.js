@@ -98,6 +98,10 @@ export function skillRef(entry) {
     if (entry.minOperand !== undefined) ref.minOperand = entry.minOperand;
     // `noTurnaround` (opt-in, multiply_three_numbers): a Warm-up of two sources never prints a fact twice, turned round or not.
     if (entry.noTurnaround) { ref.noTurnaround = true; ref.crossTurn = true; }
+    // `instructionKey` (opt-in): the Warm-up's own, shorter instruction, so the band keeps to one line.
+    if (entry.instructionKey) ref.instructionKey = entry.instructionKey;
+    // `mostAcross` (opt-in): the most cells of this source a Mixed page sets side by side ("144 ÷ 12 = ___" needs two).
+    if (entry.mostAcross) ref.mostAcross = entry.mostAcross;
     return ref;
 }
 

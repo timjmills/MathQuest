@@ -1075,7 +1075,11 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
         // (chart blanks r8 N1: a band-100 practice grid's search throws quietly; only an item no try could deal logs it)
         let _rowsErr = null;
         const pass = (rotate, relaxLast, soft, words = true) => {
-            let got = null, altCw = null;
+            let got = null, altCw = null, turned = null, unseen = null, unseenTurned = null;
+            // (`turnSpare`: a fact is known by its two numbers in order - `cellPayload` is merged after the deal, so a kept fact's
+            // signature is not its candidate's)
+            const factKey = (c) => `fact:${key}:${refOperands(c).join(',')}`;
+            const held = (c) => seen.has(signature(c)) || (!!sk.turnSpare && seen.has(factKey(c)));
             for (let k = 0; k <= tries; k++) {
                 const seed = (runSeed + i + 7919 * k) >>> 0;
                 let cand = null;
@@ -1114,7 +1118,17 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
                 // (a detailed pack's sheet - `edgeLast` / `onlyKeys`: its places are solved for its edge case, the square that ends
                 // the page, E24b - keeps its own deal; the pack's rows are laid by its own shape)
                 if (k < tries && !sk.edgeLast && !Array.isArray(skH.onlyKeys) && !turnFitsTwo(cand, sk)) { if (!got) got = cand; continue; }
-                if (strict && !refAccepts(skR, cand, key, seen, kept, pg, rowK, words)) continue;
+                if (strict && !refAccepts(skR, cand, key, seen, kept, pg, rowK, words)) {
+                    // (`turnSpare`, a times-table lesson: eleven facts a table, so the twelfth place of a page takes a fact turned
+                    // round - 6 x 4 after 4 x 6 - never the same fact again)
+                    if (sk.turnSpare && !turned && !held(cand) && refAccepts(Object.assign({}, skR, { noTurnaround: false }), cand, key, seen, kept, pg, rowK, words)) turned = cand;
+                    // (none left: a fact an earlier page printed still beats one this page already holds)
+                    if (sk.turnSpare && !held(cand)) {
+                        if (!unseen && refAccepts({ minOperand: sk.minOperand, noTurnaround: true }, cand, key, seen, kept, pg, rowK, words)) unseen = cand;
+                        if (!unseenTurned && refAccepts({ minOperand: sk.minOperand }, cand, key, seen, kept, pg, rowK, words)) unseenTurned = cand;
+                    }
+                    continue;
+                }
                 // (R5, lf-engine P1b: when a detailed pack's pool is spent and the soft floors are dropped, a chart example -
                 // or its turn - and an item already on this page are still the last thing taken: lesson 3a dealt the chart's
                 // 2 x 3 again, turned, on Practice 1 at 7 of 25 seeds. `chartKeys`: the chart's keys, a detailed pack only.)
@@ -1140,8 +1154,10 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
                     continue;
                 }
                 got = cand;
-                if (!seen.has(signature(cand))) break;
+                if (!held(cand)) break;
             }
+            turned = turned || unseen || unseenTurned;
+            if (turned && (!got || held(got) || !refAccepts(sk, got, key, seen, kept, pg, rowK, words))) got = turned;
             if (altCw && got && got !== altCw && (seen.has(signature(got)) || chartGivesAway(got, seen))) got = altCw;
             // (lead ruling 2026-11-14: a window that prints another window's missing number is never dealt, the last try too)
             if (got && chartGivesAway(got, _cwAll(seen))) got = null;
@@ -1177,6 +1193,7 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
         // (`sectionLabel` on the ref: the Mixed page names the item's band by it - the detailed lesson maker)
         if (sk.sectionLabel) q = Object.assign({}, q, { sectionLabel: String(sk.sectionLabel) });
         seen.add(signature(q));
+        if (sk.turnSpare) seen.add(`fact:${key}:${refOperands(q).join(',')}`);
         if (sk.chartTop && !sk.chartUse) { const id = partnerKey(q, sk); if (id) seen.add(id); }
         { const cw = chartOfQ(q); if (cw && !(q.cwExample && _cwModelGaps)) { const k = cwKey(cw, !!q.cwExample || (_cwShowFirst && !_cwAll(seen).size)); seen.add(k); _cwSheet.get(cwRun).add(k); } }
         // (an `lr6Names` ref counts a story person twice on the page as relaxed too, so the next seed is tried)
@@ -1874,7 +1891,8 @@ function hostItem(g, sectionIndex, size, { supports: withSupports = true, mix = 
     let template;
     if (resolved) {
         template = resolved.template;
-        q.cell = { template, payload: resolved.payload, v: 1 };
+        // (`cellPayload` on a lesson's ref whose cell is built here, not by its generator: a times-table lesson's facts)
+        q.cell = { template, payload: !q0.cell && g.skill && g.skill.cellPayload ? Object.assign({}, resolved.payload, g.skill.cellPayload) : resolved.payload, v: 1 };
     } else {
         template = 'legacy';
         const cls = getSkillPrintSize(q0.skillId || '', q0.printFormat || '');
@@ -5555,6 +5573,9 @@ async function buildLesson(n, metaOf) {
     if (data0 && data0.distinctAnswer) flags.distinctAnswer = true;
     if (data0 && data0.maxSmall !== undefined) flags.maxSmall = data0.maxSmall;
     if (data0) flags.noTurnaround = true;
+    // (`cellPayload`, lesson data: fields of the lesson's own cells - a times-table lesson's arrays count by its table)
+    if (data0 && data0.cellPayload) flags.cellPayload = data0.cellPayload;
+    if (data0 && data0.turnSpare) flags.turnSpare = true;
     let sk = Object.keys(flags).length ? Object.assign({}, sk0b, flags) : sk0b;
     // Practice-page supports a lesson never draws (critic visual-quality r2 N1): the blank family chart is working
     // space for the practice pages; on the lesson's model, steps and guided frames it crowds the step column off
@@ -5567,7 +5588,10 @@ async function buildLesson(n, metaOf) {
     }
     if (sk !== sk0b) n = Object.assign({}, n, { sections: [Object.assign({}, n.sections[0], { skills: [sk] }), ...n.sections.slice(1)] });
     const meta = metaOf(sk);
-    const data = recordOf(sk);
+    const data1 = recordOf(sk);
+    // (`atVariant`, a times-table lesson: fields one step of a run takes instead, by its step number)
+    const own = data1 && data1.atVariant ? data1.atVariant[n.lessonVariant !== null && n.lessonVariant !== undefined ? n.lessonVariant : data1.variant] : null;
+    const data = own ? Object.assign({}, data1, own) : data1;
     // LR-17 (plan §8b, lead D1): a lesson whose record declares `prereqs` opens with its PREREQUISITE CHECK - one
     // question per prerequisite, drawn by sheet/roles/pre-skill-check.js with each question's route - and its
     // lesson sheet drops the Warm-up (the check is the warm-up). Every other lesson keeps its Warm-up.
@@ -5601,6 +5625,8 @@ async function buildLesson(n, metaOf) {
     const nz = Object.assign({}, n, { size });
     const lessonInput = { data, warmSkills, tagLine, number: lessonNo };
     if (n.lessonVariant !== null && n.lessonVariant !== undefined) lessonInput.variant = n.lessonVariant;
+    // (a library lesson of a run printed by its id: its own place in the run)
+    else if (data && Number.isFinite(data.variant)) lessonInput.variant = data.variant;
     // (lf-partopts: the counts the lesson role reads - chart examples, vocabulary words, Remember, We Do cells, rows)
     const partN = lessonPartN(po);
     if (partN) lessonInput.partN = partN;
@@ -5885,9 +5911,11 @@ async function buildLesson(n, metaOf) {
     const buildMixed = (seed, avoid = (r) => r, avoidTexts = practiceTexts) => {
         const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef) : withinChart(cwPieces ? shortPartners(earlierSkills(sk, 2)) : earlierSkills(sk, 2)));
         const withSkills = (packNums ? withSkills0.map((w) => Object.assign({}, w, { avoidKeys: packNums.slice(), tries: Math.max(200, Number(w.tries) || 0), lr6: true })) : withSkills0).map(avoid);
+        // (`mixedOpts`, lesson data: options the lesson's skill takes on its Mixed page alone - a times-table lesson's arrays stop here)
+        const mixedSk = data && data.mixedOpts ? Object.assign({}, practiceSk, { opts: Object.assign({}, practiceSk.opts, data.mixedOpts) }) : practiceSk;
         // The mixed page (sheet/lesson-pages/mixed.js, the shared builder, §8c).
         const mixedOf = (partners) => buildSheetInner(mixedRequest({
-            common, lookAsked: n.lookAsked, lead: practiceSk, partners, practiceTexts: avoidTexts, packNums,
+            common, lookAsked: n.lookAsked, lead: mixedSk, partners, practiceTexts: avoidTexts, packNums,
             mixedLattice: n.mixedLattice, mixedLeadDrop: n.mixedLeadDrop, seed,
             stripHtml, stripH, packTab: n.packTab, lessonFit: !n.lessonData,
             // (a chart lesson at L: with the Steps strip a second row of windows missed the page by 3 to 8 mm and left a quarter of it empty)

@@ -113,7 +113,9 @@ function packing(poolsIn, input) {
         const twins = a && A.mode === 'side' ? (a.side || []) : [];
         // SIDE: a shelf of [twin | problem] pairs needs an even count of cells the twins fit too.
         const pairK = twins.length ? divisorsDesc(N).find((d) => d <= 6 && d % 2 === 0 && fitsAt(its, d, ctx) && fitsAt(twins, d, ctx)) : 0;
-        const k = pairK || divisorsDesc(N).find((d) => d <= 6 && fitsAt(its, Math.min(d, 6), ctx)) || 1;
+        // (`mostAcross`, a times-table lesson's ref: three facts a row, never six small ones)
+        const most = Math.min(6, ...its.map((it) => Number((((it && it.q && it.q.cell) || {}).payload || {}).mostAcross || ((it && it.skillRef) || {}).mostAcross) || 6));
+        const k = pairK || divisorsDesc(N).find((d) => d <= most && fitsAt(its, Math.min(d, 6), ctx)) || 1;
         const h = Math.max(hMinAt(its, Math.min(k, 6), ctx), pairK ? hMinAt(twins, k, ctx) : 0);
         // The skill's anchor band (SECTIONS, or SIDE when no pair fits): measured by the host.
         const band = a && (A.mode === 'sections' || !pairK) && (a.band || []).length ? Math.max(0, ...a.band.map((x) => anchorHeightMm(x, 1))) : 0;

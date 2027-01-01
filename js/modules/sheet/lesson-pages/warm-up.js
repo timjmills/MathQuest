@@ -220,7 +220,8 @@ export function warmUpBand(env) {
             // Lessons r1: two halves with the SAME instruction ("Subtract." / "Subtract.") print it
             // once, on the band's own strip.
             const t0 = String((parts[0].parts[0] && parts[0].parts[0].text) || '');
-            const sameInstr = parts.length > 1 && t0 && parts.every((p) => String((p.parts[0] && p.parts[0].text) || '') === t0);
+            // (`warmOnStrip`, lesson data: a lone Warm-up skill's instruction stands on the strip too, not on a row under it)
+            const sameInstr = (parts.length > 1 || !!(env.data && env.data.warmOnStrip)) && t0 && parts.every((p) => String((p.parts[0] && p.parts[0].text) || '') === t0);
             if (sameInstr) for (const p of parts) p.parts = p.parts.slice(1);
             const charMm = 0.5 * m.textPt * (25.4 / 72);
             // Tracks as wide as their content (critic SU-C r2 N2 follow-up, H13 width): a narrow

@@ -11,7 +11,7 @@ import { resolveCtx } from '../index.js';
 import { stepIcon } from '../lesson-icons.js';
 import { CASE_TESTS } from '../lesson-arch/index.js';
 import { winShare } from '../lesson-arch/grid.js';
-import { reflowsAt, CL8_MM, namedSteps, stepMarker, hAt, phase0On } from './common.js';
+import { freshFacts, reflowsAt, CL8_MM, namedSteps, stepMarker, hAt, phase0On } from './common.js';
 import { shortestRowMm } from '../part-opts.js';
 import { rowCapMm } from '../layout.js';
 
@@ -51,7 +51,9 @@ export const EQ_EDGE_MM = 1.5;
  */
 export function independentBand({ input, ctx, m, data, main, example, example2, example3, example4, weDo, extrasList, cur, labels, letter }) {
     const used = new Set([example, example2, example3, example4, ...weDo]);
-    const indepPool0 = main.filter((it) => !used.has(it));
+    // (a times-table lesson: never a fact the sheet or its chart shows, and the smallest arrays first, so a row of them fits)
+    const byHeight = (list) => (data && data.timesTable ? list.slice().sort((a, b) => hAt([a], 2) - hAt([b], 2)) : list);
+    const indepPool0 = byHeight(freshFacts(main.filter((it) => !used.has(it)), [...used], data));
     // `independent` (lesson data; the detailed lesson maker, critic r2 R3): the cases the Independent
     // cells must hold, one cell each, first (the Critical Atom's case on every sheet that states it).
     const indepFirst = [];
@@ -62,7 +64,9 @@ export function independentBand({ input, ctx, m, data, main, example, example2, 
         if (hit) indepFirst.push(hit);
     }
     const indepPool = indepFirst.concat(indepPool0.filter((it) => !indepFirst.includes(it)));
-    const icWanted = AUTO_COLS[ctx.size];
+    // (a times-table lesson whose facts carry their dot array: two across, as its Practice page - three cut the array at the border)
+    const arrayed = !!(data && data.timesTable) && indepPool.some((it) => [].concat((it.skillRef && it.skillRef.opts && it.skillRef.opts.support) || []).includes('array'));
+    const icWanted = arrayed ? 2 : AUTO_COLS[ctx.size];
     // One across look on the page (critic R3 N-2): the Guided cells keep a division fact's line
     // beside the sentence, so the Independent band takes only columns where it stays beside.
     const icOpts = [icWanted, 3, 2, 1].filter((c, i, a) => a.indexOf(c) === i && c <= icWanted);
@@ -85,7 +89,7 @@ export function independentBand({ input, ctx, m, data, main, example, example2, 
         if (!inkOk(ic)) inkShort = true;
     }
     const twins = new Map(extrasList.filter((x) => x.lessonIndepOf).map((x) => [x.lessonIndepOf, x]));
-    const hI = hAt(indepPool.slice(0, ic * 3).map((it) => twins.get(it) || it), ic);
+    const hI = hAt(indepPool.slice(0, data && data.timesTable ? ic : ic * 3).map((it) => twins.get(it) || it), ic);
     let indep = [];
     if (Number.isFinite(hI) && hI > 0) {
         // The band's strip is as tall as its label and instruction wrap (critic R2 R-1: a two-line

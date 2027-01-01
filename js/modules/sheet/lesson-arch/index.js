@@ -14,11 +14,12 @@ import * as story from './story.js';
 import * as array from './array.js';
 import * as grid from './grid.js';
 import * as table from './table.js';
+import * as times from './times.js';
 
-export { fact, column, line, pv, story, array, grid, table };
+export { fact, column, line, pv, story, array, grid, table, times };
 
 /** The archetypes built so far, by id. */
-export const ARCHS = Object.freeze({ fact, column, line, pv, story, array, grid, table });
+export const ARCHS = Object.freeze({ fact, column, line, pv, story, array, grid, table, times });
 
 /**
  * The named cases a lesson's examples, Guided cells and Independent cells are chosen by (lesson data `example.test`,
@@ -31,4 +32,4 @@ export const CASE_TESTS = Object.freeze(Object.assign({}, ...Object.values(ARCHS
 const named = Object.values(ARCHS).reduce((n, a) => n + Object.keys(a.CASES).length, 0);
 if (named !== Object.keys(CASE_TESTS).length) throw new Error('lesson-arch: two archetypes name the same case');
 
-export default { ARCHS, CASE_TESTS, fact, column, line, pv, story, array, grid, table };
+export default { ARCHS, CASE_TESTS, fact, column, line, pv, story, array, grid, table, times };

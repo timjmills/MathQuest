@@ -44,7 +44,82 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
     tailLast: true,
 });
 
+// The times-table routine: one teaching for every table, its words, array, earlier facts and mixed partners by the table asked
+// for (`byOption.constant`, prereqs.js optionLesson - the White Rose page sends the skill with its table, so both ways in print
+// the same lesson). The product is counted on an array whose rows are the table's groups (sheet/lesson-arch/times.js).
+// [table, the division table on the Mixed page (0: none taught yet)]
+const TABLE_LESSONS = [[2, 0], [3, 2], [4, 3], [5, 10], [6, 6], [7, 7], [8, 4], [9, 9], [10, 2], [11, 11], [12, 12]];
+const countRow = (n) => ({ step: n, start: 'step', dir: 'up' });
+const tableEntry = ([n, share]) => ({
+    timesTable: n,
+    cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 },
+    vocab: [
+        { word: 'groups', meaning: `5 × ${n} is 5 groups of ${n}`, picture: { kind: 'array', rows: 2, cols: Math.min(n, 5), mark: 'row' } },
+        { word: 'count by', meaning: `say every ${n}th number`, picture: { kind: 'text', text: [1, 2, 3].map((k) => k * n).join(', ') } },
+        { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: `2 × ${n} =`, ans: String(2 * n) } },
+    ],
+    steps: [
+        { icon: 'look', text: 'Read the groups.' },
+        { icon: 'count', text: `Count by ${n}.` },
+        { icon: 'say', text: 'Say the last number.' },
+        { icon: 'write', text: 'Write the product.' },
+    ],
+    // (how many groups the lessons of a run open on, by step number: two steps of one table never open on the same fact)
+    example: { match: 'groups of', groups: n >= 10 ? [6, 6, 6, 6] : n === 7 ? [5, 6, 5, 6] : n === 6 ? [5, 7, 7, 5] : [6, 7, 7, 6], ref: { minOperand: 2, edge: true, edgeTest: `modelOf${n}`, tries: 200 } },
+    // (the Guided cells' own deal: few groups, the table's number second, as the chart's example has it)
+    tries: { ref: { minOperand: 2, edge: true, edgeTest: `fewSecond${n}`, tries: 200, cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 } } },
+    second: { test: `tableFirst${n}`, label: `${n} on top? Still count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirst${n}` } },
+    // (the second 6s and 7s lessons, steps 3 and 8, open on 5 groups and turn a bigger fact, so their Guided arrays stay 2, 3 and
+    // 4 rows and the sheet keeps its Independent row; every other lesson turns a fact of 4 groups)
+    ...(n === 6 || n === 7 ? { atVariant: { [n === 6 ? 3 : 8]: { second: { test: `tableFirstBig${n}`, label: `${n} on top? Still count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirstBig${n}` } } } } } : {}),
+    third: share === n ? { test: 'shareFact', label: `Divide? Count the groups of ${n}.`, ref: { categoryId: 'division', skillId: 'div_facts', opts: { constant: [n] }, edge: true, edgeTest: 'shareFact' } }
+        : { test: `pastFive${n}`, label: `Know 5 × ${n}? Count on from ${5 * n}.`, ref: { minOperand: 2, edge: true, edgeTest: `pastFive${n}` } },
+    // (one Warm-up: the count itself, a full-width row - a second band sent Guided Practice to another page)
+    skills: [{ key: 'multiplication:count_by_tables', opts: { rows: [countRow(n)] }, instructionKey: 'missing-many', why: `Counting by ${n} says the ${n} times-table in order.` }],
+    mixWith: [share ? { key: 'division:div_facts', opts: { constant: [share] }, minOperand: 2, ...(share >= 10 ? { mostAcross: 2 } : {}) } : { key: 'addition:add_facts', opts: { band: 20 } }],
+});
+
 export const ROUTINES = Object.freeze({
+    // ------------------------------------------------------------- The times-tables (Y2.B5, Y3.B3, Y4.B4; 3.OA.C.7)
+    'mult-table': {
+        archetype: 'fact',
+        cases: ['turned fact: the table number is written first', 'division fact of the same table'],
+        concepts: [
+            { id: 'groups', text: 'A times fact is equal groups.' },
+            { id: 'count-by', text: 'Count by the group size, once for each group.' },
+            { id: 'turn', text: 'Turn the fact round: the product is the same.' },
+        ],
+        vocab: [
+            { word: 'groups', meaning: '3 × 5 is 3 groups of 5', picture: { kind: 'array', rows: 3, cols: 5, mark: 'row' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: '3 × 5 =', ans: '15' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Read the groups.' },
+            { icon: 'count', text: 'Count by the group size.' },
+            { icon: 'say', text: 'Say the last number.' },
+            { icon: 'write', text: 'Write the product.' },
+        ],
+        chant: '',
+        format: {
+            kind: 'numbered steps with icons',
+            why: 'Four short actions said in order on one picture, the array; the fact itself is the Say band, so a chant would only repeat it.',
+        },
+        example: { match: 'groups of' },
+        // (a times fact by 0 or 1 is its own lesson, Y4.B4.S11)
+        minOperand: 2,
+        timesTable: true,
+        turnSpare: true,
+        guided: ['fewSecond', 'fewGroups', 'fewSecond'],
+        warmOnStrip: true,
+        growAll: true,
+        mixedOpts: { support: [] },
+        cellPayload: { guideCue: 'array', mostAcross: 3 },
+        // (the step is named "Count by 6." over its words: "5 times: 6, 12, 18, 24, 30.")
+        words: [{ from: '^Count by \\d+, (\\d+) times', to: '$1 times' }],
+        practiceBlocks: [{ shape: [12, 3] }],
+        // (an array beside each fact: two columns)
+        byOption: { support: { array: { practiceBlocks: [{ shape: [8, 2] }] } }, constant: Object.fromEntries(TABLE_LESSONS.map((t) => [t[0], tableEntry(t)])) },
+    },
     // ------------------------------------------------------------- Multiply three numbers (lane lf-algebra, 2026-11-20)
     // multiply-three card (signed): Y4.B4.S13, 3.OA.B.5 associative property; lesson shape A2 / fact.
     'mult-three-easy-pair': {
@@ -585,7 +660,34 @@ export const ROUTINES = Object.freeze({
     ROUTINES['mult-three-easy-pair'].byOption = { mtForm: { both: pick(ROUTINES['mult-three-two-ways']), missing: pick(ROUTINES['mult-three-missing']) } };
 }
 
+// The times-table small steps: [step, table, drawn with arrays] (data/curriculum/links: the options each step sends).
+const TABLE_STEPS = [
+    ['Y2.B5.S9', 2], ['Y2.B5.S13', 10], ['Y2.B5.S15', 5],
+    ['Y3.B3.S6', 3], ['Y3.B3.S8', 3], ['Y3.B3.S9', 4], ['Y3.B3.S11', 4], ['Y3.B3.S12', 8], ['Y3.B3.S14', 8],
+    ['Y4.B4.S2', 6, true], ['Y4.B4.S3', 6], ['Y4.B4.S4', 9, true], ['Y4.B4.S5', 9], ['Y4.B4.S7', 7, true], ['Y4.B4.S8', 7], ['Y4.B4.S9', 11], ['Y4.B4.S10', 12],
+];
+const TABLE_PREREQS = 'The times-table lessons open with a Warm-up (the count by the table, an earlier table) until their Prerequisite Check is written (LR-17).';
+
 export const LESSONS = Object.freeze({
+    ...Object.fromEntries(TABLE_STEPS.map(([id, n, array]) => [id, {
+        routine: 'mult-table',
+        practice: { skill: 'multiplication:mult_facts', opts: array ? { constant: [n], support: ['array'] } : { constant: [n] } },
+        teach: { variant: Number(id.split('.S')[1]) },
+        prereqsPending: TABLE_PREREQS,
+        warmup: tableEntry(TABLE_LESSONS.find((t) => t[0] === n)).skills,
+        mixWith: tableEntry(TABLE_LESSONS.find((t) => t[0] === n)).mixWith,
+    }])),
+    'skill:multiplication:mult_facts': {
+        routine: 'mult-table',
+        practice: { skill: 'multiplication:mult_facts' },
+        defaultFor: true,
+        prereqsPending: TABLE_PREREQS,
+        warmup: [
+            { key: 'counting:number_seq_fill', opts: { step: 5, dir: 'forward', shape: 'box' }, why: 'Skip counting by 5s: a times fact is a count by the group size.' },
+            { key: 'addition:add_facts', opts: { band: 20 }, why: 'Equal groups are added.' },
+        ],
+        mixWith: [{ key: 'division:div_facts' }, { key: 'counting:number_seq_fill', opts: { step: 5, dir: 'forward', shape: 'box' } }],
+    },
     'skill:division:div_facts': {
         routine: 'div-think-times',
         practice: { skill: 'division:div_facts' },

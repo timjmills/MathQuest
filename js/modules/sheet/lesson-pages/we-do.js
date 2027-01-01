@@ -6,7 +6,7 @@
 // supplies the data (design/SKILL_CELL_CONTRACT.md §3.9). Moved verbatim from roles/lesson.js (lessons-phase0 0.5: the
 // sample lessons and the detailed lessons render byte-identical). Pure module (SCC-01): no window, no DOM, no Math.random.
 
-import { planItem, gridPart, instructionText, instructionKeyOf, answerOf, operandsOf, opOf, esc, oneKindFirst } from '../roles/compose.js';
+import { planItem, gridPart, instructionText, instructionKeyOf, answerOf, operandsOf, opOf, esc, oneKindFirst , poolItems } from '../roles/compose.js';
 import { resolveCtx } from '../index.js';
 import { NO_STRETCH_ROOM, drawnRowMm, rowCapMm } from '../layout.js';
 import { workedStepsOf, stepTemplateOf } from '../anchors.js';
@@ -20,7 +20,7 @@ import { rowStretches } from '../layout.js';
 import { isWordBar, barNums, msOf } from '../lesson-arch/story.js';
 import { arrTurnOf } from '../lesson-arch/array.js';
 import { winShare } from '../lesson-arch/grid.js';
-import { sigOf, digitsOfOps, kindOf, opKindOf, namedSteps, stepMarker, band, hAt, fitsWidth, hOf, CL8_MM } from './common.js';
+import { freshFacts, sigOf, digitsOfOps, kindOf, opKindOf, namedSteps, stepMarker, band, hAt, fitsWidth, hOf, CL8_MM } from './common.js';
 import { stripHtml } from './practice.js';
 
 /** The full-width Guided rows of a `chartWide` lesson: `guidedRows` 1-4 (1 only when asked), 2 when absent. */
@@ -126,7 +126,8 @@ export function pickWeDo(items, example, data, n, others = []) {
         out.push(it);
     }
     for (const it of order) { if (out.length >= n) break; if (!out.includes(it)) out.push(it); }
-    if (out.length >= 2 && out.every(isFact) && !out.some((it) => CASE_TESTS.bigSecond(it))) {
+    // (a times-table lesson names its three cells - few groups, an array small enough to count: none is swapped for a bigger fact)
+    if (!(data && data.timesTable) && out.length >= 2 && out.every(isFact) && !out.some((it) => CASE_TESTS.bigSecond(it))) {
         const swap = order.find((it) => !out.includes(it) && CASE_TESTS.bigSecond(it) && !out.some((x) => ansOf(x) === ansOf(it)));
         if (swap) out[out.length - 1] = swap;
     }
@@ -254,7 +255,8 @@ function weDoBandOwn(env) {
     const wN = weDoCap(input);
     if (wN === 0) { env.weDo = []; return env; }
     if (wN !== null && wN < gk) { gk = wN; if (stackRows) stackRows = wN >= 2 ? wN : 0; }
-    const weDoPool = main.filter((it) => it !== example2 && it !== example3 && it !== example4);
+    // (`tries`, a times-table lesson: the Guided cells' own pool first, never a fact the chart works)
+    const weDoPool = freshFacts(poolItems(input, 'xtries').slice().sort((a, b) => Number(answerOf(a)) - Number(answerOf(b))).concat(main.filter((it) => it !== example2 && it !== example3 && it !== example4)), [example, example2, example3, example4], data);
     const exOthers = [example2, example3, example4].filter(Boolean);
     let weDo = example ? pickWeDo(weDoPool, example, data, gk, exOthers) : rest.slice(0, gk);
     const gcols = stackRows ? 2 : colsFor(weDo.length || 1);
