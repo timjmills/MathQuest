@@ -2218,7 +2218,9 @@ async function measureDocument() {
             for (const a of [...dst.attributes]) if (!src.hasAttribute(a.name)) dst.removeAttribute(a.name);
             for (const a of [...src.attributes]) if (dst.getAttribute(a.name) !== a.value) dst.setAttribute(a.name, a.value);
         }
-        const sheets = [...document.querySelectorAll('link[rel~="stylesheet"], style')].filter((n) => !d.contains(n));
+        // (a link with no href yet - the lazily loaded pupil stylesheets - fires neither load nor error: waiting for it held every
+        // session's first print for the full 4 s below; it joins the signature, and the frame, once it has an href)
+        const sheets = [...document.querySelectorAll('link[rel~="stylesheet"], style')].filter((n) => !d.contains(n) && (n.tagName !== 'LINK' || n.getAttribute('href')));
         const sig = sheets.map((n) => (n.tagName === 'LINK' ? `L${n.href}|${n.media}|${n.disabled}` : `S${n.media}|${n.textContent}`)).join('\n');
         if (sig !== MEASURE_SIG) {
             for (const n of [...d.head.querySelectorAll('link, style')]) n.remove();
@@ -3895,7 +3897,13 @@ async function buildSheetDeal(req = {}) {
      * from the skill's own cell height and never from a whole-page stretch (PG-11). The shares
      * sum to one body, so nothing splits and nothing shrinks (PG-20, PG-21). Returns the item
      * count of each sub-section per page, or null for a section that is not grouped.
+     * SHARED PAGES (2027-01-01): asked for N pages, every page is shared out on its own (`pagePlans`: one entry a page, its
+     * sections in the teacher's order, each with its own grid height and count) and `splitIntoPages` prints them so. Before, each skill's
+     * N rows were placed one skill after another, a page a row: 4 skills on 2 pages printed 5 pages, the first one row tall.
      */
+    const pagePlans = [];
+    const sharedFill = { used: false, asked: 0, lone: new Map() };   // (asked: the pages the grouped sections were asked for; lone: the count a skill alone on its page had before it was filled)
+    const shareFree = n.sections.map((sec) => !!sec.freeRows);
     // (S3: a side section's least is one ROW OF PAIRS as it prints - the twin's own measured
     // pair, two- or four-column, whichever is shorter - not the layout's hMin; a shared page
     // gave a 4-column side row 60 mm for a 100 mm pair, and its steps ran out of the cell)
@@ -3917,6 +3925,7 @@ async function buildSheetDeal(req = {}) {
         // page's share for all (the side pairs' measured rows overran it, the last members went
         // overleaf and page 1 kept 2 problems over a 45 % empty strip: DN-2, PAGEFILL).
         const pageGroups = [];
+        pagePlans.length = 0;
         for (const all of groups.values()) {
             // Lane D R4 (L-DENSITY PG-23, div_facts with three partner sections at S / M / L): DIFFERENT skills sharing a page
             // (not one skill's support split / fade parts), without side anchors too,
@@ -3960,7 +3969,7 @@ async function buildSheetDeal(req = {}) {
             }
             if (cur.length) pageGroups.push({ members: cur, body: pageBody });
         }
-        for (const { members, body } of pageGroups) {
+        const sharePage = ({ members, body }, turn) => {
             // S6 sections: every member keeps room for its anchor band too.
             const band = (si) => (anchorMode === 'sections' && anchorSets[si] ? n.sections[si].anchorMm || 0 : 0);
             const avail = body - members.length * instr;
@@ -4023,6 +4032,7 @@ async function buildSheetDeal(req = {}) {
             });
             members.forEach((si, k) => {
                 const sec = n.sections[si];
+                sec.freeRows = !!shareFree[si];
                 sec.gridH = Math.max(need[k], Math.floor(h[k] * 1000) / 1000);
                 // Lane D R4: layout.js keeps a shared grid's row inside it - for a page shared by DIFFERENT skills (a
                 // support split of one skill, the fade packet's parts, keeps its own column choice)
@@ -4032,8 +4042,111 @@ async function buildSheetDeal(req = {}) {
                     withTwins(si, probesOf(si)), paper, LIVE_W_MM, { size: n.size, look: n.look, header: layoutHeader });
                 out[si] = capFromL(sec, si, L);
             });
+            if (anchorMode === 'off' && !req._noFill) fillShared(members, avail, turn, out, pageGroups.some((g) => g.members[0] !== members[0] && n.sections[g.members[0]].group.id === n.sections[members[0]].group.id));
+        };
+        // one page after another: every page group once, then again from the first until the pages asked for are printed
+        const bodyCont = bodyHeightMm(paper, layoutHeader, { cont: true }) - 1;
+        sharedFill.asked = 0;
+        for (const all of groups.values()) {
+            const own = pageGroups.filter((g) => all.includes(g.members[0]));
+            const pages = Math.max(own.length, ...all.map((si) => n.sections[si].pages || 1));
+            const plans = [];
+            sharedFill.asked += Math.max(...all.map((si) => n.sections[si].pages || 1));
+            // (the first pages last: a section's own `gridH` is then its first page's, as on a one-page sheet)
+            for (let j = pages - 1; j >= 0; j--) {
+                const g = own[j % own.length];
+                sharePage(j < own.length ? g : { members: g.members, body: bodyCont }, Math.floor(j / own.length));
+                plans.unshift(g.members.map((si) => ({ si, count: out[si], gridH: n.sections[si].gridH, freeRows: n.sections[si].freeRows })));
+            }
+            // (a page filled by one skill holds at most twice the fewest problems of the group's other pages: DN-2, no page under half used)
+            const held = plans.map((pg) => pg.reduce((a, x) => a + x.count, 0));
+            const most = 2 * Math.min(...held);
+            for (const pg of plans) for (const x of pg) {
+                const f = sharedFill.lone.get(x.si);
+                if (f && x.count > most) { x.count = Math.max(f.was, most - most % f.cols); out[x.si] = x.count; }   // (whole rows)
+            }
+            if (all.some((si) => (n.sections[si].pages || 1) > 1)) pagePlans.push(...plans);
         }
         return out;
+    };
+    /**
+     * A page shared by DIFFERENT skills whose whole rows leave more than 15 % of it white (two skills at M: one row each, half a
+     * page empty) takes more rows: first each skill's own share at its problems' measured height, then one row at a time
+     * from the page's spare height, the skill furthest below its share first and, on a tie, another skill on each page (`turn`).
+     */
+    const fillShared = (members, avail, turn, out, morePages) => {
+        // (a skill too tall to share stands alone on its page: that page is laid as the skill printed by itself - its own
+        // rows, and the short problems' page fill - never as a one-skill "share", which left three short rows on a white page)
+        if (members.length === 1 && morePages) {
+            const si = members[0], sec = n.sections[si];
+            const L = layoutOf(n.role, Object.assign({}, sec, { gridH: undefined, sharedPage: undefined }), probesOf(si), n, lctx);
+            const cap = capFromL(sec, si, L);
+            if (cap > out[si]) { sharedFill.lone.set(si, { was: out[si], cols: Math.max(1, L.cols) }); sec.gridH = undefined; out[si] = cap; sharedFill.used = true; }
+            return;
+        }
+        if (new Set(members.map((j) => (n.sections[j].skills || []).map((x) => `${x.categoryId}:${x.skillId}`).join(','))).size < 2) return;
+        const lay = (si, gridH, freeRows) => {
+            const sec = n.sections[si];
+            return resolveBandedLayout({ role: n.role, columns: sec.columns, count: 0, floor: sec.floor, gridH, dense: sec.dense, maxCols: sec.maxCols, noCap: sec.noCap, pageCap: sec.pageCap, freeRows, sharedPage: true }, 0,
+                probesOf(si), paper, LIVE_W_MM, { size: n.size, look: n.look, header: layoutHeader });
+        };
+        const now = members.map((si) => { const sec = n.sections[si]; return { si, gridH: sec.gridH, freeRows: !!shareFree[si], L: lay(si, sec.gridH, !!shareFree[si]), cap: out[si] }; });
+        const mm = (L) => L.rows * L.cellH;
+        const used = () => now.reduce((a, x) => a + mm(x.L), 0);
+        const full = () => used() >= 0.85 * avail;
+        const take = (x, gridH, freeRows) => {
+            const L = lay(x.si, gridH, freeRows);
+            const cap = capFromL(n.sections[x.si], x.si, L);
+            if (!(cap > x.cap) || L.clamped || used() - mm(x.L) + mm(L) > avail + 0.001) return false;
+            Object.assign(x, { gridH, freeRows, L, cap });
+            return true;
+        };
+        for (const x of now) if (!full()) take(x, x.gridH, true);
+        for (let k = 0; k < 24 && !full(); k++) {
+            const share = (x) => x.cap / (n.sections[x.si].group.share || 1);
+            const at = (x) => (now.indexOf(x) - turn % now.length + now.length) % now.length;
+            const order = now.slice().sort((a, b) => share(a) - share(b) || at(a) - at(b));
+            // (a two-column grid steps 3, 4, 5, 8 rows: a step of up to three)
+            if (!order.some((x) => [1, 2, 3].some((add) => take(x, Math.ceil(((x.L.rows + add) * x.L.cellH + 1) * 1000) / 1000, x.freeRows)))) break;
+        }
+        if (now.some((x) => x.cap > out[x.si])) sharedFill.used = true;
+        for (const x of now) Object.assign(n.sections[x.si], { gridH: x.gridH, freeRows: x.freeRows }), out[x.si] = x.cap;
+    };
+    /** The sections as their pages print them (`pagePlans`): one section a skill a page, its items the skill's next ones. */
+    const splitIntoPages = (items, anchorsIn, lineSections) => {
+        if (!pagePlans.length) return { items, anchorsIn, lineSections };
+        const shared = new Set(pagePlans.flat().map((x) => x.si));
+        const secs = [], src = [], from = [];
+        const dealt = new Map();
+        const put = (si, extra) => { secs.push(Object.assign({}, n.sections[si], extra)); src.push(si); };
+        const done = new Set();
+        n.sections.forEach((sec, si) => {
+            if (!shared.has(si)) { from.push(0); put(si, {}); return; }
+            // every page of this section's request, in page order, where its first section stands
+            if (done.has(sec.group.id)) return;
+            done.add(sec.group.id);
+            pagePlans.filter((pg) => n.sections[pg[0].si].group.id === sec.group.id).forEach((pg, j) => pg.forEach((x, k) => {
+                const at = dealt.get(x.si) || 0;
+                from.push(at);
+                dealt.set(x.si, at + x.count);
+                put(x.si, { pages: 1, gridH: x.gridH, freeRows: x.freeRows, takes: x.count, ...(j && !k ? { newPage: true } : {}) });
+            }));
+        });
+        const out = [];
+        secs.forEach((sec, k) => {
+            const mine = items.filter((it) => it.section === src[k]);
+            // (the last page of a skill takes what is left, so no problem is ever lost)
+            const last = src.lastIndexOf(src[k]) === k;
+            out.push(...(sec.takes === undefined ? mine : mine.slice(from[k], last ? undefined : from[k] + sec.takes)).map((it) => [it, k]));
+        });
+        out.forEach(([it, k]) => { it.section = k; });
+        const anchors = anchorsIn && Object.assign({}, anchorsIn, {
+            // (a later page shows the skill's next examples, not the first page's again)
+            bySection: src.map((si, k) => { const l = anchorsIn.bySection[si] || []; const r = l.length ? from[k] % l.length : 0; return l.slice(r).concat(l.slice(0, r)); }),
+            bandMm: src.map((si) => anchorsIn.bandMm[si]),
+        });
+        n.sections = secs;
+        return { items: out.map(([it]) => it), anchorsIn: anchors, lineSections: lineSections && src.map((si, k) => (lineSections.includes(si) ? k : -1)).filter((k) => k >= 0) };
     };
     let probesOf = () => [];
 
@@ -4086,11 +4199,13 @@ async function buildSheetDeal(req = {}) {
             // "A page" (or N pages) when no count is given: the page decides the count. The floor
             // only grows as items are added, so the capacity can only fall; the loop settles.
             const pageCount = () => (shared[si] !== null ? shared[si] : capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, probe.items), n, lctx)));
-            let want = sec.count || Math.min(MAX_ITEMS, pageCount() * pagesWanted);
+            // (SHARED PAGES: what its own pages hold, each with its own share)
+            const planned = pagePlans.flat().filter((x) => x.si === si).reduce((a, x) => a + x.count, 0);
+            let want = sec.count || Math.min(MAX_ITEMS, planned || pageCount() * pagesWanted);
             // (a hint that fades down the sheet - q.keepDealOrder, a mixed number's bars on its first items: those are full-width rows
             // and the rest stand two across, so the pages after the first hold twice the count that the full-width rows gave - page 2 of
             // a two-page sheet held one row, print-lint sections PAGEFILL)
-            const fadeWide = pagesWanted > 1 && !sec.count && anchorMode === 'off' && probe.items.length > 1 && probe.items.every((it) => it && it.q && it.q.keepDealOrder)
+            const fadeWide = !planned && pagesWanted > 1 && !sec.count && anchorMode === 'off' && probe.items.length > 1 && probe.items.every((it) => it && it.q && it.q.keepDealOrder)
                 ? probe.items.filter((it) => it.footprint && Number(it.footprint.maxCols) === 1).length : 0;
             const fadeWant = fadeWide > 0 && fadeWide < probe.items.length && pageCount() >= fadeWide ? Math.min(MAX_ITEMS, fadeWide + (pageCount() * pagesWanted - fadeWide) * 2) : 0;
             if (fadeWant) want = fadeWant;
@@ -4446,11 +4561,13 @@ async function buildSheetDeal(req = {}) {
         if (numberLine.warn) notes.push(numberLine.warn);
     }
     retitleByDealt(skills, hostItems, n);
+    const paged = n.role === 'independent' ? splitIntoPages(hostItems, anchorsIn, nline ? [...nline.sections] : null) : { items: hostItems, anchorsIn, lineSections: nline ? [...nline.sections] : null };
+    hostItems = paged.items;
     const input = {
         items: hostItems,
         skills,
-        anchors: anchorsIn,
-        sections: n.sections.map((s) => ({ columns: s.columns, instructionKey: s.instructionKey, floor: s.floor, gridH: s.gridH, sharedPage: s.sharedPage, dense: s.dense, maxCols: s.maxCols, capH: s.capH, noCap: s.noCap, pageCap: s.pageCap, freeRows: s.freeRows, ...(s.capFillCont ? { capFillCont: true } : {}), ...(s.noStretch ? { noStretch: s.noStretch } : {}), ...(s.fillClamped ? { fillClamped: true } : {}) })),
+        anchors: paged.anchorsIn,
+        sections: n.sections.map((s) => ({ columns: s.columns, instructionKey: s.instructionKey, floor: s.floor, gridH: s.gridH, sharedPage: s.sharedPage, dense: s.dense, maxCols: s.maxCols, capH: s.capH, noCap: s.noCap, pageCap: s.pageCap, freeRows: s.freeRows, ...(s.newPage ? { newPage: true } : {}), ...(s.capFillCont ? { capFillCont: true } : {}), ...(s.noStretch ? { noStretch: s.noStretch } : {}), ...(s.fillClamped ? { fillClamped: true } : {}) })),
         ctx: { size: n.size, look: n.look, paper, photocopySafe: n.photocopySafe },
         header,
         form: n.form,
@@ -4460,7 +4577,7 @@ async function buildSheetDeal(req = {}) {
         tabId: n.tabId || '',
         stepStrip: n.stepStrip ? n.stepStrip.html : '',
         // Wave 5.2: only the pages holding a section that asked for the line print it (D8).
-        refSections: nline ? [...nline.sections] : null,
+        refSections: paged.lineSections,
     };
     // (round 9) one letter dealt by the Independent page's rules (`_mpLetter`) is composed as that page is: the deal
     // already holds distinct problems in whole rows, and buildSheet checks the printed page; the role's
@@ -4470,6 +4587,13 @@ async function buildSheetDeal(req = {}) {
     // (lf-ops-props r5, lead ruling (b'): a mixed-class noStretch row has its boundary item(s) dealt again - evenMixedRows)
     const evenRows = evenMixedRows(plan, hostItems, (items) => { input.items = items; return planOf(); }, n);
     plan = evenRows.plan;
+    // (the rows fillShared added never cost a page: a later deal can be taller than the sample the rows were counted on, and two
+    // page groups planned apart may still print on one page. A sheet over the pages asked for is dealt without them too, and
+    // the shorter of the two is kept)
+    if (sharedFill.used && n.sections.every((sec) => sec.group && !sec.count) && plan.pages.length > (plan.sheets ? plan.sheets.length : sharedFill.asked)) {
+        const bare = await buildSheetDeal(Object.assign({}, req, { _noFill: true }));
+        if (bare.pageCount < plan.pages.length) return bare;
+    }
     // Wave 5.2 (critic nl-r4 D1): the number line never adds a page. A page-driven Independent
     // sheet ("a page", no count) whose band pushes a part overleaf (a split section's full-width
     // group under its grid) gives up its last problems, one at a time, until it is the pages it

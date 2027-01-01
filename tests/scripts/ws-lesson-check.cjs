@@ -28,6 +28,7 @@
 // A `soft` finding (a turnaround of another page's item in a skill too small to avoid it) is
 // printed and counted, never failed.
 const path = require('path');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const { open } = require('../lib/ws-harness.cjs');
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; };
@@ -169,8 +170,8 @@ function layoutCheck(page, size, isKey) {
 async function renderDoc(app, html) {
     const sheet = await app.page.browser().newPage();
     await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-    await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' });
-    await sheet.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
+    await SHEET.openBlank(sheet, app.page.url());
+    await SHEET.setSheet(sheet, html);
     await sheet.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
     await sheet.evaluate(() => document.fonts && document.fonts.ready);
     await sheet.emulateMediaType('print');

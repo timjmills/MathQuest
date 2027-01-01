@@ -128,7 +128,7 @@ export const scorePoints = (items) => (items || []).reduce((a, it) => a + (it &&
  * A chunk is one page's worth of one section (from `paginate`). The first chunk of a section may
  * share the page its predecessor ended on when the instruction line and all of its rows fit
  * under what is already there; every later chunk of a section starts a new page (that is what
- * the section's pagination decided). Nothing is ever split (PG-21) and nothing shrinks (PG-20).
+ * the section's pagination decided). `newPage`: the section opens a page (a sheet of several skills over N pages). Nothing is ever split (PG-21) and nothing shrinks (PG-20).
  *
  * @param {{layout: {cellH: number, rows: number}, chunks: Object[], instrMm: number}[]} sections
  * @param {{bodyFirstMm: number, bodyContMm: number}} bodies  body heights of page 1 and pages 2+
@@ -187,13 +187,13 @@ export function placeSections(sections, { bodyFirstMm, bodyContMm }) {
             const shares = s.sharesWith !== undefined && s.sharesWith !== null && cur && ci === 0
                 && cur.parts.length > 0 && cur.parts[cur.parts.length - 1].section === s.sharesWith;
             let heightMm = (shares ? 0 : s.instrMm) + (Number(chunk.anchorMm) || 0) + gridMm;
-            const fitsHere = cur && ci === 0 && cur.usedMm + heightMm <= cur.bodyMm - SAFETY;
+            const fitsHere = cur && ci === 0 && !s.newPage && cur.usedMm + heightMm <= cur.bodyMm - SAFETY;
             // (opt-in `fillRest`, lane lf-algebra 2026-11-21: a part that FOLLOWS its full-width group on the page - practice.js
             // wideFirst, mixed_numbers_intro's bar model fading down the page - was paginated against a whole page, so when all of
             // its rows did not fit under the full-width rows every one went overleaf and the page kept a 66-86 mm strip (lesson M
             // PAGEFILL 37 %). Its first chunk now leaves the rows that fit under the group on this page and the rest start the next.
             // Every section without the flag is placed exactly as before.)
-            if (!fitsHere && s.fillRest && shares && !chunk.blocks && !chunk.anchorMm) {
+            if (!fitsHere && !s.newPage && s.fillRest && shares && !chunk.blocks && !chunk.anchorMm) {
                 const split = splitChunkAt(chunk, s.layout, gridMm, cur.bodyMm - SAFETY - cur.usedMm);
                 if (split) {
                     cur.parts.push({ section: si, chunk: split[0], heightMm: split[0].gridMm });
