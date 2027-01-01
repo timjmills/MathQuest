@@ -239,7 +239,7 @@ Each runs as `node tests/scripts/<script> …`.
 8. **Grade for the host and the new preset?** Recommended: 5, as the two existing presets (between 4.OA.B.4 and 6.NS.B.4).
 9. **Labels above the boxes, not beside them as in the brief's sketch?** Recommended: Above, because ten boxes and a label do not share 172 mm at L.
 
-Signed: (not yet signed)
+Signed: owner (delegated to lead), 2027-01-01
 
 <!-- informational: not signed. Not hashed, not compared, never read by any check. -->
 ## 7b. What the repo offers today (informational, not signed)
