@@ -9,6 +9,7 @@
 //
 // Prints one line per stamp that differs and `ws-lesson-hash: OK` / `FAIL`.
 const fs = require('fs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const path = require('path');
 const crypto = require('crypto');
 const { ROOT, open } = require('../lib/ws-harness.cjs');
@@ -61,8 +62,8 @@ async function sheetsMain() {
         const sheet = await app.page.browser().newPage();
         try {
             await sheet.setViewport({ width: 900, height: 1200 });
-            await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' });
-            await sheet.setContent(r.doc, { waitUntil: 'networkidle0', timeout: 60000 });
+            await SHEET.openBlank(sheet, app.page.url());
+            await SHEET.setSheet(sheet, r.doc);
             await sheet.evaluate(() => document.fonts && document.fonts.ready);
             const st = await sheet.evaluate(() => {
                 const pgs = [...document.querySelectorAll('.ws-page')];

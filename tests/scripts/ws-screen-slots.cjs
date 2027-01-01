@@ -76,6 +76,7 @@
 //
 // Prints one line per doubled skill x host, a count, then `ws-screen-slots: OK` or `FAIL`.
 const fs = require('fs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const path = require('path');
 const { open, listSkills } = require('../lib/ws-harness.cjs');
 
@@ -969,8 +970,8 @@ if (arg('digit-fixture', null)) {
                     const sh = await app.browser.newPage();
                     try {
                         await sh.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-                        await sh.goto(page.url(), { waitUntil: 'domcontentloaded' });
-                        await sh.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
+                        await SHEET.openBlank(sh, page.url());
+                        await SHEET.setSheet(sh, html);
                         await sh.emulateMediaType('print');
                         for (const a of await sh.evaluate(MEASURE_ARRAY_ORIENT, '[data-ws-cell]')) {
                             const v = arrayOrientVerdict(a);

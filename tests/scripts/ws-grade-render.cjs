@@ -134,6 +134,7 @@ const { execFileSync } = require('child_process');
 const { ROOT, open, waitFor, listSkills, renderPrint, hideOverlays } = require('../lib/ws-harness.cjs');
 const G = require('../lib/ws-golden.cjs');
 const FONTS = require('../lib/ws-fonts.cjs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 // MQ_GOLDEN_DUMP=1 writes each hashed canonical DOM beside its PNG (<file>.canon.html), to see why a hash moved
 /** The comparison picture's hash: the same shot with the timer, caret and animations held still (G.STILL_CSS). */
 async function lookOf(page, shoot, file) {
@@ -642,8 +643,8 @@ async function printDoc(page, html, pdfPath) {
     const sheet = await page.browser().newPage();
     try {
         await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-        await sheet.goto(page.url(), { waitUntil: 'domcontentloaded' });   // same origin, so the links resolve
-        await sheet.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
+        await SHEET.openBlank(sheet, page.url());   // same origin, so the links resolve
+        await SHEET.setSheet(sheet, html);
         await sheet.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
         await sheet.evaluate(() => document.fonts && document.fonts.ready);
         const fontWait = await FONTS.awaitFonts(sheet, { faces: ['700 28px Andika', '400 28px Andika'] });   // before check.andika (font-load race)
