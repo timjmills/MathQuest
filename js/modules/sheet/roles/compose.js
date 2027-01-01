@@ -391,7 +391,35 @@ export function answerListOf(v) {
 // (inline, not in the engine stylesheet: the stylesheet travels on every page, and a page with no list stays byte-identical)
 export const answerFrameCls = (place, maxMm = 0) => (place.kind === 'list' || place.word
     ? `mq-frame mq-framelist" style="flex-wrap:wrap;row-gap:3mm;white-space:normal${maxMm ? `;max-width:${maxMm}mm` : ''}` : 'mq-frame');
+/**
+ * An answer that ends in a RING of two printed choices (the ten-times items: "30, 300, one tenth of"): its numbers and its
+ * choices, or null. The pupil fixes it the way the item asks - a number in each place, one choice ringed - never by copying
+ * the words onto a line.
+ */
+export function ringPartsOf(it, correct) {
+    const p = (it && it.template === 'pv-times' && it.q && it.q.cell && it.q.cell.payload) || null;
+    if (!p || p.story || !Array.isArray(p.choices) || !p.choices.length) return null;
+    const parts = String(correct).split(/,\s+/);
+    const ring = parts.pop();
+    if (!p.choices.includes(ring)) return null;
+    const comma = (v) => (/^\d{4,}$/.test(v) ? Number(v).toLocaleString('en-US') : v);
+    // (one width for every number of the item: the line never tells how long its value is)
+    const digits = Math.max(2, ...(p.rows || []).map((r) => String(r.n).replace(/\D/g, '').length));
+    return { numbers: parts.map(comma), digits, choices: p.choices.map(String), ring };
+}
+/** The ring choices of `ringPartsOf` as printed words, each its own place (`<id>-c0` ...). */
+export const ringChoicesHtml = (ring, id, ctx, key) => ring.choices.map((w, i) => {
+    const on = ctx.state === 'answered' && String(((slotOnly(key, `${id}-c${i}`) || {}).slots || {})[`${id}-c${i}`]?.value || '') === w;
+    return `<span data-ws-slot="${id}-c${i}" data-ws-shape="ring" data-ws-graded="0"${on ? ' data-ws-ink="solid"' : ''} style="display:inline-block;white-space:nowrap;font-weight:700;padding:0.6mm 2.4mm;border-radius:999px;border:1.5pt solid ${on ? '#000' : 'transparent'};">${esc(w)}</span>`;
+}).join('');
+
 export function answerPlace(id, correct, it = null, others = []) {
+    const ring = ringPartsOf(it, correct);
+    if (ring) {
+        const slots = Object.fromEntries(ring.numbers.map((v, i) => [`${id}-${i}`, v]));
+        ring.choices.forEach((w, i) => { slots[`${id}-c${i}`] = w === ring.ring ? w : ''; });
+        return { kind: 'list', slots, parts: ring.numbers, digits: ring.numbers.map(() => ring.digits), ring };
+    }
     // (a WORD answer - "hundreds", "tens" - takes the widest line, the same for every word so the line never tells which; it was 2
     // digits wide and the key's "hundreds" ran past it: lf-roles r10, identify Reason It key)
     const width = (v) => (/[0-9]/.test(String(v)) || !/[a-z]/i.test(String(v)) ? Math.max(2, Math.min(6, String(v).replace(/[^0-9]/g, '').length || 2)) : 6);
@@ -461,6 +489,10 @@ export function answerPlaceHtml(place, id, ctx, key) {
     if (place.kind === 'one') return stackSlashFracs(writeLine(id, ctx, key, place.digits));
     // a part and its comma never part; the list wraps under the frame's words in a narrow cell (.mq-framelist)
     const n = place.parts.length;
+    if (place.ring) {
+        return place.parts.map((_, i) => `<span class="mq-framepart" style="display:inline-flex;align-items:flex-end;gap:0.5mm;white-space:nowrap">${writeLine(`${id}-${i}`, ctx, key, place.digits[i])},</span>`).join('')
+            + `<span class="mq-framepart" style="display:inline-flex;align-items:center;white-space:nowrap">${ringChoicesHtml(place.ring, id, ctx, key)}</span>`;
+    }
     if (place.tail) {
         const k = n - 1;
         const terms = place.parts.slice(0, k).map((_, i) => `<span class="mq-framepart" style="display:inline-flex;align-items:flex-end;gap:0.5mm;white-space:nowrap">${writeLine(`${id}-${i}`, ctx, key, place.digits[i])}${i < k - 1 ? ',' : '.'}</span>`).join('');
