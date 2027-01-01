@@ -27,6 +27,7 @@ if (!SKILLS.length) { console.log(`${TOOL}: OK (n/a: no multiplication chart in 
 const SEEDS = Math.max(1, Number(arg('--seeds', 2)) || 2);
 const SIZES = String(arg('--sizes', 'M,L')).split(',').map((x) => x.trim()).filter(Boolean);
 const H = createRequire(import.meta.url)(join(HERE, '..', 'lib', 'ws-harness.cjs'));
+const SHEET = createRequire(import.meta.url)(join(HERE, '..', 'lib', 'ws-sheet-page.cjs'));
 
 const SHAPES = [{}, { winRows: 2, winCols: 3 }, { chart: 'whole', band: 25 }, { chart: 'whole', band: 100 }, { chart: 'whole', band: 144 }];
 const jobs = [];
@@ -82,8 +83,8 @@ try {
             const s = await window.buildSheet({ role: 'reason-it', sections: [{ skills: [{ categoryId: 'multiplication', skillId: a.skill, opts: a.opts }], columns: 'auto' }], size: a.size, look: 'auto', paper: 'A4', seed: a.seed, form: 'A', key: true, anchors: 'off' });
             return '<!doctype html>' + window.sheetDocument(`<div class="pupil">${s.pupilHtml}</div><div class="key">${s.keyHtml}</div>`, 'chart', { paper: 'A4' });
         }, j);
-        if (!sheet) { sheet = await app.browser.newPage(); await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 }); await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' }); await sheet.emulateMediaType('print'); }
-        await sheet.setContent(html, { waitUntil: 'load', timeout: 60000 });
+        if (!sheet) { sheet = await app.browser.newPage(); await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 }); await SHEET.openBlank(sheet, app.page.url()); await sheet.emulateMediaType('print'); }
+        await SHEET.setSheet(sheet, html);
         await sheet.evaluate(() => document.fonts.ready);
         const r = await sheet.evaluate(read);
         problems += r.n;

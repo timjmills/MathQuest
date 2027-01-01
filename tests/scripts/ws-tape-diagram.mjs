@@ -32,6 +32,7 @@ const SEEDS = Math.max(1, Number(arg('--seeds', 24)) || 24);
 const SIZES = String(arg('--sizes', 'M,L')).split(',').map((x) => x.trim()).filter(Boolean);
 if (ROOT !== resolve(join(HERE, '..', '..')) && !process.env.MQ_ROOT) process.env.MQ_ROOT = ROOT;
 const H = createRequire(import.meta.url)(join(HERE, '..', 'lib', 'ws-harness.cjs'));
+const SHEET = createRequire(import.meta.url)(join(HERE, '..', 'lib', 'ws-sheet-page.cjs'));
 
 /** In the page: every part of every tape in `root` -> {t, box, ink} (px). A part is a boxed element (a border or a fill) whose
  *  own text is a number or "?"; the item tabs / letters (data-ws-label) are not parts. */
@@ -109,8 +110,8 @@ try {
             const s = await window.buildSheet({ role: 'independent', sections: [{ skills, columns: 'auto' }], size: a.size, look: 'auto', paper: 'A4', seed: a.seed, form: 'A', key: false, anchors: 'off' });
             return '<!doctype html>' + window.sheetDocument(s.pupilHtml, 'tape', { paper: 'A4' });
         }, { size, seed, mix, MIX });
-        if (!sheet) { sheet = await app.browser.newPage(); await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 }); await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' }); await sheet.emulateMediaType('print'); }
-        await sheet.setContent(html, { waitUntil: 'load', timeout: 60000 });
+        if (!sheet) { sheet = await app.browser.newPage(); await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 }); await SHEET.openBlank(sheet, app.page.url()); await sheet.emulateMediaType('print'); }
+        await SHEET.setSheet(sheet, html);
         const parts = await sheet.evaluate(async (f) => { await document.fonts.ready; return (0, eval)(`(${f})`)(document.body); }, partsOf.toString());
         partsSeen += parts.length;
         if (process.env.TD_DEBUG) for (const p of parts) if (p.box.w - p.ink.w < 30) console.log('DBG', size, seed, mix, p.t, p.box.w.toFixed(1), p.ink.w.toFixed(1));
