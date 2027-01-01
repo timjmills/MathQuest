@@ -24,7 +24,7 @@ Sources:
 
 ## Summary
 
-- Skills mapped: 735 live skills; 626 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
+- Skills mapped: 741 live skills; 632 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
 - Database: 177 CCSS standards K-6 plus 61 lettered parts; 117 Wisconsin Essential Elements K-6.
 - **Full coverage: CCSS 76 of 177 standards FULL, 90 PARTIAL, 11 GAP** (tagged: 166). Counting leaves and lettered parts (217): 103 FULL, 92 PARTIAL, 22 GAP.
 - **Essential Elements: 81 of 117 FULL, 33 PARTIAL, 3 GAP** (tagged: 115).
@@ -238,8 +238,8 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 | 1 | **Share and Make Groups** (`share_group`) | new `division:share_and_group_early` | M.EE.2.OA.3 | 13 |
 | 2 | **Number Bonds in Order** (`systematic_bonds`) | new `composing:bonds_in_order` | K.OA.A.3, M.EE.1.NBT.4, M.EE.1.NBT.6, M.EE.2.NBT.6 | 1 |
 | 3 | **Spot the Pattern (+/−)** (`add_sub_patterns`) | new `addition:add_sub_patterns` | 2.NBT.B.9 | 4 |
-| 4 | **Long Multiplication and Division (4-digit)** (`long_mult`) | new `multiplication:long_multiplication_4x2` | 5.NBT.B.5 | 4 |
-| 5 | **Compare Calculations** (`compare_calcs`) | new `algebra:compare_calculations` | 5.OA.A.2, M.EE.6.EE.3 | 1 |
+| 4 | **Compare Calculations** (`compare_calcs`) | new `algebra:compare_calculations` | 5.OA.A.2, M.EE.6.EE.3 | 1 |
+| 5 | **Long Multiplication and Division (4-digit)** (`long_mult`) | new `multiplication:long_multiplication_4x2` | 5.NBT.B.5 | 3 |
 | 6 | **To the Next Ten** (`add_next_10`) | new `addition:bridge_to_next_ten` | - | 4 |
 | 7 | **Add Three Numbers: Stories and Make a Ten First (option)** (`add_three_forms`) | option on `addition:add_three` | 1.OA.A.2, 1.OA.B.3 | - |
 | 8 | **Add and Subtract 10s Across 100 (option)** (`cross_100`) | option on `addition:add_sub_100s` | 2.NBT.B.7 | 2 |
@@ -329,8 +329,8 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 
 | # | Entry | Kind | Closes standards | Closes WRM steps |
 |---|---|---|---|---|
-| 1 | **Numbers on a Number Line (any scale)** (`nl_20`) | new `number_sense:number_line_scales` | - | 17 |
-| 2 | **Compare Numbers to 10 and 20 (option)** (`compare_small`) | option on `placevalue:compare` | K.CC.C.7, M.EE.4.NBT.2, M.EE.5.NBT.1 | 6 |
+| 1 | **Compare Numbers to 10 and 20 (option)** (`compare_small`) | option on `placevalue:compare` | K.CC.C.7, M.EE.4.NBT.2, M.EE.5.NBT.1 | 6 |
+| 2 | **Numbers on a Number Line (any scale)** (`nl_20`) | new `number_sense:number_line_to_20` | - | 12 |
 | 3 | **Powers of Ten With Exponents (option)** (`pv10_exponents`) | option on `placevalue:place_value_10x` | 5.NBT.A.2, M.EE.5.NBT.2 | - |
 | 4 | **Ten Times the Place to the Right (option)** (`value_ten_times`) | option on `placevalue:value` | 4.NBT.A.1, 5.NBT.A.1 | - |
 | 5 | **Numbers to 10,000,000 (option)** (`big_numbers`) | option on `placevalue:pv_digit_drag` | - | 3 |
@@ -1164,6 +1164,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **1.NBT.A.1** — PARTIAL. Count to 120, starting at any number less than 120. In this range, read and write numerals and represent a number of objects with a written numeral.  
   In part: Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`); Hundreds Chart - Find the Missing Number (Visual) (`composing:hundreds_chart_fill`); Count to 120 on the Chart (`composing:chart_to_120`)  
   Missing: writing the numeral for a counted set above 20 → `tens_ones_group`  
+  Also tagged: `number_sense:number_line_scales`
 *B. Understand place value.*
 
 - **1.NBT.B.2** — FULL. Understand that the two digits of a two-digit number represent amounts of tens and ones. Understand the following as special cases:  
@@ -1252,7 +1253,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **2.NBT.A.1** — PARTIAL. Understand that the three digits of a three-digit number represent amounts of hundreds, tens, and ones; e.g., 706 equals 7 hundreds, 0 tens, and 6 ones. Understand the following as special cases:  
   Taught by: Build 3-Digit Numbers with Flats (`composing:base10_build_hundreds`); Read Place-Value Disks (`placevalue:place_value_disks`); Unit Form (4 hundreds 7 tens 6 ones) (`placevalue:unit_form`) — own clause: three digits are hundreds, tens, ones (706 = 7 hundreds 0 tens 6 ones)  
   Not FULL because of its lettered parts.  
-  Also tagged: `composing:base10_build`, `placevalue:pv_disks_build`, `placevalue:identify`, `placevalue:value`, `placevalue:digit_value_unit_form`, `placevalue:digit_value_notation`, `placevalue:count_pv_disks`
+  Also tagged: `composing:base10_build`, `placevalue:pv_disks_build`, `placevalue:identify`, `placevalue:value`, `placevalue:digit_value_unit_form`, `placevalue:digit_value_notation`, `placevalue:count_pv_disks`, `number_sense:number_line_scales`
 -   **2.NBT.A.1a** — GAP. 100 can be thought of as a bundle of ten tens — called a “hundred.”  
   Missing: 100 as a bundle of ten tens (composing:base10_regroup trades a ten for ten ones only: its tag was removed) → `regroup_hundreds`  
 -   **2.NBT.A.1b** — GAP. The numbers 100, 200, 300, 400, 500, 600, 700, 800, 900 refer to one, two, three, four, five, six, seven, eight, or nine hundreds (and 0 tens and 0 ones).  
@@ -1300,7 +1301,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Missing: addition and subtraction word problems about lengths in the same units, with ruler drawings → `length_ops`, `add_sub_lengths`  
 - **2.MD.B.6** — FULL. Represent whole numbers as lengths from 0 on a number line diagram with equally spaced points corresponding to the numbers 0, 1, 2, ..., and represent whole-number sums and differences within 100 on a number line diagram.  
   Taught by: Addition Number Line (Visual) (`addition:nl_add`); Subtraction Number Line (Visual) (`subtraction:nl_sub`); Mark a Number on a Number Line (`number_sense:place_on_number_line`)  
-  Also tagged: `addition:number_line_add`, `subtraction:number_line_sub`
+  Also tagged: `addition:number_line_add`, `subtraction:number_line_sub`, `number_sense:number_line_scales`
 *C. Work with time and money.*
 
 - **2.MD.C.7** — FULL. Tell and write time from analog and digital clocks to the nearest five minutes, using a.m. and p.m.  
@@ -1524,7 +1525,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **4.NBT.B.5** — PARTIAL. Multiply a whole number of up to four digits by a one-digit whole number, and multiply two two-digit numbers, using strategies based on place value and the properties of operations. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.  
   In part: Basic Multiplication (`multiplication:multiply`); Area Model Multiplication (`multiplication:area_model_mult`); Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`)  
   Missing: a 4-digit number × a 1-digit number (the sizes stop at 3 × 1); a dedicated standard-algorithm skill with the sizes 2 × 1 to 3 × 2 (owner 2026-10-17) → `mult_4x1`, `mult_standard`  
-  Also tagged: `multiplication:mult_placeholder_zero`, `multiplication:mult_missing_digit`, `multiplication:mult_2by1_column`, `multiplication:mult_3by1_column`, `multiplication:mult_2by2_standard`, `multiplication:mult_facts_15`, `multiplication:area_model_2by1`, `multiplication:area_model_3by1`
+  Also tagged: `multiplication:mult_placeholder_zero`, `multiplication:mult_missing_digit`, `multiplication:mult_2by1_column`, `multiplication:mult_3by1_column`, `multiplication:mult_2by2_standard`, `multiplication:mult_facts_15`, `multiplication:area_model_2by1`, `multiplication:area_model_3by1`, `multiplication:mult_4by1_column`, `multiplication:area_model_4by1`, `multiplication:area_model_2by2`, `multiplication:area_model_3by2`
 - **4.NBT.B.6** — FULL. Find whole-number quotients and remainders with up to four-digit dividends and one-digit divisors, using strategies based on place value, the properties of operations, and/or the relationship between multiplication and division. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.  
   Taught by: Basic Division (`division:divide`); Box Method Division (3÷1 digit) (`division:box_division_hard`); Area Model Division (3÷1 digit) (`division:area_model_div_3by1`); Division with Remainders (Visual) (`division:div_remainders`) — divide at tiles 41 is 4-digit ÷ 1-digit  
   Also tagged: `division:box_division_easy`, `division:area_model_div_2by1`, `division:div_zero_in_quotient`, `division:remainder_too_big`, `division:div_check_by_multiplying`, `number_sense:estimate_quotient`, `division:div_2by1_long`, `division:div_3by1_long`, `division:div_4by1_long`, `division:div_facts_long`, `number_sense:reasonable_quotients`
@@ -1660,7 +1661,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **5.NBT.B.5** — PARTIAL. Fluently multiply multi-digit whole numbers using the standard algorithm.  
   In part: Basic Multiplication (`multiplication:multiply`); Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`); Write the Placeholder Zero (`multiplication:mult_placeholder_zero`)  
   Missing: the standard algorithm beyond 2 × 2 digits (3- and 4-digit × 2-digit) worked to the end → `long_mult`, `mult_standard`  
-  Also tagged: `multiplication:mult_2by2_standard`
+  Also tagged: `multiplication:mult_2by2_standard`, `multiplication:mult_3by2_standard`, `multiplication:area_model_3by2`
 - **5.NBT.B.6** — FULL. Find whole-number quotients of whole numbers with up to four-digit dividends and two-digit divisors, using strategies based on place value, the properties of operations, and/or the relationship between multiplication and division. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.  
   Taught by: Divide by 2-Digit Numbers (Visual) (`division:long_div_2digit`); Fix the Estimate (Long Division) (`division:div_fix_estimate`); Zero in the Quotient (`division:div_zero_in_quotient`)  
   Also tagged: `division:div_3by2_long`, `division:div_facts_15`

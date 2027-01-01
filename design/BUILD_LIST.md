@@ -29,8 +29,8 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 | Lane | Entries | New skills | Options | Repairs | Added from visual catalogue | Standards closed | WRM steps closed | Representations drawn | Visual reach (steps) |
 |---|---|---|---|---|---|---|---|---|---|
 | Counting and early number (K-1 pictures) (`k2`) | 34 | 16 | 6 | 0 | 12 | 20 | 34 | 55 | 454 |
-| Operations (+ − × ÷, facts, multi-digit, integers arithmetic) (`operations`) | 44 | 19 | 12 | 1 | 12 | 23 | 50 | 35 | 316 |
-| Place value, rounding and estimation (the pv kit) (`placevalue`) | 21 | 4 | 8 | 0 | 9 | 8 | 36 | 23 | 327 |
+| Operations (+ − × ÷, facts, multi-digit, integers arithmetic) (`operations`) | 44 | 19 | 12 | 1 | 12 | 23 | 49 | 35 | 316 |
+| Place value, rounding and estimation (the pv kit) (`placevalue`) | 21 | 4 | 8 | 0 | 9 | 8 | 31 | 23 | 327 |
 | Patterns, algebra, order of operations, strategies (gen-algebraic) (`algebra`) | 28 | 13 | 11 | 0 | 4 | 17 | 20 | 17 | 104 |
 | Fractions, decimals, conversions, ratio (`fractions`) | 45 | 17 | 21 | 0 | 7 | 19 | 49 | 23 | 233 |
 | Geometry, area, volume, coordinates (`geometry`) | 46 | 30 | 12 | 1 | 3 | 35 | 78 | 33 | 144 |
@@ -559,8 +559,8 @@ Owns: `js/modules/gen-operations.js`, `js/modules/gen-mult-patterns.js`, `js/mod
 ### 4. Long Multiplication and Division (4-digit) — `long_mult`
 
 - **What:** new skill `multiplication:long_multiplication_4x2`. Grade 4-5 · family operations · source White Rose audit.
-- **Closes (standards):** 5.NBT.B.5 · tag with CCSS 4.NBT.B.5, 5.NBT.B.5, 4.NBT.B.6, EE M.EE.5.NBT.5
-- **Closes (White Rose steps):** Y5.B5.S1, Y5.B5.S5, Y5.B5.S8, Y5.B5.S10 · strengthens Y6.B2.S7
+- **Closes (standards):** 5.NBT.B.5 · tag with CCSS 5.NBT.B.5, 4.NBT.B.6, 4.NBT.B.5, EE M.EE.5.NBT.5
+- **Closes (White Rose steps):** Y5.B5.S5, Y5.B5.S8, Y5.B5.S10 · strengthens Y6.B2.S7, Y5.B5.S1
 - **Teaches:** long multiplication of a 4-digit by a 2-digit number, short division of a 4-digit number, and choosing an efficient division method.
 - **Problem types:** (1) 4-digit × 2-digit; (2) short division of 4-digit; (3) choose a division method; (4) find the error.
 - **Representation:** a column grid with carry boxes and the placeholder row; option: short division bus stop with exchange boxes. Templates: `stack`, `division`; new: `long-multiplication`.
@@ -1047,9 +1047,9 @@ Owns: `js/modules/gen-pv.js`, `js/modules/sheet/cells/{pv,value-line,line-labels
 
 ### 2. Numbers on a Number Line (any scale) — `nl_20`
 
-- **What:** new skill `number_sense:number_line_scales`. Grade K-4 · family placevalue · source White Rose audit.
+- **What:** new skill `number_sense:number_line_to_20`. Grade K-4 · family placevalue · source White Rose audit.
 - **Closes (standards):** none not already full · tag with CCSS K.CC.A.2, K.CC.A.3, 1.NBT.A.1, 2.MD.B.6, 2.NBT.A.1, 3.NBT.A.1, 4.NBT.A.2, EE M.EE.1.NBT.1, M.EE.2.MD.6, M.EE.2.NBT.1, M.EE.3.NBT.1, M.EE.4.NBT.2
-- **Closes (White Rose steps):** Y1.B1.S15, Y1.B4.S8, Y1.B4.S9, Y1.B4.S10, Y1.B6.S6, Y1.B6.S7, Y1.B12.S4, Y2.B1.S9, Y2.B1.S10, Y2.B1.S11, Y3.B1.S3, Y3.B1.S10, Y3.B1.S11, Y4.B1.S3, Y4.B1.S9, Y4.B1.S10, Y5.B1.S9
+- **Closes (White Rose steps):** Y1.B1.S15, Y1.B4.S8, Y1.B4.S9, Y1.B4.S10, Y1.B6.S7, Y2.B1.S11, Y3.B1.S10, Y3.B1.S11, Y4.B1.S3, Y4.B1.S9, Y4.B1.S10, Y5.B1.S9
 - **Teaches:** the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled.
 - **Problem types:** (1) number at the arrow; (2) mark a number; (3) count along; (4) estimate on a line with only ends; (5) scales of 1s, 10s, 100s.
 - **Representation:** a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked. Templates: `number-line`, `value-line`.

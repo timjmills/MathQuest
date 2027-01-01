@@ -108,7 +108,7 @@ const SKILL_LANE = {
     'decimals:round_decimals': 'placevalue',
     'shapes_early:order_objects_length': 'measurement', 'shapes_early:measure_nonstandard': 'measurement', 'shapes_early:estimate_length': 'measurement', 'area_perimeter:perimeter_intro': 'measurement',
     'measurement:pictograph_intro': 'measurement', 'measurement:bar_graph_intro': 'measurement',
-    'number_sense:number_line_scales': 'placevalue', 'number_sense:estimate_and_check': 'placevalue',
+    'number_sense:number_line_scales': 'placevalue', 'number_sense:number_line_to_20': 'placevalue', 'number_sense:estimate_and_check': 'placevalue',
 };
 const TIME_MONEY = /^measurement:(time|elapsed|clock|order_clocks|money|coin|equiv_coin|enough_money|make_change|order_events|hours_minutes|calendar|twenty_four|read_timetables|roman_numerals_clock|estimate_with_money)/;
 export function laneFor(skillKey) {

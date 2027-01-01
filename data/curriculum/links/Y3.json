@@ -171,18 +171,22 @@
   },
   "Y3.B1.S3": {
    "title": "Number line to 100",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
-     "missing": "a whole 0-100 line counted in tens then ones (the skill's line spans one ten)"
+     "key": "number_sense:number_line_scales",
+     "opts": {
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a whole 0-100 line counted in tens then ones (the skill's line spans one ten)",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_sense:place_on_number_line",
@@ -902,6 +906,17 @@
      "opts": {
       "band": 999
      }
+    },
+    {
+     "key": "number_sense:number_line_scales",
+     "why": "Y3.B1.S3 the number line to 100: find what one space is worth, then count the spaces",
+     "opts": {
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
+     }
     }
    ],
    "preBuild": [],
@@ -953,6 +968,17 @@
      "why": "Y3.B1.S13 Order numbers to 1,000 (taught earlier, W3)",
      "opts": {
       "band": 999
+     }
+    },
+    {
+     "key": "number_sense:number_line_scales",
+     "why": "Y3.B1.S3 the number line to 100, read at its marks before estimating without them",
+     "opts": {
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
      }
     }
    ],

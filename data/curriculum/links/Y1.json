@@ -3902,22 +3902,22 @@
   },
   "Y1.B6.S6": {
    "title": "The number line to 50",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
+     "key": "number_sense:number_line_scales",
      "opts": {
-      "span": 10,
-      "band": 100
-     },
-     "missing": "a whole 0-50 line counted in tens then ones; the skill shows one ten to the next, and its lowest band (100) deals 51-100 (84, 95), taught from week 10"
+      "band": 50,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "the 0-50 line (the live skill shows one ten to the next and deals 51-100, taught from week 10)",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:number_seq_fill",
@@ -3944,7 +3944,16 @@
     }
    ],
    "preBuild": [],
-   "related": [],
+   "related": [
+    {
+     "key": "number_sense:place_on_number_line",
+     "why": "the same line, tapped: put a given number on one ten of the line",
+     "opts": {
+      "span": 10,
+      "band": 100
+     }
+    }
+   ],
    "note": "Related: none; the candidate links are number_line_add (taught at an earlier step (Y1.B4.S9), but addition sentences are taught from week 11); place_on_number_line (a direct skill here)."
   },
   "Y1.B6.S7": {
@@ -3989,6 +3998,17 @@
      "why": "Y1.B6.S2 20, 30, 40 and 50 (tens as rods: a building block)",
      "opts": {
       "band": 50
+     }
+    },
+    {
+     "key": "number_sense:number_line_scales",
+     "why": "Y1.B6.S6 the number line to 50, read at its marks before estimating without them",
+     "opts": {
+      "band": 50,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
      }
     }
    ],
@@ -5687,22 +5707,22 @@
   },
   "Y1.B12.S4": {
    "title": "The number line to 100",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
+     "key": "number_sense:number_line_scales",
      "opts": {
-      "span": 10,
-      "band": 100
-     },
-     "missing": "a whole 0-100 line counted in tens then ones"
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "the 0-100 line",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:number_seq_fill",
@@ -5732,6 +5752,14 @@
     {
      "key": "composing:chart_to_120",
      "why": "counting on across 100 on the chart to 120 (1.NBT.A.1), the next count past this unit"
+    },
+    {
+     "key": "number_sense:place_on_number_line",
+     "why": "the same line, tapped: put a given number on one ten of the line",
+     "opts": {
+      "span": 10,
+      "band": 100
+     }
     }
    ],
    "note": "Related: none; the candidate links are number_line_add (taught at an earlier step (Y1.B4.S9), but addition sentences are taught from week 11)."

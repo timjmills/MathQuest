@@ -760,22 +760,21 @@
   },
   "Y2.B1.S9": {
    "title": "10s on the number line to 100",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
-     "missing": "counting in 10s along a whole 0-100 line marked in tens (the line spans one ten)",
+     "key": "number_sense:number_line_scales",
      "opts": {
-      "span": 10,
-      "band": 100
+      "band": 100,
+      "lineSpan": [
+       "whole"
+      ]
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "counting in 10s along a whole 0-100 line marked in tens (the line spans one ten)",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:tens_foundation_visual",
@@ -852,28 +851,36 @@
      "opts": {
       "band": 100
      }
-    }
-   ],
-   "note": ""
-  },
-  "Y2.B1.S10": {
-   "title": "10s and 1s on the number line to 100",
-   "direct": [],
-   "partial": [
+    },
     {
      "key": "number_sense:place_on_number_line",
-     "missing": "a whole 0-100 line counted in tens then ones (the line spans one ten)",
+     "why": "the same line, tapped: put a given number on one ten of the line",
      "opts": {
       "span": 10,
       "band": 100
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "a whole 0-100 line counted in tens then ones (the line spans one ten)",
-   "build": [
-    "nl_20"
+   "note": ""
+  },
+  "Y2.B1.S10": {
+   "title": "10s and 1s on the number line to 100",
+   "direct": [
+    {
+     "key": "number_sense:number_line_scales",
+     "opts": {
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
+     }
+    }
    ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:base10_build",
@@ -944,6 +951,14 @@
      "why": "Y2.B1.S14 Order objects and numbers (next step, W4: the same idea one step further)",
      "opts": {
       "band": 99
+     }
+    },
+    {
+     "key": "number_sense:place_on_number_line",
+     "why": "the same line, tapped: put a given number on one ten of the line",
+     "opts": {
+      "span": 10,
+      "band": 100
      }
     }
    ],
@@ -1016,6 +1031,17 @@
      "why": "Y2.B1.S8 Write numbers to 100 in expanded form (taught earlier, W2)",
      "opts": {
       "band": 99
+     }
+    },
+    {
+     "key": "number_sense:number_line_scales",
+     "why": "Y2.B1.S10 tens and ones on the number line to 100, read at its marks before estimating without them",
+     "opts": {
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
      }
     }
    ],

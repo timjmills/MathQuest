@@ -190,6 +190,17 @@
     {
      "key": "composing:hundreds_chart_fill",
      "why": "filling the gaps on a 1-100 hundred chart (Y1.B6.S1 and Y1.B12.S1: counting to 50, and from 50 to 100)"
+    },
+    {
+     "key": "number_sense:number_line_scales",
+     "why": "Y3.B1.S3 the number line to 100: find what one space is worth, then count the spaces",
+     "opts": {
+      "band": 100,
+      "lineSpan": [
+       "whole",
+       "part"
+      ]
+     }
     }
    ],
    "preBuild": [],

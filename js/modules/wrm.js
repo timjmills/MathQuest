@@ -2445,13 +2445,14 @@ export const WRM_PROPOSALS = {
         family: 'placevalue',
         steps: ['Y1.B1.S12', 'Y1.B1.S13', 'Y1.B1.S14', 'Y1.B4.S11', 'Y1.B4.S12', 'Y2.B1.S12'],
     },
+    // (2027-01-01: its host number_sense:number_line_scales is live and covers the five to-50 and to-100 steps; what is left is the presets)
     nl_20: {
-        kind: 'new', skill: 'number_sense:number_line_scales',
+        kind: 'new', skill: 'number_sense:number_line_to_20',
         name: 'Numbers on a Number Line (any scale)',
         teaches: 'the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled',
         representation: 'a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked',
         family: 'placevalue',
-        steps: ['Y1.B1.S15', 'Y1.B4.S8', 'Y1.B4.S9', 'Y1.B4.S10', 'Y1.B6.S6', 'Y1.B6.S7', 'Y1.B12.S4', 'Y2.B1.S9', 'Y2.B1.S10', 'Y2.B1.S11', 'Y3.B1.S3', 'Y3.B1.S10', 'Y3.B1.S11', 'Y4.B1.S3', 'Y4.B1.S9', 'Y4.B1.S10', 'Y5.B1.S9'],
+        steps: ['Y1.B1.S15', 'Y1.B4.S8', 'Y1.B4.S9', 'Y1.B4.S10', 'Y1.B6.S7', 'Y2.B1.S11', 'Y3.B1.S10', 'Y3.B1.S11', 'Y4.B1.S3', 'Y4.B1.S9', 'Y4.B1.S10', 'Y5.B1.S9'],
     },
     flex_partition: {
         kind: 'new', skill: 'placevalue:flexible_partition',
