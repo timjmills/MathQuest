@@ -298,7 +298,9 @@ export const SKILL_GRADES = {
     'sub_2d_1d': 2,                                                       // 2.NBT.B.5 (2026-10-23 preset, SU-C C3)
     'chart_to_120': 1,                                                    // 1.NBT.A.1 to 120 (2026-11-12 preset, chartwindow card)
     'div_facts_long': 3,                                                  // 3.OA.C.7 facts in the 4.NBT.B.6 bracket (2026-10-31 preset, facts card Q4)
+    'multiply_three_numbers': 3, 'mult_three_two_ways': 3, 'mult_three_missing_factor': 3,   // 3.OA.B.5 (2026-11-20, lf-algebra multiply-three card Q4)
     'mult_facts_15': 4, 'div_facts_15': 5,                                // past 3.OA.C.7: 2-digit x 2-digit (4.NBT.B.5), 2-digit divisors (5.NBT.B.6); 2026-11-14 presets, t15
+    'mixed_numbers_intro': 3, 'write_mixed_from_parts': 3, 'name_mixed_from_model': 3,                // WRM Y4.B7.S3 (school grade 3; CCSS 4.NF.B.3b), 2026-11-20 lane lf-algebra, mixed-partition card
     'identify_fraction_nl': 3, 'write_fraction_nl': 3, 'compare_fractions_nl': 3, 'equivalent_or_not': 4, 'simplify_with_gcf': 6,
     'unit_frac_div_whole': 5, 'whole_div_unit_frac': 5, 'div_decimal_by_whole': 5, 'div_by_decimal': 6, 'round_to_tenth': 5,
     'round_to_hundredth': 5, 'ratio_part_to_part': 6, 'ratio_simplest_form': 6, 'ratio_equivalent_or_not': 6,
@@ -843,6 +845,11 @@ export const SKILLS = {
         { v: "area_model_4by1", l: "Area Model: Multiply 4-Digit by 1-Digit", presetOf: "area_model_mult" },
         { v: "area_model_2by2", l: "Area Model: Multiply 2-Digit by 2-Digit", presetOf: "area_model_mult_hard" },
         { v: "area_model_3by2", l: "Area Model: Multiply 3-Digit by 2-Digit", presetOf: "area_model_mult_hard" },
+        // APPENDED 2026-11-20 — lane lf-algebra (multiply-three card, signed): three factors, the easy pair first (3.OA.B.5),
+        // and its two PRESETS (card Q5): both groupings (mtForm both) and a missing factor (mtForm missing).
+        { v: "multiply_three_numbers", l: "Multiply Three Numbers" },
+        { v: "mult_three_two_ways", l: "Multiply Three Numbers Two Ways (Associative Property)", presetOf: "multiply_three_numbers" },
+        { v: "mult_three_missing_factor", l: "Missing Factor with Three Numbers", presetOf: "multiply_three_numbers" },
     ],
     division: [
         { v: "div_facts", l: "Division Facts (÷1 to ÷12)" },
@@ -955,6 +962,12 @@ export const SKILLS = {
         { v: "compare_fractions_nl", l: "Compare Fractions on a Number Line", presetOf: "compare" },
         { v: "equivalent_or_not", l: "Equivalent Fractions: Yes or No?", presetOf: "equivalent" },
         { v: "simplify_with_gcf", l: "Simplify Fractions Using the Greatest Common Factor", presetOf: "simplify" },
+        // APPENDED 2026-11-20 — NEW skill (lane lf-algebra, card design/cards/mixed-partition): WRM Y4.B7.S3, a mixed number
+        // split into wholes and a fraction in a part-whole diagram; and its PRESET (mnTask compose, card Q7).
+        { v: "mixed_numbers_intro", l: "Partition a Mixed Number" },
+        { v: "write_mixed_from_parts", l: "Write a Mixed Number from Wholes and a Fraction", presetOf: "mixed_numbers_intro" },
+        // APPENDED 2026-11-20 — PRESET (lead ruling A18): read the bar model, write the mixed number and split it (mnTask name).
+        { v: "name_mixed_from_model", l: "Name a Mixed Number from a Model", presetOf: "mixed_numbers_intro" },
     ],
     fraction_operations: [
         // Grade 4 fraction operations
@@ -1524,6 +1537,7 @@ export const SKILLS = {
 // Real playable skills that happen to start with 'mixed_' or end with '_all'
 const REAL_PLAYABLE_SKILLS = new Set([
     'mixed_add_sub', 'mixed_mult_div', 'mixed_improper_visual', 'mixed_nl_drag',
+    'mixed_numbers_intro',
     'coordinate_all',
 ]);
 export function isMixedMetaSkill(v) {
@@ -2019,6 +2033,7 @@ export const SKILL_TIME_CATEGORY = {
     // Drag-onto-number-line family (nl-drag widget — multi-marker drag is extended thinking)
     fraction_nl_drag: "extended", decimal_nl_drag: "extended",
     mixed_nl_drag: "extended", integer_nl_drag: "extended",
+    mixed_numbers_intro: "extended",
     // Math Vocabulary (matching takes thought, not pure recall)
     vocab_grade_K: "extended", vocab_grade_1: "extended", vocab_grade_2: "extended",
     vocab_grade_3: "extended", vocab_grade_4: "extended", vocab_grade_5: "extended",
@@ -2060,6 +2075,7 @@ export const SKILL_PRINT_SIZE = {
     add_facts: "compact", sub_facts: "compact", mult_facts: "compact", div_facts: "compact",
     div_facts_long: "compact",
     mult_facts_15: "compact", div_facts_15: "compact",
+    multiply_three_numbers: "standard",
     add: "compact", subtract: "compact", multiply: "compact", divide: "compact",
     compare: "compact", compare_int: "compact", compare_decimal: "compact",
     odd_even: "compact", prime_composite: "compact",
@@ -2275,6 +2291,7 @@ export const SKILL_PRINT_SIZE = {
     // Drag-onto-number-line family (nl-drag widget — full-width number line)
     fraction_nl_drag: "wide", decimal_nl_drag: "wide",
     mixed_nl_drag: "wide", integer_nl_drag: "wide",
+    mixed_numbers_intro: "wide",
     // Compose-fraction-tiles & compose-shape-blocks widget skills (full-width drag stages)
     compose_whole: "wide", compose_target_frac: "wide",
     compose_hexagon: "wide", compose_rect_from_squares: "wide",

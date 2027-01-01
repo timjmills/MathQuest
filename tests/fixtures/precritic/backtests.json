@@ -19910,6 +19910,246 @@
    }
   },
   {
+   "id": "mixed-page-r1",
+   "check": "NEW ws-mixed-page: WHOLE-BOX, BOXED-ANSWER, TEACH-BARS, STRETCH-COUNT, STRETCH-TABLE, FRACTION-ONCE, TAG-OVER, EA-TWO, EA-FIX, TITLE-FORM, WARM-DIFFER, PANELS, LABEL-PT, HINT-P1, CHECK-SEEN (each fires on the failed state)",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 MN1-MN8, D1-D13 (WDS 6, H1, H5, H9, H13)",
+   "browser": true,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "no whole box, answers on lines, no bars on the teaching pages, the example counted twice on Stretch"
+   },
+   "pass": {
+    "commit": "c3a4a34fb",
+    "state": "boxed answers, bars taught, distinct ways counted, two items on every judging page"
+   },
+   "command": "node tests/scripts/ws-mixed-page.cjs --only WHOLE-BOX,BOXED-ANSWER,TEACH-BARS,STRETCH-COUNT,STRETCH-TABLE,FRACTION-ONCE,TAG-OVER,EA-TWO,EA-FIX,TITLE-FORM,WARM-DIFFER,PANELS,LABEL-PT,HINT-P1,CHECK-SEEN 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mt-item-guards",
+   "check": "ws-mult-three-unit: turn line only when it helps, no set twice on a page, products in the band, two ways with different first products, the bracket on the easier / known pair, wrong work, words, warm-up and open problems inside the skill",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 D1 D3-D7 D9-D13, MT1-MT4",
+   "browser": false,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "eleven rules fail on the first build"
+   },
+   "pass": {
+    "commit": "797983cf2",
+    "state": "the dealer guards every band; the bracket and texts follow the payload"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --skills multiplication:multiply_three_numbers,multiplication:mult_three_two_ways,multiplication:mult_three_missing_factor --only MT-TURN,MT-UNIQUE,MT-BOTH,MT-EASY,MT-BRACKET,MT-PRINTED,MT-WRONG,MT-WORDS,MT-VOCAB,MT-WARM,MT-BAND,MT-N1",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mt-ways-gap",
+   "check": "ws-cell-checks WAYS-GAP: the second way of one problem starts at least 1.5 line pitches under the first",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 D8 (six even lines read as one chain)",
+   "browser": true,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "two ways six even lines"
+   },
+   "pass": {
+    "commit": "797983cf2",
+    "state": "a rule and a 1.5 times gap between the ways"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_three_two_ways --roles independent,test --size M,L --rules WAYS-GAP",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-r2",
+   "check": "NEW ws-page-rules: FOOT-RULE, HEAD-CLEAR on the printed page (each fires on the failed state)",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 D2, MT-N1, MT-N2, MN-N2",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "Guided L without its row line and foot rule in print; letter tails on the rule under a heading"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "both rules print; headings clear"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:mixed_numbers_intro,multiplication:mult_three_missing_factor --role guided,opener,stretch 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-check-foot",
+   "check": "ws-page-rules CHECK-FOOT: a Pre-skill check leaves at most 20 % of its page white",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 S3",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "three sections, 23 % white at L"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "two sections, 15 %"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_two_ways --role pre-skill-check --size L 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mixed-page-whole-vary",
+   "check": "ws-mixed-page WHOLE-VARY: no three items in a row hold one whole",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 V1",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "a page of six could hold one whole six times"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "the wholes go round"
+   },
+   "command": "node tests/scripts/ws-mixed-page.cjs --skill fractions:name_mixed_from_model --only WHOLE-VARY 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-stretch-band",
+   "check": "ws-mult-three-unit MT-STRETCH: every task's Stretch inside the band, no heading that wraps",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 S1, MT-N1",
+   "browser": false,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "420 and 630 on a page to 100; 'Check: product' wraps"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "three numbers within the band; 'Product'"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-STRETCH 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-live-pair",
+   "check": "ws-mult-three-unit MT-LIVE: a card or quiz question holds the pair its option names",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r3 P1",
+   "browser": false,
+   "fail": {
+    "commit": "077775fd2",
+    "state": "a card set to pairs that make 10 deals 7 x 3 x 3"
+   },
+   "pass": {
+    "commit": "1ab190cb2",
+    "state": "2 and 5 on every card"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-LIVE 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-say",
+   "check": "ws-page-rules HEAD-CLEAR reads the last line of a wrapped Say band",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r3 T1",
+   "browser": true,
+   "fail": {
+    "commit": "077775fd2",
+    "state": "the q of quarters stands on the rule"
+   },
+   "pass": {
+    "commit": "1ab190cb2",
+    "state": "0.6 mm higher"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:name_mixed_from_model --role lesson --size L --seed 87499 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-example-shown",
+   "check": "ws-page-rules EXAMPLE-SHOWN: a page asked for worked examples prints one, or its note says why not",
+   "kind": "commit-pair",
+   "rule": "lf-algebra layouts (missing factor at L)",
+   "browser": true,
+   "fail": {
+    "commit": "26df45879",
+    "state": "the page fill used the last distinct set; no example and no note"
+   },
+   "pass": {
+    "commit": "a9c45fd5d",
+    "state": "the fill stops before the last example"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_missing_factor --role independent --only EXAMPLE-SHOWN 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-example-one",
+   "check": "ws-page-rules EXAMPLE-ONE: a skill on a sheet of four skills with worked examples has two problems or more",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic layouts-r2 LY6",
+   "browser": true,
+   "fail": {
+    "commit": "4b1c6eab5",
+    "state": "both ways: one problem under its example"
+   },
+   "pass": {
+    "commit": "164afbd24",
+    "state": "a page of its own, three problems"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_two_ways --role independent --only EXAMPLE-ONE 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-stretch-boxes",
+   "check": "ws-mult-three-unit: the Stretch asks in number boxes, never in a sentence to write",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic stretch-r5",
+   "browser": false,
+   "fail": {
+    "commit": "c021e21ec",
+    "state": "How do you check: write lines on the Stretch"
+   },
+   "pass": {
+    "commit": "e3f1601c1",
+    "state": "frames with number boxes"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-ASK 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "lesson-player-youdo",
    "check": "ws-lesson-player --youdo: a pupil's You do is the practice card with six new questions, one practice row, the card put back; the board saves nothing",
    "kind": "commit-pair",

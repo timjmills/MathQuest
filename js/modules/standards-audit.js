@@ -117,7 +117,9 @@ export const CCSS_AUDIT = {
     '3.OA.A.2': F(['division:div_word_problems', 'division:share_into_groups', 'division:nl_div']),
     '3.OA.A.3': F(['multiplication:mult_word_problems', 'division:div_word_problems', 'algebra:build_expr_multdiv']),
     '3.OA.A.4': F(['division:missing_mult_div', 'number_ops_mixed:missing_factor_or_addend']),
-    '3.OA.B.5': P(['multiplication:mult_properties'], ['the associative property (3 × 5 × 2 = 3 × 10); the skill offers order, breaking apart, × 1 and × 0'], ['mult_three']),
+    // (2026-11-20, lane lf-algebra: the associative clause is multiply_three_numbers - three factors, the easy pair first, both
+    // groupings (mult_three_two_ways); mult_three built and deleted from the build list)
+    '3.OA.B.5': F(['multiplication:mult_properties', 'multiplication:multiply_three_numbers', 'multiplication:mult_three_two_ways']),
     '3.OA.B.6': F(['multiplication:mult_div_fact_family', 'division:missing_mult_div']),
     '3.OA.C.7': F(['multiplication:mult_facts', 'division:div_facts']),
     '3.OA.D.8': F(['algebra:multi_step_word', 'algebra:multi_step_word_plain', 'algebra:two_step_mult_div_first', 'algebra:two_step_add_then_mult', 'algebra:two_step_add_then_div', 'algebra:two_step_letter_equation', 'algebra:two_step_estimate_check', 'number_sense:estimate_sums_diffs'], 'two steps, four operations: msOps addsub / mult / div / multdiv (× or ÷ first) and addmult / adddiv (+ or − first, brackets); the equation with a letter: msLetter; reasonableness by rounding to tens: msCheck (detailed lesson 7, 2026-10-17)'),
@@ -162,7 +164,7 @@ export const CCSS_AUDIT = {
     '4.NF.A.1': F(['fractions:equiv_frac_visual', 'fractions:equivalent', 'fractions:equiv_frac_nv']),
     '4.NF.A.2': P(['fractions:compare', 'fractions:compare_frac_lcd', 'fractions:benchmark_fractions'], ['comparisons are valid only for the same whole', 'justify with a visual model'], ['frac_same_whole']),
     '4.NF.B.3a': F(['fraction_operations:add_fractions_like', 'fraction_operations:sub_fractions_like', 'fractions:fraction_bar_ops']),
-    '4.NF.B.3b': F(['fraction_operations:decompose_fractions', 'fraction_operations:decompose_frac_nv', 'fractions:compose_target_frac']),
+    '4.NF.B.3b': F(['fraction_operations:decompose_fractions', 'fraction_operations:decompose_frac_nv', 'fractions:compose_target_frac', 'fractions:mixed_numbers_intro']),
     '4.NF.B.3c': F(['fraction_operations:add_mixed_like', 'fraction_operations:sub_mixed_like']),
     '4.NF.B.3d': F(['fraction_operations:frac_word_problems', 'fraction_operations:frac_word_problems_plain']),
     '4.NF.B.4a': F(['fraction_operations:mult_frac_whole', 'fraction_operations:mult_frac_whole_nv']),
@@ -342,7 +344,7 @@ export const EE_AUDIT = {
     'M.EE.4.NBT.4': F(['addition:add_100_mixed', 'subtraction:sub_100_mixed']),
     'M.EE.4.NF.1': F(['fractions:identify']),
     'M.EE.4.NF.2': F(['fractions:identify', 'fractions:benchmark_fractions']),
-    'M.EE.4.NF.3': F(['fractions:identify']),
+    'M.EE.4.NF.3': F(['fractions:identify', 'fractions:mixed_numbers_intro']),
     'M.EE.4.MD.1': F(['measurement:length_customary', 'measurement:length_metric', 'measurement:unit_conversions']),
     'M.EE.4.MD.2': P(['measurement:time_hour', 'measurement:mass_volume_liquid', 'measurement:coin_value'], ['use standard measurement to compare the lengths of objects (part c)'], ['ruler_difference']),
     'M.EE.4.MD.3': F(['area_perimeter:area_unit_squares']),
