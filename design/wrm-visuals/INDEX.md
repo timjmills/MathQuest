@@ -399,7 +399,7 @@ Every entry of `design/BUILD_LIST.md` that draws a catalogued representation, wi
 | `vis_pv_bands_millions` Widen Place Value to 7 Digits (millions) | `placevalue` | added from visual catalogue | V003, V004, V006, V175, V186 | 86 |
 | `vis_pv_dot_disks` Plain Dots and Crossed Counters on the Chart | `placevalue` | added from visual catalogue | V005, V032 | 65 |
 | `vis_pv_decimal_places` Decimal Places in the Place-Value Chart | `placevalue` | added from visual catalogue | V006, V167 | 56 |
-| `nl_20` Numbers on a Number Line (any scale) | `placevalue` | White Rose audit | V017, V018 | 56 |
+| `nl_20` Decimals on a Number Line (option) | `placevalue` | White Rose audit | V017, V018 | 56 |
 | `vis_pv_exchange` Place-Value Chart Beside the Method (exchanges) | `placevalue` | added from visual catalogue | V031 | 38 |
 | `vis_round_line_decimals` Rounding Lines for Decimals | `placevalue` | added from visual catalogue | V018 | 29 |
 | `vis_gattegno` Gattegno Chart | `placevalue` | added from visual catalogue | V155 | 16 |

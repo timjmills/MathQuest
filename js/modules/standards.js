@@ -857,6 +857,11 @@ export const SKILL_STANDARDS = {
     'vocabulary:vocab_grade_pictures': { ccss: ['3.OA.D.9', '3.OA.B.5', '3.OA.D.8'], ee: ['M.EE.3.OA.8'], note: 'the default word pool: the grade 3 BUILD lessons of round 1 (the pilot unit G3-Y4.B4); vocabGrade / vocabSet move the words to grades 1, 2 and 4 (1.NBT.A.1, 2.NBT.A.3, 4.OA.A.1, 4.OA.A.3, 4.OA.C.5)' }, // Vocabulary: Match 3 Pictures (Lesson Words)
     'vocabulary:vocab_pick3_words': { ccss: ['3.OA.D.9', '3.OA.B.5', '3.OA.D.8'], ee: ['M.EE.3.OA.8'], note: 'the default word pool: the grade 3 BUILD lessons of round 1 (the pilot unit G3-Y4.B4); vocabGrade / vocabSet move the words to grades 1, 2 and 4 (1.NBT.A.1, 2.NBT.A.3, 4.OA.A.1, 4.OA.A.3, 4.OA.C.5)' }, // Vocabulary: 1 Picture, 3 Words
     'number_sense:number_line_scales': { ccss: ['2.MD.B.6', '1.NBT.A.1', '2.NBT.A.1'], ee: ['M.EE.2.MD.6', 'M.EE.1.NBT.1', 'M.EE.2.NBT.1'] }, // Numbers on a Number Line
+    'number_sense:number_line_to_20': { ccss: ['K.CC.A.2', 'K.CC.A.3', '1.NBT.A.1'], ee: ['M.EE.1.NBT.1'] }, // Number Line to 20
+    'number_sense:number_line_to_1000': { ccss: ['2.MD.B.6', '2.NBT.A.1'], ee: ['M.EE.2.MD.6', 'M.EE.2.NBT.1'] }, // Number Line to 1,000
+    'number_sense:number_line_to_10000': { ccss: ['3.NBT.A.1'], ee: ['M.EE.3.NBT.1'] }, // Number Line to 10,000
+    'number_sense:number_line_to_million': { ccss: ['4.NBT.A.2'], ee: ['M.EE.4.NBT.2'] }, // Number Line to 1,000,000
+    'number_sense:number_line_estimate': { ccss: ['2.MD.B.6', '1.NBT.A.1', '2.NBT.A.1', '3.NBT.A.1', 'K.CC.A.3'], ee: ['M.EE.2.MD.6', 'M.EE.1.NBT.1', 'M.EE.2.NBT.1', 'M.EE.3.NBT.1'] }, // Estimate on a Number Line
 };
 
 /* ================================================================= lookup */

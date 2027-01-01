@@ -4,11 +4,16 @@
   "numberline": {
    "mergeOrder": 80,
    "skills": [
-    "number_sense:number_line_scales"
+    "number_sense:number_line_scales",
+    "number_sense:number_line_to_20",
+    "number_sense:number_line_to_1000",
+    "number_sense:number_line_to_10000",
+    "number_sense:number_line_to_million",
+    "number_sense:number_line_estimate"
    ],
    "providers": [],
    "lessons": [],
-   "hash": "92f475399e8c0a83"
+   "hash": "a406cc38178034db"
   }
  }
 }

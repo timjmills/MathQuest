@@ -19,7 +19,7 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 
 ## Summary
 
-- 278 entries: **130 new skills, 92 new options, 2 repairs**, and **54 added from the visual catalogue** (1 wiring, 10 template, 6 pane, 29 option, 1 skill, 6 migration, 1 band).
+- 278 entries: **129 new skills, 93 new options, 2 repairs**, and **54 added from the visual catalogue** (1 wiring, 10 template, 6 pane, 29 option, 1 skill, 6 migration, 1 band).
 - 162 from the White Rose audit (41 extended for standards), 62 from the standards audit.
 - They close 113 CCSS leaves and parts and 36 Essential Elements that are not FULL today, and every White Rose small step without a full-coverage skill.
 - The visual catalogue: 210 representations (MATCH 6, PARTIAL 103, GAP 101); every PARTIAL and GAP one is on an entry below.
@@ -30,7 +30,7 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 |---|---|---|---|---|---|---|---|---|---|
 | Counting and early number (K-1 pictures) (`k2`) | 34 | 16 | 6 | 0 | 12 | 20 | 34 | 55 | 454 |
 | Operations (+ − × ÷, facts, multi-digit, integers arithmetic) (`operations`) | 44 | 18 | 13 | 1 | 12 | 22 | 48 | 35 | 316 |
-| Place value, rounding and estimation (the pv kit) (`placevalue`) | 21 | 4 | 8 | 0 | 9 | 8 | 31 | 23 | 327 |
+| Place value, rounding and estimation (the pv kit) (`placevalue`) | 21 | 3 | 9 | 0 | 9 | 8 | 19 | 23 | 327 |
 | Patterns, algebra, order of operations, strategies (gen-algebraic) (`algebra`) | 28 | 13 | 11 | 0 | 4 | 17 | 20 | 17 | 104 |
 | Fractions, decimals, conversions, ratio (`fractions`) | 45 | 16 | 22 | 0 | 7 | 19 | 48 | 23 | 233 |
 | Geometry, area, volume, coordinates (`geometry`) | 46 | 30 | 12 | 1 | 3 | 35 | 78 | 33 | 144 |
@@ -1044,20 +1044,7 @@ Owns: `js/modules/gen-pv.js`, `js/modules/sheet/cells/{pv,value-line,line-labels
 - **Reach:** 239 White Rose small steps use these pictures.
 - **Done means:** B&W kit drawing on every page type and screen host, answer-free where it is a support, ≥ 8 on the RUBRIC and OPTIONS-RUBRIC; then set each representation it closes to MATCH in its year catalogue.
 
-### 2. Numbers on a Number Line (any scale) — `nl_20`
-
-- **What:** new skill `number_sense:number_line_to_20`. Grade K-4 · family placevalue · source White Rose audit.
-- **Closes (standards):** none not already full · tag with CCSS K.CC.A.2, K.CC.A.3, 1.NBT.A.1, 2.MD.B.6, 2.NBT.A.1, 3.NBT.A.1, 4.NBT.A.2, EE M.EE.1.NBT.1, M.EE.2.MD.6, M.EE.2.NBT.1, M.EE.3.NBT.1, M.EE.4.NBT.2
-- **Closes (White Rose steps):** Y1.B1.S15, Y1.B4.S8, Y1.B4.S9, Y1.B4.S10, Y1.B6.S7, Y2.B1.S11, Y3.B1.S10, Y3.B1.S11, Y4.B1.S3, Y4.B1.S9, Y4.B1.S10, Y5.B1.S9
-- **Teaches:** the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled.
-- **Problem types:** (1) number at the arrow; (2) mark a number; (3) count along; (4) estimate on a line with only ends; (5) scales of 1s, 10s, 100s.
-- **Representation:** a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked. Templates: `number-line`, `value-line`.
-- **Answer:** write the number; mark it.
-- **Ladder:** O2 0-20 → 0-100 → 0-1,000 → 0-1,000,000 · O3 all ticks labelled → some → ends · O6 labels.
-- **Misconceptions:** counts ticks not intervals; assumes steps of 1.
-- **Visual catalogue:** also draws V017 Number line, end-labelled: label, read arrows, place (to 10,000,000 and 0.001); V018 Estimate / rounding line (ends, midpoint, bounds; decimals) (reach 56 steps).
-
-### 3. Plain Dots and Crossed Counters on the Chart — `vis_pv_dot_disks`
+### 2. Plain Dots and Crossed Counters on the Chart — `vis_pv_dot_disks`
 
 - **Added from visual catalogue.** option · grade PK-5 · lane `placevalue`.
 - **Build:** `disk: 'value' | 'dot' | 'crossed'` on the pv mat (plain dots take their value from the column; crossed counters for take-away), `motion: 'left' | 'right'` arrows for × / ÷ 10, and `task: 'all-numbers'` (use exactly n counters, list every number).
@@ -1066,6 +1053,19 @@ Owns: `js/modules/gen-pv.js`, `js/modules/sheet/cells/{pv,value-line,line-labels
 - **Draws (visual catalogue):** V005 Place-value chart with plain unlabelled dots; V032 Crossed-out counters, blocks, disks and fraction parts.
 - **Reach:** 65 White Rose small steps use these pictures.
 - **Done means:** B&W kit drawing on every page type and screen host, answer-free where it is a support, ≥ 8 on the RUBRIC and OPTIONS-RUBRIC; then set each representation it closes to MATCH in its year catalogue.
+
+### 3. Decimals on a Number Line (option) — `nl_20`
+
+- **What:** option on `number_sense:number_line_scales`: decimal lines (to 0.001). Grade 4 · family placevalue · source White Rose audit.
+- **Closes (standards):** none not already full · tag with CCSS 4.NF.C.6, 4.NBT.A.1, 5.NBT.A.3, EE M.EE.5.NBT.3
+- **Closes (White Rose steps):** none · strengthens Y5.B7.S2, Y5.B7.S6
+- **Teaches:** reading, marking and estimating decimal numbers on a number line, counting in tenths, hundredths and thousandths.
+- **Problem types:** (1) number at the arrow; (2) mark a number; (3) count along; (4) estimate on a line with only ends; (5) scales of 1s, 10s, 100s.
+- **Representation:** the same number line with decimal numbers under the marks; write the number at the arrow, or mark a number. Templates: `number-line`, `value-line`.
+- **Answer:** write the number; mark it.
+- **Ladder:** O2 0-20 → 0-100 → 0-1,000 → 0-1,000,000 · O3 all ticks labelled → some → ends · O6 labels.
+- **Misconceptions:** counts ticks not intervals; assumes steps of 1.
+- **Visual catalogue:** also draws V017 Number line, end-labelled: label, read arrows, place (to 10,000,000 and 0.001); V018 Estimate / rounding line (ends, midpoint, bounds; decimals) (reach 56 steps).
 
 ### 4. Decimal Places in the Place-Value Chart — `vis_pv_decimal_places`
 

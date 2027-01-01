@@ -328,6 +328,11 @@ export const SKILL_GRADES = {
     'vocab_grade_pictures': 'M',
     'vocab_pick3_words': 'M',
     'number_line_scales': 'M',
+    'number_line_to_20': 'K',
+    'number_line_to_1000': 2,
+    'number_line_to_10000': 3,
+    'number_line_to_million': 4,
+    'number_line_estimate': 2,
 };
 
 // Look up grade for a skill, resolving category collisions
@@ -1426,6 +1431,11 @@ export const SKILLS = {
         // APPENDED 2026-10-17 — PRESET skills, batch 2 (skill-presets.js; owner: every "ask owner" row is a preset).
         { v: "reasonable_quotients", l: "Is the Quotient Reasonable?", presetOf: "estimate_quotient" },
         { v: "number_line_scales", l: "Numbers on a Number Line" },
+        { v: "number_line_to_20", l: "Number Line to 20", presetOf: "number_line_scales" },
+        { v: "number_line_to_1000", l: "Number Line to 1,000", presetOf: "number_line_scales" },
+        { v: "number_line_to_10000", l: "Number Line to 10,000", presetOf: "number_line_scales" },
+        { v: "number_line_to_million", l: "Number Line to 1,000,000", presetOf: "number_line_scales" },
+        { v: "number_line_estimate", l: "Estimate on a Number Line", presetOf: "number_line_scales" },
     ],
     number_theory: [
         { v: "prime_composite", l: "Prime vs Composite" },

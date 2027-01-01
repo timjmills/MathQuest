@@ -424,6 +424,75 @@ export const LESSONS = Object.freeze({
         ],
         mixWith: [{ key: 'counting:number_seq_fill', opts: { step: 10, dir: 'forward', shape: 'box' } }, { key: 'placevalue:unit_form', opts: { band: 99 } }],
     },
+    // (its presets: one routine, each Warm-up one size smaller than its own line)
+    'skill:number_sense:number_line_to_20': {
+        routine: 'number-line-scales',
+        practice: { skill: 'number_sense:number_line_to_20' },
+        defaultFor: true,
+        prereqsPending: 'New with lane numberline: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'counting:count_sequence', opts: { band: 10, dir: 'forward' }, why: 'The next number to 10: one space along the line.' },
+            { key: 'counting:number_seq_fill', opts: { step: 1, dir: 'forward', shape: 'box', range: 20 }, why: 'A number track to 20 goes up in ones, like the line.' },
+        ],
+        mixWith: [{ key: 'counting:number_seq_fill', opts: { step: 1, dir: 'forward', shape: 'box', range: 20 } }, { key: 'counting:count_objects', opts: { band: 20 } }],
+    },
+    'skill:number_sense:number_line_to_1000': {
+        routine: 'number-line-scales',
+        practice: { skill: 'number_sense:number_line_to_1000' },
+        defaultFor: true,
+        prereqsPending: 'New with lane numberline: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'number_sense:number_line_scales', opts: { band: 100, lineSpan: ['whole'] }, why: 'The same line to 100 first: each space is 10.' },
+            { key: 'placevalue:unit_form', opts: { band: 999 }, why: 'A 3-digit number is hundreds, tens and ones.' },
+        ],
+        mixWith: [{ key: 'number_sense:number_line_scales', opts: { band: 100 } }, { key: 'placevalue:unit_form', opts: { band: 999 } }],
+    },
+    'skill:number_sense:number_line_to_10000': {
+        routine: 'number-line-scales',
+        practice: { skill: 'number_sense:number_line_to_10000' },
+        defaultFor: true,
+        prereqsPending: 'New with lane numberline: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'number_sense:number_line_to_1000', opts: { lineSpan: ['whole'] }, why: 'The same line to 1,000 first: each space is 100.' },
+            { key: 'placevalue:more_less_100', opts: { step: 1000, dir: 'more' }, why: 'One space on the line to 10,000 is 1,000 more.' },
+        ],
+        mixWith: [{ key: 'number_sense:number_line_to_1000' }, { key: 'placevalue:more_less_100', opts: { step: 1000 } }],
+    },
+    'skill:number_sense:number_line_to_million': {
+        routine: 'number-line-scales',
+        practice: { skill: 'number_sense:number_line_to_million' },
+        defaultFor: true,
+        prereqsPending: 'New with lane numberline: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'number_sense:number_line_to_10000', opts: { lineSpan: ['whole'] }, why: 'The same line to 10,000 first: each space is 1,000.' },
+            { key: 'placevalue:identify', opts: { writeValue: false }, why: 'Long numbers are read place by place.' },
+        ],
+        mixWith: [{ key: 'number_sense:number_line_to_10000' }, { key: 'placevalue:identify', opts: { writeValue: false } }],
+    },
+    'skill:number_sense:number_line_estimate': {
+        routine: 'number-line-scales',
+        teach: {
+            concepts: [
+                { id: 'ends', text: 'The two ends tell you how long the line is.' },
+                { id: 'half', text: 'Halfway cuts the line into two equal parts.' },
+                { id: 'near', text: 'An estimate is a near number. It does not have to be exact.' },
+            ],
+            vocab: [
+                { word: 'number line', meaning: 'numbers in order on a line', picture: { kind: 'line', lo: 0, hi: 10, part: 'line' } },
+                { word: 'halfway', meaning: 'the middle of the line', picture: { kind: 'line', lo: 0, hi: 10, mark: 5 } },
+                { word: 'estimate', meaning: 'a near number', picture: { kind: 'text', text: 'about 70' } },
+            ],
+            chant: 'Find halfway. Then estimate.',
+        },
+        practice: { skill: 'number_sense:number_line_estimate' },
+        defaultFor: true,
+        prereqsPending: 'New with lane numberline: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'number_sense:number_line_scales', opts: { band: 100, lineSpan: ['whole'] }, why: 'Read the marks to 100 first; then the marks go.' },
+            { key: 'placevalue:more_less_10', opts: { step: 10, band: 100, dir: 'more' }, why: 'Ten more is one tenth further along the line to 100.' },
+        ],
+        mixWith: [{ key: 'number_sense:number_line_scales', opts: { band: 100, lineSpan: ['whole'] } }, { key: 'placevalue:more_less_10', opts: { step: 10, band: 100 } }],
+    },
 });
 
 // LR-17: the Prerequisite Check's lessons that are not written yet (Phase 1 pilots, first in line).

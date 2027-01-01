@@ -3,7 +3,7 @@
   "version": 1,
   "lane": "numberline",
   "mergeOrder": 80,
-  "description": "Lane numberline (2027-01-01): number_sense:number_line_scales (build-list nl_20), the host of six number-line skills. Generator js/modules/gen-number-line.js, cell sheet/cells/scale-line.js, provider sheet/providers/number-line.js. Code Z3 (ws-code-tail 2027-01-01). Its five presets are added in the next step.",
+  "description": "Lane numberline (2027-01-01): number_sense:number_line_scales (build-list nl_20), the host of six number-line skills. Generator js/modules/gen-number-line.js, cell sheet/cells/scale-line.js, provider sheet/providers/number-line.js. Code Z3 (ws-code-tail 2027-01-01). Its five presets (to 20, to 1,000, to 10,000, to 1,000,000, estimate) are option values of it: codes Z4 to Z8.",
   "skills": [
     {
       "key": "number_sense:number_line_scales",
@@ -16,6 +16,61 @@
       "terms": ["numbers on a number line", "number line any scale", "read a number line", "number line to 50", "number line to 100", "what number is the arrow pointing to", "missing numbers on a number line", "label a number line", "number line in 10s", "scale on a number line", "what is one space worth", "number line to 100000"],
       "concepts": ["number_line"],
       "generatorCategory": "number_line"
+    },
+    {
+      "key": "number_sense:number_line_to_20",
+      "entry": { "v": "number_line_to_20", "l": "Number Line to 20", "presetOf": "number_line_scales" },
+      "code": "Z4",
+      "grade": "K",
+      "preset": { "skill": "number_line_scales", "opts": {"band": 20, "lineSpan": ["whole"]} },
+      "standards": { "ccss": ["K.CC.A.2", "K.CC.A.3", "1.NBT.A.1"], "ee": ["M.EE.1.NBT.1"] },
+      "wrm": ["Y1.B1.S15", "Y1.B4.S8", "Y1.B4.S9"],
+      "terms": ["number line to 20", "number line to 10", "0 to 20 number line", "0 to 10 number line", "numbers to 20 on a number line", "read a number line to 20", "count along a number line", "kindergarten number line"],
+      "concepts": ["number_line"]
+    },
+    {
+      "key": "number_sense:number_line_to_1000",
+      "entry": { "v": "number_line_to_1000", "l": "Number Line to 1,000", "presetOf": "number_line_scales" },
+      "code": "Z5",
+      "grade": 2,
+      "preset": { "skill": "number_line_scales", "opts": {"band": 1000} },
+      "standards": { "ccss": ["2.MD.B.6", "2.NBT.A.1"], "ee": ["M.EE.2.MD.6", "M.EE.2.NBT.1"] },
+      "wrm": ["Y3.B1.S10", "Y4.B1.S3"],
+      "terms": ["number line to 1000", "number line to 1,000", "0 to 1000 number line", "number line in 100s", "number line in hundreds", "3-digit numbers on a number line", "hundreds on a number line", "read a number line to 1000"],
+      "concepts": ["number_line"]
+    },
+    {
+      "key": "number_sense:number_line_to_10000",
+      "entry": { "v": "number_line_to_10000", "l": "Number Line to 10,000", "presetOf": "number_line_scales" },
+      "code": "Z6",
+      "grade": 3,
+      "preset": { "skill": "number_line_scales", "opts": {"band": 10000} },
+      "standards": { "ccss": ["3.NBT.A.1"], "ee": ["M.EE.3.NBT.1"] },
+      "wrm": ["Y4.B1.S9"],
+      "terms": ["number line to 10000", "number line to 10,000", "0 to 10000 number line", "number line in 1000s", "number line in thousands", "4-digit numbers on a number line", "thousands on a number line", "read a number line to 10000"],
+      "concepts": ["number_line"]
+    },
+    {
+      "key": "number_sense:number_line_to_million",
+      "entry": { "v": "number_line_to_million", "l": "Number Line to 1,000,000", "presetOf": "number_line_scales" },
+      "code": "Z7",
+      "grade": 4,
+      "preset": { "skill": "number_line_scales", "opts": {"band": 1000000} },
+      "standards": { "ccss": ["4.NBT.A.2"], "ee": ["M.EE.4.NBT.2"] },
+      "wrm": ["Y5.B1.S9", {"step": "Y6.B1.S5", "partial": "reading numbers that stand on a mark of a line to 10,000,000 (Numbers to 10,000,000), not numbers between two marks"}],
+      "terms": ["number line to 1000000", "number line to 1,000,000", "number line to a million", "number line to one million", "number line to 10000000", "6-digit numbers on a number line", "number line in 100000s", "millions on a number line"],
+      "concepts": ["number_line"]
+    },
+    {
+      "key": "number_sense:number_line_estimate",
+      "entry": { "v": "number_line_estimate", "l": "Estimate on a Number Line", "presetOf": "number_line_scales" },
+      "code": "Z8",
+      "grade": 2,
+      "preset": { "skill": "number_line_scales", "opts": {"lineTask": ["estimate"], "lineSpan": ["whole"]} },
+      "standards": { "ccss": ["2.MD.B.6", "1.NBT.A.1", "2.NBT.A.1", "3.NBT.A.1", "K.CC.A.3"], "ee": ["M.EE.2.MD.6", "M.EE.1.NBT.1", "M.EE.2.NBT.1", "M.EE.3.NBT.1"] },
+      "wrm": ["Y1.B4.S10", "Y1.B6.S7", "Y2.B1.S11", "Y3.B1.S11", "Y4.B1.S10"],
+      "terms": ["estimate on a number line", "estimate numbers on a number line", "number line with only the ends", "number line with no marks", "blank number line", "about what number is the arrow", "halfway on a number line", "estimate where a number goes"],
+      "concepts": ["number_line"]
     }
   ]
 }

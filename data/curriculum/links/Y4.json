@@ -148,22 +148,22 @@
   },
   "Y4.B1.S3": {
    "title": "Number line to 1,000",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
-     "missing": "reading an unlabelled point and lines counting in 2s, 5s, 50s, 100s; estimating where a number goes on 0-1,000",
+     "key": "number_sense:number_line_to_1000",
      "opts": {
-      "span": 100,
-      "band": 1000
+      "lineSpan": [
+       "whole",
+       "part",
+       "parts"
+      ]
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "reading the number at a point and lines with intervals other than 10/100; estimating on an unmarked 0-1,000 line",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_sense:place_on_number_line",
@@ -219,19 +219,13 @@
      "opts": {
       "band": 999
      }
+    },
+    {
+     "key": "number_sense:number_line_to_10000",
+     "why": "Y4.B1.S9 the same line to 10,000, in thousands"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "nl_20",
-     "name": "Numbers on a Number Line (any scale)",
-     "kind": "new skill number_sense:number_line_scales",
-     "teaches": "read the number at an arrow and place numbers on 0-1,000 lines counted in 10s, 50s or 100s with some ticks unlabelled, and estimate on a line with only 0 and 1,000 marked",
-     "closes": "reading the number at a point and lines with intervals other than 10/100; estimating on an unmarked 0-1,000 line",
-     "representation": "a drawn number line with some ticks labelled"
-    }
-   ]
+   "note": ""
   },
   "Y4.B1.S4": {
    "title": "Thousands",
@@ -644,22 +638,15 @@
   },
   "Y4.B1.S9": {
    "title": "Number line to 10,000",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
-     "missing": "reading the number at a point and lines in 100s/1,000s with only some ticks labelled",
-     "opts": {
-      "span": 1000,
-      "band": 10000
-     }
+     "key": "number_sense:number_line_to_10000"
     }
    ],
-   "verdict": "partial",
-   "missing": "reading numbers at points and lines counting in 100s, 500s or 1,000s with some labels missing",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_sense:place_on_number_line",
@@ -682,6 +669,10 @@
      "opts": {
       "band": 999
      }
+    },
+    {
+     "key": "number_sense:number_line_to_1000",
+     "why": "Y4.B1.S3 the number line to 1,000: find what one space is worth, then count the spaces"
     }
    ],
    "preBuild": [],
@@ -704,38 +695,31 @@
      "opts": {
       "band": 9999
      }
-    }
-   ],
-   "note": "",
-   "envision": [
+    },
     {
-     "proposal": "nl_20",
-     "name": "Numbers on a Number Line (any scale)",
-     "kind": "new skill number_sense:number_line_scales",
-     "teaches": "read the number at an arrow on 0-10,000 lines counted in 100s, 500s or 1,000s with some labels missing",
-     "closes": "reading numbers at points and lines counting in 100s, 500s or 1,000s with some labels missing",
-     "representation": "a drawn number line with some ticks labelled"
-    }
-   ]
-  },
-  "Y4.B1.S10": {
-   "title": "Estimate on a number line to 10,000",
-   "direct": [],
-   "partial": [
-    {
-     "key": "number_sense:place_on_number_line",
-     "missing": "generated: marks 9,700 or 3,500 on a line between two labelled thousands (9,000-10,000); never a whole 0-10,000 line with only the ends labelled, never reads the number at an arrow",
+     "key": "number_sense:number_line_estimate",
+     "why": "Y4.B1.S10 the same line to 10,000 with only its ends numbered",
      "opts": {
-      "span": 1000,
       "band": 10000
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "estimating on a 0-10,000 line with only the ends labelled (where is 6,500? what is at the arrow?)",
-   "build": [
-    "nl_20"
+   "note": ""
+  },
+  "Y4.B1.S10": {
+   "title": "Estimate on a number line to 10,000",
+   "direct": [
+    {
+     "key": "number_sense:number_line_estimate",
+     "opts": {
+      "band": 10000
+     }
+    }
    ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_sense:place_on_number_line",
@@ -755,6 +739,10 @@
      "opts": {
       "band": 999
      }
+    },
+    {
+     "key": "number_sense:number_line_to_10000",
+     "why": "Y4.B1.S9 the number line to 10,000, read at its marks before estimating without them"
     }
    ],
    "preBuild": [],
@@ -772,17 +760,7 @@
      }
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "nl_20",
-     "name": "Numbers on a Number Line (any scale)",
-     "kind": "new skill number_sense:number_line_scales",
-     "teaches": "estimate where a number goes, and what number an arrow shows, on a 0-10,000 line with only the ends labelled",
-     "closes": "estimating on a 0-10,000 line with only the ends labelled (where is 6,500? what is at the arrow?)",
-     "representation": "a drawn number line with some ticks labelled"
-    }
-   ]
+   "note": ""
   },
   "Y4.B1.S11": {
    "title": "Compare numbers to 10,000",
@@ -8784,35 +8762,6 @@
   }
  },
  "proposals": {
-  "nl_20": {
-   "kind": "new",
-   "skill": "number_sense:number_line_scales",
-   "name": "Numbers on a Number Line (any scale)",
-   "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled",
-   "representation": "a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked",
-   "family": "placevalue",
-   "steps": [
-    "Y4.B1.S3",
-    "Y4.B1.S9",
-    "Y4.B1.S10",
-    "Y1.B1.S15",
-    "Y1.B12.S4",
-    "Y1.B4.S10",
-    "Y1.B4.S8",
-    "Y1.B4.S9",
-    "Y1.B6.S6",
-    "Y1.B6.S7",
-    "Y2.B1.S10",
-    "Y2.B1.S11",
-    "Y2.B1.S9",
-    "Y3.B1.S10",
-    "Y3.B1.S11",
-    "Y3.B1.S3",
-    "Y5.B1.S9"
-   ],
-   "reused": true,
-   "source": "WRM_PROPOSALS"
-  },
   "regroup_thousands": {
    "kind": "option",
    "skill": "composing:base10_regroup",

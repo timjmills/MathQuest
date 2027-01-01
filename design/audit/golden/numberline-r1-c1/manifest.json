@@ -1,0 +1,5520 @@
+{
+ "tool": "tests/scripts/ws-grade-render.cjs",
+ "version": 1,
+ "name": "numberline-r1-c1",
+ "template": null,
+ "envelope": null,
+ "args": "--sample tests/audit-runs/review-plan/numberline-r1/critic-1.sample.json --golden write --golden-name numberline-r1-c1 --round 1",
+ "ruleSet": "1aef759ba24f8869",
+ "ruleSetFiles": {
+  "design/audit/RUBRIC.md": "4e96cfffaedcecae",
+  "design/audit/LESSONS_LEARNED.md": "dbd7efc82b745fc3",
+  "WORKSHEET_DESIGN_STANDARD.md": "a0701ff08f2e9258",
+  "PEDAGOGY_STANDARD.md": "b158e19e1560906f",
+  "design/PAGE_TYPES.md": "0d19e2d20541bc9e",
+  "design/PROBLEM_TYPES.md": "5eb4215072665045"
+ },
+ "round": 1,
+ "written": "2027-01-01",
+ "renders": "design/audit/golden/numberline-r1-c1/renders",
+ "skills": [
+  "number_sense:number_line_scales"
+ ],
+ "review": "review-plan full",
+ "missing": [
+  {
+   "id": "number_sense:number_line_scales|screen|mode|dark-1280",
+   "why": "not rendered"
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|mode|bigboard-1280",
+   "why": "not rendered"
+  }
+ ],
+ "asked": [
+  {
+   "id": "number_sense:number_line_scales|independent|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|more-practice|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|more-practice|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|opener|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|opener|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|error-analysis|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|error-analysis|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|review|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|review|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|test|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|test|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|pre-skill-check|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|pre-skill-check|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|true-false|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|true-false|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|reason-it|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|reason-it|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|1366x768",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|820",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|1024",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|worksheet|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|quiz|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|mode-dark|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|mode-bigboard|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:2ed61dcc",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:2ed61dcc|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:ab45e7cc",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:ab45e7cc|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:ca1e4df2",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:ca1e4df2|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:34562477",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:34562477|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:a677a268",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:a677a268|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7e070627",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7e070627|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:9ef70260",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:9ef70260|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7f4bf581",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7f4bf581|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7b950bdc",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7b950bdc|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:5ae2cee6",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:5ae2cee6|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:cf0cf48e",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:cf0cf48e|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:311ec611",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:311ec611|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7da96b4e",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7da96b4e|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:86d7998b",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:86d7998b|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:a71ebc21",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:a71ebc21|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:62a1917c",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:62a1917c|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:e104a53d",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:e104a53d|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:1c3e0117",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:1c3e0117|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:e3636ef9",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:e3636ef9|screen|card|1280",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:9d04d5e1",
+   "card": true
+  },
+  {
+   "id": "number_sense:number_line_scales|o:9d04d5e1|screen|card|1280",
+   "card": true
+  }
+ ],
+ "pages": [
+  {
+   "id": "number_sense:number_line_scales|error-analysis|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82994,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep12/error-analysis-L-key-p1.png",
+   "pixelHash": "995aedbc8cf42699",
+   "contentHash": "e07562a2762ff2b2",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2",
+      "179x21 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.7,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 34.1,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|error-analysis|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "error-analysis",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82994,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep12/error-analysis-L-p1.png",
+   "pixelHash": "152d684a609f64f3",
+   "contentHash": "f26a0d0737e6d465",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2",
+      "179x21 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.7,
+     "wPct": 1.6,
+     "cell": 2
+    },
+    "footPct": 34.1,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|error-analysis|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82993,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep11/error-analysis-M-key-p1.png",
+   "pixelHash": "f4ef46d484bd4525",
+   "contentHash": "1cf38d7317a34fce",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×3",
+      "179x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 1.6,
+     "cell": 3
+    },
+    "footPct": 11.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|error-analysis|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "error-analysis",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82993,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep11/error-analysis-M-p1.png",
+   "pixelHash": "d9602a2d07bd5cab",
+   "contentHash": "b60536b7975a2705",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×3",
+      "179x18 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 6.3,
+     "wPct": 1.6,
+     "cell": 3
+    },
+    "footPct": 11.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82992,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep10/guided-L-key-p1.png",
+   "pixelHash": "3dd39cf323239f65",
+   "contentHash": "6a63557fcf5ffeb0",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 15
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 10.4,
+     "wPct": 2.4,
+     "cell": 3
+    },
+    "footPct": 13,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|L|key|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82992,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep10/guided-L-key-p2.png",
+   "pixelHash": "5a80a370a193c5f0",
+   "contentHash": "e407b5ca49f17bdb",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 24
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 10.3,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 29.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82992,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep10/guided-L-p1.png",
+   "pixelHash": "c299547671545240",
+   "contentHash": "69ff43c795422e20",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 15
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 10.4,
+     "wPct": 2.4,
+     "cell": 3
+    },
+    "footPct": 13,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|L|pupil|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82992,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep10/guided-L-p2.png",
+   "pixelHash": "0ccc5361da89e551",
+   "contentHash": "1815923e7fb53a33",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 24
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 10.3,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 29.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82991,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep9/guided-M-key-p1.png",
+   "pixelHash": "166eb341d598157c",
+   "contentHash": "63a5225dad09e028",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 13
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 11.2,
+     "wPct": 2.4,
+     "cell": 3
+    },
+    "footPct": 18.3,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|M|key|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82991,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep9/guided-M-key-p2.png",
+   "pixelHash": "2d77963d1f8ab0ff",
+   "contentHash": "03311ed8617217ef",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 19
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 11.1,
+     "wPct": 2.4,
+     "cell": 4
+    },
+    "footPct": 17.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82991,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep9/guided-M-p1.png",
+   "pixelHash": "187b0a568ff6052e",
+   "contentHash": "9267586588e009dc",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 13
+    },
+    "slots": {
+     "n": 3,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 11.2,
+     "wPct": 2.4,
+     "cell": 3
+    },
+    "footPct": 18.3,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|guided|M|pupil|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "guided",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82991,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep9/guided-M-p2.png",
+   "pixelHash": "bc20315261a2ec1f",
+   "contentHash": "c5f2b3cf1f1d731a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 19
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 11.1,
+     "wPct": 2.4,
+     "cell": 4
+    },
+    "footPct": 17.7,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82984,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep2/independent-L-key-p1.png",
+   "pixelHash": "f876644312d654f7",
+   "contentHash": "f9ae106f68286cc7",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 0.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82984,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep2/independent-L-p1.png",
+   "pixelHash": "d16f0e25c7ad1403",
+   "contentHash": "21164f9a76174ac7",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 0.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82983,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep1/independent-M-key-p1.png",
+   "pixelHash": "6098db0b8598cbfa",
+   "contentHash": "2864aa60cbcc63ce",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:1c3e0117|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "ticks": "ends"
+   },
+   "optsKey": "1c3e0117",
+   "seed": 83049,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep67-o1c3e0117/independent-M-key-p1.png",
+   "pixelHash": "c41e922c653f5cde",
+   "contentHash": "66d6e203a310716a",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:1c3e0117|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "ticks": "ends"
+   },
+   "optsKey": "1c3e0117",
+   "seed": 83049,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep67-o1c3e0117/independent-M-p1.png",
+   "pixelHash": "be7c71ce3899aabc",
+   "contentHash": "4893f33261bf5cfb",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:2ed61dcc|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "read",
+     "missing",
+     "mark",
+     "estimate"
+    ]
+   },
+   "optsKey": "2ed61dcc",
+   "seed": 83015,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep33-o2ed61dcc/independent-M-key-p1.png",
+   "pixelHash": "ccad6f8b73a388f1",
+   "contentHash": "b5fb44f73c75e2b1",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5",
+      "176x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 15.6,
+     "wPct": 2.4,
+     "cell": 3
+    },
+    "footPct": 9.8,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:2ed61dcc|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "read",
+     "missing",
+     "mark",
+     "estimate"
+    ]
+   },
+   "optsKey": "2ed61dcc",
+   "seed": 83015,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep33-o2ed61dcc/independent-M-p1.png",
+   "pixelHash": "44e53fdf0b09c8d2",
+   "contentHash": "1c4c4b0a7cbb7ec7",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 6,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5",
+      "176x22 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 15.6,
+     "wPct": 2.4,
+     "cell": 3
+    },
+    "footPct": 9.8,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:311ec611|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 10000000
+   },
+   "optsKey": "311ec611",
+   "seed": 83037,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep55-o311ec611/independent-M-key-p1.png",
+   "pixelHash": "bc0f1c7f328faa03",
+   "contentHash": "860677e9f27ef282",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      46,
+      13
+     ],
+     "sizes": [
+      "46x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:311ec611|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 10000000
+   },
+   "optsKey": "311ec611",
+   "seed": 83037,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep55-o311ec611/independent-M-p1.png",
+   "pixelHash": "cdfe6108ac329582",
+   "contentHash": "2260a578fc6a872f",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      46,
+      13
+     ],
+     "sizes": [
+      "46x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:34562477|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "estimate"
+    ]
+   },
+   "optsKey": "34562477",
+   "seed": 83021,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep39-o34562477/independent-M-key-p1.png",
+   "pixelHash": "75ab3e29d6b36f2a",
+   "contentHash": "43ab5c1f0bb9bb1f",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:34562477|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "estimate"
+    ]
+   },
+   "optsKey": "34562477",
+   "seed": 83021,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep39-o34562477/independent-M-p1.png",
+   "pixelHash": "e4afb26dd21629cd",
+   "contentHash": "528ab9194a4cd82c",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:5ae2cee6|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 100000
+   },
+   "optsKey": "5ae2cee6",
+   "seed": 83033,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep51-o5ae2cee6/independent-M-key-p1.png",
+   "pixelHash": "45aa2e907cc850a2",
+   "contentHash": "3ad255f1ebe89dc0",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      33,
+      13
+     ],
+     "sizes": [
+      "33x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:5ae2cee6|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 100000
+   },
+   "optsKey": "5ae2cee6",
+   "seed": 83033,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep51-o5ae2cee6/independent-M-p1.png",
+   "pixelHash": "d5bfabfc0d944215",
+   "contentHash": "75779afa0f495d18",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      33,
+      13
+     ],
+     "sizes": [
+      "33x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:62a1917c|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "parts"
+    ]
+   },
+   "optsKey": "62a1917c",
+   "seed": 83045,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep63-o62a1917c/independent-M-key-p1.png",
+   "pixelHash": "e0b77341938abdc0",
+   "contentHash": "147ef24e0ea31ad2",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:62a1917c|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "parts"
+    ]
+   },
+   "optsKey": "62a1917c",
+   "seed": 83045,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep63-o62a1917c/independent-M-p1.png",
+   "pixelHash": "57fb63ccfe2840c5",
+   "contentHash": "5dedea02ea25904a",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7b950bdc|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 10000
+   },
+   "optsKey": "7b950bdc",
+   "seed": 83031,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep49-o7b950bdc/independent-M-key-p1.png",
+   "pixelHash": "3022699c3f71df62",
+   "contentHash": "8b47c3f6dbb9210a",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      27,
+      13
+     ],
+     "sizes": [
+      "27x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7b950bdc|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 10000
+   },
+   "optsKey": "7b950bdc",
+   "seed": 83031,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep49-o7b950bdc/independent-M-p1.png",
+   "pixelHash": "c1a59a4ce1a39f29",
+   "contentHash": "cde4ae83b876fa8e",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      27,
+      13
+     ],
+     "sizes": [
+      "27x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7da96b4e|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "whole",
+     "part",
+     "parts"
+    ]
+   },
+   "optsKey": "7da96b4e",
+   "seed": 83039,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep57-o7da96b4e/independent-M-key-p1.png",
+   "pixelHash": "19532bf6580f5660",
+   "contentHash": "787534c0ed83b085",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7da96b4e|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "whole",
+     "part",
+     "parts"
+    ]
+   },
+   "optsKey": "7da96b4e",
+   "seed": 83039,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep57-o7da96b4e/independent-M-p1.png",
+   "pixelHash": "da7f9d07734144a5",
+   "contentHash": "bb3262068d28bf4c",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7e070627|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 20
+   },
+   "optsKey": "7e070627",
+   "seed": 83025,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep43-o7e070627/independent-M-key-p1.png",
+   "pixelHash": "51a3f9623b447bb8",
+   "contentHash": "fe36e6d6448c7594",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7e070627|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 20
+   },
+   "optsKey": "7e070627",
+   "seed": 83025,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep43-o7e070627/independent-M-p1.png",
+   "pixelHash": "74a407abcbefd30b",
+   "contentHash": "351ef513aaef258b",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7f4bf581|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 1000
+   },
+   "optsKey": "7f4bf581",
+   "seed": 83029,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep47-o7f4bf581/independent-M-key-p1.png",
+   "pixelHash": "42baab418b936849",
+   "contentHash": "6556de8768e12a82",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      20,
+      13
+     ],
+     "sizes": [
+      "20x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:7f4bf581|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 1000
+   },
+   "optsKey": "7f4bf581",
+   "seed": 83029,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep47-o7f4bf581/independent-M-p1.png",
+   "pixelHash": "a7213efb2d7be5a0",
+   "contentHash": "babbfdc682362469",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      20,
+      13
+     ],
+     "sizes": [
+      "20x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:86d7998b|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "whole"
+    ]
+   },
+   "optsKey": "86d7998b",
+   "seed": 83041,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep59-o86d7998b/independent-M-key-p1.png",
+   "pixelHash": "b0d51a4f841a96de",
+   "contentHash": "e0b7a7b9eb50772b",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:86d7998b|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "whole"
+    ]
+   },
+   "optsKey": "86d7998b",
+   "seed": 83041,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep59-o86d7998b/independent-M-p1.png",
+   "pixelHash": "c4ee80abb5e02ee2",
+   "contentHash": "bd6675eec8cd9c37",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:9d04d5e1|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineHelp": "half"
+   },
+   "optsKey": "9d04d5e1",
+   "seed": 83053,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep71-o9d04d5e1/independent-M-key-p1.png",
+   "pixelHash": "0e70d1675c1da700",
+   "contentHash": "e46a69f4bbbadcbd",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 13.4,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 14,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:9d04d5e1|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineHelp": "half"
+   },
+   "optsKey": "9d04d5e1",
+   "seed": 83053,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep71-o9d04d5e1/independent-M-p1.png",
+   "pixelHash": "59a0e5b6bf4966c1",
+   "contentHash": "fd0e988add17fa3a",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 13.4,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 14,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:9ef70260|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 50
+   },
+   "optsKey": "9ef70260",
+   "seed": 83027,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep45-o9ef70260/independent-M-key-p1.png",
+   "pixelHash": "b25985eed778df70",
+   "contentHash": "edd70e1ae64b667b",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:9ef70260|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 50
+   },
+   "optsKey": "9ef70260",
+   "seed": 83027,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep45-o9ef70260/independent-M-p1.png",
+   "pixelHash": "ff0314dc5ccafced",
+   "contentHash": "8d1cbc705b1e7ce3",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:a677a268|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 10
+   },
+   "optsKey": "a677a268",
+   "seed": 83023,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep41-oa677a268/independent-M-key-p1.png",
+   "pixelHash": "eb71561e7a69406c",
+   "contentHash": "4757ba5c1d00e846",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:a677a268|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 10
+   },
+   "optsKey": "a677a268",
+   "seed": 83023,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep41-oa677a268/independent-M-p1.png",
+   "pixelHash": "2e9da857efdaf4f6",
+   "contentHash": "2f4c339d1e3f5b7c",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:a71ebc21|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "part"
+    ]
+   },
+   "optsKey": "a71ebc21",
+   "seed": 83043,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep61-oa71ebc21/independent-M-key-p1.png",
+   "pixelHash": "c902f2e7e056f41e",
+   "contentHash": "1b9961c9de2c1619",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:a71ebc21|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineSpan": [
+     "part"
+    ]
+   },
+   "optsKey": "a71ebc21",
+   "seed": 83043,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep61-oa71ebc21/independent-M-p1.png",
+   "pixelHash": "a20e35e685038427",
+   "contentHash": "dfe83514916c0649",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:ab45e7cc|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "missing"
+    ]
+   },
+   "optsKey": "ab45e7cc",
+   "seed": 83017,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep35-oab45e7cc/independent-M-key-p1.png",
+   "pixelHash": "694421c9c5fa27c7",
+   "contentHash": "b27fc9b9fb7d7065",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×18"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x6",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:ab45e7cc|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "missing"
+    ]
+   },
+   "optsKey": "ab45e7cc",
+   "seed": 83017,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep35-oab45e7cc/independent-M-p1.png",
+   "pixelHash": "3159fcde50e2b9d0",
+   "contentHash": "500b368419a86088",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 18,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×18"
+     ]
+    },
+    "band": {
+     "hPct": 9.1,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 0.2,
+    "fits": "1x6",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:ca1e4df2|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "mark"
+    ]
+   },
+   "optsKey": "ca1e4df2",
+   "seed": 83019,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep37-oca1e4df2/independent-M-key-p1.png",
+   "pixelHash": "5d83ffc4f80ad6a2",
+   "contentHash": "8010fc32bacf733a",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      176,
+      21.7
+     ],
+     "sizes": [
+      "176x22 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15.8,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 8.6,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:ca1e4df2|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineTask": [
+     "mark"
+    ]
+   },
+   "optsKey": "ca1e4df2",
+   "seed": 83019,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep37-oca1e4df2/independent-M-p1.png",
+   "pixelHash": "a444c67e5fb8549d",
+   "contentHash": "a90cf6c3fb2ae3a6",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      176,
+      21.7
+     ],
+     "sizes": [
+      "176x22 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15.8,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 8.6,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:cf0cf48e|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "band": 1000000
+   },
+   "optsKey": "cf0cf48e",
+   "seed": 83035,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep53-ocf0cf48e/independent-M-key-p1.png",
+   "pixelHash": "84cd6ce27cd652b0",
+   "contentHash": "8f9d09063050f709",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      39,
+      13
+     ],
+     "sizes": [
+      "39x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:cf0cf48e|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "band": 1000000
+   },
+   "optsKey": "cf0cf48e",
+   "seed": 83035,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep53-ocf0cf48e/independent-M-p1.png",
+   "pixelHash": "093e2ae33cc647f9",
+   "contentHash": "5732fa90ad3616b7",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      39,
+      13
+     ],
+     "sizes": [
+      "39x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:e104a53d|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "ticks": "some"
+   },
+   "optsKey": "e104a53d",
+   "seed": 83047,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep65-oe104a53d/independent-M-key-p1.png",
+   "pixelHash": "eece69572a73d660",
+   "contentHash": "19488a0eabb00a4c",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:e104a53d|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "ticks": "some"
+   },
+   "optsKey": "e104a53d",
+   "seed": 83047,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep65-oe104a53d/independent-M-p1.png",
+   "pixelHash": "cc36551556398cc5",
+   "contentHash": "df8afba506286e84",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 22,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 14.7,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 1.7,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:e3636ef9|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": {
+    "lineHelp": "space"
+   },
+   "optsKey": "e3636ef9",
+   "seed": 83051,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep69-oe3636ef9/independent-M-key-p1.png",
+   "pixelHash": "f60ed7d1242d7c35",
+   "contentHash": "69f165a7ad2c6b3d",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 11.8,
+     "wPct": 2.4,
+     "cell": 4
+    },
+    "footPct": 2.8,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|o:e3636ef9|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": {
+    "lineHelp": "space"
+   },
+   "optsKey": "e3636ef9",
+   "seed": 83051,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep69-oe3636ef9/independent-M-p1.png",
+   "pixelHash": "32e31bee1f773b25",
+   "contentHash": "6bd9adf16e47e3a4",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 11.8,
+     "wPct": 2.4,
+     "cell": 4
+    },
+    "footPct": 2.8,
+    "fits": "1x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|independent|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "independent",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82983,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep1/independent-M-p1.png",
+   "pixelHash": "ba187ce13c6e6ccc",
+   "contentHash": "122b82743dbaaebc",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83006,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep24/lesson-L-key-p1.png",
+   "pixelHash": "485ac1cf218b38a2",
+   "contentHash": "4ae133ed75047229",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 26.7,
+     "wPct": 12.4,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L|key|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83006,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep24/lesson-L-key-p2.png",
+   "pixelHash": "5f81804a106cc93b",
+   "contentHash": "b19308b70bc7c4be",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      15,
+      10.5
+     ],
+     "sizes": [
+      "15x15 mm ×2",
+      "179x11 mm ×1",
+      "17x15 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.8,
+     "wPct": 5.8,
+     "cell": 3
+    },
+    "footPct": 13.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L|key|p3",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "L",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83006,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep24/lesson-L-key-p3.png",
+   "pixelHash": "5c9d7b6180c9dd97",
+   "contentHash": "fa10f61c43cac161",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 8.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83006,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep24/lesson-L-p1.png",
+   "pixelHash": "16ad9e9095cb6d47",
+   "contentHash": "ac906fc908e5810d",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 26.7,
+     "wPct": 12.4,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L|pupil|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83006,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep24/lesson-L-p2.png",
+   "pixelHash": "4ff03c32e5b8ddf1",
+   "contentHash": "477710e1ea059534",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 24,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      15,
+      10.5
+     ],
+     "sizes": [
+      "15x15 mm ×2",
+      "179x11 mm ×1",
+      "17x15 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 11.8,
+     "wPct": 5.8,
+     "cell": 3
+    },
+    "footPct": 13.5,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|L|pupil|p3",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "L",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83006,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep24/lesson-L-p3.png",
+   "pixelHash": "bf310813486ab5e8",
+   "contentHash": "51db9078b53985d6",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×4"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 8.1,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83005,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep23/lesson-M-key-p1.png",
+   "pixelHash": "c3b7fe2c179fd393",
+   "contentHash": "dc85135b47054d64",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 26.7,
+     "wPct": 12.4,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M|key|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83005,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep23/lesson-M-key-p2.png",
+   "pixelHash": "d26551caaa728285",
+   "contentHash": "5daf592394698f16",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 22,
+     "median": 15.8,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      8.4
+     ],
+     "sizes": [
+      "15x15 mm ×2",
+      "179x8 mm ×1",
+      "14x13 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 12.6,
+     "wPct": 7.2,
+     "cell": 2
+    },
+    "footPct": 20.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M|key|p3",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "M",
+   "part": "key",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83005,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep23/lesson-M-key-p3.png",
+   "pixelHash": "1309006af77b9458",
+   "contentHash": "e949cc17a109e0d8",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 8.7,
+     "wPct": 2.4,
+     "cell": 4
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83005,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep23/lesson-M-p1.png",
+   "pixelHash": "f625964eef4830d9",
+   "contentHash": "df2ff8ab2b25b3e1",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 0,
+     "minMm": null,
+     "sizes": []
+    },
+    "band": {
+     "hPct": 26.7,
+     "wPct": 12.4,
+     "cell": 2
+    },
+    "footPct": 10.8,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M|pupil|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83005,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep23/lesson-M-p2.png",
+   "pixelHash": "23023f9c7156b76a",
+   "contentHash": "b5da36ba8ae4167f",
+   "measured": {
+    "cells": 4,
+    "digitPt": {
+     "max": 19,
+     "median": 15.8,
+     "min": 10
+    },
+    "slots": {
+     "n": 4,
+     "minMm": [
+      14,
+      8.4
+     ],
+     "sizes": [
+      "15x15 mm ×2",
+      "179x8 mm ×1",
+      "14x13 mm ×1"
+     ]
+    },
+    "band": {
+     "hPct": 12.6,
+     "wPct": 7.2,
+     "cell": 2
+    },
+    "footPct": 20.9,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|lesson|M|pupil|p3",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "lesson",
+   "size": "M",
+   "part": "pupil",
+   "page": 3,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83005,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep23/lesson-M-p3.png",
+   "pixelHash": "de446c9d8d17cced",
+   "contentHash": "9f722f68cd96c008",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 8.7,
+     "wPct": 2.4,
+     "cell": 4
+    },
+    "footPct": 0.2,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|more-practice|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "more-practice",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82986,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep4/more-practice-L-key-p1.png",
+   "pixelHash": "21e8805297de3e94",
+   "contentHash": "ee623f5d2485448b",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 0.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|more-practice|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "more-practice",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82986,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep4/more-practice-L-p1.png",
+   "pixelHash": "a2ab7f9d3b4f6018",
+   "contentHash": "58a71a32af3772c6",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 0.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|more-practice|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "more-practice",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82985,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep3/more-practice-M-key-p1.png",
+   "pixelHash": "be781945e75fc2f8",
+   "contentHash": "b8b1b934917cf6fb",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|more-practice|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "more-practice",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82985,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep3/more-practice-M-p1.png",
+   "pixelHash": "bce82f6d9d5a17b4",
+   "contentHash": "e4db9be76d05ca61",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:1c3e0117|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "ticks": "ends"
+   },
+   "optsKey": "1c3e0117",
+   "seed": 83050,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep68-o1c3e0117/card-1280.png",
+   "pixelHash": "5fdf8ac517112377",
+   "contentHash": "f1dc314d0a3fa806",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:2ed61dcc|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineTask": [
+     "read",
+     "missing",
+     "mark",
+     "estimate"
+    ]
+   },
+   "optsKey": "2ed61dcc",
+   "seed": 83016,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep34-o2ed61dcc/card-1280.png",
+   "pixelHash": "aee490671864de2c",
+   "contentHash": "e459a5d19bde3d7b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:311ec611|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 10000000
+   },
+   "optsKey": "311ec611",
+   "seed": 83038,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep56-o311ec611/card-1280.png",
+   "pixelHash": "cc822750521a0157",
+   "contentHash": "7b9adc3733ee93a5",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:34562477|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineTask": [
+     "estimate"
+    ]
+   },
+   "optsKey": "34562477",
+   "seed": 83022,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep40-o34562477/card-1280.png",
+   "pixelHash": "ca640982f29f81b6",
+   "contentHash": "ed67211bfc2b38b8",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:5ae2cee6|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 100000
+   },
+   "optsKey": "5ae2cee6",
+   "seed": 83034,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep52-o5ae2cee6/card-1280.png",
+   "pixelHash": "a070fedfdcad7652",
+   "contentHash": "44288f59bc77e09b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:62a1917c|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineSpan": [
+     "parts"
+    ]
+   },
+   "optsKey": "62a1917c",
+   "seed": 83046,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep64-o62a1917c/card-1280.png",
+   "pixelHash": "c1e716121af75281",
+   "contentHash": "eefdbc504787c365",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7b950bdc|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 10000
+   },
+   "optsKey": "7b950bdc",
+   "seed": 83032,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep50-o7b950bdc/card-1280.png",
+   "pixelHash": "4cc8edbf6581913c",
+   "contentHash": "14615fa838e9f1d8",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7da96b4e|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineSpan": [
+     "whole",
+     "part",
+     "parts"
+    ]
+   },
+   "optsKey": "7da96b4e",
+   "seed": 83040,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep58-o7da96b4e/card-1280.png",
+   "pixelHash": "5b7e020f1a8ceef8",
+   "contentHash": "26ea03c4e0b86c56",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7e070627|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 20
+   },
+   "optsKey": "7e070627",
+   "seed": 83026,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep44-o7e070627/card-1280.png",
+   "pixelHash": "48daa1ff35b3b27b",
+   "contentHash": "d4e58a8d0cb0666e",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:7f4bf581|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 1000
+   },
+   "optsKey": "7f4bf581",
+   "seed": 83030,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep48-o7f4bf581/card-1280.png",
+   "pixelHash": "191d8b741695da56",
+   "contentHash": "401230ceb048c771",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:86d7998b|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineSpan": [
+     "whole"
+    ]
+   },
+   "optsKey": "86d7998b",
+   "seed": 83042,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep60-o86d7998b/card-1280.png",
+   "pixelHash": "d86486df97125827",
+   "contentHash": "1649bebfc9285170",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:9d04d5e1|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineHelp": "half"
+   },
+   "optsKey": "9d04d5e1",
+   "seed": 83054,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep72-o9d04d5e1/card-1280.png",
+   "pixelHash": "3a171be8897442b1",
+   "contentHash": "e0326775830bbaad",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:9ef70260|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 50
+   },
+   "optsKey": "9ef70260",
+   "seed": 83028,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep46-o9ef70260/card-1280.png",
+   "pixelHash": "b924656ce474bd9d",
+   "contentHash": "fc7f539eb8b8cf5f",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:a677a268|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 10
+   },
+   "optsKey": "a677a268",
+   "seed": 83024,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep42-oa677a268/card-1280.png",
+   "pixelHash": "c517ae93cd24175d",
+   "contentHash": "08ed743e5ac95fe9",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:a71ebc21|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineSpan": [
+     "part"
+    ]
+   },
+   "optsKey": "a71ebc21",
+   "seed": 83044,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep62-oa71ebc21/card-1280.png",
+   "pixelHash": "35f1d5c1cf2d9c1c",
+   "contentHash": "f75b5a1e9482a90e",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:ab45e7cc|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineTask": [
+     "missing"
+    ]
+   },
+   "optsKey": "ab45e7cc",
+   "seed": 83018,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep36-oab45e7cc/card-1280.png",
+   "pixelHash": "0414ba09aaed7948",
+   "contentHash": "612bb3632452dfee",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:ca1e4df2|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineTask": [
+     "mark"
+    ]
+   },
+   "optsKey": "ca1e4df2",
+   "seed": 83020,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep38-oca1e4df2/card-1280.png",
+   "pixelHash": "6f31da1a7535b5ab",
+   "contentHash": "15e53fe65fc89887",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:cf0cf48e|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "band": 1000000
+   },
+   "optsKey": "cf0cf48e",
+   "seed": 83036,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep54-ocf0cf48e/card-1280.png",
+   "pixelHash": "9cdb6b39262a8ee3",
+   "contentHash": "4d29fb639e48b415",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:e104a53d|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "ticks": "some"
+   },
+   "optsKey": "e104a53d",
+   "seed": 83048,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep66-oe104a53d/card-1280.png",
+   "pixelHash": "3b89be596cb036d8",
+   "contentHash": "67825b13c817bf44",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|o:e3636ef9|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": {
+    "lineHelp": "space"
+   },
+   "optsKey": "e3636ef9",
+   "seed": 83052,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep70-oe3636ef9/card-1280.png",
+   "pixelHash": "2cf088d9ffb1ece7",
+   "contentHash": "f890bc9e92d3e30b",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 1,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|opener|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "opener",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82988,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep6/opener-L-key-p1.png",
+   "pixelHash": "7338c897e41e9370",
+   "contentHash": "3ee883e04698d59b",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 18
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.7,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|opener|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "opener",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82988,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep6/opener-L-p1.png",
+   "pixelHash": "49c3ef4a67aeb0de",
+   "contentHash": "43a8f70c0624cbd7",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 18
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 16.7,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 13,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|opener|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "opener",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82987,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep5/opener-M-key-p1.png",
+   "pixelHash": "c0a740af6d0ac295",
+   "contentHash": "4811a39f02296e95",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 16
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 17.6,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 20.7,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|opener|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "opener",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82987,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep5/opener-M-p1.png",
+   "pixelHash": "ef2c9406ab6825ff",
+   "contentHash": "71cd97ca53c0d1d7",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 16
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 17.6,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 20.7,
+    "fits": "1x1",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|pre-skill-check|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83000,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep18/pre-skill-check-L-key-p1.png",
+   "pixelHash": "c0b6794b6b933c93",
+   "contentHash": "594a67995d987712",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 25,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "15x15 mm ×13",
+      "14x11 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 16.9,
+     "wPct": 11.3,
+     "cell": 4
+    },
+    "footPct": 11.1,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|pre-skill-check|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "pre-skill-check",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83000,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep18/pre-skill-check-L-p1.png",
+   "pixelHash": "d643d872ebc33156",
+   "contentHash": "95288ed59afa2edc",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 28,
+     "median": 20,
+     "min": 11
+    },
+    "slots": {
+     "n": 25,
+     "minMm": [
+      14,
+      10.5
+     ],
+     "sizes": [
+      "15x15 mm ×13",
+      "14x11 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 16.9,
+     "wPct": 11.3,
+     "cell": 4
+    },
+    "footPct": 11.1,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|pre-skill-check|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82999,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep17/pre-skill-check-M-key-p1.png",
+   "pixelHash": "dc9ed16fa084453d",
+   "contentHash": "c6c79f018f9c12bb",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 22,
+     "median": 15.8,
+     "min": 10
+    },
+    "slots": {
+     "n": 25,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "15x15 mm ×13",
+      "14x9 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 20.1,
+     "wPct": 15.7,
+     "cell": 4
+    },
+    "footPct": 21,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|pre-skill-check|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "pre-skill-check",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82999,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep17/pre-skill-check-M-p1.png",
+   "pixelHash": "8e1456ce543ecfb8",
+   "contentHash": "f997f25d2149dd79",
+   "measured": {
+    "cells": 12,
+    "digitPt": {
+     "max": 22,
+     "median": 15.8,
+     "min": 10
+    },
+    "slots": {
+     "n": 25,
+     "minMm": [
+      14,
+      8.5
+     ],
+     "sizes": [
+      "15x15 mm ×13",
+      "14x9 mm ×12"
+     ]
+    },
+    "band": {
+     "hPct": 20.1,
+     "wPct": 15.7,
+     "cell": 4
+    },
+    "footPct": 21,
+    "fits": "4x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|reason-it|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "reason-it",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83004,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep22/reason-it-L-key-p1.png",
+   "pixelHash": "d7385492fb0cb5ca",
+   "contentHash": "d280ed6c7b8dafd0",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x13 mm ×4",
+      "12x12 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 4.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|reason-it|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "reason-it",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83004,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep22/reason-it-L-p1.png",
+   "pixelHash": "d43aad20b6c40ce5",
+   "contentHash": "aaf7deabd6d019e4",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 22,
+     "min": 11
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      10
+     ],
+     "sizes": [
+      "17x13 mm ×4",
+      "12x12 mm ×4",
+      "17x10 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.2,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 4.5,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|reason-it|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "reason-it",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83003,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep21/reason-it-M-key-p1.png",
+   "pixelHash": "a2defbad789b81cb",
+   "contentHash": "def8c7281aac52e2",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "12x12 mm ×4",
+      "14x8 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.6,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 10.8,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|reason-it|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "reason-it",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83003,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep21/reason-it-M-p1.png",
+   "pixelHash": "f9e5119fd0bfff26",
+   "contentHash": "b5a4c400ef83f23f",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 18,
+     "min": 10
+    },
+    "slots": {
+     "n": 10,
+     "minMm": [
+      12,
+      8
+     ],
+     "sizes": [
+      "14x11 mm ×4",
+      "12x12 mm ×4",
+      "14x8 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 5.6,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 10.8,
+    "fits": "1x2",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|review|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "review",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82996,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep14/review-L-key-p1.png",
+   "pixelHash": "1e249b8e041fe575",
+   "contentHash": "019fa1a22255d506",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      15,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×4",
+      "15x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 17.3,
+     "wPct": 6.2,
+     "cell": 6
+    },
+    "footPct": 2.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|review|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "review",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82996,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep14/review-L-p1.png",
+   "pixelHash": "a05ae83e1e9eab3f",
+   "contentHash": "0916c3b89705a356",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      15,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×4",
+      "15x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 17.3,
+     "wPct": 6.2,
+     "cell": 6
+    },
+    "footPct": 2.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|review|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "review",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82995,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep13/review-M-key-p1.png",
+   "pixelHash": "58e1fb35f9fec064",
+   "contentHash": "9972d127989b46fa",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4",
+      "15x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 24,
+     "wPct": 7.5,
+     "cell": 6
+    },
+    "footPct": 7.5,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|review|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "review",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82995,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep13/review-M-p1.png",
+   "pixelHash": "82bf06d191621f17",
+   "contentHash": "6328cebfec5d8924",
+   "measured": {
+    "cells": 6,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 7,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×4",
+      "15x15 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 24,
+     "wPct": 7.5,
+     "cell": 6
+    },
+    "footPct": 7.5,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|1024",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1024,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83010,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep28/card-1024.png",
+   "pixelHash": "cf24231a3bc3623f",
+   "contentHash": "f90d548690d4830e",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83007,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep25/card-1280.png",
+   "pixelHash": "d86486df97125827",
+   "contentHash": "e6d3dbc84c976227",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|1366x768",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 1366,
+   "height": 768,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83008,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep26/card-1366x768.png",
+   "pixelHash": "d6f14a2e72c756e5",
+   "contentHash": "f634e1e2cae03879",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|card|820",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "card",
+   "width": 820,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83009,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep27/card-820.png",
+   "pixelHash": "c648fdfe555945a5",
+   "contentHash": "5c20685a5a50992f",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 0,
+    "colours": 12,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|quiz|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "quiz",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83012,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep30/quiz-1280.png",
+   "pixelHash": "56e9871a9d9e1a7c",
+   "contentHash": "3fed6492742b91a1",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 4,
+    "colours": 12,
+    "fonts": [
+     "Nunito",
+     "Andika",
+     "Arial"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|screen|worksheet|1280",
+   "kind": "screen",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "host": "worksheet",
+   "width": 1280,
+   "height": null,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83011,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep29/worksheet-1280.png",
+   "pixelHash": "1fc4e59b92f3e929",
+   "contentHash": "4cddfd53b1d043c3",
+   "measured": {
+    "hScroll": 0,
+    "smallTargets": 18,
+    "colours": 9,
+    "fonts": [
+     "Andika",
+     "Nunito"
+    ]
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82990,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep8/scripted-model-L-key-p1.png",
+   "pixelHash": "1f4366c82c54922d",
+   "contentHash": "a8dba5de12cdd23a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 19.2,
+     "wPct": 2.4,
+     "cell": 2
+    },
+    "footPct": 41.8,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|L|key|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82990,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep8/scripted-model-L-key-p2.png",
+   "pixelHash": "a9bab42bbaeef3f8",
+   "contentHash": "78aa7aff144db596",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 19.2,
+     "wPct": 2.4,
+     "cell": 2
+    },
+    "footPct": 44.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82990,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep8/scripted-model-L-p1.png",
+   "pixelHash": "1f4366c82c54922d",
+   "contentHash": "b906770e2be55bb8",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 19.2,
+     "wPct": 2.4,
+     "cell": 2
+    },
+    "footPct": 41.8,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|L|pupil|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "L",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82990,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep8/scripted-model-L-p2.png",
+   "pixelHash": "a9bab42bbaeef3f8",
+   "contentHash": "a9c7daeef90a488a",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 12
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 19.2,
+     "wPct": 2.4,
+     "cell": 2
+    },
+    "footPct": 44.3,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82989,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep7/scripted-model-M-key-p1.png",
+   "pixelHash": "27deb12239435b9c",
+   "contentHash": "faafe9a4918177ee",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 23,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 44.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|M|key|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "key",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82989,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep7/scripted-model-M-key-p2.png",
+   "pixelHash": "3c397e4404e69255",
+   "contentHash": "41df2618925d375d",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 23,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 47,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82989,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep7/scripted-model-M-p1.png",
+   "pixelHash": "27deb12239435b9c",
+   "contentHash": "19c71c465271ae89",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 23,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 44.6,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|scripted-model|M|pupil|p2",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "scripted-model",
+   "size": "M",
+   "part": "pupil",
+   "page": 2,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82989,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep7/scripted-model-M-p2.png",
+   "pixelHash": "3c397e4404e69255",
+   "contentHash": "8ed420af4f5bc629",
+   "measured": {
+    "cells": 2,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 2,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×2"
+     ]
+    },
+    "band": {
+     "hPct": 23,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 47,
+    "fits": "2x4",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|test|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "test",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82998,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep16/test-L-key-p1.png",
+   "pixelHash": "12e80a82bf09c4e3",
+   "contentHash": "0fa5e37d6f8d4213",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 0.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|test|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "test",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82998,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep16/test-L-p1.png",
+   "pixelHash": "ff487636718bd6cb",
+   "contentHash": "6a488095ee4efb24",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 24,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      17,
+      15
+     ],
+     "sizes": [
+      "17x15 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 10.1,
+     "wPct": 2.4,
+     "cell": 5
+    },
+    "footPct": 0.2,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|test|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "test",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82997,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep15/test-M-key-p1.png",
+   "pixelHash": "0d734d82275409c5",
+   "contentHash": "9bafe3dea8fe8cf0",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|test|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "test",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 82997,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep15/test-M-p1.png",
+   "pixelHash": "fb19ef8b8a9b5e2f",
+   "contentHash": "4d81c5c80b876e33",
+   "measured": {
+    "cells": 5,
+    "digitPt": {
+     "max": 19,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 5,
+     "minMm": [
+      14,
+      13
+     ],
+     "sizes": [
+      "14x13 mm ×5"
+     ]
+    },
+    "band": {
+     "hPct": 15,
+     "wPct": 2.4,
+     "cell": 1
+    },
+    "footPct": 3.4,
+    "fits": "1x5",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|true-false|L|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "true-false",
+   "size": "L",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83002,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep20/true-false-L-key-p1.png",
+   "pixelHash": "7a5740f2ea61e0ab",
+   "contentHash": "e2a096823edbf934",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x15 mm ×3",
+      "179x7 mm ×3",
+      "17x10 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 1.6,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|true-false|L|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "true-false",
+   "size": "L",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83002,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep20/true-false-L-p1.png",
+   "pixelHash": "acf031701cab4cff",
+   "contentHash": "b6a12259fcdf695f",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 28,
+     "median": 24,
+     "min": 11
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      17,
+      7
+     ],
+     "sizes": [
+      "17x15 mm ×3",
+      "179x7 mm ×3",
+      "17x10 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 9.3,
+     "wPct": 1.6,
+     "cell": 3
+    },
+    "footPct": 0.2,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|true-false|M|key|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "true-false",
+   "size": "M",
+   "part": "key",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83001,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep19/true-false-M-key-p1.png",
+   "pixelHash": "cee6a84653749ab7",
+   "contentHash": "a127f0be7e18a0c0",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x13 mm ×3",
+      "179x6 mm ×3",
+      "14x8 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 9.8,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 9.4,
+    "fits": "1x3",
+    "problems": 0
+   }
+  },
+  {
+   "id": "number_sense:number_line_scales|true-false|M|pupil|p1",
+   "kind": "print",
+   "skill": "number_sense:number_line_scales",
+   "label": "Numbers on a Number Line",
+   "role": "true-false",
+   "size": "M",
+   "part": "pupil",
+   "page": 1,
+   "opts": null,
+   "optsKey": null,
+   "seed": 83001,
+   "render": "design/audit/golden/numberline-r1-c1/renders/number_sense__number_line_scales__ep19/true-false-M-p1.png",
+   "pixelHash": "6e54d70385118e8a",
+   "contentHash": "e641539a280cd12c",
+   "measured": {
+    "cells": 3,
+    "digitPt": {
+     "max": 22,
+     "median": 19,
+     "min": 10
+    },
+    "slots": {
+     "n": 9,
+     "minMm": [
+      14,
+      6
+     ],
+     "sizes": [
+      "14x13 mm ×3",
+      "179x6 mm ×3",
+      "14x8 mm ×3"
+     ]
+    },
+    "band": {
+     "hPct": 9.8,
+     "wPct": 1.6,
+     "cell": 1
+    },
+    "footPct": 9.4,
+    "fits": "1x3",
+    "problems": 0
+   }
+  }
+ ]
+}

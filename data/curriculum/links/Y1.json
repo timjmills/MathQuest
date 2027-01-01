@@ -836,13 +836,18 @@
   },
   "Y1.B1.S15": {
    "title": "The number line",
-   "direct": [],
-   "partial": [],
-   "verdict": "gap",
-   "missing": "the 0-10 number line: reading, counting along and placing numbers",
-   "build": [
-    "nl_20"
+   "direct": [
+    {
+     "key": "number_sense:number_line_to_20",
+     "opts": {
+      "band": 10
+     }
+    }
    ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:number_seq_fill",
@@ -2719,13 +2724,15 @@
   },
   "Y1.B4.S8": {
    "title": "The number line to 20",
-   "direct": [],
-   "partial": [],
-   "verdict": "gap",
-   "missing": "the 0-20 number line: reading and labelling ticks",
-   "build": [
-    "nl_20"
+   "direct": [
+    {
+     "key": "number_sense:number_line_to_20"
+    }
    ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -2752,33 +2759,34 @@
     }
    ],
    "preBuild": [],
-   "related": [],
+   "related": [
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "Y1.B4.S10 the same line to 20 with only its ends numbered",
+     "opts": {
+      "band": 20
+     }
+    }
+   ],
    "note": "The 0-10 line jumps (Y1.B2.S9, S16) come after this step in the school order (weeks 14 and 16), so they are not pre-skills here. Related: none; the candidate links are place_on_number_line (it deals numbers to 100, past 20 at week 6); number_line_add (an earlier WRM step teaches it, but the school teaches it after this week); number_line_sub (an earlier WRM step teaches it, but the school teaches it after this week)."
   },
   "Y1.B4.S9": {
    "title": "Use a number line to 20",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "addition:number_line_add",
+     "key": "number_sense:number_line_to_20",
      "opts": {
-      "range": 20
-     },
-     "missing": "moving along the line without a sentence: it deals addition sentences (7 + 6), which the school teaches from week 14"
-    },
-    {
-     "key": "subtraction:number_line_sub",
-     "opts": {
-      "range": 20
-     },
-     "missing": "it deals subtraction sentences (18 − 9), taught from week 14"
+      "lineTask": [
+       "read",
+       "missing"
+      ]
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "moving forwards and backwards along a 0-20 line (counting on and back, 1 more / 1 less) without a number sentence; both live skills deal + / − sentences, taught from week 14",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -2805,18 +2813,31 @@
     }
    ],
    "preBuild": [],
-   "related": [],
+   "related": [
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "Y1.B4.S10 the same line to 20 with only its ends numbered",
+     "opts": {
+      "band": 20
+     }
+    }
+   ],
    "note": "Related: none; the candidate links are number_line_sub (a direct skill here); number_line_add (a direct skill here); place_on_number_line (it deals numbers to 100, past 20 at week 6)."
   },
   "Y1.B4.S10": {
    "title": "Estimate on a number line to 20",
-   "direct": [],
-   "partial": [],
-   "verdict": "gap",
-   "missing": "estimating where a number lies on a 0-20 line with only the ends marked",
-   "build": [
-    "nl_20"
+   "direct": [
+    {
+     "key": "number_sense:number_line_estimate",
+     "opts": {
+      "band": 20
+     }
+    }
    ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -2843,6 +2864,10 @@
       "step": 1,
       "band": 20
      }
+    },
+    {
+     "key": "number_sense:number_line_to_20",
+     "why": "Y1.B4.S8 the number line to 20, read at its marks before estimating without them"
     }
    ],
    "preBuild": [],
@@ -3941,6 +3966,10 @@
       "band": 20,
       "dir": "forward"
      }
+    },
+    {
+     "key": "number_sense:number_line_to_20",
+     "why": "Y1.B4.S8 the number line to 20, read mark by mark"
     }
    ],
    "preBuild": [],
@@ -3952,28 +3981,31 @@
       "span": 10,
       "band": 100
      }
+    },
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "Y1.B6.S7 the same line to 50 with only its ends numbered",
+     "opts": {
+      "band": 50
+     }
     }
    ],
    "note": "Related: none; the candidate links are number_line_add (taught at an earlier step (Y1.B4.S9), but addition sentences are taught from week 11); place_on_number_line (a direct skill here)."
   },
   "Y1.B6.S7": {
    "title": "Estimate on a number line to 50",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
+     "key": "number_sense:number_line_estimate",
      "opts": {
-      "span": 10,
-      "band": 100
-     },
-     "missing": "estimating on a line with only the ends marked"
+      "band": 50
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "estimating on a 0-50 line",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -4013,7 +4045,16 @@
     }
    ],
    "preBuild": [],
-   "related": [],
+   "related": [
+    {
+     "key": "number_sense:place_on_number_line",
+     "why": "the same line, tapped: put a given number on one part of the line",
+     "opts": {
+      "span": 10,
+      "band": 100
+     }
+    }
+   ],
    "note": "Related: none; the candidate links are number_line_add (taught at an earlier step (Y1.B4.S9), but addition sentences are taught from week 11); place_on_number_line (a direct skill here)."
   },
   "Y1.B6.S8": {
@@ -5760,6 +5801,15 @@
       "span": 10,
       "band": 100
      }
+    },
+    {
+     "key": "number_sense:number_line_to_1000",
+     "why": "the same line ten times as long: to 1,000 in hundreds",
+     "opts": {
+      "lineSpan": [
+       "whole"
+      ]
+     }
     }
    ],
    "note": "Related: none; the candidate links are number_line_add (taught at an earlier step (Y1.B4.S9), but addition sentences are taught from week 11)."
@@ -6572,31 +6622,6 @@
     "K|-|comparingnumbersto10": "comparing two written numbers (numerals) to 10 without their groups (7 and 5: which is greater, which is less), with the words greater than and less than (K.CC.C.7)",
     "K|-|comparingnumbersto5": "comparing two written numbers (numerals) to 5 without their groups (4 and 2: which is greater, which is less), with the words greater than and less than (K.CC.C.7)"
    }
-  },
-  "nl_20": {
-   "kind": "new",
-   "skill": "number_sense:number_line_scales",
-   "name": "Numbers on a Number Line (any scale)",
-   "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled",
-   "representation": "a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked",
-   "family": "placevalue",
-   "steps": [
-    "Y1.B1.S15",
-    "Y1.B4.S8",
-    "Y1.B4.S9",
-    "Y1.B4.S10",
-    "Y1.B6.S6",
-    "Y1.B6.S7",
-    "Y1.B12.S4"
-   ],
-   "ccss": [
-    "1.NBT.A.1",
-    "K.CC.A.2",
-    "K.CC.A.3"
-   ],
-   "why": "existing WRM_PROPOSALS entry; covers these steps",
-   "closes": "Y1.B1.S15: the 0-10 number line: reading, counting along and placing numbers; Y1.B4.S8: the 0-20 number line: reading and labelling ticks; Y1.B4.S9: moving forwards and backwards along a 0-20 line (counting on and back, 1 more / 1 less) without a number sentence; both live skills deal + / − sentences, taught from week 14; Y1.B4.S10: estimating where a number lies on a 0-20 line with only the ends marked; Y1.B6.S6: the 0-50 line (the live skill shows one ten to the next and deals 51-100, taught from week 10); Y1.B6.S7: estimating on a 0-50 line; Y1.B12.S4: the 0-100 line",
-   "reused": true
   },
   "part_whole": {
    "kind": "new",

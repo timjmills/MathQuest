@@ -1198,6 +1198,11 @@ export const SKILL_WRM = {
     'patterns:pattern_features': [{ step: 'Y5.B12.S9', partial: 'features of a sequence that its rule does not state (odd / even, the ones digits), with whole numbers, not decimals' }],
     'patterns:follow_given_rule': [{ step: 'Y5.B12.S9', partial: 'extend a whole-number sequence from a given rule (add, subtract, double), not decimals' }],
     'number_sense:number_line_scales': ['Y1.B6.S6', 'Y1.B12.S4', 'Y2.B1.S9', 'Y2.B1.S10', 'Y3.B1.S3'],
+    'number_sense:number_line_to_20': ['Y1.B1.S15', 'Y1.B4.S8', 'Y1.B4.S9'],
+    'number_sense:number_line_to_1000': ['Y3.B1.S10', 'Y4.B1.S3'],
+    'number_sense:number_line_to_10000': ['Y4.B1.S9'],
+    'number_sense:number_line_to_million': ['Y5.B1.S9', { step: 'Y6.B1.S5', partial: 'reading numbers that stand on a mark of a line to 10,000,000 (Numbers to 10,000,000), not numbers between two marks' }],
+    'number_sense:number_line_estimate': ['Y1.B4.S10', 'Y1.B6.S7', 'Y2.B1.S11', 'Y3.B1.S11', 'Y4.B1.S10'],
 };
 
 export const WRM_PROPOSALS = {
@@ -2448,14 +2453,16 @@ export const WRM_PROPOSALS = {
         family: 'placevalue',
         steps: ['Y1.B1.S12', 'Y1.B1.S13', 'Y1.B1.S14', 'Y1.B4.S11', 'Y1.B4.S12', 'Y2.B1.S12'],
     },
-    // (2027-01-01: its host number_sense:number_line_scales is live and covers the five to-50 and to-100 steps; what is left is the presets)
+    // (2027-01-01: number_sense:number_line_scales and its five presets are live and cover every whole-number step to 1,000,000;
+    // what is left of visuals V017 and V018 is the same line with decimals)
     nl_20: {
-        kind: 'new', skill: 'number_sense:number_line_to_20',
-        name: 'Numbers on a Number Line (any scale)',
-        teaches: 'the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled',
-        representation: 'a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked',
+        kind: 'option', skill: 'number_sense:number_line_scales', option: 'decimal lines (to 0.001)',
+        name: 'Decimals on a Number Line (option)',
+        teaches: 'reading, marking and estimating decimal numbers on a number line, counting in tenths, hundredths and thousandths',
+        representation: 'the same number line with decimal numbers under the marks; write the number at the arrow, or mark a number',
         family: 'placevalue',
-        steps: ['Y1.B1.S15', 'Y1.B4.S8', 'Y1.B4.S9', 'Y1.B4.S10', 'Y1.B6.S7', 'Y2.B1.S11', 'Y3.B1.S10', 'Y3.B1.S11', 'Y4.B1.S3', 'Y4.B1.S9', 'Y4.B1.S10', 'Y5.B1.S9'],
+        steps: [],
+        improves: ['Y5.B7.S2', 'Y5.B7.S6'],
     },
     flex_partition: {
         kind: 'new', skill: 'placevalue:flexible_partition',

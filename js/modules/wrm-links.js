@@ -1004,7 +1004,7 @@ export const REP_PAIRS = [
         'Geometry': { skills: ['shapes_early:shape_attributes', 'shapes_early:compose_from_attributes', 'shapes_classify:classify_quads'], build: [] },
     } },
     { id: 'numberline-number', label: 'Number line ↔ number', match: /number line|ruler|thermometer|scale/i, strands: {
-        'Number & place value': { skills: ['number_sense:place_on_number_line', 'integers:integer_nl_drag'], build: [['nl_20', 'Numbers on a number line (any scale)']] },
+        'Number & place value': { skills: ['number_sense:number_line_scales', 'number_sense:place_on_number_line', 'integers:integer_nl_drag'], build: [] },
         'Operations & algebra': { skills: ['addition:number_line_add', 'subtraction:number_line_sub'], build: [['map_nl_jumps_equation_addsub', 'Number-line jumps to the equation (+ −)']] },
         'Multiplication & division': { skills: ['multiplication:nl_mult', 'division:nl_div'], build: [['map_nl_hops_equation', 'Number-line hops to the equation (× ÷)']] },
         'Fractions & decimals': { skills: ['composing:fraction_number_line', 'fractions:fraction_nl_drag', 'decimals:decimal_nl_drag'], build: [['map_nl_read_decimal', 'Read a decimal on a number line']] },

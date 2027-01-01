@@ -960,28 +960,31 @@
       "span": 10,
       "band": 100
      }
+    },
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "Y2.B1.S11 the same line to 100 with only its ends numbered",
+     "opts": {
+      "band": 100
+     }
     }
    ],
    "note": ""
   },
   "Y2.B1.S11": {
    "title": "Estimate numbers on a number line",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:place_on_number_line",
-     "missing": "estimating on a 0-100 line with only the ends marked (every tick is drawn)",
+     "key": "number_sense:number_line_estimate",
      "opts": {
-      "span": 10,
       "band": 100
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "estimating on a 0-100 line with only the ends marked (every tick is drawn)",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:tens_foundation_visual",
@@ -1060,6 +1063,14 @@
      "opts": {
       "band": 99
      }
+    },
+    {
+     "key": "number_sense:place_on_number_line",
+     "why": "the same line, tapped: put a given number on one part of the line",
+     "opts": {
+      "span": 10,
+      "band": 100
+     }
     }
    ],
    "note": ""
@@ -1114,11 +1125,16 @@
      "opts": {
       "band": 99
      }
+    },
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "Y2.B1.S11 estimating on a number line to 100 (taught before this step in the block)",
+     "opts": {
+      "band": 100
+     }
     }
    ],
-   "preBuild": [
-    "nl_20"
-   ],
+   "preBuild": [],
    "related": [
     {
      "key": "placevalue:order_least_to_greatest",
@@ -10533,52 +10549,6 @@
    "reused": true,
    "closes": {
     "Y2.B1.S7": "partitioning a 2-digit number in more than one way (45 = 40 + 5 = 30 + 15 = 20 + 25) with base-10 and part-whole models"
-   },
-   "kindText": "new skill"
-  },
-  "nl_20": {
-   "kind": "new",
-   "skill": "number_sense:number_line_scales",
-   "name": "Numbers on a Number Line (any scale)",
-   "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled",
-   "representation": "a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked",
-   "family": "placevalue",
-   "steps": [
-    "Y1.B1.S15",
-    "Y1.B4.S8",
-    "Y1.B4.S9",
-    "Y1.B4.S10",
-    "Y1.B6.S6",
-    "Y1.B6.S7",
-    "Y1.B12.S4",
-    "Y2.B1.S9",
-    "Y2.B1.S10",
-    "Y2.B1.S11",
-    "Y3.B1.S3",
-    "Y3.B1.S10",
-    "Y3.B1.S11",
-    "Y4.B1.S3",
-    "Y4.B1.S9",
-    "Y4.B1.S10",
-    "Y5.B1.S9",
-    "Y2.B1.S12"
-   ],
-   "ccss": [
-    "K.CC.A.2",
-    "K.CC.A.3",
-    "1.NBT.A.1",
-    "2.MD.B.6",
-    "2.NBT.A.1",
-    "3.NBT.A.1",
-    "4.NBT.A.2"
-   ],
-   "why": "existing WRM_PROPOSALS entry; reused",
-   "reused": true,
-   "closes": {
-    "Y2.B1.S9": "counting in 10s along a whole 0-100 line marked in tens (the line spans one ten)",
-    "Y2.B1.S10": "a whole 0-100 line counted in tens then ones (the line spans one ten)",
-    "Y2.B1.S11": "estimating on a 0-100 line with only the ends marked (every tick is drawn)",
-    "Y2.B1.S12": "(prerequisite of this step)"
    },
    "kindText": "new skill"
   },

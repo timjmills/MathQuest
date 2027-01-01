@@ -186,6 +186,11 @@ export const SKILL_PRESETS = Object.freeze({
     // (lead ruling A18 as corrected, 2026-11-20: read the bars and write the mixed number AND its parts - mnTask 'name', a
     // distinct task, a preset by the 10-17 rule)
     'fractions:name_mixed_from_model': { skill: 'mixed_numbers_intro', opts: { mnTask: 'name' } },
+    'number_sense:number_line_to_20': { skill: 'number_line_scales', opts: { band: 20, lineSpan: ['whole'] } },
+    'number_sense:number_line_to_1000': { skill: 'number_line_scales', opts: { band: 1000 } },
+    'number_sense:number_line_to_10000': { skill: 'number_line_scales', opts: { band: 10000 } },
+    'number_sense:number_line_to_million': { skill: 'number_line_scales', opts: { band: 1000000 } },
+    'number_sense:number_line_estimate': { skill: 'number_line_scales', opts: { lineTask: ['estimate'], lineSpan: ['whole'] } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */

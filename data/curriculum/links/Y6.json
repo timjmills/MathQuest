@@ -382,6 +382,13 @@
    "direct": [],
    "partial": [
     {
+     "key": "number_sense:number_line_to_million",
+     "missing": "numbers between two marks; it reads numbers that stand on a mark of a line to 10,000,000",
+     "opts": {
+      "band": 10000000
+     }
+    },
+    {
      "key": "number_sense:place_on_number_line",
      "missing": "lines between hundred-thousands and millions: its widest line spans one thousand and its numbers stop at 10,000",
      "opts": {
@@ -395,9 +402,8 @@
     }
    ],
    "verdict": "partial",
-   "missing": "reading, placing and estimating 6- and 7-digit numbers on number lines to 10,000,000",
+   "missing": "placing 6- and 7-digit numbers between two marks of a number line to 10,000,000",
    "build": [
-    "nl_20",
     "big_numbers"
    ],
    "pre": [
@@ -447,18 +453,17 @@
     {
      "key": "placevalue:compare_to_ten_million",
      "why": "the further along the line, the greater: the same two numbers compared by place (Y6.B1.S6)"
+    },
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "a line to 10,000,000 with only its ends numbered",
+     "opts": {
+      "band": 10000000
+     }
     }
    ],
    "note": "",
    "envision": [
-    {
-     "proposal": "nl_20",
-     "name": "Numbers on a Number Line (any scale)",
-     "kind": "new skill number_sense:number_line_scales",
-     "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks …",
-     "closes": "reading, placing and estimating numbers on number lines with any scale",
-     "representation": "a drawn number line with some ticks labelled"
-    },
     {
      "proposal": "big_numbers",
      "name": "Numbers to 10,000,000 (option)",
@@ -10529,36 +10534,6 @@
    ],
    "teaches": "deciding whether a net folds into a cube or cuboid, and completing a net by adding the missing face",
    "why": "net_identify only matches a net to its solid (multiple choice); WRM also draws and checks nets."
-  },
-  "nl_20": {
-   "family": "placevalue",
-   "kind": "new",
-   "name": "Numbers on a Number Line (any scale)",
-   "representation": "a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked",
-   "reused": true,
-   "skill": "number_sense:number_line_scales",
-   "source": "WRM_PROPOSALS",
-   "steps": [
-    "Y6.B1.S5",
-    "Y1.B1.S15",
-    "Y1.B12.S4",
-    "Y1.B4.S10",
-    "Y1.B4.S8",
-    "Y1.B4.S9",
-    "Y1.B6.S6",
-    "Y1.B6.S7",
-    "Y2.B1.S10",
-    "Y2.B1.S11",
-    "Y2.B1.S9",
-    "Y3.B1.S10",
-    "Y3.B1.S11",
-    "Y3.B1.S3",
-    "Y4.B1.S10",
-    "Y4.B1.S3",
-    "Y4.B1.S9",
-    "Y5.B1.S9"
-   ],
-   "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled"
   },
   "oop_braces": {
    "ccss": [

@@ -356,6 +356,11 @@ export const CONCEPT_RULES = [
     [/^vocabulary:vocab_grade_pictures$/, ['vocabulary']],
     [/^vocabulary:vocab_pick3_words$/, ['vocabulary']],
     [/^number_sense:number_line_scales$/, ['number_line']],
+    [/^number_sense:number_line_to_20$/, ['number_line']],
+    [/^number_sense:number_line_to_1000$/, ['number_line']],
+    [/^number_sense:number_line_to_10000$/, ['number_line']],
+    [/^number_sense:number_line_to_million$/, ['number_line']],
+    [/^number_sense:number_line_estimate$/, ['number_line']],
 ];
 
 /* ================================================================= hand-written terms */
@@ -693,6 +698,11 @@ export const SKILL_TERMS = {
     'vocabulary:vocab_grade_pictures': ['vocabulary pictures', 'match 3 pictures', 'match the word to the picture', 'write the letter of the picture', 'picture word match', 'lesson vocabulary', 'picture vocabulary', 'match words and pictures'],
     'vocabulary:vocab_pick3_words': ['one picture three words', '1 picture 3 words', 'word bank picture', 'copy the word for the picture', 'name the picture vocabulary', 'which word is the picture'],
     'number_sense:number_line_scales': ['numbers on a number line', 'number line any scale', 'read a number line', 'number line to 50', 'number line to 100', 'what number is the arrow pointing to', 'missing numbers on a number line', 'label a number line', 'number line in 10s', 'scale on a number line', 'what is one space worth', 'number line to 100000'],
+    'number_sense:number_line_to_20': ['number line to 20', 'number line to 10', '0 to 20 number line', '0 to 10 number line', 'numbers to 20 on a number line', 'read a number line to 20', 'count along a number line', 'kindergarten number line'],
+    'number_sense:number_line_to_1000': ['number line to 1000', 'number line to 1,000', '0 to 1000 number line', 'number line in 100s', 'number line in hundreds', '3-digit numbers on a number line', 'hundreds on a number line', 'read a number line to 1000'],
+    'number_sense:number_line_to_10000': ['number line to 10000', 'number line to 10,000', '0 to 10000 number line', 'number line in 1000s', 'number line in thousands', '4-digit numbers on a number line', 'thousands on a number line', 'read a number line to 10000'],
+    'number_sense:number_line_to_million': ['number line to 1000000', 'number line to 1,000,000', 'number line to a million', 'number line to one million', 'number line to 10000000', '6-digit numbers on a number line', 'number line in 100000s', 'millions on a number line'],
+    'number_sense:number_line_estimate': ['estimate on a number line', 'estimate numbers on a number line', 'number line with only the ends', 'number line with no marks', 'blank number line', 'about what number is the arrow', 'halfway on a number line', 'estimate where a number goes'],
 };
 
 /* ================================================================= misspellings */

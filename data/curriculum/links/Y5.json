@@ -658,26 +658,15 @@
   },
   "Y5.B1.S9": {
    "title": "Number line to 1,000,000",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_sense:round_nl_hundred_thousands",
-     "missing": "reading the number at an arrow and estimating on 0-1,000,000 lines; it only marks a given number between two hundred-thousands to round it"
-    },
-    {
-     "key": "number_sense:place_on_number_line",
-     "opts": {
-      "span": 1000,
-      "band": 10000
-     },
-     "missing": "lines beyond one thousand to the next (spans stop at 1,000; numbers to 10,000)"
+     "key": "number_sense:number_line_to_million"
     }
    ],
-   "verdict": "partial",
-   "missing": "number lines to 1,000,000 with intervals of 100,000 / 10,000 / 1,000: number at an arrow, mark a number, estimate on a line with only the ends",
-   "build": [
-    "nl_20"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_sense:place_on_number_line",
@@ -697,6 +686,10 @@
       "band": 999999
      },
      "why": "Y5.B1.S4 Numbers to 1,000,000 (earlier Y5 step)"
+    },
+    {
+     "key": "number_sense:number_line_to_10000",
+     "why": "Y4.B1.S9 the number line to 10,000: the same steps with smaller numbers"
     }
    ],
    "preBuild": [],
@@ -719,19 +712,20 @@
     {
      "key": "placevalue:order_least_to_greatest",
      "why": "order along a line"
+    },
+    {
+     "key": "number_sense:number_line_estimate",
+     "why": "the same line to 1,000,000 with only its ends numbered",
+     "opts": {
+      "band": 1000000
+     }
+    },
+    {
+     "key": "number_sense:round_nl_hundred_thousands",
+     "why": "a line between two hundred thousands, used to round"
     }
    ],
-   "note": "Prior-learning Y4.B1.S10 Estimate on a number line to 10,000 has no skill (nl_20).",
-   "envision": [
-    {
-     "proposal": "nl_20",
-     "name": "Numbers on a Number Line (any scale)",
-     "kind": "new skill number_sense:number_line_scales",
-     "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled",
-     "closes": "number lines to 1,000,000 with intervals of 100,000 / 10,000 / 1,000: number at an arrow, mark a number, estimate on a line with only the ends",
-     "representation": "a drawn number line with some ticks labelled"
-    }
-   ]
+   "note": ""
   },
   "Y5.B1.S10": {
    "title": "Compare and order numbers to 100,000",
@@ -784,11 +778,13 @@
       "band": 99999
      },
      "why": "Y5.B1.S3 Numbers to 100,000 (earlier Y5 step)"
+    },
+    {
+     "key": "number_sense:number_line_to_million",
+     "why": "Y5.B1.S9 the number line to 1,000,000: the further along, the greater"
     }
    ],
-   "preBuild": [
-    "nl_20"
-   ],
+   "preBuild": [],
    "related": [
     {
      "key": "placevalue:value",
@@ -806,7 +802,7 @@
      "why": "the same 5-digit numbers named in words, read before they are compared"
     }
    ],
-   "note": "Counters / number-line comparison pictures come with vis_pv_bands_millions and nl_20; the comparison itself is fully dealt."
+   "note": "Counter comparison pictures come with vis_pv_bands_millions; the comparison itself is fully dealt."
   },
   "Y5.B1.S11": {
    "title": "Compare and order numbers to 1,000,000",
@@ -882,7 +878,7 @@
      "why": "the same 6-digit numbers named in words, read before they are compared"
     }
    ],
-   "note": "Counters / number-line comparison pictures come with vis_pv_bands_millions and nl_20; the comparison itself is fully dealt."
+   "note": "Counter comparison pictures come with vis_pv_bands_millions; the comparison itself is fully dealt."
   },
   "Y5.B1.S12": {
    "title": "Round to the nearest 10, 100 or 1,000",
@@ -10779,39 +10775,6 @@
    "source": "WRM_PROPOSALS",
    "closes": {
     "Y5.B1.S8": "flexible (non-standard) partitioning of 6-digit numbers (250,000 = 150,000 + 100,000) and the part-whole / bar model"
-   }
-  },
-  "nl_20": {
-   "kind": "new",
-   "skill": "number_sense:number_line_scales",
-   "name": "Numbers on a Number Line (any scale)",
-   "teaches": "the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled",
-   "representation": "a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked",
-   "family": "placevalue",
-   "steps": [
-    "Y1.B1.S15",
-    "Y1.B4.S8",
-    "Y1.B4.S9",
-    "Y1.B4.S10",
-    "Y1.B6.S6",
-    "Y1.B6.S7",
-    "Y1.B12.S4",
-    "Y2.B1.S9",
-    "Y2.B1.S10",
-    "Y2.B1.S11",
-    "Y3.B1.S3",
-    "Y3.B1.S10",
-    "Y3.B1.S11",
-    "Y4.B1.S3",
-    "Y4.B1.S9",
-    "Y4.B1.S10",
-    "Y5.B1.S9",
-    "Y5.B1.S10"
-   ],
-   "reused": true,
-   "source": "WRM_PROPOSALS",
-   "closes": {
-    "Y5.B1.S9": "number lines to 1,000,000 with intervals of 100,000 / 10,000 / 1,000: number at an arrow, mark a number, estimate on a line with only the ends"
    }
   },
   "bonds_100": {

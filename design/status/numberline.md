@@ -1,10 +1,10 @@
 Lane: numberline
 Title: Numbers on a number line, any scale (six skills; the white-space trial group)
 Branch: claude/project-thread-plcf3k
-State: build
+State: stopped (owner, 2027-01-01 14:32 UTC: "stop all work now")
 Updated: 2027-01-01
 Builder profile: mq-opus-medium
-Critic rounds: 0, none
+Critic rounds: 1, FAIL (host: C1 7, C2 7, C3 6, C4 7)
 
 ## Trial record (owner, 2026-12-31: white space alone does not block this group)
 Start: 2027-01-01 00:30 UTC (brief pushed).
@@ -70,3 +70,13 @@ No line falls below 18 / 22 pt. On lines of 5 spaces to 100,000 one line, 90,000
 - ws-screen-slots SCREEN-DIGIT measures a number in an SVG at its shown size (font-size x getScreenCTM). Self-test both ways, backtest row `screen-digit-svg-scale`. Its pin (division:div_facts) gives the same verdict, OK at all four widths; the baseline file pins no digit finding. All 747 listed skills measured with the old and new tool (card at 1280; the 78 that read differently also as worksheet and at 820): none goes from pass to fail; 24 besides this one go from fail to pass on a host: addition:comparison_word, addition:fact_family_sort, area_perimeter:area_distributive_visual, area_perimeter:area_perimeter, area_perimeter:area_triangle, area_perimeter:composite_area_perimeter, area_perimeter:composite_shapes, area_perimeter:perimeter_grid, area_perimeter:perimeter_intro, counting:count_sequence, geo_mixed:geo_meas_all, graphs:line_plot_g2, integers:number_line_int, measurement:clock_parts, measurement:coin_value, measurement:count_notes, measurement:count_notes_and_coins, measurement:make_change_least_coins, measurement:money_notation, measurement:order_notes, number_sense:rounding_visual, shapes_early:shape_attributes, vocabulary:vocab_grade_pictures, vocabulary:vocab_pick3_words. No pin was touched.
 - 11:23 to 12:53 UTC: precritic --between on 14414aaf0 (shared tool and index changed, so all 85 ran): 72 PASS, 8 FAIL, 4 N/A, 1 INCOMPLETE. One new red, ws-screen-ink-size SIZE-REF, fixed: the arrowheads on a line were 3.6 and 3.0 mm, exactly on that check's 20 % limit for "like marks", so rounding decided whether paper had a match. The pointing arrowhead is now 3.4 mm wide and is measured on both.
 - 12:59 to 14:18 UTC: precritic --between on e7d05ec2c, run of record: 71 PASS, 4 carried, 7 FAIL, 4 N/A, 1 INCOMPLETE (card unsigned). White space: ws-empty-band, ws-role-cover (both halves), ws-sibling-compare. Size: ws-screen-slots SCREEN-DIGIT, 8 (card and quiz at four widths; the worksheet passes). On master too: ws-skip (unsteady), ws-guided-echo TF-FALSE.
+- 14:26 to 14:32 UTC 2027-01-01: critic round 1 on the host, 130 pictures (rendered 14:19 to 14:26): FAIL. List A D1 to D5, list B D6 to D8, in design/audit/runs/numberline/critic-1-r1.md. The full 8/10 rule would have failed it too.
+- 14:34 UTC: stopped on the owner's word.
+
+## Hand-over (stopped 2027-01-01)
+- **Done:** the host is built and its card is signed (owner, decision card, 2027-01-01). Nothing is merged or live; no pull request.
+- **Half done, not checked:** the five presets. Their registry, tag, link and lesson data was written by a builder that was stopped mid-task. Only syntax was checked afterwards; no gate has run on it and no page has been looked at.
+- **Next, host:** fix D1 (the number on "Draw an arrow" items stands over the line near a mark), D2 (wrong answers that are not believable on a fully numbered line), D3 (the worked example at L counts one space only), D4 (the pre-skill check starts too hard and one row answers another), D5 (screen numbers 33.5 px: widen the card's cell). Then `--between`, then a narrow re-check.
+- **Next, presets:** finish and run the checks in the preset list of the brief, regenerate the card for them (it then needs the owner's approval again), then one batch critic.
+- **Before going live:** merge master, take the share codes again, the full strict run, and show the owner the pages and the trial figures.
+- The review pictures were on this machine only (git ignores them); `ws-review-plan` and `ws-grade-render` make them again.

@@ -397,6 +397,11 @@ export const FROZEN_SKILL_CODES = {
     // next free codes after ZT (re-taken at the 2026-12-31 merge, process rule 14). APPEND ONLY. ----
     "fractions:mixed_numbers_intro": "ZU", "fractions:write_mixed_from_parts": "ZV", "fractions:name_mixed_from_model": "Z2",
     "number_sense:number_line_scales": "Z3",
+    "number_sense:number_line_to_20": "Z4",
+    "number_sense:number_line_to_1000": "Z5",
+    "number_sense:number_line_to_10000": "Z6",
+    "number_sense:number_line_to_million": "Z7",
+    "number_sense:number_line_estimate": "Z8",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

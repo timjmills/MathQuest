@@ -4709,6 +4709,12 @@ const EARLIER_STEPS = Object.freeze({
     'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
     // (lane numberline: listed just before it are estimating and rounding; its earlier step is counting on in ones and in tens)
     'number_sense:number_line_scales': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { step: 10, dir: 'forward', shape: 'box' } }, { categoryId: 'counting', skillId: 'number_seq_fill', opts: { step: 1, dir: 'forward', shape: 'box' } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
+    // (its presets: the same line with smaller numbers; to 20, counting on in ones)
+    'number_sense:number_line_to_20': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { step: 1, dir: 'forward', shape: 'box', range: 20 } }, { categoryId: 'counting', skillId: 'count_sequence', opts: { band: 20 } }, { categoryId: 'counting', skillId: 'count_objects', opts: { band: 20 } }],
+    'number_sense:number_line_to_1000': [{ categoryId: 'number_sense', skillId: 'number_line_scales' }, { categoryId: 'placevalue', skillId: 'unit_form' }],
+    'number_sense:number_line_to_10000': [{ categoryId: 'number_sense', skillId: 'number_line_to_1000' }, { categoryId: 'placevalue', skillId: 'more_less_100', opts: { step: 1000 } }],
+    'number_sense:number_line_to_million': [{ categoryId: 'number_sense', skillId: 'number_line_to_10000' }, { categoryId: 'placevalue', skillId: 'more_less_100', opts: { step: 1000 } }],
+    'number_sense:number_line_estimate': [{ categoryId: 'number_sense', skillId: 'number_line_scales' }, { categoryId: 'placevalue', skillId: 'more_less_10', opts: { step: 10, band: 100 } }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
