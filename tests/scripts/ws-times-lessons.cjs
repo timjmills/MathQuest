@@ -15,6 +15,8 @@
 //   VOCAB     the "groups" picture holds rows of the table, and the fact printed with its answer is on no Guided or Independent cell
 //   RING      the ringed number of every worked panel is the answer (a division rings its last row's number)
 //   SIDE      a fact with its array beside it stands in the middle: neither side of its cell is 30 % empty
+//   DOTS      a counted dot of a try's array is 2.4 mm or more across; the ring round one group clears its dots by 0.4 mm
+//   EDGE      an answer line ends 2.5 mm or more from its cell's border
 //   PARTNER   the Mixed page divides by the table last divided by before this step (its own table for the second lesson of a table)
 //   PAIR      two steps of one table share no page: not the sheet, the Practice page or the Mixed page
 //   RUN       two steps of one table do not open on the same fact
@@ -66,7 +68,16 @@ const READ = async (a) => {
             const b = c.getBoundingClientRect(), x = [...pane.querySelectorAll('.ws-fact, svg')].map((e) => e.getBoundingClientRect());
             return Math.max(Math.min(...x.map((r) => r.left)) - b.left, b.right - Math.max(...x.map((r) => r.right))) / b.width;
         };
-        const read = (c) => ({ f: fact(c), r: arr(c), out: out(c), ring: ring(c), side: side(c) });
+        const MM = 25.4 / 96;
+        const dot = (c) => { const o = c.querySelector('svg.ws-factcue-svg circle'); return o ? 2 * Number(o.getAttribute('r')) : null; };
+        const edge = (c) => { const b = c.getBoundingClientRect(); return Math.min(99, ...[...c.querySelectorAll('.ws-line')].map((e) => (b.right - e.getBoundingClientRect().right) * MM)); };
+        const ringGap = (root) => {
+            const s = [...root.querySelectorAll('.mq-lvocab svg')].find((x) => x.querySelector('rect') && x.querySelector('circle'));
+            if (!s) return null;
+            const n = (e, k) => Number(e.getAttribute(k)), q = s.querySelector('rect'), o = s.querySelector('circle'), half = n(q, 'stroke-width') / 2;
+            return Math.min(n(o, 'cx') - n(o, 'r') - n(q, 'x'), n(o, 'cy') - n(o, 'r') - n(q, 'y'), n(q, 'y') + n(q, 'height') - n(o, 'cy') - n(o, 'r')) - half;
+        };
+        const read = (c) => ({ f: fact(c), r: arr(c), out: out(c), ring: ring(c), side: side(c), dot: dot(c), edge: edge(c) });
         const P = [...d.querySelectorAll('.ws-page')];
         const res = {
             own: r.pageCount, title: (d.querySelector('.ws-title') || {}).textContent || '',
@@ -74,6 +85,7 @@ const READ = async (a) => {
             finals: [...(P[0] || d).querySelectorAll('.mq-cfinalcell')].map(read),
             pages: P.slice(1).map((p) => [...p.querySelectorAll('.ws-cell.fact, .ws-cell[data-ws-cell="equation"]')].map(read)),
             text: P.map((p) => p.querySelector('.ws-body') ? p.querySelector('.ws-body').textContent.replace(/\s+/g, ' ') : p.textContent),
+            ringGap: ringGap(P[1] || d),
             vocab: { perRow: Math.max(0, ...[...(P[1] || d).querySelectorAll('.mq-lvocab svg')].map((s) => Number(s.dataset.perRow) || new Set([...s.querySelectorAll('circle')].map((o) => o.getAttribute('cx'))).size)), fact: (/(\d+)\s*×\s*(\d+)\s*=/.exec((P[1] || d).textContent) || []).slice(1).map(Number) },
             indep: /Independent Practice/.test((P[1] || d.body).textContent),
         };
@@ -120,6 +132,10 @@ const READ = async (a) => {
         for (const c of r.pages[0] || []) if (c.f && worked.has(pair(c.f))) bad('REPEAT', `the sheet tries ${say(c.f)}, which the chart works`);
         for (const p of [...r.panels, ...r.finals]) if (p.ring !== null && p.f && p.ring !== (p.f.op === '÷' ? p.f.a / p.f.b : p.f.a * p.f.b)) bad('RING', `${say(p.f)} rings ${p.ring}`);
         for (const c of r.pages.flat()) if (c.side >= 0.3) { bad('SIDE', `${say(c.f)} leaves ${Math.round(c.side * 100)} % of its cell empty on one side`); break; }
+        const small = r.pages.flat().find((c) => c.dot !== null && c.dot < 2.395);
+        if (small) bad('DOTS', `${say(small.f)} has dots ${small.dot.toFixed(1)} mm across`);
+        if (r.ringGap === null || r.ringGap < 0.395) bad('DOTS', `the ring round one group clears its dots by ${Number(r.ringGap).toFixed(2)} mm`);
+        for (const c of r.pages.flat()) if (c.edge < 2.5) bad('EDGE', `${say(c.f)} ends ${c.edge.toFixed(1)} mm from its border`);
         if (r.vocab.perRow !== j.table) bad('VOCAB', `the "groups" picture has rows of ${r.vocab.perRow}`);
         if ((r.pages[0] || []).some((c) => c.f && c.f.op === '×' && pair(c.f) === r.vocab.fact.slice().sort((x, y) => x - y).join('x'))) bad('VOCAB', `prints ${r.vocab.fact.join(' × ')} with its answer, and the sheet asks it`);
         const want = j.id in PARTNER ? PARTNER[j.id] : j.table;
@@ -131,8 +147,10 @@ const READ = async (a) => {
         for (const [id, f] of Object.entries(o)) if (f === first) bad('RUN', `opens on ${first}, as ${id} does`);
         o[j.id] = first;
         const tx = texts[`${j.table} ${j.size} ${j.seed}`] = texts[`${j.table} ${j.size} ${j.seed}`] || {};
+        const ask = (r.pages[0] || []).slice(3).map((c) => say(c.f));
+        for (const [id, t] of Object.entries(tx)) if (ask.length && ask.length === t.ask.length && ask.every((x) => t.ask.includes(x))) bad('PAIR', `asks ${ask.join(', ')}, as ${id} does`);
         for (const [id, t] of Object.entries(tx)) for (const i of [1, 2, 3]) if (t[i] === r.text[i]) bad('PAIR', `page ${i + 1} is ${id}'s page again`);
-        tx[j.id] = r.text;
+        tx[j.id] = Object.assign(r.text, { ask });
     };
     const workers = Math.min(2, jobs.length);
     const queue = jobs.slice();

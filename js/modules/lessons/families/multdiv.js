@@ -51,7 +51,7 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
 const TABLE_LESSONS = [[2, 0], [3, 2], [4, 3], [5, 10], [6, 6], [7, 7], [8, 4], [9, 9], [10, 2], [11, 11], [12, 12]];
 const countRow = (n) => ({ step: n, start: 'step', dir: 'up' });
 const SECOND_STEP = { 3: 8, 4: 11, 8: 14, 6: 3, 9: 5, 7: 8 };
-const shareOf = (n) => ({ test: 'shareFact', label: `Divide? Count the groups of ${n}.`, ref: { categoryId: 'division', skillId: 'div_facts', opts: { constant: [n] }, edge: true, edgeTest: 'shareFact' } });
+const shareOf = (n, test = 'shareFact') => ({ test, label: `Divide? Count the groups of ${n}.`, ref: { categoryId: 'division', skillId: 'div_facts', opts: { constant: [n] }, edge: true, edgeTest: test, tries: 200 } });
 const divideBy = (n) => ({ key: 'division:div_facts', opts: { constant: [n] }, minOperand: 2, ...(n >= 10 ? { mostAcross: 2 } : {}) });
 // (the Vocabulary band prints one fact with its answer: 11 groups, a fact the rest of the sheet leaves out - never a Guided item's answer)
 const spare = (n) => (n === 11 ? 10 : 11);
@@ -70,20 +70,22 @@ const tableEntry = ([n, share]) => ({
         { icon: 'say', text: 'Say the last number.' },
         { icon: 'write', text: 'Write the product.' },
     ],
-    // (how many groups the lessons of a run open on, by step number: two steps of one table never open on the same fact)
-    example: { match: 'groups of', groups: n >= 10 ? [6, 6, 6, 6] : n === 7 ? [5, 6, 5, 6] : n === 6 ? [5, 7, 7, 5] : [6, 7, 7, 6], ref: { minOperand: 2, edge: true, edgeTest: `modelOf${n}`, tries: 200 } },
+    // (the chart shows 5, 6 and 7 groups, so the Guided facts are always 2, 3 and 4 groups: dots big enough to count, in three cells)
+    example: { match: 'groups of', groups: [n >= 10 || n === 7 ? 6 : 7], ref: { minOperand: 2, edge: true, edgeTest: `modelOf${n}`, tries: 200 } },
     // (the Guided cells' own deal: few groups, the table's number second, as the chart's example has it)
     tries: { ref: { minOperand: 2, edge: true, edgeTest: `fewSecond${n}`, tries: 200, cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 } } },
     guided: ['fewSecond', 'fewGroups', 'fewSecond'],
-    second: { test: `tableFirst${n}`, label: `Turn it: ${n === 4 ? 3 : 4} × ${n}. Count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirst${n}` } },
-    // (the second lesson of a table, after its division lesson: the table's number on top in the Guided facts, and the division just
-    // taught on the chart and on the Mixed page. The 6s and 7s open on 5 groups there and turn a bigger fact, so their Guided arrays stay small
-    // enough for the sheet to keep its Independent row)
+    second: { test: `tableFirst${n}`, label: `Turn it: ${n === 5 ? 8 : 5} × ${n}. Count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirst${n}` } },
+    // (the second lesson of a table, after its division lesson: it opens on another fact, puts the table's number on top in the
+    // Guided facts, asks the big facts, and shows the division just taught on the chart and on the Mixed page)
+    indepOrder: [8, 9, 10, 12],
     ...(SECOND_STEP[n] ? { atVariant: { [SECOND_STEP[n]]: {
         tries: { ref: { minOperand: 2, edge: true, edgeTest: `fewFirst${n}`, tries: 200, cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 } } },
         guided: ['fewGroups', 'fewGroups', 'fewGroups'],
-        ...(n === 6 || n === 7 ? { second: { test: `tableFirstBig${n}`, label: `Turn it: ${n === 6 ? 7 : 6} × ${n}. Count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirstBig${n}` } } } : {}),
-        third: shareOf(n),
+        example: { match: 'groups of', groups: [n === 6 || n === 7 ? 5 : 6], ref: { minOperand: 2, edge: true, edgeTest: `modelOf${n}`, tries: 200 } },
+        second: { test: `tableFirstBig${n}`, label: `Turn it: ${n === 7 ? 6 : 7} × ${n}. Count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirstBig${n}` } },
+        third: shareOf(n, 'shareFive'),
+        indepOrder: [12, 10, 9, 8],
         mixWith: [divideBy(n)],
     } } } : {}),
     third: share === n ? shareOf(n)
@@ -704,7 +706,7 @@ export const LESSONS = Object.freeze({
         defaultFor: true,
         prereqsPending: TABLE_PREREQS,
         warmup: [{ key: 'multiplication:count_by_tables', opts: { rows: [countRow(5)] }, instructionKey: 'missing-many', why: 'Counting by 5s: a times fact is a count by the group size.' }],
-        mixWith: [{ key: 'division:div_facts', minOperand: 2 }],
+        mixWith: [{ key: 'division:div_facts', minOperand: 2, mostAcross: 2 }],
     },
     'skill:division:div_facts': {
         routine: 'div-think-times',

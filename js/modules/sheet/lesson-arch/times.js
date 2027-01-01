@@ -25,6 +25,8 @@ export const TABLES = Object.freeze([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 export const CASES = Object.freeze(Object.assign({
     // (the matching division fact: an ordinary one, its answer 3 to 5)
     shareFact: (it) => { const o = factorsOf(it); return isShare(it) && WHOLE(o) && o[0] % o[1] === 0 && o[0] / o[1] >= 3 && o[0] / o[1] <= 5; },
+    // (the second lesson of a table: a division it has not shown, its answer 5)
+    shareFive: (it) => { const o = factorsOf(it); return isShare(it) && WHOLE(o) && o[0] === 5 * o[1]; },
     // (no table picked: the example 4 to 6 groups of 3 to 6, the tries 2 to 5 groups, 3 or 4 tens, a division by 3 to 6)
     easyFact: (it) => { const o = factorsOf(it); return isTimes(it) && WHOLE(o) && o[0] >= 4 && o[0] <= 6 && o[1] >= 3 && o[1] <= 6 && o[0] !== o[1]; },
     easyTry: (it) => { const o = factorsOf(it); return isTimes(it) && WHOLE(o) && o[0] >= 2 && o[0] <= 5 && o[1] >= 2 && o[1] <= 9 && o[0] !== o[1]; },
@@ -36,10 +38,10 @@ export const CASES = Object.freeze(Object.assign({
     fewGroups: (it) => { const g = tableGroups(it, tableOf(it)); return isTimes(it) && !!g && g.groups >= 2 && g.groups <= 7; },
 }, Object.fromEntries(TABLES.map((n) => [`tableFirst${n}`, (it) => {
     const o = factorsOf(it);
-    return isTimes(it) && WHOLE(o) && o[0] === n && o[1] === (n === 4 ? 3 : 4);
+    return isTimes(it) && WHOLE(o) && o[0] === n && o[1] === (n === 5 ? 8 : 5);
 }])), Object.fromEntries(TABLES.map((n) => [`tableFirstBig${n}`, (it) => {
     const o = factorsOf(it);
-    return isTimes(it) && WHOLE(o) && o[0] === n && o[1] === (n === 6 ? 7 : 6);
+    return isTimes(it) && WHOLE(o) && o[0] === n && o[1] === (n === 7 ? 6 : 7);
 }])), Object.fromEntries(TABLES.map((n) => [`pastFive${n}`, (it) => {
     const o = factorsOf(it);
     return isTimes(it) && WHOLE(o) && o[1] === n && o[0] !== n && o[0] >= 6 && o[0] <= 7;

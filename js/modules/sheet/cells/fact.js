@@ -214,7 +214,8 @@ export function factCue(p, { px = 0, digitMm = 0 } = {}) {
         const cols = by && b === by ? b : a, rows = by && b === by ? a : b;
         if (!cols || !rows) return '';
         if (by) {
-            const pitch = Math.min(3, 36 / Math.max(cols, rows)), r = pitch * 0.34;
+            // (the dots are counted, so they are never under 2.4 mm across; a Guided cell's few groups - `cueBig` - fill the cell's width)
+            const pitch = p.cueBig ? Math.min(3.7, (38 - Math.floor((cols - 1) / 5) * 1.2) / cols, 36 / rows) : Math.min(3, 36 / Math.max(cols, rows)), r = pitch * 0.41;
             const gap = (n) => Math.floor(n / 5) * 1.2, span = (n) => n * pitch + gap(n - 1);
             let body = '';
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) body += dot(0.5 + x * pitch + pitch / 2 + gap(x), 0.5 + y * pitch + pitch / 2 + gap(y), r, false);
@@ -284,7 +285,7 @@ const cueHMm = (p) => {
 // (no table named: a x b is a groups of b, as the chart reads it, so its rows hold b dots)
 // (`guideCue`, a times-table lesson's ref: the help a fact with no cue of its own takes on a Guided cell - scaffold level 2 or 3 - and
 // loses below it)
-const cued = (p, ctx) => (p && !p.cue && p.guideCue && !(p.supports && (p.supports.on || []).length) && Number((ctx && ctx.scaffoldLevel) || 0) >= 2 ? Object.assign({}, p, { cue: p.guideCue }, p.cueBy || p.op !== '*' ? {} : { cueBy: p.b }) : p);
+const cued = (p, ctx) => (p && !p.cue && p.guideCue && !(p.supports && (p.supports.on || []).length) && Number((ctx && ctx.scaffoldLevel) || 0) >= 2 ? Object.assign({}, p, { cue: p.guideCue, cueBig: true }, p.cueBy || p.op !== '*' ? {} : { cueBy: p.b }) : p);
 const withCue = (html, p) => (p && p.cue ? `${html}<div class="ws-factcue" style="margin-top:3mm;">${factCue(p)}</div>` : html);
 
 /* ------------------------------------------------------------------ registry template */

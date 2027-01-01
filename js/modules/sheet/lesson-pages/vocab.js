@@ -175,8 +175,8 @@ export function vocabPicture(pic, c) {
             const pitch = { S: 5.4, M: 5.6, L: 5.8 }[c.size] || 5.8, r = 2.05;
             const R = Math.min(5, pic.rows || 1), C = Math.min(5, pic.cols || 1);
             // (`whole`, a times-table lesson: every dot of a group of up to 12, a gap after the fifth, in the width of a third of the page)
-            if (pic.whole && pic.cols > 5) {
-                const n = Math.min(12, pic.cols), g = 1.6, p = Math.min(pitch, (55 - 2 * g) / n), rr = Math.min(r, p * 0.43), x = (j) => p / 2 + j * p + Math.floor(j / 5) * g;
+            if (pic.whole) {
+                const n = Math.min(12, pic.cols), g = 1.6, p = Math.min(pitch, (55 - 2 * g) / n), rr = Math.min(r, p * 0.33), x = (j) => p / 2 + j * p + Math.floor(j / 5) * g;
                 const W = n * p + Math.floor((n - 1) / 5) * g, H = R * p;
                 let d = '';
                 for (let i = 0; i < R; i++) for (let j = 0; j < n; j++) d += `<circle cx="${x(j).toFixed(2)}" cy="${(p / 2 + i * p).toFixed(2)}" r="${rr.toFixed(2)}" fill="#000"/>`;

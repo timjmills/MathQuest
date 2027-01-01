@@ -6,7 +6,7 @@
 // supplies the data (design/SKILL_CELL_CONTRACT.md §3.9). Moved verbatim from roles/lesson.js (lessons-phase0 0.5: the
 // sample lessons and the detailed lessons render byte-identical). Pure module (SCC-01): no window, no DOM, no Math.random.
 
-import { bestCols, planItem, gridPart, instructionKeyOf, instructionText, answerOf, opOf, stripExtraMm, esc } from '../roles/compose.js';
+import { operandsOf, bestCols, planItem, gridPart, instructionKeyOf, instructionText, answerOf, opOf, stripExtraMm, esc } from '../roles/compose.js';
 import { resolveCtx } from '../index.js';
 import { stepIcon } from '../lesson-icons.js';
 import { CASE_TESTS } from '../lesson-arch/index.js';
@@ -53,7 +53,12 @@ export function independentBand({ input, ctx, m, data, main, example, example2, 
     const used = new Set([example, example2, example3, example4, ...weDo]);
     // (a times-table lesson: never a fact the sheet or its chart shows, and the smallest arrays first, so a row of them fits)
     const byHeight = (list) => (data && data.timesTable ? list.slice().sort((a, b) => hAt([a], 2) - hAt([b], 2)) : list);
-    const indepPool0 = byHeight(freshFacts(main.filter((it) => !used.has(it)), [...used], data));
+    // (`indepOrder`: the groups a times-table lesson asks first - its second lesson the big ones, not the first lesson's facts again)
+    const order = data && Number(data.timesTable) > 1 && Array.isArray(data.indepOrder) ? data.indepOrder : null;
+    const groupsOf = (it) => { const o = operandsOf((it && it.q) || {}).map(Number), t = Number(data.timesTable); return o[1] === t ? o[0] : o[1]; };
+    const rank = (it) => { const k = order.indexOf(groupsOf(it)); return k < 0 ? 99 : k; };
+    const left0 = main.filter((it) => !used.has(it));
+    const indepPool0 = byHeight(freshFacts(order ? left0.sort((a, b) => rank(a) - rank(b)) : left0, [...used], data));
     // `independent` (lesson data; the detailed lesson maker, critic r2 R3): the cases the Independent
     // cells must hold, one cell each, first (the Critical Atom's case on every sheet that states it).
     const indepFirst = [];
