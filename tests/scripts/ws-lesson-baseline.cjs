@@ -11,6 +11,7 @@
 //                    lessons/prereqs.js LESSONS (role lesson, the skill's default options) and every detailed lesson at
 //                    every seed; with --check the lesson list is the baseline's own (`__lessons`), so a lesson the tree
 //                    lacks reads MISSING
+//   --lessons a:b,c:d  (with --all-lessons --write <the pin>) re-pin only these skills' lessons; every other pin stays
 //   --seeds a,b      seeds (default 4242,1001; detailed lessons 4242 unless --all-lessons)
 //   --sizes L,S      sizes (default L,M)
 //   --unpinned       (with --all-lessons --check) a lesson the tree prints that the baseline does not pin (a new key of
@@ -41,6 +42,7 @@ const SAMPLES = [
     { id: 'round', skill: { categoryId: 'number_sense', skillId: 'nearest_10' } },
 ];
 const ALL = process.argv.includes('--all-lessons');
+const ONLY_L = arg('lessons') ? arg('lessons').split(',') : null;
 const UNPINNED = process.argv.includes('--unpinned');
 const unpinned = [];   // (--unpinned) lessons the tree prints that the baseline does not pin
 const SEEDS = (arg('seeds') || '4242,1001').split(',').map(Number);
@@ -117,6 +119,8 @@ async function inPage(page, fn, arg) {
                 const keys = await app.page.evaluate(async () => Object.keys((await import('./js/modules/lessons/prereqs.js')).LESSONS));
                 for (const k of keys) { const [categoryId, skillId] = k.split(':'); lessons.push({ id: k, skill: { categoryId, skillId } }); }
             }
+            // (--lessons: only these skills' lessons, merged into the --write file; every other pin stays as it is)
+            if (ONLY_L) lessons = ONLY_L.map((id) => ({ id, skill: { categoryId: id.split(':')[0], skillId: id.split(':')[1] } }));
             out.__lessons = lessons;
         }
         for (const l of lessons) for (const size of SIZES) for (const seed of SEEDS) {
@@ -137,7 +141,7 @@ async function inPage(page, fn, arg) {
         }
         const prevIds = ALL && CHECK ? JSON.parse(fs.readFileSync(CHECK, 'utf8')).__detailed : null;
         const treeIds = await app.page.evaluate(async () => { try { return (await import('./js/modules/lessons/detailed/index.js')).detailedLessonList().map((d) => d.id); } catch (e) { return []; } });
-        const ids = prevIds || treeIds;
+        const ids = ONLY_L ? [] : prevIds || treeIds;
         if (ALL && CHECK && UNPINNED) {
             // (--unpinned) every lesson the tree prints must be in the pin: a new lesson is new pages nobody has seen
             const keys = await app.page.evaluate(async () => { try { return Object.keys((await import('./js/modules/lessons/prereqs.js')).LESSONS); } catch (e) { return []; } });
@@ -161,6 +165,15 @@ async function inPage(page, fn, arg) {
             out[`${pre}/html`] = sha(String(r.html).replace(/https?:\/\/127\.0\.0\.1:\d+/g, 'ORIGIN'));   // (the doc links the served css: the port is the run's own)
         }
     } finally { await app.close(); }
+    if (WRITE && ONLY_L) {
+        const was = JSON.parse(fs.readFileSync(WRITE, 'utf8')), mine = (k) => ONLY_L.some((id) => k.startsWith(`${id}/`));
+        const keep = Object.fromEntries(Object.entries(was).filter(([k]) => !mine(k)));
+        keep.__lessons = was.__lessons.filter((l) => !ONLY_L.includes(l.id)).concat(out.__lessons);
+        const fresh = Object.entries(out).filter(([k]) => !k.startsWith('__'));
+        fs.writeFileSync(WRITE, JSON.stringify(Object.assign(keep, Object.fromEntries(fresh)), null, 1));
+        console.log(`ws-lesson-baseline: pinned ${fresh.length} hashes of ${ONLY_L.length} lesson(s) in ${WRITE}${fresh.some(([k]) => k.endsWith('/error')) ? ' (WITH ERRORS)' : ''}`);
+        return;
+    }
     if (WRITE) {
         fs.writeFileSync(WRITE, JSON.stringify(out, null, 1));
         const errs = Object.keys(out).filter((k) => k.endsWith('/error'));

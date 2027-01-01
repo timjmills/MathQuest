@@ -39,13 +39,13 @@
   "parked": 26,
   "products": 1628,
   "longPassed": 6,
-  "ready": 15,
-  "skillsNotPassed": 251,
-  "blocked": 551,
-  "skills": 347,
-  "skillsPassed": 16,
-  "buildEntries": 301,
-  "buildEntriesLinksOnly": 124,
+  "ready": 49,
+  "skillsNotPassed": 222,
+  "blocked": 546,
+  "skills": 356,
+  "skillsPassed": 31,
+  "buildEntries": 299,
+  "buildEntriesLinksOnly": 122,
   "buildEntriesUnknown": 0,
   "shapeCount": {
    "A2": 81,
@@ -126,14 +126,14 @@
    "ccssLessons": 85,
    "buildLessons": 11,
    "products": 166,
-   "newSkills": 63,
-   "newSkillsPassed": 8,
-   "builds": 30,
+   "newSkills": 65,
+   "newSkillsPassed": 14,
+   "builds": 29,
    "lanes": {
     "k2": 9,
-    "algebra": 17,
-    "placevalue": 14,
-    "operations": 9,
+    "algebra": 16,
+    "placevalue": 13,
+    "operations": 7,
     "numtheory": 6
    }
   },
@@ -143,9 +143,9 @@
    "ccssLessons": 112,
    "buildLessons": 8,
    "products": 223,
-   "newSkills": 75,
-   "newSkillsPassed": 4,
-   "builds": 44,
+   "newSkills": 79,
+   "newSkillsPassed": 8,
+   "builds": 43,
    "lanes": {
     "k2": 3,
     "operations": 36,
@@ -162,10 +162,10 @@
    "buildLessons": 7,
    "products": 159,
    "newSkills": 36,
-   "newSkillsPassed": 0,
+   "newSkillsPassed": 1,
    "builds": 28,
    "lanes": {
-    "k2": 2,
+    "k2": 1,
     "geometry": 7,
     "algebra": 2,
     "operations": 10,
@@ -179,15 +179,15 @@
    "ccssLessons": 72,
    "buildLessons": 12,
    "products": 144,
-   "newSkills": 26,
-   "newSkillsPassed": 1,
+   "newSkills": 28,
+   "newSkillsPassed": 5,
    "builds": 25,
    "lanes": {
     "geometry": 3,
     "algebra": 6,
     "fractions": 5,
     "measurement": 4,
-    "operations": 7
+    "operations": 5
    }
   },
   {
@@ -196,12 +196,12 @@
    "ccssLessons": 68,
    "buildLessons": 3,
    "products": 136,
-   "newSkills": 35,
+   "newSkills": 36,
    "newSkillsPassed": 3,
    "builds": 30,
    "lanes": {
     "k2": 2,
-    "operations": 12,
+    "operations": 13,
     "geometry": 1,
     "timemoney": 4,
     "numtheory": 2,
@@ -961,12 +961,12 @@
     "parkedNonCcss": 0,
     "productsToMake": 34,
     "longPassed": 0,
-    "ready": 3,
-    "skillsNotPassed": 4,
+    "ready": 6,
+    "skillsNotPassed": 1,
     "blockedByGaps": 10,
-    "skills": 16,
-    "skillsPassed": 5,
-    "newSkills": 15,
+    "skills": 17,
+    "skillsPassed": 9,
+    "newSkills": 16,
     "buildEntries": 9
    },
    "shapes": [
@@ -977,20 +977,20 @@
    ],
    "lanes": {
     "k2": {
-     "skills": 3,
-     "passed": 0
+     "skills": 4,
+     "passed": 1
     },
     "placevalue": {
      "skills": 8,
-     "passed": 5
+     "passed": 6
     },
     "algebra": {
      "skills": 4,
-     "passed": 0
+     "passed": 1
     },
     "operations": {
      "skills": 1,
-     "passed": 0
+     "passed": 1
     }
    },
    "skills": [
@@ -1078,7 +1078,7 @@
      "live": true,
      "category": "composing",
      "lane": "algebra",
-     "passed": false
+     "passed": true
     },
     {
      "key": "placevalue:combine",
@@ -1100,7 +1100,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     },
     {
      "key": "placevalue:order_least_to_greatest",
@@ -1157,7 +1157,15 @@
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
+    },
+    {
+     "key": "composing:chart_to_120",
+     "label": "Count to 120 on the Chart",
+     "live": true,
+     "category": "composing",
+     "lane": "k2",
+     "passed": true
     }
    ],
    "newSkills": [
@@ -1175,7 +1183,8 @@
     "placevalue:order_greatest_to_least",
     "patterns:seq_2",
     "patterns:seq_5",
-    "multiplication:count_by_tables"
+    "multiplication:count_by_tables",
+    "composing:chart_to_120"
    ],
    "builds": [
     {
@@ -1248,7 +1257,7 @@
      "skill": "composing:hundreds_chart_fill",
      "name": "Count to 120 on the Chart (option)",
      "lane": "k2",
-     "source": "build-list"
+     "source": "links-proposal"
     }
    ],
    "lessons": [
@@ -1396,12 +1405,12 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "composing:number_word_form"
+      "composing:number_word_form [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -1574,12 +1583,12 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "placevalue:compare"
+      "placevalue:compare [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -1660,14 +1669,14 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [
       "count_3s"
      ],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -1685,7 +1694,9 @@
      ],
      "verdict": "partial",
      "skillSource": "links",
-     "skills": [],
+     "skills": [
+      "composing:chart_to_120 [8/10]"
+     ],
      "partial": [
       "composing:hundreds_chart_fill",
       "counting:number_seq_fill"
@@ -1726,11 +1737,11 @@
     "parkedNonCcss": 1,
     "productsToMake": 27,
     "longPassed": 1,
-    "ready": 3,
-    "skillsNotPassed": 5,
+    "ready": 5,
+    "skillsNotPassed": 3,
     "blockedByGaps": 6,
     "skills": 13,
-    "skillsPassed": 5,
+    "skillsPassed": 7,
     "newSkills": 3,
     "buildEntries": 4
    },
@@ -1746,11 +1757,11 @@
     },
     "placevalue": {
      "skills": 10,
-     "passed": 5
+     "passed": 6
     },
     "algebra": {
      "skills": 1,
-     "passed": 0
+     "passed": 1
     }
    },
    "skills": [
@@ -1845,7 +1856,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     },
     {
      "key": "composing:number_word_form",
@@ -1860,7 +1871,7 @@
      "live": true,
      "category": "composing",
      "lane": "algebra",
-     "passed": false
+     "passed": true
     },
     {
      "key": "placevalue:combine",
@@ -2153,12 +2164,12 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "placevalue:compare"
+      "placevalue:compare [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -2176,7 +2187,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "composing:number_word_form",
+      "composing:number_word_form [8/10]",
       "placevalue:expand [8/10]",
       "placevalue:combine [8/10]",
       "placevalue:identify [8/10]",
@@ -2229,14 +2240,14 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [
       "count_50s"
      ],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -2346,13 +2357,13 @@
     "parkedNonCcss": 0,
     "productsToMake": 31,
     "longPassed": 3,
-    "ready": 0,
-    "skillsNotPassed": 12,
-    "blockedByGaps": 5,
-    "skills": 22,
-    "skillsPassed": 4,
-    "newSkills": 18,
-    "buildEntries": 4
+    "ready": 9,
+    "skillsNotPassed": 4,
+    "blockedByGaps": 4,
+    "skills": 23,
+    "skillsPassed": 8,
+    "newSkills": 19,
+    "buildEntries": 3
    },
    "shapes": [
     "A2",
@@ -2362,8 +2373,8 @@
    ],
    "lanes": {
     "operations": {
-     "skills": 10,
-     "passed": 3
+     "skills": 11,
+     "passed": 6
     },
     "algebra": {
      "skills": 8,
@@ -2371,7 +2382,7 @@
     },
     "placevalue": {
      "skills": 4,
-     "passed": 1
+     "passed": 2
     }
    },
    "skills": [
@@ -2386,7 +2397,7 @@
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
      "key": "multiplication:mult_chart",
@@ -2429,7 +2440,7 @@
      "live": true,
      "category": "division",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
      "key": "multiplication:mult_properties",
@@ -2444,6 +2455,14 @@
      "category": "multiplication",
      "lane": "operations",
      "passed": false
+    },
+    {
+     "key": "multiplication:multiply_three_numbers",
+     "label": "Multiply Three Numbers",
+     "live": true,
+     "category": "multiplication",
+     "lane": "operations",
+     "passed": true
     },
     {
      "key": "patterns:notice_patterns",
@@ -2582,7 +2601,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     },
     {
      "key": "placevalue:unit_form",
@@ -2598,6 +2617,7 @@
     "multiplication:mult_facts",
     "division:div_facts",
     "multiplication:mult_properties",
+    "multiplication:multiply_three_numbers",
     "patterns:notice_patterns",
     "algebra:function_table_easy",
     "addition:add_facts",
@@ -2628,14 +2648,6 @@
      "skill": "division:div_facts",
      "name": "Divide by 1 and by Itself (option)",
      "lane": "operations",
-     "source": "links-proposal"
-    },
-    {
-     "id": "mult_three",
-     "kind": "new",
-     "skill": "multiplication:multiply_three_numbers",
-     "name": "Multiply Three Numbers",
-     "lane": "operations",
      "source": "build-list"
     },
     {
@@ -2664,13 +2676,13 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "multiplication:count_by_tables",
+      "multiplication:count_by_tables [8/10]",
       "multiplication:mult_chart"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -2691,8 +2703,8 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts",
-      "multiplication:count_by_tables"
+      "division:div_facts [8/10]",
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2717,7 +2729,7 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2743,8 +2755,8 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts",
-      "multiplication:count_by_tables"
+      "division:div_facts [8/10]",
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2770,7 +2782,7 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2824,8 +2836,8 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts",
-      "multiplication:count_by_tables"
+      "division:div_facts [8/10]",
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2851,7 +2863,7 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2877,8 +2889,8 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts",
-      "multiplication:count_by_tables"
+      "division:div_facts [8/10]",
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -2905,10 +2917,13 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "division:div_facts",
-      "multiplication:count_by_tables"
+      "division:div_facts [8/10]",
+      "multiplication:count_by_tables [8/10]"
      ],
-     "partial": [],
+     "partial": [
+      "multiplication:mult_facts_15",
+      "division:div_facts_15"
+     ],
      "build": [],
      "shape": "A2",
      "short": "lesson data exists",
@@ -2936,7 +2951,7 @@
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -2960,8 +2975,7 @@
       "division:div_facts"
      ],
      "build": [
-      "div_by_itself",
-      "mult_three"
+      "div_by_itself"
      ],
      "shape": "A2",
      "short": null,
@@ -2979,15 +2993,18 @@
      "weeks": [
       "W04"
      ],
-     "verdict": "gap",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
-     "partial": [],
-     "build": [
-      "mult_three"
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "multiplication:multiply_three_numbers [8/10]"
      ],
+     "partial": [
+      "multiplication:mult_three_two_ways",
+      "multiplication:mult_three_missing_factor"
+     ],
+     "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -3009,7 +3026,7 @@
      "skills": [
       "patterns:notice_patterns",
       "multiplication:mult_chart",
-      "multiplication:count_by_tables",
+      "multiplication:count_by_tables [8/10]",
       "multiplication:mult_facts [8/10]"
      ],
      "partial": [
@@ -3067,13 +3084,13 @@
      "skills": [
       "multiplication:mult_properties",
       "multiplication:arrays_groups",
-      "multiplication:count_by_tables",
+      "multiplication:count_by_tables [8/10]",
       "multiplication:mult_facts [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A7",
-     "short": null,
+     "short": "lesson data exists",
      "long": "g3-oa5-mult-properties: passed",
      "attachedBy": "nearest same-domain block"
     },
@@ -3103,10 +3120,10 @@
       "division:div_word_problems_plain",
       "placevalue:more_less_10",
       "placevalue:more_less_100",
-      "placevalue:compare",
+      "placevalue:compare [8/10]",
       "placevalue:unit_form [8/10]",
       "multiplication:mult_facts [8/10]",
-      "division:div_facts",
+      "division:div_facts [8/10]",
       "subtraction:sub_facts [8/10]"
      ],
      "partial": [
@@ -3709,7 +3726,7 @@
     "ready": 0,
     "skillsNotPassed": 1,
     "blockedByGaps": 7,
-    "skills": 13,
+    "skills": 12,
     "skillsPassed": 0,
     "newSkills": 11,
     "buildEntries": 7
@@ -3721,7 +3738,7 @@
    ],
    "lanes": {
     "placevalue": {
-     "skills": 10,
+     "skills": 9,
      "passed": 0
     },
     "algebra": {
@@ -3764,14 +3781,6 @@
      "live": true,
      "category": "integers",
      "lane": "algebra",
-     "passed": false
-    },
-    {
-     "key": "placevalue:compare",
-     "label": "Compare Numbers (>, <, =)",
-     "live": true,
-     "category": "placevalue",
-     "lane": "placevalue",
      "passed": false
     },
     {
@@ -4079,11 +4088,10 @@
      "skillSource": "SKILL_WRM",
      "skills": [
       "integers:order_negatives",
-      "placevalue:compare",
       "placevalue:order_least_to_greatest"
      ],
      "partial": [
-      "placevalue:compare",
+      "placevalue:compare_to_ten_million",
       "placevalue:order_least_to_greatest",
       "placevalue:order_greatest_to_least",
       "integers:compare_int",
@@ -4980,17 +4988,17 @@
      "id": "map_change_unknown_story",
      "kind": "option",
      "skill": "addition:add_word_problems",
-     "name": "How Many Were Added? (change unknown)",
+     "name": "How Many Were Added? How Many Went? (change unknown)",
      "lane": "operations",
-     "source": "links-proposal"
+     "source": "build-list"
     },
     {
      "id": "map_compare_smaller_unknown",
      "kind": "option",
      "skill": "subtraction:sub_word_problems",
-     "name": "Compare Stories: Smaller Unknown",
+     "name": "Compare Stories: Find the Smaller Amount",
      "lane": "operations",
-     "source": "links-proposal"
+     "source": "build-list"
     },
     {
      "id": "bonds_100",
@@ -5651,7 +5659,7 @@
     "ready": 1,
     "skillsNotPassed": 3,
     "blockedByGaps": 21,
-    "skills": 17,
+    "skills": 18,
     "skillsPassed": 3,
     "newSkills": 13,
     "buildEntries": 14
@@ -5675,7 +5683,7 @@
      "passed": 0
     },
     "algebra": {
-     "skills": 1,
+     "skills": 2,
      "passed": 0
     }
    },
@@ -5814,10 +5822,23 @@
       "forms": [
        0,
        1
-      ],
-      "band": 50
+      ]
      },
      "label": "Multi-Step Word Problems (Visual)",
+     "live": true,
+     "category": "algebra",
+     "lane": "algebra",
+     "passed": false
+    },
+    {
+     "key": "algebra:multi_step_word_plain",
+     "opts": {
+      "forms": [
+       0,
+       1
+      ]
+     },
+     "label": "Multi-Step Word Problems (No Pictures)",
      "live": true,
      "category": "algebra",
      "lane": "algebra",
@@ -5940,17 +5961,17 @@
      "id": "map_change_unknown_story",
      "kind": "option",
      "skill": "addition:add_word_problems",
-     "name": "How Many Were Added? (change unknown)",
+     "name": "How Many Were Added? How Many Went? (change unknown)",
      "lane": "operations",
-     "source": "links-proposal"
+     "source": "build-list"
     },
     {
      "id": "map_compare_smaller_unknown",
      "kind": "option",
      "skill": "subtraction:sub_word_problems",
-     "name": "Compare Stories: Smaller Unknown",
+     "name": "Compare Stories: Find the Smaller Amount",
      "lane": "operations",
-     "source": "links-proposal"
+     "source": "build-list"
     }
    ],
    "lessons": [
@@ -6604,12 +6625,13 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "algebra:multi_step_word"
+      "algebra:multi_step_word",
+      "algebra:multi_step_word_plain"
      ],
      "partial": [],
      "build": [],
      "shape": "A13",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     }
    ]
@@ -6646,12 +6668,12 @@
     "parkedNonCcss": 0,
     "productsToMake": 34,
     "longPassed": 0,
-    "ready": 0,
+    "ready": 1,
     "skillsNotPassed": 3,
-    "blockedByGaps": 14,
-    "skills": 13,
-    "skillsPassed": 0,
-    "newSkills": 13,
+    "blockedByGaps": 13,
+    "skills": 15,
+    "skillsPassed": 2,
+    "newSkills": 15,
     "buildEntries": 11
    },
    "shapes": [
@@ -6663,8 +6685,8 @@
    ],
    "lanes": {
     "fractions": {
-     "skills": 13,
-     "passed": 0
+     "skills": 15,
+     "passed": 2
     }
    },
    "skills": [
@@ -6683,6 +6705,22 @@
      "category": "composing",
      "lane": "fractions",
      "passed": false
+    },
+    {
+     "key": "fractions:mixed_numbers_intro",
+     "label": "Partition a Mixed Number",
+     "live": true,
+     "category": "fractions",
+     "lane": "fractions",
+     "passed": true
+    },
+    {
+     "key": "fractions:name_mixed_from_model",
+     "label": "Name a Mixed Number from a Model",
+     "live": true,
+     "category": "fractions",
+     "lane": "fractions",
+     "passed": true
     },
     {
      "key": "composing:fraction_number_line",
@@ -6776,6 +6814,8 @@
    "newSkills": [
     "composing:whole_as_fraction",
     "composing:compose_whole",
+    "fractions:mixed_numbers_intro",
+    "fractions:name_mixed_from_model",
     "composing:fraction_number_line",
     "fractions:graph_fractions",
     "fractions:mixed_improper_visual",
@@ -6799,9 +6839,9 @@
     },
     {
      "id": "frac_beyond_1",
-     "kind": "new",
+     "kind": "option",
      "skill": "fractions:mixed_numbers_intro",
-     "name": "Fractions Beyond 1",
+     "name": "Fractions Beyond 1 (option)",
      "lane": "fractions",
      "source": "build-list"
     },
@@ -6924,7 +6964,9 @@
      "skillSource": "SKILL_WRM",
      "skills": [],
      "partial": [
-      "composing:fraction_number_line"
+      "composing:fraction_number_line",
+      "fractions:write_mixed_from_parts",
+      "fractions:name_mixed_from_model"
      ],
      "build": [
       "frac_beyond_1",
@@ -6972,15 +7014,16 @@
      "weeks": [
       "W08"
      ],
-     "verdict": "gap",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
-     "partial": [],
-     "build": [
-      "frac_beyond_1"
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "fractions:mixed_numbers_intro [8/10]",
+      "fractions:name_mixed_from_model [8/10]"
      ],
+     "partial": [],
+     "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -7371,7 +7414,7 @@
     "skillsNotPassed": 6,
     "blockedByGaps": 8,
     "skills": 21,
-    "skillsPassed": 3,
+    "skillsPassed": 4,
     "newSkills": 8,
     "buildEntries": 10
    },
@@ -7384,7 +7427,7 @@
    "lanes": {
     "placevalue": {
      "skills": 21,
-     "passed": 3
+     "passed": 4
     }
    },
    "skills": [
@@ -7512,7 +7555,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     },
     {
      "key": "placevalue:order_least_to_greatest",
@@ -7997,14 +8040,14 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "placevalue:compare",
+      "placevalue:compare [8/10]",
       "placevalue:order_least_to_greatest",
       "placevalue:order_greatest_to_least"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -8023,14 +8066,14 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "placevalue:compare",
+      "placevalue:compare [8/10]",
       "placevalue:order_least_to_greatest",
       "placevalue:order_greatest_to_least"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -8122,13 +8165,13 @@
     "parkedNonCcss": 0,
     "productsToMake": 40,
     "longPassed": 0,
-    "ready": 0,
+    "ready": 1,
     "skillsNotPassed": 5,
-    "blockedByGaps": 15,
-    "skills": 20,
-    "skillsPassed": 0,
-    "newSkills": 17,
-    "buildEntries": 16
+    "blockedByGaps": 14,
+    "skills": 22,
+    "skillsPassed": 2,
+    "newSkills": 19,
+    "buildEntries": 15
    },
    "shapes": [
     "A1",
@@ -8141,8 +8184,8 @@
    ],
    "lanes": {
     "operations": {
-     "skills": 10,
-     "passed": 0
+     "skills": 12,
+     "passed": 2
     },
     "algebra": {
      "skills": 6,
@@ -8209,6 +8252,22 @@
      "category": "division",
      "lane": "operations",
      "passed": false
+    },
+    {
+     "key": "multiplication:mult_4by1_column",
+     "label": "Multiply 4-Digit by 1-Digit Numbers (Column)",
+     "live": true,
+     "category": "multiplication",
+     "lane": "operations",
+     "passed": true
+    },
+    {
+     "key": "multiplication:area_model_4by1",
+     "label": "Area Model: Multiply 4-Digit by 1-Digit",
+     "live": true,
+     "category": "multiplication",
+     "lane": "operations",
+     "passed": true
     },
     {
      "key": "division:long_div_2digit",
@@ -8355,6 +8414,8 @@
     "number_ops_mixed:word_problems_mixed",
     "division:box_division_hard",
     "division:div_zero_in_quotient",
+    "multiplication:mult_4by1_column",
+    "multiplication:area_model_4by1",
     "division:long_div_2digit",
     "division:div_fix_estimate",
     "division:remainder_interpret",
@@ -8405,14 +8466,6 @@
      "kind": "new",
      "skill": "division:divide_using_factors",
      "name": "Division Using Factors",
-     "lane": "operations",
-     "source": "build-list"
-    },
-    {
-     "id": "mult_4x1",
-     "kind": "option",
-     "skill": "multiplication:multiply",
-     "name": "Multiply a 4-Digit Number by a 1-Digit Number (option)",
      "lane": "operations",
      "source": "build-list"
     },
@@ -8588,7 +8641,7 @@
       "long_mult"
      ],
      "shape": "A13",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -8659,18 +8712,18 @@
      "weeks": [
       "W04"
      ],
-     "verdict": "partial",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
-     "partial": [
-      "multiplication:area_model_mult"
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "multiplication:mult_4by1_column [8/10]",
+      "multiplication:area_model_4by1 [8/10]"
      ],
+     "partial": [],
      "build": [
-      "mult_4x1",
       "long_mult"
      ],
      "shape": "A1",
-     "short": null,
+     "short": "lesson data exists",
      "long": null,
      "attachedBy": "nearest same-domain block",
      "fromYear": "Y5"
@@ -8990,7 +9043,7 @@
       "multi_step_four_ops"
      ],
      "shape": "A13",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -9077,7 +9130,7 @@
     "skillsNotPassed": 5,
     "blockedByGaps": 5,
     "skills": 6,
-    "skillsPassed": 0,
+    "skillsPassed": 1,
     "newSkills": 1,
     "buildEntries": 4
    },
@@ -9090,7 +9143,7 @@
    "lanes": {
     "k2": {
      "skills": 4,
-     "passed": 0
+     "passed": 1
     },
     "algebra": {
      "skills": 1,
@@ -9116,7 +9169,7 @@
      "live": true,
      "category": "composing",
      "lane": "k2",
-     "passed": false
+     "passed": true
     },
     {
      "key": "composing:tens_foundation_visual",
@@ -9213,7 +9266,7 @@
      "skillSource": "SKILL_WRM",
      "skills": [
       "counting:number_seq_fill",
-      "composing:hundreds_chart_fill"
+      "composing:hundreds_chart_fill [8/10]"
      ],
      "partial": [
       "counting:number_seq_fill",
@@ -10014,11 +10067,11 @@
     "parkedNonCcss": 0,
     "productsToMake": 32,
     "longPassed": 0,
-    "ready": 3,
-    "skillsNotPassed": 8,
+    "ready": 9,
+    "skillsNotPassed": 2,
     "blockedByGaps": 5,
     "skills": 10,
-    "skillsPassed": 1,
+    "skillsPassed": 3,
     "newSkills": 6,
     "buildEntries": 4
    },
@@ -10031,7 +10084,7 @@
    "lanes": {
     "operations": {
      "skills": 9,
-     "passed": 1
+     "passed": 3
     },
     "k2": {
      "skills": 1,
@@ -10102,7 +10155,7 @@
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
      "key": "division:div_word_problems",
@@ -10147,7 +10200,7 @@
      "live": true,
      "category": "division",
      "lane": "operations",
-     "passed": false
+     "passed": true
     }
    ],
    "newSkills": [
@@ -10241,7 +10294,7 @@
      "partial": [],
      "build": [],
      "shape": "A7",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -10265,7 +10318,7 @@
      "partial": [],
      "build": [],
      "shape": "A11",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -10337,12 +10390,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -10388,12 +10441,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -10469,7 +10522,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -10493,7 +10546,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -10541,7 +10594,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -10566,12 +10619,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -10631,11 +10684,11 @@
     "parkedNonCcss": 1,
     "productsToMake": 32,
     "longPassed": 0,
-    "ready": 2,
-    "skillsNotPassed": 8,
+    "ready": 3,
+    "skillsNotPassed": 7,
     "blockedByGaps": 6,
     "skills": 19,
-    "skillsPassed": 3,
+    "skillsPassed": 4,
     "newSkills": 4,
     "buildEntries": 5
    },
@@ -10651,7 +10704,7 @@
     },
     "placevalue": {
      "skills": 18,
-     "passed": 3
+     "passed": 4
     }
    },
    "skills": [
@@ -10828,7 +10881,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     },
     {
      "key": "placevalue:order_least_to_greatest",
@@ -11306,12 +11359,12 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "placevalue:compare"
+      "placevalue:compare [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -11371,7 +11424,7 @@
     "skillsNotPassed": 3,
     "blockedByGaps": 7,
     "skills": 21,
-    "skillsPassed": 4,
+    "skillsPassed": 5,
     "newSkills": 9,
     "buildEntries": 8
    },
@@ -11389,7 +11442,7 @@
     },
     "placevalue": {
      "skills": 10,
-     "passed": 3
+     "passed": 4
     },
     "algebra": {
      "skills": 2,
@@ -11547,7 +11600,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     },
     {
      "key": "multiplication:mult_facts",
@@ -11832,7 +11885,7 @@
       "vis_bar_family"
      ],
      "shape": "A13",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -11910,7 +11963,7 @@
       "placevalue:value [8/10]",
       "placevalue:place_value_10x",
       "placevalue:more_less_100",
-      "placevalue:compare",
+      "placevalue:compare [8/10]",
       "multiplication:mult_facts [8/10]",
       "placevalue:unit_form [8/10]"
      ],
@@ -12616,11 +12669,11 @@
     "parkedNonCcss": 0,
     "productsToMake": 10,
     "longPassed": 0,
-    "ready": 0,
-    "skillsNotPassed": 1,
+    "ready": 1,
+    "skillsNotPassed": 0,
     "blockedByGaps": 4,
     "skills": 5,
-    "skillsPassed": 0,
+    "skillsPassed": 2,
     "newSkills": 0,
     "buildEntries": 4
    },
@@ -12632,7 +12685,7 @@
    "lanes": {
     "k2": {
      "skills": 3,
-     "passed": 0
+     "passed": 1
     },
     "algebra": {
      "skills": 1,
@@ -12640,7 +12693,7 @@
     },
     "placevalue": {
      "skills": 1,
-     "passed": 0
+     "passed": 1
     }
    },
    "skills": [
@@ -12658,7 +12711,7 @@
      "live": true,
      "category": "composing",
      "lane": "k2",
-     "passed": false
+     "passed": true
     },
     {
      "key": "composing:tens_foundation_visual",
@@ -12682,7 +12735,7 @@
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": false
+     "passed": true
     }
    ],
    "newSkills": [],
@@ -12738,11 +12791,12 @@
      "skillSource": "SKILL_WRM",
      "skills": [
       "counting:number_seq_fill",
-      "composing:hundreds_chart_fill"
+      "composing:hundreds_chart_fill [8/10]"
      ],
      "partial": [
       "counting:number_seq_fill",
-      "composing:hundreds_chart_fill"
+      "composing:hundreds_chart_fill",
+      "composing:chart_to_120"
      ],
      "build": [
       "number_focus"
@@ -12824,7 +12878,7 @@
      "verdict": "partial",
      "skillSource": "SKILL_WRM",
      "skills": [
-      "placevalue:compare"
+      "placevalue:compare [8/10]"
      ],
      "partial": [
       "placevalue:compare"
@@ -12833,7 +12887,7 @@
       "compare_small"
      ],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -12851,12 +12905,12 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "placevalue:compare"
+      "placevalue:compare [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     }
    ]
@@ -14727,13 +14781,13 @@
     "parkedNonCcss": 0,
     "productsToMake": 22,
     "longPassed": 0,
-    "ready": 0,
-    "skillsNotPassed": 4,
-    "blockedByGaps": 7,
-    "skills": 10,
-    "skillsPassed": 0,
-    "newSkills": 4,
-    "buildEntries": 6
+    "ready": 4,
+    "skillsNotPassed": 2,
+    "blockedByGaps": 5,
+    "skills": 13,
+    "skillsPassed": 6,
+    "newSkills": 6,
+    "buildEntries": 5
    },
    "shapes": [
     "A1",
@@ -14744,8 +14798,8 @@
    ],
    "lanes": {
     "operations": {
-     "skills": 9,
-     "passed": 0
+     "skills": 12,
+     "passed": 6
     },
     "algebra": {
      "skills": 1,
@@ -14786,26 +14840,36 @@
      "passed": false
     },
     {
-     "key": "multiplication:area_model_mult_hard",
-     "opts": {
-      "tiles": 22
-     },
-     "label": "Area Model (2×2 and 2×3)",
+     "key": "multiplication:mult_4by1_column",
+     "label": "Multiply 4-Digit by 1-Digit Numbers (Column)",
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
-     "key": "multiplication:multiply",
-     "opts": {
-      "tiles": 22
-     },
-     "label": "Basic Multiplication",
+     "key": "multiplication:area_model_4by1",
+     "label": "Area Model: Multiply 4-Digit by 1-Digit",
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
+    },
+    {
+     "key": "multiplication:area_model_2by2",
+     "label": "Area Model: Multiply 2-Digit by 2-Digit",
+     "live": true,
+     "category": "multiplication",
+     "lane": "operations",
+     "passed": true
+    },
+    {
+     "key": "multiplication:mult_2by2_standard",
+     "label": "Multiply 2-Digit by 2-Digit Numbers (Standard Algorithm)",
+     "live": true,
+     "category": "multiplication",
+     "lane": "operations",
+     "passed": true
     },
     {
      "key": "division:box_division_hard",
@@ -14836,19 +14900,29 @@
      "passed": false
     },
     {
-     "key": "multiplication:mult_placeholder_zero",
-     "label": "Write the Placeholder Zero",
+     "key": "multiplication:mult_3by2_standard",
+     "label": "Multiply 3-Digit by 2-Digit Numbers (Standard Algorithm)",
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
+    },
+    {
+     "key": "multiplication:area_model_3by2",
+     "label": "Area Model: Multiply 3-Digit by 2-Digit",
+     "live": true,
+     "category": "multiplication",
+     "lane": "operations",
+     "passed": true
     }
    ],
    "newSkills": [
     "multiplication:mult_comparison",
-    "multiplication:multiply",
+    "multiplication:area_model_2by2",
+    "multiplication:mult_2by2_standard",
     "division:divide",
-    "multiplication:mult_placeholder_zero"
+    "multiplication:mult_3by2_standard",
+    "multiplication:area_model_3by2"
    ],
    "builds": [
     {
@@ -14865,14 +14939,6 @@
      "skill": "algebra:multi_step_word",
      "name": "Two-Step Problems With All Four Operations (option)",
      "lane": "algebra",
-     "source": "build-list"
-    },
-    {
-     "id": "mult_4x1",
-     "kind": "option",
-     "skill": "multiplication:multiply",
-     "name": "Multiply a 4-Digit Number by a 1-Digit Number (option)",
-     "lane": "operations",
      "source": "build-list"
     },
     {
@@ -14929,7 +14995,7 @@
       "multi_step_four_ops"
      ],
      "shape": "A13",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -14978,18 +15044,18 @@
      "weeks": [
       "W11"
      ],
-     "verdict": "partial",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
-     "partial": [
-      "multiplication:area_model_mult"
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "multiplication:mult_4by1_column [8/10]",
+      "multiplication:area_model_4by1 [8/10]"
      ],
+     "partial": [],
      "build": [
-      "mult_4x1",
       "long_mult"
      ],
      "shape": "A1",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -15008,12 +15074,12 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "multiplication:area_model_mult_hard"
+      "multiplication:area_model_2by2 [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A11",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -15032,14 +15098,14 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "multiplication:multiply"
+      "multiplication:mult_2by2_standard [8/10]"
      ],
      "partial": [
       "multiplication:mult_placeholder_zero"
      ],
      "build": [],
      "shape": "A11",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -15165,21 +15231,18 @@
      "weeks": [
       "W34"
      ],
-     "verdict": "partial",
-     "skillSource": "SKILL_WRM",
+     "verdict": "full",
+     "skillSource": "links",
      "skills": [
-      "multiplication:area_model_mult_hard",
-      "multiplication:mult_placeholder_zero"
+      "multiplication:mult_3by2_standard [8/10]",
+      "multiplication:area_model_3by2 [8/10]"
      ],
      "partial": [
-      "multiplication:mult_placeholder_zero",
-      "multiplication:area_model_mult_hard"
+      "multiplication:mult_placeholder_zero"
      ],
-     "build": [
-      "long_mult"
-     ],
+     "build": [],
      "shape": "A11",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -16987,8 +17050,8 @@
     "blockedByGaps": 7,
     "skills": 16,
     "skillsPassed": 0,
-    "newSkills": 11,
-    "buildEntries": 8
+    "newSkills": 12,
+    "buildEntries": 7
    },
    "shapes": [
     "A1",
@@ -17179,6 +17242,7 @@
     "division:div_2by1_long",
     "division:div_remainders",
     "multiplication:mult_zeros",
+    "multiplication:multiply",
     "addition:add_wp_1k",
     "subtraction:sub_wp_1k",
     "division:area_model_div_3by1"
@@ -17191,14 +17255,6 @@
      "name": "Use Factor Pairs to Multiply (option)",
      "lane": "operations",
      "source": "links-proposal"
-    },
-    {
-     "id": "mult_three",
-     "kind": "new",
-     "skill": "multiplication:multiply_three_numbers",
-     "name": "Multiply Three Numbers",
-     "lane": "operations",
-     "source": "build-list"
     },
     {
      "id": "informal_mult",
@@ -17297,11 +17353,11 @@
      ],
      "partial": [
       "multiplication:mult_properties",
-      "number_theory:factor_links_easy"
+      "number_theory:factor_links_easy",
+      "multiplication:multiply_three_numbers"
      ],
      "build": [
-      "factor_pair_strategy",
-      "mult_three"
+      "factor_pair_strategy"
      ],
      "shape": "A2",
      "short": null,
@@ -21609,7 +21665,7 @@
      "partial": [],
      "build": [],
      "shape": "A7",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -21633,7 +21689,7 @@
      "partial": [],
      "build": [],
      "shape": "A11",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -23660,11 +23716,11 @@
     "parkedNonCcss": 0,
     "productsToMake": 34,
     "longPassed": 0,
-    "ready": 0,
-    "skillsNotPassed": 15,
+    "ready": 6,
+    "skillsNotPassed": 9,
     "blockedByGaps": 2,
     "skills": 14,
-    "skillsPassed": 1,
+    "skillsPassed": 3,
     "newSkills": 4,
     "buildEntries": 2
    },
@@ -23677,7 +23733,7 @@
    "lanes": {
     "operations": {
      "skills": 9,
-     "passed": 1
+     "passed": 3
     },
     "k2": {
      "skills": 1,
@@ -23717,7 +23773,7 @@
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
      "key": "multiplication:mult_chart_easy",
@@ -23812,7 +23868,7 @@
      "live": true,
      "category": "division",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
      "key": "patterns:double",
@@ -23895,12 +23951,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -23920,12 +23976,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -24022,7 +24078,7 @@
      "partial": [],
      "build": [],
      "shape": "A7",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -24070,7 +24126,7 @@
      "partial": [],
      "build": [],
      "shape": "A5",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -24095,7 +24151,7 @@
      "partial": [],
      "build": [],
      "shape": "A11",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -24165,12 +24221,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_facts [8/10]",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -24190,7 +24246,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -24267,7 +24323,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -24292,7 +24348,7 @@
      "verdict": "full",
      "skillSource": "links",
      "skills": [
-      "division:div_facts"
+      "division:div_facts [8/10]"
      ],
      "partial": [],
      "build": [],
@@ -26864,10 +26920,13 @@
       "W34",
       "W35"
      ],
-     "verdict": "gap",
+     "verdict": "partial",
      "skillSource": "SKILL_WRM",
      "skills": [],
-     "partial": [],
+     "partial": [
+      "algebra:multi_step_word",
+      "algebra:multi_step_word_plain"
+     ],
      "build": [
       "money_2step"
      ],
@@ -28771,7 +28830,7 @@
     "skillsNotPassed": 3,
     "blockedByGaps": 8,
     "skills": 15,
-    "skillsPassed": 0,
+    "skillsPassed": 1,
     "newSkills": 5,
     "buildEntries": 6
    },
@@ -28784,7 +28843,7 @@
    "lanes": {
     "operations": {
      "skills": 15,
-     "passed": 0
+     "passed": 1
     }
    },
    "skills": [
@@ -28816,7 +28875,7 @@
      "live": true,
      "category": "multiplication",
      "lane": "operations",
-     "passed": false
+     "passed": true
     },
     {
      "key": "multiplication:mult_properties",
@@ -29007,12 +29066,12 @@
      "skillSource": "links",
      "skills": [
       "multiplication:mult_zeros",
-      "multiplication:count_by_tables"
+      "multiplication:count_by_tables [8/10]"
      ],
      "partial": [],
      "build": [],
      "shape": "A2",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -29040,7 +29099,7 @@
       "props_tables"
      ],
      "shape": "A5",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {

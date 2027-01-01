@@ -202,6 +202,11 @@
 :is(.ws-page, .ws-sheet) .ws-band.grow { flex: 1 1 0; min-height: 0; }
 :is(.ws-page, .ws-sheet) .ws-strip { flex: none; min-height: var(--ws-strip); display: flex; align-items: center; gap: 3mm; padding: 0 3mm; font-size: var(--ws-text); }
 :is(.ws-page, .ws-sheet) .ws-strip b { font-weight: 700; }
+/* (HEAD-CLEAR, lf-algebra critic r2 MT-N2 / MN-N2: at M the tails of p, y and g stood on the rule under a band heading. The words
+   move up 0.4 mm inside the strip, which has the room above them; nothing else on the page moves) */
+.ws-page.ws-M .ws-strip > :is(b, span), .ws-M .ws-page .ws-strip > :is(b, span) { position: relative; top: -0.4mm; }
+/* (the Say band at L as well: its sentence wraps to a second line that fills the strip to the rule, critic r3 T1) */
+.ws-page .ws-band--say > .ws-strip--say > :is(b, span) { position: relative; top: -0.6mm; }
 :is(.ws-page, .ws-sheet) .ws-band > .ws-grid { border-width: var(--ws-heavy) 0 0 0; }
 :is(.ws-page, .ws-sheet) .ws-daytab { align-self: stretch; margin-left: -3mm; padding: 0 2.5mm; background: var(--ws-ink); color: var(--ws-paper); font-weight: 700; font-size: var(--ws-tabtext); display: flex; align-items: center; }
 :is(.ws-page, .ws-sheet) .ws-strip .ws-field { margin-left: auto; height: auto; font-weight: 700; }
@@ -662,6 +667,29 @@
 .ws-page .ws-grid > .ws-cell.ws-rowstretch[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) > [data-ws-stretchmid] { margin-top: 1.5mm !important; margin-bottom: -1.5mm !important; }
 .ws-page .ws-grid > .ws-cell.ws-rowstretch[data-ws-cell]:has(> :is(.ws-tab, .ws-letter)):not([data-ws-writeabove]):not(.blankrun) > [data-ws-stretchmid]:not(.pv-nospacer):has(> .ws-eq:first-child) {
     margin-top: calc(1.5mm - max(0mm, calc(var(--ws-tab, 5mm) - 2mm)) / 2) !important; margin-bottom: calc(max(0mm, calc(var(--ws-tab, 5mm) - 2mm)) / 2 - 1.5mm) !important; }
+
+/* multiply_three_numbers Stretch (lane lf-algebra, card design/cards/multiply-three role:stretch): a FIVE-column results table
+   (four numbers and the product check). Number columns 20 mm, and the closing frames go under the table when they do not fit
+   beside it - five 28 mm columns ran 25-39 mm past the cell's border (ws-empty-band EB-EDGE). Additive: only a mq-cols5 table. */
+:is(.ws-page,.ws-sheet) .mq-table.mq-cols5 td{min-width:20mm;width:20mm}
+:is(.ws-page,.ws-sheet) .mq-table.mq-cols5 td:last-child{width:auto;min-width:30mm}
+:is(.ws-page,.ws-sheet) .mq-stretch-main:has(> .mq-table.mq-cols5){flex-wrap:wrap;align-items:flex-start;row-gap:6mm}
+:is(.ws-page,.ws-sheet) .mq-stretch-main:has(> .mq-table.mq-cols5) > .mq-closing{flex:1 1 100%}
+/* (the five-column rows 2 mm taller than the three-column table's: a 6-row table with the frames under it filled 66 % of the
+   one-cell page at M, a 31 % band under the frames - ws-empty-band EB-BAND) */
+:is(.ws-page,.ws-sheet) .mq-table.mq-cols5 td{height:calc(var(--ws-hw) + 5mm)}
+/* Stretch over fractions (lf-algebra critic r1 D8 / D9): two equal columns a mixed number is written in, rows two writing lines tall,
+   the numbers beside their stacked fraction. Additive: only a task that declares `fractions` carries the class. */
+:is(.ws-page,.ws-sheet) .mq-table.mq-stfrac{table-layout:fixed;width:104mm}
+:is(.ws-page,.ws-sheet) .mq-table.mq-stfrac td,:is(.ws-page,.ws-sheet) .mq-table.mq-stfrac td:first-child{width:52mm;height:calc(2 * var(--ws-hw) + 1mm)}
+:is(.ws-page,.ws-sheet) .mq-stfrac .mq-stnum{font-style:normal;display:inline-flex;align-items:center;gap:1mm;font-size:calc(var(--ws-digit) * .8)}
+
+/* The boxes a judged mixed number is written in (True or False?, Reason It): Error Analysis' fix boxes, its digits (lf-algebra critic
+   r1 D5 / MN6). Additive: only `.mq-boxans`, drawn by roles/compose.js for a mixed-number partition. */
+:is(.ws-page,.ws-sheet) .mq-boxans .ws-box{height:calc(var(--ws-hw) + 4mm);min-height:calc(var(--ws-hw) + 4mm);display:inline-flex;align-items:center;justify-content:center;font-size:var(--ws-digit);font-weight:700;line-height:1}
+:is(.ws-page,.ws-sheet) .mq-boxeq .mq-boxans{row-gap:2mm !important}
+:is(.ws-page,.ws-sheet) .mq-boxeq .mq-boxans .ws-box{height:calc(var(--ws-hw) + 2mm);min-height:calc(var(--ws-hw) + 2mm)}
+
 /* (a lesson's stacked Guided rows, each sized to its own line - lesson-pages/we-do.js stackSplit: the line stands in the middle of its row; critic r10 D1. Additive.) */
 .ws-page .ws-grid > .ws-cell.ws-rowstretch.ws-rowmid.ws-rowmid[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) { justify-content: safe center !important; }
 .ws-page .ws-grid > .ws-cell.ws-rowstretch.ws-rowmid[data-ws-cell]:not([data-ws-writeabove]):not(.blankrun) > .pv-cell { margin-top: 0 !important; margin-bottom: 0 !important; }

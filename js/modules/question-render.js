@@ -1741,7 +1741,9 @@ function _applyScreenCell() {
             wireSignCircle(visualAid, input, { signs: signsFor(q) });
             visualAid.dataset.mqNoZoom = '1';
             if (!state.hasAnswered) {
-                try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+                // (a three-factor chain is written from the top: its first working box, then the product - ws-phone-card FOCUS)
+                const f0 = visualAid.querySelector('.mq-chaintwin input') || input;
+                try { f0.focus({ preventScroll: true }); } catch (e) { f0.focus(); }
             }
         } else if (typed && input && !input.disabled && (q.answerType === 'number' || !q.answerType) && adoptSvgBlank(visualAid, input)) {
             // a chart's empty box is the slot (hundreds chart): the pupil writes in the chart
@@ -1752,7 +1754,7 @@ function _applyScreenCell() {
             // several blanks in one drawing (a chart's empty cells): one input in each
             paper.classList.add('mq-slot-moved');
             visualAid.dataset.mqNoZoom = '1';
-            const first = _firstWriteBox(visualAid);
+            const first = visualAid.querySelector('.mq-chaintwin input') || _firstWriteBox(visualAid);
             if (first && !state.hasAnswered) {
                 try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
                 _centreTwoStepBox(first);
