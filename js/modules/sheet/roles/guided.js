@@ -190,6 +190,8 @@ export const MEASURE_LO = (it) => {
     const p = (it && it.q && it.q.cell && it.q.cell.payload) || {};
     return it && it.template === 'word-work' && p.layout !== 'sentence' ? [2, 1] : null;
 };
+/** A one-step story (the sentence layout) is also measured as this page draws it, with no tab gutter: its lines may wrap less (hsOf). */
+export const MEASURE_NOTAB = (it) => !!(it && it.template === 'word-work' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.layout === 'sentence');
 /** An item's row height at `cols` as the page draws it at scaffold `level` (3 the Model, 2 a hinted try, 1 a plain try). */
 const drawnMm = (it, cols, level) => {
     const m = it && it.measured && it.measured[cols];
@@ -1428,7 +1430,7 @@ export function plan(input = {}) {
         // 3 mm + 3 mm padding plus the 1 mm a measurement adds - so a size or look whose pads change moves them in one place)
         // (lf-roles r9 DRAWN-FIT: an item measured at its drawn levels - MEASURE_LO, a word-work story - takes its row at the level its
         // stage draws: the Model 3, a hinted try 2, a plain try 1)
-        const hsOf = (r) => rowItems(r).map((it) => { const mm = it.measured && it.measured[cols]; const ink = Number((it.footprint || {}).inkHMm); const h = mm && mm.atLevel && Number.isFinite(mm.hMm) ? drawnMm(it, cols, use.indexOf(it) < nModels ? 3 : use.indexOf(it) < Math.max(partialEnd, nModels + 1) ? 2 : 1) : mm && Number.isFinite(mm.hMm) ? mm.hMm + 1 : pg.h; return ink > 0 && tightRows([it]) ? Math.min(h, ink + CELL_PAD_MM) : h; });
+        const hsOf = (r) => rowItems(r).map((it) => { const mm = it.measured && it.measured[cols]; const ink = Number((it.footprint || {}).inkHMm); const h = mm && mm.atLevel && Number.isFinite(mm.hMm) ? drawnMm(it, cols, use.indexOf(it) < nModels ? 3 : use.indexOf(it) < Math.max(partialEnd, nModels + 1) ? 2 : 1) : mm && Number.isFinite(mm.hMm) ? Math.min(mm.hMm, mm.noTabMm > 0 ? mm.noTabMm : Infinity) + 1 : pg.h; return ink > 0 && tightRows([it]) ? Math.min(h, ink + CELL_PAD_MM) : h; });
         // (an ink-sized row - every item named its inkHMm and is tight - already holds no keep-out: lf-roles' koMm is not taken twice)
         const inkRow = (r) => rowItems(r).length > 0 && rowItems(r).every((it) => Number((it.footprint || {}).inkHMm) > 0 && tightRows([it]));
         // (GUIDED-CONT-HINT, lf-roles r16 F3: a hinted try that runs on to a later page - a two-step story Guided L, one try a page -
