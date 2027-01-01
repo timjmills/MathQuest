@@ -357,8 +357,13 @@ register('counters', {
         // the objects centred in the room left of it - a box that followed each picture's width
         // jumped about from cell to cell.
         const pp = ctx.state === 'traced' && !p.objects && p.layout !== 'scattered' ? Object.assign({}, p, { countMarks: true }) : p;
-        return root(ctx, 'k2-count', `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:${L(ctx, 4)};">`
-            + `<div style="display:flex;justify-content:safe center;"><div style="flex:none;">${countPicture(ctx, p.n, p.shape, pp)}</div></div>${slot}</div>`
+        // (the picture's column is never narrower than the picture less that gap: in a third or a quarter of the page the box
+        // stood on the last object, and the measure, seeing no overflow, kept the narrow column)
+        const pic = countPicture(ctx, p.n, p.shape, pp);
+        const pw = /<svg[^>]*?\swidth="([\d.]+[a-z]*)"|<svg[^>]*?width:\s*([^;"]+)/.exec(pic);
+        const min = pw ? `calc(${pw[1] || pw[2]} - ${L(ctx, 4)})` : '0';
+        return root(ctx, 'k2-count', `<div style="display:grid;grid-template-columns:minmax(${min},1fr) auto;align-items:center;gap:${L(ctx, 4)};">`
+            + `<div style="display:flex;justify-content:safe center;"><div style="flex:none;">${pic}</div></div>${slot}</div>`
             // P11 Support level 2: a number track under the picture to point along.
             + (p.track ? `<div style="display:flex;justify-content:center;margin-top:${L(ctx, 3)};">${trackStrip(ctx, p.track)}</div>` : ''),
         isTwin(ctx) ? {} : { style: 'width:100%;box-sizing:border-box;' });

@@ -1383,7 +1383,7 @@ export function numbersTitle(categoryId, skillId, opts) {
     if (d < 2 || Number(o.band) <= 20 || !(sized || times)) return '';
     const add = m[1] === 'add';
     const what = !sized ? `${add ? 'add' : 'subtract'} within ${(Number(o.band) || _OPS_BANDS[m[2]]).toLocaleString('en-US')}`
-        : o.lengths === 'same' ? `${add ? 'add' : 'subtract'} two ${d}-digit numbers`
+        : o.lengths === 'same' ? `${add ? 'add' : 'subtract'} ${o.exchanges === 'more' ? '' : 'two '}${d}-digit numbers`
             : add ? `add a ${d}-digit and a ${d - 1}-digit number` : `subtract a ${d - 1}-digit number from a ${d}-digit number`;
     const rg = m[3] === 'regroup' ? 'always' : o.regroup;
     // (the long form wraps the title line, so with a regrouping phrase a subtraction names only the number taken away)
