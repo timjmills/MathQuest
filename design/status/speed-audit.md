@@ -1264,7 +1264,8 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
   whole app (372 requests here) and then waited for it to go quiet, about 1.6 s a page; reading the page takes 0.05 s. The checks
   also use different problems on purpose, so sharing one drawing would have checked fewer pages. Pages now open on an empty page (`tests/lib/ws-sheet-page.cjs`).
 - print-lint, empty-band and raster-fit on two skills x 6 page types at L: 144 s before, 50 s now; findings and all 37 saved files identical.
-- Full `ws-precritic --strict` on Compare Numbers and its 10-million partner: 52 min before (2026-12-31), 32 min now.
+- Full `ws-precritic --strict` on Compare Numbers and its 10-million partner: 52 min before (2026-12-31), 32 min now. The 31 rows that open pages this way: 2,013 s the old way,
+  800 s now, every result the same.
 - No lesson page moved: 3,088 page hashes the same as master's.
 - Found on the way, in the app: the first print of every session waited 4 s for a stylesheet link that has no address yet. Fixed in print-sheet.js.
 - Lost round: the first review found `ws-slot-clip --doc-fixture` broken (the new import sat inside one function). The gate `ws-sheet-page` now checks it.
