@@ -1,4 +1,5 @@
 import { state } from './state.js';
+import { itemHtml } from './utils.js';
 
 export function showSolutionPopup() {
     const q = state.currentQ;
@@ -25,7 +26,7 @@ export function showSolutionPopup() {
             <div style="line-height: 1.8;">
                 ${steps.map((step, i) => `
                     <div style="padding: 10px 15px; margin-bottom: 8px; background: ${step.includes('<strong>Answer') ? 'linear-gradient(135deg, rgba(76,175,80,0.2), rgba(76,175,80,0.1))' : 'rgba(255,255,255,0.05)'}; border-radius: 10px; border-left: 3px solid ${step.includes('<strong>Answer') ? 'var(--accent-green)' : 'var(--accent-cyan)'};">
-                        ${step}
+                        ${itemHtml(q, step)}
                     </div>
                 `).join('')}
             </div>

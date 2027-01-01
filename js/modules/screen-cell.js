@@ -3543,7 +3543,7 @@ function _numeralSizes(root) {
         const n = w.currentNode;
         if (!n.nodeValue || !NUMERAL_RE.test(n.nodeValue)) continue;
         const p = n.parentElement;
-        if (!p || p.closest('[data-mq-screen-only], .mq-sr, button, .mq-noscale')) continue;
+        if (!p || p.closest('[data-mq-screen-only], .mq-sr, button, .mq-noscale, .mq-stacked')) continue;
         const r = p.getBoundingClientRect();
         if (!r.width || !r.height) continue;
         let px = parseFloat(getComputedStyle(p).fontSize) || 0;

@@ -3,7 +3,7 @@
 
 import { SKILLS } from './data.js';
 import { compressTestForURL, loadTest, listTests, getResultsForTest, exportResultsCSV, saveResult, migrateTestToSections, getAllQuestionsFlat, getGlobalOffset, getTotalQuestionCount } from './quiz-storage.js';
-import { shuffle } from './utils.js';
+import { shuffle, itemHtml } from './utils.js';
 import { multiSelectAnswerText } from './widgets/multi-select-check.js';
 import { icon, cleanLabel, copyText, fmtDay } from './teacher-ui.js';
 import { note, backHTML, goQuizzes } from './teacher-quiz-ui.js';
@@ -270,8 +270,8 @@ export async function showStudentQuizDetail(resultId, testId) {
         return `<tr>
           <td data-label="Question">Q${i + 1}</td>
           <td data-label="Skill"><span class="tv-cell-title tvq-plain" title="${label}">${label}</span></td>
-          <td data-label="Pupil's answer">${a ? escHtml(a.studentAnswer ? ansText(q.questionData, a.studentAnswer) : '–') : '–'}</td>
-          <td data-label="Right answer">${escHtml(ansText(q.questionData, q.questionData.ans))}</td>
+          <td data-label="Pupil's answer">${a ? itemHtml(q.questionData, escHtml(a.studentAnswer ? ansText(q.questionData, a.studentAnswer) : '–')) : '–'}</td>
+          <td data-label="Right answer">${itemHtml(q.questionData, escHtml(ansText(q.questionData, q.questionData.ans)))}</td>
           <td data-label="Result">${tag}</td>
         </tr>`;
     };
@@ -472,9 +472,9 @@ export function printQuizTest(quiz, options = {}) {
                 const qd = sq.question.questionData;
                 html += `<div class="question">
                     <div><span class="q-num">Q${sq.globalNum}.</span> <span class="q-points">(${sq.question.points || 1} pt${(sq.question.points || 1) > 1 ? 's' : ''})</span></div>
-                    <div class="q-text">${qd.text || ''}</div>`;
+                    <div class="q-text">${itemHtml(qd, qd.text || '')}</div>`;
                 if (qd.visual) {
-                    html += `<div class="q-visual">${qd.visual}</div>`;
+                    html += `<div class="q-visual">${itemHtml(qd, qd.visual)}</div>`;
                 }
                 // Always show answer line (no multiple choice)
                 html += '<div class="q-answer-line"></div>';
@@ -500,7 +500,7 @@ export function printQuizTest(quiz, options = {}) {
             let ansDisplay = (qd.answerType === 'multi-select-check' && Array.isArray(qd.options)) ? multiSelectAnswerText(qd, qd.ans) : String(qd.ans);
             html += `<div class="ak-item">
                 <span class="ak-num">Q${i + 1}</span>
-                <span class="ak-ans">${escHtml(ansDisplay)}</span>
+                <span class="ak-ans">${itemHtml(qd, escHtml(ansDisplay))}</span>
                 <span style="color:#888;font-size:0.82rem;">${escHtml(getSkillLabel(q.skillId))}</span>
             </div>`;
         }

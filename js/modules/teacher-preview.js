@@ -24,6 +24,7 @@
 //
 // Teacher-only. Nothing here runs in student mode (the triggers live in #teacherApp).
 
+import { itemHtml } from './utils.js';
 import { generateQuestionFor } from './generate-question.js';
 import {
     cellKindFor, kindHTML, instructionForKind, answerDigits, regroupFor, hideScreenOnlyCaptions,
@@ -119,7 +120,7 @@ function cellHTML(q, skillId) {
             ? `<div class="tvp-answerrow"><span class="mq-slot${numeric ? '' : ' mq-slot--text'}" style="--mq-n:${numeric ? answerDigits(q) : 6}"></span></div>` : '';
         body = `${text}${vis}${opts}${slot}`;
     }
-    return `<div class="mq-scell mq-grid-cell mq-mono ws-cell tvp-cell" data-ws-cell="${kind ? kind.kind : 'legacy'}">${instr ? `<div class="tvp-instr">${instr}</div>` : ''}${body}</div>`;
+    return `<div class="mq-scell mq-grid-cell mq-mono ws-cell tvp-cell" data-ws-cell="${kind ? kind.kind : 'legacy'}">${instr ? `<div class="tvp-instr">${instr}</div>` : ''}${itemHtml(q, body)}</div>`;
 }
 
 let idSeq = 0;

@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { DOMAINS, SKILLS, isMixedMetaSkill, getSkillsForCategory, getMixedPoolSkills, getSkillsForDomain, getSkillsForGrade, getMixedSkillScope, getCategoryForSkill, getSkillPrintSize, SKILL_PRINT_SIZE, PRINT_FORMAT_SIZE, PRINT_SIZE_COLUMNS, SKILL_FULL_LABELS } from './data.js';
-import { randInt, shuffle, pick, buildNumericOptions, simplifyFraction, fracText, fractionToPercent } from './utils.js';
+import { randInt, shuffle, pick, buildNumericOptions, simplifyFraction, fracText, fractionToPercent, itemHtml, stackFractions } from './utils.js';
 import { createAngleSVG, createRectangleSVG, createSquareSVG, createTriangleSVG, createShapeSVG, create3DBoxSVG, createLShapeSVG, createTShapeSVG, createWordProblemShapeSVG, createLabeledRectSVG, createBarGraphSVG, barGraphScale, createThermometerSVG, rectBoxFor, createLabeledStepShapeSVG } from './svg-geometry.js';
 import { fracHTML, fracCircleSVG, fracBarHTML } from './svg-fractions.js';
 import { createAnalogClockSVG, formatTime } from './svg-clock.js';
@@ -5173,7 +5173,7 @@ function problemHeadHTML(index, skillLabel, showSkillLabels, isCompact) {
  * this is the one place the ink rule has to live for markup the generators still colour.
  */
 export function formatProblemForPrint(problem, index, columns = 2, sizeCategory = '', showSkillLabels = true) {
-    return inkHTML(formatProblemForPrintRouted(problem, index, columns, sizeCategory, showSkillLabels));
+    return inkHTML(itemHtml(problem, formatProblemForPrintRouted(problem, index, columns, sizeCategory, showSkillLabels)));
 }
 
 function formatProblemForPrintRouted(problem, index, columns = 2, sizeCategory = '', showSkillLabels = true) {
@@ -5689,7 +5689,9 @@ function formatProblemForPrintRouted(problem, index, columns = 2, sizeCategory =
             return `<span class="opt">${pic}${lbl}</span>`;
         }).join('');
         const optCount = (problem.options || []).length;
-        const cols = optCount <= 9 ? ' cols-3' : '';
+        // stacked fractions are two lines tall: the rows part, so the key's rings never touch
+        const tall = opts !== stackFractions(opts) ? ' opt-stacked' : '';
+        const cols = (optCount <= 9 ? ' cols-3' : '') + tall;
         const rawText = problem.text || '';
         const promptText = rawText.replace(/Click ALL/gi, 'Circle ALL');
         // A generator that draws the figure the options refer to sets `printStem` (identify_angles:
@@ -13956,7 +13958,7 @@ export function formatWorkedSolutionForPrint(problem, index) {
         <div class="worked-solution-item">
             <div class="worked-solution-num">${index + 1}.</div>
             <div class="worked-solution-steps">
-                ${steps.map(s => `<div class="solution-step">${s}</div>`).join('')}
+                ${steps.map(s => `<div class="solution-step">${itemHtml(problem, s)}</div>`).join('')}
             </div>
         </div>`;
 }

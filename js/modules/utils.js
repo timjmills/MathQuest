@@ -64,6 +64,60 @@ export function fracText(num, den) {
     return `${num}/${den}`;
 }
 
+/* ---- Questions as shown: fractions stacked over their bar (WORKSHEET_DESIGN_STANDARD TY-7), a true minus (TY-6) ---- */
+
+const _SF = 'display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .12em;font-style:normal;';
+const _sfrac = (n, d) => `<span class="mq-sfrac" role="img" aria-label="${n}/${d}" style="${_SF}"><span style="padding:0 .12em">${n}</span><span style="padding:0 .12em;border-top:1.5pt solid currentColor">${d}</span></span>`;
+// a mixed number ("2 1/2") keeps its whole beside its fraction; "n / 4" is the letter over 4; a date (3/4/2020) or a rate (km/h) is not a fraction
+const _SLASH = /(?<![\w/.,:])(?:(\d+) )?(\d+|[a-z](?= ?\/))(?:\/| \/ )(\d+)(?![\w/]|[.,]\d)/g;
+
+/** `fn` applied to the text of `html`; tags, attributes and drawings (svg) are left as they are. */
+function mapText(html, fn) {
+    let inSvg = 0;
+    return html.split(/(<\/?[a-zA-Z][^>]*>)/).map((part, i) => {
+        if (i % 2) { if (/^<svg\b/i.test(part) && !/\/>$/.test(part)) inSvg++; else if (/^<\/svg/i.test(part)) inSvg--; return part; }
+        return inSvg > 0 ? part : fn(part);
+    }).join('');
+}
+
+/** Every slash fraction in the TEXT of `html` stacked over its bar, and " - " between two values a true minus. Tags, attributes and
+ *  drawings (svg) are left as they are; text with neither comes back unchanged. Display only: q.text, labels and answers keep "3/4". */
+export function stackFractions(html) {
+    const s = String(html == null ? '' : html);
+    if (!/[\da-z] ?\/ ?\d|\d - \d/.test(s)) return s;
+    return mapText(s, (t) => t.replace(/(\d) - (?=\d)/g, '$1 \u2212 ').replace(_SLASH, _draw));
+}
+
+// any other question: only "3/4" and "?/4" written close ("24 / 6" there is a division), and nothing at all in a text without one
+const _TIGHT = /(?<![\w/.,:])(?:(\d+) )?(\d+|\?)\/(\d+|\?)(?![\w/]|[.,]\d)/g;
+const _draw = (m, w, n, d) => (w ? `<span class="mq-smixed" style="white-space:nowrap">${w}${_sfrac(n, d)}</span>` : _sfrac(n, d));
+const _tight = (t) => t.replace(_TIGHT, _draw).replace(/(\d|<\/span>) - (?=\d|<span)/g, '$1 \u2212 ');
+
+/** The html that shows item `q` (its text, drawing, hint or answer), its fractions stacked over their bar. Display only, as above. */
+export function itemHtml(q, html) {
+    if (q && q.answerType === 'multi-select-check') return stackFractions(html);
+    const s = String(html == null ? '' : html);
+    return s.search(_TIGHT) < 0 ? html : mapText(s, (t) => (t.search(_TIGHT) < 0 ? t : _tight(t)));
+}
+
+/** itemHtml on a drawn screen cell: text nodes only, so inputs, handlers and drawings keep working. Words kept for a screen reader stay as typed. */
+export function stackItemIn(q, el) {
+    if (!el || typeof document === 'undefined') return;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    while (walk.nextNode()) {
+        const n = walk.currentNode;
+        if (n.nodeValue.search(_TIGHT) >= 0 && !n.parentElement.closest('svg, style, script, textarea, select, .mq-sr, .mq-sfrac')) hits.push(n);
+    }
+    hits.forEach((n) => {
+        const box = document.createElement('span');   // one box, so a flex parent still lays the sentence out as one piece
+        box.className = 'mq-stacked';                // its digits are words of a sentence: they never set the drawing's scale (screen-cell fitCellDigits)
+        const esc = n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        box.innerHTML = itemHtml(q, esc);
+        n.replaceWith(box);
+    });
+}
+
 export function fractionToPercent(n, d) { return Math.round((n / d) * 100) + "%"; }
 
 // ========================================
