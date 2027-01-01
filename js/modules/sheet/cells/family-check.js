@@ -32,6 +32,7 @@ import { register } from '../registry.js';
 import { factTriangle, factTriangleSize } from '../graphics/fact-triangle.js';
 import { familyChart, familyChartSize, familyFacts } from '../graphics/family-chart.js';
 import { INK, GREY, L, P, B, isTwin, sizeOf, textPt, esc, FONT } from '../graphics/units.js';
+import { tabGutter } from './k2kit.js';
 
 export const FAMILY_CHECK = 'family-check';
 const LABELS = ['Yes', 'No'];
@@ -85,7 +86,7 @@ register(FAMILY_CHECK, {
             ? `<div class="mq-fc-choice" role="group" aria-label="yes or no" style="display:flex;justify-content:center;gap:${L(ctx, 10)};">${words}</div>`
             : `<div class="mq-fc-choice" data-ws-slot="answer" data-ws-shape="choice"${ink ? ` data-ws-ink="${ink}"` : ''} style="display:flex;justify-content:center;gap:${L(ctx, 12)};">${words}</div>`;
         const { wMm } = factTriangleSize(ctx);
-        const pad = `padding:${L(ctx, 1)} 0 ${L(ctx, 1)} ${twin ? '0' : 'calc(var(--ws-tab, 5mm) + 1mm)'};box-sizing:border-box;width:100%;`;
+        const pad = `padding:${L(ctx, 1)} 0 ${L(ctx, 1)} ${tabGutter(ctx)};box-sizing:border-box;width:100%;`;
         const triBox = `<div style="width:${L(ctx, wMm + 1)};max-width:100%;">${tri}</div>`;
         if (!chartOn(p)) {
             return `<div class="mq-fc k2-cell" data-ws-inplace data-read${twin ? ' data-mq-k2="1"' : ''} style="color:${INK};${FONT}text-align:center;display:flex;flex-direction:column;align-items:center;gap:${L(ctx, 4)};${pad}">`

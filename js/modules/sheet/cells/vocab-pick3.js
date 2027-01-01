@@ -24,7 +24,7 @@
 
 import { register } from '../registry.js';
 import { esc } from '../cell.js';
-import { L, P, B, INK, GREY, isTwin, textPt, slotValue } from './k2kit.js';
+import { L, P, B, INK, GREY, isTwin, textPt, slotValue, tabGutter } from './k2kit.js';
 import { vocabPictureSVG } from '../graphics/vocab-pictures.js';
 
 export const PICK3_TEMPLATE = 'vocab-pick3';
@@ -118,7 +118,7 @@ register(PICK3_TEMPLATE, {
         const box = twin ? paperBox : beside ? { wMm: Math.max(picW, 76 - 3 - bankMm), hMm: eaS ? 28 : 24 } : { wMm: 72, hMm: picW * 2 / 3 - (ctx.state === 'wrong' ? 3.5 : 0) };   // (Error analysis: 3 a page at L, critic r3 #3)   // (76 stuck out 0.4 mm at S: precritic r4)
         // (the item is its one picture: a "one" or a "ten" alone prints at the ten rod's unit, owner ruling OQ-1)
         const pic = vocabPictureSVG(ctx, p.word, Object.assign(box, { minPx: twin ? 220 : 0, printFloor: twin, set: [p.word] }));
-        const pad = `padding:${L(ctx, 1)} ${L(ctx, 1)} ${L(ctx, 1)} ${twin ? '0' : 'calc(var(--ws-tab, 5mm) + 1mm)'};`;
+        const pad = `padding:${L(ctx, 1)} ${L(ctx, 1)} ${L(ctx, 1)} ${tabGutter(ctx, 1)};`;
         const root = `class="mq-vp k2-cell" data-ws-vocab="pick3" data-ws-inplace${twin ? ' data-mq-k2="1"' : ''}`;
         if (beside) {
             // the words one a line in the thin box, the writing line under the box

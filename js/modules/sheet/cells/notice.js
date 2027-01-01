@@ -26,7 +26,7 @@
 
 import { register } from '../registry.js';
 import { esc } from '../cell.js';
-import { L, P, D, B, INK, GREY, root, textPt, digitPt, isTwin, sizeOf, inkOf, checkBox, checkedChoice, KEY_FEATURES, S, LETTERS } from './k2kit.js';
+import { L, P, D, B, INK, GREY, root, textPt, digitPt, isTwin, sizeOf, inkOf, checkBox, checkedChoice, KEY_FEATURES, S, LETTERS, tabGutter } from './k2kit.js';
 
 export const NOTICE_TEMPLATE = 'notice';
 
@@ -259,7 +259,7 @@ function trueFalseCell(p, ctx) {
 }
 
 /** Paper: clear of the item tab (CL-40); the twin needs no pad. */
-const pad = (ctx) => (isTwin(ctx) || ctx.ntTight ? 'padding:0;' : `padding:${L(ctx, 1)} ${L(ctx, 1)} ${L(ctx, 1)} calc(var(--ws-tab, 5mm) + 1mm);box-sizing:border-box;width:100%;`);
+const pad = (ctx) => (isTwin(ctx) || ctx.ntTight ? 'padding:0;' : `padding:${L(ctx, 1)} ${L(ctx, 1)} ${L(ctx, 1)} ${tabGutter(ctx, 1)};box-sizing:border-box;width:100%;`);
 
 register(NOTICE_TEMPLATE, {
     render(p, ctx) {

@@ -46,7 +46,7 @@
 import { register } from '../registry.js';
 import { esc, gradeSlots } from '../cell.js';
 import { blankWidth } from '../tokens.js';
-import { L, P, B, INK, GREY, KEY_FEATURES, isTwin, sizeOf, digitPt, textPt, zonePt, shapeOf, n2, checkBox } from './k2kit.js';
+import { L, P, B, INK, GREY, KEY_FEATURES, isTwin, sizeOf, digitPt, textPt, zonePt, shapeOf, n2, checkBox, tabGutter } from './k2kit.js';
 import { divisionSteps, bracketSvg, bracketLine } from './long-division.js';
 import { partWholeBar } from '../graphics/part-whole-bar.js';
 import { twoStepBar } from '../graphics/two-step-bar.js';
@@ -1291,7 +1291,7 @@ function framesLayout(p, ctx) {
     // (columns 3) is as narrow as its work.)
     // (the story starts level with the item tab, in a gutter beside it - the frames cell takes no tab spacer, CSS
     // .mq-wwframes in sheet-kit.css: lesson 7 r2, the exit slip half overflowed by 8 mm and content never shrinks)
-    return `<div class="mq-ww mq-wwframes" data-ww-ops="${p.steps.map((x) => x.op).join(' ')}" data-read style="width:100%;box-sizing:border-box;color:${INK};font-family:'Andika','Open Sans',sans-serif;padding-left:${twin ? '0' : 'calc(var(--ws-tab, 5mm) + 1mm)'};padding-top:${twin ? L(ctx, 1.5) : '0'};${twin ? 'text-align:left;' : ''}">${storyHTML(ctx, p, true)}`
+    return `<div class="mq-ww mq-wwframes" data-ww-ops="${p.steps.map((x) => x.op).join(' ')}" data-read style="width:100%;box-sizing:border-box;color:${INK};font-family:'Andika','Open Sans',sans-serif;padding-left:${tabGutter(ctx)};padding-top:${twin ? L(ctx, 1.5) : '0'};${twin ? 'text-align:left;' : ''}">${storyHTML(ctx, p, true)}`
         + tsBar + `<div style="margin-top:${L(ctx, 2)};display:flex;align-items:flex-end;flex-wrap:wrap;${two && !twin && Number(ctx.columns || 1) === 1 && ctx.state !== 'wrong' ? 'justify-content:safe center;' : ''}gap:${L(ctx, 2.5)};">${work}${unit}</div></div>`;
 }
 
@@ -1339,12 +1339,12 @@ function sentenceLayout(p, ctx) {
         // on one line on every item - beside the sentence they wrapped on some items and not others, so the rows of one
         // page differed by a picture line and the short ones kept a 30 % band; visual-quality r2)
         const pics = p.pic ? `<div style="margin-top:${L(ctx, 0.5)};">${pictureRow(ctx, p.pic)}</div>` : '';
-        return `<div class="${cls}" data-ww-ops="${st.op}" data-ws-inplace data-read style="width:100%;${base}padding-left:calc(var(--ws-tab, 5mm) + 1mm);">`
+        return `<div class="${cls}" data-ww-ops="${st.op}" data-ws-inplace data-read style="width:100%;${base}padding-left:${tabGutter(ctx)};">`
             + `<div style="display:flex;align-items:center;gap:${L(ctx, 6)};"><div style="flex:1 1 auto;min-width:0;">${storyHTML(ctx, p, true)}${kb}</div>${work}</div>${pics}</div>`;
     }
     // (a column too narrow for the word beside the box hangs the word UNDER the box: a lesson's two-across
     // cells and the page grids both hold it, nothing sticks out - PG-12)
-    return `<div class="${cls}" data-ww-ops="${st.op}" data-ws-inplace data-read style="width:100%;${base}padding-left:${twin ? '0' : 'calc(var(--ws-tab, 5mm) + 1mm)'};padding-top:${twin ? L(ctx, 1.5) : '0'};${twin ? 'text-align:left;' : ''}">`
+    return `<div class="${cls}" data-ww-ops="${st.op}" data-ws-inplace data-read style="width:100%;${base}padding-left:${tabGutter(ctx)};padding-top:${twin ? L(ctx, 1.5) : '0'};${twin ? 'text-align:left;' : ''}">`
         + `${storyHTML(ctx, p, true)}${pictureRow(ctx, p.pic, !twin)}${kb}<div style="margin-top:${L(ctx, 3)};display:flex;${twin ? 'justify-content:center;' : ''}">${work}</div></div>`;
 }
 
@@ -1380,7 +1380,7 @@ function chooseLayout(p, ctx) {
         + `<span style="flex:none;min-width:${L(ctx, 22)};white-space:pre;font-size:${P(ctx, pt)};font-weight:700;line-height:1.1;">${esc(lab)}</span>`
         + checkBox(ctx, { id: `ch${i}`, on: i === on, slot: false }) + `</div>`).join('');
     const ink = on >= 0 ? ` data-ws-ink="${ctx.state === 'traced' ? 'trace' : 'solid'}"` : '';
-    return `<div class="mq-ww mq-wwframes mq-wwchoose" data-ww-ops="${p.steps.map((x) => x.op).join(' ')}" data-read style="width:100%;box-sizing:border-box;color:${INK};font-family:'Andika','Open Sans',sans-serif;padding-left:${twin ? '0' : 'calc(var(--ws-tab, 5mm) + 1mm)'};padding-top:${twin ? L(ctx, 1.5) : '0'};${twin ? 'text-align:left;' : ''}">${storyHTML(ctx, p, true)}`
+    return `<div class="mq-ww mq-wwframes mq-wwchoose" data-ww-ops="${p.steps.map((x) => x.op).join(' ')}" data-read style="width:100%;box-sizing:border-box;color:${INK};font-family:'Andika','Open Sans',sans-serif;padding-left:${tabGutter(ctx)};padding-top:${twin ? L(ctx, 1.5) : '0'};${twin ? 'text-align:left;' : ''}">${storyHTML(ctx, p, true)}`
         + `<div data-ws-slot="answer" data-ws-shape="check"${ink} style="display:grid;grid-template-columns:repeat(2, max-content);column-gap:${L(ctx, 14)};margin-top:${L(ctx, 2)};">${rows}</div></div>`;
 }
 
@@ -1517,8 +1517,9 @@ function renderWork(p, ctx) {
  * CL-40 label keep-out: a left inset that never puts the first line inside the label square + 1 mm.
  * The cell publishes `--ws-koin` (the tab's real width + 1 mm, less the cell padding) when it carries
  * a tab or letter (sheet-kit.css); without a label it is 0 and the template's own inset stands.
+ * (a cell drawn with `ctx.noTab`, the Guided page's, has no label at all: no inset - k2kit.js tabGutter)
  */
-const KO = (ctx, mm) => `max(${L(ctx, mm)}, var(--ws-koin, 0mm))`;
+const KO = (ctx, mm) => (ctx.noTab ? '0mm' : `max(${L(ctx, mm)}, var(--ws-koin, 0mm))`);
 
 const WW_DEF = {
     render(p, ctx) {
