@@ -101,7 +101,9 @@ function sentenceFrameAt(html, writtenAt, k) {
  */
 function statesOf(it) {
     const t = stepTemplateOf(it);
-    return t && typeof t.statePayload === 'function' ? t : null;
+    // (`hasStates`, opt-in: a template whose payloads do not all draw states - `equation`, only its three-factor chain)
+    if (!t || typeof t.statePayload !== 'function') return null;
+    return typeof t.hasStates === 'function' && !t.hasStates((it.q && it.q.cell && it.q.cell.payload) || {}) ? null : t;
 }
 
 /**
@@ -121,6 +123,8 @@ export function stepStatesFor(it, steps) {
 }
 /** The ctx a state draws with: a step-state template's state k (registry.renderCell reads `modelState`). */
 const stateCtx = (c, ss, i) => (ss ? Object.assign({}, c, { modelState: { steps: ss, k: i } }) : c);
+/** The item's kit cell payload ({} when it has none). */
+const cellPayloadOf = (it) => (it && it.q && it.q.cell && it.q.cell.payload) || {};
 
 /** A state's step text: "(n) text" (the outlined circle marker). */
 const stepTextHtml = (steps, i) => `<div class="mq-steptext"><em>${i + 1}</em><span>${esc(steps[i])}</span></div>`;
@@ -482,7 +486,13 @@ export function plan(input = {}) {
     // dealt at the measure, a count row that fits one page at its capped 50 mm took two, or merged its steps)
     // (a stepState state - stepStatesFor, lf-ops sizes r2 - is laid out at its measure less hMinAt's 2 mm only: with the tab
     // keep-out taken off too, the area model's L states ran 1.3 mm past their cells, ws-cell-checks OVERFLOW)
-    const offMm = stepStatesFor(it, steps) ? 1 : 2 + koMm(ctx.size);
+    // (a template whose measured state holds NO top label keep-out - its tab keep-out is a LEFT inset, drawn on the state too -
+    // says so with `stateKeepOutMm(payload)` = 0: taking koMm off its measure laid the row 3 / 4 mm under the state it draws, and
+    // in print the grid row grew to the state and covered the Model frame's foot (lf-algebra mixed_numbers_intro, RR-BOX / EB-CLIP))
+    const tKo = stepTemplateOf(it);
+    const koOwn = tKo && typeof tKo.stateKeepOutMm === 'function' ? tKo.stateKeepOutMm(cellPayloadOf(it), ctx) : null;
+    const koState = koOwn !== null && koOwn !== undefined && Number.isFinite(Number(koOwn)) ? Math.max(0, Number(koOwn)) : koMm(ctx.size);
+    const offMm = koOwn === null && stepStatesFor(it, steps) ? 1 : 2 + koState;
     const laidH = (h) => (it.statesMeasured && cols === 1 ? Math.min(h, rowCapMm(h - offMm, [it])) : h);
     let H = cols === 2 ? Math.max(hMinAt([it], 2, ctx), textH2) : laidH(h1 + textOn);
     let laid = !!it.statesMeasured && cols === 1;   // (H is already the laid-out height: the cap below is not taken twice)
@@ -544,6 +554,18 @@ export function plan(input = {}) {
         }
         if (best) { steps = best.v.steps; marks = best.v.marks; H = best.Hs; deal = best.d; tightTop = !!best.t.tight; }
     }
+    // (opt-in, a template that declares `stateKeepOutMm` - lf-algebra mixed_numbers_intro r3: the greedy deal kept the Say band's room
+    // on EVERY page, so page 1 held one state of four (1 + 2 + 1, ws-print-lint LONE at L) while it had room for two. The Say band
+    // stands on the last page only: with it there, the fewest pages that hold every state with none alone. Other templates: as before.)
+    if (koOwn !== null && koOwn !== undefined && !marks && cols === 1 && hasLone(deal, steps.length)) {
+        const capAt = (k, P) => Math.max(1, Math.floor(((k ? mCont.budget : m.budget) - m.strip - (k === P - 1 ? m.say : 0) - (k ? 0 : storyMm)) / H));
+        for (let P = 1; P <= steps.length; P++) {
+            const caps = Array.from({ length: P }, (_, k) => capAt(k, P));
+            if (P === 1) { if (caps[0] >= steps.length) { deal = [steps.length]; break; } continue; }
+            const even = spread(steps.length, caps);
+            if (even) { if (even.length <= deal.length) deal = even; break; }
+        }
+    }
     // A FACT page (factRows; lf-ops facts-roles task, RUBRIC H13): the short fact beside its step text left 35 % of the state
     // cell and 48-72 % of the text cell empty. Its states stand side by side instead, one column a state, each with its
     // step text over it at one height (the facts level), so the row is as tall as one fact and the longest step's text.
@@ -556,8 +578,10 @@ export function plan(input = {}) {
     // every one-page model of a passed skill among them - keeps its layout.
     // (a count row re-plans itself above; a function table's traced marks draw in any layout)
     const rowMarks = !!marks && it.q && it.q.cell && it.q.cell.template === 'count-row';
+    // (`statesAcross`, a footprint's opt-in: the same grid on a page the beside layout fits too - a three-factor chain's one-line step
+    // left its text cell 55-76 % empty, multiply_three_numbers M, ws-empty-band EB-BAND)
     const tallBeside = !factRows(input) && !rowMarks && !story && cols === 2 && steps.length >= 2 && steps.length <= 5
-        && hMinAt([it], 2, ctx) * 0.7 >= textH2 && deal.length > 1;
+        && ((hMinAt([it], 2, ctx) * 0.7 >= textH2 && deal.length > 1) || !!(it.footprint && it.footprint.statesAcross));
     // (`own`: the last `own` states stand in a row of their own at full width, their step text one line)
     const acrossOk = (a, em = 0.5, texts = steps, own = 0) => {
         if (!tallBeside) return true;
@@ -605,7 +629,7 @@ export function plan(input = {}) {
     if (lineState) H = Math.max(tightTop ? 0 : H, it.footprint.inkHMm + 33.5 - (tightTop ? m.textPt * 1.3 * (25.4 / 72) : 0));
     // (a one-column stepState state - stepStatesFor, lf-ops sizes r2 - is drawn at its measure too: the area model's L states ran
     // 1.3 mm past their cells with the keep-out taken off)
-    if (!laid && !lineState) { const off = (it.statesMeasured && !across && cols !== 2 && stepStatesFor(it, steps)) || (twoAcross && steps.length === 4) ? 1 : 2 + (it.statesMeasured && cols === 2 && !across ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
+    if (!laid && !lineState) { const off = (it.statesMeasured && !across && cols !== 2 && stepStatesFor(it, steps)) || (twoAcross && steps.length === 4) ? 1 : 2 + ((it.statesMeasured && cols === 2 && !across) || (it.footprint && it.footprint.noTabRoom) ? 0 : koMm(ctx.size)); H = Math.min(H, Math.max(cols === 2 && !across ? textH2 : 0, rowCapMm(H - off, [it]))); }
     const ans = answerOf(it);
     // the sentence story: the step that first writes each place (the provider's worked-step marks)
     const writtenAt = new Map();
@@ -642,7 +666,15 @@ export function plan(input = {}) {
         const cap = caps[pages.length];
         const take = steps.slice(i, i + cap).map((_, k) => i + k);
         const cells = [];
-        for (const k of take) { cells.push(stateItem(k)); if (cols === 2 && !across) cells.push(textItem(k)); }
+        // (`statesRow`, a footprint's opt-in: one full-width cell a state, the step's text and then its drawing, no rule between them -
+        // a two-line missing-factor sentence beside a cell of its own for one text line left that cell 70 % empty, EB-BAND)
+        const statesRow = cols === 2 && !across && !!(it.footprint && it.footprint.statesRow);
+        for (const k of take) {
+            const st = stateItem(k);
+            if (statesRow) { const draw = st.render; st.render = (c, o) => `<div style="display:grid;grid-template-columns:76mm minmax(0,1fr);align-items:center;justify-items:start"><div>${stepText(k)}</div><div>${draw(c, o)}</div></div>`; }
+            cells.push(st);
+            if (cols === 2 && !across && !statesRow) cells.push(textItem(k));
+        }
         const split = across && take.length % across !== 0;
         // NO-LONE-STATE (lead ruling 2026-11-20): a page before the last that holds FEWER states than fit it, because the deal split the
         // states evenly so no page holds a lone one (critic r2 D8: 4 states, 3 fit -> 2 + 2), says so on its grid; ws-empty-band
@@ -650,7 +682,7 @@ export function plan(input = {}) {
         const fitsHere = Math.max(1, Math.floor((pages.length ? roomC : room1) / H));
         const evenTwo = caps.length === 2 && caps[0] === 2 && caps[1] === 2;   // (the honest 2 + 2 split: four states, two a page)
         const noLone = !across && i + take.length < steps.length && (take.length < fitsHere || evenTwo) && steps.length - i - take.length >= 2 ? 'mq-model-nolone' : '';
-        const grid = split ? null : across ? gridPart(cells, { cols: across, rows: acrossRows, cellH: H, labels: 'none' }) : gridPart(cells, { cols, rows: take.length, cellH: H, labels: 'none', cls: noLone });
+        const grid = split ? null : across ? gridPart(cells, { cols: across, rows: acrossRows, cellH: H, labels: 'none' }) : gridPart(cells, { cols: statesRow ? 1 : cols, rows: take.length, cellH: H, labels: 'none', cls: noLone });
         // (the last state alone draws its writing lines: its row is taller, each other row its own drawing's height)
         if (lastH && grid && i + take.length >= steps.length) {
             grid.height = `${Math.round(((take.length - 1) * H + lastH) * 100) / 100}mm`;

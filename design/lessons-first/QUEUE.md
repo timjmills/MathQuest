@@ -11,7 +11,7 @@ school places in it. **CCSS lesson:** a lesson with a CCSS code and no "non-ccss
 
 | Units | Lessons in the sequence | CCSS lessons | of them CCSS BUILD | Parked (non-CCSS) | Products to make (short + long) | Long lessons passed | CCSS lessons ready (every skill 8/10) | Skills exist, not yet 8/10 | Blocked by a gap | Skills | Skills at 8/10 | Build-list entries |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 80 | 843 | 817 | 64 | 26 | 1628 | 6 | 15 | 251 | 551 | 347 | 16 | 301 (124 only in the links files' proposals, 0 unknown) |
+| 80 | 843 | 817 | 64 | 26 | 1628 | 6 | 49 | 222 | 546 | 356 | 31 | 299 (122 only in the links files' proposals, 0 unknown) |
 
 Proposed shapes over all CCSS lessons: A1 column 28 · A2 fact 81 · A3 line 34 · A4 pv 81 · A5 partwhole 54 · A6 count 48 · A7 groups 21 · A8 fraction 150 · A9 measure 82 · A10 timemoney 52 · A11 shape 130 · A12 data 28 · A13 story 28.
 
@@ -34,11 +34,11 @@ A round is every grade's next unit. "New skills" are skills no earlier unit need
 
 | Round | Units | CCSS lessons | of them BUILD | Products | New skills | of them at 8/10 | New build entries | New skills to bring to 8/10, by lane |
 |--:|--:|--:|--:|--:|--:|--:|--:|---|
-| 1 | 6 | 85 | 11 | 166 | 63 | 8 | 30 | algebra 17, placevalue 14, k2 9, operations 9, numtheory 6 |
-| 2 | 6 | 112 | 8 | 223 | 75 | 4 | 44 | operations 36, fractions 13, placevalue 10, algebra 6, k2 3, numtheory 3 |
-| 3 | 6 | 80 | 7 | 159 | 36 | 0 | 28 | operations 10, placevalue 8, fractions 7, geometry 7, algebra 2, k2 2 |
-| 4 | 6 | 72 | 12 | 144 | 26 | 1 | 25 | operations 7, algebra 6, fractions 5, measurement 4, geometry 3 |
-| 5 | 6 | 68 | 3 | 136 | 35 | 3 | 30 | operations 12, fractions 11, timemoney 4, k2 2, numtheory 2, geometry 1 |
+| 1 | 6 | 85 | 11 | 166 | 65 | 14 | 29 | algebra 16, placevalue 13, k2 9, operations 7, numtheory 6 |
+| 2 | 6 | 112 | 8 | 223 | 79 | 8 | 43 | operations 36, fractions 13, placevalue 10, algebra 6, k2 3, numtheory 3 |
+| 3 | 6 | 80 | 7 | 159 | 36 | 1 | 28 | operations 10, placevalue 8, fractions 7, geometry 7, algebra 2, k2 1 |
+| 4 | 6 | 72 | 12 | 144 | 28 | 5 | 25 | algebra 6, fractions 5, operations 5, measurement 4, geometry 3 |
+| 5 | 6 | 68 | 3 | 136 | 36 | 3 | 30 | operations 13, fractions 11, timemoney 4, k2 2, numtheory 2, geometry 1 |
 | 6 | 6 | 61 | 6 | 122 | 25 | 0 | 24 | fractions 13, timemoney 7, algebra 1, geometry 1, k2 1, measurement 1, operations 1 |
 | 7 | 6 | 45 | 2 | 90 | 17 | 0 | 22 | measurement 8, data 5, algebra 2, fractions 1, operations 1 |
 | 8 | 6 | 63 | 3 | 126 | 23 | 0 | 16 | fractions 13, geometry 3, algebra 2, operations 2, measurement 1, placevalue 1, timemoney 1 |
@@ -55,33 +55,33 @@ A round is every grade's next unit. "New skills" are skills no earlier unit need
 | # | Round | Unit | Grade | Block | Starts | CCSS lessons (build) | Ready / skills not 8/10 / gaps | Skills (8/10) | New skills | Build entries | Shapes |
 |--:|--:|---|---|---|---|--:|---|--:|--:|--:|---|
 | 1 | 1 | [GK-Y1.B1](#gk-y1-b1) | K | Y1.B1 Place value (within 10) (Autumn) | W03 (20–24 Sep) | 16 (0) | 0 / 8 / 8 | 6 (0) | 6 | 6 | A2 A3 A4 A6 |
-| 2 | 1 | [G1-Y2.B1](#g1-y2-b1) | 1 | Y2.B1 Place value (Autumn) | W03 (20–24 Sep) | 17 (1) | 3 / 4 / 10 | 16 (5) | 15 | 9 | A2 A3 A4 A6 |
-| 3 | 1 | [G2-Y3.B1](#g2-y3-b1) | 2 | Y3.B1 Place value (Autumn) | W02 (13–17 Sep) | 14 (1) | 3 / 5 / 6 | 13 (5) | 3 | 4 | A3 A4 A6 |
-| 4 | 1 | [G3-Y4.B4](#g3-y4-b4) | 3 | Y4.B4 Multiplication and division (Autumn) | W03 (20–24 Sep) | 17 (4) | 0 / 12 / 5 | 22 (4) | 18 | 4 | A2 A5 A7 A13 |
+| 2 | 1 | [G1-Y2.B1](#g1-y2-b1) | 1 | Y2.B1 Place value (Autumn) | W03 (20–24 Sep) | 17 (1) | 6 / 1 / 10 | 17 (9) | 16 | 9 | A2 A3 A4 A6 |
+| 3 | 1 | [G2-Y3.B1](#g2-y3-b1) | 2 | Y3.B1 Place value (Autumn) | W02 (13–17 Sep) | 14 (1) | 5 / 3 / 6 | 13 (7) | 3 | 4 | A3 A4 A6 |
+| 4 | 1 | [G3-Y4.B4](#g3-y4-b4) | 3 | Y4.B4 Multiplication and division (Autumn) | W03 (20–24 Sep) | 17 (4) | 9 / 4 / 4 | 23 (8) | 19 | 3 | A2 A5 A7 A13 |
 | 5 | 1 | [G4-Y5.B3](#g4-y5-b3) | 4 | Y5.B3 Multiplication and division A (Autumn) | W02 (13–17 Sep) | 13 (5) | 0 / 3 / 10 | 10 (0) | 10 | 6 | A2 A5 A9 A11 A13 |
-| 6 | 1 | [G5-Y6.B1](#g5-y6-b1) | 5 | Y6.B1 Place value (Autumn) | W01 (6–10 Sep) | 8 (0) | 0 / 1 / 7 | 13 (0) | 11 | 7 | A3 A4 A6 |
+| 6 | 1 | [G5-Y6.B1](#g5-y6-b1) | 5 | Y6.B1 Place value (Autumn) | W01 (6–10 Sep) | 8 (0) | 0 / 1 / 7 | 12 (0) | 11 | 7 | A3 A4 A6 |
 | 7 | 2 | [GK-Y1.B4](#gk-y1-b4) | K | Y1.B4 Place value (within 20) (Spring) | W06 (11–15 Oct) | 14 (0) | 0 / 4 / 10 | 5 (0) | 1 | 4 | A3 A4 A6 |
 | 8 | 2 | [G1-Y2.B2](#g1-y2-b2) | 1 | Y2.B2 Addition and subtraction (Autumn) | W08 (1–5 Nov) | 22 (1) | 1 / 12 / 9 | 26 (4) | 23 | 8 | A1 A4 A5 A6 A11 A13 |
-| 9 | 2 | [G2-Y3.B2](#g2-y3-b2) | 2 | Y3.B2 Addition and subtraction (Autumn) | W06 (11–15 Oct) | 25 (3) | 1 / 3 / 21 | 17 (3) | 13 | 14 | A1 A2 A4 A5 A8 A11 A13 |
-| 10 | 2 | [G3-Y4.B7](#g3-y4-b7) | 3 | Y4.B7 Fractions (Spring) | W09 (8–12 Nov) | 17 (1) | 0 / 3 / 14 | 13 (0) | 13 | 11 | A3 A4 A6 A8 A11 |
-| 11 | 2 | [G4-Y5.B1](#g4-y5-b1) | 4 | Y5.B1 Place value (Autumn) | W06 (11–15 Oct) | 14 (1) | 0 / 6 / 8 | 21 (3) | 8 | 10 | A2 A3 A4 A6 |
-| 12 | 2 | [G5-Y6.B2](#g5-y6-b2) | 5 | Y6.B2 Addition, subtraction, multiplication and division (Autumn) | W05 (4–8 Oct) | 20 (2) | 0 / 5 / 15 | 20 (0) | 17 | 16 | A1 A2 A4 A5 A8 A11 A13 |
-| 13 | 3 | [GK-Y1.B6](#gk-y1-b6) | K | Y1.B6 Place value (within 50) (Spring) | W09 (8–12 Nov) | 10 (0) | 0 / 5 / 5 | 6 (0) | 1 | 4 | A3 A4 A6 A7 |
+| 9 | 2 | [G2-Y3.B2](#g2-y3-b2) | 2 | Y3.B2 Addition and subtraction (Autumn) | W06 (11–15 Oct) | 25 (3) | 1 / 3 / 21 | 18 (3) | 13 | 14 | A1 A2 A4 A5 A8 A11 A13 |
+| 10 | 2 | [G3-Y4.B7](#g3-y4-b7) | 3 | Y4.B7 Fractions (Spring) | W09 (8–12 Nov) | 17 (1) | 1 / 3 / 13 | 15 (2) | 15 | 11 | A3 A4 A6 A8 A11 |
+| 11 | 2 | [G4-Y5.B1](#g4-y5-b1) | 4 | Y5.B1 Place value (Autumn) | W06 (11–15 Oct) | 14 (1) | 0 / 6 / 8 | 21 (4) | 8 | 10 | A2 A3 A4 A6 |
+| 12 | 2 | [G5-Y6.B2](#g5-y6-b2) | 5 | Y6.B2 Addition, subtraction, multiplication and division (Autumn) | W05 (4–8 Oct) | 20 (2) | 1 / 5 / 14 | 22 (2) | 19 | 15 | A1 A2 A4 A5 A8 A11 A13 |
+| 13 | 3 | [GK-Y1.B6](#gk-y1-b6) | K | Y1.B6 Place value (within 50) (Spring) | W09 (8–12 Nov) | 10 (0) | 0 / 5 / 5 | 6 (1) | 1 | 4 | A3 A4 A6 A7 |
 | 14 | 3 | [G1-Y2.B3](#g1-y2-b3) | 1 | Y2.B3 Shape (Autumn) | W14 (13–17 Dec) | 13 (1) | 0 / 6 / 7 | 8 (0) | 8 | 7 | A2 A11 |
-| 15 | 3 | [G2-Y3.B3](#g2-y3-b3) | 2 | Y3.B3 Multiplication and division (Autumn) | W11 (22–26 Nov) | 16 (1) | 3 / 8 / 5 | 10 (1) | 6 | 4 | A2 A5 A7 A11 |
-| 16 | 3 | [G3-Y4.B1](#g3-y4-b1) | 3 | Y4.B1 Place value (Autumn) | W13 (6–10 Dec) | 16 (0) | 2 / 8 / 6 | 19 (3) | 4 | 5 | A3 A4 A6 |
-| 17 | 3 | [G4-Y5.B2](#g4-y5-b2) | 4 | Y5.B2 Addition and subtraction (Autumn) | W09 (8–12 Nov) | 10 (2) | 0 / 3 / 7 | 21 (4) | 9 | 8 | A3 A4 A5 A8 A13 |
+| 15 | 3 | [G2-Y3.B3](#g2-y3-b3) | 2 | Y3.B3 Multiplication and division (Autumn) | W11 (22–26 Nov) | 16 (1) | 9 / 2 / 5 | 10 (3) | 6 | 4 | A2 A5 A7 A11 |
+| 16 | 3 | [G3-Y4.B1](#g3-y4-b1) | 3 | Y4.B1 Place value (Autumn) | W13 (6–10 Dec) | 16 (0) | 3 / 7 / 6 | 19 (4) | 4 | 5 | A3 A4 A6 |
+| 17 | 3 | [G4-Y5.B2](#g4-y5-b2) | 4 | Y5.B2 Addition and subtraction (Autumn) | W09 (8–12 Nov) | 10 (2) | 0 / 3 / 7 | 21 (5) | 9 | 8 | A3 A4 A5 A8 A13 |
 | 18 | 3 | [G5-Y6.B8](#g5-y6-b8) | 5 | Y6.B8 Decimals (Spring) | W07 (18–22 Oct) | 15 (3) | 0 / 2 / 13 | 12 (0) | 8 | 10 | A2 A4 A8 |
-| 19 | 4 | [GK-Y1.B12](#gk-y1-b12) | K | Y1.B12 Place value (within 100) (Summer) | W10 (15–19 Nov) | 5 (0) | 0 / 1 / 4 | 5 (0) | 0 | 4 | A3 A4 A6 |
+| 19 | 4 | [GK-Y1.B12](#gk-y1-b12) | K | Y1.B12 Place value (within 100) (Summer) | W10 (15–19 Nov) | 5 (0) | 1 / 0 / 4 | 5 (2) | 0 | 4 | A3 A4 A6 |
 | 20 | 4 | [G1-Y2.B8](#g1-y2-b8) | 1 | Y2.B8 Fractions (Summer) | W18 (24–28 Jan) | 15 (0) | 0 / 1 / 14 | 7 (0) | 7 | 4 | A8 A11 |
 | 21 | 4 | [G2-Y3.B5](#g2-y3-b5) | 2 | Y3.B5 Length and perimeter (Spring) | W15 (3–7 Jan) | 20 (8) | 0 / 2 / 18 | 6 (0) | 6 | 11 | A3 A9 A12 A13 |
 | 22 | 4 | [G3-Y4.B2](#g3-y4-b2) | 3 | Y4.B2 Addition and subtraction (Autumn) | W15 (3–7 Jan) | 11 (0) | 1 / 1 / 9 | 11 (1) | 5 | 10 | A1 A4 A6 |
-| 23 | 4 | [G4-Y5.B5](#g4-y5-b5) | 4 | Y5.B5 Multiplication and division B (Spring) | W11 (22–26 Nov) | 11 (0) | 0 / 4 / 7 | 10 (0) | 4 | 6 | A1 A2 A4 A11 A13 |
+| 23 | 4 | [G4-Y5.B5](#g4-y5-b5) | 4 | Y5.B5 Multiplication and division B (Spring) | W11 (22–26 Nov) | 11 (0) | 4 / 2 / 5 | 13 (6) | 6 | 5 | A1 A2 A4 A11 A13 |
 | 24 | 4 | [G5-Y6.B7](#g5-y6-b7) | 5 | Y6.B7 Algebra (Spring) | W12 (29 Nov – 3 Dec) | 10 (4) | 0 / 3 / 7 | 5 (0) | 4 | 5 | A4 A5 A13 |
 | 25 | 5 | [GK-Y1.B2](#gk-y1-b2) | K | Y1.B2 Addition and subtraction (within 10) (Autumn) | W14 (13–17 Dec) | 18 (1) | 1 / 7 / 10 | 16 (5) | 8 | 8 | A1 A3 A5 A6 A13 |
 | 26 | 5 | [G1-Y2.B11](#g1-y2-b11) | 1 | Y2.B11 Position and direction (Summer) | W19 (31 Jan – 4 Feb) | 5 (0) | 0 / 1 / 4 | 1 (0) | 1 | 3 | A7 A11 |
 | 27 | 5 | [G2-Y3.B9](#g2-y3-b9) | 2 | Y3.B9 Money (Summer) | W19 (31 Jan – 4 Feb) | 5 (0) | 0 / 3 / 2 | 4 (0) | 4 | 3 | A10 |
-| 28 | 5 | [G3-Y4.B5](#g3-y4-b5) | 3 | Y4.B5 Multiplication and division B (Spring) | W16 (10–14 Jan) | 16 (1) | 0 / 9 / 7 | 16 (0) | 11 | 8 | A1 A2 A5 A11 A13 |
+| 28 | 5 | [G3-Y4.B5](#g3-y4-b5) | 3 | Y4.B5 Multiplication and division B (Spring) | W16 (10–14 Jan) | 16 (1) | 0 / 9 / 7 | 16 (0) | 12 | 7 | A1 A2 A5 A11 A13 |
 | 29 | 5 | [G4-Y5.B12](#g4-y5-b12) | 4 | Y5.B12 Decimals (Summer) | W13 (6–10 Dec) | 14 (0) | 0 / 2 / 12 | 3 (0) | 0 | 7 | A2 A4 A5 A8 |
 | 30 | 5 | [G5-Y6.B3](#g5-y6-b3) | 5 | Y6.B3 Fractions A (Autumn) | W15 (3–7 Jan) | 10 (1) | 0 / 6 / 4 | 13 (0) | 11 | 5 | A8 A13 |
 | 31 | 6 | [GK-Y1.B5](#gk-y1-b5) | K | Y1.B5 Addition and subtraction (within 20) (Spring) | W17 (17–21 Jan) | 10 (0) | 0 / 6 / 4 | 11 (0) | 2 | 3 | A2 A5 A6 A13 |
@@ -97,7 +97,7 @@ A round is every grade's next unit. "New skills" are skills no earlier unit need
 | 41 | 7 | [G4-Y5.B6](#g4-y5-b6) | 4 | Y5.B6 Fractions B (Spring) | W20 (7–11 Feb) | 7 (0) | 0 / 3 / 4 | 6 (0) | 1 | 4 | A2 A8 |
 | 42 | 7 | [G5-Y6.B5](#g5-y6-b5) | 5 | Y6.B5 Converting units (Autumn) | W21 (14–18 Feb) | 6 (1) | 0 / 1 / 5 | 6 (0) | 5 | 5 | A9 |
 | 43 | 8 | [GK-Y1.B7](#gk-y1-b7) | K | Y1.B7 Length and Height (Spring) | W23 (28 Feb – 4 Mar) | 4 (1) | 0 / 2 / 2 | 3 (0) | 1 | 3 | A6 A9 |
-| 44 | 8 | [G1-Y2.B5](#g1-y2-b5) | 1 | Y2.B5 Multiplication and division (Spring) | W29 (11–15 Apr) | 17 (0) | 0 / 15 / 2 | 14 (1) | 4 | 2 | A2 A5 A7 A11 |
+| 44 | 8 | [G1-Y2.B5](#g1-y2-b5) | 1 | Y2.B5 Multiplication and division (Spring) | W29 (11–15 Apr) | 17 (0) | 6 / 9 / 2 | 14 (3) | 4 | 2 | A2 A5 A7 A11 |
 | 45 | 8 | [G2-Y3.B6](#g2-y3-b6) | 2 | Y3.B6 Fractions A (Spring) | W27 (28 Mar – 1 Apr) | 11 (1) | 0 / 3 / 8 | 8 (0) | 0 | 7 | A8 A11 |
 | 46 | 8 | [G3-Y4.B10](#g3-y4-b10) | 3 | Y4.B10 Money (Summer) | W22 (21–25 Feb) | 7 (0) | 0 / 3 / 4 | 4 (0) | 1 | 4 | A10 A13 |
 | 47 | 8 | [G4-Y5.B7](#g4-y5-b7) | 4 | Y5.B7 Decimals and percentages (Spring) | W22 (21–25 Feb) | 15 (0) | 0 / 6 / 9 | 15 (0) | 14 | 7 | A3 A8 |
@@ -110,7 +110,7 @@ A round is every grade's next unit. "New skills" are skills no earlier unit need
 | 54 | 9 | [G5-Y6.B11](#g5-y6-b11) | 5 | Y6.B11 Statistics (Spring) | W27 (28 Mar – 1 Apr) | 6 (1) | 0 / 0 / 6 | 0 (0) | 0 | 4 | A6 A8 A9 A12 |
 | 55 | 10 | [GK-Y1.B11](#gk-y1-b11) | K | Y1.B11 Position and direction (Summer) | W30 (18–22 Apr) | 4 (0) | 0 / 1 / 3 | 1 (0) | 0 | 2 | A7 A11 |
 | 56 | 10 | [G1-Y2.B7](#g1-y2-b7) | 1 | Y2.B7 Mass, capacity and temperature (Spring) | W35 (30 May – 3 Jun) | 8 (0) | 0 / 0 / 8 | 2 (0) | 0 | 5 | A8 A9 |
-| 57 | 10 | [G2-Y3.B4](#g2-y3-b4) | 2 | Y3.B4 Multiplication and division B (Spring) | W32 (2–6 May) | 11 (0) | 0 / 3 / 8 | 15 (0) | 5 | 6 | A2 A5 A6 A11 |
+| 57 | 10 | [G2-Y3.B4](#g2-y3-b4) | 2 | Y3.B4 Multiplication and division B (Spring) | W32 (2–6 May) | 11 (0) | 0 / 3 / 8 | 15 (1) | 5 | 6 | A2 A5 A6 A11 |
 | 58 | 10 | [G3-Y4.B13](#g3-y4-b13) | 3 | Y4.B13 Statistics (Summer) | W26 (21–25 Mar) | 9 (2) | 0 / 4 / 5 | 4 (0) | 0 | 4 | A8 A9 A12 |
 | 59 | 10 | [G4-Y5.B11](#g4-y5-b11) | 4 | Y5.B11 Position and direction (Summer) | W27 (28 Mar – 1 Apr) | 6 (0) | 0 / 2 / 4 | 8 (0) | 6 | 3 | A11 |
 | 60 | 10 | [G5-Y6.B12](#g5-y6-b12) | 5 | Y6.B12 Shape (Summer) | W28 (4–8 Apr) | 11 (1) | 0 / 0 / 11 | 4 (0) | 2 | 7 | A11 |
@@ -168,7 +168,7 @@ Build entries: `oral_count` (option counting:number_seq_fill, k2, links proposal
 
 **#2, round 1.** Grade 1 · Y2 Autumn block Y2.B1: Place value. Taught W01-W06 (start W03, week of 20–24 Sep).
 CCSS: 1.NBT.A.1, 1.NBT.B.2, 1.NBT.B.3, 2.MD.B.6, 2.NBT.A.2, 2.NBT.A.3. Shapes: A2 fact, A3 line, A4 pv, A6 count.
-Lanes: k2 0/3 at 8/10 · placevalue 5/8 at 8/10 · algebra 0/4 at 8/10 · operations 0/1 at 8/10.
+Lanes: k2 1/4 at 8/10 · placevalue 6/8 at 8/10 · algebra 1/4 at 8/10 · operations 1/1 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -177,26 +177,26 @@ Lanes: k2 0/3 at 8/10 · placevalue 5/8 at 8/10 · algebra 0/4 at 8/10 · operat
 | `Y2.B1.S3` | Recognise tens and ones | 1.NBT.B.2 | W01 | full | `composing:tens_foundation_visual`, `composing:base10_build` | - | A4 | - | - |
 | `Y2.B1.S4` | Use a place value chart | 1.NBT.B.2 | W01 W02 | full | `placevalue:identify` **8/10**, `placevalue:value` **8/10** | - | A4 | lesson data exists | - |
 | `Y2.B1.S5` | Partition numbers to 100 | 1.NBT.B.2 | W02 | full | `placevalue:expand` **8/10**, `placevalue:unit_form` **8/10** | - | A4 | lesson data exists | - |
-| `Y2.B1.S6` | Write numbers to 100 in words | 1.NBT.A.1, 2.NBT.A.3 | W02 | full | `composing:number_word_form` | - | A4 | - | - |
+| `Y2.B1.S6` | Write numbers to 100 in words | 1.NBT.A.1, 2.NBT.A.3 | W02 | full | `composing:number_word_form` **8/10** | - | A4 | lesson data exists | - |
 | `Y2.B1.S7` | Flexibly partition numbers to 100 | 1.NBT.B.2 | W02 W03 | gap | - | flex_partition | A4 | - | - |
 | `Y2.B1.S8` | Write numbers to 100 in expanded form | 1.NBT.B.2, 2.NBT.A.3 | W02 W03 | full | `placevalue:expand` **8/10**, `placevalue:combine` **8/10** | - | A4 | lesson data exists | - |
 | `Y2.B1.S9` | 10s on the number line to 100 | 1.NBT.A.1, 2.MD.B.6 | W03 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
 | `Y2.B1.S10` | 10s and 1s on the number line to 100 | 1.NBT.A.1, 2.MD.B.6 | W03 W04 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
 | `Y2.B1.S11` | Estimate numbers on a number line | 1.NBT.A.1, 2.MD.B.6 | W03 W04 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
 | `Y2.B1.S12` | Compare objects | 1.NBT.B.3 | W03 | partial | -; partial: `comparing:compare_groups` | compare_small | A4 | - | - |
-| `Y2.B1.S13` | Compare numbers | 1.NBT.B.3 | W04 | full | `placevalue:compare` | - | A4 | - | - |
+| `Y2.B1.S13` | Compare numbers | 1.NBT.B.3 | W04 | full | `placevalue:compare` **8/10** | - | A4 | lesson data exists | - |
 | `Y2.B1.S14` | Order objects and numbers | 1.NBT.B.3 | W04 W05 | partial | `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`; partial: `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | order_pictures | A4 | - | - |
 | `Y2.B1.S15` | Count in 2s, 5s and 10s | 1.NBT.A.1, 2.NBT.A.2 | W04 W05 | partial | `patterns:seq_2`, `patterns:seq_5`, `patterns:seq_10`; partial: `multiplication:count_by_tables`, `patterns:count_by_step_up` | count_row_end | A2 | - | - |
-| `Y2.B1.S16` | Count in 3s | 1.NBT.A.1 | W05 W06 | full | `multiplication:count_by_tables` | count_3s | A2 | - | - |
-| `G1|-|countonto120` BUILD | Count on to 120 | 1.NBT.A.1 | W05 W06 | partial | -; partial: `composing:hundreds_chart_fill`, `counting:number_seq_fill` | chart_120 | A6 | - | - |
+| `Y2.B1.S16` | Count in 3s | 1.NBT.A.1 | W05 W06 | full | `multiplication:count_by_tables` **8/10** | count_3s | A2 | lesson data exists | - |
+| `G1|-|countonto120` BUILD | Count on to 120 | 1.NBT.A.1 | W05 W06 | partial | `composing:chart_to_120` **8/10**; partial: `composing:hundreds_chart_fill`, `counting:number_seq_fill` | chart_120 | A6 | - | - |
 
-Build entries: `teen_structure` (option composing:teen_compose, k2); `tens_ones_group` (new composing:count_in_tens_groups, k2); `flex_partition` (new placevalue:flexible_partition, placevalue); `nl_20` (new number_sense:number_line_scales, placevalue); `compare_small` (option placevalue:compare, placevalue); `order_pictures` (option placevalue:order_least_to_greatest, placevalue, links proposal only); `count_row_end` (option multiplication:count_by_tables, operations, links proposal only); `count_3s` (new patterns:count_in_3s, algebra); `chart_120` (option composing:hundreds_chart_fill, k2).
+Build entries: `teen_structure` (option composing:teen_compose, k2); `tens_ones_group` (new composing:count_in_tens_groups, k2); `flex_partition` (new placevalue:flexible_partition, placevalue); `nl_20` (new number_sense:number_line_scales, placevalue); `compare_small` (option placevalue:compare, placevalue); `order_pictures` (option placevalue:order_least_to_greatest, placevalue, links proposal only); `count_row_end` (option multiplication:count_by_tables, operations, links proposal only); `count_3s` (new patterns:count_in_3s, algebra); `chart_120` (option composing:hundreds_chart_fill, k2, links proposal only).
 
 ### G2-Y3.B1
 
 **#3, round 1.** Grade 2 · Y3 Autumn block Y3.B1: Place value. Taught W01-W13 (start W02, week of 13–17 Sep).
 CCSS: 1.NBT.B.2, 2.MD.B.6, 2.NBT.A.1, 2.NBT.A.3, 2.NBT.A.4, 2.NBT.B.8. Shapes: A3 line, A4 pv, A6 count.
-Lanes: k2 0/2 at 8/10 · placevalue 5/10 at 8/10 · algebra 0/1 at 8/10.
+Lanes: k2 0/2 at 8/10 · placevalue 6/10 at 8/10 · algebra 1/1 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -208,10 +208,10 @@ Lanes: k2 0/2 at 8/10 · placevalue 5/10 at 8/10 · algebra 0/1 at 8/10.
 | `Y3.B1.S7` | Flexible partitioning of numbers to 1,000 | 2.NBT.A.3 | W02 | gap | - | flex_partition | A4 | - | - |
 | `Y3.B1.S8` | Hundreds, tens and ones | 2.NBT.A.1 | W02 W03 | full | `placevalue:identify` **8/10**, `placevalue:value` **8/10**, `placevalue:unit_form` **8/10** | - | A4 | lesson data exists | - |
 | `Y3.B1.S9` | Find 1, 10 or 100 more or less | 2.NBT.B.8 | W02 W03 | partial | `placevalue:more_less_100`; partial: `placevalue:more_less_100` | more_less_1_3digit | A6 | - | - |
-| `Y3.B1.S12` | Compare numbers to 1,000 | 2.NBT.A.4 | W02 W03 | full | `placevalue:compare` | - | A4 | - | - |
-| `G2|-|readandwritenumbersto1000inwordsnumeralsandexpandedform` BUILD (nearest same-domain block) | Read and write numbers to 1,000 in words, numerals and expanded form | 2.NBT.A.3 | W02 | full | `composing:number_word_form`, `placevalue:expand` **8/10**, `placevalue:combine` **8/10**, `placevalue:identify` **8/10**, `placevalue:unit_form` **8/10**, `placevalue:value` **8/10** | - | A4 | lesson data exists | g2-nbt3-read-write-1000: passed |
+| `Y3.B1.S12` | Compare numbers to 1,000 | 2.NBT.A.4 | W02 W03 | full | `placevalue:compare` **8/10** | - | A4 | lesson data exists | - |
+| `G2|-|readandwritenumbersto1000inwordsnumeralsandexpandedform` BUILD (nearest same-domain block) | Read and write numbers to 1,000 in words, numerals and expanded form | 2.NBT.A.3 | W02 | full | `composing:number_word_form` **8/10**, `placevalue:expand` **8/10**, `placevalue:combine` **8/10**, `placevalue:identify` **8/10**, `placevalue:unit_form` **8/10**, `placevalue:value` **8/10** | - | A4 | lesson data exists | g2-nbt3-read-write-1000: passed |
 | `Y3.B1.S13` | Order numbers to 1,000 | 2.NBT.A.4 | W03 | full | `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | - | A4 | - | - |
-| ~~Y3.B1.S14~~ (parked: non-ccss) | Count in 50s | 2.NBT.A.2 | W03 | full | `multiplication:count_by_tables` | count_50s | A2 | - | - |
+| ~~Y3.B1.S14~~ (parked: non-ccss) | Count in 50s | 2.NBT.A.2 | W03 | full | `multiplication:count_by_tables` **8/10** | count_50s | A2 | lesson data exists | - |
 | `Y3.B1.S3` | Number line to 100 | 2.MD.B.6, 2.NBT.A.1 | W13 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
 | `Y3.B1.S10` | Number line to 1,000 | 2.MD.B.6, 2.NBT.A.1 | W13 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
 | `Y3.B1.S11` | Estimate on a number line to 1,000 | 2.MD.B.6, 2.NBT.A.1 | W13 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
@@ -222,29 +222,29 @@ Build entries: `flex_partition` (new placevalue:flexible_partition, placevalue);
 
 **#4, round 1.** Grade 3 · Y4 Autumn block Y4.B4: Multiplication and division. Taught W01-W07 (start W03, week of 20–24 Sep).
 CCSS: 3.OA.B.5, 3.OA.B.6, 3.OA.C.7, 3.OA.D.8, 3.OA.D.9, 4.OA.B.4. Shapes: A2 fact, A5 partwhole, A7 groups, A13 story.
-Lanes: operations 3/10 at 8/10 · algebra 0/8 at 8/10 · placevalue 1/4 at 8/10.
+Lanes: operations 6/11 at 8/10 · algebra 0/8 at 8/10 · placevalue 2/4 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
-| `Y4.B4.S1` | Multiples of 3 | 3.OA.C.7, 4.OA.B.4 | W01 | full | `multiplication:count_by_tables`, `multiplication:mult_chart` | - | A2 | - | - |
-| `Y4.B4.S2` | Multiply and divide by 6 | 3.OA.B.5, 3.OA.C.7 | W01 W02 | full | `multiplication:mult_facts` **8/10**, `division:div_facts`, `multiplication:count_by_tables` | - | A2 | lesson data exists | - |
-| `Y4.B4.S3` | 6 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W02 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` | - | A2 | lesson data exists | - |
-| `Y4.B4.S4` | Multiply and divide by 9 | 3.OA.B.5, 3.OA.C.7 | W02 W03 | full | `multiplication:mult_facts` **8/10**, `division:div_facts`, `multiplication:count_by_tables` | - | A2 | lesson data exists | - |
-| `Y4.B4.S5` | 9 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W02 W03 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` | - | A2 | lesson data exists | - |
+| `Y4.B4.S1` | Multiples of 3 | 3.OA.C.7, 4.OA.B.4 | W01 | full | `multiplication:count_by_tables` **8/10**, `multiplication:mult_chart` | - | A2 | lesson data exists | - |
+| `Y4.B4.S2` | Multiply and divide by 6 | 3.OA.B.5, 3.OA.C.7 | W01 W02 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S3` | 6 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W02 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S4` | Multiply and divide by 9 | 3.OA.B.5, 3.OA.C.7 | W02 W03 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S5` | 9 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W02 W03 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
 | `Y4.B4.S6` | The 3, 6 and 9 times-tables | 3.OA.C.7, 3.OA.D.9 | W02 W03 | partial | -; partial: `multiplication:mult_chart`, `patterns:notice_patterns` | tables_links | A2 | - | - |
-| `Y4.B4.S7` | Multiply and divide by 7 | 3.OA.B.5, 3.OA.C.7 | W02 W03 | full | `multiplication:mult_facts` **8/10**, `division:div_facts`, `multiplication:count_by_tables` | - | A2 | lesson data exists | - |
-| `Y4.B4.S8` | 7 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W03 W04 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` | - | A2 | lesson data exists | - |
-| `Y4.B4.S9` | 11 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W03 W04 | full | `multiplication:mult_facts` **8/10**, `division:div_facts`, `multiplication:count_by_tables` | - | A2 | lesson data exists | - |
-| `Y4.B4.S10` | 12 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W03 W04 W05 | full | `multiplication:mult_facts` **8/10**, `division:div_facts`, `multiplication:count_by_tables` | - | A2 | lesson data exists | - |
-| `Y4.B4.S11` | Multiply by 1 and 0 | 3.OA.B.5 | W03 W04 | full | `multiplication:mult_properties`, `multiplication:mult_facts` **8/10** | - | A2 | - | - |
-| `Y4.B4.S12` | Divide a number by 1 and itself | 3.OA.B.5, 3.OA.B.6 | W04 | partial | -; partial: `multiplication:mult_properties`, `division:div_facts` | div_by_itself, mult_three | A2 | - | - |
-| `Y4.B4.S13` | Multiply three numbers | 3.OA.B.5 | W04 | gap | - | mult_three | A2 | - | - |
-| `G3|-|patternsonthemultiplicationtable` BUILD | Patterns on the multiplication table | 3.OA.D.9, 3.OA.C.7 | W04 W05 | direct | `patterns:notice_patterns`, `multiplication:mult_chart`, `multiplication:count_by_tables`, `multiplication:mult_facts` **8/10**; partial: `multiplication:mult_chart` | - | A2 | lesson data exists | g3-oa9-mult-table-patterns: passed |
+| `Y4.B4.S7` | Multiply and divide by 7 | 3.OA.B.5, 3.OA.C.7 | W02 W03 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S8` | 7 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W03 W04 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S9` | 11 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W03 W04 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S10` | 12 times-table and division facts | 3.OA.B.6, 3.OA.C.7 | W03 W04 W05 | full | `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10**, `multiplication:count_by_tables` **8/10**; partial: `multiplication:mult_facts_15`, `division:div_facts_15` | - | A2 | lesson data exists | - |
+| `Y4.B4.S11` | Multiply by 1 and 0 | 3.OA.B.5 | W03 W04 | full | `multiplication:mult_properties`, `multiplication:mult_facts` **8/10** | - | A2 | lesson data exists | - |
+| `Y4.B4.S12` | Divide a number by 1 and itself | 3.OA.B.5, 3.OA.B.6 | W04 | partial | -; partial: `multiplication:mult_properties`, `division:div_facts` | div_by_itself | A2 | - | - |
+| `Y4.B4.S13` | Multiply three numbers | 3.OA.B.5 | W04 | full | `multiplication:multiply_three_numbers` **8/10**; partial: `multiplication:mult_three_two_ways`, `multiplication:mult_three_missing_factor` | - | A2 | lesson data exists | - |
+| `G3|-|patternsonthemultiplicationtable` BUILD | Patterns on the multiplication table | 3.OA.D.9, 3.OA.C.7 | W04 W05 | direct | `patterns:notice_patterns`, `multiplication:mult_chart`, `multiplication:count_by_tables` **8/10**, `multiplication:mult_facts` **8/10**; partial: `multiplication:mult_chart` | - | A2 | lesson data exists | g3-oa9-mult-table-patterns: passed |
 | `G3|-|findtheruleinaninputoutputtable` BUILD (nearest same-domain block) | Find the rule in an input-output table | 3.OA.D.9 | W05 W06 W07 | full | `algebra:function_table_easy`, `addition:add_facts` **8/10**, `subtraction:sub_facts` **8/10**, `multiplication:mult_facts` **8/10** | - | A5 | sample passed (lessons-r4) | g3-oa9-input-output-rule: passed |
-| `G3|-|propertiesofmultiplicationcommutativeidentityanddistributive` BUILD (nearest same-domain block) | Properties of multiplication: commutative, identity and distributive | 3.OA.B.5 | W05 W06 | full | `multiplication:mult_properties`, `multiplication:arrays_groups`, `multiplication:count_by_tables`, `multiplication:mult_facts` **8/10** | - | A7 | - | g3-oa5-mult-properties: passed |
-| `G3|-|twostepwordproblemswiththefouroperations` BUILD | Two-step word problems with the four operations | 3.OA.D.8 | W05 W06 | direct | `algebra:two_step_mult_div_first`, `algebra:two_step_add_then_mult`, `algebra:two_step_add_then_div`, `algebra:two_step_letter_equation`, `algebra:two_step_estimate_check`, `algebra:multi_step_word_plain`, `multiplication:mult_word_problems_plain`, `division:div_word_problems_plain`, `placevalue:more_less_10`, `placevalue:more_less_100`, `placevalue:compare`, `placevalue:unit_form` **8/10**, `multiplication:mult_facts` **8/10**, `division:div_facts`, `subtraction:sub_facts` **8/10**; partial: `algebra:multi_step_word`, `number_ops_mixed:word_problems_mixed` | multi_step_four_ops | A13 | lesson data exists | g3-oa8-two-step-wp: critic r1 FAIL |
+| `G3|-|propertiesofmultiplicationcommutativeidentityanddistributive` BUILD (nearest same-domain block) | Properties of multiplication: commutative, identity and distributive | 3.OA.B.5 | W05 W06 | full | `multiplication:mult_properties`, `multiplication:arrays_groups`, `multiplication:count_by_tables` **8/10**, `multiplication:mult_facts` **8/10** | - | A7 | lesson data exists | g3-oa5-mult-properties: passed |
+| `G3|-|twostepwordproblemswiththefouroperations` BUILD | Two-step word problems with the four operations | 3.OA.D.8 | W05 W06 | direct | `algebra:two_step_mult_div_first`, `algebra:two_step_add_then_mult`, `algebra:two_step_add_then_div`, `algebra:two_step_letter_equation`, `algebra:two_step_estimate_check`, `algebra:multi_step_word_plain`, `multiplication:mult_word_problems_plain`, `division:div_word_problems_plain`, `placevalue:more_less_10`, `placevalue:more_less_100`, `placevalue:compare` **8/10**, `placevalue:unit_form` **8/10**, `multiplication:mult_facts` **8/10**, `division:div_facts` **8/10**, `subtraction:sub_facts` **8/10**; partial: `algebra:multi_step_word`, `number_ops_mixed:word_problems_mixed` | multi_step_four_ops | A13 | lesson data exists | g3-oa8-two-step-wp: critic r1 FAIL |
 
-Build entries: `tables_links` (new multiplication:related_tables, operations); `div_by_itself` (option division:div_facts, operations, links proposal only); `mult_three` (new multiplication:multiply_three_numbers, operations); `multi_step_four_ops` (option algebra:multi_step_word, algebra).
+Build entries: `tables_links` (new multiplication:related_tables, operations); `div_by_itself` (option division:div_facts, operations); `multi_step_four_ops` (option algebra:multi_step_word, algebra).
 
 ### G4-Y5.B3
 
@@ -274,7 +274,7 @@ Build entries: `multiples_2digit` (option number_theory:multiples, numtheory, li
 
 **#6, round 1.** Grade 5 · Y6 Autumn block Y6.B1: Place value. Taught W01-W33 (start W01, week of 6–10 Sep).
 CCSS: 4.NBT.A.2, 4.NBT.A.3, 5.NBT.A.1, 5.NBT.A.2, 6.NS.C.6, 6.NS.C.7. Shapes: A3 line, A4 pv, A6 count.
-Lanes: placevalue 0/10 at 8/10 · algebra 0/1 at 8/10 · operations 0/2 at 8/10.
+Lanes: placevalue 0/9 at 8/10 · algebra 0/1 at 8/10 · operations 0/2 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -283,7 +283,7 @@ Lanes: placevalue 0/10 at 8/10 · algebra 0/1 at 8/10 · operations 0/2 at 8/10.
 | `Y6.B1.S3` | Read and write numbers to 10,000,000 | 5.NBT.A.1, 4.NBT.A.2 | W01 | partial | -; partial: `placevalue:number_word_names`, `placevalue:pv_digit_drag` | big_numbers, vis_pv_bands_millions | A4 | - | - |
 | `Y6.B1.S4` | Powers of 10 | 5.NBT.A.2 | W01 W02 | partial | `placevalue:place_value_10x`; partial: `placevalue:place_value_10x` | value_ten_times, pv10_exponents | A4 | - | - |
 | `Y6.B1.S5` | Number line to 10,000,000 | 5.NBT.A.1 | W02 | partial | -; partial: `number_sense:place_on_number_line`, `number_sense:round_nl_hundred_thousands` | nl_20, big_numbers | A3 | - | - |
-| `Y6.B1.S6` | Compare and order any integers | 4.NBT.A.2 | W02 | partial | `integers:order_negatives`, `placevalue:compare`, `placevalue:order_least_to_greatest`; partial: `placevalue:compare`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`, `integers:compare_int`, `integers:order_negatives` | big_numbers | A4 | - | - |
+| `Y6.B1.S6` | Compare and order any integers | 4.NBT.A.2 | W02 | partial | `integers:order_negatives`, `placevalue:order_least_to_greatest`; partial: `placevalue:compare_to_ten_million`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`, `integers:compare_int`, `integers:order_negatives` | big_numbers | A4 | - | - |
 | `Y6.B1.S7` | Round any integer | 4.NBT.A.3 | W02 W03 | full | `number_sense:nearest_million`, `number_sense:nearest_100000`, `number_sense:nearest_10000`, `number_sense:nearest_1000`, `number_sense:round_sort_million` | - | A3 | - | - |
 | `Y6.B1.S8` | Negative numbers | 6.NS.C.6, 6.NS.C.7 | W32 W33 | partial | `integers:number_line_int`, `integers:compare_int`, `integers:order_negatives`; partial: `integers:number_line_int`, `integers:integer_nl_drag`, `integers:compare_int` | negative_count, vis_value_line_vertical | A6 | - | - |
 
@@ -345,13 +345,13 @@ Lanes: operations 4/21 at 8/10 · k2 0/3 at 8/10 · placevalue 0/1 at 8/10 · al
 | `Y2.B2.S20` | Compare number sentences | 1.OA.D.7 | W11 W12 | gap | - | compare_sentences | A4 | - | - |
 | `Y2.B2.S21` | Missing number problems | 1.OA.D.8 | W11 W12 | full | `addition:cloze_addition`, `subtraction:missing_add_sub` | - | A13 | - | - |
 
-Build entries: `map_change_unknown_story` (option addition:add_word_problems, operations, links proposal only); `map_compare_smaller_unknown` (option subtraction:sub_word_problems, operations, links proposal only); `bonds_100` (new addition:bonds_to_100, operations); `add_next_10` (new addition:bridge_to_next_ten, operations); `tens_any` (option addition:add_sub_10s, operations); `one_digit_addend` (option addition:add_100_mixed, operations, links proposal only); `sub_from_ten` (option subtraction:sub_100_mixed, operations, links proposal only); `compare_sentences` (new algebra:compare_number_sentences, algebra).
+Build entries: `map_change_unknown_story` (option addition:add_word_problems, operations); `map_compare_smaller_unknown` (option subtraction:sub_word_problems, operations); `bonds_100` (new addition:bonds_to_100, operations); `add_next_10` (new addition:bridge_to_next_ten, operations); `tens_any` (option addition:add_sub_10s, operations); `one_digit_addend` (option addition:add_100_mixed, operations, links proposal only); `sub_from_ten` (option subtraction:sub_100_mixed, operations, links proposal only); `compare_sentences` (new algebra:compare_number_sentences, algebra).
 
 ### G2-Y3.B2
 
 **#9, round 2.** Grade 2 · Y3 Autumn block Y3.B2: Addition and subtraction. Taught W03-W10 (start W06, week of 11–15 Oct).
 CCSS: 2.NBT.B.5, 2.NBT.B.6, 2.NBT.B.7, 2.NBT.B.8, 2.NBT.B.9, 2.OA.A.1, 2.OA.B.2, 3.NBT.A.1, 3.NBT.A.2. Shapes: A1 column, A2 fact, A4 pv, A5 partwhole, A8 fraction, A11 shape, A13 story.
-Lanes: operations 3/13 at 8/10 · placevalue 0/3 at 8/10 · algebra 0/1 at 8/10.
+Lanes: operations 3/13 at 8/10 · placevalue 0/3 at 8/10 · algebra 0/2 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -379,22 +379,22 @@ Lanes: operations 3/13 at 8/10 · placevalue 0/3 at 8/10 · algebra 0/1 at 8/10.
 | `G2|-|adduptofourtwodigitnumbers` BUILD | Add up to four two-digit numbers | 2.NBT.B.6 | W08 W09 | full | `addition:add_column_multi` | - | A4 | - | - |
 | `Y3.B2.S1` | Apply number bonds within 10 | 2.OA.B.2 | W09 | partial | `addition:add_facts` **8/10**, `subtraction:sub_facts` **8/10**; partial: `addition:add_sub_10s`, `addition:add_sub_100s` | add_sub_patterns | A5 | sample passed (lessons-r4) | - |
 | `G2|-|solveonestepwordproblemsusingbarmodels` BUILD | Solve one-step word problems using bar models | 2.OA.A.1 | W09 W10 | partial | -; partial: `addition:add_wp_100`, `subtraction:sub_wp_100` | map_change_unknown_story, map_compare_smaller_unknown | A13 | - | - |
-| `G2|-|solvetwostepwordproblemsidentifyingbothoperations` BUILD | Solve two-step word problems identifying both operations | 2.OA.A.1 | W09 W10 | full | `algebra:multi_step_word` | - | A13 | - | - |
+| `G2|-|solvetwostepwordproblemsidentifyingbothoperations` BUILD | Solve two-step word problems identifying both operations | 2.OA.A.1 | W09 W10 | full | `algebra:multi_step_word`, `algebra:multi_step_word_plain` | - | A13 | lesson data exists | - |
 
-Build entries: `more_less_1_3digit` (option placevalue:more_less_100, placevalue, links proposal only); `add_sub_patterns` (new addition:add_sub_patterns, operations); `tens_any` (option addition:add_sub_10s, operations); `hundreds_any` (option addition:add_sub_100s, operations, links proposal only); `add_next_10` (new addition:bridge_to_next_ten, operations); `cross_100` (option addition:add_sub_100s, operations); `exchange_count` (option addition:add_1k_regroup, operations, links proposal only); `two_and_three_digit` (option addition:add_1k_mixed, operations, links proposal only); `bonds_100` (new addition:bonds_to_100, operations); `estimate_1000` (option number_sense:estimate_sum, placevalue, links proposal only); `inverse_check_1000` (option subtraction:sub_check_by_adding, operations, links proposal only); `make_decisions` (new addition:choose_a_method, operations); `map_change_unknown_story` (option addition:add_word_problems, operations, links proposal only); `map_compare_smaller_unknown` (option subtraction:sub_word_problems, operations, links proposal only).
+Build entries: `more_less_1_3digit` (option placevalue:more_less_100, placevalue, links proposal only); `add_sub_patterns` (new addition:add_sub_patterns, operations); `tens_any` (option addition:add_sub_10s, operations); `hundreds_any` (option addition:add_sub_100s, operations, links proposal only); `add_next_10` (new addition:bridge_to_next_ten, operations); `cross_100` (option addition:add_sub_100s, operations); `exchange_count` (option addition:add_1k_regroup, operations, links proposal only); `two_and_three_digit` (option addition:add_1k_mixed, operations, links proposal only); `bonds_100` (new addition:bonds_to_100, operations); `estimate_1000` (option number_sense:estimate_sum, placevalue, links proposal only); `inverse_check_1000` (option subtraction:sub_check_by_adding, operations, links proposal only); `make_decisions` (new addition:choose_a_method, operations); `map_change_unknown_story` (option addition:add_word_problems, operations); `map_compare_smaller_unknown` (option subtraction:sub_word_problems, operations).
 
 ### G3-Y4.B7
 
 **#10, round 2.** Grade 3 · Y4 Spring block Y4.B7: Fractions. Taught W07-W11 (start W09, week of 8–12 Nov).
 CCSS: 3.G.A.2, 3.NF.A.1, 3.NF.A.2, 3.NF.A.3, 3.NF.A.3.A, 3.NF.A.3.B, 3.NF.A.3.C, 4.NF.A.1, 4.NF.A.2, 4.NF.B.3, 4.NF.B.3.B. Shapes: A3 line, A4 pv, A6 count, A8 fraction, A11 shape.
-Lanes: fractions 0/13 at 8/10.
+Lanes: fractions 2/15 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
 | `Y4.B7.S1` | Understand the whole | 3.NF.A.1 | W07 | partial | `composing:whole_as_fraction`, `composing:compose_whole`; partial: `composing:whole_as_fraction`, `composing:compose_whole` | whole_nn_only | A8 | - | - |
-| `Y4.B7.S2` | Count beyond 1 | 3.NF.A.1 | W07 | partial | -; partial: `composing:fraction_number_line` | frac_beyond_1, frac_count | A6 | - | - |
+| `Y4.B7.S2` | Count beyond 1 | 3.NF.A.1 | W07 | partial | -; partial: `composing:fraction_number_line`, `fractions:write_mixed_from_parts`, `fractions:name_mixed_from_model` | frac_beyond_1, frac_count | A6 | - | - |
 | `G3|-|partitionshapesintoequalareas` BUILD | Partition shapes into equal areas | 3.G.A.2 | W07 | partial | -; partial: `shapes_early:partition_shapes` | partition_draw | A11 | - | - |
-| `Y4.B7.S3` | Partition a mixed number | 3.NF.A.1, 4.NF.B.3 | W08 | gap | - | frac_beyond_1 | A4 | - | - |
+| `Y4.B7.S3` | Partition a mixed number | 3.NF.A.1, 4.NF.B.3 | W08 | full | `fractions:mixed_numbers_intro` **8/10**, `fractions:name_mixed_from_model` **8/10** | - | A4 | lesson data exists | - |
 | `Y4.B7.S4` | Number lines with mixed numbers | 3.NF.A.2 | W08 | partial | `composing:fraction_number_line`; partial: `fractions:mixed_nl_drag` | mixed_nl_read | A3 | - | - |
 | `Y4.B7.S5` | Compare and order mixed numbers | 3.NF.A.3, 4.NF.A.2 | W08 | partial | -; partial: `fractions:mixed_nl_drag` | frac_compare_gt1, frac_beyond_1 | A4 | - | - |
 | `Y3.B6.S7` (Y3 step, review) (nearest same-domain block) | Fractions on a number line | 3.NF.A.2 | W09 | full | `composing:fraction_number_line`, `fractions:graph_fractions` | - | A8 | - | - |
@@ -409,13 +409,13 @@ Lanes: fractions 0/13 at 8/10.
 | `Y4.B7.S14` | Subtract from whole amounts | 3.NF.A.1, 4.NF.B.3 | W11 | gap | - | sub_break_whole, frac_add_multi | A8 | - | - |
 | `Y4.B7.S15` | Subtract from mixed numbers | 3.NF.A.1, 4.NF.B.3 | W11 | partial | `fraction_operations:sub_mixed_like`; partial: `fraction_operations:sub_mixed_like`, `fraction_operations:sub_mixed_like_nv` | sub_break_whole | A8 | - | - |
 
-Build entries: `whole_nn_only` (option composing:whole_as_fraction, fractions, links proposal only); `frac_beyond_1` (new fractions:mixed_numbers_intro, fractions); `frac_count` (new fractions:count_in_fractions, fractions); `partition_draw` (option shapes_early:partition_shapes, geometry); `mixed_nl_read` (option fractions:mixed_nl_drag, fractions, links proposal only); `frac_compare_gt1` (option fractions:compare, fractions); `improper_mixed_dir` (option fractions:improper_mixed, fractions, links proposal only); `frac_nl_equiv` (option fractions:equiv_frac_visual, fractions); `frac_add_multi` (option fraction_operations:add_fractions_like, fractions); `frac_answer_as_is` (option fraction_operations:sub_fractions_like, fractions, links proposal only); `sub_break_whole` (option fraction_operations:sub_mixed_like, fractions).
+Build entries: `whole_nn_only` (option composing:whole_as_fraction, fractions, links proposal only); `frac_beyond_1` (option fractions:mixed_numbers_intro, fractions); `frac_count` (new fractions:count_in_fractions, fractions); `partition_draw` (option shapes_early:partition_shapes, geometry); `mixed_nl_read` (option fractions:mixed_nl_drag, fractions, links proposal only); `frac_compare_gt1` (option fractions:compare, fractions); `improper_mixed_dir` (option fractions:improper_mixed, fractions, links proposal only); `frac_nl_equiv` (option fractions:equiv_frac_visual, fractions); `frac_add_multi` (option fraction_operations:add_fractions_like, fractions); `frac_answer_as_is` (option fraction_operations:sub_fractions_like, fractions, links proposal only); `sub_break_whole` (option fraction_operations:sub_mixed_like, fractions).
 
 ### G4-Y5.B1
 
 **#11, round 2.** Grade 4 · Y5 Autumn block Y5.B1: Place value. Taught W01-W08 (start W06, week of 11–15 Oct).
 CCSS: 4.NBT.A.1, 4.NBT.A.2, 4.NBT.A.3, 4.NBT.B.5, 4.NBT.B.6, 5.NBT.A.2. Shapes: A2 fact, A3 line, A4 pv, A6 count.
-Lanes: placevalue 3/21 at 8/10.
+Lanes: placevalue 4/21 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -430,8 +430,8 @@ Lanes: placevalue 3/21 at 8/10.
 | `G4|-|multiplyanddividemultiplesof10usingbasicfactseg90x5030030` BUILD (nearest same-domain block) | Multiply and divide multiples of 10 using basic facts (e.g., 90 x 50, 300 ÷ 30) | 4.NBT.A.1, 4.NBT.B.5, 4.NBT.B.6 | W06 W07 | partial | -; partial: `multiplication:mult_zeros` | facts_times_tens | A2 | - | - |
 | `Y5.B1.S8` | Partition numbers to 1,000,000 | 4.NBT.A.2 | W07 | partial | `placevalue:expand` **8/10**, `placevalue:combine` **8/10**; partial: `placevalue:expand`, `placevalue:combine` | flex_partition | A4 | lesson data exists | - |
 | `Y5.B1.S9` | Number line to 1,000,000 | 4.NBT.A.2 | W07 | partial | -; partial: `number_sense:round_nl_hundred_thousands`, `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
-| `Y5.B1.S10` | Compare and order numbers to 100,000 | 4.NBT.A.2 | W07 | full | `placevalue:compare`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | - | A4 | - | - |
-| `Y5.B1.S11` | Compare and order numbers to 1,000,000 | 4.NBT.A.2 | W07 W08 | full | `placevalue:compare`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | - | A4 | - | - |
+| `Y5.B1.S10` | Compare and order numbers to 100,000 | 4.NBT.A.2 | W07 | full | `placevalue:compare` **8/10**, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | - | A4 | lesson data exists | - |
+| `Y5.B1.S11` | Compare and order numbers to 1,000,000 | 4.NBT.A.2 | W07 W08 | full | `placevalue:compare` **8/10**, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | - | A4 | lesson data exists | - |
 | `Y5.B1.S13` | Round within 100,000 | 4.NBT.A.3 | W08 | full | `number_sense:nearest_10000`, `number_sense:nearest_1000`, `number_sense:rounding_table`, `number_sense:round_nl_ten_thousands`, `number_sense:round_sort_10000` | - | A3 | - | - |
 | `Y5.B1.S14` | Round within 1,000,000 | 4.NBT.A.3 | W08 | full | `number_sense:nearest_100000`, `number_sense:nearest_10000`, `number_sense:round_nl_hundred_thousands`, `number_sense:round_sort_100000` | - | A3 | - | - |
 
@@ -441,16 +441,16 @@ Build entries: `vis_pv_bands_millions` (band placevalue:place_value_disks, place
 
 **#12, round 2.** Grade 5 · Y6 Autumn block Y6.B2: Addition, subtraction, multiplication and division. Taught W02-W33 (start W05, week of 4–8 Oct).
 CCSS: 3.OA.B.5, 4.NBT.A.3, 4.NBT.B.4, 4.OA.A.3, 4.OA.B.4, 5.NBT.A.1, 5.NBT.A.3.A, 5.NBT.B.5, 5.NBT.B.6, 5.OA.A.1, 5.OA.A.2, 6.EE.A.1, 6.NS.B.4. Shapes: A1 column, A2 fact, A4 pv, A5 partwhole, A8 fraction, A11 shape, A13 story.
-Lanes: operations 0/10 at 8/10 · algebra 0/6 at 8/10 · numtheory 0/4 at 8/10.
+Lanes: operations 2/12 at 8/10 · algebra 0/6 at 8/10 · numtheory 0/4 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
 | `Y6.B2.S1` | Add and subtract integers | 4.NBT.B.4 | W02 W03 | partial | `addition:add_1m_mixed`, `subtraction:sub_1m_mixed`; partial: `addition:add_1m_mixed`, `subtraction:sub_1m_mixed`, `addition:add_wp_1m`, `subtraction:sub_wp_1m` | big_numbers | A4 | - | - |
 | `Y6.B2.S7` | Multiply up to a 4-digit number by a 2-digit number | 5.NBT.B.5 | W03 | partial | `multiplication:area_model_mult_hard`; partial: `multiplication:mult_placeholder_zero`, `multiplication:area_model_mult_hard` | long_mult | A11 | - | - |
-| `Y6.B2.S8` | Solve problems with multiplication | 5.NBT.B.5, 4.OA.A.3 | W03 W04 | partial | `number_ops_mixed:word_problems_mixed`, `algebra:multi_step_word`; partial: `multiplication:mult_word_problems`, `number_ops_mixed:word_problems_mixed`, `multiplication:mult_comparison` | wp_multidigit, long_mult | A13 | - | - |
+| `Y6.B2.S8` | Solve problems with multiplication | 5.NBT.B.5, 4.OA.A.3 | W03 W04 | partial | `number_ops_mixed:word_problems_mixed`, `algebra:multi_step_word`; partial: `multiplication:mult_word_problems`, `number_ops_mixed:word_problems_mixed`, `multiplication:mult_comparison` | wp_multidigit, long_mult | A13 | lesson data exists | - |
 | `Y6.B2.S9` | Short division | 5.NBT.B.6 | W03 W04 | partial | `division:box_division_hard`, `division:div_zero_in_quotient`; partial: `division:box_division_hard`, `division:div_zero_in_quotient` | long_mult, vis_division_layouts | A1 | - | - |
 | `Y6.B2.S10` | Division using factors | 5.NBT.B.6, 3.OA.B.5 | W03 W04 | gap | - | div_factors | A2 | - | - |
-| `Y5.B5.S1` (Y5 step, review) (nearest same-domain block) | Multiply up to a 4-digit number by a 1-digit number | 5.NBT.B.5 | W04 | partial | -; partial: `multiplication:area_model_mult` | mult_4x1, long_mult | A1 | - | - |
+| `Y5.B5.S1` (Y5 step, review) (nearest same-domain block) | Multiply up to a 4-digit number by a 1-digit number | 5.NBT.B.5 | W04 | full | `multiplication:mult_4by1_column` **8/10**, `multiplication:area_model_4by1` **8/10** | long_mult | A1 | lesson data exists | - |
 | `Y6.B2.S11` | Introduction to long division | 5.NBT.B.6 | W04 W05 | full | `division:long_div_2digit`, `division:div_fix_estimate` | - | A1 | - | - |
 | `Y6.B2.S12` | Long division with remainders | 5.NBT.B.6 | W04 W05 | partial | -; partial: `division:long_div_2digit` | long_div_rem | A1 | - | - |
 | `Y6.B2.S13` | Solve problems with division | 5.NBT.B.6, 4.OA.A.3 | W05 | partial | `division:remainder_interpret`, `division:remainder_contexts`; partial: `division:remainder_interpret`, `division:remainder_contexts`, `division:div_word_problems` | wp_long_div | A13 | - | - |
@@ -462,21 +462,21 @@ Lanes: operations 0/10 at 8/10 · algebra 0/6 at 8/10 · numtheory 0/4 at 8/10.
 | `Y6.B2.S16` | Mental calculations and estimation | 5.OA.A.2, 4.NBT.A.3 | W09 W10 | partial | -; partial: `number_sense:estimate_sums_diffs`, `number_sense:estimate_products`, `number_sense:estimate_quotient` | mental_estimate | A5 | - | - |
 | `Y6.B2.S4` | Rules of divisibility | 4.OA.B.4 | W10 | partial | -; partial: `number_theory:divisibility_sort` | divisibility_rules | A5 | - | - |
 | `Y6.B2.S5` | Primes to 100 | 4.OA.B.4 | W10 | full | `number_theory:prime_composite` | - | A2 | - | - |
-| `Y6.B2.S14` | Solve multi-step problems | 4.OA.A.3 | W11 | partial | `number_ops_mixed:word_problems_mixed`, `algebra:multi_step_word`, `algebra:multi_step_word_plain`; partial: `algebra:multi_step_word`, `algebra:multi_step_word_plain`, `number_ops_mixed:word_problems_mixed` | multi_step_four_ops | A13 | - | - |
+| `Y6.B2.S14` | Solve multi-step problems | 4.OA.A.3 | W11 | partial | `number_ops_mixed:word_problems_mixed`, `algebra:multi_step_word`, `algebra:multi_step_word_plain`; partial: `algebra:multi_step_word`, `algebra:multi_step_word_plain`, `number_ops_mixed:word_problems_mixed` | multi_step_four_ops | A13 | lesson data exists | - |
 | `Y6.B2.S15` | Order of operations | 5.OA.A.1 | W11 | full | `order_of_operations:two_ops_no_paren`, `order_of_operations:three_ops_no_paren`, `order_of_operations:paren_simple`, `order_of_operations:oop_medium` | - | A8 | - | - |
 | `Y6.B2.S6` | Square and cube numbers | 6.EE.A.1 | W33 | partial | -; partial: `order_of_operations:exponents_simple` | square_cube | A11 | - | - |
 
-Build entries: `big_numbers` (option placevalue:pv_digit_drag, placevalue); `long_mult` (new multiplication:long_multiplication_4x2, operations); `wp_multidigit` (option multiplication:mult_word_problems, operations, links proposal only); `vis_division_layouts` (option division:long_div_2digit, operations); `div_factors` (new division:divide_using_factors, operations); `mult_4x1` (option multiplication:multiply, operations); `long_div_rem` (option division:long_div_2digit, operations); `wp_long_div` (option division:div_word_problems, operations, links proposal only); `known_facts` (new multiplication:reason_from_known_facts, operations); `value_ten_times` (option placevalue:value, placevalue); `thousandths_pv` (option decimals:decimal_place_value, fractions); `common_mf` (option number_theory:multiples, numtheory); `mental_estimate` (new number_sense:estimate_and_check, placevalue); `divisibility_rules` (option number_theory:divisibility_sort, numtheory); `multi_step_four_ops` (option algebra:multi_step_word, algebra); `square_cube` (new number_theory:square_and_cube_numbers, numtheory).
+Build entries: `big_numbers` (option placevalue:pv_digit_drag, placevalue); `long_mult` (new multiplication:long_multiplication_4x2, operations); `wp_multidigit` (option multiplication:mult_word_problems, operations, links proposal only); `vis_division_layouts` (option division:long_div_2digit, operations); `div_factors` (new division:divide_using_factors, operations); `long_div_rem` (option division:long_div_2digit, operations); `wp_long_div` (option division:div_word_problems, operations, links proposal only); `known_facts` (new multiplication:reason_from_known_facts, operations); `value_ten_times` (option placevalue:value, placevalue); `thousandths_pv` (option decimals:decimal_place_value, fractions); `common_mf` (option number_theory:multiples, numtheory); `mental_estimate` (new number_sense:estimate_and_check, placevalue); `divisibility_rules` (option number_theory:divisibility_sort, numtheory); `multi_step_four_ops` (option algebra:multi_step_word, algebra); `square_cube` (new number_theory:square_and_cube_numbers, numtheory).
 
 ### GK-Y1.B6
 
 **#13, round 3.** Grade K · Y1 Spring block Y1.B6: Place value (within 50). Taught W08-W23 (start W09, week of 8–12 Nov).
 CCSS: 1.NBT.A.1, 1.NBT.B.2, K.CC.A.1, K.CC.A.2, K.CC.B.4, K.NBT.A.1. Shapes: A3 line, A4 pv, A6 count, A7 groups.
-Lanes: k2 0/4 at 8/10 · algebra 0/1 at 8/10 · placevalue 0/1 at 8/10.
+Lanes: k2 1/4 at 8/10 · algebra 0/1 at 8/10 · placevalue 0/1 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
-| `Y1.B6.S1` | Count from 20 to 50 | K.CC.A.1, 1.NBT.A.1 | W08 | partial | `counting:number_seq_fill`, `composing:hundreds_chart_fill`; partial: `counting:number_seq_fill`, `composing:hundreds_chart_fill` | number_focus | A6 | - | - |
+| `Y1.B6.S1` | Count from 20 to 50 | K.CC.A.1, 1.NBT.A.1 | W08 | partial | `counting:number_seq_fill`, `composing:hundreds_chart_fill` **8/10**; partial: `counting:number_seq_fill`, `composing:hundreds_chart_fill` | number_focus | A6 | - | - |
 | `Y1.B6.S2` | 20, 30, 40 and 50 | K.CC.A.1, 1.NBT.B.2 | W08 W09 | partial | `composing:tens_foundation_visual`, `patterns:seq_10`; partial: `composing:tens_foundation_visual` | tens_name_100 | A6 | - | - |
 | `Y1.B6.S6` | The number line to 50 | K.CC.A.2, 1.NBT.A.1 | W08 W09 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
 | `Y1.B6.S7` | Estimate on a number line to 50 | K.CC.A.2, 1.NBT.A.1 | W09 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
@@ -517,25 +517,25 @@ Build entries: `shape_draw` (new shapes_early:draw_2d_shapes, geometry); `symmet
 
 **#15, round 3.** Grade 2 · Y3 Autumn block Y3.B3: Multiplication and division. Taught W09-W32 (start W11, week of 22–26 Nov).
 CCSS: 2.NBT.A.2, 2.OA.C.3, 2.OA.C.4, 3.OA.A.1, 3.OA.A.2, 3.OA.B.5, 3.OA.C.7. Shapes: A2 fact, A5 partwhole, A7 groups, A11 shape.
-Lanes: operations 1/9 at 8/10 · k2 0/1 at 8/10.
+Lanes: operations 3/9 at 8/10 · k2 0/1 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
 | `Y3.B3.S4` | Multiples of 5 and 10 | 2.NBT.A.2, 2.OA.C.4 | W09 | partial | -; partial: `number_theory:multiples` | multiples_2_5_10 | A2 | - | - |
-| `Y3.B3.S1` | Multiplication - equal groups | 2.OA.C.4, 3.OA.A.1 | W10 | full | `multiplication:arrays_groups`, `multiplication:repeated_add_to_mult` | - | A7 | - | - |
-| `Y3.B3.S2` | Use arrays | 2.OA.C.4 | W10 | full | `multiplication:arrays_groups`, `multiplication:dot_array_mult` | - | A11 | - | - |
+| `Y3.B3.S1` | Multiplication - equal groups | 2.OA.C.4, 3.OA.A.1 | W10 | full | `multiplication:arrays_groups`, `multiplication:repeated_add_to_mult` | - | A7 | lesson data exists | - |
+| `Y3.B3.S2` | Use arrays | 2.OA.C.4 | W10 | full | `multiplication:arrays_groups`, `multiplication:dot_array_mult` | - | A11 | lesson data exists | - |
 | `Y3.B3.S3` | Multiples of 2 | 2.OA.C.3, 2.OA.C.4 | W10 W11 | partial | -; partial: `number_theory:multiples` | multiples_2_5_10 | A2 | - | - |
 | `Y3.B3.S6` | Multiply by 3 | 2.OA.C.4, 3.OA.A.1, 3.OA.C.7 | W11 | full | `multiplication:mult_facts` **8/10** | - | A2 | - | - |
-| `Y3.B3.S8` | The 3 times-table | 2.OA.C.4, 3.OA.C.7 | W11 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` | - | A2 | - | - |
+| `Y3.B3.S8` | The 3 times-table | 2.OA.C.4, 3.OA.C.7 | W11 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
 | `Y3.B3.S9` | Multiply by 4 | 2.OA.C.4, 3.OA.A.1, 3.OA.C.7 | W11 | full | `multiplication:mult_facts` **8/10** | - | A2 | - | - |
-| `Y3.B3.S11` | The 4 times-table | 2.OA.C.4, 3.OA.C.7 | W11 W12 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` | - | A2 | - | - |
+| `Y3.B3.S11` | The 4 times-table | 2.OA.C.4, 3.OA.C.7 | W11 W12 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
 | `G2|-|oddandevennumbers` BUILD | Odd and even numbers | 2.OA.C.3 | W12 | partial | -; partial: `composing:odd_even`, `composing:select_even_odd` | odd_even_pairs | A5 | - | - |
 | `Y3.B3.S5` | Sharing and grouping | 3.OA.A.2 | W30 | partial | `division:div_word_problems`, `division:share_into_groups`, `division:div_sharing_word_problems`, `division:div_grouping_word_problems`; partial: `division:share_into_groups`, `division:div_word_problems` | muldiv_tables | A7 | - | - |
-| `Y3.B3.S7` | Divide by 3 | 3.OA.A.2, 3.OA.C.7 | W31 | full | `division:div_facts` | - | A2 | lesson data exists | - |
-| `Y3.B3.S10` | Divide by 4 | 3.OA.A.2, 3.OA.C.7 | W31 | full | `division:div_facts` | - | A2 | lesson data exists | - |
+| `Y3.B3.S7` | Divide by 3 | 3.OA.A.2, 3.OA.C.7 | W31 | full | `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
+| `Y3.B3.S10` | Divide by 4 | 3.OA.A.2, 3.OA.C.7 | W31 | full | `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
 | `Y3.B3.S12` | Multiply by 8 | 3.OA.A.1, 3.OA.C.7 | W31 | full | `multiplication:mult_facts` **8/10** | - | A2 | - | - |
-| `Y3.B3.S13` | Divide by 8 | 3.OA.A.2, 3.OA.C.7 | W31 | full | `division:div_facts` | - | A2 | lesson data exists | - |
-| `Y3.B3.S14` | The 8 times-table | 3.OA.C.7 | W31 W32 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` | - | A2 | - | - |
+| `Y3.B3.S13` | Divide by 8 | 3.OA.A.2, 3.OA.C.7 | W31 | full | `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
+| `Y3.B3.S14` | The 8 times-table | 3.OA.C.7 | W31 W32 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
 | `Y3.B3.S15` | The 2, 4 and 8 times-tables | 3.OA.B.5, 3.OA.C.7 | W32 | partial | -; partial: `multiplication:mult_facts` | tables_links | A2 | - | - |
 
 Build entries: `multiples_2_5_10` (option number_theory:multiples, numtheory); `odd_even_pairs` (option composing:odd_even, algebra); `muldiv_tables` (option division:missing_mult_div, operations, links proposal only); `tables_links` (new multiplication:related_tables, operations).
@@ -544,7 +544,7 @@ Build entries: `multiples_2_5_10` (option number_theory:multiples, numtheory); `
 
 **#16, round 3.** Grade 3 · Y4 Autumn block Y4.B1: Place value. Taught W11-W35 (start W13, week of 6–10 Dec).
 CCSS: 2.MD.B.6, 2.NBT.A.1, 2.NBT.A.3, 2.NBT.B.8, 3.NBT.A.1, 4.NBT.A.1, 4.NBT.A.2, 4.NBT.A.3. Shapes: A3 line, A4 pv, A6 count.
-Lanes: k2 0/1 at 8/10 · placevalue 3/18 at 8/10.
+Lanes: k2 0/1 at 8/10 · placevalue 4/18 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -563,7 +563,7 @@ Lanes: k2 0/1 at 8/10 · placevalue 3/18 at 8/10.
 | `Y4.B1.S5` | Represent numbers to 10,000 | 4.NBT.A.2 | W33 W34 | full | `placevalue:place_value_disks`, `placevalue:pv_digit_drag`, `placevalue:unit_form` **8/10** | - | A4 | lesson data exists | - |
 | `Y4.B1.S6` | Partition numbers to 10,000 | 4.NBT.A.2 | W34 | full | `placevalue:expand` **8/10**, `placevalue:combine` **8/10**, `placevalue:unit_form` **8/10** | - | A4 | lesson data exists | - |
 | `Y4.B1.S7` | Flexible partitioning of numbers to 10,000 | 4.NBT.A.2 | W34 | partial | -; partial: `placevalue:unit_form` | flex_partition | A4 | - | - |
-| `Y4.B1.S11` | Compare numbers to 10,000 | 4.NBT.A.2 | W34 W35 | full | `placevalue:compare` | - | A4 | - | - |
+| `Y4.B1.S11` | Compare numbers to 10,000 | 4.NBT.A.2 | W34 W35 | full | `placevalue:compare` **8/10** | - | A4 | lesson data exists | - |
 | `Y4.B1.S12` | Order numbers to 10,000 | 4.NBT.A.2 | W35 | full | `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least` | - | A4 | - | - |
 
 Build entries: `more_less_all` (option placevalue:more_less_100, placevalue, links proposal only); `nl_20` (new number_sense:number_line_scales, placevalue); `regroup_thousands` (option composing:base10_regroup, k2, links proposal only); `count_50s` (option patterns:count_by_step_up, algebra); `flex_partition` (new placevalue:flexible_partition, placevalue).
@@ -572,7 +572,7 @@ Build entries: `more_less_all` (option placevalue:more_less_100, placevalue, lin
 
 **#17, round 3.** Grade 4 · Y5 Autumn block Y5.B2: Addition and subtraction. Taught W01-W10 (start W09, week of 8–12 Nov).
 CCSS: 4.NBT.A.1, 4.NBT.A.3, 4.NBT.B.4, 4.OA.A.2, 4.OA.A.3, 5.NBT.A.1. Shapes: A3 line, A4 pv, A5 partwhole, A8 fraction, A13 story.
-Lanes: operations 1/9 at 8/10 · placevalue 3/10 at 8/10 · algebra 0/2 at 8/10.
+Lanes: operations 1/9 at 8/10 · placevalue 4/10 at 8/10 · algebra 0/2 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
@@ -582,10 +582,10 @@ Lanes: operations 1/9 at 8/10 · placevalue 3/10 at 8/10 · algebra 0/2 at 8/10.
 | `Y5.B2.S3` | Subtract whole numbers with more than four digits | 4.NBT.B.4 | W09 | full | `subtraction:sub_100k_regroup`, `subtraction:sub_1m_mixed`, `subtraction:sub_1m_regroup` | - | A4 | - | - |
 | `Y5.B2.S4` | Round to check answers | 4.NBT.A.3, 4.NBT.B.4 | W09 | partial | `number_sense:estimate_sums_diffs`; partial: `number_sense:estimate_sums_diffs` | estimate_big_place | A3 | - | - |
 | `Y5.B2.S5` | Inverse operations (addition and subtraction) | 4.NBT.B.4 | W09 | partial | -; partial: `subtraction:sub_check_by_adding` | inverse_check | A8 | - | - |
-| `Y5.B2.S6` | Multi-step addition and subtraction problems | 4.NBT.B.4, 4.OA.A.3 | W09 | partial | `algebra:tape_diagram`, `algebra:multi_step_word`; partial: `algebra:multi_step_word`, `algebra:tape_diagram` | multi_step_four_ops, vis_bar_family | A13 | - | - |
+| `Y5.B2.S6` | Multi-step addition and subtraction problems | 4.NBT.B.4, 4.OA.A.3 | W09 | partial | `algebra:tape_diagram`, `algebra:multi_step_word`; partial: `algebra:multi_step_word`, `algebra:tape_diagram` | multi_step_four_ops, vis_bar_family | A13 | lesson data exists | - |
 | `Y5.B2.S7` | Compare calculations | 4.NBT.B.4 | W09 W10 | partial | -; partial: `order_of_operations:compare_expressions` | compare_calcs | A4 | - | - |
 | `G4|-|multiplicativecomparisonwordproblemshowmanytimesasmanyunknownmultiplier` BUILD (nearest same-domain block) | Multiplicative comparison word problems: how many times as many? (unknown multiplier) | 4.OA.A.2 | W10 | partial | -; partial: `multiplication:mult_comparison` | comparison_unknown | A13 | - | - |
-| `G4|-|placevalue10timesandonetenthofadigitsvalue` BUILD (nearest same-domain block) | Place value: 10 times and one tenth of a digit's value | 4.NBT.A.1, 5.NBT.A.1 | W10 | full | `placevalue:ten_times_value`, `placevalue:one_tenth_value`, `placevalue:ten_times_story`, `placevalue:identify` **8/10**, `placevalue:value` **8/10**, `placevalue:place_value_10x`, `placevalue:more_less_100`, `placevalue:compare`, `multiplication:mult_facts` **8/10**, `placevalue:unit_form` **8/10**; partial: `placevalue:value`, `placevalue:place_value_10x` | value_ten_times | A4 | lesson data exists | g4-nbt1-ten-times-value: passed |
+| `G4|-|placevalue10timesandonetenthofadigitsvalue` BUILD (nearest same-domain block) | Place value: 10 times and one tenth of a digit's value | 4.NBT.A.1, 5.NBT.A.1 | W10 | full | `placevalue:ten_times_value`, `placevalue:one_tenth_value`, `placevalue:ten_times_story`, `placevalue:identify` **8/10**, `placevalue:value` **8/10**, `placevalue:place_value_10x`, `placevalue:more_less_100`, `placevalue:compare` **8/10**, `multiplication:mult_facts` **8/10**, `placevalue:unit_form` **8/10**; partial: `placevalue:value`, `placevalue:place_value_10x` | value_ten_times | A4 | lesson data exists | g4-nbt1-ten-times-value: passed |
 
 Build entries: `inverse_check` (option subtraction:sub_check_by_adding, operations); `vis_bar_family` (template division:share_into_groups, operations); `mental_add_sub` (new addition:mental_strategies, operations); `estimate_big_place` (option number_sense:estimate_sums_diffs, placevalue, links proposal only); `multi_step_four_ops` (option algebra:multi_step_word, algebra); `compare_calcs` (new algebra:compare_calculations, algebra); `comparison_unknown` (option multiplication:mult_comparison, operations, links proposal only); `value_ten_times` (option placevalue:value, placevalue).
 
@@ -619,15 +619,15 @@ Build entries: `dec_pv_within1` (option decimals:decimal_place_value, fractions)
 
 **#19, round 4.** Grade K · Y1 Summer block Y1.B12: Place value (within 100). Taught W10-W34 (start W10, week of 15–19 Nov).
 CCSS: 1.NBT.A.1, 1.NBT.B.2, 1.NBT.B.3, K.CC.A.1, K.CC.A.2. Shapes: A3 line, A4 pv, A6 count.
-Lanes: k2 0/3 at 8/10 · algebra 0/1 at 8/10 · placevalue 0/1 at 8/10.
+Lanes: k2 1/3 at 8/10 · algebra 0/1 at 8/10 · placevalue 1/1 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
-| `Y1.B12.S1` | Count from 50 to 100 | K.CC.A.1, 1.NBT.A.1 | W10 | partial | `counting:number_seq_fill`, `composing:hundreds_chart_fill`; partial: `counting:number_seq_fill`, `composing:hundreds_chart_fill` | number_focus | A6 | - | - |
+| `Y1.B12.S1` | Count from 50 to 100 | K.CC.A.1, 1.NBT.A.1 | W10 | partial | `counting:number_seq_fill`, `composing:hundreds_chart_fill` **8/10**; partial: `counting:number_seq_fill`, `composing:hundreds_chart_fill`, `composing:chart_to_120` | number_focus | A6 | - | - |
 | `Y1.B12.S2` | Tens to 100 | K.CC.A.1, 1.NBT.B.2 | W10 W11 | partial | `composing:tens_foundation_visual`, `patterns:seq_10`; partial: `composing:tens_foundation_visual` | tens_name_100 | A6 | - | - |
 | `Y1.B12.S4` | The number line to 100 | K.CC.A.2, 1.NBT.A.1 | W10 W11 | partial | -; partial: `number_sense:place_on_number_line` | nl_20 | A3 | - | - |
-| `Y1.B12.S6` | Compare numbers with the same number of tens | 1.NBT.B.2, 1.NBT.B.3 | W34 | partial | `placevalue:compare`; partial: `placevalue:compare` | compare_small | A4 | - | - |
-| `Y1.B12.S7` | Compare any two numbers | 1.NBT.B.3 | W34 | full | `placevalue:compare` | - | A4 | - | - |
+| `Y1.B12.S6` | Compare numbers with the same number of tens | 1.NBT.B.2, 1.NBT.B.3 | W34 | partial | `placevalue:compare` **8/10**; partial: `placevalue:compare` | compare_small | A4 | lesson data exists | - |
+| `Y1.B12.S7` | Compare any two numbers | 1.NBT.B.3 | W34 | full | `placevalue:compare` **8/10** | - | A4 | lesson data exists | - |
 
 Build entries: `number_focus` (option counting:count_objects, k2, links proposal only); `tens_name_100` (option composing:tens_foundation_visual, k2, links proposal only); `nl_20` (new number_sense:number_line_scales, placevalue); `compare_small` (option placevalue:compare, placevalue).
 
@@ -714,23 +714,23 @@ Build entries: `add_sub_place_units` (option addition:add_sub_100s, operations, 
 
 **#23, round 4.** Grade 4 · Y5 Spring block Y5.B5: Multiplication and division B. Taught W03-W35 (start W11, week of 22–26 Nov).
 CCSS: 4.NBT.B.5, 4.NBT.B.6, 4.OA.A.2, 4.OA.A.3, 5.NBT.B.5. Shapes: A1 column, A2 fact, A4 pv, A11 shape, A13 story.
-Lanes: operations 0/9 at 8/10 · algebra 0/1 at 8/10.
+Lanes: operations 6/12 at 8/10 · algebra 0/1 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
-| `Y5.B5.S6` | Solve problems with multiplication | 4.OA.A.3 | W03 W04 | partial | `number_ops_mixed:word_problems_mixed`, `algebra:multi_step_word`; partial: `multiplication:mult_word_problems_plain`, `number_ops_mixed:word_problems_mixed` | mult_wp_multidigit, multi_step_four_ops | A13 | - | - |
+| `Y5.B5.S6` | Solve problems with multiplication | 4.OA.A.3 | W03 W04 | partial | `number_ops_mixed:word_problems_mixed`, `algebra:multi_step_word`; partial: `multiplication:mult_word_problems_plain`, `number_ops_mixed:word_problems_mixed` | mult_wp_multidigit, multi_step_four_ops | A13 | lesson data exists | - |
 | `Y5.B5.S11` | Solve problems with multiplication and division | 4.OA.A.2, 4.OA.A.3 | W03 W05 | partial | `multiplication:mult_comparison`, `division:remainder_interpret`, `number_ops_mixed:word_problems_mixed`; partial: `number_ops_mixed:word_problems_mixed`, `multiplication:mult_comparison`, `division:remainder_interpret` | mult_wp_multidigit, multi_step_four_ops | A13 | - | - |
-| `Y5.B5.S1` | Multiply up to a 4-digit number by a 1-digit number | 4.NBT.B.5 | W11 | partial | -; partial: `multiplication:area_model_mult` | mult_4x1, long_mult | A1 | - | - |
-| `Y5.B5.S2` | Multiply a 2-digit number by a 2-digit number (area model) | 4.NBT.B.5 | W11 W12 | full | `multiplication:area_model_mult_hard` | - | A11 | - | - |
-| `Y5.B5.S3` | Multiply a 2-digit number by a 2-digit number | 4.NBT.B.5 | W11 W12 | full | `multiplication:multiply`; partial: `multiplication:mult_placeholder_zero` | - | A11 | - | - |
+| `Y5.B5.S1` | Multiply up to a 4-digit number by a 1-digit number | 4.NBT.B.5 | W11 | full | `multiplication:mult_4by1_column` **8/10**, `multiplication:area_model_4by1` **8/10** | long_mult | A1 | lesson data exists | - |
+| `Y5.B5.S2` | Multiply a 2-digit number by a 2-digit number (area model) | 4.NBT.B.5 | W11 W12 | full | `multiplication:area_model_2by2` **8/10** | - | A11 | lesson data exists | - |
+| `Y5.B5.S3` | Multiply a 2-digit number by a 2-digit number | 4.NBT.B.5 | W11 W12 | full | `multiplication:mult_2by2_standard` **8/10**; partial: `multiplication:mult_placeholder_zero` | - | A11 | lesson data exists | - |
 | `Y5.B5.S7` | Short division | 4.NBT.B.6 | W11 W12 W13 | partial | `division:box_division_hard`, `division:div_zero_in_quotient`; partial: `division:box_division_hard`, `division:divide`, `division:div_zero_in_quotient` | vis_division_layouts | A1 | - | - |
 | `Y5.B5.S8` | Divide a 4-digit number by a 1-digit number | 4.NBT.B.6 | W12 W13 | full | `division:divide`; partial: `division:box_division_hard` | long_mult | A1 | - | - |
 | `Y5.B5.S9` | Divide with remainders | 4.NBT.B.6 | W12 W13 | full | `division:divide`, `division:box_division_hard` | - | A2 | - | - |
 | `Y5.B5.S10` | Efficient division | 4.NBT.B.6 | W12 | partial | -; partial: `division:area_model_div_3by1` | long_mult, div_factors | A4 | - | - |
-| `Y5.B5.S4` | Multiply a 3-digit number by a 2-digit number | 5.NBT.B.5 | W34 | partial | `multiplication:area_model_mult_hard`, `multiplication:mult_placeholder_zero`; partial: `multiplication:mult_placeholder_zero`, `multiplication:area_model_mult_hard` | long_mult | A11 | - | - |
+| `Y5.B5.S4` | Multiply a 3-digit number by a 2-digit number | 5.NBT.B.5 | W34 | full | `multiplication:mult_3by2_standard` **8/10**, `multiplication:area_model_3by2` **8/10**; partial: `multiplication:mult_placeholder_zero` | - | A11 | lesson data exists | - |
 | `Y5.B5.S5` | Multiply a 4-digit number by a 2-digit number | 5.NBT.B.5 | W34 W35 | partial | -; partial: `multiplication:mult_placeholder_zero` | long_mult | A11 | - | - |
 
-Build entries: `mult_wp_multidigit` (option multiplication:mult_word_problems_plain, operations, links proposal only); `multi_step_four_ops` (option algebra:multi_step_word, algebra); `mult_4x1` (option multiplication:multiply, operations); `long_mult` (new multiplication:long_multiplication_4x2, operations); `vis_division_layouts` (option division:long_div_2digit, operations); `div_factors` (new division:divide_using_factors, operations).
+Build entries: `mult_wp_multidigit` (option multiplication:mult_word_problems_plain, operations, links proposal only); `multi_step_four_ops` (option algebra:multi_step_word, algebra); `long_mult` (new multiplication:long_multiplication_4x2, operations); `vis_division_layouts` (option division:long_div_2digit, operations); `div_factors` (new division:divide_using_factors, operations).
 
 ### G5-Y6.B7
 
@@ -827,7 +827,7 @@ Lanes: numtheory 0/3 at 8/10 · operations 0/12 at 8/10 · placevalue 0/1 at 8/1
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
 | `Y4.B5.S1` | Factor pairs | 3.OA.A.4, 4.OA.B.4 | W05 W06 | full | `number_theory:factors_identify`, `number_theory:factor_tchart_easy` | - | A2 | - | - |
-| `Y4.B5.S2` | Use factor pairs | 3.OA.B.5, 4.OA.B.4 | W05 W06 | partial | `number_theory:factor_links_easy`; partial: `multiplication:mult_properties`, `number_theory:factor_links_easy` | factor_pair_strategy, mult_three | A2 | - | - |
+| `Y4.B5.S2` | Use factor pairs | 3.OA.B.5, 4.OA.B.4 | W05 W06 | partial | `number_theory:factor_links_easy`; partial: `multiplication:mult_properties`, `number_theory:factor_links_easy`, `multiplication:multiply_three_numbers` | factor_pair_strategy | A2 | - | - |
 | `Y4.B5.S8` | Informal written methods for multiplication | 3.OA.B.5, 4.NBT.B.5 | W05 W06 W07 | partial | `multiplication:area_model_mult`; partial: `multiplication:area_model_mult`, `multiplication:multiply` | informal_mult, vis_array_options | A1 | - | - |
 | `Y4.B5.S11` | Divide a 2-digit number by a 1-digit number (1) | 3.OA.B.5, 4.NBT.B.6 | W06 W07 | partial | `division:box_division_easy`, `division:area_model_div_2by1`, `division:div_2by1_long`; partial: `division:area_model_div_2by1`, `division:divide`, `division:box_division_easy`, `division:div_facts_long` | div_exchange | A11 | - | - |
 | `Y4.B5.S12` | Divide a 2-digit number by a 1-digit number (2) | 3.OA.B.5, 4.NBT.B.6 | W06 W07 | partial | `division:div_remainders`, `division:box_division_easy`, `division:div_2by1_long`; partial: `division:area_model_div_2by1`, `division:divide` | div_exchange | A11 | - | - |
@@ -843,7 +843,7 @@ Lanes: numtheory 0/3 at 8/10 · operations 0/12 at 8/10 · placevalue 0/1 at 8/1
 | `Y4.B5.S10` | Multiply a 3-digit number by a 1-digit number | 4.NBT.B.5 | W36 | full | `multiplication:multiply`, `multiplication:area_model_mult` | - | A11 | - | - |
 | `Y4.B5.S13` | Divide a 3-digit number by a 1-digit number | 4.NBT.B.6 | W36 | full | `division:divide`, `division:box_division_hard`, `division:area_model_div_3by1` | - | A11 | - | - |
 
-Build entries: `factor_pair_strategy` (option multiplication:mult_properties, operations, links proposal only); `mult_three` (new multiplication:multiply_three_numbers, operations); `informal_mult` (new multiplication:partition_multiply, operations); `vis_array_options` (option multiplication:dot_array_mult, operations); `div_exchange` (option division:divide, operations, links proposal only); `correspondence` (new multiplication:correspondence_problems, operations); `tables_links` (new multiplication:related_tables, operations); `scaled_fact_family` (option multiplication:mult_zeros, operations, links proposal only).
+Build entries: `factor_pair_strategy` (option multiplication:mult_properties, operations, links proposal only); `informal_mult` (new multiplication:partition_multiply, operations); `vis_array_options` (option multiplication:dot_array_mult, operations); `div_exchange` (option division:divide, operations, links proposal only); `correspondence` (new multiplication:correspondence_problems, operations); `tables_links` (new multiplication:related_tables, operations); `scaled_fact_family` (option multiplication:mult_zeros, operations, links proposal only).
 
 ### G4-Y5.B12
 
@@ -1029,8 +1029,8 @@ Lanes: algebra 0/6 at 8/10 · operations 0/2 at 8/10 · k2 0/1 at 8/10.
 |---|---|---|---|---|---|---|---|---|---|
 | `Y1.B9.S2` | Count in 10s | K.CC.A.1, 2.NBT.A.2 | W09 W10 | partial | `patterns:seq_10`; partial: `patterns:skip_count_line` | multiples_from_0 | A2 | - | - |
 | `Y1.B9.S4` | Recognise equal groups | K.OA.A.1, 3.OA.A.1 | W19 W20 | partial | `multiplication:equal_or_unequal_groups`; partial: `multiplication:equal_or_unequal_groups` | equal_groups_early | A7 | - | - |
-| `Y1.B9.S5` | Add equal groups | K.OA.A.1, 3.OA.A.1 | W19 | full | `multiplication:arrays_groups` | - | A7 | - | - |
-| `Y1.B9.S6` | Make arrays | K.OA.A.1, 2.OA.C.4 | W20 | full | `multiplication:arrays_groups` | - | A11 | - | - |
+| `Y1.B9.S5` | Add equal groups | K.OA.A.1, 3.OA.A.1 | W19 | full | `multiplication:arrays_groups` | - | A7 | lesson data exists | - |
+| `Y1.B9.S6` | Make arrays | K.OA.A.1, 2.OA.C.4 | W20 | full | `multiplication:arrays_groups` | - | A11 | lesson data exists | - |
 | `Y1.B9.S7` | Make doubles | K.OA.A.1, 1.OA.C.6 | W20 | full | `number_sense:doubles_near_doubles`, `patterns:double` | - | A2 | - | - |
 | `Y1.B9.S1` | Count in 2s | 2.OA.C.3 | W33 | partial | `patterns:seq_2`, `patterns:skip_count_line`; partial: `patterns:skip_count_line` | multiples_from_0 | A2 | - | - |
 | `Y1.B9.S3` | Count in 5s | 2.NBT.A.2 | W33 W34 | partial | `patterns:seq_5`; partial: `patterns:skip_count_line` | multiples_from_0 | A2 | - | - |
@@ -1149,27 +1149,27 @@ Build entries: `sort_groups` (new comparing:sort_into_groups, k2); `classify_cou
 
 **#44, round 8.** Grade 1 · Y2 Spring block Y2.B5: Multiplication and division. Taught W26-W32 (start W29, week of 11–15 Apr).
 CCSS: 2.NBT.A.2, 2.OA.C.3, 2.OA.C.4, 3.OA.A.1, 3.OA.A.2, 3.OA.C.7. Shapes: A2 fact, A5 partwhole, A7 groups, A11 shape.
-Lanes: operations 1/9 at 8/10 · k2 0/1 at 8/10 · algebra 0/4 at 8/10.
+Lanes: operations 3/9 at 8/10 · k2 0/1 at 8/10 · algebra 0/4 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
-| `Y2.B5.S13` | The 10 times-table | 2.NBT.A.2, 3.OA.C.7 | W26 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` | - | A2 | - | - |
-| `Y2.B5.S15` | The 5 times-table | 2.NBT.A.2, 3.OA.C.7 | W26 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` | - | A2 | - | - |
+| `Y2.B5.S13` | The 10 times-table | 2.NBT.A.2, 3.OA.C.7 | W26 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y2.B5.S15` | The 5 times-table | 2.NBT.A.2, 3.OA.C.7 | W26 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
 | `Y2.B5.S17` | The 5 and 10 times-tables | 2.NBT.A.2, 3.OA.C.7 | W26 W27 | full | `multiplication:mult_facts` **8/10**, `multiplication:mult_chart_easy` | - | A2 | - | - |
 | `Y2.B5.S1` | Recognise equal groups | 3.OA.A.1 | W27 | full | `multiplication:equal_or_unequal_groups` | - | A7 | - | - |
 | `Y2.B5.S2` | Make equal groups | 3.OA.A.1 | W28 | gap | - | equal_groups_early | A7 | - | - |
-| `Y2.B5.S3` | Add equal groups | 2.OA.C.4, 3.OA.A.1 | W28 | full | `multiplication:arrays_groups`, `multiplication:repeated_add_to_mult` | - | A7 | - | - |
+| `Y2.B5.S3` | Add equal groups | 2.OA.C.4, 3.OA.A.1 | W28 | full | `multiplication:arrays_groups`, `multiplication:repeated_add_to_mult` | - | A7 | lesson data exists | - |
 | `Y2.B5.S4` | Introduce the multiplication symbol | 3.OA.A.1 | W28 | full | `multiplication:repeated_add_to_mult` | - | A5 | - | - |
-| `Y2.B5.S5` | Multiplication sentences | 3.OA.A.1 | W28 W29 | full | `multiplication:arrays_groups`, `multiplication:nl_mult` | - | A5 | - | - |
-| `Y2.B5.S6` | Use arrays | 2.OA.C.4, 3.OA.A.1 | W29 | full | `multiplication:arrays_groups`, `multiplication:dot_array_mult` | - | A11 | - | - |
+| `Y2.B5.S5` | Multiplication sentences | 3.OA.A.1 | W28 W29 | full | `multiplication:arrays_groups`, `multiplication:nl_mult` | - | A5 | lesson data exists | - |
+| `Y2.B5.S6` | Use arrays | 2.OA.C.4, 3.OA.A.1 | W29 | full | `multiplication:arrays_groups`, `multiplication:dot_array_mult` | - | A11 | lesson data exists | - |
 | `Y2.B5.S7` | Make equal groups – grouping | 3.OA.A.2 | W29 | full | `division:share_into_groups` | - | A7 | - | - |
 | `Y2.B5.S8` | Make equal groups – sharing | 3.OA.A.2 | W29 W30 | partial | -; partial: `division:share_into_groups` | share_group | A7 | - | - |
-| `Y2.B5.S9` | The 2 times-table | 2.OA.C.3, 3.OA.C.7 | W29 W30 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` | - | A2 | - | - |
-| `Y2.B5.S10` | Divide by 2 | 3.OA.A.2, 3.OA.C.7 | W30 W31 | full | `division:div_facts` | - | A2 | lesson data exists | - |
+| `Y2.B5.S9` | The 2 times-table | 2.OA.C.3, 3.OA.C.7 | W29 W30 | full | `multiplication:mult_facts` **8/10**, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y2.B5.S10` | Divide by 2 | 3.OA.A.2, 3.OA.C.7 | W30 W31 | full | `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
 | `Y2.B5.S11` | Doubling and halving | 2.OA.C.3, 3.OA.A.1, 3.OA.A.2 | W30 W31 | full | `patterns:double`, `patterns:halve` | - | A5 | - | - |
 | `Y2.B5.S12` | Odd and even numbers | 2.OA.C.3 | W30 W31 | full | `composing:odd_even`, `composing:select_even_odd` | - | A5 | - | - |
-| `Y2.B5.S14` | Divide by 10 | 3.OA.A.2, 3.OA.C.7 | W31 W32 | full | `division:div_facts` | - | A2 | lesson data exists | - |
-| `Y2.B5.S16` | Divide by 5 | 3.OA.A.2, 3.OA.C.7 | W31 W32 | full | `division:div_facts` | - | A2 | lesson data exists | - |
+| `Y2.B5.S14` | Divide by 10 | 3.OA.A.2, 3.OA.C.7 | W31 W32 | full | `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
+| `Y2.B5.S16` | Divide by 5 | 3.OA.A.2, 3.OA.C.7 | W31 W32 | full | `division:div_facts` **8/10** | - | A2 | lesson data exists | - |
 
 Build entries: `equal_groups_early` (new multiplication:make_equal_groups, operations); `share_group` (new division:share_and_group_early, operations).
 
@@ -1298,7 +1298,7 @@ Lanes: timemoney 0/8 at 8/10.
 | `Y2.B4.S4` | Select money (US: dollars & cents) | 2.MD.C.8 | W33 | partial | `measurement:make_change_least_coins`; partial: `measurement:make_change_least_coins` | make_amount_notes | A10 | - | - |
 | `Y2.B4.S7` | Calculate with money | 2.MD.C.8 | W33 W34 | partial | `measurement:money`, `measurement:enough_money`; partial: `measurement:money` | money_difference | A10 | - | - |
 | `Y2.B4.S8` | Make a pound | 2.MD.C.8 | W34 | partial | -; partial: `measurement:equiv_coin_sets` | money_uk | A10 | - | - |
-| `Y2.B4.S10` | Two-step problems (US: dollars & cents) | 2.MD.C.8, 2.OA.A.1 | W34 W35 | gap | - | money_2step | A13 | - | - |
+| `Y2.B4.S10` | Two-step problems (US: dollars & cents) | 2.MD.C.8, 2.OA.A.1 | W34 W35 | partial | -; partial: `algebra:multi_step_word`, `algebra:multi_step_word_plain` | money_2step | A13 | - | - |
 
 Build entries: `money_difference` (option measurement:money, timemoney, links proposal only); `money_uk` (option measurement:money_count, timemoney); `make_amount_notes` (option measurement:equiv_coin_sets, timemoney, links proposal only); `money_2step` (new measurement:money_two_step, timemoney).
 
@@ -1420,12 +1420,12 @@ Build entries: `compare_measures` (new measurement:compare_measures, measurement
 
 **#57, round 10.** Grade 2 · Y3 Spring block Y3.B4: Multiplication and division B. Taught W09-W34 (start W32, week of 2–6 May).
 CCSS: 2.NBT.A.2, 2.OA.C.4, 3.NBT.A.3, 3.OA.A.1, 3.OA.A.2, 3.OA.A.3, 3.OA.B.5, 3.OA.B.6, 3.OA.C.7, 4.NBT.B.5, 4.NBT.B.6, 4.OA.A.1. Shapes: A2 fact, A5 partwhole, A6 count, A11 shape.
-Lanes: operations 0/15 at 8/10.
+Lanes: operations 1/15 at 8/10.
 
 | Lesson | Title | CCSS | Weeks | Verdict | Skills (8/10 marked) | Build entries | Shape | Short | Long |
 |---|---|---|---|---|---|---|---|---|---|
-| `Y3.B4.S1` | Multiples of 10 | 2.NBT.A.2, 3.NBT.A.3 | W09 | full | `multiplication:mult_zeros`, `multiplication:count_by_tables` | - | A2 | - | - |
-| `Y3.B4.S3` | Reasoning about multiplication | 2.OA.C.4, 3.OA.B.5 | W12 | partial | `multiplication:mult_properties`; partial: `multiplication:mult_properties` | props_tables | A5 | - | - |
+| `Y3.B4.S1` | Multiples of 10 | 2.NBT.A.2, 3.NBT.A.3 | W09 | full | `multiplication:mult_zeros`, `multiplication:count_by_tables` **8/10** | - | A2 | lesson data exists | - |
+| `Y3.B4.S3` | Reasoning about multiplication | 2.OA.C.4, 3.OA.B.5 | W12 | partial | `multiplication:mult_properties`; partial: `multiplication:mult_properties` | props_tables | A5 | lesson data exists | - |
 | `Y3.B4.S2` | Related calculations | 3.NBT.A.3, 3.OA.B.5 | W30 | partial | `multiplication:mult_zeros`, `multiplication:mult_multiples_of_ten`; partial: `multiplication:mult_zeros` | zeros_tables | A5 | - | - |
 | `Y3.B4.S7` | Divide a 2-digit number by a 1-digit number - no exchange | 3.OA.A.2, 4.NBT.B.6 | W32 | partial | `division:box_division_easy`, `division:area_model_div_2by1`, `division:div_2by1_long`; partial: `division:box_division_easy` | exchange_count | A11 | - | - |
 | `Y3.B4.S8` | Divide a 2-digit number by a 1-digit number - flexible partitioning | 3.OA.A.2, 4.NBT.B.6 | W32 | full | `division:area_model_div_2by1` | - | A11 | - | - |
@@ -1864,12 +1864,12 @@ Build entries: `negative_count` (new integers:count_through_zero, operations); `
 
 | Lane | Skills | at 8/10 | First needed by unit | Skills not yet at 8/10 (first unit) |
 |---|--:|--:|--:|---|
-| algebra | 36 | 0 | 1 | `patterns:seq_10` (1), `composing:number_word_form` (2), `patterns:seq_2` (2), `patterns:seq_5` (2), `algebra:function_table_easy` (4), `algebra:multi_step_word_plain` (4), `algebra:two_step_add_then_div` (4), `algebra:two_step_add_then_mult` (4), `algebra:two_step_estimate_check` (4), `algebra:two_step_letter_equation` (4), `algebra:two_step_mult_div_first` (4), `patterns:notice_patterns` (4), `patterns:follow_given_rule` (5), `patterns:growing_shape_patterns` (5), `patterns:number_patterns_rule` (5), `patterns:pattern_features` (5), `integers:order_negatives` (6), `number_sense:make_a_ten` (8), `algebra:multi_step_word` (9), `order_of_operations:oop_medium` (12), `order_of_operations:paren_simple` (12), `order_of_operations:three_ops_no_paren` (12), `order_of_operations:two_ops_no_paren` (12), `patterns:shape_pattern` (14), `algebra:tape_diagram` (17), `patterns:halve` (20), `number_sense:compensation` (22), `algebra:function_table_hard` (24), `algebra:solve_eq_addsub` (24), `algebra:solve_eq_multdiv` (24), `algebra:solve_eq_twostep` (24), `number_sense:doubles_near_doubles` (31), `patterns:double` (37), `patterns:skip_count_line` (37), `composing:odd_even` (44), `composing:select_even_odd` (44) |
-| k2 | 18 | 1 | 1 | `comparing:compare_groups` (1), `composing:ten_frame_build` (1), `counting:count_objects` (1), `counting:count_sequence` (1), `counting:number_seq_fill` (1), `composing:base10_build` (2), `composing:teen_compose` (2), `composing:tens_foundation_visual` (2), `composing:base10_build_hundreds` (3), `composing:ten_frame_build_teen` (7), `composing:make_ten` (8), `composing:number_bonds` (8), `composing:hundreds_chart_fill` (13), `division:share_into_groups` (15), `addition:add_5_pictures` (25), `subtraction:sub_5_pictures` (25), `comparing:compare_objects` (32) |
-| operations | 94 | 10 | 2 | `multiplication:count_by_tables` (2), `division:div_facts` (4), `division:div_word_problems_plain` (4), `multiplication:arrays_groups` (4), `multiplication:mult_chart` (4), `multiplication:mult_properties` (4), `multiplication:mult_word_problems_plain` (4), `integers:compare_int` (6), `integers:number_line_int` (6), `addition:add_10_regroup` (8), `addition:add_100_no_regroup` (8), `addition:add_100_regroup` (8), `addition:add_50_regroup` (8), `addition:add_sub_10s` (8), `addition:add_sub_fact_family` (8), `addition:add_three` (8), `addition:add_wp_100` (8), `addition:cloze_addition` (8), `addition:number_families_add` (8), `addition:number_line_add` (8), `subtraction:missing_add_sub` (8), `subtraction:number_line_sub` (8), `subtraction:sub_10_regroup` (8), `subtraction:sub_100_regroup` (8), `subtraction:sub_50_regroup` (8), `subtraction:sub_wp_100` (8), `addition:add_1k_mixed` (9), `addition:add_1k_no_regroup` (9), `addition:add_1k_regroup` (9), `addition:add_column_multi` (9), `addition:add_sub_100s` (9), `subtraction:sub_1k_mixed` (9), `subtraction:sub_1k_regroup` (9), `subtraction:sub_across_zeros` (9), `subtraction:sub_check_by_adding` (9), `addition:add_1m_mixed` (12), `division:box_division_hard` (12), `division:div_fix_estimate` (12), `division:div_zero_in_quotient` (12), `division:long_div_2digit` (12), `division:remainder_contexts` (12), `division:remainder_interpret` (12), `multiplication:area_model_mult_hard` (12), `number_ops_mixed:word_problems_mixed` (12), `subtraction:sub_1m_mixed` (12), `division:div_grouping_word_problems` (15), `division:div_sharing_word_problems` (15), `division:div_word_problems` (15), `multiplication:dot_array_mult` (15), `multiplication:repeated_add_to_mult` (15), `addition:add_100k_regroup` (17), `addition:add_1m_regroup` (17), `number_ops_mixed:missing_factor_or_addend` (17), `subtraction:sub_100k_regroup` (17), `subtraction:sub_1m_regroup` (17), `addition:add_10k_no_regroup` (22), `addition:add_10k_regroup` (22), `subtraction:sub_10k_regroup` (22), `division:divide` (23), `multiplication:mult_comparison` (23), `multiplication:mult_placeholder_zero` (23), `multiplication:multiply` (23), `addition:add_10_mixed` (25), `subtraction:nl_sub` (25), `subtraction:sub_10_mixed` (25), `addition:add_wp_1k` (28), `division:area_model_div_2by1` (28), `division:area_model_div_3by1` (28), `division:box_division_easy` (28), `division:div_2by1_long` (28), `division:div_remainders` (28), `multiplication:area_model_mult` (28), `multiplication:mult_zeros` (28), `subtraction:sub_wp_1k` (28), `addition:add_20_no_regroup` (31), `multiplication:equal_or_unequal_groups` (37), `multiplication:mult_chart_easy` (44), `multiplication:nl_mult` (44), `division:missing_mult_div` (57), `multiplication:area_model_2by1` (57), `multiplication:mult_2by1_column` (57), `multiplication:mult_div_fact_family` (57), `multiplication:mult_multiples_of_ten` (57), `integers:integer_nl_drag` (80) |
-| placevalue | 38 | 5 | 2 | `placevalue:compare` (2), `placevalue:order_greatest_to_least` (2), `placevalue:order_least_to_greatest` (2), `placevalue:more_less_100` (3), `placevalue:place_value_disks` (3), `placevalue:more_less_10` (4), `number_sense:nearest_1000` (6), `number_sense:nearest_10000` (6), `number_sense:nearest_100000` (6), `number_sense:nearest_million` (6), `number_sense:round_sort_million` (6), `placevalue:number_word_names` (6), `placevalue:place_value_10x` (6), `placevalue:pv_digit_drag` (6), `number_sense:estimate_sum` (9), `number_sense:estimate_sums_diffs` (9), `number_sense:nearest_10` (11), `number_sense:nearest_100` (11), `number_sense:round_nl_hundred_thousands` (11), `number_sense:round_nl_ten_thousands` (11), `number_sense:round_nl_thousands` (11), `number_sense:round_sort_10000` (11), `number_sense:round_sort_100000` (11), `number_sense:rounding_table` (11), `number_sense:round_sort_100` (16), `number_sense:round_sort_1000` (16), `number_sense:rounding_visual` (16), `placevalue:pv_disks_build` (16), `placevalue:one_tenth_value` (17), `placevalue:ten_times_story` (17), `placevalue:ten_times_value` (17), `decimals:round_decimals` (18), `number_sense:round_sort_tenths` (47) |
+| algebra | 36 | 1 | 1 | `patterns:seq_10` (1), `patterns:seq_2` (2), `patterns:seq_5` (2), `algebra:function_table_easy` (4), `algebra:multi_step_word_plain` (4), `algebra:two_step_add_then_div` (4), `algebra:two_step_add_then_mult` (4), `algebra:two_step_estimate_check` (4), `algebra:two_step_letter_equation` (4), `algebra:two_step_mult_div_first` (4), `patterns:notice_patterns` (4), `patterns:follow_given_rule` (5), `patterns:growing_shape_patterns` (5), `patterns:number_patterns_rule` (5), `patterns:pattern_features` (5), `integers:order_negatives` (6), `number_sense:make_a_ten` (8), `algebra:multi_step_word` (9), `order_of_operations:oop_medium` (12), `order_of_operations:paren_simple` (12), `order_of_operations:three_ops_no_paren` (12), `order_of_operations:two_ops_no_paren` (12), `patterns:shape_pattern` (14), `algebra:tape_diagram` (17), `patterns:halve` (20), `number_sense:compensation` (22), `algebra:function_table_hard` (24), `algebra:solve_eq_addsub` (24), `algebra:solve_eq_multdiv` (24), `algebra:solve_eq_twostep` (24), `number_sense:doubles_near_doubles` (31), `patterns:double` (37), `patterns:skip_count_line` (37), `composing:odd_even` (44), `composing:select_even_odd` (44) |
+| k2 | 19 | 3 | 1 | `comparing:compare_groups` (1), `composing:ten_frame_build` (1), `counting:count_objects` (1), `counting:count_sequence` (1), `counting:number_seq_fill` (1), `composing:base10_build` (2), `composing:teen_compose` (2), `composing:tens_foundation_visual` (2), `composing:base10_build_hundreds` (3), `composing:ten_frame_build_teen` (7), `composing:make_ten` (8), `composing:number_bonds` (8), `division:share_into_groups` (15), `addition:add_5_pictures` (25), `subtraction:sub_5_pictures` (25), `comparing:compare_objects` (32) |
+| operations | 100 | 19 | 2 | `division:div_word_problems_plain` (4), `multiplication:arrays_groups` (4), `multiplication:mult_chart` (4), `multiplication:mult_properties` (4), `multiplication:mult_word_problems_plain` (4), `integers:compare_int` (6), `integers:number_line_int` (6), `addition:add_10_regroup` (8), `addition:add_100_no_regroup` (8), `addition:add_100_regroup` (8), `addition:add_50_regroup` (8), `addition:add_sub_10s` (8), `addition:add_sub_fact_family` (8), `addition:add_three` (8), `addition:add_wp_100` (8), `addition:cloze_addition` (8), `addition:number_families_add` (8), `addition:number_line_add` (8), `subtraction:missing_add_sub` (8), `subtraction:number_line_sub` (8), `subtraction:sub_10_regroup` (8), `subtraction:sub_100_regroup` (8), `subtraction:sub_50_regroup` (8), `subtraction:sub_wp_100` (8), `addition:add_1k_mixed` (9), `addition:add_1k_no_regroup` (9), `addition:add_1k_regroup` (9), `addition:add_column_multi` (9), `addition:add_sub_100s` (9), `subtraction:sub_1k_mixed` (9), `subtraction:sub_1k_regroup` (9), `subtraction:sub_across_zeros` (9), `subtraction:sub_check_by_adding` (9), `addition:add_1m_mixed` (12), `division:box_division_hard` (12), `division:div_fix_estimate` (12), `division:div_zero_in_quotient` (12), `division:long_div_2digit` (12), `division:remainder_contexts` (12), `division:remainder_interpret` (12), `multiplication:area_model_mult_hard` (12), `number_ops_mixed:word_problems_mixed` (12), `subtraction:sub_1m_mixed` (12), `division:div_grouping_word_problems` (15), `division:div_sharing_word_problems` (15), `division:div_word_problems` (15), `multiplication:dot_array_mult` (15), `multiplication:repeated_add_to_mult` (15), `addition:add_100k_regroup` (17), `addition:add_1m_regroup` (17), `number_ops_mixed:missing_factor_or_addend` (17), `subtraction:sub_100k_regroup` (17), `subtraction:sub_1m_regroup` (17), `addition:add_10k_no_regroup` (22), `addition:add_10k_regroup` (22), `subtraction:sub_10k_regroup` (22), `division:divide` (23), `multiplication:mult_comparison` (23), `addition:add_10_mixed` (25), `subtraction:nl_sub` (25), `subtraction:sub_10_mixed` (25), `addition:add_wp_1k` (28), `division:area_model_div_2by1` (28), `division:area_model_div_3by1` (28), `division:box_division_easy` (28), `division:div_2by1_long` (28), `division:div_remainders` (28), `multiplication:area_model_mult` (28), `multiplication:mult_zeros` (28), `multiplication:multiply` (28), `subtraction:sub_wp_1k` (28), `addition:add_20_no_regroup` (31), `multiplication:equal_or_unequal_groups` (37), `multiplication:mult_chart_easy` (44), `multiplication:nl_mult` (44), `division:missing_mult_div` (57), `multiplication:area_model_2by1` (57), `multiplication:mult_2by1_column` (57), `multiplication:mult_div_fact_family` (57), `multiplication:mult_multiples_of_ten` (57), `integers:integer_nl_drag` (80) |
+| placevalue | 38 | 6 | 2 | `placevalue:order_greatest_to_least` (2), `placevalue:order_least_to_greatest` (2), `placevalue:more_less_100` (3), `placevalue:place_value_disks` (3), `placevalue:more_less_10` (4), `number_sense:nearest_1000` (6), `number_sense:nearest_10000` (6), `number_sense:nearest_100000` (6), `number_sense:nearest_million` (6), `number_sense:round_sort_million` (6), `placevalue:number_word_names` (6), `placevalue:place_value_10x` (6), `placevalue:pv_digit_drag` (6), `number_sense:estimate_sum` (9), `number_sense:estimate_sums_diffs` (9), `number_sense:nearest_10` (11), `number_sense:nearest_100` (11), `number_sense:round_nl_hundred_thousands` (11), `number_sense:round_nl_ten_thousands` (11), `number_sense:round_nl_thousands` (11), `number_sense:round_sort_10000` (11), `number_sense:round_sort_100000` (11), `number_sense:rounding_table` (11), `number_sense:round_sort_100` (16), `number_sense:round_sort_1000` (16), `number_sense:rounding_visual` (16), `placevalue:pv_disks_build` (16), `placevalue:one_tenth_value` (17), `placevalue:ten_times_story` (17), `placevalue:ten_times_value` (17), `decimals:round_decimals` (18), `number_sense:round_sort_tenths` (47) |
 | numtheory | 11 | 0 | 5 | `number_theory:factor_links_medium` (5), `number_theory:factor_tchart_medium` (5), `number_theory:factors_identify` (5), `number_theory:list_multiples` (5), `number_theory:multiples` (5), `number_theory:prime_composite` (5), `number_theory:gcf_easy` (12), `number_theory:gcf_hard` (12), `number_theory:lcm` (12), `number_theory:factor_links_easy` (28), `number_theory:factor_tchart_easy` (28) |
-| fractions | 67 | 0 | 10 | `composing:compose_whole` (10), `composing:fraction_number_line` (10), `composing:whole_as_fraction` (10), `fraction_operations:add_mixed_like` (10), `fraction_operations:sub_frac_like_nv` (10), `fraction_operations:sub_fractions_like` (10), `fraction_operations:sub_mixed_like` (10), `fractions:equiv_frac_nv` (10), `fractions:equivalent` (10), `fractions:graph_fractions` (10), `fractions:improper_mixed` (10), `fractions:mixed_improper_visual` (10), `fractions:select_equiv_frac` (10), `decimals:add_decimal` (18), `decimals:div_decimal` (18), `decimals:div_decimal_by_whole` (18), `decimals:mult_decimal` (18), `decimals:round_thousandths` (18), `decimals:round_to_hundredth` (18), `decimals:sub_decimal` (18), `fractions:equiv_frac_visual` (20), `fractions:fraction_of_set` (20), `fractions:identify` (20), `fractions:shade_fraction` (20), `fractions:write_fraction` (20), `fraction_operations:add_frac_unlike` (30), `fraction_operations:add_frac_unlike_nv` (30), `fraction_operations:add_mixed_unlike` (30), `fraction_operations:add_mixed_unlike_nv` (30), `fraction_operations:sub_frac_unlike` (30), `fraction_operations:sub_frac_unlike_nv` (30), `fraction_operations:sub_mixed_unlike` (30), `fraction_operations:sub_mixed_unlike_nv` (30), `fractions:compare_frac_lcd` (30), `fractions:order_fractions` (30), `fractions:simplify` (30), `fraction_operations:add_frac_like_nv` (35), `fraction_operations:add_fractions_like` (35), `fraction_operations:decompose_fractions` (35), `fractions:compare` (35), `fraction_operations:div_unit_frac_nv` (36), `fraction_operations:div_unit_fraction` (36), `fraction_operations:mult_frac_frac` (36), `fraction_operations:mult_frac_frac_nv` (36), `fraction_operations:mult_frac_whole` (36), `fraction_operations:mult_frac_whole_nv` (36), `fraction_operations:unit_frac_div_whole` (36), `fractions:fraction_of_set_hard` (36), `fractions:fraction_of_set_hard_nv` (36), `fractions:fraction_of_set_nv` (41), `conversions:d_to_f` (47), `conversions:d_to_p` (47), `conversions:f_to_d` (47), `conversions:f_to_p` (47), `conversions:order_fdp` (47), `conversions:p_to_d` (47), `conversions:p_to_f` (47), `conversions:percent_visual` (47), `decimals:compare_decimal` (47), `decimals:compare_thousandths` (47), `decimals:decimal_nl_drag` (47), `decimals:order_decimals` (47), `fraction_operations:frac_10_100` (47), `conversions:find_whole_from_pct` (75), `conversions:percent_of_number` (75), `fraction_operations:frac_as_div_nv` (75), `fraction_operations:frac_as_division` (75) |
+| fractions | 69 | 2 | 10 | `composing:compose_whole` (10), `composing:fraction_number_line` (10), `composing:whole_as_fraction` (10), `fraction_operations:add_mixed_like` (10), `fraction_operations:sub_frac_like_nv` (10), `fraction_operations:sub_fractions_like` (10), `fraction_operations:sub_mixed_like` (10), `fractions:equiv_frac_nv` (10), `fractions:equivalent` (10), `fractions:graph_fractions` (10), `fractions:improper_mixed` (10), `fractions:mixed_improper_visual` (10), `fractions:select_equiv_frac` (10), `decimals:add_decimal` (18), `decimals:div_decimal` (18), `decimals:div_decimal_by_whole` (18), `decimals:mult_decimal` (18), `decimals:round_thousandths` (18), `decimals:round_to_hundredth` (18), `decimals:sub_decimal` (18), `fractions:equiv_frac_visual` (20), `fractions:fraction_of_set` (20), `fractions:identify` (20), `fractions:shade_fraction` (20), `fractions:write_fraction` (20), `fraction_operations:add_frac_unlike` (30), `fraction_operations:add_frac_unlike_nv` (30), `fraction_operations:add_mixed_unlike` (30), `fraction_operations:add_mixed_unlike_nv` (30), `fraction_operations:sub_frac_unlike` (30), `fraction_operations:sub_frac_unlike_nv` (30), `fraction_operations:sub_mixed_unlike` (30), `fraction_operations:sub_mixed_unlike_nv` (30), `fractions:compare_frac_lcd` (30), `fractions:order_fractions` (30), `fractions:simplify` (30), `fraction_operations:add_frac_like_nv` (35), `fraction_operations:add_fractions_like` (35), `fraction_operations:decompose_fractions` (35), `fractions:compare` (35), `fraction_operations:div_unit_frac_nv` (36), `fraction_operations:div_unit_fraction` (36), `fraction_operations:mult_frac_frac` (36), `fraction_operations:mult_frac_frac_nv` (36), `fraction_operations:mult_frac_whole` (36), `fraction_operations:mult_frac_whole_nv` (36), `fraction_operations:unit_frac_div_whole` (36), `fractions:fraction_of_set_hard` (36), `fractions:fraction_of_set_hard_nv` (36), `fractions:fraction_of_set_nv` (41), `conversions:d_to_f` (47), `conversions:d_to_p` (47), `conversions:f_to_d` (47), `conversions:f_to_p` (47), `conversions:order_fdp` (47), `conversions:p_to_d` (47), `conversions:p_to_f` (47), `conversions:percent_visual` (47), `decimals:compare_decimal` (47), `decimals:compare_thousandths` (47), `decimals:decimal_nl_drag` (47), `decimals:order_decimals` (47), `fraction_operations:frac_10_100` (47), `conversions:find_whole_from_pct` (75), `conversions:percent_of_number` (75), `fraction_operations:frac_as_div_nv` (75), `fraction_operations:frac_as_division` (75) |
 | geometry | 42 | 0 | 14 | `angles_lines:place_symmetry_lines` (14), `angles_lines:symmetry` (14), `shapes_early:count_edges_faces_vertices` (14), `shapes_early:count_sides_vertices_2d` (14), `shapes_early:name_2d_shapes` (14), `shapes_early:name_3d_shapes` (14), `shapes_early:shape_corners_count` (14), `shapes_early:partition_shapes` (20), `area_perimeter:perimeter` (21), `area_perimeter:perimeter_grid` (21), `shapes_early:shape_positions` (26), `area_perimeter:area_unit_squares` (34), `area_perimeter:area_perimeter` (48), `area_perimeter:area_triangle` (48), `area_perimeter:volume` (48), `angles_lines:identify_lines` (51), `angles_lines:identify_angles` (53), `angles_lines:measure_angles` (53), `coordinates:coordinate_q1` (59), `coordinates:geo_translate` (59), `coordinates:translate_left_down` (59), `coordinates:translate_left_up` (59), `coordinates:translate_right_down` (59), `coordinates:translate_right_up` (59), `angles_lines:additive_angles` (60), `shapes_classify:net_identify` (60), `shapes_early:compose_hexagon` (61), `shapes_early:compose_shapes` (61), `shapes_early:shape_name_match_2d` (61), `shapes_early:shape_name_match_3d` (61), `shapes_classify:classify_quads` (64), `shapes_classify:classify_triangles` (64), `shapes_classify:hotspot_quads` (64), `area_perimeter:area` (65), `area_perimeter:area_polygon_decompose` (65), `area_perimeter:composite_shapes` (65), `coordinates:coordinate_all` (66), `coordinates:geo_reflect` (66), `coordinates:reflect_x_axis` (66), `coordinates:reflect_y_axis` (66), `coordinates:coordinates_plot_q1` (77), `coordinates:coordinates_read_q1` (77) |
 | measurement | 16 | 0 | 21 | `area_perimeter:perimeter_intro` (21), `measurement:convert_cm_to_mm` (21), `measurement:convert_m_to_cm` (21), `measurement:length_metric` (21), `shapes_early:order_objects_length` (32), `measurement:pictograph_intro` (38), `measurement:bar_graph_intro` (39), `measurement:convert_km_to_m` (40), `measurement:capacity` (42), `measurement:estimate_length` (42), `measurement:length_customary` (42), `measurement:mass_volume_liquid` (42), `measurement:unit_conversions` (42), `shapes_early:measure_nonstandard` (43), `measurement:heavier_lighter_visual` (49), `measurement:unit_conversion_word` (74) |
 | timemoney | 20 | 0 | 27 | `measurement:money` (27), `measurement:money_change` (27), `measurement:money_count` (27), `measurement:money_notation` (27), `measurement:elapsed_find_duration` (33), `measurement:elapsed_find_start` (33), `measurement:elapsed_mixed` (33), `measurement:time_1min` (33), `measurement:time_5min` (33), `measurement:time_analog_digital` (33), `measurement:time_sense` (33), `measurement:money_compare` (46), `measurement:coin_value` (50), `measurement:enough_money` (50), `measurement:equiv_coin_sets` (50), `measurement:make_change_least_coins` (50), `measurement:time_fives_ring` (62), `measurement:time_half_hour` (62), `measurement:time_hour` (62), `measurement:time_quarter` (62) |

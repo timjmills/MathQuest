@@ -176,6 +176,16 @@ export const SKILL_PRESETS = Object.freeze({
     'multiplication:area_model_4by1': { skill: 'area_model_mult', opts: { tiles: 41 } },
     'multiplication:area_model_2by2': { skill: 'area_model_mult_hard', opts: { tiles: 22 } },
     'multiplication:area_model_3by2': { skill: 'area_model_mult_hard', opts: { tiles: 23 } },
+    // 2026-11-20 (lane lf-algebra, multiply-three card Q5): both groupings (the associative property) and a missing factor are
+    // tasks of their own; mtForm stays an option of multiply_three_numbers.
+    'multiplication:mult_three_two_ways': { skill: 'multiply_three_numbers', opts: { mtForm: 'both' } },
+    'multiplication:mult_three_missing_factor': { skill: 'multiply_three_numbers', opts: { mtForm: 'missing' } },
+    // 2026-11-20 (lane lf-algebra, mixed-partition card Q7): writing the mixed number from its parts is its own task (WRM Y4.B7.S2
+    // "name the mixed number"); mnTask ones / mnForm eq / model none stay plain options.
+    'fractions:write_mixed_from_parts': { skill: 'mixed_numbers_intro', opts: { mnTask: 'compose' } },
+    // (lead ruling A18 as corrected, 2026-11-20: read the bars and write the mixed number AND its parts - mnTask 'name', a
+    // distinct task, a preset by the 10-17 rule)
+    'fractions:name_mixed_from_model': { skill: 'mixed_numbers_intro', opts: { mnTask: 'name' } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */
