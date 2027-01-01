@@ -1412,6 +1412,7 @@ export function plan(input = {}) {
         // stage draws: the Model 3, a hinted try 2, a plain try 1)
         const hsOf = (r) => rowItems(r).map((it) => { const mm = it.measured && it.measured[cols]; const ink = Number((it.footprint || {}).inkHMm); const h = mm && mm.atLevel && Number.isFinite(mm.hMm) ? drawnMm(it, cols, use.indexOf(it) < nModels ? 3 : use.indexOf(it) < Math.max(partialEnd, nModels + 1) ? 2 : 1) : mm && Number.isFinite(mm.hMm) ? mm.hMm + 1 : pg.h; return ink > 0 && tightRows([it]) ? Math.min(h, ink + CELL_PAD_MM) : h; });
         // (an ink-sized row - every item named its inkHMm and is tight - already holds no keep-out: lf-roles' koMm is not taken twice)
+        // (`modelTab`, a footprint's opt-in - common-lists: a one-column Model at L draws under its "Model" tag, so its row holds the tag too)
         const inkRow = (r) => rowItems(r).length > 0 && rowItems(r).every((it) => Number((it.footprint || {}).inkHMm) > 0 && tightRows([it]));
         // (GUIDED-CONT-HINT, lf-roles r16 F3: a hinted try that runs on to a later page - a two-step story Guided L, one try a page -
         // draws its grey hint line there too; that row takes the hint's height as page 1's does, or the line overflows the cell and
@@ -1429,7 +1430,7 @@ export function plan(input = {}) {
         const hintTabMm = !facts && !fit.span && cols > 1 && !(host.length && host.every((it) => it && it.footprint && it.footprint.guidedFitMax)) ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
         const add = (r) => (pi === 0 && nModels > 1 ? mixRowAdd(r, cols, nModels, partialEnd, pg.extra || 0, fit.hint)
             : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint + hintTabMm)
-            : (r === 0 ? Math.max(pg.extra || 0, pi === 0 && inkRow(0) ? Number((ctx.s && ctx.s.tabMm) || 6) - 1.5 : 0) : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
+            : (r === 0 ? Math.max(pg.extra || 0, pi === 0 && (inkRow(0) || (cols === 1 && ctx.size === 'L' && host.length && host.every((it) => it && it.footprint && it.footprint.modelTab))) ? Number((ctx.s && ctx.s.tabMm) || 6) - 1.5 : 0) : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
         // (guided-tight-rows, lf-roles r8a: a `tightRows` page's plain try rows - no Model, no hint - drop the label keep-out
         // the measure reserved (layout.koMm: a Guided try has no letter), so the row is its ink and pads, centred below)
         // (`noTabRoom`, a footprint's opt-in: the measure holds no keep-out, so none comes off - the rows were cut 0.7-3.3 mm short)

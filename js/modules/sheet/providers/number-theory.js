@@ -24,8 +24,6 @@ const andList = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')
 
 /** The number a page talks about: a common number that is not 1, in the middle of the row. */
 const sayNumber = (m) => { const l = m.common.filter((v) => v !== 1); return l.length ? l[Math.floor((l.length - 1) / 2)] : m.common[0]; };
-/** The factor pairs of n: "1 × 12, 2 × 6, 3 × 4". */
-const pairsOf = (n, L) => L.filter((d) => d * d <= n).map((d) => `${d} × ${n / d}`).join(', ');
 
 function sayFrame(q) {
     const m = clOf(q);
@@ -57,18 +55,18 @@ function clSteps(q) {
     const write = step(`Write the circled numbers: ${m.common.join(', ')}.`, [{ slot: 'answer', value: m.common.join(', ') }]);
     if (m.lists === 'given') {
         const [first, ...rest] = m.common;
-        const out = [step(`Look at ${first}. Is it in both lists? Yes. Circle it in both lists.`, ring([first]))];
+        // (three steps, so the whole example is one page: a Yes, a No beside the other numbers, the writing)
         const miss = m.A.find((v) => !m.common.includes(v));
-        if (miss !== undefined) out.push(step(`Look at ${miss}. Is it in both lists? No. Do not circle it.`, [{ slot: 'look', value: String(miss) }]));
-        if (rest.length) out.push(step(`Look at the other numbers. ${andList(rest)} ${rest.length === 1 ? 'is' : 'are'} in both lists. Circle ${rest.length === 1 ? 'it' : 'them'}.`, ring(rest)));
-        else out.push(step('Look at the other numbers. No other number is in both lists.'));
-        out.push(write);
-        return out;
+        const no = miss === undefined ? '' : `${miss} is in one list only. `;
+        return [
+            step(`Look at ${first}. Is it in both lists? Yes. Circle it.`, ring([first])),
+            step(rest.length ? `${no}Circle ${andList(rest)} in both lists.` : `${no}No other number is in both lists.`,
+                [...(miss === undefined ? [] : [{ slot: 'look', value: String(miss) }]), ...(rest.length ? ring(rest) : [])]),
+            write,
+        ];
     }
-    const listStep = (n, L, slot) => step(isF(m) ? `Find the pairs for ${n}: ${pairsOf(n, L)}. Write the factors in order.`
-        : `Count by ${n}s: ${L.slice(0, 3).join(', ')} ... Write 10 multiples.`, [{ slot, value: L.join(', ') }]);
     return [
-        listStep(m.a, m.A, 'l0'), listStep(m.b, m.B, 'l1'),
+        step(isF(m) ? 'Find the factor pairs. Finish both lists.' : `Count by ${m.a}s and by ${m.b}s. Finish both lists.`, [{ slot: 'l0', value: m.A.join(', ') }, { slot: 'l1', value: m.B.join(', ') }]),
         step(m.common.length === 1 ? `Circle the number in both lists: ${m.common[0]}.` : `Circle the numbers in both lists: ${andList(m.common)}.`, ring(m.common)),
         write,
     ];
@@ -168,7 +166,7 @@ registerSkill('number_theory:common_lists', {
     open: (q) => clOpen(q),
     footprint: { kind: 'common-lists', factLike: false, maxCols: 1, measure: true },
     preSkills: (sk = {}) => (taskOf(sk).startsWith('multiples')
-        ? [{ categoryId: 'multiplication', skillId: 'count_by_tables', opts: {} }, { categoryId: 'number_theory', skillId: 'list_multiples', opts: {} }]
-        : [{ categoryId: 'number_theory', skillId: 'factors_identify', opts: {} }, { categoryId: 'number_theory', skillId: 'factor_tchart_medium', opts: {} }]),
-    preSkillsWhy: 'Two: the lists are the only skill this one needs first - the factors of one number, or the multiples of one number.',
+        ? [{ categoryId: 'multiplication', skillId: 'count_by_tables', opts: {} }, { categoryId: 'multiplication', skillId: 'mult_facts', opts: {} }]
+        : [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: {} }, { categoryId: 'division', skillId: 'div_facts', opts: {} }]),
+    preSkillsWhy: 'Two: the facts the lists are made of - a factor pair is a times fact and its division, a list of multiples is counting by a number. (factors_identify and list_multiples are the nearer skills; they join when they are drawn on a kit template.)',
 });

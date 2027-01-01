@@ -512,6 +512,16 @@ export function plan(input = {}) {
         const f = fitLayout(it, steps, H, deal, m, mCont, ctx);
         if (f) { H = f.H; deal = f.deal; tightTop = true; lastTwo = f.lastTwo; late = f.late || null; lastH = f.lastH !== f.H ? f.lastH : 0; }
     }
+    // (`stateDropMm`, a footprint's opt-in - common-lists: a state before the last leaves the answer row out, so its row is that much
+    // lower, and the whole Model is one page; each row as tall as its own drawing)
+    const drop = it.footprint && it.footprint.stateDropMm ? Number(it.footprint.stateDropMm[ctx.size]) || 0 : 0;
+    // (every step one line: its band is one line tall)
+    if (drop && cols === 1 && deal.length > 1 && steps.every((t) => t.length <= 48)) { tightTop = true; H -= textH2 - (m.textPt * 1.3 * (25.4 / 72) + 4); }
+    if (drop && cols === 1 && deal.length > 1 && (steps.length - 1) * (H - drop) + H <= room1) {
+        H -= drop;
+        const more = Math.min(8, (room1 - drop - steps.length * H) / steps.length);   // (the page's spare height, shared out)
+        H += Math.max(0, more); lastH = H + drop; deal = [steps.length]; laid = true;
+    }
     if (marks && cols === 1) {
         // A COUNT ROW (marks non-null: the count-row template with the provider's traced steps) re-plans. Its candidates:
         //  - the step text on one line (critic r1 D5: every step <= 48 characters is one line across the full-width state);

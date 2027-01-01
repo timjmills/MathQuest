@@ -266,7 +266,7 @@ export function intoAnswerColumn(html, extra) {
 }
 
 /** Templates whose several answers sit in a strip or chart: the fix is the strip again, clean. */
-const REDO = new Set(['seqstrip', 'count-row', 'cloze-bank']);
+const REDO = new Set(['seqstrip', 'count-row', 'cloze-bank', 'common-lists']);
 // A template whose ink starts flush with its box (a count row's tiles) lifts the "<Name> wrote:" label a little more,
 // so the label's foot stays 2-4 mm over the ink (PT-ERR-4; ws-cell-checks PUPILTAG; lead order 5, 2026-11-13)
 const TAG_LIFT = { 'count-row': 0.5, 'function-table': 0.5 };
@@ -818,7 +818,7 @@ export function prepare(it, info = {}) {
             // parts only the picture can name).
             let zone = '';
             try {
-                zone = it.render(Object.assign({}, c, { state: c.state === 'answered' && isWrong ? 'answered' : 'blank' }), Object.assign({}, o, { prompt: false }));
+                zone = it.render(Object.assign({}, c, { state: c.state === 'answered' && isWrong ? 'answered' : 'blank' }), Object.assign({}, o, { prompt: false }, it.template === 'common-lists' ? { payload: { part: 'answer' } } : {}));
             } catch (e) { zone = ''; }
             // The zone is drawing space, not a set of scored slots: its own slot marks are dropped.
             zone = zone.replace(/\sdata-ws-slot="/g, ' data-ws-part="');
@@ -858,6 +858,13 @@ export function prepare(it, info = {}) {
         // (critic cbt r2 E6, CL-4b: a REDO item - a count row and its fix line - starts at the top of its box; centred, the row stood
         // ~16 mm under the cell's top at M (L-TOPSTART). Other kinds stay centred.)
         const vAt = kind === 'redo' ? TOP : CENTRE;
+        // (common-lists: full-width strips. The label stands on its own line over them, and the two boxes stand beside the fix - the answer
+        // strip again - under them, all from one left edge, 8 mm in, clear of the number tab)
+        if (it.template === 'common-lists') {
+            return `<div class="mq-judge mq-judge3" style="${vAt};display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:2mm;width:100%;padding-left:8mm;box-sizing:border-box">`
+                + `<div class="mq-judge-work" style="display:flex;flex-direction:column;align-items:flex-start;gap:1mm"><span class="mq-pupiltag" style="position:static">${esc(who)} ${verb}:</span>${noLeadMargin(pupilInk(body))}</div>`
+                + `<div style="display:flex;align-items:flex-end;gap:10mm">${judge}${fix.replace(/<small>[^<]*<\/small>/, '')}</div></div>`;
+        }
         return `<div class="mq-judge mq-judge3${ask}${modeCls}${drawnJudge ? ' mq-judge-drawn' : ''}"${mode ? ` data-judge-mode="${mode}"` : ''} style="--mq-jw:${Math.round(judgeMin(c.size))}mm;${vAt}${spread}">`
             + shownWork
             + judgeAt

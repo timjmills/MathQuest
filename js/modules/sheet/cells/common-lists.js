@@ -16,7 +16,9 @@
 // those circles. On screen the answer is right in any order (data-mq-set, screen-cell.js wireCellSlots).
 //
 // payload: { task: 'factors' | 'multiples', rows: [{n, list, shown: [index, ...]}, {n, list, shown}], common: [...],
-//            lists: 'given' | 'started' | 'empty', cols, widest }
+//            lists: 'given' | 'started' | 'empty', cols, widest, part }
+// `part`: 'lists' (the two lists alone) or 'answer' (the answer strip alone) - a page that prints the lists once over two answers
+// (Reason It), or the answer strip again under a finished item (Error analysis).
 //
 // Step marks (stepState): `l0` / `l1` (write that list), `ring` ("1 2": circle these in both lists), `look` (a box of each list the
 // step looks at, underlined), `answer` ("1, 2, 3, 6").
@@ -45,6 +47,8 @@ const noun = (p) => (p.task === 'multiples' ? 'multiples' : 'factors');
 const Noun = (p) => (p.task === 'multiples' ? 'Multiples' : 'Factors');
 /** The column pitch (mm) in `live` mm of line. */
 const pitchOf = (p, live = LIVE_MM) => live / colsOf(p);
+/** The digit (pt): one a size of page. Three digits at L take 22 pt, so "100" keeps 1.5 mm each side in its 17 mm box. */
+const ptOf = (p, ctx) => (sizeOf(ctx) === 'L' && !isTwin(ctx) && sizeDigits(p) > 2 ? 22 : DIGIT_PT[sizeOf(ctx)] || DIGIT_PT.L);
 const boxH = (ctx) => S(ctx).writeMm + 2;
 const longest = (p) => Math.max((p.common || []).length, ...(p.rows || []).map((r) => (r.list || []).length));
 
@@ -52,8 +56,8 @@ const longest = (p) => Math.max((p.common || []).length, ...(p.rows || []).map((
 function boxHtml(ctx, p, { slot = '', value = '', ink = null, ring = null, graded = false, first = false, pitch, label = '', heavy = false, look = null }) {
     const twin = isTwin(ctx);
     const size = sizeOf(ctx);
-    const pt = DIGIT_PT[size] || DIGIT_PT.L;
     const chars = sizeDigits(p);
+    const pt = ptOf(p, ctx);
     const colour = ink === 'trace' ? GREY : INK;
     const side = twin ? `width:max(48px, ${n2(chars * 0.56 + 0.42)}em);height:max(48px, 1.3em);` : `width:${n2(pitch)}mm;height:100%;`;
     const style = `box-sizing:border-box;flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;${side}`
@@ -99,7 +103,7 @@ export function commonListsRender(p, ctx) {
     const live = Number(ctx.cellLiveMm) > 0 ? Math.min(LIVE_MM, Number(ctx.cellLiveMm)) : LIVE_MM;
     const pitch = pitchOf(p, live);
     const wrong = state === 'wrong' ? (ctx.wrong || {}) : null;
-    const rows = (p.rows || []).map((row, r) => {
+    const rows = (p.part === 'answer' ? [] : p.rows || []).map((row, r) => {
         const list = nums(row.list);
         const shown = new Set(nums(row.shown));
         const boxes = list.map((v, i) => {
@@ -120,10 +124,12 @@ export function commonListsRender(p, ctx) {
         });
         return `<div class="cl-row">${label(ctx, `${Noun(p)} of ${row.n}`)}${strip(ctx, p, boxes, { pitch })}</div>`;
     });
-    const parts = st ? common.map((v) => (st.answer ? String(v) : '')) : shownParts(ctx, common);
+    let parts = st ? common.map((v) => (st.answer ? String(v) : '')) : shownParts(ctx, common);
+    // (an answer printed to be judged beside another: as many boxes as it has numbers - an empty box would say which is wrong)
+    if (p.part === 'answer' && state === 'wrong') parts = parts.filter((v) => v !== '');
     const answerInk = st ? st.answer : ink;
-    const answers = common.map((_, i) => ({ slot: `b${i}`, value: parts[i], ink: parts[i] !== '' ? answerInk : null, graded: true, label: `common ${noun(p).slice(0, -1)} ${i + 1} of ${common.length}` }));
-    rows.push(`<div class="cl-row">${label(ctx, `Common ${noun(p)}`)}${strip(ctx, p, answers, { heavy: true, join: true, pitch })}</div>`);
+    const answers = parts.map((v, i) => ({ slot: `b${i}`, value: v, ink: v !== '' ? answerInk : null, graded: true, label: `common ${noun(p).slice(0, -1)} ${i + 1} of ${common.length}` }));
+    if (p.part !== 'lists') rows.push(`<div class="cl-row">${label(ctx, `Common ${noun(p)}`)}${strip(ctx, p, answers, { heavy: true, join: true, pitch })}</div>`);
     const gap = isTwin(ctx) ? '16px' : `${n2(ROW_GAP[sizeOf(ctx)] || 3)}mm`;
     return root(ctx, 'cl-cell', `<div class="cl-group" style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:${gap};max-width:100%;">${rows.join('')}</div>`, { attrs: ' data-read' });
 }
@@ -148,14 +154,18 @@ function stepState(p, steps, k, ctx) {
         else if (m.slot === 'look' && m.ink === 'trace') m.value.split(/[\s,]+/).filter(Boolean).forEach((v) => st.looks.set(Number(v), m.ink));
         else if (m.slot === 'answer') st.answer = m.ink;
     }
-    return commonListsRender(p, Object.assign({}, ctx, { state: 'blank', clSteps: st }));
+    // (an example drawn step by step - a lesson page, a scripted model - leaves the answer row out until the step that writes it: one new
+    // thing a step, and three steps fit one page. A problem the pupil goes on with keeps its empty row.)
+    const frames = ctx.modelState !== undefined || ctx.step !== undefined || 'modelState' in ctx;
+    return commonListsRender(frames && !st.answer ? Object.assign({}, p, { part: 'lists' }) : p, Object.assign({}, ctx, { state: 'blank', clSteps: st }));
 }
 
 register(COMMON_LISTS_TEMPLATE, {
     render: commonListsRender,
     answerKey: commonListsKey,
     footprint(p) {
-        return { wMm: Math.ceil(longest(p) * pitchOf(p) + 4), hMm: null, measure: true, factLike: false, maxCols: 1, denseRoom: 1, inPlace: true };
+        return { wMm: Math.ceil(longest(p) * pitchOf(p) + 4), hMm: null, measure: true, factLike: false, maxCols: 1, denseRoom: 1, inPlace: true, openerFull: true, abOnce: true, guidedFitMax: true, modelTab: true,
+            stateDropMm: { S: 17, M: 17, L: 22 } };
     },
     inputs(p) {
         const out = [];

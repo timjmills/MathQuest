@@ -45,6 +45,82 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
 });
 
 export const ROUTINES = Object.freeze({
+    // ------------------------------------------------------------- Common factors and common multiples (common-lists card, 2027-01-01)
+    // Y5.B3.S2 / S4, Y6.B2.S2 / S3; 6.NS.B.4, 4.OA.B.4: two labelled lists, then the numbers in both.
+    'common-in-both-lists': {
+        archetype: 'concept',
+        casesPending: 'Built with the common-lists card (2027-01-01); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'both', text: 'A common number is in both lists.' },
+            { id: 'all', text: 'Find every common number, not only one.' },
+            { id: 'one', text: '1 is a factor of every number.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number that divides another with nothing left', picture: { kind: 'text', text: '12 = 3 × 4' } },
+            { word: 'multiple', meaning: 'a number we say when we count by another', picture: { kind: 'text', text: '3, 6, 9, 12' } },
+            { word: 'common', meaning: 'shared by two lists', picture: { kind: 'text', text: 'in both lists' } },
+        ],
+        steps: [
+            { icon: 'count', text: 'Finish both lists.' },
+            { icon: 'look', text: 'Circle the numbers in both lists.' },
+            { icon: 'write', text: 'Write the circled numbers.' },
+        ],
+        // (given lists: nothing to finish)
+        byOption: { clLists: { given: { steps: [
+            { icon: 'look', text: 'Look at a number. Is it in both lists?' },
+            { icon: 'check', text: 'Yes: circle it in both lists.' },
+            { icon: 'write', text: 'Write the circled numbers.' },
+        ] } } },
+        // (the step's name is enough: the drawing under it holds the numbers)
+        words: [{ from: '^.*$', to: '' }],
+        chant: 'In both lists? It is common.',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils write only the greatest number, or a number from one list; the chant asks the one question for every number.',
+        },
+        // (two strips of up to ten boxes are the full width of the page: every panel is one row, as tall as its own drawing)
+        chartWide: true, chartRow: false, chartMaxStates: 3, guidedRows: 1, practiceShapesBySize: { M: [[4, 1]], L: [[3, 1]] },
+        example: { match: 'both lists|circled' },
+    },
+    'common-in-given-lists': {
+        archetype: 'concept',
+        casesPending: 'Built with the common-lists card (2027-01-01); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'both', text: 'A common number is in both lists.' },
+            { id: 'all', text: 'Find every common number, not only one.' },
+            { id: 'one', text: '1 is a factor of every number.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number that divides another with nothing left', picture: { kind: 'text', text: '12 = 3 × 4' } },
+            { word: 'multiple', meaning: 'a number we say when we count by another', picture: { kind: 'text', text: '3, 6, 9, 12' } },
+            { word: 'common', meaning: 'shared by two lists', picture: { kind: 'text', text: 'in both lists' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Look at a number. Is it in both lists?' },
+            { icon: 'check', text: 'Yes: circle it in both lists.' },
+            { icon: 'write', text: 'Write the circled numbers.' },
+        ],
+        // (common_factors and common_multiples print the lists; with fewer numbers printed the pupil finishes them first)
+        byOption: { clLists: { started: { steps: [
+            { icon: 'count', text: 'Finish both lists.' },
+            { icon: 'look', text: 'Circle the numbers in both lists.' },
+            { icon: 'write', text: 'Write the circled numbers.' },
+        ] }, empty: { steps: [
+            { icon: 'count', text: 'Finish both lists.' },
+            { icon: 'look', text: 'Circle the numbers in both lists.' },
+            { icon: 'write', text: 'Write the circled numbers.' },
+        ] } } },
+        // (the step's name is enough: the drawing under it holds the numbers)
+        words: [{ from: '^.*$', to: '' }],
+        chant: 'In both lists? It is common.',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils write only the greatest number, or a number from one list; the chant asks the one question for every number.',
+        },
+        // (two strips of up to ten boxes are the full width of the page: every panel is one row, as tall as its own drawing)
+        chartWide: true, chartRow: false, chartMaxStates: 3, guidedRows: 1, practiceShapesBySize: { M: [[4, 1]], L: [[3, 1]] },
+        example: { match: 'both lists|circled' },
+    },
     // ------------------------------------------------------------- Multiply three numbers (lane lf-algebra, 2026-11-20)
     // multiply-three card (signed): Y4.B4.S13, 3.OA.B.5 associative property; lesson shape A2 / fact.
     'mult-three-easy-pair': {
@@ -626,6 +702,46 @@ export const LESSONS = Object.freeze({
             { key: 'multiplication:mult_facts', opts: { constant: [2], notation: ['across'], band: 100 }, why: 'A known times fact: the fact an array is named by.' },
         ],
         mixWith: [{ key: 'multiplication:arrays_groups', opts: { forms: [0] } }, { key: 'counting:number_seq_fill', opts: { step: 5, dir: 'forward' } }],
+    },
+    'skill:number_theory:common_lists': {
+        routine: 'common-in-both-lists',
+        practice: { skill: 'number_theory:common_lists' },
+        prereqsPending: 'common-lists card: a Warm-up of the facts its lists are made of until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'A factor pair is a times fact.' },
+            { key: 'division:div_facts', opts: {}, why: 'A factor divides the number with nothing left.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'number_theory:common_multiples', opts: {} }],
+    },
+    'skill:number_theory:common_factors': {
+        routine: 'common-in-given-lists',
+        practice: { skill: 'number_theory:common_factors' },
+        prereqsPending: 'common-lists card: a Warm-up of the facts its lists are made of until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'A factor pair is a times fact.' },
+            { key: 'division:div_facts', opts: {}, why: 'A factor divides the number with nothing left.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'number_theory:common_multiples', opts: {} }],
+    },
+    'skill:number_theory:common_factors_write_lists': {
+        routine: 'common-in-both-lists',
+        practice: { skill: 'number_theory:common_factors_write_lists' },
+        prereqsPending: 'common-lists card: a Warm-up of the facts its lists are made of until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'A factor pair is a times fact.' },
+            { key: 'division:div_facts', opts: {}, why: 'A factor divides the number with nothing left.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'number_theory:common_multiples', opts: {} }],
+    },
+    'skill:number_theory:common_multiples': {
+        routine: 'common-in-given-lists',
+        practice: { skill: 'number_theory:common_multiples' },
+        prereqsPending: 'common-lists card: a Warm-up of the facts its lists are made of until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:count_by_tables', opts: {}, why: 'A list of multiples is counting by a number.' },
+            { key: 'multiplication:mult_facts', opts: { band: 100 }, why: 'A multiple is the product of a times fact.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'number_theory:common_factors', opts: {} }],
     },
     'skill:multiplication:multiply_three_numbers': {
         routine: 'mult-three-easy-pair',
