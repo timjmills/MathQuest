@@ -25,6 +25,31 @@ export function buildNumericOptions(correct) {
     return shuffle([...opts]);
 }
 
+/** The worth of a printed choice ("1/3 × 2/2", "3 1/2", "(2 + 3) × 4", "25% × 80", "1/4 of 12"), or null when it is not a sum. */
+export function choiceWorth(label) {
+    const tok = String(label).replace(/[−–]/g, '-').replace(/\bof\b/g, '×').match(/\d+ \d+\/\d+|\d+\/\d+|\d*\.?\d+%?|\S/g) || [];
+    let i = 0;
+    const number = (t) => {
+        const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t);
+        if (m) return Number(m[1] || 0) + Number(m[2]) / Number(m[3]);
+        return /^\d*\.?\d+%?$/.test(t || '') ? parseFloat(t) / (t.endsWith('%') ? 100 : 1) : NaN;
+    };
+    const atom = () => {
+        if (tok[i] !== '(') return number(tok[i++]);
+        i++; const v = sum(); return tok[i++] === ')' ? v : NaN;
+    };
+    const prod = () => { let v = atom(); while (/^[×÷/]$/.test(tok[i] || '')) v = tok[i++] === '×' ? v * atom() : v / atom(); return v; };
+    const sum = () => { let v = prod(); while (/^[+-]$/.test(tok[i] || '')) v = tok[i++] === '+' ? v + prod() : v - prod(); return v; };
+    const v = sum();
+    return i === tok.length && Number.isFinite(v) ? v : null;
+}
+
+/** Is this wrong choice really wrong? False when it reads the same as a right choice or is worth the same (1/3 × 2/2 beside 1/2 × 2/3). */
+export function isWrongChoice(label, rightChoices) {
+    const w = choiceWorth(label);
+    return !rightChoices.some((r) => { if (r === label) return true; const v = w === null ? null : choiceWorth(r); return v !== null && Math.abs(v - w) < 1e-9; });
+}
+
 export function simplifyFraction(n, d) {
     const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
     const g = gcd(Math.abs(n), Math.abs(d));

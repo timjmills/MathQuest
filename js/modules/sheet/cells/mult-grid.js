@@ -124,6 +124,8 @@ export function factGridMini(a, b, pt = 14) {
         + `<tr>${td(`<b>${a}</b>`, 'border-right:1.5pt solid #000;')}${td(String(a * b), 'outline:1.5pt solid #000;outline-offset:-1.5mm;')}</tr></table>`;
 }
 
+/** A shade chart that names its number: every shade chart but the even-products one. */
+const asksNumber = (p) => Number(p.shade) > 0 && !p.shadeSlots;
 
 register('mult-grid', {
     render(p, ctx) {
@@ -209,8 +211,14 @@ register('mult-grid', {
                 + `${p.ruleBox.post ? `<span>${esc(p.ruleBox.post)}</span>` : ''}</div>`;
         }
         // Paper: a band above the chart keeps the cell's item letter off its corner line.
-        const scroll = isTwin(ctx) ? 'overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;' : `padding-top:${L(ctx, 4.5)};`;
-        return root(ctx, 'k2-multgrid-cell', `<div data-mq-join=", " data-mq-scroll style="${scroll}">${table}${ruleFrame}</div>`);
+        // A chart asks for its own number (the charts of a page ask for different ones), so its own line names it on paper. The
+        // screen card prints the question above the chart already; an even-products chart has no number to name.
+        // (the left pad keeps the line 2 mm clear of a wide "Model" tab) A narrow chart sits three to a row, where the
+        // whole line would run under the item's letter: it says "Multiples of 9", and the page's instruction says to shade them.
+        const ask = !isTwin(ctx) && asksNumber(p)
+            ? `<div class="k2-multgrid-ask" style="text-align:center;font-size:${P(ctx, textPt(ctx))};line-height:1.1;margin:${L(ctx, -1.25)} 0 ${L(ctx, 0.75)};padding-left:${L(ctx, 2.5)};">${cols.length > 3 ? 'Shade the multiples' : 'Multiples'} of <b>${Number(p.shade)}</b>${cols.length > 3 ? '.' : ''}</div>` : '';
+        const scroll = isTwin(ctx) ? 'overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;' : (ask ? `padding-top:${L(ctx, 0.05)};margin-bottom:${L(ctx, -1.75)};` : `padding-top:${L(ctx, 4.5)};`);   // (its own line is that band, no taller, so a page holds as many charts)
+        return root(ctx, 'k2-multgrid-cell', `<div data-mq-join=", " data-mq-scroll style="${scroll}">${ask}${table}${ruleFrame}</div>`);
     },
     answerKey(p) {
         const slots = gridSlots(p);

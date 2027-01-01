@@ -32,7 +32,7 @@
 // band; how many blanks a hundreds chart carries) are dealt across the page instead of ticked.
 // The registrations wanted are named in the wave report.
 import { state } from './state.js';
-import { dealIndex, freshDeal, pageConstant } from './page-deal.js';
+import { dealIndex, freshDeal, pageConstant, blockPermutation } from './page-deal.js';
 import { randInt, shuffle, pick } from './utils.js';
 import { MONO, MONO_STROKE } from './design-tokens.js';
 import { k2Twin, K2_SHAPES } from './sheet/index.js';
@@ -1878,7 +1878,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         ];
         // L10 (visual-quality lane 2026-10-31): the scene and the story frame are dealt at random,
         // balanced (page-deal.js), never by the item's position.
-        const scene = SCENES[dealIndex('wp10:scene', SCENES.length)];
+        let scene = SCENES[dealIndex('wp10:scene', SCENES.length)];
         // P12: `band` "Total to" 5 or 7 (read off the raw options: the plain twin is generated here
         // under the base id, whose own panel does not declare it). The default, 10, is the old deal.
         const _wpBand = state.skillOptions && typeof state.skillOptions === 'object' ? Number(state.skillOptions.band) : NaN;
@@ -1889,8 +1889,16 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // never prints 2 + 2 three times. (ws-dealer-uniform: the old deal took the total from a
         // permutation shuffled once a page, so 4 = 2 + 2 came every seventh item and 10 at one fixed
         // position in seven.)
-        const [a, b] = freshDeal(`wp10:${_wpMax}`, () => { const t = rng(4, _wpMax); const x = rng(2, t - 2); return [x, t - x]; },
+        let [a, b] = freshDeal(`wp10:${_wpMax}`, () => { const t = rng(4, _wpMax); const x = rng(2, t - 2); return [x, t - x]; },
             { sig: (p) => `${p[0]},${p[1]}`, tags: (p) => [String(p[0]), String(p[0] + p[1])], caps: [3, 3] });
+        // Totals to 5 hold three pairs (2 + 2, 2 + 3, 3 + 2): on a page each group of three items deals all three, and each
+        // pair meets every scene before it meets one again, so 12 stories are 12 different ones.
+        if (_wpMax === 5 && Number.isFinite(state.itemIndex)) {
+            const group = Math.floor(state.itemIndex / 3), round = Math.floor(group / 4);
+            const pair = blockPermutation('wp10:5:pairs', 3, group)[state.itemIndex % 3];
+            [a, b] = [[2, 2], [2, 3], [3, 2]][pair];
+            scene = SCENES[blockPermutation(`wp10:5:scenes:${pair}`, SCENES.length, round)[group % 4]];
+        }
         const sum = a + b;
         const N = scene.many;
         const FRAMES = [

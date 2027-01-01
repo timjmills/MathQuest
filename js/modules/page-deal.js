@@ -204,6 +204,22 @@ export function blockPermutation(key, n, block = 0) {
     return _consts.get(k);
 }
 
+/**
+ * The page position a RETRY asks for. A dealt choice belongs to its place, so when the page already holds what that place
+ * deals ("50 cents with the fewest coins" at the ninth), another seed deals the same problem again. Once `fixed` tries at
+ * its own place are spent, the item is asked for at later places, which deal from a fresh block. The printed page, the
+ * online worksheet and ws-maths-first all retry by this one rule.
+ */
+export function retryPlace(at, attempt, fixed) {
+    return attempt >= fixed ? at + 6 * (attempt - Math.floor(fixed) + 1) + (attempt % 5) : at;
+}
+
+/** What a "click ALL" item offers, in any order (its `ans` is only the ids of the places the right choices landed in); '' for any other item. */
+export function clickAllKey(q) {
+    if (!q || q.answerType !== 'multi-select-check' || !Array.isArray(q.options)) return '';
+    return q.options.map((o) => JSON.stringify(o && typeof o === 'object' ? Object.assign({}, o, { id: 0 }) : o)).sort().join('~');
+}
+
 /** One element of `list`, dealt under `key` (see dealIndex). */
 export function dealPick(key, list, weights = null) {
     if (!Array.isArray(list) || !list.length) return undefined;

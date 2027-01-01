@@ -101,6 +101,9 @@ These rules come from `design/IMPROVEMENT_PLAN.md` (§1.3 – §1.7, §4.3). The
    (2) *Maths first:* `ws-maths-first --skill X` is OK before a page is drawn. It deals 2,000 problems and 200 under each option value and works
    out every printed sum again with its own exact arithmetic. A story or a picture is NOT judged, and the report says how many: read those
    by hand. `ws-precritic` runs it first and stops there on FAIL. Known faults are pinned in `maths-first.json`, which may only shrink.
+   *The first 91 pinned faults are fixed (2026-12-31).* Their causes, for new generators: a "click ALL" list built from templates can print one
+   choice twice, or mark a right one wrong (1/3 × 2/2 beside 1/2 × 2/3): take wrong choices through `utils.js isWrongChoice`. A choice dealt by
+   the item's place comes back on every seed: retry with `page-deal.js retryPlace`. Two items that differ only in the drawing need a `dupKey`.
    (3) *One skill all the way, widest numbers first:* the first skill of a group is `ws-build-sheet --widest`'s widest problem on every page type at
    M and L (26 pages in 2.5 minutes for Compare Numbers). Look at every page and fix the shared causes; only then build the other skills.
    (4) *Old faults:* a round runs `ws-backtest --affected` (rows that are new, or whose check changed on the branch), never the whole table. The deploy run is unchanged.

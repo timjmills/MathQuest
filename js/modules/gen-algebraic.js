@@ -154,7 +154,8 @@ export function generateOrderOfOpsQuestion(q, mappedSkill, helpers) {
                     const aE = rng(2, 6);
                     const bE = rng(2, 6);
                     const remainder = target - aE * bE;
-                    if (remainder >= 1 && remainder <= 20) correctList.push(`${remainder} + ${aE} × ${bE}`);
+                    const made = `${remainder} + ${aE} × ${bE}`;
+                    if (remainder >= 1 && remainder <= 20 && !correctList.includes(made)) correctList.push(made);
                 }
                 if (correctList.length < 2) {
                     correctList.push(`${target} + 0`);
@@ -1464,7 +1465,7 @@ export function generatePatternsQuestion(q, mappedSkill, helpers) {
                     wrongAnswers = [
                         `Add ${factor}`,
                         `Multiply by ${factor + 1}`,
-                        `Multiply by ${Math.max(2, factor - 1)}`
+                        `Multiply by ${factor > 2 ? factor - 1 : 4}`
                     ];
                 } else {
                     factor = pick(addends);
