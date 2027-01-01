@@ -1458,6 +1458,7 @@ html body input.mq-live-wrong + button[onclick*="unifiedOrderBoxClear"] { displa
     position: absolute; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%;
     background-color: #fff; background-repeat: no-repeat; background-position: center; background-size: 12px 12px;
     border: 2px solid var(--mq-box-ok); pointer-events: none; margin: 0; padding: 0;
+    z-index: 11;     /* over the boxes: a column digit box is lifted (z-index 10) and hid half the mark */
 }
 .mq-live-badge[data-kind="ok"] {
     border-color: var(--mq-box-ok);

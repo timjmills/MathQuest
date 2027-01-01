@@ -1,5 +1,6 @@
 import { state } from './state.js';
 import { recordPracticeLog } from './storage.js';
+import { updateSkillProgress } from './progress.js';
 import { skillAllowsCalculator } from './data.js';
 import { updateSkipButton, isSkipAvailable } from './skip-rule.js';
 import {
@@ -487,10 +488,22 @@ export function flushDeferredAdaptive() {
     }
 }
 
-export function trackSkillAnswer(isCorrect, { defer = false } = {}) {
+/** The pools a queue, a shared link or a mixed review plays under: not a skill of their own. */
+const MIX_POOLS = ['custom_mixed', 'all_mixed'];
+/**
+ * Every scored answer of a practice question comes through here once, whatever its answer kind: the session row, the
+ * skill's saved progress (with its spaced review) and the adaptive ladder. checkAnswer alone passes `progress: false`:
+ * it saves the progress itself, before its verdict is drawn.
+ */
+export function trackSkillAnswer(isCorrect, { defer = false, progress = true } = {}) {
     if (!defer) flushDeferredAdaptive();
     const skillId = (state.currentQ && state.currentQ.skillId) || state.skill || 'unknown';
-    if (skillId === 'custom_mixed' || skillId === 'all_mixed') return;
+    if (MIX_POOLS.includes(skillId)) return;
+    // The skill being practised, as checkAnswer saves it; in a mix, the skill this question came from.
+    // (MAP tests and quizzes keep their own results.)
+    if (progress && !state.mapMode && !state.quizMode) {
+        updateSkillProgress(state.skill && !MIX_POOLS.includes(state.skill) ? state.skill : skillId, !!isCorrect);
+    }
     const timeMs = state.questionStartTime ? Math.max(0, Date.now() - state.questionStartTime) : 0;
     // Cap at 120s to exclude idle time
     const cappedTime = Math.min(timeMs, 120000);
@@ -1139,7 +1152,7 @@ export function checkAnswer(userAns, btnElement) {
     const helped = isCorrect && state.mapMode !== true && itemWasHelped(document.getElementById('questionCard'));
     if (helped && !(state.currentQAttempts > 0)) {
         updateSkillProgress(currentSkill, false);
-        trackSkillAnswer(false);
+        trackSkillAnswer(false, { progress: false });
         recordPracticeLog((state.currentQ && state.currentQ.skillId) || state.skill || 'unknown', false, state.questionStartTime ? Date.now() - state.questionStartTime : 0);
     }
     updateSkillProgress(currentSkill, isCorrect);
@@ -1284,7 +1297,7 @@ export function checkAnswer(userAns, btnElement) {
         }
 
         // Record attempt but do NOT advance
-        trackSkillAnswer(false, { defer: gentle });
+        trackSkillAnswer(false, { defer: gentle, progress: false });
         const logSkill = (state.currentQ && state.currentQ.skillId) || state.skill || 'unknown';
         const logTime = state.questionStartTime ? Date.now() - state.questionStartTime : 0;
         recordPracticeLog(logSkill, false, logTime);
@@ -1316,7 +1329,7 @@ export function checkAnswer(userAns, btnElement) {
     state.hasAnswered = true;
 
     // Record to practice log and session skill tracking
-    trackSkillAnswer(isCorrect);
+    trackSkillAnswer(isCorrect, { progress: false });
     const logSkill = (state.currentQ && state.currentQ.skillId) || state.skill || 'unknown';
     const logTime = state.questionStartTime ? Date.now() - state.questionStartTime : 0;
     recordPracticeLog(logSkill, isCorrect, logTime);
@@ -1466,6 +1479,10 @@ export function submitAnswer() {
                 btnElement: null,
                 showHistoryChip: false,
             });
+            if (!state.mapMode) {
+                trackSkillAnswer(false);
+                recordPracticeLog((state.currentQ && state.currentQ.skillId) || state.skill || 'unknown', false, state.questionStartTime ? Date.now() - state.questionStartTime : 0);
+            }
             const attempts = state.currentQAttempts || 1;
             if (feedback) {
                 feedback.style.display = "block";

@@ -50,6 +50,14 @@ export function resetPageDeals() {
     for (const fn of _pageResets) { try { fn(); } catch (e) { /* a reset never stops a page */ } }
 }
 
+/** Run `fn` (a look at what a skill can deal) on decks of its own: the page or run under way keeps its deal. */
+export function withOwnDeals(fn) {
+    const maps = [_decks, _cursors, _consts, _hist];
+    const kept = maps.map((m) => Array.from(m));
+    maps.forEach((m) => m.clear());
+    try { return fn(); } finally { maps.forEach((m, i) => { m.clear(); kept[i].forEach(([k, v]) => m.set(k, v)); }); }
+}
+
 /**
  * A whole number in [0, n) drawn ONCE per page from the seeded rng (at its first use after the
  * page opens). For a walk that must keep its own order down the page (neighbours never share a

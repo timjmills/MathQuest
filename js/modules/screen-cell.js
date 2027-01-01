@@ -36,6 +36,8 @@ import {
     withSupports, supportOpKey as opKey,
 } from './sheet/index.js';
 import { SKILLS } from './data.js';
+import { withOwnDeals } from './page-deal.js';
+import { ANSWER_WIDTHS } from './answer-widths.js';
 import { VOCAB_WORDS, vocabExplainLine, vocabHowSteps } from './sheet/lesson-pages/vocab-words.js';
 
 export const INK = '#000000';
@@ -201,10 +203,48 @@ export function instructionForKind(k) {
     return { '+': 'Add.', '-': 'Subtract.', '*': 'Multiply.', '/': 'Divide.' }[k.op] || '';
 }
 
-/** Blank width in digits for the answer of an item (SL-2 uses the section's longest answer). */
-export function answerDigits(q) {
-    const s = String(q && q.ans != null ? q.ans : '').replace(/,/g, '');
-    return Math.max(2, Math.min(12, s.length || 2));
+const _ansLen = (q) => String(q && q.ans != null ? q.ans : '').replace(/,/g, '').length;
+const _ansNumeric = (q) => !!q && ((q.answerType || 'number') === 'number' || typeof q.ans === 'number');
+const WIDEST = new Map();             // skill + options + range -> the longest answer it deals, in characters
+const WIDEST_DEALS = 40;
+/**
+ * SL-2 on screen: the longest answer the item's SKILL deals, so the width of the one answer place never says how many
+ * digits this answer has. With the skill's default options it is read from the generated table (answer-widths.js); with
+ * a teacher's own options or Max Number a fixed sample of its problems is looked at, once. An item whose skill is not
+ * known (an old saved quiz) keeps its own length.
+ */
+function _widestAnswer(q, at) {
+    const own = _ansLen(q), st = window.state || {};
+    const live = (c, s) => !!(c && s && Array.isArray(SKILLS[c]) && SKILLS[c].some((x) => x.v === s));
+    const id = [[q.categoryId || at.categoryId, q.requestedSkillId || q.skillId || at.skillId], [q.categoryId || at.categoryId, q.skillId], [at.categoryId, at.skillId]]
+        .find(([c, s]) => live(c, s));
+    if (!id || typeof window.generateQuestionFor !== 'function') return own;
+    const numeric = _ansNumeric(q);
+    const opts = q.skillOptions || (st.skillOptionsBySkill || {})[id.join(':')] || null;
+    const key = JSON.stringify([id, numeric, opts, st.range, st.decimalPlaces]);
+    const known = WIDEST.has(key) ? undefined : (ANSWER_WIDTHS[id[0]] || {})[id[1]];
+    if (known !== undefined && (st.range || 100) === 100 && !st.decimalPlaces
+        && (!opts || JSON.stringify(normalizeOptions(id[0], id[1], opts)) === JSON.stringify(normalizeOptions(id[0], id[1], {})))) {
+        WIDEST.set(key, [].concat(known)[numeric ? 0 : 1] || 0);
+    }
+    if (!WIDEST.has(key)) {
+        let n = 0;
+        withOwnDeals(() => {
+            for (let k = 1; k <= WIDEST_DEALS; k++) {
+                let t = null;
+                try { t = window.generateQuestionFor({ category: id[0], skill: id[1], opts: opts || undefined, seed: k, itemIndex: k }); } catch (e) { /* ws-content-audit's job */ }
+                if (t && !(t.options && t.options.length) && _ansNumeric(t) === numeric && /^(number|text)$/.test(t.answerType || 'number')) n = Math.max(n, _ansLen(t));
+            }
+        });
+        WIDEST.set(key, n);
+    }
+    if (own > WIDEST.get(key)) WIDEST.set(key, own);
+    return WIDEST.get(key);
+}
+/** Blank width in digits (a worded answer: characters) for the answer place of an item: its skill's longest (SL-2). */
+export function answerDigits(q, { text = false, categoryId = '', skillId = '' } = {}) {
+    const n = q ? _widestAnswer(q, { categoryId, skillId }) : 0;
+    return text ? Math.max(4, Math.min(16, n + 2)) : Math.max(2, Math.min(12, n || 2));
 }
 
 /* ------------------------------------------------------------------ the kit drawings */

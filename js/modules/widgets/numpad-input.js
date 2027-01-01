@@ -204,10 +204,22 @@ export function renderNumpadInput(q, container) {
         catch (err) { console.error('onNumpadSubmit failed:', err); }
     }
 
-    pad.addEventListener('click', (e) => {
-        const btn = e.target.closest('.np-btn');
-        if (!btn || !pad.contains(btn) || btn.disabled) return;
-        const key = btn.dataset.key;
+    // A key writes as the finger lands, each finger for itself: the browser makes a click only of one clean tap, so two
+    // thumbs, a resting hand or a finger that slides lost the digit (as the lesson player's pad). A click with no press
+    // behind it is assistive technology's, or Enter / Space on a key.
+    const pressed = new Map();
+    const keyAt = (e) => { const b = e.target.closest('.np-btn'); return b && pad.contains(b) && !b.disabled ? b : null; };
+    pad.addEventListener('pointerdown', (e) => {
+        const btn = keyAt(e);
+        if (!btn || e.button > 0) return;
+        pressed.set(btn, Infinity);
+        press(btn.dataset.key);
+    });
+    const lift = () => pressed.forEach((t, b) => { if (t === Infinity) pressed.set(b, Date.now()); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => pad.addEventListener(t, lift));
+    pad.addEventListener('click', (e) => { const b = keyAt(e); if (b && !(Date.now() - pressed.get(b) < 500)) press(b.dataset.key); });
+
+    function press(key) {
         if (key == null) return;
         if (/^[0-9]$/.test(key)) appendDigit(key);
         else if (key === '.') appendDecimal();
@@ -216,7 +228,7 @@ export function renderNumpadInput(q, container) {
         else if (key === 'back') backspace();
         else if (key === 'clear') clearAll();
         else if (key === 'submit') doSubmit();
-    });
+    }
 
     // Allow OS keyboard / tablet text input. Submit on Enter.
     input.addEventListener('keydown', (e) => {

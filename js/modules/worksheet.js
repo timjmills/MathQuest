@@ -1666,7 +1666,7 @@ function _wsRenderCard(grid, q, i) {
     // The answer slot (section 6): a line after "=", a box for an open answer zone.
     const _slotNumeric = q.answerType === 'number' || typeof q.ans === 'number';
     const _slotShape = kind && (kind.kind === 'fact' || kind.kind === 'division') ? ' mq-slot--box' : '';
-    const _slotN = _slotNumeric ? answerDigits(q) : Math.max(4, Math.min(16, String(q.ans == null ? '' : q.ans).length + 2));
+    const _slotN = answerDigits(q, { text: !_slotNumeric, categoryId: state.category, skillId: state.skill });
     const inputHtml = `<input type="text" class="worksheet-input mq-slot${_slotShape}${_slotNumeric ? '' : ' mq-slot--text'}" id="ws_input_${i}"`
         + ` data-index="${i}" inputmode="${_slotNumeric ? 'numeric' : 'text'}" autocomplete="off" spellcheck="false"`
         + ` aria-label="answer, problem ${i + 1}" style="--mq-n:${_slotN};${answerInputStyle ? 'display:none;' : ''}">`;
