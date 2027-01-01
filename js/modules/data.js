@@ -301,6 +301,8 @@ export const SKILL_GRADES = {
     'multiply_three_numbers': 3, 'mult_three_two_ways': 3, 'mult_three_missing_factor': 3,   // 3.OA.B.5 (2026-11-20, lf-algebra multiply-three card Q4)
     'mult_facts_15': 4, 'div_facts_15': 5,                                // past 3.OA.C.7: 2-digit x 2-digit (4.NBT.B.5), 2-digit divisors (5.NBT.B.6); 2026-11-14 presets, t15
     'mixed_numbers_intro': 3, 'write_mixed_from_parts': 3, 'name_mixed_from_model': 3,                // WRM Y4.B7.S3 (school grade 3; CCSS 4.NF.B.3b), 2026-11-20 lane lf-algebra, mixed-partition card
+    'square_and_cube_numbers': 4, 'square_number_arrays': 4, 'cube_number_blocks': 4, 'is_it_square': 4, 'is_it_cube': 4,   // WRM Y5.B3.S6 / S7 (school grade 4; CCSS 6.EE.A.1), 2027-01-01, square-cube card
+    'write_as_power': 5,                                                  // 6.EE.A.1 "write" (WRM Y6.B2.S6, school grade 5), 2027-01-01 preset, square-cube card
     'identify_fraction_nl': 3, 'write_fraction_nl': 3, 'compare_fractions_nl': 3, 'equivalent_or_not': 4, 'simplify_with_gcf': 6,
     'unit_frac_div_whole': 5, 'whole_div_unit_frac': 5, 'div_decimal_by_whole': 5, 'div_by_decimal': 6, 'round_to_tenth': 5,
     'round_to_hundredth': 5, 'ratio_part_to_part': 6, 'ratio_simplest_form': 6, 'ratio_equivalent_or_not': 6,
@@ -1451,6 +1453,14 @@ export const SKILLS = {
         // PRESET where the pupil writes both factor lists. common_factors / common_multiples above open this host since the same day.
         { v: "common_lists", l: "Common Factors and Common Multiples (Lists)" },
         { v: "common_factors_write_lists", l: "Common Factors: Write Both Lists", presetOf: "common_lists" },
+        // APPENDED 2027-01-01 - NEW skill (card design/cards/square-cube): WRM Y5.B3.S6 / S7, Y6.B2.S6 and 6.EE.A.1, and its five
+        // PRESETS (sqTask square / cube / check / power / cubecheck). The notation-only pages stay order_of_operations:square_numbers / cube_numbers.
+        { v: "square_and_cube_numbers", l: "Square and Cube Numbers" },
+        { v: "square_number_arrays", l: "Square Numbers with Arrays", presetOf: "square_and_cube_numbers" },
+        { v: "cube_number_blocks", l: "Cube Numbers with Blocks", presetOf: "square_and_cube_numbers" },
+        { v: "is_it_square", l: "Is It a Square Number?", presetOf: "square_and_cube_numbers" },
+        { v: "write_as_power", l: "Write a Repeated Product as a Power", presetOf: "square_and_cube_numbers" },
+        { v: "is_it_cube", l: "Is It a Cube Number?", presetOf: "square_and_cube_numbers" },
     ],
     algebra_mixed: [
         { v: "patterns_all", l: "All Pattern Skills" },
@@ -1973,6 +1983,7 @@ export const SKILL_TIME_CATEGORY = {
     factor_tchart_easy: "extended", factor_tchart_medium: "extended", factor_tchart_hard: "extended",
     factor_links_easy: "extended", factor_links_medium: "extended", factor_links_hard: "extended",
     gcf_easy: "extended", gcf_hard: "extended", lcm: "extended", divisibility_sort: "extended", common_lists: "extended",
+    square_and_cube_numbers: "extended",
     nearest_1000: "quick",
     // Algebra
     evaluate_expression: "quick", write_expression: "extended", inequalities: "quick",
@@ -2255,7 +2266,7 @@ export const SKILL_PRINT_SIZE = {
     mult_chart_easy: "wide", mult_chart_medium: "wide", mult_chart_hard: "wide",
     // 2026-09-25: one full-width row each (the kit draws them; this is the legacy fallback)
     count_by_tables: "wide", number_patterns_rule: "wide",
-    divisibility_sort: "medium",
+    divisibility_sort: "medium", square_and_cube_numbers: "medium",
     factor_tchart_easy: "medium", factor_tchart_medium: "medium", factor_tchart_hard: "medium",
     factor_links_easy: "medium", factor_links_medium: "medium", factor_links_hard: "medium",
     shape_pattern: "medium",

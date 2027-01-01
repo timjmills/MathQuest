@@ -279,6 +279,12 @@ export const MULTI_KEYS = Object.freeze({
     wpBank: '8B',        // the keyword bank box beside the story
     wpBar: '8C',         // a bar model with blank labels under the story
     // NEXT FREE IN BLOCK 8: 8D.
+    // Build lane numtheory (sub-range 8P-8Z): number_theory:square_and_cube_numbers (square-cube card, 2027-01-01)
+    sqTask: '8P',        // the task: both (squares and cubes) / square / cube / check (is it square?) / power (write the power) / cubecheck (is it a cube?)
+    sqMax: '8Q',         // the biggest base: 5 / 10 / 12
+    sqHelp: '8R',        // the help that fades: on every problem / the first two / none
+    sqPow: '8S',         // power only: exponents 2 and 3 / 2 to 5
+    // NEXT FREE IN 8P-8Z: 8T.
 
     // Block 9 — O6 appearance (2026-09-25). 9F-9J: lane AP2 (figures and data). Figure labels
     // ride on the reserved `labels` (5E).
@@ -353,6 +359,9 @@ export const VALUE_TOKENS = Object.freeze({
     // common_lists (2027-01-01)
     clTask: Object.freeze({ factors: 'F', multiples: 'M', greatest: 'G', least: 'L' })   /* G / L: old links only */,
     clLists: Object.freeze({ given: 'G', started: 'S', empty: 'E' }),
+    // square-cube card (2027-01-01): number_theory:square_and_cube_numbers
+    sqTask: Object.freeze({ both: 'B', square: 'S', cube: 'C', check: 'K', power: 'P', cubecheck: 'U' }),
+    sqHelp: Object.freeze({ all: 'A', first: 'F', none: 'N' }),
     // lane lf-vocab (2026-11-07)
     vocabTask: Object.freeze({ match3: 'M', pick3: 'P' }),
     answerSlot: Object.freeze({ line: 'L', hto: 'H' }),
@@ -537,6 +546,8 @@ export const SCALAR_ONLY = Object.freeze({
     mnWholes: 'decimal',
     // common_lists (2027-01-01): the largest of the two numbers, 6 / 10 / 12
     clTo: 'decimal',
+    // square-cube card (2027-01-01): the biggest base 5 / 10 / 12; the biggest exponent 3 / 5
+    sqMax: 'decimal', sqPow: 'decimal',
 });
 
 /**

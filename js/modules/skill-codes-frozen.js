@@ -399,6 +399,9 @@ export const FROZEN_SKILL_CODES = {
     // ---- 2027-01-01 common-lists card: the host and its preset. 2A, 2B (Z3-Z9 are left to the parallel lane; the codes wrap after Z9,
     // ws-code-tail). APPEND ONLY. ----
     "number_theory:common_lists": "2A", "number_theory:common_factors_write_lists": "2B",
+    // ---- 2027-01-01 square-cube card: the skill and its five presets (sqTask). Z3 to Z8, the next free codes after Z2. APPEND ONLY. ----
+    "number_theory:square_and_cube_numbers": "Z3", "number_theory:square_number_arrays": "Z4", "number_theory:cube_number_blocks": "Z5",
+    "number_theory:is_it_square": "Z6", "number_theory:write_as_power": "Z7", "number_theory:is_it_cube": "Z8",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

@@ -191,6 +191,13 @@ export const SKILL_PRESETS = Object.freeze({
     // 2027-01-01 (lead, common-lists card): writing both factor lists is its own lesson (WRM Y5.B3.S4: list every factor of each number,
     // then compare); with the lists printed the pupil only compares. "Started" stays an option.
     'number_theory:common_factors_write_lists': { skill: 'common_lists', opts: { clTask: 'factors', clLists: 'empty' } },
+    // 2027-01-01 (square-cube card): each task is a lesson of its own (WRM Y5.B3.S6, Y5.B3.S7, Y6.B2.S6; 6.EE.A.1 "write");
+    // sqMax, sqHelp and sqPow stay plain options.
+    'number_theory:square_number_arrays': { skill: 'square_and_cube_numbers', opts: { sqTask: 'square' } },
+    'number_theory:cube_number_blocks': { skill: 'square_and_cube_numbers', opts: { sqTask: 'cube' } },
+    'number_theory:is_it_square': { skill: 'square_and_cube_numbers', opts: { sqTask: 'check' } },
+    'number_theory:write_as_power': { skill: 'square_and_cube_numbers', opts: { sqTask: 'power' } },
+    'number_theory:is_it_cube': { skill: 'square_and_cube_numbers', opts: { sqTask: 'cubecheck' } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */

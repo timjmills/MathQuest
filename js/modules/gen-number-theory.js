@@ -2,7 +2,7 @@
 import { state } from './state.js';
 import { randInt, shuffle, pick, buildNumericOptions } from './utils.js';
 import { createFactorLinksSVG } from './svg-factors.js';
-import { freshDeal, pageConstant, blockPermutation } from './page-deal.js';
+import { freshDeal, pageConstant, blockPermutation, dealAt, dealIndex } from './page-deal.js';
 import { k2Twin } from './sheet/index.js';
 import { COLORS, STROKE, FONTS, softFill, categoricalFill } from './design-tokens.js';
 
@@ -98,6 +98,193 @@ function genCommonLists(q) {
     return q;
 }
 
+// ================================================================ SQUARE AND CUBE NUMBERS
+// number_theory:square_and_cube_numbers (WRM Y5.B3.S6 / S7, Y6.B2.S6; 6.EE.A.1; card design/cards/square-cube). One payload for the
+// kit template `square-cube`: a picture over ONE number sentence. Tasks (sqTask): both (default: squares and cubes), square, cube,
+// check (is it a square number?), cubecheck (is it a cube number?), power (a repeated product written as a power, then its value).
+// The ladder (sqMax) bounds the base. Cubes: 2 to 4, then 2 to 5; 6 and 10 only where no picture is drawn (a 6 x 6 x 6 stack is never
+// drawn). 1² and 1³ are dealt only once a page has used the other numbers up. Every attribute is its own seeded deal (L10).
+const _SC_SUP = { 2: '²', 3: '³', 4: '⁴', 5: '⁵' };
+const _SC_MAX_DRAWN = 5;
+/** Numbers that are not square, each with a factor pair close to a square (3 × 4, 3 × 5) or the double of a base (10 for 5²). */
+const _SC_NOT = {
+    5: [6, 8, 10, 12, 15, 18, 20, 24],
+    10: [28, 30, 32, 35, 40, 42, 45, 48, 50, 54, 56, 60, 63, 72, 80, 90, 99],
+    12: [96, 108, 110, 120, 132, 143],
+};
+/**
+ * Numbers that are not cubes, with the three factors nearest to a cube. `drawn`: a stack of a × a layers with too few or too many
+ * layers (18 is 3 × 3 × 2). `bare`, only with no picture: the values of the pupils' errors (2 × 3, one layer of 3 × 3, 5 × 3).
+ */
+const _SC_NOT_CUBE = {
+    drawn: { 5: [[2, 2, 1], [2, 2, 3], [3, 3, 2], [3, 3, 4], [4, 4, 2], [4, 4, 3]], 10: [[4, 4, 5], [5, 5, 2], [5, 5, 3], [5, 5, 4]] },
+    bare: { 5: [[2, 3, 1], [3, 3, 1], [5, 3, 1]], 10: [[5, 5, 1], [10, 3, 1]] },
+};
+const _scTo = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+/** The factor pair of n nearest to a square: [rows, columns], rows <= columns. */
+function _scPair(n) {
+    for (let r = Math.floor(Math.sqrt(n)); r >= 1; r--) if (n % r === 0) return [r, n / r];
+    return [1, n];
+}
+const _scLive = new Map();
+/**
+ * The kind dealt here (a balanced random deck) and how many of that kind the page already holds. `pairUp`: the page's first two
+ * problems are of two kinds (the help stands on those two, so a page of squares and cubes shows one picture of each): the first
+ * problem of the other kind changes places with the second.
+ */
+function _scKind(key, n, pairUp = false) {
+    if (Number.isFinite(state.itemIndex)) {
+        let swap = 1;
+        if (pairUp && n > 1) while (dealAt(key, n, swap) === dealAt(key, n, 0)) swap++;
+        const kindAt = (p) => dealAt(key, n, p === 1 ? swap : p === swap ? 1 : p);
+        const at = state.itemIndex, kind = kindAt(at);
+        let nth = 0;
+        for (let p = 0; p < at; p++) if (kindAt(p) === kind) nth++;
+        return { kind, nth };
+    }
+    const kind = dealIndex(key, n), c = `${key}:${kind}`;
+    const nth = _scLive.get(c) || 0;
+    _scLive.set(c, nth + 1);
+    return { kind, nth };
+}
+/**
+ * The nth number of a pool given in parts (`tiers`): every number of the first part, in a random order, before any of the next, and
+ * nothing twice until all are used. With no place on a page (a practice card) the first part goes round alone when it has 4 or more.
+ */
+function _scDeal(key, tiers, nth) {
+    let use = tiers.filter((t) => t.length);
+    if (!Number.isFinite(state.itemIndex) && use[0].length >= 4) use = use.slice(0, 1);
+    const size = use.reduce((a, t) => a + t.length, 0);
+    const block = Math.floor(nth / size);
+    let at = nth % size;
+    for (const [t, list] of use.entries()) {
+        if (at < list.length) {
+            const perm = blockPermutation(`${key}:${t}`, list.length, block);
+            // (the last number of a round never opens the next one)
+            if (use.length === 1 && block > 0 && list.length > 1) {
+                const prev = blockPermutation(`${key}:${t}`, list.length, block - 1);
+                if (perm[0] === prev[prev.length - 1]) [perm[0], perm[1]] = [perm[1], perm[0]];
+            }
+            return list[perm[at]];
+        }
+        at -= list.length;
+    }
+    return use[0][0];
+}
+function _genSquareCube(q, helpers) {
+    const o = state.skillOptions || {};
+    const task0 = ['both', 'square', 'cube', 'check', 'power', 'cubecheck'].includes(o.sqTask) ? o.sqTask : 'both';
+    const max = [5, 10, 12].includes(Number(o.sqMax)) ? Number(o.sqMax) : 10;
+    const help = ['all', 'first', 'none'].includes(o.sqHelp) ? o.sqHelp : 'all';
+    const topPow = Number(o.sqPow) === 5 ? 5 : 3;
+    // (a card on its own has no place on a page: 'the first two' shows the help there)
+    const helped = help === 'all' || (help === 'first' && (!Number.isFinite(state.itemIndex) || state.itemIndex < 2));
+    const key = `sc:${task0}:${max}:${help}`;
+    q.skillLabel = 'Square and Cube Numbers';
+    q.selfAnswering = true;
+    q.options = [];
+
+    if (task0 === 'check') {
+        const { kind, nth } = _scKind(`${key}:yes`, 2);
+        const yes = kind === 1;
+        const not = [5, 10, 12].filter((b) => b <= max).flatMap((b) => _SC_NOT[b]);
+        const N = yes ? _scDeal(`${key}:sq`, [_scTo(2, max).map((n) => n * n), [1]], nth) : _scDeal(`${key}:not`, [not], nth);
+        const [a, b] = _scPair(N);
+        const turned = helpers.rng(0, 1) === 1;
+        const payload = { task: 'check', N, rows: turned ? b : a, cols: turned ? a : b, pic: helped ? 'dots' : 'none', yes };
+        q.text = `Is ${N} a square number?`;
+        q.ans = yes ? 'Yes' : 'No';
+        q.options = ['Yes', 'No'];
+        q.answerType = 'multiple-choice';
+        q.printText = 'Check Yes or No.';
+        q.screenInstr = 'Tap Yes or No.';
+        q.instructionKey = 'square-check';
+        q.hint = helped ? 'Count the rows. Count the dots in one row. In a square number the two are the same.'
+            : `Think of a number times itself. Does one make ${N}?`;
+        // (help on screen never states the answer)
+        q.sayText = 'A square number has as many rows as columns.';
+        q.dupKey = `sc:is:${N}`;
+        q.cell = { template: 'square-cube', v: 1, payload };
+        return;
+    }
+
+    if (task0 === 'cubecheck') {
+        const { kind, nth } = _scKind(`${key}:yes`, 2);
+        const yes = kind === 1;
+        const steps = max === 5 ? [5] : [5, 10];
+        const stacks = steps.flatMap((b) => _SC_NOT_CUBE.drawn[b]), bare = steps.flatMap((b) => _SC_NOT_CUBE.bare[b]);
+        const cubes = (max === 5 ? [2, 3, 4] : [2, 3, 4, 5]).map((n) => [n, n, n]), big = max === 5 ? [] : [[6, 6, 6], [10, 10, 10]];
+        // (help on the first two: the numbers a stack can show come first)
+        const parts = (d, b) => (help === 'all' ? [d] : help === 'first' ? [d, b] : [[...d, ...b]]);
+        const [a, b, layers] = yes ? _scDeal(`${key}:cu`, [...parts(cubes, big), [[1, 1, 1]]], nth) : _scDeal(`${key}:not`, parts(stacks, bare), nth);
+        const N = a * b * layers;
+        q.text = `Is ${N} a cube number?`;
+        q.ans = yes ? 'Yes' : 'No';
+        q.options = ['Yes', 'No'];
+        q.answerType = 'multiple-choice';
+        q.printText = 'Check Yes or No.';
+        q.screenInstr = 'Tap Yes or No.';
+        q.instructionKey = 'square-check';
+        q.hint = helped ? 'Count the cubes along the front, along the side and up. In a cube number all three are the same.'
+            : `Try one number three times: 2 × 2 × 2, then 3 × 3 × 3. Does one make ${N}?`;
+        q.sayText = 'A cube number is one number multiplied three times.';
+        q.dupKey = `sc:iscube:${N}`;
+        // (factors blank: the three boxes are working, never graded)
+        q.cell = { template: 'square-cube', v: 1, payload: { task: 'cubecheck', N, rows: a, cols: b, layers, pic: helped ? 'cubes' : 'none', factors: helped ? 'none' : 'blank', yes } };
+        return;
+    }
+
+    if (task0 === 'power') {
+        // the exponent is dealt first, in even shares; each exponent has its own bases
+        const kinds = topPow === 5 ? [2, 3, 4] : [2, 3];
+        const { kind, nth } = _scKind(`${key}:${topPow}:e`, kinds.length);
+        const pools = {
+            2: _scTo(2, max).map((n) => [n, 2]),
+            3: (max === 5 ? [2, 3, 4] : [2, 3, 4, 5, 6, 10]).map((n) => [n, 3]),
+            4: [[2, 4], [2, 5], [3, 4], ...(max > 5 ? [[10, 4]] : [])],
+        };
+        const [n, e] = _scDeal(`${key}:${topPow}:p${kinds[kind]}`, [pools[kinds[kind]]], nth);
+        const P = n ** e, prod = Array.from({ length: e }, () => n).join(' × ');
+        q.text = `Write ${prod} as a power. Then write its value.`;
+        q.ans = helped ? `${e}, ${P}` : `${n}, ${e}, ${P}`;
+        q.answerType = 'text';
+        q.printText = 'Write the power. Then write its value.';
+        q.screenInstr = 'Type the power. Then type its value.';
+        q.instructionKey = 'square-power';
+        q.hint = `Count the ${n}s. That count is the small raised number. Then multiply them.`;
+        q.sayText = `${prod.replace(/×/g, 'times')} is ${n} to the power of ___.`;
+        q.dupKey = `sc:pow:${n}:${e}`;
+        q.cell = { template: 'square-cube', v: 1, payload: { task: 'power', n, e, value: P, base: helped ? 'printed' : 'blank' } };
+        return;
+    }
+
+    const { kind, nth } = task0 === 'both' ? _scKind(`${key}:kind`, 2, help === 'first') : _scKind(`${key}:one`, 1);
+    const cube = task0 === 'cube' || (task0 === 'both' && kind === 1);
+    const drawn = max === 5 ? [2, 3, 4] : [2, 3, 4, 5], big = max === 5 ? [] : [6, 10];
+    const n = !cube ? _scDeal(`${key}:s`, [_scTo(2, max), [1]], nth)
+        : _scDeal(`${key}:c`, help === 'all' ? [drawn, [1]] : help === 'first' ? [drawn, big, [1]] : [[...drawn, ...big], [1]], nth);
+    const e = cube ? 3 : 2, P = n ** e;
+    const pic = helped && (!cube || n <= _SC_MAX_DRAWN);
+    const prod = Array.from({ length: e }, () => n).join(' × ');
+    q.text = pic ? `${n}${_SC_SUP[e]} = ${prod} = ?` : `${n}${_SC_SUP[e]} = ?`;
+    q.ans = P;
+    q.answerType = 'number';
+    q.printText = pic ? `Write the ${cube ? 'cube' : 'square'} number.` : 'Write the factors. Then multiply.';
+    q.screenInstr = pic ? `Type the ${cube ? 'cube' : 'square'} number.` : 'Type the factors. Then multiply.';
+    q.instructionKey = !pic ? 'square-factors' : task0 === 'both' ? 'square-cube' : cube ? 'square-cubes' : 'square-write';
+    // (the hint names the moves and never states a product)
+    q.hint = !pic ? `The small ${e} tells how many ${n}s to multiply.${cube ? ' Multiply two of them first.' : ''}`
+        : cube ? `Find one layer first: ${n} × ${n}. Then multiply by ${n}, one for each layer.`
+            : `${n}² means ${n} rows of ${n}. Multiply ${n} × ${n}.`;
+    q.sayText = `${n} ${cube ? 'cubed' : 'squared'} is ${prod.replace(/×/g, 'times')}. That is ___.`;
+    q.options = buildNumericOptions(P);
+    q.dupKey = `sc:${e}:${n}`;
+    q.cell = {
+        template: 'square-cube', v: 1,
+        payload: { task: cube ? 'cube' : 'square', n, e, value: P, pic: !pic ? 'none' : cube ? 'cubes' : 'squares', factors: pic ? 'printed' : 'blank', ...(cube ? { layer: n * n } : {}) },
+    };
+}
+
 export function generateNumberTheoryQuestion(q, mappedSkill, helpers) {
     if (mappedSkill === 'common_lists') return genCommonLists(q);
     const { rng, range, applyDecimals, ensureTables } = helpers;
@@ -144,6 +331,8 @@ export function generateNumberTheoryQuestion(q, mappedSkill, helpers) {
                 return true;
             };
 
+            // (square-cube card, 2027-01-01: its own deal, never in the 'mixed' pool above)
+            if (ntSkill === "square_and_cube_numbers") { _genSquareCube(q, helpers); return; }
             if (ntSkill === "prime_composite" && Math.random() < 0.25) {
                 // Phase 4.5 batch 10: dnd-categorize variant — sort 6 numbers (5-30) into Prime / Composite bins
                 const allPrimesDnd = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
