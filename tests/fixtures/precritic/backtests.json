@@ -18028,7 +18028,7 @@
    "browser": true,
    "rule": "ws-guided-echo LESSON-BANDS",
    "check": "a chart lesson to 20-50 prints windows on its teaching, practice and Mixed pages",
-   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only LESSON-BANDS",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 1 --only LESSON-BANDS --chart-gaps scatter",
    "fail": {
     "commit": "989d46b86",
     "state": "the practice page to 50 holds no window"
@@ -18048,7 +18048,7 @@
    "browser": true,
    "rule": "ws-guided-echo PARTNER-RANGE",
    "check": "on a chart lesson to 20-50 the earlier skills stay within the chart",
-   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only PARTNER-RANGE",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only PARTNER-RANGE --chart-gaps scatter",
    "fail": {
     "commit": "34b5f20c1",
     "state": "the Mixed page of a chart to 20 asks for 9 tens"
@@ -18068,7 +18068,7 @@
    "browser": true,
    "rule": "ws-guided-echo BAND-REASK",
    "check": "a page of a short chart lesson does not ask the same number again and again",
-   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-REASK",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-REASK --chart-gaps scatter",
    "fail": {
     "commit": "34b5f20c1",
     "state": "six numbers asked up to 6 times on one practice page"
@@ -18088,7 +18088,7 @@
    "browser": true,
    "rule": "ws-guided-echo BAND-FOOT",
    "check": "at most a fifth of a short chart page is empty under its frame",
-   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-FOOT",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-FOOT --chart-gaps scatter",
    "fail": {
     "commit": "34b5f20c1",
     "state": "30 % of the practice page to 20 is empty"
@@ -18108,7 +18108,7 @@
    "browser": true,
    "rule": "ws-guided-echo BAND-SOLVE",
    "check": "the chart page works every Step the pupil pages print, and nothing asks for a step that is not taught",
-   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-SOLVE",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-SOLVE --chart-gaps scatter",
    "fail": {
     "commit": "b9be7c12c",
     "state": "the chart page only counts on by 1 and the practice page asks '1 less'"
@@ -18128,7 +18128,7 @@
    "browser": true,
    "rule": "ws-guided-echo BAND-REASK",
    "check": "the Mixed page never reprints a chart of the teaching page",
-   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes L --screen-seeds 0 --score-roles lesson --seed-list 203 --no-mixed --only BAND-REASK",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes L --screen-seeds 0 --score-roles lesson --seed-list 203 --no-mixed --only BAND-REASK --chart-gaps scatter",
    "fail": {
     "commit": "330fdaafb",
     "state": "both Mixed charts to 20 are the Independent charts"
@@ -19868,8 +19868,8 @@
     "multiplication:mult_chart_shade",
     "shapes_early:partition_shapes"
    ]
-   },
-   {
+  },
+  {
    "id": "lesson-player-keypad",
    "check": "ws-lesson-player --keypad: pupil Warm-up / We do carry 0-9 and Delete, >= 64 px, clear of the question; every item answered by taps",
    "kind": "commit-pair",
@@ -20204,6 +20204,86 @@
     "state": "all in sight, card home as lent"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --card-in-lesson",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-runs-reask",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-REASK",
+   "check": "a run or every other square on a chart to 20-50: no page asks the same few numbers again, and the teaching page asks at least 6",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-REASK --chart-gaps row,column,pattern",
+   "fail": {
+    "commit": "3408caa1e",
+    "state": "25 and 26 asked in six of six windows"
+   },
+   "pass": {
+    "commit": "2cacdb480",
+    "state": "each page asks each number once or twice"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-runs-solve",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-SOLVE",
+   "check": "those lessons print only the Step their squares need, and the chart page works it",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-SOLVE --chart-gaps row,column,pattern",
+   "fail": {
+    "commit": "3408caa1e",
+    "state": "look up and look down printed for a run along a row"
+   },
+   "pass": {
+    "commit": "2cacdb480",
+    "state": "one Step: look left, or look up"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-runs-foot",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-FOOT",
+   "check": "no page of those lessons leaves over a fifth of its body empty",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-FOOT --chart-gaps row,column,pattern",
+   "fail": {
+    "commit": "3408caa1e",
+    "state": "one chart on a page, 70 % of it empty"
+   },
+   "pass": {
+    "commit": "2cacdb480",
+    "state": "every page full"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-runs-kept",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo LESSON-BANDS",
+   "check": "every window of those lessons shows the chosen setting, and every page prints its windows",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only LESSON-BANDS --chart-gaps row,column,pattern",
+   "fail": {
+    "commit": "3408caa1e",
+    "state": "one window on the teaching page; two windows with the same answers"
+   },
+   "pass": {
+    "commit": "2cacdb480",
+    "state": "three, one and two windows, each a run or every other square"
+   },
    "expect": {
     "fail": "FAIL",
     "pass": "OK"
