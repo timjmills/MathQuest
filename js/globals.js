@@ -6,7 +6,7 @@ import { randInt, shuffle, pick, buildNumericOptions, simplifyFraction, normaliz
 import { DOMAINS, SKILLS, SKILL_CODES, CODE_TO_SKILL, DEFAULT_TABLES, getDomainByCategory, getCategoryInfo, SKILL_TIME_CATEGORY, GRADE_COLORS, SKILL_GRADES, getSkillGrade, gradeCircleHTML, gradeCircleText, sortByGrade, SKILL_PRINT_SIZE, PRINT_SIZE_COLUMNS, getSkillPrintSize, SKILL_FULL_LABELS, getMixedSkillCount, isMixedMetaSkill, getMixedPoolSkills } from './modules/data.js';
 
 // Layer 1: Storage & SVG helpers
-import { setCookie, getCookie, loadPersistentData, savePersistentData } from './modules/storage.js';
+import { setCookie, getCookie, loadPersistentData, savePersistentData, recordPracticeLog } from './modules/storage.js';
 import { createAngleSVG, createRectangleSVG, createSquareSVG, createTriangleSVG, createShapeSVG, create3DBoxSVG, createLShapeSVG, createTShapeSVG, createWordProblemShapeSVG, createLabeledRectSVG } from './modules/svg-geometry.js';
 import { fracHTML, fracCircleSVG, fracBarHTML, fracWithVisual, fracEquationHTML, fracCompareHTML } from './modules/svg-fractions.js';
 import { createAnalogClockSVG, createDigitalClockHTML, addTime, subtractTime, getElapsedTime, formatTime, formatTimeWithAMPM, timeToWords, numberToWords, generateTimeDistractors, createMagnifiableClock, createClockChoiceWithMagnify, selectClockOption, magnifyClock, closeMagnifiedClock, handleMagnifyEscape } from './modules/svg-clock.js';
@@ -151,7 +151,7 @@ Object.assign(window, {
     fracText, fractionToPercent,
 
     // Storage
-    setCookie, getCookie, loadPersistentData, savePersistentData,
+    setCookie, getCookie, loadPersistentData, savePersistentData, recordPracticeLog,
 
     // SVG Helpers
     createAngleSVG, createRectangleSVG, createSquareSVG, createTriangleSVG,

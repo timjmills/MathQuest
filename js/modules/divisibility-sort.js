@@ -7,6 +7,12 @@ import {
     markAllCorrectFired,
 } from './widget-retry.js';
 
+/** The first try, saved as every other answer kind saves it: the skill's progress and today's practice row. */
+function saveSortAnswer(ok) {
+    if (typeof window.trackSkillAnswer === 'function') window.trackSkillAnswer(ok);
+    if (typeof window.recordPracticeLog === 'function') window.recordPracticeLog((state.currentQ && state.currentQ.skillId) || state.skill || 'unknown', ok, state.questionStartTime ? Date.now() - state.questionStartTime : 0);
+}
+
 // Track selected number for tap-to-sort
 let selectedDivSortNumber = null;
 
@@ -372,6 +378,7 @@ export function checkDivisibilitySortComplete(divisor) {
             if (firstSubmit && firstAttemptCorrect) {
                 state.streak = (state.streak || 0) + 1;
             }
+            if (firstSubmit) saveSortAnswer(firstAttemptCorrect);
             if (typeof window.bannerRecordAnswer === 'function' && firstSubmit) {
                 window.bannerRecordAnswer(firstAttemptCorrect);
             }
@@ -398,6 +405,7 @@ export function checkDivisibilitySortComplete(divisor) {
             // First-submit scoring side effects (only once per question).
             if (firstSubmit) {
                 state.streak = 0;
+                saveSortAnswer(false);
                 if (typeof window.bannerRecordAnswer === 'function') window.bannerRecordAnswer(false);
                 state.lastAnswerCorrect = false;
             }

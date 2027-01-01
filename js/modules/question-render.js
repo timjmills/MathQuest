@@ -20,6 +20,7 @@ import {
     clozeHTML, wireClozeBanks, ringParts, ringCellHTML, wireRingGroups, workRowsHTML, fitCellDigits, cellDigitTarget, isNumberLineItem, NUMBER_LINE_INSTRUCTION,
     screenInstruction, canFitDigits, adoptSvgBlank, mountModel, kitCellTwin, wireSignCircle, printInstructionFor, skillDisplayLabel, fitTwinRows, wireLiveCorrect, unwireLiveCorrect, markLegacyBlanks, signsFor, screenCellVerbs, kitTwinPrompt, wirePlaceWordBank,
     familyScreenVisual, FAMILY_SCREEN_INSTRUCTION,
+    itemWasHelped,
 } from './screen-cell.js';
 
 // Escape HTML-significant characters so q.text strings (which may contain
@@ -1161,6 +1162,11 @@ export function wireBoxValidation(visualAidEl, q) {
                 // NOT bump score because state.lastAnswerCorrect is still false).
                 window.submitAnswer();
             } else if (typeof window.transitionToNextQuestion === 'function') {
+                // No Check is pressed here, so the answer is saved here (as checkAnswer saves it: a box that
+                // went red before it was right, with no wrong Check recorded, is a miss and then a hit).
+                if (itemWasHelped(document.getElementById('questionCard')) && !(state.currentQAttempts > 0)) _saveAnswer(false);
+                _saveAnswer(true);
+                state.hasAnswered = true;              // (an Enter during the slide must not hand it in again)
                 window.transitionToNextQuestion();
             } else if (typeof window.submitAnswer === 'function') {
                 window.submitAnswer();
@@ -1200,6 +1206,15 @@ function _snapshotQ(isCorrect, userAnswer) {
             q: state.currentQ,
             userAnswer: userAnswer != null ? String(userAnswer) : '',
         });
+    }
+}
+
+// One answer saved: the session row and the skill's progress (trackSkillAnswer), and today's practice row.
+function _saveAnswer(ok) {
+    trackSkillAnswer(ok);
+    if (typeof window.recordPracticeLog === 'function') {
+        const sk = (state.currentQ && state.currentQ.skillId) || state.skill || 'unknown';
+        window.recordPracticeLog(sk, ok, state.questionStartTime ? Date.now() - state.questionStartTime : 0);
     }
 }
 
@@ -7327,10 +7342,9 @@ export function checkNumberLinePlacement() {
         if (typeof window.checkStreakBonus === 'function') window.checkStreakBonus();
         if (typeof window.checkSurpriseBonus === 'function') window.checkSurpriseBonus();
         if (typeof window.bannerRecordAnswer === 'function') window.bannerRecordAnswer(true);
-        trackSkillAnswer(true);
+        _saveAnswer(true);
         if (typeof window.clearQuestionTimer === 'function') window.clearQuestionTimer();
         state.totalQuestions++;
-        if (typeof window.updateSkillProgress === 'function') window.updateSkillProgress(state.skill, true);
         if (typeof window.trackPerformance === 'function') window.trackPerformance(true);
         // Auto-advance to next question — was missing, leaving the student
         // stuck on the "Correct!" screen with no way forward. MAP mode handles
@@ -7348,7 +7362,7 @@ export function checkNumberLinePlacement() {
         state.sessionStreak = 0;
         if (typeof window.awardXP === 'function') window.awardXP(2, 'attempt');
         if (typeof window.bannerRecordAnswer === 'function') window.bannerRecordAnswer(false);
-        trackSkillAnswer(false);
+        _saveAnswer(false);
 
         // Re-enable for retry after brief delay
         setTimeout(() => {
@@ -7467,10 +7481,9 @@ export function checkOddEvenSelection() {
         if (typeof window.checkStreakBonus === 'function') window.checkStreakBonus();
         if (typeof window.checkSurpriseBonus === 'function') window.checkSurpriseBonus();
         if (typeof window.bannerRecordAnswer === 'function') window.bannerRecordAnswer(true);
-        trackSkillAnswer(true);
+        _saveAnswer(true);
         if (typeof window.clearQuestionTimer === 'function') window.clearQuestionTimer();
         state.totalQuestions++;
-        if (typeof window.updateSkillProgress === 'function') window.updateSkillProgress(state.skill, true);
         if (typeof window.trackPerformance === 'function') window.trackPerformance(true);
         // Schedule auto-advance to the next question (was missing entirely).
         if (state.mapMode === true && typeof window.recordMapAnswer === 'function') {
@@ -7486,7 +7499,7 @@ export function checkOddEvenSelection() {
         state.sessionStreak = 0;
         if (typeof window.awardXP === 'function') window.awardXP(2, 'attempt');
         if (typeof window.bannerRecordAnswer === 'function') window.bannerRecordAnswer(false);
-        trackSkillAnswer(false);
+        _saveAnswer(false);
 
         // Re-enable for retry after brief delay
         setTimeout(() => {
