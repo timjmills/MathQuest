@@ -12,7 +12,8 @@
 //   KEY       the answer is worked out AGAIN from the printed sum with exact fractions, by code that shares nothing with the app:
 //             "a op b = ?", chains with × ÷ before + −, brackets, a missing number ("65 − ___ = 20 + 30"), "a R b", decimals,
 //             fractions, and < > = signs. A problem that is not a printed sum (a story, a picture) is NOT judged, and the report
-//             says how many were: it is never counted as checked.
+//             says how many were: it is never counted as checked. A number split into parts (cell `part-whole`) is judged from its
+//             drawing at M and L: partsFaults adds up the numbers the boxes print, and counts the blocks.
 //   ANSWER    no answer, NaN, "undefined" or [object Object] in the answer or in the words of the problem; the generator threw
 //   CHOICES   the right choice is there exactly once; no two choices alike or worth the same as the right one (in a "click ALL equal to" set too); "click all" ids and marks agree
 //   RANGE     a name that says "within N": sum, first number of a − or ÷, or product at most N (CLAUDE.md: "within N" bounds the answer)
@@ -196,8 +197,57 @@ function selfTest() {
     const S = (t, a) => keyOf({ text: t, ans: a }).sum, T = withinOf('add_20', 'Add within 20');
     eq('within: the answer', [!!rangeFault(T, S('15 + 6 = ?', 21)), !!rangeFault(T, S('15 + 5 = ?', 20)), !!rangeFault(T, S('21 − 3 = ?', 18))], [true, false, true]);
     eq('within: no such name', withinOf('add', 'Add'), null);
+    const PW = (w, parts, cls = 'part', extra = '') => `<div class="pw-${cls}"><i data-pw-whole="1">${w}</i>${parts.map((x) => (x === null || Array.isArray(x) ? `<i data-ws-slot="answer">${x ? x[0] : ''}</i>` : `<i data-pw-given="1">${x}</i>`)).join('')}${extra}</div>`;
+    const pf = (w, page, key, ans, e = '', e2 = e) => partsFaults({ ans }, PW(w, page, 'part', e), PW(w, key, 'part', e2)).length > 0;
+    const BL = (t, o, r) => `<svg class="pw-blocks"><g data-pw-group="0">${'<r data-pw-ten="1"/>'.repeat(t)}</g>${r ? '<r data-pw-ring="1"/>' : ''}<g data-pw-group="1"><r data-pw-ten="1"/>${'<r data-pw-one="1"/>'.repeat(o)}</g></svg>`;
+    eq('parts: right', pf('45', ['30', null], ['30', ['15']], 15), false); eq('parts: a wrong key', pf('45', ['30', null], ['30', ['5']], 5), true); eq('parts: the answer printed', pf('45', ['30', ['15']], ['30', ['15']], 15), true);
+    eq('parts: a part of 0', pf('45', ['45', null], ['45', ['0']], 0), true); eq('parts: not tens', pf('45', ['33', null], ['33', ['12']], 12), true); eq('parts: key and answer differ', pf('45', ['30', null], ['30', ['15']], 5), true);
+    eq('parts: blocks', [pf('45', ['30', null], ['30', ['15']], 15, BL(3, 5, 1)), pf('45', ['30', null], ['30', ['15']], 15, BL(3, 4, 1)), pf('45', ['30', null], ['30', ['15']], 15, BL(3, 5, 0))], [false, true, true]);
     say(bad.length ? bad.map((b) => `  ${b}`).join('\n') : ''); say(`${TOOL} --self-test: ${bad.length ? `FAIL (${bad.length} of ${n})` : `OK (${n} cases)`}`);
     process.exit(bad.length ? 1 : 0);
+}
+
+/* ------------------------------------------------------------------ a number split into parts (cell `part-whole`, lane flexpart 2027-01-01) */
+/**
+ * The key of a part-whole item, worked out again from the DRAWING: only the numbers the boxes print are read (nothing of the payload or the
+ * generator). Every row of parts must add up to the whole, on the key; the pupil page leaves exactly the missing boxes empty; no part is 0 or a
+ * repeat of its neighbour; the split is place value (the first part ends in a 0, and nothing is exchanged: no place of the rest passes the
+ * whole's own); the blocks count up to the whole, those of a ringed group to a part that is given, and no number of blocks is printed.
+ */
+export function partsFaults(q, page, key) {
+    const bad = [], n = (s) => Number(String(s).replace(/,/g, ''));
+    const read = (h) => [...h.matchAll(/data-(?:pw-(whole|given)|ws-slot)="(\w+)"[^>]*>([^<]*)</g)].map((m) => ({ kind: m[1] || 'slot', id: m[2], text: m[3].trim() }));
+    const P = read(page), K = read(key), whole = P.filter((b) => b.kind === 'whole');
+    if (whole.length !== 1 || !(n(whole[0].text) > 0)) return ['the whole is not printed once'];
+    const W = n(whole[0].text), per = /pw-three/.test(page) ? 3 : 2, rows = (L) => { const l = L.filter((b) => b.kind !== 'whole'), out = []; for (let i = 0; i < l.length; i += per) out.push(l.slice(i, i + per)); return out; };
+    const pr = rows(P), kr = rows(K);
+    if (pr.length !== (/pw-ways/.test(page) ? 3 : 1) || pr.length !== kr.length) bad.push(`${pr.length} row(s) of parts`);
+    const wrote = [];
+    kr.forEach((r, j) => {
+        const v = r.map((b) => n(b.text)), sum = v.reduce((a, x) => a + x, 0);
+        if (r.length !== per || v.some((x) => !(x > 0))) bad.push(`a part is missing or 0: ${r.map((b) => b.text).join(' + ')}`);
+        if (sum !== W) bad.push(`${v.join(' + ')} = ${sum}, the whole is ${W}`);
+        if (new Set(v).size !== v.length) bad.push(`two parts alike: ${v.join(' + ')}`);
+        if (v[0] % 10) bad.push(`the first part ${v[0]} is not made of tens`);
+        const rp = pr[j] || [], empty = rp.filter((b) => b.kind === 'slot');
+        if (empty.length !== 1 || empty[0].text !== '') bad.push(`the pupil page has ${empty.length} box(es) to write in, holding "${empty.map((b) => b.text).join()}"`);
+        rp.forEach((b, i) => { if (b.kind === 'given' && n(b.text) !== v[i]) bad.push(`the page prints ${b.text}, the key ${v[i]}`); if (b.kind === 'slot') wrote.push(v[i]); });
+        // no exchange: taken away from the whole from the left, every place still has enough
+        let left = W; for (const x of v.slice(0, -1)) { const s = String(x).replace(/0+$/, ''), u = 10 ** (String(x).length - s.length); if (Math.floor(left / u) < x / u) bad.push(`${x} does not come out of ${left}`); left -= x; }
+    });
+    const ans = String(q.ans).split(/,\s+/).map(n);
+    if (ans.join() !== wrote.join()) bad.push(`the answer is ${q.ans}, the boxes need ${wrote.join(', ')}`);
+    if (new Set(kr.map((r) => r.map((b) => b.text).join())).size !== kr.length) bad.push('a line comes twice');
+    if (/pw-blocks/.test(page)) {
+        const worth = (h) => 100 * (h.match(/data-pw-hundred/g) || []).length + 10 * (h.match(/data-pw-ten/g) || []).length + (h.match(/data-pw-one/g) || []).length;
+        const gs = page.split(/data-pw-group="/).slice(1).map((g) => ({ i: Number(g[0]), v: worth(g), ring: /data-pw-ring/.test(g) }));
+        const sum = gs.reduce((a, g) => a + g.v, 0);
+        if (sum !== W) bad.push(`the blocks make ${sum}, the whole is ${W}`);
+        if (pr.length === 1) gs.forEach((g) => { const b = pr[0][g.i]; if (b && g.ring !== (b.kind === 'given')) bad.push(`a ring round the ${b.kind === 'slot' ? 'missing' : 'wrong'} part`); if (kr[0][g.i] && n(kr[0][g.i].text) !== g.v) bad.push(`${g.v} in blocks, ${kr[0][g.i].text} in the box`); });
+        else if (gs.some((g) => g.ring)) bad.push('a ring on a page of many ways');
+        if (/<text/.test(page)) bad.push('a number printed on the blocks');
+    }
+    return bad;
 }
 
 /* ------------------------------------------------------------------ the run */
@@ -249,7 +299,13 @@ async function main() {
                     for (const t of answerFaults(q)) find('ANSWER', t, opts, seed);
                     for (const t of choiceFaults(q)) find('CHOICES', t, opts, seed);
                     const k = keyOf(q);
-                    if (k) { st.judged++; judged++; if (!k.ok) find('KEY', k.why, opts, seed); const r = k.ok && rangeFault(N0, k.sum); if (r) find('RANGE', r, opts, seed); }
+                    if (q.cell && q.cell.template === 'part-whole') {       // a drawing: the key added up from the numbers in its boxes, at both sizes
+                        st.judged++; judged++;
+                        for (const size of ['L', 'M']) {
+                            const draw = (state) => kit.renderCell(q, { mode: state === 'blank' ? 'print' : 'key', size, look: 'ican', state });
+                            for (const t of partsFaults(q, draw('blank'), draw('answered'))) find('KEY', `${size}: ${t}`, opts, seed);
+                        }
+                    } else if (k) { st.judged++; judged++; if (!k.ok) find('KEY', k.why, opts, seed); const r = k.ok && rangeFault(N0, k.sum); if (r) find('RANGE', r, opts, seed); }
                     if (provider && typeof provider.wrongAnswer === 'function') {
                         let w = null; try { w = provider.wrongAnswer(q); } catch (e) { find('WRONG', `wrongAnswer threw: ${e.message}`, opts, seed); }
                         const wv = w && typeof w === 'object' ? w.value : w;

@@ -256,7 +256,13 @@ export const MULTI_KEYS = Object.freeze({
     mnDenoms: '6H',      // the denominators: halves and quarters / 2 to 8
     mnWholes: '6J',      // the most wholes: 1 / 2 / 3 / 5
     mnForm: '6K',        // the response form: the part-whole diagram / the equation frame
-    // NEXT FREE IN BLOCK 6: 6L.
+    // NEXT FREE IN BLOCK 6: 6L (6L-6N: lane numberline, on its own branch).
+    // lane flexpart (2027-01-01): placevalue:flexible_partition (`band` is B)
+    fpTask: '6P',        // what to do: two parts / three parts / many ways (one or more)
+    fpMove: '6Q',        // how many tens, hundreds ... move: one / two or more
+    fpGap: '6R',         // which part is missing: the rest / the round part / either
+    fpHelp: '6S',        // the base-10 blocks: shown / none
+    fpLook: '6T',        // part-whole diagram / bar model
     // Wave 1 lane A (sub-range 6X-6Z, pupil practice): the calculator button and the Skip rule.
     calculator: '6X',    // every skill: show the pupil a calculator button (default off)
     skipAfter: '6Y',     // every skill: wrong tries before Skip appears (default 5, 0 = off)
@@ -459,6 +465,12 @@ export const VALUE_TOKENS = Object.freeze({
     nlMinor: Object.freeze({ auto: 'A', 0: '0', 2: '2', 4: '4', 5: '5', 10: 'T' }),
     // lane lf-algebra (2026-11-20): growing_shape_patterns band default 'auto' (20, or 50 on the Term 10 task); numbers stay decimal
     band: Object.freeze({ auto: 'A' }),
+    // lane flexpart (2027-01-01)
+    fpTask: Object.freeze({ part: 'P', three: 'T', ways: 'W' }),
+    fpMove: Object.freeze({ one: 'O', more: 'M' }),
+    fpGap: Object.freeze({ rest: 'R', round: 'T', either: 'E' }),
+    fpHelp: Object.freeze({ blocks: 'B', none: 'N' }),
+    fpLook: Object.freeze({ diagram: 'D', bar: 'B' }),
 });
 
 // Every member a numeric SET option takes on any skill, written as itself in base 36 (7 -> "7",

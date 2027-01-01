@@ -186,6 +186,12 @@ export const SKILL_PRESETS = Object.freeze({
     // (lead ruling A18 as corrected, 2026-11-20: read the bars and write the mixed number AND its parts - mnTask 'name', a
     // distinct task, a preset by the 10-17 rule)
     'fractions:name_mixed_from_model': { skill: 'mixed_numbers_intro', opts: { mnTask: 'name' } },
+    // 2027-01-01 (lane flexpart, card design/cards/part-whole): each bigger number size and each further task is a lesson of its own
+    'placevalue:flex_partition_1000': { skill: 'flexible_partition', opts: { band: 999 } },
+    'placevalue:flex_partition_10000': { skill: 'flexible_partition', opts: { band: 9999 } },
+    'placevalue:flex_partition_million': { skill: 'flexible_partition', opts: { band: 999999 } },
+    'placevalue:flex_partition_three': { skill: 'flexible_partition', opts: { fpTask: ['three'], band: 999, fpGap: 'either' } },
+    'placevalue:flex_partition_ways': { skill: 'flexible_partition', opts: { fpTask: ['ways'] } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */

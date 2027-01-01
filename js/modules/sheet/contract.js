@@ -341,6 +341,9 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     'mult3-choose': 'Pick an easy pair. Multiply it first.',
     'mult3-both': 'Multiply both ways. Write each product.',
     'mult3-missing': 'Write the missing factor.',
+    // lane flexpart (2027-01-01), APPEND ONLY: placevalue:flexible_partition (the part-whole cell)
+    'part-missing': 'Write the missing part.',
+    'part-missing-each': 'Write each missing part.',
     // The five the DEFAULT ADAPTER may choose from, and nothing else (section 4.5).
     'default-write': 'Solve. Write the answer.',
     'default-circle': 'Circle the answer.',

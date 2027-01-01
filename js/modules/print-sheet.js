@@ -2998,7 +2998,7 @@ function nameDealtLevels(skills, items) {
 }
 
 // (+ mixed_numbers_intro, lf-algebra 2026-11-20: its title and instruction follow mnTask - compose / name write the mixed number)
-const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro']);
+const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro', 'flexible_partition', 'flex_partition_three', 'flex_partition_ways']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 function skillMeta(sk, q) {
     // A ranged + / − id whose band (or regrouping, on a _mixed id) is set below its own name
@@ -4707,6 +4707,13 @@ const EARLIER_STEPS = Object.freeze({
     'multiplication:mult_three_two_ways': [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }, { categoryId: 'multiplication', skillId: 'multiply_three_numbers' }],
     // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
     'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
+    // (lane flexpart: listed just before it are the ten-times skills and comparing to 10,000,000; it builds on the standard split of a 2-digit number)
+    'placevalue:flexible_partition': [{ categoryId: 'placevalue', skillId: 'expand', opts: { band: 99 } }, { categoryId: 'placevalue', skillId: 'unit_form', opts: { band: 99 } }, { categoryId: 'composing', skillId: 'number_bonds' }],
+    'placevalue:flex_partition_1000': [{ categoryId: 'placevalue', skillId: 'flexible_partition' }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 999 } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
+    'placevalue:flex_partition_10000': [{ categoryId: 'placevalue', skillId: 'flex_partition_1000', opts: { band: 999, fpHelp: 'none' } }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 9999 } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
+    'placevalue:flex_partition_million': [{ categoryId: 'placevalue', skillId: 'flex_partition_10000', opts: { band: 9999 } }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 99999 } }, { categoryId: 'placevalue', skillId: 'value' }],
+    'placevalue:flex_partition_three': [{ categoryId: 'placevalue', skillId: 'flexible_partition' }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 999 } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
+    'placevalue:flex_partition_ways': [{ categoryId: 'placevalue', skillId: 'flexible_partition' }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 99 } }, { categoryId: 'placevalue', skillId: 'unit_form', opts: { band: 99 } }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
     const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];

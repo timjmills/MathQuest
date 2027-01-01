@@ -226,3 +226,6 @@ export {
 /* ------------------------------------------------------------------------ the footer hook (lane lf-vocab r3, Q-A) */
 export { applySheetTags, shortCcss } from './sheet-tags.js';
 export { ROLE_CAPACITY, roleCapacity, atCeiling, capacityGaps } from './role-capacity.js';
+// ---- lane flexpart (2027-01-01), APPEND ONLY: placevalue:flexible_partition.
+import './cells/part-whole.js';
+export { PARTS_TEMPLATE, PARTS_TASKS, partsAnswer, partsDisplay } from './cells/part-whole.js';

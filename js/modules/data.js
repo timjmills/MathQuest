@@ -327,6 +327,8 @@ export const SKILL_GRADES = {
     'follow_given_rule': 4,
     'vocab_grade_pictures': 'M',
     'vocab_pick3_words': 'M',
+    // lane flexpart (2027-01-01): Y2.B1.S7, Y3.B1.S7, Y4.B1.S7, Y5.B1.S8
+    'flexible_partition': 1, 'flex_partition_1000': 2, 'flex_partition_10000': 3, 'flex_partition_million': 4, 'flex_partition_three': 2, 'flex_partition_ways': 1,
 };
 
 // Look up grade for a skill, resolving category collisions
@@ -1386,6 +1388,13 @@ export const SKILLS = {
         { v: "ten_times_story", l: "How Many Times as Many? (700 ÷ 70 = 10)", presetOf: "value" },
         // APPENDED 2026-12-31 — PRESET skill (skill-presets.js; owner request): compare with only "Numbers to" 10,000,000 ticked.
         { v: "compare_to_ten_million", l: "Compare Numbers to 10,000,000", presetOf: "compare" },
+        // APPENDED 2027-01-01 (lane flexpart): a whole number split into parts in different ways, and its five PRESET skills.
+        { v: "flexible_partition", l: "Partition Numbers in Different Ways" },
+        { v: "flex_partition_1000", l: "Partition Numbers to 1,000 in Different Ways", presetOf: "flexible_partition" },
+        { v: "flex_partition_10000", l: "Partition Numbers to 10,000 in Different Ways", presetOf: "flexible_partition" },
+        { v: "flex_partition_million", l: "Partition Numbers to 1,000,000 in Different Ways", presetOf: "flexible_partition" },
+        { v: "flex_partition_three", l: "Partition a Number into Three Parts", presetOf: "flexible_partition" },
+        { v: "flex_partition_ways", l: "One Number, Many Ways", presetOf: "flexible_partition" },
     ],
     number_sense: [
         { v: "rounding_visual", l: "Round on a Number Line" },
@@ -2403,6 +2412,7 @@ export const SKILL_PRINT_SIZE = {
     notice_patterns: "medium",
     growing_shape_patterns: "wide",
     vocab_grade_pictures: "wide",
+    flexible_partition: "wide",
 };
 
 // PRESET skills (skill-presets.js, SKILLS entries carrying `presetOf`) inherit their host's print

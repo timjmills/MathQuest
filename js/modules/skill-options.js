@@ -4212,6 +4212,54 @@ const LF_ALGEBRA_MIXED_OPTIONS = {
 Object.assign(SKILL_OPTIONS, LF_ALGEBRA_MIXED_OPTIONS);
 // ---- end lf-algebra mixed_numbers_intro
 
+// ===========================================================================
+// lane flexpart (2027-01-01) · APPEND ONLY · placevalue:flexible_partition (card design/cards/part-whole)
+// ===========================================================================
+// Read by js/modules/gen-flex-partition.js. Keys: fpTask 6P, fpMove 6Q, fpGap 6R, fpHelp 6S, fpLook 6T; `band` is B. The presets
+// (to 1,000, to 10,000, to 1,000,000, three parts, many ways) are these options' values (skill-presets.js).
+SKILL_OPTIONS['placevalue:flexible_partition'] = [
+    {
+        id: 'fpTask', label: 'What to do', type: 'set', default: ['part'], group: 'difficulty',
+        values: [
+            { v: 'part', l: 'Write the missing part (two parts)' },
+            { v: 'three', l: 'Three parts, one missing' },
+            { v: 'ways', l: 'Many ways: one number, three lines' },
+        ],
+        addsDrawingValues: ['three', 'ways'],
+        helpShort: 'Tick one, or more to mix them on a page.',
+        help: 'Two parts: 45 is 30 and [15]. Three parts: 625 is 500, [110] and 15. Many ways: the number once, then three lines under each other. '
+            + 'The round part goes down one step a line (40, 30, 20), so the pupil sees a ten move.',
+    },
+    {
+        ..._pvBand([99, 999, 9999, 99999, 999999], 99),
+        help: 'The biggest whole number on the page. Longer numbers end in zeros (6,450; 250,000), so the work is the split.',
+    },
+    {
+        id: 'fpMove', label: 'How much moves', type: 'enum', default: 'one', group: 'difficulty',
+        values: [{ v: 'one', l: 'One ten (or hundred, thousand)' }, { v: 'more', l: 'Two or more' }],
+        help: 'One: 45 = 30 + 15, one ten moves from 40 to the 5. Two or more: 85 = 50 + 35. At most one problem in four is the usual split (40 + 5).',
+    },
+    {
+        id: 'fpGap', label: 'Which part is missing', type: 'enum', default: 'rest', group: 'difficulty',
+        values: [{ v: 'rest', l: 'What is left (45 = 30 + [15])' }, { v: 'round', l: 'The round part (45 = [30] + 15)' }, { v: 'either', l: 'Either one' }],
+        help: 'Start with what is left. The round part is harder: the pupil has to see the ten inside 15.',
+    },
+    {
+        id: 'fpHelp', label: 'Base-10 blocks', type: 'enum', default: 'blocks', group: 'support',
+        values: [{ v: 'blocks', l: 'Blocks, with a ring round the part you have' }, { v: 'none', l: 'No blocks' }],
+        appliesTo: (cur) => Number(cur.band) <= 999, appliesBase: { band: 99 },
+        addsDrawingValues: ['blocks'],
+        helpShort: 'A hint that fades: the whole number in blocks. To 1,000 only.',
+        help: 'The blocks with no ring are the missing part. The pupil counts them; the count is never printed. To 100 rods and units, to 1,000 squares, sticks and dots. A test never shows them.',
+    },
+    {
+        id: 'fpLook', label: 'Drawing', type: 'enum', default: 'diagram', group: 'layout',
+        values: [{ v: 'diagram', l: 'Part-whole diagram' }, { v: 'bar', l: 'Bar model' }],
+        help: 'The same numbers and the same boxes. In a bar model the parts are never drawn to scale.',
+    },
+];
+// ---- end flexpart
+
 /** The option definitions for a skill: its own, then the measured ones, then the universal ones. */
 export function optionsFor(categoryId, skillId) {
     const pre = _presetDefs(categoryId, skillId, optionsFor);
