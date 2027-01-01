@@ -2422,9 +2422,9 @@ function measureItems(items, { size, look, colsList, serial = false, noCache = f
         const ctxCache = new Map();
         // (an item's own drawing flags - wrapToCell, tightRows - are part of its context and its key)
         const ctxOf = (state, level, it = null) => {
-            const wrap = !!(it && it.wrapToCell), tight = !!(it && it.tightRows), guided = !!(it && it.guided), sheet = !!(it && it.lessonSheet), review = !!(it && it.reviewSheet), opener = !!(it && it.openerSheet);
-            const k = `${state}|${level}|${wrap ? 1 : 0}${tight ? 1 : 0}${guided ? 1 : 0}${sheet ? 1 : 0}${review ? 1 : 0}${opener ? 1 : 0}`;
-            if (!ctxCache.has(k)) ctxCache.set(k, Object.assign(resolveCtx({ mode: 'print', look, size, paper: 'A4', scaffoldLevel: level, state }), wrap ? { wrapToCell: true } : {}, tight ? { tightRows: true } : {}, guided ? { guided: true } : {}, sheet ? { lessonSheet: true } : {}, review ? { reviewSheet: true } : {}, opener ? { openerSheet: true } : {}));
+            const wrap = !!(it && it.wrapToCell), tight = !!(it && it.tightRows), guided = !!(it && it.guided), sheet = !!(it && it.lessonSheet), review = !!(it && it.reviewSheet), opener = !!(it && it.openerSheet), noTab = !!(it && it.noTab);
+            const k = `${state}|${level}|${wrap ? 1 : 0}${tight ? 1 : 0}${guided ? 1 : 0}${sheet ? 1 : 0}${review ? 1 : 0}${opener ? 1 : 0}${noTab ? 1 : 0}`;
+            if (!ctxCache.has(k)) ctxCache.set(k, Object.assign(resolveCtx({ mode: 'print', look, size, paper: 'A4', scaffoldLevel: level, state }), wrap ? { wrapToCell: true } : {}, tight ? { tightRows: true } : {}, guided ? { guided: true } : {}, sheet ? { lessonSheet: true } : {}, review ? { reviewSheet: true } : {}, opener ? { openerSheet: true } : {}, noTab ? { noTab: true } : {}));
             return ctxCache.get(k);
         };
         // every drawing, at every column count and state (string work, no layout)
@@ -5280,7 +5280,20 @@ async function buildRoleSheet(n, metaOf) {
             });
         }
     };
-    const measure = (items) => { measureItems(items, { size: n.size, look: n.look, colsList }); measureLo(items); };
+    // (GUIDED-TAB: a role whose cells draw with no tab gutter (`ctx.noTab`) plans its grid from the measure above and may ask, item by
+    // item (`MEASURE_NOTAB(item)`), for the height the item DRAWS: `measured[c].noTabMm` - a story line that wrapped beside the gutter
+    // and fits without it, EB-STRETCH. Measurement only.)
+    const measureNoTab = (items) => {
+        if (typeof mod.MEASURE_NOTAB !== 'function') return;
+        const mine = items.filter((it) => it.measured && mod.MEASURE_NOTAB(it));
+        if (!mine.length) return;
+        const clones = mine.map((it) => Object.assign({}, it, { noTab: true, measured: undefined }));
+        measureItems(clones, { size: n.size, look: n.look, colsList });
+        mine.forEach((it, i) => {
+            for (const [c, m] of Object.entries(clones[i].measured || {})) if (it.measured[c] && m && Number.isFinite(m.hMm)) it.measured[c].noTabMm = m.hMm;
+        });
+    };
+    const measure = (items) => { measureItems(items, { size: n.size, look: n.look, colsList }); measureLo(items); measureNoTab(items); };
     // A mixed page of 1 x 1 fact cells may run the whole lattice across (8 Daily / 10 I Can at S,
     // the TY-30 fact ladder; critic M1 r1 D1), so its cells are measured at 8 and 10 too.
     const measureMixed = (items) => measureItems(items, { size: n.size, look: n.look, colsList: [...new Set([...colsList, 7, 8, 9, 10])] });

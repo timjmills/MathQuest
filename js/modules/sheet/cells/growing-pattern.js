@@ -22,7 +22,7 @@
 
 import { register } from '../registry.js';
 import { esc } from '../cell.js';
-import { L, P, B, INK, GREY, n2, root, textPt, digitPt, isTwin, sizeOf, inkOf, KEY_FEATURES } from './k2kit.js';
+import { L, P, B, INK, GREY, n2, root, textPt, digitPt, isTwin, sizeOf, inkOf, KEY_FEATURES, tabGutter } from './k2kit.js';
 import { answerArea } from '../graphics/answer-area.js';
 
 export const GROW_TEMPLATE = 'growing-pattern';
@@ -204,7 +204,7 @@ register(GROW_TEMPLATE, {
         // bridge measured that as a reflow, ws-columns / probe measured 2 cols "reflow").
         const rowMm = 4 * box + 3 * (ctx.gpRow ? 1.2 : sizeOf(ctx) === 'S' ? 1.6 : 2.5);
         const pad = twin || ctx.gpRow ? 'padding:0;'
-            : `padding:0 0 0 clamp(0mm, calc(100% - ${n2(rowMm + 0.4)}mm), calc(var(--ws-tab, 5mm) + 1mm));box-sizing:border-box;width:100%;`;
+            : `padding:0 0 0 clamp(0mm, calc(100% - ${n2(rowMm + 0.4)}mm), ${tabGutter(ctx, 0)});box-sizing:border-box;width:100%;`;
         const join = ask === 'rule' ? ' data-mq-join=", "' : '';
         return root(ctx, 'mq-gp', `${row}${extra}`, { attrs: ` data-read${join}`, style: `display:flex;flex-direction:column;align-items:center;gap:${L(ctx, 3)};${pad}` });
     },

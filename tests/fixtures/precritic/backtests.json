@@ -18206,7 +18206,7 @@
   },
   {
    "id": "guided-line-orphan",
-   "check": "critic lf-roles r13 / r14 y2: a Guided Model's worked line wraps and ends on a lone word (same commit both sides: the fail state ignores the pin)",
+   "check": "critic lf-roles r13 / r14 y2: a Guided Model's worked line wraps and ends on a lone word",
    "kind": "commit-pair",
    "rule": "ws-guided-cellfit LINE-ORPHAN",
    "browser": true,
@@ -18216,9 +18216,9 @@
     "args": "--no-pins"
    },
    "pass": {
-    "commit": "65f4876d4",
-    "state": "the same lines pinned (owner lf-roles)",
-    "args": ""
+    "commit": "10b1095e9",
+    "state": "the fix: lines wrap by sentence, the last two words together",
+    "args": "--no-pins"
    },
    "command": "node tests/scripts/ws-guided-cellfit.cjs --only LINE-ORPHAN --skills addition:add_wp_20_plain,measurement:time_hour {args}",
    "expect": {
@@ -18228,7 +18228,7 @@
   },
   {
    "id": "guided-try-tab-indent",
-   "check": "critic lf-engine-vocabfix-r1 m1: Guided tries carry no number but keep a number tab's indent (same commit both sides: the fail state ignores the pin)",
+   "check": "critic lf-engine-vocabfix-r1 m1: Guided tries carry no number but keep a number tab's indent",
    "kind": "commit-pair",
    "rule": "ws-guided-cellfit GUIDED-TAB",
    "browser": true,
@@ -18238,9 +18238,9 @@
     "args": "--no-pins"
    },
    "pass": {
-    "commit": "65f4876d4",
-    "state": "add_wp_10_plain pinned (owner lf-engine); add_facts clean",
-    "args": ""
+    "commit": "10b1095e9",
+    "state": "the fix: no tab gutter on a Guided cell",
+    "args": "--no-pins"
    },
    "command": "node tests/scripts/ws-guided-cellfit.cjs --only GUIDED-TAB --skills addition:add_wp_10_plain,addition:add_facts {args}",
    "expect": {

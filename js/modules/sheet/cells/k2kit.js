@@ -73,6 +73,12 @@ export const S = (ctx) => SIZES[sizeOf(ctx)];
 
 /** A paper length (mm) in the host's unit. */
 export const L = (ctx, mm) => (isTwin(ctx) ? `calc(var(--mq-k2, 3.4px) * ${n2(mm)})` : `${n2(mm)}mm`);
+/**
+ * The left pad that holds a cell's work clear of its number tab (CL-40). The screen twin has no tab. Nor has a cell drawn with
+ * `ctx.noTab` - the Guided page's (CL-14; roles/guided.js sets it, its Model's tab is cleared by the cell's top pad): there the work
+ * starts at `restMm`, the pad the cell keeps on its right (ws-guided-cellfit GUIDED-TAB).
+ */
+export const tabGutter = (ctx, restMm = 0) => (isTwin(ctx) ? '0' : ctx && ctx.noTab ? `${n2(restMm)}mm` : 'calc(var(--ws-tab, 5mm) + 1mm)');
 /** A point size in the host's unit. */
 export const P = (ctx, pt) => (isTwin(ctx) ? L(ctx, pt * PT_MM) : `${n2(pt)}pt`);
 /**

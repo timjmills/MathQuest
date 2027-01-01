@@ -26,7 +26,7 @@
 
 import { register } from '../registry.js';
 import { esc } from '../cell.js';
-import { L, P, D, B, INK, GREY, root, textPt, digitPt, isTwin, sizeOf, inkOf, checkBox, checkedChoice, KEY_FEATURES, S, LETTERS } from './k2kit.js';
+import { L, P, D, B, INK, GREY, root, textPt, digitPt, isTwin, sizeOf, inkOf, checkBox, checkedChoice, KEY_FEATURES, S, LETTERS, tabGutter } from './k2kit.js';
 
 export const NOTICE_TEMPLATE = 'notice';
 
@@ -197,9 +197,9 @@ function sentenceList(ctx, choices, on) {
         // (not on an anchor-chart state, ntTight: a 64 mm picture whose sentences would rewrap past the chart panel)
         // On paper the letter HANGS in the item-tab keep-out (the root's left pad, tab + 1 mm, empty below the tab), so the
         // sentences keep their whole width and wrap as before (a letter column inside the width wrapped them and Error
-        // analysis S fell from 6 items to 4); on screen (no pad) it takes its own narrow column.
+        // analysis S fell from 6 items to 4); on screen and on a Guided page (no pad, tabGutter) it takes its own narrow column.
         const lw = pt * 0.3528 * 0.75, lg = 2;
-        const hang = isTwin(ctx) ? '' : `margin-left:-${L(ctx, lw + lg)};`;
+        const hang = isTwin(ctx) || ctx.noTab ? '' : `margin-left:-${L(ctx, lw + lg)};`;
         const letter = `<span class="mq-nt-letter" style="flex:none;width:${L(ctx, lw)};font-size:${P(ctx, pt)};font-weight:700;line-height:1.25;text-align:left;">${LETTERS[i] || ''}</span>`;
         return `<div class="mq-nt-opt" data-ws-letter="${LETTERS[i] || ''}" style="display:flex;align-items:center;gap:${L(ctx, lg)};${hang}">${letter}<div style="flex:1 1 auto;min-width:0;">${inner}</div></div>`;
     }).join('');
@@ -259,7 +259,7 @@ function trueFalseCell(p, ctx) {
 }
 
 /** Paper: clear of the item tab (CL-40); the twin needs no pad. */
-const pad = (ctx) => (isTwin(ctx) || ctx.ntTight ? 'padding:0;' : `padding:${L(ctx, 1)} ${L(ctx, 1)} ${L(ctx, 1)} calc(var(--ws-tab, 5mm) + 1mm);box-sizing:border-box;width:100%;`);
+const pad = (ctx) => (isTwin(ctx) || ctx.ntTight ? 'padding:0;' : `padding:${L(ctx, 1)} ${L(ctx, 1)} ${L(ctx, 1)} ${tabGutter(ctx, 1)};box-sizing:border-box;width:100%;`);
 
 register(NOTICE_TEMPLATE, {
     render(p, ctx) {

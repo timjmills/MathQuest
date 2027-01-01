@@ -190,6 +190,8 @@ export const MEASURE_LO = (it) => {
     const p = (it && it.q && it.q.cell && it.q.cell.payload) || {};
     return it && it.template === 'word-work' && p.layout !== 'sentence' ? [2, 1] : null;
 };
+/** A one-step story (the sentence layout) is also measured as this page draws it, with no tab gutter: its lines may wrap less (hsOf). */
+export const MEASURE_NOTAB = (it) => !!(it && it.template === 'word-work' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.layout === 'sentence');
 /** An item's row height at `cols` as the page draws it at scaffold `level` (3 the Model, 2 a hinted try, 1 a plain try). */
 const drawnMm = (it, cols, level) => {
     const m = it && it.measured && it.measured[cols];
@@ -1055,12 +1057,27 @@ function sideLinesMm(lines, cols, m, n = 2) {
  */
 const gluePlaces = (html, it) => (it && it.template === 'words'
     ? html.replace(/(\d+|<span class="mq-hintgap"[^>]*><\/span>) (thousands?|hundreds?|tens?|ones?)\b/g, '<span style="white-space:nowrap">$1 $2</span>') : html);
+/**
+ * How a worked line wraps (ws-guided-cellfit LINE-ORPHAN): a sentence that does not fit beside the one before it starts the next line
+ * ("2 + 4 = 6." then "The answer is 6 stickers."), a sentence longer than the line wraps into even lines (GUIDED_CSS), and the last two
+ * words stay together - so a line never ends on a lone word or number. A sentence of one or two words stays with the one before it.
+ */
+const lineHtml = (text, it) => {
+    const parts = [];
+    for (const t of String(text).split(/(?<=[.!?]) +(?=\S)/)) {
+        if (parts.length && t.trim().split(/\s+/).length < 3) parts[parts.length - 1] += ` ${t}`;
+        else parts.push(t);
+    }
+    const html = parts.map((t) => gluePlaces(esc(t), it).replace(/ (\S+)$/, '\u00a0$1'));
+    return html.length > 1 ? html.map((h) => `<span class="mq-sent">${h}</span>`).join(' ') : html.join('');
+};
 const workHtml = (lines, it = null) => (lines.length
-    ? `<ul class="mq-worklines ws-trace" data-ws-ink="trace">${lines.map((t) => `<li>${gluePlaces(esc(t), it)}</li>`).join('')}</ul>` : '');
+    ? `<ul class="mq-worklines ws-trace" data-ws-ink="trace">${lines.map((t) => `<li>${lineHtml(t, it)}</li>`).join('')}</ul>` : '');
 
 const GUIDED_CSS = `<style data-mq-guided>
 :is(.ws-page,.ws-sheet) .mq-worklines{list-style:none;margin:2mm 0 0;padding:0;width:100%;font-size:var(--ws-text);line-height:1.25;text-align:center}
-:is(.ws-page,.ws-sheet) .mq-worklines li{margin:0}
+:is(.ws-page,.ws-sheet) .mq-worklines li{margin:0;text-wrap:balance}
+:is(.ws-page,.ws-sheet) .mq-worklines .mq-sent{display:inline-block}
 :is(.ws-page,.ws-sheet) .mq-hintline{margin-top:1.5mm;font-size:var(--ws-text);line-height:1.25;text-align:center}
 :is(.ws-page,.ws-sheet) .mq-hintgap{display:inline-block;width:2.4em;height:0.9em;border-bottom:1pt solid #949494;vertical-align:baseline}
 :is(.ws-page,.ws-sheet) .mq-workwrap{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -1260,7 +1277,10 @@ function fadeRender(it, stage, ans, { hint = true, hintMm = 0, lines = true, sid
     const hintHtml = gluePlaces(esc(hintLine).replace(/_{3}/g, '<span class="mq-hintgap" aria-label="gap"></span>'), it);
     // (a compare hint keeps the room its row was given - two lines three across - so the row's circles stand level; critic r7 D4, r8 D1)
     const withHint = (html, o, text = hintHtml) => `<div class="mq-workwrap">${html}<div class="mq-hintline ws-trace" data-ws-ink="trace"${it.footprint && it.footprint.inkHMm && o ? ` style="min-height:${o.cols >= 3 ? '2.5em' : `${Math.max(0, hintMm - 2).toFixed(1)}mm`}"` : ''}>${text}</div></div>`;
-    return (c, o) => {
+    return (c0, o) => {
+        // (GUIDED-TAB: no cell of this page carries a number, so its work starts at the cell's own pad, never in a tab's gutter.
+        // Set where the page DRAWS, not where print-sheet.js measures: the page keeps its grid and its count of tries.)
+        const c = Object.assign({}, c0, { noTab: true });
         if (c.state !== 'blank') {
             const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
             // (HINT-WHOLE: an area model's key writes the numbers its hint left as gaps)
@@ -1410,7 +1430,7 @@ export function plan(input = {}) {
         // 3 mm + 3 mm padding plus the 1 mm a measurement adds - so a size or look whose pads change moves them in one place)
         // (lf-roles r9 DRAWN-FIT: an item measured at its drawn levels - MEASURE_LO, a word-work story - takes its row at the level its
         // stage draws: the Model 3, a hinted try 2, a plain try 1)
-        const hsOf = (r) => rowItems(r).map((it) => { const mm = it.measured && it.measured[cols]; const ink = Number((it.footprint || {}).inkHMm); const h = mm && mm.atLevel && Number.isFinite(mm.hMm) ? drawnMm(it, cols, use.indexOf(it) < nModels ? 3 : use.indexOf(it) < Math.max(partialEnd, nModels + 1) ? 2 : 1) : mm && Number.isFinite(mm.hMm) ? mm.hMm + 1 : pg.h; return ink > 0 && tightRows([it]) ? Math.min(h, ink + CELL_PAD_MM) : h; });
+        const hsOf = (r) => rowItems(r).map((it) => { const mm = it.measured && it.measured[cols]; const ink = Number((it.footprint || {}).inkHMm); const h = mm && mm.atLevel && Number.isFinite(mm.hMm) ? drawnMm(it, cols, use.indexOf(it) < nModels ? 3 : use.indexOf(it) < Math.max(partialEnd, nModels + 1) ? 2 : 1) : mm && Number.isFinite(mm.hMm) ? Math.min(mm.hMm, mm.noTabMm > 0 ? mm.noTabMm : Infinity) + 1 : pg.h; return ink > 0 && tightRows([it]) ? Math.min(h, ink + CELL_PAD_MM) : h; });
         // (an ink-sized row - every item named its inkHMm and is tight - already holds no keep-out: lf-roles' koMm is not taken twice)
         const inkRow = (r) => rowItems(r).length > 0 && rowItems(r).every((it) => Number((it.footprint || {}).inkHMm) > 0 && tightRows([it]));
         // (GUIDED-CONT-HINT, lf-roles r16 F3: a hinted try that runs on to a later page - a two-step story Guided L, one try a page -
