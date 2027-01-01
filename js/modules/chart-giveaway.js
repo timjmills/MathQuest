@@ -137,10 +137,11 @@ export function chartSentences(o) {
  * names one step alone). Each starts on a printed number; no two have one answer, and none asks a number the chart asks, while the
  * chart holds enough (a matching of sentences to squares, `rnd` 0..1 seeded by the caller, so a page is the same page every time).
  */
-export function sentencePlan({ top, gaps, count, step = 0, rnd }) {
+export function sentencePlan({ top, gaps, count, step = 0, only = null, rnd }) {
     // (the three moves the lesson's Steps teach - left: add 1, up: add 10, down: take away 10; critic short r1 F1: '1 less' was asked
     // and never taught. Twelve in threes across: a cycle of four, so no column holds one move)
-    const moves = step ? [[step, 'more'], [step, 'less']] : top <= 30 && count === 12 ? [[1, 'more'], [10, 'more'], [1, 'more'], [10, 'less']] : [[1, 'more'], [10, 'more'], [10, 'less']];
+    // (`only`: the one move a run or every-other-square setting teaches)
+    const moves = only ? [only] : step ? [[step, 'more'], [step, 'less']] : top <= 30 && count === 12 ? [[1, 'more'], [10, 'more'], [1, 'more'], [10, 'less']] : [[1, 'more'], [10, 'more'], [10, 'less']];
     const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const given = Array.from({ length: top }, (_, i) => i + 1).filter((n) => !gaps.has(n));
     const orders = Array.from({ length: count }, () => mix([...given]));

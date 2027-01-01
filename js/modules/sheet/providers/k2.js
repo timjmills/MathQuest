@@ -408,6 +408,11 @@ function chartSteps(q) {
     if (q.chartMoves) {
         const top = Math.min(...parts.map((t) => Math.floor((t - 1) / 10)));
         const last = parts[parts.length - 1];
+        // (a run along a row or every other square: look left at each; a run down a column: look up)
+        if (q.chartMoves !== true) {
+            const d = q.chartMoves === 'column' ? 10 : 1, head = d === 10 ? 'Look up. Add 10.' : 'Look left. Add 1.';
+            return parts.map((t, k) => { const sum = `${t - d} + ${d} = ${t}`; return Object.assign(step(`${head} ${sum}.`, [{ slot: `b${k}`, value: String(t) }]), { head, sum }); });
+        }
         return parts.map((t, k) => {
             const down = !shows(t - 1) || (t - 1) % 10 === (win ? Math.min(...win.cols) : -1);
             const [head, sum] = down && Math.floor((t - 1) / 10) === top ? ['Top row? Look down. Take away\u00a010.', `${t + 10} \u2212 10 = ${t}`]
@@ -504,6 +509,16 @@ const HC_DEF = {
 const HC_DEF_120 = { ...HC_DEF, iCan: 'I Can find missing numbers on a chart to 120' };
 /** The charts to 20, 30, 40 and 50 name themselves too, from the option (no hundreds chart is on the page). */
 const HC_SHORT = Object.fromEntries([20, 30, 40, 50].map((b) => [b, { ...HC_DEF, iCan: `I Can find missing numbers on a chart to ${b}` }]));
+/** Their Steps under the "Empty squares" settings that need one move: a run or every other square is read from the left, a column's run
+ * from above (the chart to 20 has no run down a column: Scattered there). */
+const HC_ONE_STEP = { row: 'Look left. Add 1.', pattern: 'Look left. Add 1.', column: 'Look up. Add 10.' };
+const HC_ONE = {};
+const hcShort = (ref) => {
+    const o = (ref && ref.opts) || {}, b = Number(o.band), d = HC_SHORT[b] || null;
+    const kind = (ref && ref.q && ref.q.chartKind) || (d && !(b === 20 && o.gaps === 'column') ? o.gaps : ''), one = HC_ONE_STEP[kind];
+    // (one object for each, so the strings are built once)
+    return one ? HC_ONE[`${b}${kind}`] || (HC_ONE[`${b}${kind}`] = { ...(d || HC_DEF), steps: [one, 'Write the missing number.'] }) : d;
+};
 /** Band 120: from the option (an item-less page, L28), the item's window (rows past 9) or its label. */
 function chartTo120(ref = {}) {
     if (Number(ref && ref.opts && ref.opts.band) === 120) return true;
@@ -514,7 +529,7 @@ function chartTo120(ref = {}) {
 }
 
 registerSkill('composing:hundreds_chart_fill', {
-    strings: stringsBy((t, ref) => (chartTo120(ref) ? HC_DEF_120 : HC_SHORT[Number(ref && ref.opts && ref.opts.band)] || null), HC_DEF),
+    strings: stringsBy((t, ref) => (chartTo120(ref) ? HC_DEF_120 : hcShort(ref)), HC_DEF),
     misconceptions: ['wrong-row', 'reversed-digits', 'one-less'],
     workedSteps: chartSteps,
     wrongAnswer: (q) => chartWrong(q, (t) => {

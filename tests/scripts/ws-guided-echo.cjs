@@ -162,6 +162,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     const scoreRoles = list(arg('score-roles', 'guided,independent,more-practice,test,review,error-analysis,opener,mixed-practice,pre-skill-check,lesson,true-false,reason-it,scripted-model,word-problems'));
     const variants = argv.includes('--variants');
     const noMixed = argv.includes('--no-mixed');
+    const chartGaps = arg('chart-gaps', null) ? list(arg('chart-gaps')) : null;   // (the short charts' "Empty squares" settings to build; else all four)
     const mixedBand = arg('mixed-band', null) ? Number(arg('mixed-band')) : 0;   // (LESSON-MIXED: the one band to build; else default, + 100 on hcf)
     const tilesOpt = arg('tiles', null) ? Number(arg('tiles')) : null;   // (BLANK-COUNT: "Numbers to fill in" to deal and judge)
     const H = require('../lib/ws-harness.cjs');
@@ -171,7 +172,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
     try {
         // (one evaluate per key x size x seed, and per key x band for --variants: a whole run in one call passed the browser's
         // protocol timeout once --variants was added; the TF / EA / overlap tallies live on window.__geState between calls)
-        const call = (part) => app.page.evaluate(async ({ keys, N, sizes, only, scoreTpl, scoreRoles, part, noMixed, mixedBand }) => {
+        const call = (part) => app.page.evaluate(async ({ keys, N, sizes, only, scoreTpl, scoreRoles, part, noMixed, mixedBand, chartGaps }) => {
             const { seedFrom = 1, seedTo = N, vBand = null, finalize = false, screen = 0, tilesOpt = null } = part || {};
             // (BLANK-COUNT's chosen number: --tiles, else the skill's default 5; number_chart_fill keeps "1 to 3, dealt" - not judged)
             const tilesWant = tilesOpt || 5;
@@ -631,21 +632,25 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             if (Number(r.keyPageCount) > 0 && Number(r.pageCount) !== Number(r.keyPageCount)) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: ${r.pageCount} pupil page(s), ${r.keyPageCount} key page(s)`);
                         }
                         // LESSON-BANDS: every shorter chart's lesson still prints its windows (first seed; band 10 has one window)
-                        if (role === 'lesson' && ['LESSON-BANDS', 'PARTNER-RANGE', 'BAND-REASK', 'BAND-SOLVE', 'BAND-FOOT'].some(on) && skillId === 'hundreds_chart_fill' && (s === seedFrom)) for (const b of [20, 30, 40, 50]) {
+                        if (role === 'lesson' && ['LESSON-BANDS', 'PARTNER-RANGE', 'BAND-REASK', 'BAND-SOLVE', 'BAND-FOOT'].some(on) && skillId === 'hundreds_chart_fill' && (s === seedFrom)) for (const gk of (chartGaps || ['scatter', 'row', 'column', 'pattern'])) for (const b of [20, 30, 40, 50]) {
+                            // (`gk`: the "Empty squares" setting. A run down a column needs three rows: the chart to 20 deals scattered squares)
+                            const kind = gk === 'column' && b === 20 ? 'scatter' : gk, bk = gk === 'scatter' ? `${b}` : `${b} ${gk}`;
+                            const looks = { scatter: ['Look left', 'Look up', 'Look down'], row: ['Look left'], column: ['Look up'], pattern: ['Look left'] }[kind];
                             let rb = null; const t2 = performance.now();
-                            try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: { band: b } }] }], size, paper: 'A4', seed: s, key: false }); slow(`${key} band ${b} lesson ${size} seed ${s}`, performance.now() - t2); } catch (e) { out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
+                            try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: gk === 'scatter' ? { band: b } : { band: b, gaps: gk } }] }], size, paper: 'A4', seed: s, key: false }); slow(`${key} band ${bk} lesson ${size} seed ${s}`, performance.now() - t2); } catch (e) { out.push(`LESSON-BANDS ${key} band ${bk} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
                             const d = document.createElement('div'); d.innerHTML = rb.pupilHtml;
                             const same = (rb.partPlans || []).filter((x) => x.part === 'teach' || x.part === 'practice').flatMap((x) => (x.plans || []).flatMap((pl) => planPages(pl)).flatMap((pg) => { const ks = pupilWins(pg.items).map((w) => w.gaps.slice().sort((x1, y1) => x1 - y1).join(', ')); return ks.filter((k, i) => ks.indexOf(k) !== i); }));
-                            if (on('LESSON-BANDS') && same.length) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: two windows of a page ask the same answers (${same.join(' ; ')})`);
+                            if (on('LESSON-BANDS') && same.length) out.push(`LESSON-BANDS ${key} band ${bk} lesson ${size} seed ${s}: two windows of a page ask the same answers (${same.join(' ; ')})`);
                             const cw = [...d.querySelectorAll('.ws-page')].map((p) => p.querySelectorAll('[data-ws-cell="chartwindow"]').length).slice(1);   // (after the chart page)
                             const need = size === 'M' ? [3, 1, 2] : [2, 1, 2];   // (the practice page prints the whole chart in one or two pieces)
-                            if (on('LESSON-BANDS')) if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
+                            if (on('LESSON-BANDS')) if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${bk} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
                             // BAND-SOLVE (critic short r1): the chart page works every Step the pupil pages print
-                            if (on('BAND-SOLVE')) { const p1 = ((d.querySelector('.ws-page') || {}).textContent || ''); const miss = ['Look left', 'Look up', 'Look down'].filter((w) => !p1.includes(w)); if (miss.length) out.push(`BAND-SOLVE ${key} band ${b} lesson ${size} seed ${s} chart page: "${miss.join('", "')}" is a Step no panel works`); }
+                            if (on('BAND-SOLVE')) { const p1 = ((d.querySelector('.ws-page') || {}).textContent || ''); const miss = looks.filter((w) => !p1.includes(w)); if (miss.length) out.push(`BAND-SOLVE ${key} band ${bk} lesson ${size} seed ${s} chart page: "${miss.join('", "')}" is a Step no panel works`);
+                                const all = d.textContent || '', idle = ['Look left', 'Look up', 'Look down'].filter((w) => !looks.includes(w) && all.includes(w)); if (idle.length) out.push(`BAND-SOLVE ${key} band ${bk} lesson ${size} seed ${s}: "${idle.join('", "')}" is a Step this setting never needs`); }
                             // BAND-REASK (critic short r1 F3): "10 + 3 = __" and "10 + __ = 13" are one question; none comes twice, nor a Warm-up's again
                             const asked = new Map(), taught = [];
                             // PARTNER-RANGE / BAND-REASK / BAND-SOLVE (critic mixed r2 F1, F2): each page of the packet by itself
-                            const at = `${key} band ${b} lesson ${size} seed ${s}`;
+                            const at = `${key} band ${bk} lesson ${size} seed ${s}`;
                             for (const x of (rb.partPlans || [])) if (['teach', 'practice', 'mixed'].includes(x.part)) for (const pl of x.plans || []) for (const pg0 of (pl && pl.pages) || []) {
                                 const its = []; const walk = (y) => { if (!y || typeof y !== 'object') return; if (Array.isArray(y)) { y.forEach(walk); return; } if (y.kind === 'grid') its.push(...(y.items || []).filter((it) => it && it.q && !it.anchor && !it.model)); for (const k of ['sections', 'parts', 'content', 'contents']) if (y[k]) walk(y[k]); }; walk(pg0);
                                 const ws = pupilWins(its), gaps = ws.flatMap((w) => w.gaps), diff = new Set(gaps), gapSet = diff;
@@ -653,9 +658,18 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 if (on('PARTNER-RANGE')) others.forEach((it) => { const n = (`${it.q.text || ''}`.match(/\d+/g) || []).map(Number).concat(Number(it.q.ans) || 0, /tens/.test(it.q.text || '') ? Number(it.q.ans) * 10 : 0); if (Math.max(...n) > b) out.push(`PARTNER-RANGE ${at} ${x.part}: "${it.q.text}" (${it.q.ans}) goes past the chart to ${b}`); });
                                 // (critic short r2 N1 / R1: the Mixed page reprinted a teaching window - over half of its answers again)
                                 if (x.part === 'teach') taught.push(...ws.map((w) => w.gaps));
-                                if (on('BAND-REASK') && x.part === 'mixed') ws.forEach((w) => { const g = taught.find((v) => v.filter((n) => w.gaps.includes(n)).length > v.length / 2); if (g) out.push(`BAND-REASK ${at} mixed: a window asks ${w.gaps.join(', ')}, the teaching page's ${g.join(', ')}`); });
+                                if (on('BAND-REASK') && x.part === 'mixed') ws.forEach((w) => { const g = taught.find((v) => v.filter((n) => w.gaps.includes(n)).length > Math.max(v.length, w.gaps.length) / 2); if (g) out.push(`BAND-REASK ${at} mixed: a window asks ${w.gaps.join(', ')}, the teaching page's ${g.join(', ')}`); });
                                 if (on('BAND-REASK')) others.forEach((it) => { const t = String(it.q.text || ''); const kd = /tens/.test(t) ? `${it.q.ans} tens` : /^10 \+/.test(t) ? `10 and ${Math.max(Number(it.q.ans), ...(t.match(/\d+/g) || []).map(Number)) - 10}` : ''; if (!kd) return; if (asked.has(kd)) out.push(`BAND-REASK ${at} ${x.part}: "${t}" was asked on the ${asked.get(kd)} page (${kd})`); asked.set(kd, x.part); });
+                                // (LESSON-BANDS, the setting kept: a run along a row, a run down a column, every other square of a row)
+                                if (on('LESSON-BANDS') && kind !== 'scatter') ws.forEach((w) => {
+                                    const has = (n) => w.gaps.includes(n), row = (n) => Math.floor((n - 1) / 10), top = Math.min(...w.rows);
+                                    const off = w.gaps.filter((n) => { const side = (has(n - 1) && row(n - 1) === row(n)) || (has(n + 1) && row(n + 1) === row(n)), down = has(n - 10) || has(n + 10), two = (has(n - 2) && row(n - 2) === row(n)) || (has(n + 2) && row(n + 2) === row(n));
+                                        return kind === 'row' ? !side : kind === 'column' ? side || row(n) === top || (w.rows.length > 2 && !down) : side || !two; });
+                                    if (off.length || !w.gaps.length) out.push(`LESSON-BANDS ${at} ${x.part}: a window's empty squares ${w.gaps.join(', ')} are not "${kind}" (${off.join(', ')})`);
+                                });
+                                if (on('BAND-SOLVE') && kind !== 'scatter') others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.ans) - Number(it.q.pv && it.q.pv.given) !== (kind === 'column' ? 10 : 1)) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" is not the move this setting teaches`); });
                                 if (on('BAND-SOLVE')) others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) - Number(it.q.ans) === 1) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" - no Step takes away 1`); });
+                                if (on('BAND-REASK') && x.part === 'teach' && diff.size < 6) out.push(`BAND-REASK ${at} teach: the page asks only ${diff.size} different numbers (at least 6)`);
                                 if (on('BAND-REASK')) {
                                     const cnt = (n) => gaps.filter((y) => y === n).length, over = [...diff].filter((n) => cnt(n) > (x.part === 'practice' ? 1 : 2));
                                     if (over.length) out.push(`BAND-REASK ${at} ${x.part}: ${over.map((n) => `${n} asked ${cnt(n)} times`).join(', ')}`);
@@ -669,7 +683,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 }
                                 if (on('BAND-SOLVE')) {
                                     const inW = (w, n) => w.rows.includes(Math.floor((n - 1) / 10)) && w.cols.includes((n - 1) % 10), pr = (w, n) => inW(w, n) && !w.gaps.includes(n);
-                                    ws.forEach((w) => w.gaps.forEach((n) => { const top = Math.floor((n - 1) / 10) === Math.min(...w.rows), left = (n - 1) % 10 > 0; if (!((left && pr(w, n - 1)) || pr(w, n - 10) || (top && pr(w, n + 10)))) out.push(`BAND-SOLVE ${at} ${x.part}: no Step reads ${n} from a printed neighbour`); }));
+                                    ws.forEach((w) => w.gaps.forEach((n) => { const top = Math.floor((n - 1) / 10) === Math.min(...w.rows), left = (n - 1) % 10 > 0; const d1 = kind === 'column' ? 10 : 1; let m = n - d1; while (kind !== 'scatter' && inW(w, m) && w.gaps.includes(m) && m % 10 !== (d1 === 1 ? 0 : -1)) m -= d1; if (kind !== 'scatter' ? !(pr(w, m) && (d1 === 10 || Math.floor((m - 1) / 10) === Math.floor((n - 1) / 10))) : !((left && pr(w, n - 1)) || pr(w, n - 10) || (top && pr(w, n + 10)))) out.push(`BAND-SOLVE ${at} ${x.part}: no Step reads ${n} from a printed neighbour`); }));
                                     [...diff].forEach((n) => { if (ws.some((w) => pr(w, n)) || others.some((it) => (`${it.q.text || ''}`.match(/\d+/g) || []).map(Number).some((y) => y > 10 && y === n) || (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) === n))) out.push(`BAND-SOLVE ${at} ${x.part}: ${n} is empty in a window and printed elsewhere on the page`); });
                                 }
                             }
@@ -1069,7 +1083,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             if (finalize && on('EA-WRONG-KIND')) for (const [k, ks] of Object.entries(window.__geArea || {})) if (ks.length >= 2 && new Set(ks).size < 2) out.push(`EA-WRONG-KIND ${k}: all ${ks.length} wrong area models over Error analysis, True or False? and Reason It are "${ks[0]}" (two kinds or more)`);
             if (finalize) out.push(`OVERLAP-INFO ${st.overlap} answer(s) shared by overlapping (not identical) windows; TF ${tf.falseN}/${tf.all} False; EA multi-gap Correct ${ea.multiCorrect} / Fix it ${ea.multiFix}`);
             return { out, pages };
-        }, { keys: (part && part.keys) || keys, N, sizes: (part && part.sizes) || sizes, only, scoreTpl, scoreRoles, part, noMixed, mixedBand });
+        }, { keys: (part && part.keys) || keys, N, sizes: (part && part.sizes) || sizes, only, scoreTpl, scoreRoles, part, noMixed, mixedBand, chartGaps });
         res = { out: [], pages: 0 };
         const add = (r) => { res.out.push(...r.out); res.pages += r.pages; };
         for (const key of keys) {

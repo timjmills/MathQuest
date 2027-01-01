@@ -397,35 +397,84 @@ const SHORT_CHART = Object.freeze({
     40: { R: 2, rows: [0, 2], grids: [[0, 2], [2, 2]], per: 3 },
     50: { R: 3, rows: [0, 2], shared: 2, grids: [[0, 3], [3, 2]], per: 3, two: { R: 2, rows: [0, 3] } },
 });
+/* The same charts under the other "Empty squares" settings: a run along a row ('row'), every other square of a row ('pattern') and a run
+ * down a column ('column'), each solved by ONE Step - look left, or look up. A column's windows are three rows tall (the top one
+ * printed), so `any` start row holds the page's windows, `mixed` the two a Mixed page prints, and its practice grid is the whole chart
+ * (`per`: the columns with a run). The chart to 20 is two rows: no column setting there (chartGapsOf deals Scattered). */
+const _SHORT_ROWS = Object.freeze({
+    20: SHORT_CHART[20], 30: SHORT_CHART[30], 40: SHORT_CHART[40],
+    50: { R: 3, rows: [0, 2], grids: [[0, 3], [3, 2]], per: 3, two: { R: 2, rows: [0, 3] } },
+});
+// (every other square to 30: two-row windows, since one across the middle prints squares both halves would leave empty)
+const _SHORT_PATTERN = Object.freeze(Object.assign({}, _SHORT_ROWS, { 30: Object.assign({}, SHORT_CHART[30], { R: 2, rows: [0, 1], slots: SHORT_CHART[30].two.slots, mixed: [[0, 0], [1, 5]] }) }));
+const SHORT_RUNS = Object.freeze({
+    row: _SHORT_ROWS, pattern: _SHORT_PATTERN,
+    column: {
+        30: { R: 3, any: [0], mixed: [[0, 0], [0, 5]], grids: [[0, 3]], per: 4, two: { R: 2, slots: [[0, 2], [0, 0], [1, 5]] } },
+        40: { R: 3, any: [0, 1], mixed: [[0, 0], [1, 5]], grids: [[0, 4]], per: 4, two: { R: 2, rows: [0, 2] } },
+        50: { R: 3, any: [0, 1, 2], mixed: [[0, 0], [2, 5]], grids: [[0, 5]], per: 3, two: { R: 2, rows: [0, 3] } },
+    },
+});
+/** A row's gap sets under a setting, for a row of `C` squares: each starts past a printed square, so "Look left" reads it. */
+const runRows = (kind, C, n) => Array.from({ length: C }, (_, c) => c).flatMap((c) => {
+    const at = Array.from({ length: n }, (_, k) => c + k * (kind === 'pattern' ? 2 : 1));
+    return c > 0 && at[n - 1] < C ? [at.reduce((m, x) => m | (1 << x), 0)] : [];
+});
+/** The gap sets, a mask a row, of a window of R rows and five columns that holds `want` gaps under setting `kind`. */
+function runSets(kind, R, want) {
+    if (kind === 'column') return _row5.filter((m) => m && _bits(m) * (R - 1) === want).map((m) => [0, ...Array(R - 1).fill(m)]);
+    let sets = [[]];
+    for (let r = 0; r < R; r++) sets = sets.flatMap((s) => [0, ...runRows(kind, 5, 2)].map((m) => [...s, m]));
+    return sets.filter((s) => s.reduce((t, m) => t + _bits(m), 0) === want);
+}
+/** A practice page's rows-of-ten grid under setting `kind`: its gaps, as indexes (`per` a row, or `per` columns). */
+function runGrid(kind, R, per, rng) {
+    const of = (m, r) => Array.from({ length: 10 }, (_, c) => c).filter((c) => m & (1 << c)).map((c) => r * 10 + c);
+    if (kind === 'column') {
+        const ms = Array.from({ length: 1024 }, (_, m) => m).filter((m) => !(m & (m << 1)) && _bits(m) === per);
+        const m = ms[rng(0, ms.length - 1)];
+        return Array.from({ length: R - 1 }, (_, r) => of(m, r + 1)).flat();
+    }
+    const ms = runRows(kind, 10, per);
+    let last = 0;
+    return Array.from({ length: R }, (_, r) => {
+        // (a row's run stands clear of the one above while a place is left, so no two rows read alike)
+        const clear = ms.filter((m) => !(m & last)), from = clear.length ? clear : ms.filter((m) => m !== last);
+        last = from[rng(0, from.length - 1)];
+        return of(last, r);
+    }).flat();
+}
 /** The gap sets a short chart's R x 5 window at [r0, c0] can hold: `want` gaps spread over its rows, none side by side, each read by a
  * printed Step (left, up, top row: down), agreeing with the kept windows (a square is empty in both or in neither), never a kept
  * window's whole answer set, one gap in the row two pieces share. Those with no gap over another come alone when there are any. */
 function shortSets([r0, c0], R, want, spec, kept) {
     const lo = Math.floor(want / R), num = (r, c) => (r0 + r) * 10 + c0 + c + 1;
     const holds = (k, n) => k.rows.includes(Math.floor((n - 1) / 10)) && k.cols.includes((n - 1) % 10);
-    const rowSets = Array.from({ length: R }, (_, r) => _row5.filter((m) => {
+    const fits = (m, r) => [0, 1, 2, 3, 4].every((c) => kept.every((k) => !holds(k, num(r, c)) || k.gaps.includes(num(r, c)) === !!(m & (1 << c))));
+    const rowSets = spec.kind ? [] : Array.from({ length: R }, (_, r) => _row5.filter((m) => {
         if (_bits(m) !== lo && _bits(m) !== lo + 1) return false;
         if (spec.shared === r0 + r && _bits(m) !== 1) return false;
-        return [0, 1, 2, 3, 4].every((c) => kept.every((k) => !holds(k, num(r, c)) || k.gaps.includes(num(r, c)) === !!(m & (1 << c))));
+        return fits(m, r);
     }));
     let sets = [[]];
     for (const rs of rowSets) sets = sets.flatMap((s) => rs.map((m) => [...s, m]));
+    if (spec.kind) sets = runSets(spec.kind, R, want).filter((s) => s.every(fits));
     sets = sets.filter((s) => s.reduce((t, m) => t + _bits(m), 0) === want
-        && s.every((m, r) => !(m & 1) || !(s[r === 0 ? 1 : r - 1] & 1))
+        && (spec.kind || s.every((m, r) => !(m & 1) || !(s[r === 0 ? 1 : r - 1] & 1)))
         && !kept.some((k) => k.gaps.length === want && k.gaps.every((n) => { const r = Math.floor((n - 1) / 10) - r0, c = (n - 1) % 10 - c0; return r >= 0 && r < R && c >= 0 && c < 5 && (s[r] & (1 << c)); })));
     const open = sets.filter((s) => s.every((m, r) => r === 0 || !(m & s[r - 1])));
-    return open.length ? open : sets;
+    return open.length && !spec.stack ? open : sets;
 }
 /** The worked window of a short chart's lesson: four empty squares, one for each way the Steps read - down in the top row's first
  * column, left, up - so the chart page works every Step the pupil pages print (critic short r1, page 1). */
-function shortModel(R, rowHi, rng) {
+function shortModel(R, rowHi, rng, spec) {
     const r0 = rng(0, rowHi - R + 1), c0 = rng(0, 5);
-    const sets = shortSets([r0, c0], R, 4, {}, []).filter((s) => (s[0] & 1) && !s.slice(1).some((m) => m & 1));
+    const sets = shortSets([r0, c0], R, 4, spec.kind ? spec : {}, []).filter((s) => spec.kind || (s[0] & 1) && !s.slice(1).some((m) => m & 1));
     const s = sets[rng(0, sets.length - 1)];
     return { rows: Array.from({ length: R }, (_, k) => r0 + k), cols: [0, 1, 2, 3, 4].map((k) => c0 + k), idx: s.flatMap((m, r) => [0, 1, 2, 3, 4].filter((c) => m & (1 << c)).map((c) => r * 5 + c)) };
 }
 /** One window of a short chart: {rows, cols, idx}, or null. `then`: the places dealt after it, each of which it must leave a full window. */
-function shortWindow({ slots, R, want, spec, kept, rng, then, prior = [] }) {
+function shortWindow({ slots, R, want, spec, kept, rng, then, thenWant = 0, prior = [] }) {
     const winOf = ([r0, c0], s) => {
         const rows = Array.from({ length: R }, (_, k) => r0 + k), cols = [0, 1, 2, 3, 4].map((k) => c0 + k);
         const idx = s.flatMap((m, r) => [0, 1, 2, 3, 4].filter((c) => m & (1 << c)).map((c) => r * 5 + c));
@@ -433,7 +482,7 @@ function shortWindow({ slots, R, want, spec, kept, rng, then, prior = [] }) {
     };
     for (let w = want; w >= Math.min(2, want); w--) for (const at of slots) {
         const wins = shortSets(at, R, w, spec, kept).map((s) => winOf(at, s));
-        const good = then ? wins.filter((x) => then.every((t) => shortSets(t, R, w, spec, [...kept, x]).length)) : wins;
+        const good = then ? wins.filter((x) => then.every((t) => shortSets(t, R, thenWant || w, spec, [...kept, x]).length)) : wins;
         // (against the teaching page's windows: at most half of one's answers, else as few as can be)
         const again = (x) => Math.max(0, ...prior.map((g) => g.filter((n) => x.gaps.includes(n)).length));
         const least = good.length ? Math.max(Math.floor(w / 2), Math.min(...good.map(again))) : 0;
@@ -1063,10 +1112,13 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // (the sheet's own kept windows C columns wide: not another page's, not a shown one)
         const _ownWindows = (cols) => (chartSheet() || []).filter((k) => !k.ext && !k.shows && k.cols.length === cols);
         // (lead ruling 2026-11-20: no run along a row at band 120 - not offered there; an old code's value deals Scattered)
-        const _gaps = _to120 && _kOpt('gaps') === 'row' ? 'scatter' : (_kOpt('gaps') || 'scatter');
+        // (a run down a column needs three rows: the charts to 10 and 20 deal Scattered - dealt blind, every window there asked the
+        // same four numbers)
+        const _gaps = (_to120 && _kOpt('gaps') === 'row') || (!big && band <= 20 && _kOpt('gaps') === 'column') ? 'scatter' : (_kOpt('gaps') || 'scatter');
         // (BAND-REASK, short charts, critic mixed r2 F2: a lesson page on a chart of 20 to 50 cuts the chart into pieces that share no
         // square - or, at 50, one row - so no page asks the same few numbers again and again. SHORT_CHART holds the pieces.)
-        const _short = !big && chartLesson() === 'page' && _gaps === 'scatter' && _gridOpt === 'window' && SHORT_CHART[band] ? (chartPart() === 'teach-two' && SHORT_CHART[band].two) || SHORT_CHART[band] : null;
+        const _shortOf = !big && chartLesson() === 'page' && _gridOpt === 'window' ? (_gaps === 'scatter' ? SHORT_CHART : SHORT_RUNS[_gaps] || {})[band] : null;
+        const _short = _shortOf ? Object.assign({}, _shortOf, chartPart() === 'teach-two' && _shortOf.two ? Object.assign({ any: null, mixed: null }, _shortOf.two) : null, _gaps === 'scatter' ? null : { kind: _gaps }) : null;
         const _shortGrid = _short && chartPageGrid() === 'rows' ? _short.grids[chartPiece() !== null ? chartPiece() : Math.min(_short.grids.length - 1, _ownWindows(10).length)] : null;
         const R = _shortGrid ? _shortGrid[1] : _short ? _short.R : _grid === 'whole' ? rowHi - rowLo + 1 : Math.min(3, rowHi - rowLo + 1);
         // The big chart's numbers need wider boxes (three to five digits at the working size), so
@@ -1090,7 +1142,9 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // first, then the two halves, which leave empty the squares it left - three windows, no more)
         const shortSlots = () => {
             const own = _ownWindows(5);
-            if (_lp === 'teach' && _short.rows.length === 1 && !own.length) return [[0, 2], [0, 3]];
+            if (_lp === 'mixed' && _short.mixed) return _short.mixed.filter(([, c]) => !own.some((k) => k.cols[0] === c));
+            if (_short.any) return own.length ? [0, 5].filter((c) => !own.some((k) => k.cols[0] === c)).map((c) => [own[0].rows[0], c]) : _short.any.flatMap((r) => [[r, 2], [r, 3]]);
+            if (_lp === 'teach' && _short.rows && _short.rows.length === 1 && !own.length) return [[0, 2], [0, 3]];
             if (_short.slots) return [_short.slots[own.length]].filter(Boolean);
             return _short.rows.flatMap((r) => [[r, 0], [r, 5]]).filter(([r, c]) => !own.some((k) => k.rows[0] === r && k.cols[0] === c));
         };
@@ -1236,6 +1290,8 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         if (_lessonRows) want = chartPageGridMax();
         // (short charts: a piece of two rows holds 4, two a row; a rows-of-ten grid 3 a row)
         if (_short) want = _shortGrid ? R * _short.per : Math.min(want, R * 2);
+        // (a run or every other square: two a row, two rows a window; a column's run is as long as the window lets it be)
+        if (_short && _short.kind && !_shortGrid) want = _gaps === 'column' ? (R === 2 ? Math.min(3, Math.max(2, want)) : want > 3 ? 4 : 2) : want > 3 ? 4 : 2;
         const neighbours = (i) => {
             const r = Math.floor(i / C), c = i % C, out = [];
             if (c > 0) out.push(i - 1);
@@ -1283,11 +1339,29 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // (a short chart's five-column pieces: few enough to try every one, so nothing is searched at random - shortWindow)
         if (_short && !_shortGrid) {
             const slots = _lp ? shuffle(shortSlots()) : [[rng(0, rowHi - R + 1), rng(0, 5)]];
-            const win = _lp === 'model' ? shortModel(R, rowHi, rng) : shortWindow({ slots, R, want, spec: _short, kept: _ownWindows(5), rng, prior: (_lp === 'mixed' && chartPrior()) || [],
-                then: _lp === 'teach' && _short.rows.length === 1 && !_ownWindows(5).length ? [[0, 0], [0, 5]] : null });
+            // (one place for every window - a chart of one piece: the first window lies across the two halves dealt after it. A run
+            // asks 2 there, so it gives each half one row's worth at most; every other square fits both halves only when its rows are alike: `stack`)
+            const own = _ownWindows(5), first = !own.length && /^teach/.test(_lp || '');
+            const across = first && (_short.any || (_short.rows && _short.rows.length === 1)), runs = _short.kind === 'row';
+            const above = first && _short.slots && _short.kind === 'column';   // (two-row column windows to 30: one across the middle asks 2, the halves 3)
+            const deal = (at) => shortWindow({ slots: at, R, want: (across && runs) || above ? 2 : want, spec: across && _short.kind === 'pattern' ? Object.assign({ stack: true }, _short) : _short, kept: own, rng, prior: (_lp === 'mixed' && chartPrior()) || [], thenWant: across && runs ? want : above ? 3 : 0,
+                then: across ? [[at[0][0], 0], [at[0][0], 5]] : above ? _short.slots.slice(1) : null });
+            const win = _lp === 'model' ? shortModel(R, rowHi, rng, _short) : across ? slots.reduce((w, x) => w || deal([x]), null) : deal(slots);
             if (!win) throw new Error('hundreds chart lesson: the short chart holds no more windows');
             rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1;
             pickIdx = win.idx;
+        }
+        // (the practice page's rows of ten under those settings; the chart to 20 keeps twelve sentences' squares printed)
+        if (_shortGrid && _short.kind) {
+            const win = pickWin();
+            rows = win.rows; cols = win.cols; at = (i) => rows[Math.floor(i / C)] * 10 + cols[i % C] + 1;
+            // (no sentence of the page starts from, or lands on, an empty square: planned ahead where the chart is tight)
+            const only = _short.kind === 'column' ? [10, 'more'] : [1, 'more'];
+            for (let t = 0; t < 200; t++) {
+                pickIdx = runGrid(_short.kind, R, _short.per, rng);
+                const g = new Set(pickIdx.map(at));
+                if (band > 30 || sentencePlan({ top: band, gaps: g, count: 12, only, rnd: () => 0.5 }).every((x) => x && !g.has(x.n + x.step))) break;
+            }
         }
         for (let _cp = 0; !_dead && _cp < 2 && !pickIdx.length; _cp++) {
         _caps100 = _lessonRows && band === 100 && _cp === 0; want = _want0;
@@ -1462,7 +1536,8 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         const blanks = pickIdx.sort((x, y) => x - y).map(at);
         const top = (rowHi + 1) * 10;
         q.chartWindow = { rows, cols };
-        if (_short && _lp === 'model') q.chartMoves = true;   // (sheet/providers/k2.js chartSteps: one Step a square)
+        if (_short && _lp === 'model') q.chartMoves = _short.kind || true;   // (sheet/providers/k2.js chartSteps: one Step a square)
+        if (_short && _short.kind) q.chartKind = _short.kind;   // (its one Step: providers/k2.js hcShort)
         q.chartData = { target: blanks[0], targets: blanks.slice() };
         q.text = blanks.length === 1 ? 'What number goes in the empty box?' : 'Write the missing numbers in the empty boxes.';
         q.printText = 'Write the missing numbers.';

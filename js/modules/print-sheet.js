@@ -1013,7 +1013,7 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
     let _sentences = null;
     const sentenceAt = (sk, i) => {
         if (!_sentences) {
-            _sentences = chartSentences({ top: Number(sk.chartTop), gaps: shortGaps(seen), count: Number(sk.chartCount), step: Number(sk.opts && sk.opts.step) || 0, rnd: seededRng((baseSeed ^ 0x5bd1e995) >>> 0) });
+            _sentences = chartSentences({ top: Number(sk.chartTop), gaps: shortGaps(seen), count: Number(sk.chartCount), step: Number(sk.opts && sk.opts.step) || 0, only: sk.chartOnly || null, rnd: seededRng((baseSeed ^ 0x5bd1e995) >>> 0) });
         }
         return _sentences[i % _sentences.length];
     };
@@ -3032,7 +3032,7 @@ function skillMeta(sk, q) {
     }
     // chart_120 (card chartwindow §3, L28): the chart's I Can follows its band (band 120: "a chart to 120"), read from the options
     // (and the charts to 20, 30, 40 and 50: no hundreds chart is on the page)
-    if (sk.skillId === 'hundreds_chart_fill' && sk.opts && [20, 30, 40, 50, 120].includes(Number(sk.opts.band))) titleOpts = { opts: { band: Number(sk.opts.band) } };
+    if (sk.skillId === 'hundreds_chart_fill' && sk.opts && [20, 30, 40, 50, 120].includes(Number(sk.opts.band))) titleOpts = { opts: { band: Number(sk.opts.band), gaps: sk.opts.gaps } };
     const words = skillWords(Object.assign({ answerType: q && q.answerType, printFormat: q && q.printFormat }, meta, titleOpts, { skillId: nameId }));
     meta.iCan = sk.iCan || optionTitle(sk, words.iCan) || words.iCan;
     meta.instructionKey = q ? instructionKeyFor(q, words) : words.instructionKey;
@@ -5605,7 +5605,7 @@ async function buildLesson(n, metaOf) {
     const partN = lessonPartN(po);
     if (partN) lessonInput.partN = partN;
     // (the chart to 30 holds three windows whose answers barely repeat: one Guided and a row of two, as the chart to 20 prints)
-    if (sk.skillId === 'hundreds_chart_fill' && chartBand === 30 && size === 'M' && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter' && !(partN && partN.wedo !== undefined)) lessonInput.partN = Object.assign({}, partN, { wedo: 1 });
+    if (sk.skillId === 'hundreds_chart_fill' && (chartBand === 30 || (chartBand > 30 && chartBand <= 50 && sk.opts.gaps === 'column')) && size === 'M' && !(partN && partN.wedo !== undefined)) lessonInput.partN = Object.assign({}, partN, { wedo: 1 });
     // THE PARTS (LR-18): what prints, what is built, and each part's seed. Without `parts` or `lessonSeeds` the
     // request's practicePages / mixed decide, exactly as before. A part printed alone is the same page it is in the
     // whole packet, so the parts before it are built too (they are what it avoids); a REFRESHED part (its seed not the
@@ -5624,9 +5624,11 @@ async function buildLesson(n, metaOf) {
     // the practice page came out with no window on it. There each PAGE is its own sheet: no window gives another on its page away)
     const _cwb = Number(sk.opts && sk.opts.band);
     const cwShort = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && _cwb > 0 && _cwb < 100;
-    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? (_cwb >= 20 && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter' ? 4 : _cwb === 20 ? 4 : 3) : 0; }
-    // (its pages are dealt as pieces of the chart that share no square: gen-counting.js SHORT_CHART. A run or a pattern keeps its own windows)
-    const cwPieces = cwShort && _cwb >= 20 && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter';
+    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? (_cwb >= 20 ? 4 : 3) : 0; }
+    // (its pages are dealt as pieces of the chart that share no square: gen-counting.js SHORT_CHART, and SHORT_RUNS for a run or every other square)
+    const cwPieces = cwShort && _cwb >= 20;
+    const cwGaps = (sk.opts && sk.opts.gaps) || 'scatter', cwColumn = cwGaps === 'column' && _cwb >= 30;
+    const cwOnly = cwColumn ? [10, 'more'] : cwGaps === 'row' || cwGaps === 'pattern' ? [1, 'more'] : null;   // (the one move the setting teaches)
     _cwOwnOnly = cwPieces;
     if (cwPieces) setChartPart('model');
     // 1. The anchor chart (always L) and the teaching sheet: Vocabulary, Warm-up, Guided, Independent.
@@ -5646,7 +5648,7 @@ async function buildLesson(n, metaOf) {
     _cwEdge = !!_cwForceFirst && _cw120(sk); setChartEdge(_cwEdge);
     let teach;
     // (at L three rows leave no room for Independent: the charts to 30 and 50 cut two-row windows there, as the chart to 40 does)
-    setChartPart(cwPieces && (_cwb === 30 || _cwb === 50) && size === 'L' ? 'teach-two' : 'teach');
+    setChartPart(cwPieces && (_cwb === 30 || _cwb === 50 || cwColumn) && size === 'L' ? 'teach-two' : 'teach');
     try {
         teach = await buildRoleSheet(Object.assign({}, nz, {
             role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'sheet' }),
@@ -5732,10 +5734,11 @@ async function buildLesson(n, metaOf) {
     // as sentences - 1 more, 10 more, 10 less - which the pupil reads off it, so the page is full and no number is asked twice)
     // [rows of sentences, across]: what is left of the page under the charts holds
     const useShape = size === 'L' ? { 20: [6, 1], 30: [6, 1], 40: [4, 1], 50: [2, 1] }[_cwb] : { 20: [4, 3], 30: [4, 3], 40: [3, 4], 50: [2, 4] }[_cwb];
-    const chartUse = { categoryId: 'placevalue', skillId: 'more_less_10', chartTop: _cwb, chartUse: true, chartCount: useShape ? useShape[0] * useShape[1] : 0, iCan: metaOf(sk).iCan,
-        opts: { band: _cwb <= 20 ? 20 : 50, ...(useShape && useShape[0] * useShape[1] < 4 ? { step: 10 } : {}) } };
+    if (cwColumn && _cwb === 50) useShape[0] += 1;   // (one chart of five rows is shorter than one of three and one of two)
+    const chartUse = { categoryId: 'placevalue', skillId: 'more_less_10', chartTop: _cwb, chartUse: true, chartOnly: cwOnly, chartCount: useShape ? useShape[0] * useShape[1] : 0, iCan: metaOf(sk).iCan,
+        opts: { band: _cwb <= 20 ? 20 : 50, ...(cwOnly ? { step: cwOnly[0] } : useShape && useShape[0] * useShape[1] < 4 ? { step: 10 } : {}) } };
     // (at 50 the pieces are three rows and two: a block each, so the shorter one's cell is no taller than its rows)
-    const gridBlocks = _cwb === 50 ? [0, 1].map((k) => ({ shape: [1, 1], skill: Object.assign({}, practiceSk, { chartPiece: k }) })) : [{ shape: [_cwb >= 40 ? 2 : 1, 1] }];
+    const gridBlocks = cwColumn ? [{ shape: [1, 1] }] : _cwb === 50 ? [0, 1].map((k) => ({ shape: [1, 1], skill: Object.assign({}, practiceSk, { chartPiece: k }) })) : [{ shape: [_cwb >= 40 ? 2 : 1, 1] }];
     const blocks = cwPieces ? [...gridBlocks, { shape: [useShape[0] * useShape[1], useShape[1]], skill: chartUse }]
         : practiceBlocksOf(data);
     const ownBlocks = blocks;   // (the default of practiceReq's own `blocks`)
@@ -5879,7 +5882,7 @@ async function buildLesson(n, metaOf) {
     // takes the teen numbers alone; no question of the Warm-up comes back - critic short r1 F3)
     const warmAsked = [];
     if (cwPieces) for (const pl of teach.keyPlans || [teach.plan]) walkItems(pl, (it) => { const id = it.q && !chartOfQ(it.q) && partnerKey(it.q, { skillId: it.q.requestedSkillId || it.q.skillId }); if (id) warmAsked.push(id); });
-    const shortPartners = (list) => (_cwb <= 30 ? list.filter((w) => w.skillId !== 'tens_foundation_visual') : list).map((w) => Object.assign({}, w, { partnerAvoid: warmAsked }));
+    const shortPartners = (list) => (_cwb <= 30 || cwColumn ? list.filter((w) => w.skillId !== 'tens_foundation_visual') : list).map((w) => Object.assign({}, w, { partnerAvoid: warmAsked }));
     // 3. Mixed practice (optional): the lesson skill with EARLIER skills only (lessons r1), each
     // skill its own section, the page filled in one frame per section.
     const buildMixed = (seed, avoid = (r) => r, avoidTexts = practiceTexts) => {
@@ -5892,10 +5895,10 @@ async function buildLesson(n, metaOf) {
             stripHtml, stripH, packTab: n.packTab, lessonFit: !n.lessonData,
             // (a chart lesson at L: with the Steps strip a second row of windows missed the page by 3 to 8 mm and left a quarter of it empty)
             // (the chart to 40's windows are two rows tall: there the strip fits; the charts to 20 and 30 need its room)
-            mixedStrip: (cwPieces && _cwb === 40 ? false : n.size === 'L' || (cwPieces && _cwb <= 30)) && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
+            mixedStrip: (cwPieces && _cwb === 40 && !cwColumn ? false : n.size === 'L' || (cwPieces && _cwb <= 30)) && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
             leadDropAlways: CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`),
             // (a chart of 20 or 30 holds two windows that share no square: their 8 to 10 answers are the lesson's half of the page)
-            leadHalf: !(cwPieces && _cwb <= 30),
+            leadHalf: !(cwPieces && (_cwb <= 30 || cwColumn)),
         }));
         // (`mixedOnePage`, lesson data - lf-ops sizes critic r3: a second partner that only starts a second page, most of it blank,
         // gives way: the lesson skill and its nearest partner fill one page)
