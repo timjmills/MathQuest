@@ -27,7 +27,9 @@ const { open } = require('../lib/ws-harness.cjs');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; };
 const STEPS = [['Y2.B5.S9', 2], ['Y2.B5.S13', 10], ['Y2.B5.S15', 5], ['Y3.B3.S6', 3], ['Y3.B3.S8', 3], ['Y3.B3.S9', 4], ['Y3.B3.S11', 4],
     ['Y3.B3.S12', 8], ['Y3.B3.S14', 8], ['Y4.B4.S2', 6, 1], ['Y4.B4.S3', 6], ['Y4.B4.S4', 9, 1], ['Y4.B4.S5', 9], ['Y4.B4.S7', 7, 1], ['Y4.B4.S8', 7],
-    ['Y4.B4.S9', 11], ['Y4.B4.S10', 12]];
+    ['Y4.B4.S9', 11], ['Y4.B4.S10', 12],
+    // (the skill's own lesson, no table picked: OWN, INDEP, REPEAT and INSIDE)
+    ['skill:multiplication:mult_facts', 0]];
 // the table each step's Mixed page divides by (0: no division taught yet)
 const PARTNER = { 'Y2.B5.S9': 0, 'Y2.B5.S13': 2, 'Y2.B5.S15': 10, 'Y3.B3.S6': 2, 'Y3.B3.S8': 3, 'Y3.B3.S9': 3, 'Y3.B3.S11': 4, 'Y3.B3.S12': 4, 'Y3.B3.S14': 8 };
 const only = arg('lessons', '').split(',').filter(Boolean);
@@ -39,7 +41,7 @@ const BY = arg('by', 'id');
 const READ = async (a) => {
     try {
         const r = await window.buildSheet(Object.assign({ role: 'lesson', size: a.size, paper: 'A4', seed: a.seed, key: { on: true }, practicePages: 1, mixed: true },
-            a.by === 'option' ? { lessonVariant: a.variant, sections: [{ skills: [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: a.array ? { constant: [a.table], support: ['array'] } : { constant: [a.table] } }] }] }
+            !a.table ? { sections: [{ skills: [{ categoryId: 'multiplication', skillId: 'mult_facts' }] }] } : a.by === 'option' ? { lessonVariant: a.variant, sections: [{ skills: [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: a.array ? { constant: [a.table], support: ['array'] } : { constant: [a.table] } }] }] }
                 : { lessonId: a.id, sections: [{ skills: [] }] }));
         const f = document.createElement('iframe');
         f.style.cssText = 'position:fixed;left:0;top:0;width:900px;height:1200px;visibility:hidden';
@@ -108,6 +110,14 @@ const READ = async (a) => {
         const pair = (f) => [f.a, f.b].sort((x, y) => x - y).join('x');
         const groups = (f) => (f.op === '÷' ? f.a / f.b : f.b === j.table ? f.a : f.b);
         if (r.own !== 4) bad('OWN', `${r.own} pages, not 4`);
+        if (!j.table) {
+            const all = [...r.panels, ...r.finals, ...r.pages.flat()];
+            if (!r.indep) bad('INDEP', 'no Independent row');
+            if (all.some((c) => c.out)) bad('INSIDE', 'a drawing runs past its cell');
+            for (const c of all) if (!c.f) bad('TABLE', 'a cell with no fact');
+            r.pages.forEach((cells, i) => { const s = cells.map((c) => say(c.f)); for (const x of new Set(s.filter((y, k) => s.indexOf(y) < k))) bad('REPEAT', `${x} twice on page ${i + 2}`); });
+            return;
+        }
         if (!new RegExp(`by ${j.table}$`).test(r.title.trim())) bad('OWN', `titled "${r.title}"`);
         if (r.panels.length !== 4) bad('DRAWN', `${r.panels.length} worked panels`);
         for (const [i, p] of [...r.panels, ...r.finals].entries()) {

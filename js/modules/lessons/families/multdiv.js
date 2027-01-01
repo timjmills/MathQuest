@@ -107,7 +107,7 @@ export const ROUTINES = Object.freeze({
             { id: 'turn', text: 'Turn the fact round: the product is the same.' },
         ],
         vocab: [
-            { word: 'groups', meaning: '3 × 5 is 3 groups of 5', picture: { kind: 'array', rows: 3, cols: 5, mark: 'row' } },
+            { word: 'groups', meaning: '2 × 5 is 2 groups of 5', picture: { kind: 'array', rows: 2, cols: 5, whole: true, mark: 'row' } },
             { word: 'count by', meaning: 'say every 5th number', picture: { kind: 'text', text: '5, 10, 15' } },
             { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: '11 × 5 =', ans: '55' } },
         ],

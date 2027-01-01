@@ -27,9 +27,9 @@ export const CASES = Object.freeze(Object.assign({
     shareFact: (it) => { const o = factorsOf(it); return isShare(it) && WHOLE(o) && o[0] % o[1] === 0 && o[0] / o[1] >= 3 && o[0] / o[1] <= 5; },
     // (the second lesson of a table: a division it has not shown, its answer 5)
     shareFive: (it) => { const o = factorsOf(it); return isShare(it) && WHOLE(o) && o[0] === 5 * o[1]; },
-    // (no table picked: the example 4 to 6 groups of 3 to 6, the tries 2 to 5 groups, 3 or 4 tens, a division by 3 to 6)
+    // (no table picked: the example 4 to 6 groups of 3 to 6, the tries 2 to 4 groups, 3 or 4 tens, a division by 3 to 6)
     easyFact: (it) => { const o = factorsOf(it); return isTimes(it) && WHOLE(o) && o[0] >= 4 && o[0] <= 6 && o[1] >= 3 && o[1] <= 6 && o[0] !== o[1]; },
-    easyTry: (it) => { const o = factorsOf(it); return isTimes(it) && WHOLE(o) && o[0] >= 2 && o[0] <= 5 && o[1] >= 2 && o[1] <= 9 && o[0] !== o[1]; },
+    easyTry: (it) => { const o = factorsOf(it); return isTimes(it) && WHOLE(o) && o[0] >= 2 && o[0] <= 4 && o[1] >= 2 && o[1] <= 9 && o[0] !== o[1]; },
     tensFact: (it) => { const o = factorsOf(it); return isTimes(it) && WHOLE(o) && o[1] === 10 && o[0] >= 3 && o[0] <= 4; },
     easyShare: (it) => { const o = factorsOf(it); return CASES.shareFact(it) && o[1] >= 3 && o[1] <= 6; },
     // (the Guided cells: 2 to 7 groups of the table's number - an array small enough to count; the sheet leaves out
