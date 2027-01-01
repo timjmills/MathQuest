@@ -76,7 +76,8 @@ export function tableArraySvg({ groups, size, dots = 'solid', count = null, ring
     const gaps = (n) => Math.floor((n - 1) / 5) * gap;
     const digits = String(count1 ? groups : groups * size).length;
     const lab = LABEL_PT * PT_MM, labW = labels ? 2.2 + digits * lab * 0.6 + 1.8 : 0;
-    const pitch = Math.min(6, (maxW - 2 * pad - gaps(size) - labW) / size);
+    // (never under 2 mm a dot: in a layout too narrow for the table the array runs over its width, and the page tries the next one)
+    const pitch = Math.max(3, Math.min(6, (maxW - 2 * pad - gaps(size) - labW) / size));
     // (a row is never shorter than its label, so two counts never touch)
     const rowP = Math.max(pitch, labels ? lab * 1.16 : pitch);
     const r = Math.min(1.75, pitch * 0.34);
