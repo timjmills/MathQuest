@@ -1405,7 +1405,7 @@ function buildPlan(ctx) {
         // (turn line only when it helps, no set twice on a page, products inside the band, two ways with different first products,
         // the bracket on the easier / known pair, wrong work and open problems inside the skill). Default parse: its last line.
         if (keys.some((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k))) {
-            add(gate('mult-three-unit', 'ws-mult-three-unit (multiply three numbers: item guards, bracket, words, warm-up, stretch)', scope, 'node', 'ws-mult-three-unit', []));
+            add(gate('mult-three-unit', 'ws-mult-three-unit (multiply three numbers: item guards, bracket, words, warm-up, stretch)', scope, 'node', 'ws-mult-three-unit', ['--skills', keys.filter((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k)).join(',')]));
         }
         // ---- lane lf-vocab (2026-11-07; design/cards/vocabulary): the picture vocabulary rules V1-V7 (every word drawn, one
         // right answer an item, no word twice on a page, every lesson set splits into two clash-free trios) whenever a picture
