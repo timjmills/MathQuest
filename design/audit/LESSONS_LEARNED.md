@@ -107,6 +107,10 @@ These rules come from `design/IMPROVEMENT_PLAN.md` (§1.3 – §1.7, §4.3). The
    (3) *One skill all the way, widest numbers first:* the first skill of a group is `ws-build-sheet --widest`'s widest problem on every page type at
    M and L (26 pages in 2.5 minutes for Compare Numbers). Look at every page and fix the shared causes; only then build the other skills.
    (4) *Old faults:* a round runs `ws-backtest --affected` (rows that are new, or whose check changed on the branch), never the whole table. The deploy run is unchanged.
+   (5) *A new check that measures a printed sheet opens it with `tests/lib/ws-sheet-page.cjs`* (`openBlank` + `setSheet`). Loading the app's own
+   address and writing over it starts the whole app behind every page: about 1.6 s a page, where reading the page takes 0.05 s. The gate counts
+   the places that still load it (`STILL_OLD`), and that list may only get shorter.
+   Gate: `ws-sheet-page` (the sheet must measure exactly the same both ways).
 0c. **Every engine change is proved against master before hand-over (lead, lf-engine landing, 2026-11-09).** A change to the
    lesson engine (sheet/roles/lesson.js, sheet/lesson-pages/*, print-sheet.js buildLesson, lessons/library.js or the lesson
    records) runs `node tests/scripts/ws-lesson-baseline.cjs --all-lessons --sizes M,L --seeds 4242,1 --per-lesson --check
@@ -734,3 +738,8 @@ cells of the critic's spot lessons were never read; the rounding fix reached Pra
 | 6 (re-critic lf-engine-live-pm2) re-flow of a sheet fixed one measure (pages used) and broke another (tab clearance): number tab over the T head on sheet items 10-12, pages 27-35 % blank; 709605bb reverted | gate every page rule on the page you change: TAB-CLEAR on sheet Guided / Independent blocks; SHEET-2PG fails when a page >= 30 % blank while any row is below design height; pages balanced within 15 % (proposed, not yet built) | lesson-sheet-2pg PENDING (item 6 redone separately) | precritic lesson-samples-all | 1 round lost |
 
 - **(lf-placevalue compare, 2026-11-13) Fix the class, check the widest value.** A wrap / overflow fix keyed to one string recurs in its sibling strings; a check that builds only the default option never sees the widest number. Route every relation a step writes through one helper, and run layout checks (WRAP-SIGN, OVERFLOW) on the widest offered option value as well as the default.
+
+- **(shared pages, 2027-01-01) A sheet of several skills over N pages is planned page by page, never skill by skill.** Each skill's rows for
+  all N pages were placed before the next skill's, so 4 skills on 2 pages printed 5 pages: one row stretched down page 1, the rest
+  22-45 % full. Every gate read one-page sheets, and the matrix row that asks for two pages (`sections/pages-2`) was red and pinned. Check:
+  `ws-shared-pages` (deploy gate; backtest `shared-pages`): pages printed = pages asked, each at least 75 % full, every skill on every page.

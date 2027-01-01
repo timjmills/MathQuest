@@ -19909,6 +19909,7 @@
     "pass": "OK"
    }
   },
+ {"id": "shared-pages", "check": "ws-shared-pages: a practice sheet of several skills prints the pages asked for, each at least 75 % full, every skill on every page", "kind": "commit-pair", "rule": "ws-shared-pages PAGES / FULL / EVERY / ROW / ORDER", "browser": true, "fail": {"commit": "5eb6597a6", "state": "4 skills on 2 pages printed 5, the first one row tall"}, "pass": {"commit": "5e88d7626", "state": "OK"}, "command": "node tests/scripts/ws-shared-pages.cjs", "expect": {"fail": "FAIL", "pass": "OK"}},
   {
    "id": "mixed-page-r1",
    "check": "NEW ws-mixed-page: WHOLE-BOX, BOXED-ANSWER, TEACH-BARS, STRETCH-COUNT, STRETCH-TABLE, FRACTION-ONCE, TAG-OVER, EA-TWO, EA-FIX, TITLE-FORM, WARM-DIFFER, PANELS, LABEL-PT, HINT-P1, CHECK-SEEN (each fires on the failed state)",

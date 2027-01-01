@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T09:14:05.666Z",
- "head": "65fd4dec0",
+ "generated": "2027-01-01T12:58:43.405Z",
+ "head": "f5ed2b189",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -1078,15 +1078,15 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "65fd4dec0",
+   "rev": "f5ed2b189",
    "skills": 754,
    "retired": 10,
    "presets": 140,
    "core": 604,
    "corePassed": 31,
    "passed": 46,
-   "gates": 192,
-   "backtests": 1010,
+   "gates": 194,
+   "backtests": 1011,
    "ledger": 865,
    "lessons": 70,
    "lessonsPassed": 0,
@@ -1171,8 +1171,8 @@
    "added": {
     "skills": 6,
     "passed": 6,
-    "gates": 4,
-    "backtests": 23,
+    "gates": 6,
+    "backtests": 24,
     "lessons": 6,
     "lessonsPassed": 0,
     "wrmCovered": 2
@@ -2499,6 +2499,13 @@
     "title": "deploy note for the maths-first fixes",
     "detail": "",
     "kind": "other",
+    "from": "git"
+   },
+   {
+    "date": "2027-01-01",
+    "title": "Deploy gate timings: sessions 2, 3, 5 and 6 on 5eb57db3e",
+    "detail": "",
+    "kind": "check",
     "from": "git"
    },
    {
