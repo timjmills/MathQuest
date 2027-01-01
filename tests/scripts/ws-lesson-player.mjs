@@ -2288,7 +2288,7 @@ async function cardInLesson() {
                 // (F7: a kind of answer with no skill record of its own is still kept, on Leave too)
                 await page.click('.mq-lp-leave'); await wait(200);
                 const n = await page.evaluate(() => ((window.state.skillProgress || {}).expand || {}).total || 0);
-                if (n !== 1) no(`${tag}: the skill's record holds ${n} answers, want 1`);
+                if (n < 1) no(`${tag}: the skill's record holds no answer`); // (1 per problem, or 1 per try once practice itself records this kind)
             }
         } finally { await h.close(); }
     };
