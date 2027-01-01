@@ -14,11 +14,11 @@
  * @param {{common: object, lookAsked?: string, lead: object, partners: object[], practiceTexts: string[],
  *          packNums?: string[]|null, mixedLattice?: number, mixedLeadDrop?: boolean, seed: number,
  *          stripHtml?: string, stripH?: number, mixedStrip?: boolean, packTab?: string[], lessonFit?: boolean,
- *          leadDropAlways?: boolean}} o
+ *          leadDropAlways?: boolean, leadHalf?: boolean}} o
  * (`leadDropAlways`, LESSON-MIXED lead ruling A11: a chart lesson's Mixed page - its windows are few, the band-120 crossing
  * holds two that neither twin nor give each other away - lets a partner give its band up so the lesson keeps half)
  */
-export function mixedRequest({ common, lookAsked, lead, partners, practiceTexts, packNums = null, mixedLattice, mixedLeadDrop, seed, stripHtml, stripH, mixedStrip, packTab, lessonFit = false, leadDropAlways = false }) {
+export function mixedRequest({ common, lookAsked, lead, partners, practiceTexts, packNums = null, mixedLattice, mixedLeadDrop, seed, stripHtml, stripH, mixedStrip, packTab, lessonFit = false, leadDropAlways = false, leadHalf = true }) {
     const withSkills = partners;
     const practiceSk = lead;
     return Object.assign({}, common, {
@@ -30,7 +30,7 @@ export function mixedRequest({ common, lookAsked, lead, partners, practiceTexts,
         arrangement: 'sections',
         // Lessons r3: never a problem the Practice page printed; the lesson skill at least
         // half the placed items (`leadHalf`, enforced after packing).
-        sections: [{ skills: [Object.assign({}, practiceSk, { weight: Math.max(1, withSkills.length) + 0.5, avoidTexts: practiceTexts }, packNums ? { avoidKeys: packNums.slice(), edgeLast: undefined } : {}), ...withSkills] }], latticeN: mixedLattice || 6, leadHalf: true, leadDrop: !!((packNums && mixedLeadDrop) || leadDropAlways), growLast: !!packNums, ...(leadDropAlways ? { leadDealt: true } : {}),
+        sections: [{ skills: [Object.assign({}, practiceSk, { weight: Math.max(1, withSkills.length) + 0.5, avoidTexts: practiceTexts }, packNums ? { avoidKeys: packNums.slice(), edgeLast: undefined } : {}), ...withSkills] }], latticeN: mixedLattice || 6, leadHalf, leadDrop: !!((packNums && mixedLeadDrop) || leadDropAlways), growLast: !!packNums, ...(leadDropAlways ? { leadDealt: true } : {}),
         seed,
         // (`lessonFit`, a library lesson - live-pm r2: no 30 % band from the fill, no lone shelf on a continuation page;
         // absent on a detailed lesson's Mixed page, byte-identical)

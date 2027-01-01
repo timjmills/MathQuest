@@ -74,7 +74,7 @@ const PVCM = 'Lane lf-placevalue, Compare Numbers levels (options Numbers to / D
 const PVCM_IDS = [
     'placevalue:compare_to_ten_million',
 ];
-const C120 = 'Lane lf-builds, chart_120 (composing:hundreds_chart_fill band 120 + preset composing:chart_to_120, signed chartwindow card): critic r1 FAIL, r2 FAIL (N1-N3; round-cap root cause, checks MODEL-STATE-MARKS / CROSS-GIVEAWAY screen / SAY-AGREE frames), r3 PASS (independent Opus medium critics; every offered page type at M / L, card 1366 / 820, worksheet and quiz 1366 / 820 >= 8; routed lesson-anchor / guided / pre-skill-check bands to lf-engine / lf-roles); design/audit/runs/lf-builds/chart120/critic-r1.md .. critic-r3.md, 2026-11-14';
+const C120 = 'Lane lf-builds, chart_120 (composing:hundreds_chart_fill band 120 + preset composing:chart_to_120, signed chartwindow card): critic r1 FAIL, r2 FAIL (N1-N3; round-cap root cause, checks MODEL-STATE-MARKS / CROSS-GIVEAWAY screen / SAY-AGREE frames), r3 PASS (independent Opus medium critics; every offered page type at M / L, card 1366 / 820, worksheet and quiz 1366 / 820 >= 8; routed lesson-anchor / guided / pre-skill-check bands to lf-engine / lf-roles); design/audit/runs/lf-builds/chart120/critic-r1.md .. critic-r3.md, 2026-11-14; lesson packet with the chart to 20 / 30 / 40 / 50: critic short r1 FAIL, r2 FAIL (Mixed page), r3 PASS 2026-12-31, design/audit/runs/lf-builds/chart120/critic-short-r3-mixed.md';
 const C120_IDS = [
     'composing:hundreds_chart_fill',
     'composing:chart_to_120',
