@@ -1247,3 +1247,14 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Largest rows left between rounds: ws-sibling-compare 703 s and ws-slot-clip 382 s (both only when a row is red), ws-fit-floor 360 s.
 - Lost time: the first version compared default pages only, so two real fixes (code drawn only under an option value or with worked
   examples) looked like "no page changed". Now the option values are dealt and code that no page ran makes the checks run.
+
+### Cheap checks first: maths, one-page sheets, widest numbers, affected old faults (2026-12-31)
+- Maths first: 740 skills, 453,744 problems, 112,814 keys worked out again in 70 s; no wrong key. It found 91 smaller faults on live skills (pinned),
+  among them "Tap every multiple of 11" on charts that hold none. Two skills take 2 s. Stories and pictures are not judged.
+- `ws-backtest --affected` picked 10 of 986 rows on this branch (86 s). `ws-build-sheet --widest`: 26 page sets of Compare Numbers in 2.5 min.
+- Found on the way: a full `ws-precritic-plan` takes over 9 minutes and is red on master at `sizes-area4-L-overflow`.
+
+### lf-builds chart lessons to 20-50, critic short r1 to r3 (2026-12-31)
+- Lost rounds: r1 failed the chart page, which the fix had not looked at: a page the packet prints is graded whether or not the change touched it. r2 failed on a chart printed twice in one packet: the rules read one page at a time.
+- Checks landed: PARTNER-RANGE, BAND-REASK (also across pages), BAND-SOLVE, BAND-FOOT, each proved on the state the critic failed.
+- Speed-up: two critics side by side took about 3 minutes a round; a rule about repeats is written for the whole packet from the start.
