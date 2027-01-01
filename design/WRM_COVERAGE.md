@@ -22,9 +22,9 @@ Sources:
 ## Summary
 
 - 7 years, 97 blocks, 872 small steps (Taskmaster and Year 6 Projects folders hold no small steps and are not counted).
-- Covered 519 (60%), partial only 145 (17%), gap 208 (24%).
+- Covered 521 (60%), partial only 146 (17%), gap 205 (24%).
 - Key vocabulary (the Teaching Guides' "Pre-teach" words, `data/curriculum/wrm-vocab.json`): 872 of 872 steps, 2857 words.
-- 411 skills carry WRM tags. 162 proposals (120 new skills, 42 options on existing skills) would close every gap.
+- 417 skills carry WRM tags. 162 proposals (118 new skills, 44 options on existing skills) would close every gap.
 
 | Year | US grade | Blocks | Steps | Covered | Partial only | Gap |
 |---|---|---|---|---|---|---|
@@ -32,10 +32,10 @@ Sources:
 | Year 1 | K | 14 | 116 | 74 (64%) | 22 | 20 |
 | Year 2 | 1 | 11 | 124 | 82 (66%) | 17 | 25 |
 | Year 3 | 2 | 12 | 134 | 79 (59%) | 23 | 32 |
-| Year 4 | 3 | 14 | 129 | 81 (63%) | 18 | 30 |
+| Year 4 | 3 | 14 | 129 | 83 (64%) | 19 | 27 |
 | Year 5 | 4 | 15 | 136 | 82 (60%) | 22 | 32 |
 | Year 6 | 5 | 13 | 114 | 63 (55%) | 15 | 36 |
-| **All** | | **97** | **872** | **519 (60%)** | **145** | **208** |
+| **All** | | **97** | **872** | **521 (60%)** | **146** | **205** |
 
 ## Source disagreements
 
@@ -186,7 +186,7 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
   Strengthens: Y6.B9.S9  
   _proposal id: percent_multi_
 
-### fractions (18 proposals, 28 steps)
+### fractions (18 proposals, 27 steps)
 
 - **Count in Fractions** — new skill `fractions:count_in_fractions`. Teaches counting up and down in unit fractions on a number line and past a whole (1/4, 2/4, 3/4, 1, 1 1/4). Representation: a number line with fraction ticks; fill the missing counts.  
   Closes (4): Y2.B8.S15 Count in fractions up to a whole; Y3.B6.S8 Count in fractions on a number line; Y3.B6.S9 Equivalent fractions on a number line; Y4.B7.S9 Equivalent fractions on a number line  
@@ -194,12 +194,12 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
 - **Equal and Unequal Parts** — new skill `fractions:equal_parts`. Teaches parts and wholes; deciding whether parts are equal; finding the whole from a part. Representation: shapes split into parts; tick equal / not equal; draw the whole from a half or a quarter.  
   Closes (3): Y2.B8.S1 Introduction to parts and whole; Y2.B8.S2 Equal and unequal parts; Y2.B8.S9 Find the whole  
   _proposal id: fraction_parts_
-- **Fractions Beyond 1** — new skill `fractions:mixed_numbers_intro`. Teaches counting beyond 1 in fractions, partitioning a mixed number into wholes and a fraction, mixed numbers on a number line. Representation: bar and number-line models with wholes shaded; write the mixed number.  
-  Closes (3): Y4.B7.S2 Count beyond 1; Y4.B7.S3 Partition a mixed number; Y4.B7.S5 Compare and order mixed numbers  
-  _proposal id: frac_beyond_1_
 - **Halves and Quarters** — new skill `fractions:halves_and_quarters`. Teaches finding and recognising a half and a quarter of a shape, an object and a small quantity (equal parts, 2 or 4). Representation: shapes and small sets of objects; shade or circle a half/quarter; tick if the parts are equal.  
   Closes (2): Y1.B10.S3 Recognise a half of a quantity; Y1.B10.S7 Recognise a quarter of a quantity  
   _proposal id: half_quarter_
+- **Fractions Beyond 1 (option)** — option on `fractions:mixed_numbers_intro`: count beyond 1 and mixed numbers on a line. Teaches counting beyond 1 in fractions and mixed numbers on a number line. Representation: bar and number-line models with wholes shaded; write the mixed number.  
+  Closes (2): Y4.B7.S2 Count beyond 1; Y4.B7.S5 Compare and order mixed numbers  
+  _proposal id: frac_beyond_1_
 - **Add and Subtract More Fractions (option)** — option on `fraction_operations:add_fractions_like`: three addends and wholes. Teaches adding two or more fractions with the same denominator, adding fractions to mixed numbers, and subtracting from whole amounts (3 − 3/4). Representation: addend-count and "from a whole" options with a bar-model support.  
   Closes (2): Y4.B7.S11 Add two or more fractions; Y4.B7.S14 Subtract from whole amounts  
   _proposal id: frac_add_multi_
@@ -468,7 +468,7 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
   Closes (1): Y6.B2.S4 Rules of divisibility  
   _proposal id: divisibility_rules_
 
-### operations (27 proposals, 53 steps)
+### operations (27 proposals, 52 steps)
 
 - **Share and Make Groups** — new skill `division:share_and_group_early`. Teaches sharing a small amount equally (one for you, one for me) and grouping into equal groups within 10, including odd amounts that do not share fairly. Representation: counters drawn next to plates or rings; draw them shared or grouped; write how many each / how many groups; option: fair or not fair.  
   Closes (13): R.B9.S6 Make pairs-odd and even; R.B9.S8 Double to 8 (make a double); R.B11.S10 Bonds to 10 (3 parts); R.B11.S12 Doubles to 10 (make a double); R.B11.S13 Explore even and odd; R.B14.S2 How many did I add; R.B14.S4 How many did I take away; R.B16.S1 Explore sharing; R.B16.S2 Sharing; R.B16.S3 Explore grouping; R.B16.S5 Even and odd sharing; Y1.B9.S9 Make equal groups - sharing; Y2.B5.S8 Make equal groups – sharing  
@@ -493,10 +493,6 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
 - **Add and Subtract 10s Across 100 (option)** — option on `addition:add_sub_100s`: tens across 100. Teaches adding or subtracting multiples of 10 across a hundred (180 + 30, 210 − 40). Representation: a band option "tens across 100" with a number line support.  
   Closes (2): Y3.B2.S7 Add 10s across a 100; Y3.B2.S9 Subtract 10s across a 100  
   _proposal id: cross_100_
-- **Multiply Three Numbers** — new skill `multiplication:multiply_three_numbers`. Teaches multiplying three 1-digit numbers using the associative property (2 × 5 × 7 = 10 × 7). Representation: three-factor expressions with a bracket prompt to choose the easy pair first.  
-  Closes (2): Y4.B4.S12 Divide a number by 1 and itself; Y4.B4.S13 Multiply three numbers  
-  Strengthens: Y4.B5.S2  
-  _proposal id: mult_three_
 - **Part-Whole Model** — new skill `composing:part_whole_model`. Teaches parts and wholes: the cherry part-whole model, writing the four number sentences it shows, and finding a missing part. Representation: the bar/cherry part-whole diagram in B&W with one box empty; write the missing part or the number sentence.  
   Closes (1): Y1.B2.S1 Introduce parts and wholes  
   Strengthens: Y1.B2.S2  
@@ -556,6 +552,9 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
 - **Add or Multiply?** — new skill `algebra:add_or_multiply`. Teaches recognising additive and multiplicative relationships between two quantities. Representation: two sets of values in a table; tick "add 3" or "multiply by 3".  
   Closes (1): Y6.B6.S1 Add or multiply  
   _proposal id: add_or_mult_
+- **Divide by 1 and by Itself (option)** — option on `division:div_facts`: facts: ones and itself. Teaches solve n ÷ 1 = __ and n ÷ n = __ from a sharing picture, then as facts only. Representation: equation cell 7 ÷ 7 = □ with an optional row of dots ringed into one group / seven groups (hint scaffold that fades).  
+  Closes (1): Y4.B4.S12 Divide a number by 1 and itself  
+  _proposal id: div_by_itself_
 
 ### placevalue (8 proposals, 28 steps)
 
@@ -2554,10 +2553,12 @@ whatever happens to the WRM gaps.
   Vocabulary: factor, product, commutative  
 - **Y4.B4.S12** Divide a number by 1 and itself — PARTIAL. _3.OA.B.5, 3.OA.B.6_  
   Partial: Multiplication Properties (Visual) (`multiplication:mult_properties`), missing dividing a number by 1 and by itself  
-  Proposal: Multiply Three Numbers  
+  Proposal: Divide by 1 and by Itself (option)  
   Vocabulary: inverse, commutative, itself  
-- **Y4.B4.S13** Multiply three numbers — GAP. _3.OA.B.5_  
-  Proposal: Multiply Three Numbers  
+- **Y4.B4.S13** Multiply three numbers — covered. _3.OA.B.5_  
+  Skills: Multiply Three Numbers (`multiplication:multiply_three_numbers`)  
+  Partial: Multiply Three Numbers Two Ways (Associative Property) (`multiplication:mult_three_two_ways`), missing both groupings of three factors give one product (the associative property)  
+  Partial: Missing Factor with Three Numbers (`multiplication:mult_three_missing_factor`), missing a missing factor in a three-factor fact  
   Vocabulary: factor, product, commutative  
 - _Awsaj supplement (not a WRM step):_ Patterns on the multiplication table — 3.OA.C.7, 3.OA.D.9
 - _Awsaj supplement (not a WRM step):_ Two-step word problems with the four operations — 3.OA.D.8
@@ -2570,7 +2571,7 @@ whatever happens to the WRM gaps.
 - **Y4.B5.S2** Use factor pairs — covered. _3.OA.B.5, 4.OA.B.4, M.EE.4.OA.4_  
   Skills: Factor Links - Easy (Visual) (`number_theory:factor_links_easy`)  
   Partial: Multiplication Properties (Visual) (`multiplication:mult_properties`), missing using factor pairs to multiply mentally (12 × 5 = 6 × 2 × 5)  
-  Proposal: Multiply Three Numbers  
+  Partial: Multiply Three Numbers (`multiplication:multiply_three_numbers`), missing the associative regrouping of three factors (a × b × c); the step goes on to multiply 2-digit numbers  
   Vocabulary: split, any order, partition  
 - **Y4.B5.S3** Multiply by 10 — covered. _3.NBT.A.3, 4.NBT.A.1, M.EE.3.NBT.3_  
   Skills: Multiply by 10, 100 and Multiples of Ten (`multiplication:mult_zeros`) {× 10}; Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {× 10}; Multiply by 10 (`multiplication:mult_by_ten`)  
@@ -2658,18 +2659,20 @@ whatever happens to the WRM gaps.
 - **Y4.B7.S1** Understand the whole — covered. _3.NF.A.1, M.EE.3.NF.1_  
   Skills: Whole Numbers as Fractions (Visual) (`composing:whole_as_fraction`); Compose 1 Whole from Unit Fractions (`composing:compose_whole`)  
   Vocabulary: whole, equal parts, denominator  
-- **Y4.B7.S2** Count beyond 1 — GAP. _3.NF.A.1, M.EE.3.NF.1_  
-  Proposal: Fractions Beyond 1  
+- **Y4.B7.S2** Count beyond 1 — PARTIAL. _3.NF.A.1, M.EE.3.NF.1_  
+  Partial: Name a Mixed Number from a Model (`fractions:name_mixed_from_model`), missing naming the mixed number a bar model shows (the counting-beyond-1 line is not built)  
+  Partial: Write a Mixed Number from Wholes and a Fraction (`fractions:write_mixed_from_parts`), missing naming the mixed number from its wholes and its fraction (the counting-beyond-1 line is not built)  
+  Proposal: Fractions Beyond 1 (option)  
   Vocabulary: interval, mixed number, integer  
-- **Y4.B7.S3** Partition a mixed number — GAP. _3.NF.A.1, 4.NF.B.3, M.EE.3.NF.1, M.EE.4.NF.3_  
-  Proposal: Fractions Beyond 1  
+- **Y4.B7.S3** Partition a mixed number — covered. _3.NF.A.1, 4.NF.B.3, M.EE.3.NF.1, M.EE.4.NF.3_  
+  Skills: Partition a Mixed Number (`fractions:mixed_numbers_intro`); Name a Mixed Number from a Model (`fractions:name_mixed_from_model`)  
   Vocabulary: partition, mixed number, fractional part  
 - **Y4.B7.S4** Number lines with mixed numbers — covered. _3.NF.A.2, M.EE.3.NF.2_  
   Skills: Fractions on Number Line (Visual) (`composing:fraction_number_line`)  
   Vocabulary: interval, mixed number, midpoint  
 - **Y4.B7.S5** Compare and order mixed numbers — PARTIAL. _3.NF.A.3, 4.NF.A.2, M.EE.3.NF.3, M.EE.4.NF.2_  
   Partial: Compare Fractions (>, <, =) (`fractions:compare`), missing comparing and ordering mixed numbers  
-  Proposal: Fractions Beyond 1  
+  Proposal: Fractions Beyond 1 (option)  
   Vocabulary: whole number, numerator, compare  
 - **Y4.B7.S6** Understand improper fractions — covered. _3.NF.A.1, 3.NF.A.3c, M.EE.3.NF.1, M.EE.3.NF.3_  
   Skills: Improper ↔ Mixed Numbers (`fractions:improper_mixed`); Mixed ↔ Improper (Visual Pizza) (`fractions:mixed_improper_visual`)  

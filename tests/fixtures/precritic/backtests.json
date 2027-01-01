@@ -17063,6 +17063,26 @@
    }
   },
   {
+   "id": "mysets-menu-reach",
+   "check": "SET-MENU-REACH: every item of a saved set's ... menu is on screen with nothing over it, at 1366, 1280, 1024 and 820",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-library SET-MENU-REACH (live bug found by lf-wrmsend, 2026-12-31)",
+   "browser": true,
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "master: a left-hand card's menu opens under the side menu"
+   },
+   "pass": {
+    "commit": "7cce0186d",
+    "state": "the fix"
+   },
+   "command": "node tests/scripts/ws-teacher-library.cjs --only SET-MENU-REACH",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "wrmsend-save-right-set",
    "check": "SEND-USE: SAVE-RIGHT-SET (Save in the tray never offers the set held before), PRACTICE-WEIGHT",
    "kind": "commit-pair",
@@ -18016,6 +18036,106 @@
    "pass": {
     "commit": "77ce76250",
     "state": "each page is its own sheet on the short charts"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-partner-range",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo PARTNER-RANGE",
+   "check": "on a chart lesson to 20-50 the earlier skills stay within the chart",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only PARTNER-RANGE",
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "the Mixed page of a chart to 20 asks for 9 tens"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "partners stop at the last number of the chart"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-band-reask",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-REASK",
+   "check": "a page of a short chart lesson does not ask the same number again and again",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-REASK",
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "six numbers asked up to 6 times on one practice page"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "the practice page prints the whole chart once"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-band-foot",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-FOOT",
+   "check": "at most a fifth of a short chart page is empty under its frame",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-FOOT",
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "30 % of the practice page to 20 is empty"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "sentences read off the chart fill the page"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-band-solve",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-SOLVE",
+   "check": "the chart page works every Step the pupil pages print, and nothing asks for a step that is not taught",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-SOLVE",
+   "fail": {
+    "commit": "b9be7c12c",
+    "state": "the chart page only counts on by 1 and the practice page asks '1 less'"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "one panel for each Step, no 1 less"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-mixed-reprint",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-REASK",
+   "check": "the Mixed page never reprints a chart of the teaching page",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes L --screen-seeds 0 --score-roles lesson --seed-list 203 --no-mixed --only BAND-REASK",
+   "fail": {
+    "commit": "330fdaafb",
+    "state": "both Mixed charts to 20 are the Independent charts"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "at most half of a teaching chart is asked again"
    },
    "expect": {
     "fail": "FAIL",
@@ -19724,6 +19844,32 @@
    ]
   },
   {
+   "id": "maths-first-choices",
+   "check": "ws-maths-first CHOICES, ANSWER and REPEATS: a choice printed twice, a right answer marked wrong, a chart with no multiple to shade, one place dealing one problem on every seed",
+   "kind": "commit-pair",
+   "rule": "ws-maths-first CHOICES",
+   "browser": false,
+   "fail": {
+    "commit": "0ccd8c575",
+    "state": "3/4 twice; 1/3 x 2/2 marked wrong beside 1/2 x 2/3; Tap every multiple of 11 on a chart with none"
+   },
+   "pass": {
+    "commit": "de8fd4b8c",
+    "state": "OK"
+   },
+   "command": "node tests/scripts/ws-maths-first.mjs --skill fractions:select_equiv_frac,fraction_operations:mult_frac_frac,multiplication:mult_chart_shade,shapes_early:partition_shapes --n 600 --per-value 24 --no-baseline",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   },
+   "skills": [
+    "fractions:select_equiv_frac",
+    "fraction_operations:mult_frac_frac",
+    "multiplication:mult_chart_shade",
+    "shapes_early:partition_shapes"
+   ]
+   },
+   {
    "id": "lesson-player-keypad",
    "check": "ws-lesson-player --keypad: pupil Warm-up / We do carry 0-9 and Delete, >= 64 px, clear of the question; every item answered by taps",
    "kind": "commit-pair",
@@ -19758,6 +19904,306 @@
     "state": "each press writes once; the typing place is kept; Delete empties the answer; Check beside Next"
    },
    "command": "node tests/scripts/ws-lesson-player.mjs --keypad-touch",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mixed-page-r1",
+   "check": "NEW ws-mixed-page: WHOLE-BOX, BOXED-ANSWER, TEACH-BARS, STRETCH-COUNT, STRETCH-TABLE, FRACTION-ONCE, TAG-OVER, EA-TWO, EA-FIX, TITLE-FORM, WARM-DIFFER, PANELS, LABEL-PT, HINT-P1, CHECK-SEEN (each fires on the failed state)",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 MN1-MN8, D1-D13 (WDS 6, H1, H5, H9, H13)",
+   "browser": true,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "no whole box, answers on lines, no bars on the teaching pages, the example counted twice on Stretch"
+   },
+   "pass": {
+    "commit": "c3a4a34fb",
+    "state": "boxed answers, bars taught, distinct ways counted, two items on every judging page"
+   },
+   "command": "node tests/scripts/ws-mixed-page.cjs --only WHOLE-BOX,BOXED-ANSWER,TEACH-BARS,STRETCH-COUNT,STRETCH-TABLE,FRACTION-ONCE,TAG-OVER,EA-TWO,EA-FIX,TITLE-FORM,WARM-DIFFER,PANELS,LABEL-PT,HINT-P1,CHECK-SEEN 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mt-item-guards",
+   "check": "ws-mult-three-unit: turn line only when it helps, no set twice on a page, products in the band, two ways with different first products, the bracket on the easier / known pair, wrong work, words, warm-up and open problems inside the skill",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 D1 D3-D7 D9-D13, MT1-MT4",
+   "browser": false,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "eleven rules fail on the first build"
+   },
+   "pass": {
+    "commit": "797983cf2",
+    "state": "the dealer guards every band; the bracket and texts follow the payload"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --skills multiplication:multiply_three_numbers,multiplication:mult_three_two_ways,multiplication:mult_three_missing_factor --only MT-TURN,MT-UNIQUE,MT-BOTH,MT-EASY,MT-BRACKET,MT-PRINTED,MT-WRONG,MT-WORDS,MT-VOCAB,MT-WARM,MT-BAND,MT-N1",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mt-ways-gap",
+   "check": "ws-cell-checks WAYS-GAP: the second way of one problem starts at least 1.5 line pitches under the first",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r1 D8 (six even lines read as one chain)",
+   "browser": true,
+   "fail": {
+    "commit": "b384a4895",
+    "state": "two ways six even lines"
+   },
+   "pass": {
+    "commit": "797983cf2",
+    "state": "a rule and a 1.5 times gap between the ways"
+   },
+   "command": "node tests/scripts/ws-cell-checks.cjs --skills multiplication:mult_three_two_ways --roles independent,test --size M,L --rules WAYS-GAP",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-r2",
+   "check": "NEW ws-page-rules: FOOT-RULE, HEAD-CLEAR on the printed page (each fires on the failed state)",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 D2, MT-N1, MT-N2, MN-N2",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "Guided L without its row line and foot rule in print; letter tails on the rule under a heading"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "both rules print; headings clear"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:mixed_numbers_intro,multiplication:mult_three_missing_factor --role guided,opener,stretch 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-check-foot",
+   "check": "ws-page-rules CHECK-FOOT: a Pre-skill check leaves at most 20 % of its page white",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 S3",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "three sections, 23 % white at L"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "two sections, 15 %"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_two_ways --role pre-skill-check --size L 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mixed-page-whole-vary",
+   "check": "ws-mixed-page WHOLE-VARY: no three items in a row hold one whole",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 V1",
+   "browser": true,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "a page of six could hold one whole six times"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "the wholes go round"
+   },
+   "command": "node tests/scripts/ws-mixed-page.cjs --skill fractions:name_mixed_from_model --only WHOLE-VARY 2>&1 | grep -E '^ws-mixed-page: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-stretch-band",
+   "check": "ws-mult-three-unit MT-STRETCH: every task's Stretch inside the band, no heading that wraps",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r2 S1, MT-N1",
+   "browser": false,
+   "fail": {
+    "commit": "073bbcae8",
+    "state": "420 and 630 on a page to 100; 'Check: product' wraps"
+   },
+   "pass": {
+    "commit": "0bef867a4",
+    "state": "three numbers within the band; 'Product'"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-STRETCH 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-live-pair",
+   "check": "ws-mult-three-unit MT-LIVE: a card or quiz question holds the pair its option names",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r3 P1",
+   "browser": false,
+   "fail": {
+    "commit": "077775fd2",
+    "state": "a card set to pairs that make 10 deals 7 x 3 x 3"
+   },
+   "pass": {
+    "commit": "1ab190cb2",
+    "state": "2 and 5 on every card"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-LIVE 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-say",
+   "check": "ws-page-rules HEAD-CLEAR reads the last line of a wrapped Say band",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic r3 T1",
+   "browser": true,
+   "fail": {
+    "commit": "077775fd2",
+    "state": "the q of quarters stands on the rule"
+   },
+   "pass": {
+    "commit": "1ab190cb2",
+    "state": "0.6 mm higher"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill fractions:name_mixed_from_model --role lesson --size L --seed 87499 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-example-shown",
+   "check": "ws-page-rules EXAMPLE-SHOWN: a page asked for worked examples prints one, or its note says why not",
+   "kind": "commit-pair",
+   "rule": "lf-algebra layouts (missing factor at L)",
+   "browser": true,
+   "fail": {
+    "commit": "26df45879",
+    "state": "the page fill used the last distinct set; no example and no note"
+   },
+   "pass": {
+    "commit": "a9c45fd5d",
+    "state": "the fill stops before the last example"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_missing_factor --role independent --only EXAMPLE-SHOWN 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "page-rules-example-one",
+   "check": "ws-page-rules EXAMPLE-ONE: a skill on a sheet of four skills with worked examples has two problems or more",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic layouts-r2 LY6",
+   "browser": true,
+   "fail": {
+    "commit": "4b1c6eab5",
+    "state": "both ways: one problem under its example"
+   },
+   "pass": {
+    "commit": "164afbd24",
+    "state": "a page of its own, three problems"
+   },
+   "command": "node tests/scripts/ws-page-rules.cjs --skill multiplication:mult_three_two_ways --role independent --only EXAMPLE-ONE 2>&1 | grep -E '^ws-page-rules: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "mult-three-stretch-boxes",
+   "check": "ws-mult-three-unit: the Stretch asks in number boxes, never in a sentence to write",
+   "kind": "commit-pair",
+   "rule": "lf-algebra critic stretch-r5",
+   "browser": false,
+   "fail": {
+    "commit": "c021e21ec",
+    "state": "How do you check: write lines on the Stretch"
+   },
+   "pass": {
+    "commit": "e3f1601c1",
+    "state": "frames with number boxes"
+   },
+   "command": "node tests/scripts/ws-mult-three-unit.mjs --only MT-ASK 2>&1 | grep -E '^ws-mult-three-unit: (OK|FAIL)'",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-youdo",
+   "check": "ws-lesson-player --youdo: a pupil's You do is the practice card with six new questions, one practice row, the card put back; the board saves nothing",
+   "kind": "commit-pair",
+   "rule": "signed card D7 / D9",
+   "browser": true,
+   "fail": {
+    "commit": "1e7c64cd8",
+    "state": "You do says coming soon"
+   },
+   "pass": {
+    "commit": "b3573609b",
+    "state": "six questions played, one row, card home"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --youdo --slice3",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-exit",
+   "check": "ws-lesson-player --exit: three new items, one Check, one Lesson exit row; a later try asks new questions; a double press never skips the empty-item question",
+   "kind": "commit-pair",
+   "rule": "signed card D2 / D7; s3 critic r1 F3 / F5 / F8 / F11",
+   "browser": true,
+   "fail": {
+    "commit": "1e7c64cd8",
+    "state": "Exit ticket says coming soon"
+   },
+   "pass": {
+    "commit": "b3573609b",
+    "state": "one row per try, new questions each time"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --exit --slice3",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "lesson-player-card-in-lesson",
+   "check": "ws-lesson-player --card-in-lesson: marks on their box at every zoom, Check, its words and the box in use in sight, the hidden card never typed in, the app's practice alive after every way out",
+   "kind": "commit-pair",
+   "rule": "s3 critic r1 F1 / F2 / F6 / F7 / F9, r2 R2-1..R2-4, r3 R3-1",
+   "browser": true,
+   "fail": {
+    "commit": "c633bbec1",
+    "state": "practice dead after leaving from another part; words and boxes under the pinned buttons"
+   },
+   "pass": {
+    "commit": "b3573609b",
+    "state": "all in sight, card home as lent"
+   },
+   "command": "node tests/scripts/ws-lesson-player.mjs --card-in-lesson",
    "expect": {
     "fail": "FAIL",
     "pass": "OK"

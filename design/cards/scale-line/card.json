@@ -218,11 +218,11 @@
     }
   ],
   "options": [
-    "lineTask: tick one or more of read | missing | mark | estimate, default read; share key 6G, tokens R / X / K / E.",
+    "lineTask: tick one or more of read | missing | mark | estimate, default read; share key 6L, tokens R / X / K / E.",
     "band 'Numbers to': 10 | 20 | 50 | 100 | 1,000 | 10,000 | 100,000 | 1,000,000 | 10,000,000, default 100; the shared key B; bounds every number on the page.",
-    "lineSpan 'The line': tick whole | part | parts, default whole + part; share key 6H, tokens W / P / F.",
+    "lineSpan 'The line': tick whole | part | parts, default whole + part; share key 6M, tokens W / P / F.",
     "ticks 'Numbers on the line': every mark | every 5th | only the ends, default every mark.",
-    "lineHelp 'Hint': none | one space = __ | halfway, default none; share key 6I, tokens N / S / H."
+    "lineHelp 'Hint': none | one space = __ | halfway, default none; share key 6N, tokens N / S / H."
   ],
   "rulings": {
     "rulings": [

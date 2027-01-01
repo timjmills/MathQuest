@@ -720,6 +720,9 @@ export const SKILL_STANDARDS = {
     'division:div_4by1_long': { ccss: ['4.NBT.B.6'], ee: ['M.EE.5.NBT.6'] }, // Divide 4-Digit by 1-Digit Numbers (Long Division)
     'division:div_3by2_long': { ccss: ['5.NBT.B.6'], ee: ['M.EE.5.NBT.6'] }, // Divide 3-Digit by 2-Digit Numbers (Long Division)
     'division:div_facts_long': { ccss: ['3.OA.C.7', '4.NBT.B.6'], ee: ['M.EE.3.OA.6', 'M.EE.5.NBT.6'] }, // Divide: Long-Division Form (preset 2026-10-31: div_facts, divForm long)
+    'multiplication:multiply_three_numbers': { ccss: ['3.OA.B.5'], ee: [] }, // Multiply Three Numbers (2026-11-20, lf-algebra; 3.OA.B.5 has no EE)
+    'multiplication:mult_three_two_ways': { ccss: ['3.OA.B.5'], ee: [] }, // Multiply Three Numbers Two Ways (preset: mtForm both)
+    'multiplication:mult_three_missing_factor': { ccss: ['3.OA.B.5'], ee: [] }, // Missing Factor with Three Numbers (preset: mtForm missing)
     'multiplication:mult_facts_15': { ccss: ['3.OA.C.7', '4.NBT.B.5'], ee: ['M.EE.3.OA.6', 'M.EE.5.NBT.5'] }, // Multiplication Facts to 15 × 15 (preset 2026-11-14: mult_facts, band 225; 13-15 x 13-15 is 2-digit x 2-digit)
     'division:div_facts_15': { ccss: ['3.OA.C.7', '5.NBT.B.6'], ee: ['M.EE.3.OA.6', 'M.EE.5.NBT.6'] }, // Division Facts to 15 × 15 (preset 2026-11-14: div_facts, band 225; ÷13 to ÷15 are 2-digit divisors)
     'fractions:compare_to_half': { ccss: ['4.NF.A.2'], ee: ['M.EE.4.NF.2'] }, // Compare Fractions to One Half
@@ -762,6 +765,9 @@ export const SKILL_STANDARDS = {
     'fractions:compare_fractions_nl': { ccss: ['3.NF.A.3d', '3.NF.A.2'], ee: ['M.EE.3.NF.3'] }, // Compare Fractions on a Number Line
     'fractions:equivalent_or_not': { ccss: ['4.NF.A.1'], ee: ['M.EE.4.NF.1'] }, // Equivalent Fractions: Yes or No?
     'fractions:simplify_with_gcf': { ccss: ['6.NS.B.4', '4.NF.A.1'], ee: ['M.EE.4.NF.1'] }, // Simplify Fractions Using the Greatest Common Factor
+    'fractions:mixed_numbers_intro': { ccss: ['4.NF.B.3b', '3.NF.A.1'], ee: ['M.EE.4.NF.3', 'M.EE.3.NF.1'] }, // Partition a Mixed Number (2026-11-20, lane lf-algebra; WRM Y4.B7.S3, school grade 3)
+    'fractions:write_mixed_from_parts': { ccss: ['4.NF.B.3b', '3.NF.A.1'], ee: ['M.EE.4.NF.3', 'M.EE.3.NF.1'] }, // Write a Mixed Number from Wholes and a Fraction (preset 2026-11-20: mixed_numbers_intro, mnTask compose)
+    'fractions:name_mixed_from_model': { ccss: ['4.NF.B.3b', '3.NF.A.1'], ee: ['M.EE.4.NF.3', 'M.EE.3.NF.1'] }, // Name a Mixed Number from a Model (preset 2026-11-20, A18: mixed_numbers_intro, mnTask name)
     'fraction_operations:unit_frac_div_whole': { ccss: ['5.NF.B.7a'], ee: [] }, // Divide a Unit Fraction by a Whole Number
     'fraction_operations:whole_div_unit_frac': { ccss: ['5.NF.B.7b'], ee: [] }, // Divide a Whole Number by a Unit Fraction
     'decimals:div_decimal_by_whole': { ccss: ['5.NBT.B.7'], ee: ['M.EE.5.NBT.7'] }, // Divide a Decimal by a Whole Number

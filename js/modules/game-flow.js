@@ -245,6 +245,9 @@ export function endGame(win, message) {
     // Save to session history
     saveToSessionHistory(win);
 
+    // (a lesson's You do ends inside the lesson, not on the app's end screen)
+    if (state.lessonRun) { state.lessonRun.onEnd(); return; }
+
     showEndGameModal(win, message || (win ? "Nice work!" : "Good try!"));
 }
 
@@ -282,6 +285,31 @@ export function saveWorksheetToHistory(correct, total, isPassing, skipped = 0) {
     }
 
     // Mark today as played and save to cookies
+    markTodayAsPlayed();
+    renderSessionHistory();
+}
+
+/**
+ * A lesson's Exit ticket, finished (design/cards/lesson-player D7): ONE row, no new store. The score is the string every
+ * reader of the history shows; the teacher sees it as "Lesson exit" beside the lesson's name.
+ */
+export function saveLessonExit({ lessonId, title, seed, score, of, attempt = 1 }) {
+    const now = new Date();
+    state.sessionHistory.unshift({
+        type: 'lesson-exit',
+        lessonId, seed, of, attempt,
+        date: now.toISOString().split('T')[0],
+        day: now.toLocaleDateString('en-US', { weekday: 'short' }),
+        time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        duration: '',
+        mode: attempt > 1 ? `Lesson exit, try ${attempt}` : 'Lesson exit',
+        challenge: title || lessonId,
+        score: `${score}/${of}`,
+        result: 'Finished',
+        percentage: of > 0 ? Math.round((score / of) * 100) : 0,
+        timestamp: now.getTime(),
+    });
+    if (state.sessionHistory.length > 100) state.sessionHistory = state.sessionHistory.slice(0, 100);
     markTodayAsPlayed();
     renderSessionHistory();
 }

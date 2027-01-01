@@ -3,12 +3,12 @@
   "version": 1,
   "lane": "numberline",
   "mergeOrder": 80,
-  "description": "Lane numberline (2027-01-01): number_sense:number_line_scales (build-list nl_20), the host of six number-line skills. Generator js/modules/gen-number-line.js, cell sheet/cells/scale-line.js, provider sheet/providers/number-line.js. Code ZR (ws-code-tail 2027-01-01). Its five presets are added in the next step.",
+  "description": "Lane numberline (2027-01-01): number_sense:number_line_scales (build-list nl_20), the host of six number-line skills. Generator js/modules/gen-number-line.js, cell sheet/cells/scale-line.js, provider sheet/providers/number-line.js. Code Z3 (ws-code-tail 2027-01-01). Its five presets are added in the next step.",
   "skills": [
     {
       "key": "number_sense:number_line_scales",
       "entry": { "v": "number_line_scales", "l": "Numbers on a Number Line" },
-      "code": "ZR",
+      "code": "Z3",
       "grade": "M",
       "printSize": "wide",
       "standards": { "ccss": ["2.MD.B.6", "1.NBT.A.1", "2.NBT.A.1"], "ee": ["M.EE.2.MD.6", "M.EE.1.NBT.1", "M.EE.2.NBT.1"] },

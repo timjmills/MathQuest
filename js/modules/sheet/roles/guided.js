@@ -539,6 +539,9 @@ function fitRows(items, cols, ctx, input, { noSpan = false, noHint = false, noLi
     // Model row's 17 mm, `extra`): their row is that much taller (critic R2 D-D: the cue ran into
     // the try under it).
     if (nM > 1 && !noHint && partial.some((x) => thinkCueOf(x))) hint = Math.max(hint, 17);
+    // (`guidedFitMax`: the hint shares no height with the Model's lines, so the row's top band and the cell's
+    // foot pad are counted with it: 1.4 mm short, the printed cell grew over its rule and the frame's foot - ws-empty-band EB-CLIP)
+    if (hint && items.every((it) => it && it.footprint && it.footprint.guidedFitMax)) hint += 4;
     const h = h0 + extra;
     const rows = Math.max(1, Math.min(Math.floor(ceilFor(ctx, items) / cols), Math.floor(avail / Math.max(1, h))));
     return { rows, h, h0, avail, availD, instrT, stepsH, steps, frame, m, span, span2: span2 || 0, hint, wrap, noLines: !!noLines };
@@ -639,6 +642,9 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
     const facts = factRows(input);
     const nM = mixModels(items);
     const tight = !facts && tightRows(items);
+    // (`guidedFitMax`, a footprint's opt-in: the Model's lines and the try's hint stand side by side in row 1 - the row is counted at
+    // the taller, as `tightAdd` draws it, never at their sum; multiply_three_numbers Guided L, ws-empty-band EB-REFILL)
+    const fitMax = items.length > 0 && items.every((it) => !!(it && it.footprint && it.footprint.guidedFitMax));
     while (pages.length < MAX_PAGES && total < ceil && (pages.length === 0 || !minMet(items, total))) {
         const isFirst = pages.length === 0;
         const avail = isFirst ? first.avail : availC;
@@ -657,7 +663,7 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
                 if (koFit && !(isFirst && (rr === 0 || rr === hintRowFit))) sum -= koFit;
                 sum += hOf(idx, n) + (isFirst && nM > 1
                     ? mixRowAdd(rr, cols, nM, mixPartialEnd(nM, cols, ceil), extra, first.hint) - (rr === 0 ? extra : 0)
-                    : (isFirst && rr === partialRowOf(cols, first.span, nM, isFirst ? first.span2 : 0) ? (facts && rr === 0 ? Math.max(0, first.hint - extra) : first.hint) : 0));
+                    : (isFirst && rr === partialRowOf(cols, first.span, nM, isFirst ? first.span2 : 0) ? ((facts || (fitMax && !lead)) && rr === 0 ? Math.max(0, first.hint - extra) : first.hint) : 0));
                 idx += n;
             }
             return sum;
@@ -674,8 +680,9 @@ function sheetFitWith(items, cols, ctx, input, noSpan, noHint = false, limit = I
         // its second row missed the reserve by a few mm and the five tries stood on two half-empty pages)
         const longMul = items.every((it) => it.template === 'long-multiplication');
         let availP = avail;
+        // (`guidedFitMax` rows: also on their two-column grid, each row counted at its measure - hOf's 1 mm of safety a row is not drawn)
         const availPD = isFirst ? first.availD : availCD;
-        if ((cols === 1 || longMul) && r < maxR && availPD > avail && rowsH(r + 1) + (isFirst ? extra : 0) <= availPD) { r += 1; availP = availPD; }
+        if ((cols === 1 || longMul || fitMax) && r < maxR && availPD > avail && rowsH(r + 1) + (isFirst ? extra : 0) - (fitMax ? r + 1 : 0) <= availPD) { r += 1; availP = availPD; }
         const cap = r * cols - (isFirst ? lead : 0);
         pages.push({ rows: r, avail: availP, h: hOf(total, r * cols), extra: isFirst ? extra : 0, cap, rowsR: availP === avail ? r : r - 1, availR: avail });
         total += cap;
@@ -1259,6 +1266,10 @@ function fadeRender(it, stage, ans, { hint = true, hintMm = 0, lines = true, sid
         if (c.state !== 'blank') {
             const html = it.render(c, stage === 'model' ? Object.assign({}, o, modelPayloadOf(it, o)) : o);   // (the key's Model draws the pupil page's marks, AK-1)
             // (HINT-WHOLE: an area model's key writes the numbers its hint left as gaps)
+            // (the same for a three-factor chain's "First pair: 5 x 2 = ___.": its step's own pair product, critic lf-algebra r1 D12)
+            const chainGap = it.template === 'equation' && /_{3}/.test(hintLine) && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.chain
+                ? (providerWorkedSteps(it, 1)[0] || {}).marks : null;
+            if (chainGap && chainGap[0]) return withHint(cue(html), o, gluePlaces(esc(hintLine.replace(/_{3}/, chainGap[0].value)), it));
             if (hintLine) return withHint(cue(html), o, it.template === 'area-model' ? esc(hintOf(it, { raw: true })) : hintHtml);
             return cue(stage === 'model' && it.template === 'stack' ? traceCarries(html, it) : html);
         }
@@ -1416,13 +1427,16 @@ export function plan(input = {}) {
         const tightAdd = guidedTight(use.slice(at, at + chunk.length));
         // (the hinted try beside the Model starts under the Model's tab line too - cellStyle: tab + 1.5 mm of top pad, not 3 mm - so its
         // row holds that as well: planned without it, the cell ran 2 mm over the rule under it and the printed grid lost it)
-        const hintTabMm = !facts && !fit.span && cols > 1 ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
+        // (a `guidedFitMax` row's hint already holds that clearance, fitRows: counted twice, the Model stood over a 32 % band, critic r3 MT-N5)
+        const hintTabMm = !facts && !fit.span && cols > 1 && !(host.length && host.every((it) => it && it.footprint && it.footprint.guidedFitMax)) ? Math.max(0, Number((ctx.s && ctx.s.tabMm) || 6) + 1.5 - 3) : 0;
         const add = (r) => (pi === 0 && nModels > 1 ? mixRowAdd(r, cols, nModels, partialEnd, pg.extra || 0, fit.hint)
             : tightAdd && r === 0 && r === hintRow && !spanHere ? Math.max(pg.extra || 0, fit.hint + hintTabMm)
             : (r === 0 ? Math.max(pg.extra || 0, pi === 0 && inkRow(0) ? Number((ctx.s && ctx.s.tabMm) || 6) - 1.5 : 0) : 0) + (r === hintRow ? (facts && r === 0 ? Math.max(0, fit.hint - (pg.extra || 0)) : fit.hint) : 0));
         // (guided-tight-rows, lf-roles r8a: a `tightRows` page's plain try rows - no Model, no hint - drop the label keep-out
         // the measure reserved (layout.koMm: a Guided try has no letter), so the row is its ink and pads, centred below)
-        const ko = tightAll ? koMm(ctx.size) : 0;
+        // (`noTabRoom`, a footprint's opt-in: the measure holds no keep-out, so none comes off - the rows were cut 0.7-3.3 mm short)
+        const noTab = host.length > 0 && host.every((it) => !!(it && it.footprint && it.footprint.noTabRoom));
+        const ko = tightAll && !noTab ? koMm(ctx.size) : 0;
         const w = Array.from({ length: rows }, (_, r) => Math.max(1, ...hsOf(r)) + add(r) - (ko && !inkRow(r) && !(pi === 0 && (r === 0 || r === hintRow)) ? ko : 0));
         const mins = Array.from({ length: rows }, (_, r) => Math.max(1, Math.min(...hsOf(r))) + add(r));
         const sumW = w.reduce((x, y) => x + y, 0);
@@ -1495,7 +1509,7 @@ export function plan(input = {}) {
         // (w: its tallest item, the Model's worked lines, the hint line) + its templates' writing room; the spare stays under the grid
         // (drawn: w is the measure + 1 mm and the measure holds a number tab's keep-out a Guided cell does not draw (CL-14) - unless
         // the tight rows already took it off - so the row draws w - 1 - koMm; never below the planned need where that is larger)
-        const koCap = tightAll ? 0 : koMm(ctx.size);
+        const koCap = tightAll || noTab ? 0 : koMm(ctx.size);
         // (a fact Model's think cue reserves THINK_CUE_MM in the plan (extra); it draws one boxed text line and its gap - the rest of
         // the reserve is not drawn, so the cap is reckoned without it)
         const cueSlack = (r) => (pi === 0 && r === 0 && nModels === 1 && use[0] && thinkCueOf(use[0]) ? Math.max(0, THINK_CUE_MM - (((ctx.s && ctx.s.textPt) || 14) * 1.2 * (25.4 / 72) + 4.7)) : 0);
@@ -1526,6 +1540,10 @@ export function plan(input = {}) {
         const part = gridPart(chunk, { cols, rows, cellH, labels: 'none', start: letter });
         if (spanHere) part.spanFirst = true;
         if (rows > 1 && Math.max(...Hr) - Math.min(...Hr) >= 1) part.rowsTpl = Hr.map((x) => `${Math.round(x * 10) / 10}fr`).join(' ');
+        // (GUIDED-FOOT, lf-algebra critic r2 D2: the hinted row of a number-bond page draws a hair more than its share in print, so its
+        // `fr` track grew past the grid's fixed height and its white cell painted over the divider and the band's foot rule - on paper
+        // only, the screen rounds the other way. The tracks hold their share; the cell's own padding takes the hair)
+        if (rows > 1 && use.some((it) => it && it.template === 'frac-model' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'partition')) part.rowsTpl = Hr.map((x) => `minmax(0,${Math.round(x * 10) / 10}fr)`).join(' ');
         // The one spare-height rule (layout.rowGapFor): into the cells up to rowLimit, more rows
         // up to the ceiling (sheetFit), the rest under the grid; never unruled gaps between rows.
         sections.push({ kind: 'band', label: 'Guided Practice:', instr: instructionText(key, use), content: part });

@@ -2327,6 +2327,24 @@ html .mq-scell .mq-kit .rg[data-ws-seg] > input.mq-carry { width: 100% !importan
     .qt-question-card .ws-ops-longmult { margin-top: -14px; }
 }
 
+/* The three-factor chain on screen (screen-cell.js chainTwin): the paper's lines, the working boxes typed in place. */
+html .mq-scell .mq-chaintwin input.mq-chainwork {
+    width: 2.1em !important; height: max(48px, 1.3em) !important; min-width: 48px !important; box-sizing: border-box; margin: 0; padding: 0;
+    font-family: inherit !important; font-size: 1em !important; font-weight: 700; text-align: center; border: 1px solid #000 !important;
+    border-radius: var(--mq-slot-r, 6px) !important; background: #fff !important; color: #000 !important;
+}
+html .mq-scell .mq-chaintwin input.mq-chainwork:focus { box-shadow: inset 0 0 0 2px #000 !important; outline: none !important; }
+.mq-scell .mq-chaintwin { display: flex; justify-content: center; }
+html body .mq-scell .mq-chaintwin input.mq-slot { height: max(48px, 1.3em) !important; min-height: 48px !important; box-sizing: border-box; }
+/* (a product slot of two: the frame takes the height and the box fills it, so no edge of the box is outside its frame - TOUCH-HIT) */
+html body .mq-scell .mq-chaintwin .mq-cellbox { height: max(50px, 1.3em) !important; box-sizing: border-box; }
+html body .mq-scell .mq-chaintwin .mq-cellbox > input.mq-cellslot { height: 100% !important; min-height: 0 !important; box-sizing: border-box; }
+.mq-scell .mq-chaintwin .ws-mt-chain { row-gap: 0.3em !important; }
+.mq-scell .mq-chaintwin .ws-mt-missing { gap: 0.8em !important; padding: 0 !important; }
+/* two groupings: side by side where the cell is wide enough (a Chromebook card needs no scroll), else one under the other */
+.mq-scell .mq-chaintwin .ws-mt-both { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.6em !important; margin: 0 auto; }
+.mq-scell .mq-chaintwin .ws-mt-rule { display: none !important; }
+.mq-scell .mq-chaintwin .ws-mt-chain, .mq-scell .mq-chaintwin .ws-mt-expr { align-items: center !important; }
 /* lane numberline (2027-01-01): "Draw an arrow to the number" on screen (scale-line-tap.js): the whole line is one tap target. */
 .mq-scell .mq-slline, #visualAid .mq-slline { cursor: pointer; min-height: 48px; border-radius: 8px; touch-action: manipulation; }
 .mq-scell .mq-slline:focus-visible, #visualAid .mq-slline:focus-visible { outline: 3px solid #000; outline-offset: 4px; }

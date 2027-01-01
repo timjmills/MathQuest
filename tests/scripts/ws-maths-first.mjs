@@ -15,10 +15,10 @@
 //             says how many were: it is never counted as checked. A number line (cell `scale-line`) is judged from its drawing:
 //             lineFaults reads the printed numerals, the marks and the arrow, and works the number out from where they stand.
 //   ANSWER    no answer, NaN, "undefined" or [object Object] in the answer or in the words of the problem; the generator threw
-//   CHOICES   the right choice is there exactly once; no two choices alike or worth the same as the right one; "click all" ids and marks agree
+//   CHOICES   the right choice is there exactly once; no two choices alike or worth the same as the right one (in a "click ALL equal to" set too); "click all" ids and marks agree
 //   RANGE     a name that says "within N": sum, first number of a − or ÷, or product at most N (CLAUDE.md: "within N" bounds the answer)
 //   WRONG     the provider's wrong answer (error analysis, True or False?) is not the right answer
-//   REPEATS   a page of 12 holds no problem twice while the option set dealt 36 or more different ones (a set that small prints short
+//   REPEATS   a page of 12, dealt with the app's own retries (print-sheet.js, page-deal.js retryPlace), holds no problem twice while the option set dealt 36 or more different ones (a set that small prints short
 //             pages, which ws-node-lint REPEATS judges)
 //
 // `ws-maths-first: OK (...)` exit 0; `FAIL (n)` exit 1; usage / set-up error exit 2. ws-precritic runs it before any page is drawn and
@@ -34,7 +34,7 @@ const A = process.argv.slice(2);
 const has = (f) => A.includes(f);
 const arg = (f, d) => { const i = A.indexOf(f); return i >= 0 && i + 1 < A.length ? A[i + 1] : d; };
 const say = (s) => process.stdout.write(s + '\n');
-const PAGE = 12;
+const PAGE = 12, TRIES = 40;      // print-sheet.js RETRIES
 
 /* ------------------------------------------------------------------ exact numbers */
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a || 1n; };
@@ -121,6 +121,15 @@ function operands(src, v) {
     return m ? { op: m[2].replace(/[–-]/, '−'), a: num(m[1]), b: num(m[3]), v } : null;
 }
 
+/** "Click ALL ... equal to / equivalent to N": a choice marked wrong that is worth what the right ones are worth (1/3 × 2/2 for
+ *  1/2 × 2/3). Judged only when every right choice that is a printed sum is worth the same. Pure. */
+export function worthFaults(text, o) {
+    if (!/\b(equal to|equivalent to|same value|worth)\b/i.test(plain(text)) || /\bnot\b/i.test(plain(text))) return [];
+    const worth = (x) => value(plain(x.label).replace(/\b1\/\(/g, '1 ÷ ('));
+    const right = o.filter((x) => x.correct).map(worth).filter(Boolean);
+    if (!right.length || right.some((v) => !same(v, right[0]))) return [];
+    return o.filter((x) => !x.correct && same(worth(x), right[0])).map((x) => `${plain(x.label)} is marked wrong but is worth ${show(right[0])} ("${plain(text).slice(0, 70)}")`);
+}
 /** The faults of the choices. Pure. */
 export function choiceFaults(q) {
     const o = Array.isArray(q.options) ? q.options : [], bad = [];
@@ -131,6 +140,7 @@ export function choiceFaults(q) {
         if (ids !== key) bad.push(`the key says ${key || 'none'}, the choices marked right are ${ids || 'none'}`);
         const labels = o.map((x) => plain(x.label)).filter(Boolean);
         // (pictures repeat on purpose: "click 4 of the 12 stars")
+        for (const t of worthFaults(q.text, o)) bad.push(t);
         if (labels.some((x) => /\d/.test(x)) && new Set(labels).size !== labels.length) bad.push(`two choices alike: ${labels.join(' | ')}`);
         return bad;
     }
@@ -160,7 +170,7 @@ export function rangeFault(N, s) {
     const top = s.op === '−' || s.op === '÷' ? s.a : s.v;
     return top && cmp(top, N) > 0 ? `${show(s.a)} ${s.op} ${show(s.b)}: ${show(top)} is over ${show(N)}` : null;
 }
-const sigOf = (q) => JSON.stringify([plain(q.text), q.ans, q.options, q.cell && q.cell.payload, q.cell ? '' : String(q.visual || '')]).replace(/"uid":"[^"]*",?/g, '').replace(/\bid=\\"[^"\\]*\\"|#[\w-]+/g, '');
+const sigOf = (q) => (typeof q.dupKey === 'string' && q.dupKey) || JSON.stringify([plain(q.text), q.answerType === 'multi-select-check' ? '' : q.ans, (Array.isArray(q.options) ? q.options : []).map((x) => (x && typeof x === 'object' ? `${plain(x.label)}${x.correct}` : plain(x))).sort(), q.cell && q.cell.payload, q.cell ? '' : String(q.visual || '')]).replace(/"uid":"[^"]*",?/g, '').replace(/\bid=\\"[^"\\]*\\"|#[\w-]+/g, '');
 
 /* ------------------------------------------------------------------ number lines (cell `scale-line`, lane numberline 2027-01-01) */
 /**
@@ -237,6 +247,9 @@ function selfTest() {
     eq('two alike', choiceFaults({ ans: '1', options: ['1', '2', '2'] }).length, 1); eq('worth the same', choiceFaults({ ans: '0.5', options: ['0.50', '0.5'] }).length, 1);
     eq('click all', choiceFaults({ ans: ['a'], options: [{ id: 'a', label: 'x', correct: true }, { id: 'b', label: 'y', correct: true }] }).length, 1);
     eq('pictures may repeat', choiceFaults({ ans: ['a'], options: [{ id: 'a', label: '⭐', correct: true }, { id: 'b', label: '⭐', correct: false }] }), []);
+    const W = (t, r, w) => worthFaults(t, [...r.map((label) => ({ label, correct: true })), ...w.map((label) => ({ label, correct: false }))]).length;
+    eq('a wrong choice worth the right one', [W('Click ALL expressions equal to 1/2 × 2/3.', ['1/2 × 2/3', '2/6'], ['1/3 × 2/2', '2/3']), W('Click ALL fractions equivalent to 2/4.', ['1/2'], ['2/3']), W('Click ALL expressions equal to 1/4 ÷ 2.', ['1/8'], ['1/(4 × 2)'])], [1, 0, 1]);
+    eq('a click-all that is not about worth', W('Click ALL the numbers you need.', ['5'], ['5']), 0);
     eq('no answer', [answerFaults({ text: 'x', ans: NaN }).length, answerFaults({ text: 'x undefined', ans: 0 }).length, answerFaults({ text: 'x', ans: 0 }).length], [1, 1, 0]);
     const S = (t, a) => keyOf({ text: t, ans: a }).sum, T = withinOf('add_20', 'Add within 20');
     eq('within: the answer', [!!rangeFault(T, S('15 + 6 = ?', 21)), !!rangeFault(T, S('15 + 5 = ?', 20)), !!rangeFault(T, S('21 − 3 = ?', 18))], [true, false, true]);
@@ -261,6 +274,8 @@ async function main() {
     if (has('--self-test')) return selfTest();
     const { loadApp, fnv } = await import('./ws-card-rulings.mjs');
     const app = await loadApp(ROOT);
+    const deal = await import(pathToFileURL(join(ROOT, 'js/modules/page-deal.js')).href);
+    const place = deal.retryPlace || ((at, k, fixed) => (k >= fixed ? at + 6 * (k - fixed + 1) + (k % 5) : at));     // (a tree older than the shared rule)
     for (const k of ['log', 'warn', 'info', 'debug']) console[k] = () => {};
     const kit = await import(pathToFileURL(join(ROOT, 'js/modules/sheet/index.js')).href);
     try { await import(pathToFileURL(join(ROOT, 'js/modules/print-generate.js')).href); } catch (e) { /* providers only */ }
@@ -291,9 +306,9 @@ async function main() {
                 const page = [];
                 for (let i = 0; i < Math.min(PAGE, n - p); i++) {
                     let q = null, sig = null, seed = 0;
-                    for (let k = 0; k <= 12; k++) {
+                    for (let k = 0; k <= TRIES; k++) {
                         seed = (base + p * 7 + i + 7919 * k) >>> 0;
-                        try { q = app.gq.generateQuestionFor({ category: x.c, skill: x.s, opts, seed, itemIndex: i, itemCount: PAGE }); } catch (e) { find('ANSWER', `the generator threw: ${e.message}`, opts, seed); q = null; break; }
+                        try { q = app.gq.generateQuestionFor({ category: x.c, skill: x.s, opts, seed, itemIndex: place(i, k, TRIES / 2), itemCount: PAGE }); } catch (e) { find('ANSWER', `the generator threw: ${e.message}`, opts, seed); q = null; break; }
                         if (!q) break;
                         sig = sigOf(q); if (!page.some((y) => y.sig === sig)) break;
                     }

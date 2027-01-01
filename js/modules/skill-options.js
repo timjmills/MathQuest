@@ -2445,6 +2445,9 @@ export const PRESET_HIDE_VALUES = {
     'algebra:two_step_letter_equation': { band: [50] },
     // Lead ruling 2026-11-13 (step 0, round 3b): band 50 on ×/÷-first and +-then-× changes only 5.7 % / 9.3 % of items,
     // under the BAND-BITES 10 % bar, so it is hidden the same way.
+    // (task compose / name reads its bars, and a cell holds the bars of 3 wholes at most: 'up to 5' changes nothing there)
+    'fractions:write_mixed_from_parts': { mnWholes: [5] },
+    'fractions:name_mixed_from_model': { mnWholes: [5] },
     'algebra:two_step_mult_div_first': { band: [50] },
     'algebra:two_step_add_then_mult': { band: [50] },
     // Lead ruling 2026-11-20 (option b): at band 120 "A run along one row" is not offered - the six windows on rows 91-120
@@ -4113,9 +4116,106 @@ Object.assign(SKILL_OPTIONS, LF_ALGEBRA_OPTIONS);
 // ---- end lf-algebra
 
 // ===========================================================================
+// lane lf-algebra (2026-11-20) · APPEND ONLY · multiplication:multiply_three_numbers (card design/cards/multiply-three, signed)
+// ===========================================================================
+// Read by gen-operations.js _genMultiplyThree. Keys: mtForm 4X, mtPair 4Y, mtBracket 4Z, mtBand 5X. mtForm 'both' and
+// 'missing' are ALSO the preset skills mult_three_two_ways and mult_three_missing_factor (skill-presets.js, card Q5).
+SKILL_OPTIONS['multiplication:multiply_three_numbers'] = [
+    {
+        id: 'mtForm', label: 'Task', type: 'enum', default: 'solve', group: 'difficulty',
+        values: [
+            { v: 'solve', l: 'Multiply: the easy pair first' },
+            { v: 'both', l: 'Both ways: two groupings, one product' },
+            { v: 'missing', l: 'Missing factor' },
+        ],
+        // (the two-ways task draws two chains a cell; the easy-pair chain four lines where the missing factor, a preset's default,
+        // draws two - ws-options-verify --render, 2026-12-31)
+        addsDrawingValues: ['both', 'solve'],
+        helpShort: 'Multiply three numbers; show both groupings give one product; or find a missing factor.',
+        help: 'One task a page. Multiply: the pair is multiplied first, then the last number; one answer, the product. '
+            + 'Both ways: the two groupings one under the other, a product for each. Missing factor: one box in the fact.',
+    },
+    {
+        id: 'mtPair', label: 'Easy pair', type: 'enum', default: 'ten', group: 'difficulty',
+        values: [{ v: 'ten', l: 'A pair that makes 10 (2 and 5)' }, { v: 'any', l: 'Any fact I know' }],
+        help: 'The pair multiplied first. A pair that makes 10 comes first; when it sits apart the chain turns it round on a line of its own. A page that uses up the sets with 2 and 5 goes on with pairs that make 20, 30 or 40, then with other facts, so no problem repeats.',
+    },
+    {
+        id: 'mtBand', label: 'Products within', type: 'enum', default: 100, group: 'difficulty',
+        values: [{ v: 30, l: '30' }, { v: 60, l: '60' }, { v: 100, l: '100' }],
+        help: 'The biggest product. The factors are 1 to 9, never 0; 1 only within 30.',
+    },
+    {
+        id: 'mtBracket', label: 'Print the bracket', type: 'bool', default: true, group: 'support',
+        helpShort: 'On: the easy pair is bracketed. Off: the pupil picks the pair and writes it.',
+        help: 'A hint that fades. On, the easy pair is in brackets. Off, the chain reads "= [ ] × [ ]": the pupil writes the pair\'s product and the number left. Both ways: each chain starts with no bracket, and its box shows the pair.',
+    },
+];
+
+// ===========================================================================
+// lane lf-algebra (2026-11-20) · APPEND ONLY · fractions:mixed_numbers_intro (card design/cards/mixed-partition)
+// ===========================================================================
+// Read by gen-fractions.js (the mixed_numbers_intro branch). Keys (skill-option-keys.js, fractions sub-range 6C-6P): mnTask 6F,
+// mnDenoms 6G, mnWholes 6H, mnForm 6J; `model` is the shared 5D (values bar / none). The preset
+// fractions:write_mixed_from_parts opens it with mnTask 'compose' (skill-presets.js; card Q7).
+const LF_ALGEBRA_MIXED_OPTIONS = {
+    'fractions:mixed_numbers_intro': [
+        {
+            id: 'mnTask', label: 'Task', type: 'enum', default: 'partition', group: 'difficulty',
+            values: [
+                { v: 'partition', l: 'Split it: the wholes and the fraction (2 3/4 = 2 + 3/4)' },
+                { v: 'ones', l: 'Split it into ones: 1 + 1 + the fraction (2 3/4 = 1 + 1 + 3/4)' },
+                { v: 'compose', l: 'Write the mixed number from its wholes and fraction' },
+                // (APPENDED, lead ruling A18 2026-11-20: every box empty - the preset name_mixed_from_model)
+                { v: 'name', l: 'Read the bars: write the mixed number, then its wholes and fraction' },
+            ],
+            // 'ones' adds a part box for every whole (a wider diagram); 'compose' and 'name' keep the bar model on every item
+            addsDrawingValues: ['ones', 'compose', 'name'],
+            helpShort: 'One task a page: split the mixed number, split it into ones, or put the parts back together.',
+            help: 'Split it: the mixed number is printed in the top box; the pupil writes the wholes and the fraction in the two boxes under it. '
+                + 'Into ones: one box for each whole (each takes 1) and one for the fraction. Write the mixed number: the parts are printed, '
+                + 'the pupil writes the mixed number in the top box. Read the bars: every box is empty; the pupil writes the mixed number '
+                + 'from the bars, then its wholes and fraction. These two read the bars, so the bar model stays on every item.',
+        },
+        {
+            id: 'mnDenoms', label: 'Denominators', type: 'enum', default: 'halves-quarters', group: 'difficulty',
+            values: [
+                { v: 'halves-quarters', l: 'Halves and quarters (2, 4)' },
+                { v: 'to-8', l: 'Halves to eighths (2, 3, 4, 5, 6, 8)' },
+            ],
+            help: 'The parts the fraction is made of. Start with halves and quarters, then thirds, fifths, sixths and eighths.',
+        },
+        {
+            // (default 3: halves and quarters to 3 wholes are 12 mixed numbers, a page of 12 with no repeat - ws-node-lint REPEATS)
+            id: 'mnWholes', label: 'Most wholes', type: 'enum', default: 3, group: 'difficulty',
+            values: [{ v: 1, l: '1 (1 1/2, 1 3/4)' }, { v: 2, l: '2' }, { v: 3, l: '3' }, { v: 5, l: '5 (no bar model past 3 wholes)' }],
+            help: 'The biggest whole number part. At 5 the items with 4 or 5 wholes have no bar model: six bars do not fit a cell.',
+        },
+        {
+            id: 'model', label: 'Bar model', type: 'enum', default: 'bar', group: 'support',
+            values: [{ v: 'bar', l: 'Bars beside the first items (a full bar for each whole)' }, { v: 'none', l: 'No bars: the part-whole diagram only' }],
+            // (compose / name read the bars, so they stay on every item)
+            appliesTo: (cur) => cur.mnTask !== 'compose' && cur.mnTask !== 'name', appliesBase: { mnTask: 'partition' },
+            addsDrawingValues: ['bar'],
+            helpShort: 'A hint that fades: one shaded bar for each whole and one part-shaded bar, beside the first two items of a page.',
+            help: 'The bar model is a hint. On paper the first two items of a page draw it beside the part-whole diagram; the rest stand two '
+                + 'across without it. The part-whole diagram and its labels "wholes" and "fraction" stay on every item.',
+        },
+        {
+            id: 'mnForm', label: 'Write the answer in', type: 'enum', default: 'diagram', group: 'difficulty',
+            values: [{ v: 'diagram', l: 'The part-whole diagram' }, { v: 'eq', l: 'A number sentence: 2 3/4 = [ ] + [ ]/[ ]' }],
+            appliesTo: (cur) => cur.mnTask !== 'compose' && cur.mnTask !== 'name', appliesBase: { mnTask: 'partition' },
+            help: 'The number sentence is the faded form (and the exit-slip form): the same parts, written after the equals sign.',
+        },
+    ],
+};
+Object.assign(SKILL_OPTIONS, LF_ALGEBRA_MIXED_OPTIONS);
+// ---- end lf-algebra mixed_numbers_intro
+
+// ===========================================================================
 // lane numberline (2027-01-01) · APPEND ONLY · number_sense:number_line_scales
 // ===========================================================================
-// Read by js/modules/gen-number-line.js. Keys: lineTask 6G, lineSpan 6H, lineHelp 6I; `band` is B, `ticks` 2E. The presets
+// Read by js/modules/gen-number-line.js. Keys: lineTask 6L, lineSpan 6M, lineHelp 6N; `band` is B, `ticks` 2E. The presets
 // (to 20, to 1,000, to 10,000, to 1,000,000, estimate) are these options' values (skill-presets.js). Card: design/cards/scale-line.
 const NUMBERLINE_OPTIONS = {
     'number_sense:number_line_scales': [

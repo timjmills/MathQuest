@@ -290,6 +290,7 @@ export function stateItems(example, data) {
             const heads = headSteps(g).map((i) => `<div class="mq-chead">${stepMarker(i + 1)}${stepIcon(named[i].icon, c.size, { mm: iconMm })}<b>${esc(named[i].name)}</b></div>`).join('');
             const words = headSteps(g).map((i) => named[i].words).filter(Boolean);
             const notes = headSteps(g).map((i) => named[i].note).filter(Boolean);
+            const sum = headSteps(g).some((i) => steps[i] && steps[i].sum);
             const oneExpr = (w) => (data && data.chartRowFit ? joinExpr(w) : w);
             const wordsHtml = words.length || notes.length ? `<div class="mq-cwords">${words.map((w) => `<div>${esc(oneExpr(w))}</div>`).join('')}${notes.map((w) => `<div class="mq-cnote">${esc(w)}</div>`).join('')}</div>` : '';
             // Lessons r3: a panel whose step counts on draws the hops beside its words (the side
@@ -308,7 +309,8 @@ export function stateItems(example, data) {
                 // (`chartHeadSide`: six panels of one step each, the step's name beside its drawing over its words, so three lie on a page)
                 : rowFit && data.chartHeadSide ? `<div class="mq-cstate mq-cstate-col mq-cstate-rowfit mq-cstate-headside"><div class="mq-crowfit">${draw}<div class="mq-cwords"><div class="mq-cheads">${heads}</div>${wordsHtml}</div></div></div>`
                 : rowFit ? `<div class="mq-cstate mq-cstate-col mq-cstate-rowfit"><div class="mq-cheads">${heads}</div><div class="mq-crowfit">${draw}${wordsHtml}</div></div>`
-                : `<div class="mq-cstate mq-cstate-col${cols >= 3 ? ' mq-cstate-n' : ''}"><div class="mq-cheads">${heads}</div>${draw}${wordsHtml}</div>`;
+                // (a step with a `sum`: the working stands large under the drawing, and the parts share the panel's height - no empty band, H13)
+                : `<div class="mq-cstate mq-cstate-col${cols >= 3 ? ' mq-cstate-n' : ''}"${sum ? ' style="flex:1 1 auto;justify-content:space-evenly"' : ''}><div class="mq-cheads">${heads}</div>${draw}${sum ? wordsHtml.replace('class="mq-cwords"', 'class="mq-cwords" style="font-size:1.5em;font-weight:700"') : wordsHtml}</div>`;
         },
     }));
     const draws = groups.map((g, k) => Object.assign({}, base, {
