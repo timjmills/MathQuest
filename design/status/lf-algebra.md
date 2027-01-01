@@ -18,6 +18,7 @@ Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill p
   Shared, opt-in: `exampleShort` (frac-model footprint: the example band is as tall as the example it prints, two problems follow it or none is
   printed and the note says so), `beside` (equation both ways with an example), `ownPage` for it. Known, shared, not ours: a sheet of several skills
   with 2 pages asked for prints one row on page 1 (page planner; add_100_regroup, mult_facts and expand do the same on master).
+  Owner ruling 2026-12-31: go live with the three sibling-compare rows recorded (siblings.json `mainRed`, counts capped); the planner is its own job.
 
 - **2026-12-31 - mixed-number partition, fixes of critic round 1 (three skills; w-fixB c3a4a34fb).** Whole box drawn on paper; True or False? and
   Reason It answered in boxes; bars and bar-counting steps on the Opener and lesson page 1; Stretch counts distinct unordered ways (the example is
