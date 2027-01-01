@@ -2367,28 +2367,18 @@
   },
   "Y1.B4.S3": {
    "title": "Understand 11, 12 and 13",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:teen_compose",
      "opts": {
-      "band": 15
-     },
-     "missing": "11-13 only (band 15 deals to 15)"
-    },
-    {
-     "key": "composing:ten_frame_build_teen",
-     "opts": {
-      "band": 15
-     },
-     "missing": "11-13 only"
+      "only": "11-13"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "11, 12 and 13 only",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -2442,28 +2432,18 @@
   },
   "Y1.B4.S4": {
    "title": "Understand 14, 15 and 16",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:teen_compose",
      "opts": {
-      "band": 19
-     },
-     "missing": "14-16 only (band 19 deals 11-19)"
-    },
-    {
-     "key": "composing:ten_frame_build_teen",
-     "opts": {
-      "band": 19
-     },
-     "missing": "14-16 only"
+      "only": "14-16"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "14, 15 and 16 only",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -2517,28 +2497,18 @@
   },
   "Y1.B4.S5": {
    "title": "Understand 17, 18 and 19",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:teen_compose",
      "opts": {
-      "band": 19
-     },
-     "missing": "17-19 only (band 19 deals 11-19)"
-    },
-    {
-     "key": "composing:ten_frame_build_teen",
-     "opts": {
-      "band": 19
-     },
-     "missing": "17-19 only"
+      "only": "17-19"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "17, 18 and 19 only",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -3615,29 +3585,20 @@
   },
   "Y1.B6.S1": {
    "title": "Count from 20 to 50",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:number_seq_fill",
      "opts": {
       "step": 1,
-      "range": 50
-     },
-     "missing": "counting from 20 to 50: range 50 deals tracks from 1 (5 of 8 below 20)"
-    },
-    {
-     "key": "composing:hundreds_chart_fill",
-     "opts": {
-      "band": 50
-     },
-     "missing": "rows 20-50: band 50 also shows rows below 20"
+      "dir": "forward",
+      "only": "20-50"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "counting on from 20 to 50 only (the tracks and the chart start below 20)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -3908,13 +3869,13 @@
      "key": "number_sense:place_on_number_line",
      "opts": {
       "span": 10,
-      "band": 100
+      "band": 50
      },
-     "missing": "a whole 0-50 line counted in tens then ones; the skill shows one ten to the next, and its lowest band (100) deals 51-100 (84, 95), taught from week 10"
+     "missing": "a whole 0-50 line counted in tens then ones; the line shows one ten to the next"
     }
    ],
    "verdict": "partial",
-   "missing": "the 0-50 line (the live skill shows one ten to the next and deals 51-100, taught from week 10)",
+   "missing": "the whole 0-50 line (each line shows one ten to the next, up to 50)",
    "build": [
     "nl_20"
    ],
@@ -3955,7 +3916,7 @@
      "key": "number_sense:place_on_number_line",
      "opts": {
       "span": 10,
-      "band": 100
+      "band": 50
      },
      "missing": "estimating on a line with only the ends marked"
     }
@@ -4428,11 +4389,11 @@
      "key": "patterns:skip_count_line",
      "opts": {
       "step": [
-       0
+       2
       ],
       "band": 50
      },
-     "missing": "10s alone on a page: the page mixes 2s, 5s and 10s, and 10s are only 2 of 30 items"
+     "missing": "counting past 50 in 10s: the line stops at 50"
     }
    ],
    "verdict": "partial",
@@ -4484,11 +4445,11 @@
      "key": "patterns:skip_count_line",
      "opts": {
       "step": [
-       0
+       1
       ],
       "band": 50
      },
-     "missing": "5s alone on a page; mixed with 2s and 10s, no hands"
+     "missing": "counting in 5s with hands: the line has numbers only"
     }
    ],
    "verdict": "partial",
@@ -5476,33 +5437,20 @@
   },
   "Y1.B12.S1": {
    "title": "Count from 50 to 100",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:number_seq_fill",
      "opts": {
       "step": 1,
-      "range": 100
-     },
-     "missing": "counting from 50 to 100: range 100 deals tracks from 1 (6 of 8 below 50)"
-    },
-    {
-     "key": "composing:hundreds_chart_fill",
-     "opts": {
-      "band": 100
-     },
-     "missing": "rows 50-100: band 100 deals 5 of 8 below 50"
-    },
-    {
-     "key": "composing:chart_to_120",
-     "missing": "the chart rows 91-120 only: counting on across 100; 50-90 come from hundreds_chart_fill band 100"
+      "dir": "forward",
+      "only": "50-100"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "counting on from 50 to 100 only (the tracks and the chart deal mostly below 50)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:number_seq_fill",

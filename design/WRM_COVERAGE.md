@@ -22,7 +22,7 @@ Sources:
 ## Summary
 
 - 7 years, 97 blocks, 872 small steps (Taskmaster and Year 6 Projects folders hold no small steps and are not counted).
-- Covered 516 (59%), partial only 151 (17%), gap 205 (24%).
+- Covered 516 (59%), partial only 154 (18%), gap 202 (23%).
 - Key vocabulary (the Teaching Guides' "Pre-teach" words, `data/curriculum/wrm-vocab.json`): 872 of 872 steps, 2857 words.
 - 416 skills carry WRM tags. 162 proposals (118 new skills, 44 options on existing skills) would close every gap.
 
@@ -34,8 +34,8 @@ Sources:
 | Year 3 | 2 | 12 | 134 | 78 (58%) | 24 | 32 |
 | Year 4 | 3 | 14 | 129 | 83 (64%) | 19 | 27 |
 | Year 5 | 4 | 15 | 136 | 82 (60%) | 22 | 32 |
-| Year 6 | 5 | 13 | 114 | 63 (55%) | 15 | 36 |
-| **All** | | **97** | **872** | **516 (59%)** | **151** | **205** |
+| Year 6 | 5 | 13 | 114 | 63 (55%) | 18 | 33 |
+| **All** | | **97** | **872** | **516 (59%)** | **154** | **202** |
 
 ## Source disagreements
 
@@ -680,14 +680,14 @@ whatever happens to the WRM gaps.
 #### R.B3 Autumn Block 3: It's me 1, 2, 3
 
 - **R.B3.S1** Find 1, 2 and 3 — covered. _K.CC.B.4, K.CC.B.5, M.EE.K.CC.4, M.EE.K.CC.6_  
-  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {count to 5}  
+  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {1, 2 and 3 only}  
   Vocabulary: how many, altogether, match  
 - **R.B3.S2** Subitise 1, 2 and 3 — PARTIAL. _K.CC.B.5, M.EE.K.CC.6_  
   Partial: Count Objects (1-20) (Visual) (`counting:count_objects`), missing recognition at a glance (dice patterns are counted one by one, not subitised)  
   Proposal: Say How Many Without Counting  
   Vocabulary: dot, how many, subitise  
 - **R.B3.S3** Represent 1, 2 and 3 — covered. _K.CC.A.3, K.CC.B.5, M.EE.K.CC.6_  
-  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {count to 5}  
+  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {1, 2 and 3 only}  
   Vocabulary: altogether, represent, show, each  
 - **R.B3.S4** 1 more — covered. _K.CC.B.4, M.EE.K.CC.4_  
   Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {the number after, to 10}  
@@ -696,7 +696,7 @@ whatever happens to the WRM gaps.
   Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {the number before, to 10}  
   Vocabulary: less, 1 less, before  
 - **R.B3.S6** Composition of 1, 2 and 3 — covered. _K.OA.A.3_  
-  Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {bonds to 5}  
+  Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {wholes 2 and 3}  
   Vocabulary: part, whole, altogether  
 
 #### R.B4 Autumn Block 4: Circles and triangles
@@ -718,14 +718,14 @@ whatever happens to the WRM gaps.
 #### R.B5 Autumn Block 5: 1, 2, 3, 4, 5
 
 - **R.B5.S1** Find 4 and 5 — covered. _K.CC.B.4, K.CC.B.5, M.EE.K.CC.4, M.EE.K.CC.6_  
-  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {count to 5}  
+  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {4 and 5 only}  
   Vocabulary: count, altogether, same amount  
 - **R.B5.S2** Subitise 4 and 5 — PARTIAL. _K.CC.B.5, M.EE.K.CC.6_  
   Partial: Count Objects (1-20) (Visual) (`counting:count_objects`), missing recognition at a glance  
   Proposal: Say How Many Without Counting  
   Vocabulary: subitise, without counting, arrangement  
 - **R.B5.S3** Represent 4 and 5 — covered. _K.CC.A.3, K.CC.B.5, M.EE.K.CC.6_  
-  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {count to 5}  
+  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {4 and 5 only}  
   Vocabulary: altogether, the same, full  
 - **R.B5.S4** 1 more — covered. _K.CC.B.4, M.EE.K.CC.4_  
   Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {the number after}  
@@ -734,7 +734,7 @@ whatever happens to the WRM gaps.
   Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {the number before}  
   Vocabulary: less, take away, before  
 - **R.B5.S6** Composition of 4 and 5 — covered. _K.OA.A.3_  
-  Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {bonds to 5}  
+  Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {wholes 4 and 5}  
   Vocabulary: part, whole, altogether  
 - **R.B5.S7** Composition of 1 - 5 — covered. _K.OA.A.3_  
   Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {bonds to 5}  
@@ -802,10 +802,10 @@ whatever happens to the WRM gaps.
 #### R.B9 Spring Block 3: Growing 6, 7, 8
 
 - **R.B9.S1** Find 6, 7 and 8 — covered. _K.CC.B.4, K.CC.B.5, M.EE.K.CC.4, M.EE.K.CC.6_  
-  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {count to 10}  
+  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {6, 7 and 8 only}  
   Vocabulary: how many, altogether, the same  
 - **R.B9.S2** Represent 6, 7 and 8 — covered. _K.CC.A.3, K.CC.B.5, M.EE.K.CC.6_  
-  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {count to 10}  
+  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {6, 7 and 8 only}  
   Vocabulary: represent, show, ten frame, row  
 - **R.B9.S3** 1 more — covered. _K.CC.B.4, M.EE.K.CC.4_  
   Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {the number after}  
@@ -814,7 +814,7 @@ whatever happens to the WRM gaps.
   Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {the number before}  
   Vocabulary: less, 1 less, before  
 - **R.B9.S5** Composition of 6, 7 and 8 — covered. _K.OA.A.3_  
-  Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {bonds to 10}  
+  Skills: Number Bonds within 10 (Visual) (`composing:number_bonds`) {wholes 6, 7 and 8}  
   Vocabulary: part, whole, altogether  
 - **R.B9.S6** Make pairs-odd and even — PARTIAL. _Beyond CCSS_  
   Partial: Odd or Even? (Visual) (`composing:odd_even`), missing making pairs of objects to see odd and even; the skill names odd or even numbers  
@@ -858,13 +858,13 @@ whatever happens to the WRM gaps.
 #### R.B11 Spring Block 5: Building 9 and 10
 
 - **R.B11.S1** Find 9 and 10 — covered. _K.CC.B.4, K.CC.B.5, M.EE.K.CC.4, M.EE.K.CC.6_  
-  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {count to 10}  
+  Skills: Count Objects (1-20) (Visual) (`counting:count_objects`) {9 and 10 only}  
   Vocabulary: nine, ten, altogether  
 - **R.B11.S2** Compare numbers to 10 — covered. _K.CC.C.6, K.CC.C.7, M.EE.K.CC.7_  
   Skills: More/Fewer/Same Groups (Visual) (`comparing:compare_groups`) {count to 10}; Compare Numbers (>, <, =) (`placevalue:compare`) {numbers to 10}  
   Vocabulary: more, fewer, the same  
 - **R.B11.S3** Represent 9 and 10 — covered. _K.CC.A.3, K.CC.B.5, M.EE.K.CC.6_  
-  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {count to 10}  
+  Skills: Build a Number on a Ten Frame (`composing:ten_frame_build`) {9 and 10 only}  
   Vocabulary: ten frame, bead string, altogether  
 - **R.B11.S4** Conceptual subitising to 10 — GAP. _K.CC.B.5, K.OA.A.3, M.EE.K.CC.6_  
   Proposal: Say How Many Without Counting  
@@ -929,16 +929,16 @@ whatever happens to the WRM gaps.
 #### R.B13 Summer Block 1: To 20 and beyond
 
 - **R.B13.S1** Build numbers beyond 10 (10 -13) — covered. _K.CC.B.5, K.NBT.A.1, M.EE.K.CC.6_  
-  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {to 15}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
+  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {11, 12 and 13}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
   Vocabulary: ten, and, altogether  
 - **R.B13.S2** Continue patterns beyond 10 (10-13) — covered. _K.CC.A.2, K.CC.B.4, M.EE.K.CC.4_  
-  Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {to 20}; Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, to 20}  
+  Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {10 to 13}; Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, to 20}  
   Vocabulary: after, next, pattern  
 - **R.B13.S3** Build numbers beyond 10 (14-20) — covered. _K.CC.B.5, K.NBT.A.1, M.EE.K.CC.6_  
-  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`); Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
+  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {14 to 19}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
   Vocabulary: ten, and, more  
 - **R.B13.S4** Continue patterns beyond 10 (14-20) — covered. _K.CC.A.2, K.CC.B.4, M.EE.K.CC.4_  
-  Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {to 20}; Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, to 20}  
+  Skills: Next/Before/After Number (Visual) (`counting:count_sequence`) {14 to 20}; Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, to 20}  
   Vocabulary: after, before, missing  
 - **R.B13.S5** Verbal counting beyond 20 — PARTIAL. _K.CC.A.1, M.EE.K.CC.1_  
   Partial: Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`), missing saying the counting sequence aloud past 20; the skill fills a written track  
@@ -1211,13 +1211,13 @@ whatever happens to the WRM gaps.
   Proposal: Understand 10 and 20 (option)  
   Vocabulary: ten frame, full, ones, ten  
 - **Y1.B4.S3** Understand 11, 12 and 13 — covered. _K.NBT.A.1_  
-  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {to 15}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
+  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {11, 12 and 13}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
   Vocabulary: eleven, twelve, thirteen, tens, ones  
 - **Y1.B4.S4** Understand 14, 15 and 16 — covered. _K.NBT.A.1_  
-  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`); Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
+  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {14, 15 and 16}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
   Vocabulary: ten, ones, full  
 - **Y1.B4.S5** Understand 17, 18 and 19 — covered. _K.NBT.A.1_  
-  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`); Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
+  Skills: Teen Numbers: 10 + Ones (Visual) (`composing:teen_compose`) {17, 18 and 19}; Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`)  
   Vocabulary: full ten, ones, empty space  
 - **Y1.B4.S6** Understand 20 — PARTIAL. _K.CC.A.3, K.NBT.A.1_  
   Partial: Build a Teen Number on Two Ten Frames (`composing:ten_frame_build_teen`), missing 20 as two full tens  
@@ -1285,7 +1285,7 @@ whatever happens to the WRM gaps.
 #### Y1.B6 Spring Block 3: Place value (within 50)
 
 - **Y1.B6.S1** Count from 20 to 50 — covered. _K.CC.A.1, 1.NBT.A.1, M.EE.K.CC.1, M.EE.1.NBT.1_  
-  Skills: Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, to 50}; Hundreds Chart - Find the Missing Number (Visual) (`composing:hundreds_chart_fill`) {numbers to 50}  
+  Skills: Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, 20 to 50}; Hundreds Chart - Find the Missing Number (Visual) (`composing:hundreds_chart_fill`) {numbers to 50}  
   Vocabulary: before, after, forwards, backwards  
 - **Y1.B6.S2** 20, 30, 40 and 50 — covered. _K.CC.A.1, 1.NBT.B.2, M.EE.K.CC.1, M.EE.1.NBT.2_  
   Skills: How Many Tens? (Visual) (`composing:tens_foundation_visual`) {tens to 50}; Count by 10s (`patterns:seq_10`)  
@@ -1431,7 +1431,7 @@ whatever happens to the WRM gaps.
 #### Y1.B12 Summer Block 4: Place value (within 100)
 
 - **Y1.B12.S1** Count from 50 to 100 — covered. _K.CC.A.1, 1.NBT.A.1, M.EE.K.CC.1, M.EE.1.NBT.1_  
-  Skills: Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, to 100}; Hundreds Chart - Find the Missing Number (Visual) (`composing:hundreds_chart_fill`)  
+  Skills: Number Sequence: Fill Missing (Grid) (`counting:number_seq_fill`) {count by 1s, 50 to 100}; Hundreds Chart - Find the Missing Number (Visual) (`composing:hundreds_chart_fill`)  
   Partial: Count to 120 on the Chart (`composing:chart_to_120`), missing the chart rows 91-120: counting on across 100 to 120 (WRM has no step to 120)  
   Vocabulary: after, before, forwards, backwards  
 - **Y1.B12.S2** Tens to 100 — covered. _K.CC.A.1, 1.NBT.B.2, M.EE.K.CC.1, M.EE.1.NBT.2_  
@@ -1589,7 +1589,7 @@ whatever happens to the WRM gaps.
   Proposal: To the Next Ten  
   Vocabulary: bond to 10, multiple of 10, ten fewer  
 - **Y2.B2.S12** Subtract a 1-digit number from a 2-digit number (across a 10) — covered. _1.OA.C.6, 2.NBT.B.5, M.EE.2.NBT.5_  
-  Skills: Subtract within 50 (With Regrouping) (`subtraction:sub_50_regroup`); Subtract within 100 (With Regrouping) (`subtraction:sub_100_regroup`)  
+  Skills: Subtract within 50 (With Regrouping) (`subtraction:sub_50_regroup`); Subtract within 100 (With Regrouping) (`subtraction:sub_100_regroup`) {2-digit − 1-digit}  
   Vocabulary: partition, bridge, cross a ten, exchange  
 - **Y2.B2.S13** 10 more, 10 less — covered. _1.NBT.C.5_  
   Skills: 1 More, 1 Less, 10 More, 10 Less (`placevalue:more_less_10`) {10 more and 10 less}  
@@ -1601,13 +1601,13 @@ whatever happens to the WRM gaps.
   Skills: Add within 100 (No Regrouping) (`addition:add_100_no_regroup`)  
   Vocabulary: tens, ones, altogether  
 - **Y2.B2.S16** Add two 2-digit numbers (across a 10) — covered. _1.NBT.C.4, M.EE.1.NBT.4_  
-  Skills: Add within 100 (With Regrouping) (`addition:add_100_regroup`)  
+  Skills: Add within 100 (With Regrouping) (`addition:add_100_regroup`) {two 2-digit numbers}  
   Vocabulary: exchange, regroup, altogether  
 - **Y2.B2.S17** Subtract two 2-digit numbers (not across a 10) — covered. _1.NBT.C.6, 2.NBT.B.5, M.EE.1.NBT.6, M.EE.2.NBT.5_  
   Skills: Subtract within 100 (No Regrouping) (`subtraction:sub_100_no_regroup`)  
   Vocabulary: tens, ones, subtract  
 - **Y2.B2.S18** Subtract two 2-digit numbers (across a 10) — covered. _1.NBT.C.6, 2.NBT.B.5, M.EE.1.NBT.6, M.EE.2.NBT.5_  
-  Skills: Subtract within 100 (With Regrouping) (`subtraction:sub_100_regroup`)  
+  Skills: Subtract within 100 (With Regrouping) (`subtraction:sub_100_regroup`) {two 2-digit numbers}  
   Vocabulary: exchange, not enough, ones, tens columns  
 - **Y2.B2.S19** Mixed addition and subtraction — covered. _1.NBT.C.4, 1.OA.A.1, M.EE.1.NBT.4, M.EE.1.OA.1_  
   Skills: Addition Word Problems (within 100) (`addition:add_wp_100`); Subtraction Word Problems (within 100) (`subtraction:sub_wp_100`); Mixed Addition & Subtraction (`subtraction:mixed_add_sub`)  
@@ -2031,10 +2031,10 @@ whatever happens to the WRM gaps.
   Skills: Subtract within 1,000 (With Regrouping) (`subtraction:sub_1k_regroup`); Subtract Across Zeros (`subtraction:sub_across_zeros`)  
   Vocabulary: exchange, hundred → tens, two exchanges  
 - **Y3.B2.S17** Add 2-digit and 3-digit numbers — covered. _2.NBT.B.7, M.EE.2.NBT.7_  
-  Skills: Add within 1,000 (`addition:add_1k_mixed`)  
+  Skills: Add within 1,000 (`addition:add_1k_mixed`) {3-digit and 2-digit}  
   Vocabulary: place value, column, exchange  
 - **Y3.B2.S18** Subtract a 2-digit number from a 3-digit number — covered. _2.NBT.B.7, M.EE.2.NBT.7_  
-  Skills: Subtract within 1,000 (`subtraction:sub_1k_mixed`)  
+  Skills: Subtract within 1,000 (`subtraction:sub_1k_mixed`) {3-digit − 2-digit}  
   Vocabulary: exchange, column, difference  
 - **Y3.B2.S19** Complements to 100 — GAP. _2.NBT.B.5, M.EE.2.NBT.5_  
   Proposal: Bonds to 100  
@@ -2469,19 +2469,19 @@ whatever happens to the WRM gaps.
   Skills: Add within 10,000 (No Regrouping) (`addition:add_10k_no_regroup`)  
   Vocabulary: column, exchange, placeholder  
 - **Y4.B2.S3** Add two 4-digit numbers - one exchange — covered. _3.NBT.A.2, 4.NBT.B.4, M.EE.3.NBT.2, M.EE.4.NBT.4_  
-  Skills: Add within 10,000 (With Regrouping) (`addition:add_10k_regroup`)  
+  Skills: Add within 10,000 (With Regrouping) (`addition:add_10k_regroup`) {4-digit numbers, regroup one time}  
   Vocabulary: exchange, place value, carry  
 - **Y4.B2.S4** Add two 4-digit numbers - more than one exchange — covered. _3.NBT.A.2, 4.NBT.B.4, M.EE.3.NBT.2, M.EE.4.NBT.4_  
-  Skills: Add within 10,000 (With Regrouping) (`addition:add_10k_regroup`)  
+  Skills: Add within 10,000 (With Regrouping) (`addition:add_10k_regroup`) {4-digit numbers, regroup two or more times}  
   Vocabulary: exchange, column, carried  
 - **Y4.B2.S5** Subtract two 4-digit numbers - no exchange — covered. _3.NBT.A.2, 4.NBT.B.4, M.EE.3.NBT.2, M.EE.4.NBT.4_  
   Skills: Subtract within 10,000 (No Regrouping) (`subtraction:sub_10k_no_regroup`)  
   Vocabulary: column, place value, difference  
 - **Y4.B2.S6** Subtract two 4-digit numbers - one exchange — covered. _3.NBT.A.2, 4.NBT.B.4, M.EE.3.NBT.2, M.EE.4.NBT.4_  
-  Skills: Subtract within 10,000 (With Regrouping) (`subtraction:sub_10k_regroup`)  
+  Skills: Subtract within 10,000 (With Regrouping) (`subtraction:sub_10k_regroup`) {4-digit numbers, regroup one time}  
   Vocabulary: exchange, difference, column  
 - **Y4.B2.S7** Subtract two 4-digit numbers - more than one exchange — covered. _3.NBT.A.2, 4.NBT.B.4, M.EE.3.NBT.2, M.EE.4.NBT.4_  
-  Skills: Subtract within 10,000 (With Regrouping) (`subtraction:sub_10k_regroup`); Subtract Across Zeros (`subtraction:sub_across_zeros`)  
+  Skills: Subtract within 10,000 (With Regrouping) (`subtraction:sub_10k_regroup`) {4-digit numbers, regroup two or more times}; Subtract Across Zeros (`subtraction:sub_across_zeros`)  
   Vocabulary: exchange, difference, column  
 - **Y4.B2.S8** Efficient subtraction — covered. _3.NBT.A.2, M.EE.3.NBT.2_  
   Skills: Compensation Strategy (`number_sense:compensation`)  
@@ -2723,10 +2723,10 @@ whatever happens to the WRM gaps.
   Skills: Place Decimals on a Number Line (`decimals:decimal_nl_drag`)  
   Vocabulary: interval, start, end point  
 - **Y4.B8.S5** Divide a 1-digit number by 10 — covered. _4.NF.C.6, 5.NBT.A.2, M.EE.5.NBT.2_  
-  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on}  
+  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on, 1-digit numbers}  
   Vocabulary: tenth, divide by 10, placeholder  
 - **Y4.B8.S6** Divide a 2-digit number by 10 — covered. _4.NF.C.6, 5.NBT.A.2, M.EE.5.NBT.2_  
-  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on}  
+  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 10, decimals on, 2-digit numbers}  
   Vocabulary: partition, tenths, one place right  
 - **Y4.B8.S7** Hundredths as fractions — covered. _3.NF.A.1, 4.NF.C.5, M.EE.3.NF.1_  
   Skills: Fractions /10 as /100 (Visual) (`fraction_operations:frac_10_100`)  
@@ -2738,7 +2738,7 @@ whatever happens to the WRM gaps.
   Proposal: Tenths and Hundredths in a Place-Value Chart  
   Vocabulary: tenths, hundredths, exchange  
 - **Y4.B8.S10** Divide a 1- or 2-digit number by 100 — covered. _4.NF.C.6, 5.NBT.A.2, M.EE.5.NBT.2_  
-  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 100, decimals on}  
+  Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`) {÷ 100, decimals on, 1- and 2-digit numbers}  
   Vocabulary: divide by 100, place, right  
 
 #### Y4.B9 Summer Block 1: Decimals B
@@ -3378,16 +3378,20 @@ whatever happens to the WRM gaps.
 - **Y6.B1.S1** Numbers to 1,000,000 — covered. _5.NBT.A.1, 4.NBT.A.2, M.EE.5.NBT.1, M.EE.4.NBT.2_  
   Skills: Write the Digits in a Place-Value Chart (`placevalue:pv_digit_drag`) {band 999999}; Choose the Word Name (`placevalue:number_word_names`)  
   Vocabulary: column, place value, placeholder, partition  
-- **Y6.B1.S2** Numbers to 10,000,000 — GAP. _5.NBT.A.1, 4.NBT.A.2, M.EE.5.NBT.1, M.EE.4.NBT.2_  
+- **Y6.B1.S2** Numbers to 10,000,000 — PARTIAL. _5.NBT.A.1, 4.NBT.A.2, M.EE.5.NBT.1, M.EE.4.NBT.2_  
+  Partial: Write the Digits in a Place-Value Chart (`placevalue:pv_digit_drag`), missing a place-value chart with a Millions group, and 7-digit numbers in expanded form  
   Proposal: Numbers to 10,000,000 (option)  
   Vocabulary: million, digit, placeholder zero  
-- **Y6.B1.S3** Read and write numbers to 10,000,000 — GAP. _5.NBT.A.1, 4.NBT.A.2, M.EE.5.NBT.1, M.EE.4.NBT.2_  
+- **Y6.B1.S3** Read and write numbers to 10,000,000 — PARTIAL. _5.NBT.A.1, 4.NBT.A.2, M.EE.5.NBT.1, M.EE.4.NBT.2_  
+  Partial: Write the Digits in a Place-Value Chart (`placevalue:pv_digit_drag`), missing numerals written from words; writing the words  
+  Partial: Choose the Word Name (`placevalue:number_word_names`), missing writing the words (the pupil chooses the word name from four)  
   Proposal: Numbers to 10,000,000 (option)  
   Vocabulary: millions, thousands, ones, placeholder, comma  
 - **Y6.B1.S4** Powers of 10 — covered. _5.NBT.A.2, M.EE.5.NBT.2_  
   Skills: Multiply and Divide by 10, 100, 1,000 (`placevalue:place_value_10x`)  
   Vocabulary: power of 10, times the size, one-tenth the size  
-- **Y6.B1.S5** Number line to 10,000,000 — GAP. _5.NBT.A.1, M.EE.5.NBT.1_  
+- **Y6.B1.S5** Number line to 10,000,000 — PARTIAL. _5.NBT.A.1, M.EE.5.NBT.1_  
+  Partial: Mark a Number on a Number Line (`number_sense:place_on_number_line`), missing reading a number at an arrow, and estimating with only the ends marked  
   Proposal: Numbers to 10,000,000 (option)  
   Vocabulary: interval, difference, midpoint  
 - **Y6.B1.S6** Compare and order any integers — covered. _4.NBT.A.2, M.EE.4.NBT.2_  

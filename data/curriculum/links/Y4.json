@@ -547,17 +547,17 @@
    "direct": [],
    "partial": [
     {
-     "key": "placevalue:more_less_10",
-     "missing": "generated: 1 and 10 more or less, but only to 120 (99 + 1, 86 − 10); never a 4-digit number",
-     "opts": {
-      "step": 0
-     }
-    },
-    {
      "key": "placevalue:more_less_100",
      "missing": "only 1,000 more or less (4,890 + 1,000); never 1 or 10, never the four steps mixed",
      "opts": {
       "step": 1000
+     }
+    },
+    {
+     "key": "placevalue:more_less_10",
+     "missing": "generated: 1 and 10 more or less, but only to 120 (99 + 1, 86 − 10); never a 4-digit number",
+     "opts": {
+      "step": 0
      }
     },
     {
@@ -1339,18 +1339,19 @@
   },
   "Y4.B2.S3": {
    "title": "Add two 4-digit numbers - one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "addition:add_10k_regroup",
-     "missing": "generated items mix one and several exchanges and include 3-digit + 3-digit (868 + 697)"
+     "opts": {
+      "lengths": "same",
+      "exchanges": "one"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item has exactly one exchange (in any one column)",
-   "build": [
-    "exchange_count_add"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "addition:add_10k_no_regroup",
@@ -1384,32 +1385,23 @@
      "why": "word problems with 4-digit sums"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "exchange_count_add",
-     "name": "How Many Exchanges? Addition (option)",
-     "kind": "option on addition:add_10k_regroup",
-     "teaches": "set exchanges \"exactly one\": add two 4-digit numbers in columns where exactly one column exchanges",
-     "closes": "a page where every item has exactly one exchange (in any one column)",
-     "representation": "the existing stack cell with regroup boxes (structural, every level)"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S4": {
    "title": "Add two 4-digit numbers - more than one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "addition:add_10k_regroup",
-     "missing": "generated items mix one and several exchanges (8,357 + 484 has two, 1,678 + 235 has two, 4,678 + 4,813 three)"
+     "opts": {
+      "lengths": "same",
+      "exchanges": "more"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item has two or more exchanges (including a chain such as 2,999 + 1)",
-   "build": [
-    "exchange_count_add"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "addition:add_10k_regroup",
@@ -1446,17 +1438,7 @@
      "why": "word problems"
     }
    ],
-   "note": "Existing tag lists add_10k_regroup as full for S3 and S4; it is partial for both until the exchange-count option exists.",
-   "envision": [
-    {
-     "proposal": "exchange_count_add",
-     "name": "How Many Exchanges? Addition (option)",
-     "kind": "option on addition:add_10k_regroup",
-     "teaches": "set exchanges \"two or more\": add two 4-digit numbers in columns with two or more exchanges, including a chain (2,999 + 1,001)",
-     "closes": "a page where every item has two or more exchanges (including a chain such as 2,999 + 1)",
-     "representation": "the existing stack cell with regroup boxes (structural, every level)"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S5": {
    "title": "Subtract two 4-digit numbers - no exchange",
@@ -1503,18 +1485,19 @@
   },
   "Y4.B2.S6": {
    "title": "Subtract two 4-digit numbers - one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "subtraction:sub_10k_regroup",
-     "missing": "items cannot be held to exactly ONE exchange"
+     "opts": {
+      "lengths": "same",
+      "exchanges": "one"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item has exactly one exchange",
-   "build": [
-    "exchange_count_sub"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "subtraction:sub_10k_no_regroup",
@@ -1548,39 +1531,23 @@
      "why": "word problems"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "exchange_count_sub",
-     "name": "How Many Exchanges? Subtraction (option)",
-     "kind": "option on subtraction:sub_10k_regroup",
-     "teaches": "set exchanges \"exactly one\": subtract two 4-digit numbers in columns where exactly one column exchanges",
-     "closes": "a page where every item has exactly one exchange",
-     "representation": "the existing stack cell with exchange boxes"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S7": {
    "title": "Subtract two 4-digit numbers - more than one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "subtraction:sub_10k_regroup",
-     "missing": "generated items mix one and several exchanges (5,710 − 2,907 has one, 4,266 − 2,398 three); a page cannot be held to two or more"
-    },
-    {
-     "key": "subtraction:sub_across_zeros",
-     "missing": "generated: only exchanges across zeros, and half the items are 3- or 2-digit (900 − 205, 700 − 515, 100 − 29)",
      "opts": {
-      "band": 10000
+      "lengths": "same",
+      "exchanges": "more"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item is two 4-digit numbers with two or more exchanges, including numbers without zeros (5,342 − 2,868)",
-   "build": [
-    "exchange_count_sub"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "subtraction:sub_10k_regroup",
@@ -1621,17 +1588,7 @@
      "why": "a mental alternative (Y4.B2.S8)"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "exchange_count_sub",
-     "name": "How Many Exchanges? Subtraction (option)",
-     "kind": "option on subtraction:sub_10k_regroup",
-     "teaches": "set exchanges \"two or more\": subtract two 4-digit numbers with two or more exchanges, with and without zeros (5,342 − 2,868; 4,003 − 1,467)",
-     "closes": "a page where every item is two 4-digit numbers with two or more exchanges, including numbers without zeros (5,342 − 2,868)",
-     "representation": "the existing stack cell with exchange boxes"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S8": {
    "title": "Efficient subtraction",
@@ -6290,25 +6247,23 @@
   },
   "Y4.B8.S5": {
    "title": "Divide a 1-digit number by 10",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
-     "missing": "generated items divide 3-digit numbers (274 ÷ 10); the step needs only 1-digit numbers ÷ 10 (7 ÷ 10 = 0.7)",
      "opts": {
       "op": "/",
       "power": [
        10
       ],
-      "decimals": true
+      "decimals": true,
+      "digits": "1"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "only 1-digit numbers ÷ 10 (7 ÷ 10 = 0.7)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "division:div_facts",
@@ -6342,39 +6297,27 @@
      }
     }
    ],
-   "note": "Generated place_value_10x {op:\"/\", power:[10], decimals:true}: 3-digit dividends (990 ÷ 10, 298 ÷ 10 = 29.8) on an H T O chart; div10_small_numbers closes it.",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "divide a 1-digit number by 10 on a shift chart (7 ÷ 10 = 0.7), the digit sliding into the tenths",
-     "closes": "only 1-digit numbers ÷ 10 (7 ÷ 10 = 0.7)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": ""
   },
   "Y4.B8.S6": {
    "title": "Divide a 2-digit number by 10",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
-     "missing": "generated items divide 3-digit numbers (274 ÷ 10); the step needs only 2-digit numbers ÷ 10 (34 ÷ 10 = 3.4)",
      "opts": {
       "op": "/",
       "power": [
        10
       ],
-      "decimals": true
+      "decimals": true,
+      "digits": "2"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "only 2-digit numbers ÷ 10 (34 ÷ 10 = 3.4)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "decimals:decimal_nl_drag",
@@ -6419,17 +6362,7 @@
      }
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "divide a 2-digit number by 10 on a shift chart (34 ÷ 10 = 3.4)",
-     "closes": "only 2-digit numbers ÷ 10 (34 ÷ 10 = 3.4)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": ""
   },
   "Y4.B8.S7": {
    "title": "Hundredths as fractions",
@@ -6672,25 +6605,23 @@
   },
   "Y4.B8.S10": {
    "title": "Divide a 1- or 2-digit number by 100",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
-     "missing": "generated items divide 3-digit numbers (274 ÷ 100); the step needs 1- and 2-digit numbers ÷ 100 (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
      "opts": {
       "op": "/",
       "power": [
        100
       ],
-      "decimals": true
+      "decimals": true,
+      "digits": "1-2"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "1- and 2-digit numbers ÷ 100 (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "decimals:decimal_nl_drag",
@@ -6732,17 +6663,7 @@
      }
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "divide a 1- or 2-digit number by 100 on a shift chart (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
-     "closes": "1- and 2-digit numbers ÷ 100 (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": ""
   },
   "Y4.B9.S1": {
    "title": "Make a whole with tenths",

@@ -20,7 +20,7 @@ import { rowStretches } from '../layout.js';
 import { isWordBar, barNums, msOf } from '../lesson-arch/story.js';
 import { arrTurnOf } from '../lesson-arch/array.js';
 import { winShare } from '../lesson-arch/grid.js';
-import { sigOf, digitsOfOps, kindOf, opKindOf, namedSteps, stepMarker, band, hAt, fitsWidth, hOf, CL8_MM } from './common.js';
+import { sigOf, sizeTurns, digitsOfOps, kindOf, opKindOf, namedSteps, stepMarker, band, hAt, fitsWidth, hOf, CL8_MM } from './common.js';
 import { stripHtml } from './practice.js';
 
 /** The full-width Guided rows of a `chartWide` lesson: `guidedRows` 1-4 (1 only when asked), 2 when absent. */
@@ -56,7 +56,7 @@ export function pickWeDo(items, example, data, n, others = []) {
     // are the example's Steps (compose.js oneKindFirst, the rule the Opener and the Guided page share); every other kind comes
     // after them, so it is dealt only when the pool has too few of the example's. A one-kind pool keeps its order; a lesson's own
     // named cases (`guidedWants`, `guided`, the div_facts Mix forms) still lead - they are the lesson's chosen set.
-    order = oneKindFirst(order, example);
+    order = sizeTurns(oneKindFirst(order, example));
     // (a compare page with different numbers of decimal places: the second Guided cell is a pair the missing 0 decides - 76.6
     // and 76.60, 12 and 12.3 - so the Rule "No digit there? It is 0." is guided before Independent asks for it)
     if (order.length > 1 && order.some(padDecides)) { const pad = order.find((it, i) => i > 0 && padDecides(it)); if (pad) order = [order[0] === pad ? order[1] : order[0], pad, ...order.slice(1).filter((it) => it !== pad)]; }

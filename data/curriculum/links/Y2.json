@@ -503,7 +503,7 @@
        "to_words",
        "to_number"
       ],
-      "range": 100
+      "band": 100
      }
     }
    ],
@@ -2431,21 +2431,18 @@
   },
   "Y2.B2.S12": {
    "title": "Subtract a 1-digit number from a 2-digit number (across a 10)",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "subtraction:sub_50_regroup",
-     "missing": "items mix 2-digit − 2-digit with 2-digit − 1-digit; a page of 2-digit − 1-digit across a ten is not available",
+     "key": "subtraction:sub_100_regroup",
      "opts": {
-      "band": 50
+      "lengths": "shorter"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "items mix 2-digit − 2-digit with 2-digit − 1-digit; a page of 2-digit − 1-digit across a ten is not available",
-   "build": [
-    "one_digit_addend"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "subtraction:sub_20_no_regroup",
@@ -2804,7 +2801,9 @@
    "direct": [
     {
      "key": "addition:add_100_regroup",
-     "opts": {}
+     "opts": {
+      "lengths": "same"
+     }
     }
    ],
    "partial": [],
@@ -2980,7 +2979,9 @@
    "direct": [
     {
      "key": "subtraction:sub_100_regroup",
-     "opts": {}
+     "opts": {
+      "lengths": "same"
+     }
     }
    ],
    "partial": [],

@@ -30,7 +30,7 @@ import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
-import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
+import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop, numbersTitle } from './skill-options.js';
 import { mergedSkillFor } from './skill-aliases.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
@@ -56,7 +56,7 @@ import { guidedRowsOf } from './sheet/lesson-pages/we-do.js';
 import { chartSizingOf } from './sheet/lesson-pages/chart.js';
 import { PREREQ_CHECK_TITLE } from './sheet/roles/pre-skill-check.js';
 import { normalizePartOpts, partOptsEmpty, lessonPartN, PRACTICE_GROW_CAP, practiceSplit } from './sheet/part-opts.js';
-import { lessonFor, optionLesson, skillRef } from './lessons/prereqs.js';
+import { lessonFor, optionLesson, skillRef, earlierByOption } from './lessons/prereqs.js';
 import { lessonById, lessonData as libraryLessonData, practiceRef, defaultLessonForSkill, prereqCheckLive, lessonPreSkills } from './lessons/library.js';
 import { detailedLessonFor, validateDescription, fillPlaceholders } from './lessons/detailed/index.js';
 import { teacherBands, paginateTeacher, renderTeacherPage, measureShell, wordProblemPlan, exitSlipPlan, numberSensePlan, DETAILED_PUPIL_CSS, LIFT_MAX_CHARS, TEACHER_BODY_MM } from './sheet/roles/detailed-lesson.js';
@@ -2960,6 +2960,8 @@ function optionTitleBase(sk, baseICan) {
 function optionTitle(sk, baseICan) {
     // (lane lf-ops critic r1 D-CB-2, count-row card §9 Q6: the 15-jump row no longer adds "(15 jumps)" - an option value is
     // never part of the I Can line)
+    // (a page kept to one group of numbers, or to one number length, is named by it: "I Can count groups of 6, 7 and 8")
+    try { const t = numbersTitle(sk.categoryId, sk.skillId, sk.opts || {}); if (t) return t; } catch (e) { /* the skill's own title */ }
     return optionTitleBase(sk, baseICan);
 }
 
@@ -3035,6 +3037,8 @@ function skillMeta(sk, q) {
     // chart_120 (card chartwindow §3, L28): the chart's I Can follows its band (band 120: "a chart to 120"), read from the options
     // (and the charts to 20, 30, 40 and 50: no hundreds chart is on the page)
     if (sk.skillId === 'hundreds_chart_fill' && sk.opts && [20, 30, 40, 50, 120].includes(Number(sk.opts.band))) titleOpts = { opts: { band: Number(sk.opts.band) } };
+    // (a page whose first number has a named size: "I Can divide a 1-digit number by 10")
+    if (sk.skillId === 'place_value_10x' && sk.opts && sk.opts.digits && sk.opts.digits !== 'any') titleOpts = { opts: normalizeOptions(sk.categoryId, sk.skillId, sk.opts) };
     const words = skillWords(Object.assign({ answerType: q && q.answerType, printFormat: q && q.printFormat }, meta, titleOpts, { skillId: nameId }));
     meta.iCan = sk.iCan || optionTitle(sk, words.iCan) || words.iCan;
     meta.instructionKey = q ? instructionKeyFor(q, words) : words.instructionKey;
@@ -4833,7 +4837,7 @@ const EARLIER_STEPS = Object.freeze({
     'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
 });
 function earlierSkills(sk, count = 1, { fallback = false } = {}) {
-    const fixed = EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
+    const fixed = earlierByOption(sk.categoryId, sk.skillId, sk.opts) || EARLIER_STEPS[`${sk.categoryId}:${sk.skillId}`];
     if (fixed) return fixed.slice(0, count).map((x) => Object.assign({}, x));
     // An earlier step is never a HARDER one: a category lists its skills in groups (facts, then
     // columns, then word problems), so the skill just above a Level K word problem can be a

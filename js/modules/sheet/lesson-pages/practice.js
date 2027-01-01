@@ -11,7 +11,7 @@ import { resolveCtx } from '../index.js';
 import { stepIcon } from '../lesson-icons.js';
 import { CASE_TESTS } from '../lesson-arch/index.js';
 import { winShare } from '../lesson-arch/grid.js';
-import { reflowsAt, CL8_MM, namedSteps, stepMarker, hAt, phase0On } from './common.js';
+import { sizeTurns, reflowsAt, CL8_MM, namedSteps, stepMarker, hAt, phase0On } from './common.js';
 import { shortestRowMm } from '../part-opts.js';
 import { rowCapMm } from '../layout.js';
 
@@ -51,7 +51,7 @@ export const EQ_EDGE_MM = 1.5;
  */
 export function independentBand({ input, ctx, m, data, main, example, example2, example3, example4, weDo, extrasList, cur, labels, letter }) {
     const used = new Set([example, example2, example3, example4, ...weDo]);
-    const indepPool0 = main.filter((it) => !used.has(it));
+    const indepPool0 = sizeTurns(main.filter((it) => !used.has(it)));
     // `independent` (lesson data; the detailed lesson maker, critic r2 R3): the cases the Independent
     // cells must hold, one cell each, first (the Critical Atom's case on every sheet that states it).
     const indepFirst = [];

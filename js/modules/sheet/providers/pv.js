@@ -681,6 +681,16 @@ registerSkill('placevalue:pv_digit_drag', {
         const p = pvOf(q);
         const places = arr(p.places).map(Number);
         if (!places.length) return [];
+        // (five places and more: one step for each group of three, so every digit is worked and the panels fit one page)
+        if (places.length > 4) {
+            const slots = (lo, hi) => places.map((pl, i) => ({ pl, i })).filter((x) => x.pl >= lo && x.pl < hi);
+            const group = (name, xs) => (xs.length ? [step(`${name}: ${xs.map((x) => digitAt(p.n, x.pl)).join(', ')}.`, xs.map((x) => ({ slot: `d${x.i}`, value: String(digitAt(p.n, x.pl)) })))] : []);
+            const last = group('Hundreds, tens, ones', slots(1, 1e3));
+            const done = step(`The chart shows ${f(p.n)}.`, [{ slot: 'answer', value: f(p.n) }]);
+            // (at millions the sum takes two lines: three panels fit the page, four do not)
+            const end = places.length > 6 ? [step(`${last[0].text} The chart shows ${f(p.n)}.`, [...last[0].marks, ...done.marks])] : [...last, done];
+            return [...group('Millions', slots(1e6, 1e9)), ...group('Thousands', slots(1e3, 1e6)), ...end];
+        }
         const out = places.slice(0, 5).map((pl, i) => step(`${LETTER[pl]}: ${digitAt(p.n, pl)}.`, [{ slot: `d${i}`, value: String(digitAt(p.n, pl)) }]));
         out.push(step(`The chart shows ${f(p.n)}.`, [{ slot: 'answer', value: f(p.n) }]));
         return clampSteps(out);
@@ -697,14 +707,37 @@ registerSkill('placevalue:pv_digit_drag', {
     },
 });
 
+const X10_BASE = {
+    iCan: 'I Can multiply and divide by 10, 100 and 1,000',
+    instructionKey: 'times-ten',
+    steps: ['Times: each digit moves left one place for each zero.', 'Divide: each digit moves right one place for each zero.', 'Fill an empty place with a 0.'],
+    say: '__ is __.',
+    sayValues: (q) => { const p = pvOf(q); return p.power ? [`${f(p.n)} ${p.op === 'x' ? 'times' : 'divided by'} ${f(p.power)}`, f(q.ans)] : null; },
+};
+// A page whose first number has a named size (`digits`) says so: "I Can divide a 1-digit number by 10". Only when the page
+// holds one operation and one power (the generator stamps `one`); any other mix keeps the skill's own words.
+/** The last step of a ÷ on the decimal chart: the 0s the answer needs, by the places the power can leave empty. */
+const x10Zero = (p) => (p.digits === '2' && p.power === 10 ? 'The point comes after the ones.' : p.power === 10 ? 'No digit in the ones? Write 0 there.' : p.power === 100 ? 'Empty ones or tenths? Write 0 there.' : 'Empty ones, tenths or hundredths? Write 0 there.');
+const X10_SMALL = {};
+function x10Small(p) {
+    if (!p || !p.digits) return null;
+    const key = `${p.digits}|${p.op}|${p.one ? p.power : 0}`;
+    if (!X10_SMALL[key]) {
+        const size = { 1: 'a 1-digit number', 2: 'a 2-digit number', '1-2': 'a 1- or 2-digit number' }[p.digits];
+        X10_SMALL[key] = { ...X10_BASE,
+            ...(p.one ? { iCan: `I Can ${p.op === 'x' ? 'multiply' : 'divide'} ${size} by ${f(p.power)}` } : {}),
+            ...(p.one && p.op === '/' ? { steps: ['Count the zeros.', 'Divide: each digit moves right one place for each zero.', x10Zero(p)] } : {}) };
+    }
+    return X10_SMALL[key];
+}
+/** The item shape of a set of options, for a page that names the skill with no item in hand. */
+function x10OptsPv(o) {
+    const ps = Array.isArray(o.power) ? o.power : [];
+    return { digits: o.digits && o.digits !== 'any' ? o.digits : '', op: o.op, power: Number(ps[0]), one: ps.length === 1 && (o.op === 'x' || o.op === '/') };
+}
+
 registerSkill('placevalue:place_value_10x', {
-    strings: strings({
-        iCan: 'I Can multiply and divide by 10, 100 and 1,000',
-        instructionKey: 'times-ten',
-        steps: ['Times: each digit moves left one place for each zero.', 'Divide: each digit moves right one place for each zero.', 'Fill an empty place with a 0.'],
-        say: '__ is __.',
-        sayValues: (q) => { const p = pvOf(q); return p.power ? [`${f(p.n)} ${p.op === 'x' ? 'times' : 'divided by'} ${f(p.power)}`, f(q.ans)] : null; },
-    }),
+    strings: stringsBy((q) => x10Small(pvOf(q)), X10_BASE, (o) => ({ pv: x10OptsPv(o) })),
     misconceptions: ['M-Z2', 'M-Z4', 'M-Z1'],
     screenHelp: x10Screen,
     workedSteps: (q) => {
@@ -712,6 +745,18 @@ registerSkill('placevalue:place_value_10x', {
         if (!p.power) return [];
         const k = Math.round(Math.log10(p.power));
         const ans = num(q.ans);
+        if (x10Small(p) && p.op === '/') {
+            // (the digits land first, then the 0s: 8 ÷ 100 is ". _ 8", then "0.08" - each Model state draws what its words say)
+            const text = f(ans);
+            const zeros = (/^0\.(0*)/.exec(text) || [])[1];
+            const moved = zeros === undefined ? text : ` .${text.slice(2).replace(/^0+/, (z) => ' '.repeat(z.length))}`;
+            const PLACE = ['tenths', 'hundredths', 'thousandths'];
+            return [step(`${f(p.power)} has ${k} zero${k === 1 ? '' : 's'}.`),
+                step(`Divide: every digit moves ${k} place${k === 1 ? '' : 's'} to the right.`, [{ slot: 'digits', value: moved }]),
+                zeros === undefined ? step(`${Math.trunc(ans)} is in the ones now. The point comes after it.`, [{ slot: 'ones', value: String(Math.trunc(ans)) }])
+                    : step(zeros ? `The ones and ${PLACE.slice(0, zeros.length).join(' and ')} are empty. Write 0 in each.` : 'No digit is left in the ones. Write 0 there.', [{ slot: 'zeros', value: `0.${zeros}` }]),
+                step(`Write ${text}.`, [{ slot: 'answer', value: text }])];
+        }
         return [step(`${f(p.power)} has ${k} zero${k === 1 ? '' : 's'}.`),
             step(`${p.op === 'x' ? 'Times' : 'Divide'}: every digit moves ${k} place${k === 1 ? '' : 's'} to the ${p.op === 'x' ? 'left' : 'right'}.`),
             step(`${f(p.n)} ${p.op === 'x' ? '×' : '÷'} ${f(p.power)} = ${f(ans)}.`),
@@ -721,6 +766,16 @@ registerSkill('placevalue:place_value_10x', {
         const p = pvOf(q);
         if (!p.power) return null;
         const ans = num(q.ans);
+        if (x10Small(p) && p.op === '/') {
+            // (each error fits the chart's own columns: T O . tth hth)
+            const near = (v) => Number(v.toFixed(4));
+            const fits = (v) => v < 100 && Number.isInteger(near(v * Math.max(100, p.power)));
+            return choose(q, [
+                { value: near(ans / 10), misconception: 'M-Z2', explain: 'Moved the digits one place too many.' },
+                { value: near(ans * 10), misconception: p.power === 10 ? 'M-Z4' : 'M-Z2', explain: p.power === 10 ? 'Did not move the digits.' : 'Moved the digits one place too few.' },
+                { value: near(p.n * p.power), misconception: 'M-Z4', explain: 'Moved the digits the wrong way.' },
+            ].filter((w) => fits(w.value)));
+        }
         const c = [
             { value: p.op === 'x' ? p.n * p.power * 10 : p.n / (p.power * 10), misconception: 'M-Z2', explain: 'Moved the digits one place too many.' },
             { value: p.op === 'x' ? p.n / p.power : p.n * p.power, misconception: 'M-Z4', explain: 'Moved the digits the wrong way.' },
@@ -736,7 +791,7 @@ const WORD_NAME_BASE = {
     iCan: 'I Can match a number to its word name',
     instructionKey: 'word-name',
     say: '__ is __.',
-    sayValues: (q) => [pvOf(q).n !== undefined ? f(pvOf(q).n) : (String(q.text || '').replace(/[^\d,]/g, '') || '?'), q.ans],
+    sayValues: (q) => [pvOf(q).n !== undefined ? f(pvOf(q).n) : (String(q.text || '').replace(/[^\d,]/g, '') || '?'), String(q.ans).replace(/\.$/, '')],
 };
 const WORD_NAME_SMALL = { ...WORD_NAME_BASE,
     steps: ['Read the hundreds digit. Say the word hundred.', 'Read the tens and ones together.', 'Find the choice with the same words.'] };
@@ -750,6 +805,12 @@ registerSkill('placevalue:number_word_names', {
     screenHelp: wordNameScreen,
     workedSteps: (q) => {
         const n = wordNameN(q);
+        // (six digits and more: the four long choices need the page's height, so reading and circling share one panel)
+        if (n >= 100000) {
+            const groups = [[Math.floor(n / 1e6), ' million'], [Math.floor(n / 1000) % 1000, ' thousand'], [n % 1000, '']].filter(([v]) => v);
+            const read = `Read each group: ${groups.map(([v, w]) => `${v}${w}`).join(', ')}.`;
+            return [step(`${read} Circle the choice with the same words.`, [{ slot: 'answer', value: String(q.ans) }])];
+        }
         const first = n >= 1000
             ? [step(`Read the thousands group first: ${f(Math.floor(n / 1000))} thousand.`), step(`Then read the rest: ${f(n % 1000)}.`)]
             : [step(`Read the hundreds: ${Math.floor(n / 100)} hundred.`), step(`Then read the tens and ones: ${n % 100}.`)];
@@ -1782,7 +1843,8 @@ function x10Screen(q) {
     const times = p.op === 'x' || p.op === '×';
     return {
         steps: [`${f(p.power)} has ${PLACE_ZEROS[zeros]}.`, `${times ? 'Times' : 'Divide'}: each digit moves ${zeros === 1 ? 'one place' : `${PLACE_ZEROS[zeros].replace(/ zeros?$/, '')} places`} to the ${times ? 'left' : 'right'}.`,
-            `Write ${f(p.n)} with its digits moved.${times ? ' Fill the empty places with 0.' : ''}`],
+            // (the page's own third step: a missing 0 is marked wrong on the chart, so the help names it)
+            !times && p.digits ? x10Zero(p) : `Write ${f(p.n)} with its digits moved.${times ? ' Fill the empty places with 0.' : ''}`],
         say: `${f(p.n)} ${times ? 'times' : 'divided by'} ${f(p.power)} equals ___.`,
     };
 }

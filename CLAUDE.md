@@ -95,6 +95,8 @@ node tests/scripts/ws-maths-first.mjs --skill cat:skill   # BEFORE ANYTHING IS D
 node tests/scripts/ws-build-sheet.mjs --card <id>         # the builder's one page for a drawing (design/cards/<id>/ONE_PAGE.md); --widest cat:skill = what to draw first
 node tests/scripts/ws-backtest.mjs --affected             # during review rounds: only the old-fault rows whose check changed
 node tests/scripts/ws-backtest.mjs           # every check FAILS on the state a critic failed and PASSES on its fix, and is on precritic's path (ws-precritic-plan)
+node tests/scripts/ws-lesson-numbers.mjs     # GATE: a White Rose lesson opens on the numbers its title names ("Divide a 1-digit number by 10"); the known list only shrinks
+node tests/scripts/ws-shift-chart.mjs --screen   # GATE: the decimal shift chart (÷ 10 / 100 on 1- and 2-digit numbers), on paper and typed on screen
 bash tests/scripts/ws-deploy-gates.sh        # BEFORE EVERY DEPLOY: the deploy gate sessions (--list for the plan)
 node tests/scripts/ws-code-tail.mjs --next 3  # the next free share codes; a clash with master FAILS (ws-merge-master runs it on every merge)
 bash tests/scripts/ws-deploy-gates.sh --only 'boot-smoke|code-'   # a small deploy: just these gates; quote its "gate lines" in the deploy note

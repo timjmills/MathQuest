@@ -830,7 +830,7 @@ const P9_PV_OPTIONS = {
     }, _pvZeroPlace(false)],
     // Draw to 999 only (owner ruling 3): nine 1,000 disks and 27 others is a poster, not a cell.
     'placevalue:pv_disks_build': [_pvBand([99, 999], 999), _pvZeroPlace(false)],
-    'placevalue:pv_digit_drag': [_pvBand([999, 9999, 99999, 999999], 99999), {
+    'placevalue:pv_digit_drag': [_pvBand([999, 9999, 99999, 999999, 9999999], 99999), {
         id: 'source', label: 'The number is given as', type: 'enum', default: 'expanded', group: 'difficulty',
         values: [
             { v: 'expanded', l: 'Expanded form (40,000 + 300 + 6)' },
@@ -839,7 +839,7 @@ const P9_PV_OPTIONS = {
         ],
         help: 'Expanded form and words make the pupil work out each digit\'s place; a numeral is copying.',
     }],
-    'placevalue:number_word_names': [_pvBand([999, 9999, 99999, 999999], 999999)],
+    'placevalue:number_word_names': [_pvBand([999, 9999, 99999, 999999, 9999999], 999999)],
     'placevalue:more_less_10': [_pvStep([1, 10], 0, 'Both: 1 and 10'), _pvDir('both'), _pvBand([20, 50, 100, 120], 100), _pvMoreLessSupport2(true), _pvMoreLessUnknown()],
     // Numbers 100-900 (2.NBT.B.8): the band is fixed at 1,000, so there is no band control. The
     // 1,000 step (4.NBT) is appended to the enum (SCC-P12) and works to 10,000.
@@ -861,6 +861,11 @@ const P9_PV_OPTIONS = {
         { id: 'support', label: 'Support', type: 'enum', default: 'shift', group: 'support',
             values: [{ v: 'shift', l: 'Shift chart (the digits move across the places)' }, { v: 'none', l: 'None: the equation only' }],
             help: 'The chart shows each digit moving one place for each zero; "None" is the fade.' },
+        // (White Rose Y4.B8.S5 / S6 / S10: "Divide a 1-digit number by 10" opened on 335 ÷ 10. Appended last: option codes keep their places.)
+        { id: 'digits', label: 'Digits in the first number', type: 'enum', default: 'any', group: 'difficulty',
+            values: [{ v: 'any', l: 'Any, up to the biggest number' }, { v: '1', l: '1 digit (7 × 10, 7 ÷ 10)' },
+                { v: '2', l: '2 digits (34 × 10, 34 ÷ 10)' }, { v: '1-2', l: '1 or 2 digits, in turn' }],
+            help: 'With 1 or 2 digits, every ÷ answer is a decimal (7 ÷ 10 = 0.7) and the chart has tenths and hundredths.' },
     ],
     'placevalue:unit_form': [_pvBand([99, 999, 9999], 999), {
         id: 'rename', label: 'More than 9 of one place', type: 'enum', default: 'standard', group: 'difficulty',
@@ -889,9 +894,10 @@ const P9_PV_OPTIONS = {
     'number_sense:round_nl_hundred_thousands': _pvRoundNl('round_nl_hundred_thousands'),
     'number_sense:place_on_number_line': [
         { id: 'span', label: 'The line goes from', type: 'enum', default: 10, group: 'difficulty',
-            values: [{ v: 10, l: 'One ten to the next' }, { v: 100, l: 'One hundred to the next' }, { v: 1000, l: 'One thousand to the next' }],
+            values: [{ v: 10, l: 'One ten to the next' }, { v: 100, l: 'One hundred to the next' }, { v: 1000, l: 'One thousand to the next' },
+                { v: 10000, l: 'One ten thousand to the next' }, { v: 100000, l: 'One hundred thousand to the next' }, { v: 1000000, l: 'One million to the next' }],
             help: 'The two ends are the tens (hundreds, thousands) the number is between.' },
-        _pvBand([100, 1000, 10000], 100, 'The biggest number on the page. It grows to fit the line.'),
+        _pvBand([50, 100, 1000, 10000, 100000, 1000000, 10000000], 100, 'The biggest number on the page. It grows to fit the line.'),
     ],
     'number_sense:nearest_10': _pvNearest(10),
     'number_sense:nearest_100': _pvNearest(100),
@@ -947,7 +953,8 @@ export function pvBandFloor(categoryId, skillId, opts) {
     if (place) return place * 10;
     if (skillId === 'more_less_100') return Number(o.step) === 1000 ? 10000 : 1000;
     if (skillId === 'between_tens') return 100;
-    if (skillId === 'place_on_number_line') return (Number(o.span) || 10) * 10;
+    // (one ten to the next works to 50 as well: White Rose "The number line to 50")
+    if (skillId === 'place_on_number_line') return (Number(o.span) || 10) === 10 ? 50 : Number(o.span) * 10;
     if (skillId === 'rounding_table') {
         const ps = (Array.isArray(o.places) && o.places.length ? o.places : [10, 100]).map(Number);
         return Math.max(...ps) * 10;
@@ -956,7 +963,8 @@ export function pvBandFloor(categoryId, skillId, opts) {
     if (skillId === 'pv_digit_drag') return 1000;
     if (skillId === 'place_value_10x') {
         const powers = (Array.isArray(o.power) && o.power.length ? o.power : [10]).map(Number);
-        return Math.max(...powers) * 10;
+        // (a 2-digit first number needs room for its × answer: 34 × 1,000)
+        return Math.max(...powers) * (o.digits === '2' || o.digits === '1-2' ? 100 : 10);
     }
     return 0;
 }
@@ -1115,6 +1123,26 @@ const _subLengths = () => ({
     ],
     help: 'Shorter puts a number with one digit fewer under the top number, lined up under the ones. '
         + 'Make it its own section: teach shorter first, then same length.',
+});
+// Column + and − with regrouping (or some): how long the two numbers are, and how many columns regroup. 'any' deals as before.
+const _LEN_EG = {
+    add: { 50: ['27 + 18', '27 + 8'], 100: ['47 + 36', '47 + 6'], 1000: ['447 + 263', '317 + 96'], 10000: ['4,218 + 1,356', '4,218 + 356'],
+        100000: ['42,180 + 13,569', '42,180 + 3,569'], 1000000: ['421,807 + 135,690', '421,807 + 35,690'] },
+    sub: { 50: ['42 − 18', '42 − 8'], 100: ['82 − 36', '82 − 6'], 1000: ['538 − 264', '318 − 45'], 10000: ['4,218 − 1,356', '4,218 − 356'],
+        100000: ['42,180 − 13,569', '42,180 − 3,569'], 1000000: ['421,807 − 135,690', '421,807 − 35,690'] },
+};
+const _opsLengths = (op, max) => ({
+    id: 'lengths', label: 'Number lengths', type: 'enum', default: 'any', group: 'difficulty',
+    values: [{ v: 'any', l: 'Any' }, { v: 'same', l: `Same length (${_LEN_EG[op][max][0]})` }, { v: 'shorter', l: `Second number one digit shorter (${_LEN_EG[op][max][1]})` }],
+    help: 'The first number is as long as "Numbers to" allows; the second is the same length or one digit shorter.',
+    appliesTo: (cur) => !(Number(cur.band) <= 20),
+});
+const _opsExchanges = () => ({
+    id: 'exchanges', label: 'How many times to regroup', type: 'enum', default: 'any', group: 'difficulty',
+    values: [{ v: 'any', l: 'Any' }, { v: 'one', l: 'One time' }, { v: 'more', l: 'Two or more times' }],
+    help: 'One time: one column regroups, and it can be any column.',
+    // (across zeros every item regroups at least two times)
+    appliesTo: (cur) => !(Number(cur.band) < 1000) && cur.zeroPlace !== 'always',
 });
 const _subZeros = () => ({
     id: 'zeros', label: 'Zeros', type: 'enum', default: 'off', group: 'difficulty',
@@ -1291,6 +1319,9 @@ for (const op of ['add', 'sub']) {
             // the sub_2d_1d preset), `zeros` from within 1,000 (3 digits up; never seeded below).
             if (subNrKit && max >= 100) opts.push(_subLengths());
             if (subNrKit && max >= 1000) opts.push(_subZeros());
+            // The other column ids (2027-01-01; White Rose names the lengths: "Add two 4-digit numbers - one exchange").
+            if (!subNrKit && max >= 50) opts.push(_opsLengths(op, max));
+            if (rg === 'regroup' && max >= 1000) opts.push(_opsExchanges());
             P11_OPS_OPTIONS[`${cat}:${id}`] = opts;
         }
     }
@@ -1315,6 +1346,51 @@ Object.assign(SKILL_OPTIONS, P11_OPS_OPTIONS);
 // Read by js/modules/gen-counting.js (its `_kOpt()` reads) and drawn by the kit's counters /
 // compare templates. Defaults reproduce the stand-alone page (R2).
 const _k2CountTo = (values, dflt) => _opsBand(values, dflt, { label: 'Count to', help: 'The largest number on the page.' });
+// ONLY THESE NUMBERS (2027-01-01): a White Rose lesson names its numbers ("Find 6, 7 and 8", "Count from 20 to 50") and a
+// "Count to" bound alone opened it on smaller ones. One list for the six skills; the generators read it with onlyRange().
+// It wins over "Count to", which the panel hides while a group is chosen. Appended last on each skill.
+const _onlyWords = (v) => { const [lo, hi] = v.split('-').map(Number); return hi - lo === 1 ? `${lo} and ${hi}` : hi - lo === 2 ? `${lo}, ${lo + 1} and ${hi}` : `${lo} to ${hi}`; };
+const _k2Only = (values, more = {}) => ({
+    id: 'only', label: 'Only these numbers', type: 'enum', default: 'any', group: 'difficulty',
+    values: [{ v: 'any', l: 'Any' }, ...values.map((v) => ({ v, l: _onlyWords(v) }))],
+    help: 'The page stays with this group of numbers.',
+    ...more,
+});
+const _unlessOnly = (def) => ({ ...def, appliesTo: (cur) => !cur.only || cur.only === 'any' });
+/** [lo, hi] of an `only` value, or null for 'any'. */
+export function onlyRange(v) {
+    const m = /^(\d+)-(\d+)$/.exec(String(v || ''));
+    return m ? [Number(m[1]), Number(m[2])] : null;
+}
+// What a page kept to one group of numbers, or to one number length, is called ("I Can" follows the numbers it deals).
+const _ONLY_TITLE = {
+    count_objects: (w) => `I Can count groups of ${w}`,
+    ten_frame_build: (w) => `I Can show ${w} on a ten frame`,
+    number_bonds: (w) => `I Can find the parts of ${w}`,
+    teen_compose: (w) => `I Can make ${w} with 10 and some ones`,
+    count_sequence: (w) => `I Can find missing numbers: ${w}`,
+    number_seq_fill: (w) => `I Can count from ${w}`,
+};
+export function numbersTitle(categoryId, skillId, opts) {
+    const own = optionsFor(categoryId, skillId);
+    if (!own.some((d) => d.id === 'only' || d.id === 'lengths' || d.id === 'exchanges')) return '';
+    const o = normalizeOptions(categoryId, skillId, opts || {});
+    if (_ONLY_TITLE[skillId]) return onlyRange(o.only) && !(skillId === 'number_seq_fill' && Number(o.step) === 10) ? _ONLY_TITLE[skillId](_onlyWords(o.only)) : '';
+    const m = /^(add|sub)_(50|100|1k|10k|100k|1m)_(regroup|mixed)$/.exec(skillId);
+    if (!m) return '';
+    const sized = o.lengths === 'same' || o.lengths === 'shorter', times = o.exchanges === 'one' || o.exchanges === 'more';
+    const d = String((Number(o.band) || _OPS_BANDS[m[2]]) - 1).length;
+    if (d < 2 || Number(o.band) <= 20 || !(sized || times)) return '';
+    const add = m[1] === 'add';
+    const what = !sized ? `${add ? 'add' : 'subtract'} within ${(Number(o.band) || _OPS_BANDS[m[2]]).toLocaleString('en-US')}`
+        : o.lengths === 'same' ? `${add ? 'add' : 'subtract'} two ${d}-digit numbers`
+            : add ? `add a ${d}-digit and a ${d - 1}-digit number` : `subtract a ${d - 1}-digit number from a ${d}-digit number`;
+    const rg = m[3] === 'regroup' ? 'always' : o.regroup;
+    // (the long form wraps the title line, so with a regrouping phrase a subtraction names only the number taken away)
+    const short = !add && o.lengths === 'shorter';
+    const how = o.exchanges === 'one' ? ': regroup one time' : o.exchanges === 'more' ? ': regroup two or more times' : rg === 'always' ? ' with regrouping' : rg === 'none' ? ' without regrouping' : '';
+    return `I Can ${short && how ? `subtract a ${d - 1}-digit number` : what}${short && how === ' with regrouping' ? ' and regroup' : how}`;
+}
 /** Wave 1 lane C: the number-grid options (grid size, which squares are empty). Hoisted so P11_K2_OPTIONS can spread it. */
 function _gridOptions() {
     return [
@@ -1344,7 +1420,7 @@ function _gridOptions() {
 
 const P11_K2_OPTIONS = {
     'counting:count_objects': [
-        _k2CountTo([5, 10, 20], 20),
+        _unlessOnly(_k2CountTo([5, 10, 20], 20)),
         {
             id: 'objects', label: 'Objects', type: 'enum', default: 'shapes', group: 'support',
             values: [{ v: 'shapes', l: 'Plain shapes (one kind per item)' }, { v: 'pictures', l: 'Pictures (balls, apples, fish)' },
@@ -1362,15 +1438,17 @@ const P11_K2_OPTIONS = {
         ...supportsOptions(['steps'], { labels: { steps: 'Counting checklist (point, say, last number)' },
             help: 'A three-step checklist beside each picture: point to each one, say one number for each, '
                 + 'the last number is how many. It never shows the number.' }),
+        _k2Only(['1-3', '4-5', '6-8', '9-10']),
     ],
     'counting:count_sequence': [
-        _k2CountTo([10, 20, 100], 20),
+        _unlessOnly(_k2CountTo([10, 20, 100], 20)),
         {
             id: 'dir', label: 'Which number', type: 'enum', default: 'mixed',
             values: [{ v: 'forward', l: 'The number after' }, { v: 'back', l: 'The number before' }, { v: 'mixed', l: 'After, before and between' }],
             help: 'After is counting on, before is counting back: one per page, or all three.',
         },
         levelSubset([1, 0], 1, 'Level 1 shows the five-box number path with the gap; level 0 is the question alone.'),
+        _k2Only(['10-13', '14-20']),
     ],
     'counting:number_seq_fill': [
         {
@@ -1382,6 +1460,8 @@ const P11_K2_OPTIONS = {
             id: 'dir', label: 'Direction', type: 'enum', default: 'mixed',
             values: [{ v: 'forward', l: 'Counting on' }, { v: 'back', l: 'Counting back' }, { v: 'mixed', l: 'Mostly on, some back' }],
         },
+        // (a track of five 10s is 40 long: it does not fit 20 to 50)
+        _k2Only(['20-50', '50-100'], { appliesTo: (cur) => Number(cur.step) !== 10 }),
     ],
     'comparing:compare_groups': [
         {
@@ -1415,11 +1495,12 @@ const P11_K2_OPTIONS = {
     'composing:number_bonds': [
         // Capped at the skill's name ("within 10", OPTIONS-CRITIC-R2 §5 #10): bonds to 20 are the
         // next skill up, not a value of this one.
-        _opsBand([5, 10], 10, { label: 'Bonds to', help: 'The largest whole. Bonds to 5 first, then to 10.' }),
+        _unlessOnly(_opsBand([5, 10], 10, { label: 'Bonds to', help: 'The largest whole. Bonds to 5 first, then to 10.' })),
         {
             id: 'unknown', label: 'What is missing', type: 'enum', default: 'mixed',
             values: [{ v: 'answer', l: 'The whole' }, { v: 'first', l: 'The first part' }, { v: 'second', l: 'The second part' }, { v: 'mixed', l: 'Mixed' }],
         },
+        _k2Only(['2-3', '4-5', '6-8', '9-10'], { label: 'Only these wholes', help: 'Every bond on the page makes one of these numbers.' }),
     ],
     // OPTIONS-CRITIC-R2 §5 #11: a number-size ladder beside the support level on both.
     'composing:make_ten': [
@@ -1428,11 +1509,12 @@ const P11_K2_OPTIONS = {
         levelSubset([1, 0], 1, 'Level 1 shows the frame; level 0 is the number sentence alone (6 + __ = 10).'),
     ],
     'composing:teen_compose': [
-        _opsBand([15, 19], 19, { label: 'Teen numbers to', labels: { 15: '15 (10 and up to 5 more)', 19: '19 (10 and up to 9 more)' },
-            help: 'Up to 15 keeps the loose ones to one row of five.' }),
+        _unlessOnly(_opsBand([15, 19], 19, { label: 'Teen numbers to', labels: { 15: '15 (10 and up to 5 more)', 19: '19 (10 and up to 9 more)' },
+            help: 'Up to 15 keeps the loose ones to one row of five.' })),
         levelSubset([1, 0], 1, 'Level 1 shows the full ten frame and the ones; level 0 is the number sentence alone.'),
+        _k2Only(['11-13', '14-16', '17-19', '14-19']),
     ],
-    'composing:ten_frame_build': [_k2CountTo([5, 10], 10)],
+    'composing:ten_frame_build': [_unlessOnly(_k2CountTo([5, 10], 10)), _k2Only(['1-3', '4-5', '6-8', '9-10'])],
     'composing:base10_build': [_opsBand([20, 50, 99], 99, { label: 'Numbers to', help: 'The largest number to build.' })],
     'composing:base10_regroup': [_opsBand([50, 99], 99, { label: 'Numbers to', help: 'The largest number to build and trade.' })],
     'composing:base10_build_hundreds': [_opsBand([500, 999], 999, { label: 'Numbers to', help: 'The largest number to build.' })],
@@ -2295,7 +2377,7 @@ const P12_OPTIONS = {
     'multiplication:mult_zeros': [formsOption([{ v: 0, l: '× 10 (6 × 10)' }, { v: 1, l: '× 100 (6 × 100)' },
         { v: 2, l: '× a multiple of ten (6 × 40)' }], { label: 'Which kind' })],
     'multiplication:mult_placeholder_zero': [_p12Enum('tiles', 'Top number', [
-        { v: 22, l: '2 digits (47 × 36)' }, { v: 32, l: '3 digits (215 × 36)' }], 22,
+        { v: 22, l: '2 digits (47 × 36)' }, { v: 32, l: '3 digits (215 × 36)' }, { v: 42, l: '4 digits (2,154 × 36)' }], 22,
     'The multiplier always has two digits: the step is where the second row starts.')],
     'multiplication:mult_missing_digit': [_p12Enum('tiles', 'Top number', [
         { v: 21, l: '2 digits (47 × 6)' }, { v: 31, l: '3 digits (215 × 6)' }], 21,

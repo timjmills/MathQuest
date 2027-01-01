@@ -2444,18 +2444,18 @@
   },
   "Y3.B2.S17": {
    "title": "Add 2-digit and 3-digit numbers",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "addition:add_1k_mixed",
-     "missing": "mostly 3-digit + 3-digit (404 + 134); a page of 2-digit + 3-digit is not available"
+     "opts": {
+      "lengths": "shorter"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "mostly 3-digit + 3-digit (404 + 134); a page of 2-digit + 3-digit is not available",
-   "build": [
-    "two_and_three_digit"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "addition:add_1k_regroup",
@@ -2506,18 +2506,18 @@
   },
   "Y3.B2.S18": {
    "title": "Subtract a 2-digit number from a 3-digit number",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "subtraction:sub_1k_mixed",
-     "missing": "mostly 3-digit − 3-digit (538 − 404); a page of 3-digit − 2-digit is not available"
+     "opts": {
+      "lengths": "shorter"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "mostly 3-digit − 3-digit (538 − 404); a page of 3-digit − 2-digit is not available",
-   "build": [
-    "two_and_three_digit"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "subtraction:sub_100_regroup",
@@ -10503,7 +10503,7 @@
        "to_words",
        "to_number"
       ],
-      "range": 1000
+      "band": 1000
      }
     },
     {

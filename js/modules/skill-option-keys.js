@@ -183,7 +183,11 @@ export const MULTI_KEYS = Object.freeze({
     // NEXT FREE IN BLOCK 3: 3C.
     // Sub-range 3N-3Z (build lane operations): SU-C pilot, 2026-10-23.
     zeros: '3N',         // sub_*_no_regroup from within 1,000: zero cases off / on (a section of them)
-    // NEXT FREE IN 3N-3Z: 3P.
+    exchanges: '3P',     // add_ / sub_ *_regroup from within 1,000: how many columns regroup (any / one / two or more)
+    // NEXT FREE IN 3N-3Z: 3Q.
+    // Sub-range 3B-3M (build lane k2).
+    only: '3B',          // counting, ten frames, bonds, teen numbers, number tracks: only the numbers of one lesson (6 to 8)
+    // NEXT FREE IN 3B-3M: 3C.
 
     // Block 4 — SUPPORTS (S2: `cover` and `mix` are live; `touch` is unused - touch dots are
     // values of the unified `support` set; `anchors` is the sheet-level S6 request field)
@@ -408,10 +412,16 @@ export const VALUE_TOKENS = Object.freeze({
     line: Object.freeze({ plotted: 'P', mark: 'M', ends: 'E' }),
     closeness: Object.freeze({ far: 'F', close: 'C', some: 'S' }),
     lengths: Object.freeze({ equal: 'E', mixed: 'M', same: 'S', shorter: 'H',   // same / shorter: sub_*_no_regroup (2026-10-23)
+        any: 'A',       // add_ / sub_ column ids: any lengths (2027-01-01)
         some: 'B' }),   // compare / order: some the same, some different (lf-placevalue compare-opts, 2026-11-21)
     zeros: Object.freeze({ off: 'F', on: 'N' }),
+    exchanges: Object.freeze({ any: 'A', one: 'O', more: 'M' }),
+    only: Object.freeze({ any: 'A', '1-3': '1', '4-5': '4', '6-8': '6', '9-10': '9', '2-3': '2', '10-13': 'B', '14-20': 'C',
+        '11-13': 'D', '14-16': 'E', '17-19': 'F', '14-19': 'G', '20-50': 'H', '50-100': 'I' }),
     source: Object.freeze({ word: 'W', expanded: 'E', numeral: 'N' }),
     rename: Object.freeze({ standard: 'S', more: 'M' }),
+    // place_value_10x: how many digits the first number has (the numeric 1 / 2 / 3 of the decimal skills keep their own characters)
+    digits: Object.freeze({ 1: '1', 2: '2', any: 'A', '1-2': 'B' }),
     // block 2 (2026-09-25)
     pattern: Object.freeze({ add: 'A', sub: 'S', double: 'D', times10: 'T', grow: 'G' }),
     chart: Object.freeze({ window: 'W', whole: 'F' }),

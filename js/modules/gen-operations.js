@@ -734,6 +734,45 @@ function _countSubBorrowColumns(a, b) {
     return count;
 }
 
+/** How many columns really regroup, a carry or borrow passed on from the column before included (2,999 + 1: three). */
+function _exchangeCount(a, b, isAdd) {
+    let n = 0, c = 0;
+    while (a > 0 || b > 0) {
+        const x = a % 10, y = b % 10;
+        c = isAdd ? (x + y + c >= 10 ? 1 : 0) : (x - y - c < 0 ? 1 : 0);
+        n += c;
+        a = Math.floor(a / 10); b = Math.floor(b / 10);
+    }
+    return n;
+}
+/**
+ * Column + / − with a named number length (`lengths`) or number of regroupings (`exchanges`), or null when both are 'any'.
+ * The band still bounds the sum (+) and the number taken from (−). Every item of a regrouping id regroups its ones, as
+ * it always did, except "One time", where the one column may be any of them.
+ */
+function _sizedColumnPair(maxVal, regroupType, isAdd, rng) {
+    const len = _opt('lengths');
+    const many = maxVal >= 1000 && regroupType === 'regroup' && _opt('zeroPlace') !== 'always' ? _opt('exchanges') : 'any';
+    const sized = len === 'same' || len === 'shorter', counted = many === 'one' || many === 'more';
+    if (!sized && !counted) return null;
+    const D = String(maxVal - 1).length;
+    const span = (d) => [d === 1 ? 2 : 10 ** (d - 1), 10 ** d - 1];
+    for (let t = 0; t < 4000; t++) {
+        const [aLo, aHi] = span(D), [bLo, bHi] = span(len === 'same' ? D : len === 'shorter' ? D - 1 : rng(Math.max(2, D - 1), D));
+        // (2-digit − 1-digit starts at 20: 12 − 9 is a fact, not a column)
+        const a = rng(!isAdd && D === 2 && len === 'shorter' ? 20 : aLo, Math.min(aHi, maxVal - (isAdd ? bLo : 0)));
+        const b = rng(bLo, Math.min(bHi, isAdd ? maxVal - a : a - 1));
+        if (b < bLo || b % 10 === 0 || (isAdd ? a + b > maxVal : b >= a)) continue;
+        const n = _exchangeCount(a, b, isAdd);
+        if (regroupType === 'no_regroup' ? n > 0 : regroupType === 'regroup' && n === 0) continue;
+        if (many === 'one' && n !== 1) continue;
+        if (many === 'more' && n < 2) continue;
+        if (regroupType === 'regroup' && many !== 'one' && !(isAdd ? a % 10 + b % 10 >= 10 : a % 10 < b % 10)) continue;
+        return [a, b];
+    }
+    return null;
+}
+
 // Public-ish helpers requested by worksheet-feedback §8.2. Returns true when
 // the (a, b) pair requires regrouping in at least `minColumns` columns.
 function _addRequiresRegrouping(a, b, minColumns = 2) {
@@ -1839,14 +1878,15 @@ function _generateLadderV2(q, skill, helpers, range) {
     // is about WHERE the row starts, not about the product.
     if (skill === 'mult_placeholder_zero') {
         // P12: `tiles` 32 makes the top number three digits (215 × 36); 22 (default) is 2 × 2.
-        const a = Number(_opt('tiles')) === 32 ? rng(102, 989) : rng(13, 89);
+        const _pzTop = Number(_opt('tiles'));             // (42: 2,154 × 36)
+        const a = _pzTop === 42 ? rng(1023, 9876) : _pzTop === 32 ? rng(102, 989) : rng(13, 89);
         // The ones digit runs 2 … 9: a multiplier ending in 0 has no second row to start, and
         // one ending in 1 makes the printed first row a copy of the top number, which reads as
         // if nothing had been multiplied at all.
         const b = rng(1, 4) * 10 + rng(2, 9);
         const ones = b % 10, tens = Math.floor(b / 10);
         const firstPartial = a * ones;
-        q.text = `${a} × ${b}. The first row is done. Start the second row.`;
+        q.text = `${a.toLocaleString('en-US')} × ${b}. The first row is done. Start the second row.`;
         q.ans = 0;
         q.a = a; q.b = b; q.op = '×';
         q.answerType = 'number';
@@ -3282,7 +3322,10 @@ function _generateOperationsQuestionInner(q, mappedSkill, helpers) {
                 const isBridgingTen = maxVal === 10 && regroupType === 'regroup';
 
                 let a, b;
-                if (isBridgingTen) {
+                const sized = maxVal >= 50 && !(regroupType === 'no_regroup' && !isAdd) ? _sizedColumnPair(maxVal, regroupType, isAdd, rng) : null;
+                if (sized) {
+                    [a, b] = sized;
+                } else if (isBridgingTen) {
                     [a, b] = isAdd ? _bridgingTenAddPair(rng) : _bridgingTenSubPair(rng);
                 } else if (isAdd) {
                     [a, b] = generateAddPair(maxVal, regroupType, rng);

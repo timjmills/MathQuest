@@ -989,6 +989,8 @@ build_list() {
   node_gate 1 ws-codec-registry ws-codec-registry.mjs
   node_gate 1 ws-standards ws-standards.cjs
   node_gate 1 ws-search-terms ws-search-terms.cjs
+  node_gate 1 ws-lesson-numbers ws-lesson-numbers.mjs   # 2027-01-01: a White Rose lesson opens on the numbers its title names (335 ÷ 10 in "a 1-digit number by 10")
+  node_gate 1 ws-shift-chart ws-shift-chart.mjs   # 2027-01-01: the decimal shift chart (place_value_10x digits): order, zeros named, Model states, widths
   node_gate 1 ws-providers-unit ws-providers-unit.mjs
   node_gate 1 ws-layout-unit ws-layout-unit.mjs
   node_gate 1 ws-panes-unit ws-panes-unit.mjs
