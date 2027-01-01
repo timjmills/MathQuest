@@ -308,7 +308,7 @@ function pieceOf(id, p, template, ctx) {
             if (pane) return pane;
         }
         // (facts card F3: a ÷ skip strip runs to the section's top multiple, the tally length - 10 or 12 - never the quotient)
-        const cp = { a: pp.a, b: pp.b, op: pp.op, cue: id, ...(p.cueBy ? { cueBy: p.cueBy } : {}), ...(id === 'skip' && pp.op === '/' ? { n: Number(p.supports && p.supports.tally) || 12 } : {}) };
+        const cp = { a: pp.a, b: pp.b, op: pp.op, cue: id, ...(p.cueBy ? { cueBy: p.cueBy, cueBig: Number((ctx && ctx.scaffoldLevel) || 0) >= 2 } : {}), ...(id === 'skip' && pp.op === '/' ? { n: Number(p.supports && p.supports.tally) || 12 } : {}) };
         // (a × cue on screen draws as master does - the × array / skip-strip screen sizing is parked with the mult_facts arrays,
         // lead 2026-11-13 / lf-ops divship)
         const cue = factCueOf(cp, twin, twin && pp.op === '/' && (id === 'skip' || id === 'think') ? SCREEN_CUE_DIGIT_MM
