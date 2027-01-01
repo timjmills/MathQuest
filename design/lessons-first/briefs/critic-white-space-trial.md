@@ -5,7 +5,9 @@ not stop a skill. It is not a change to the 8/10 rule. Every other lane, and eve
 rule (`design/audit/RUBRIC.md`). When the group ends, the lead shows the owner the pages and the figures and the owner decides.
 
 **Which group.** The lead names it here before its first build. One group only; do not copy this file to a second.
-Skills: `<cat:skill>`, … · Lane: `<lane>` · Start: `<date, time>`
+Skills: `number_sense:number_line_scales` (host), `number_sense:number_line_to_20`, `number_sense:number_line_to_1000`,
+`number_sense:number_line_to_10000`, `number_sense:number_line_to_million`, `number_sense:number_line_estimate` · Lane: `numberline` ·
+Start: 2027-01-01, 00:45 UTC (brief written; first build commit is logged in `design/status/numberline.md`)
 
 **How to use it.** Paste this under the brief `ws-review-plan` writes for each critic (full, copy-light, batch or re-check).
 Where the two differ, this one wins, for this group only.
