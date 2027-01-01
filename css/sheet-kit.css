@@ -702,3 +702,7 @@
    prompt clears the tab, so the cell takes no tab spacer above it. Only the review band prints .mq-revcell. */
 :is(.ws-page, .ws-sheet) .ws-cell.mq-revcell { justify-content: flex-start !important; }
 :is(.ws-page .ws-grid, .ws-sheet) > .ws-cell.mq-revcell::before { display: none !important; }
+
+/* common-lists card (2027-01-01; additive): three labelled strips one under the other. At M their cell keeps 2 mm above and below, so a page
+   holds the 4 problems the card signed; the number tab stands beside the group, never over it. */
+:is(.ws-page, .ws-sheet).ws-M .ws-cell.mqt--common-lists, :is(.ws-page, .ws-sheet) .ws-M .ws-cell.mqt--common-lists { padding-top: 2mm; padding-bottom: 2mm; }

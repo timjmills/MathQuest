@@ -30,6 +30,7 @@ import './figures.js';
 import './titles.js';
 import './patterns.js';
 import './vocabulary.js';
+import './number-theory.js';
 
 export { storiesFor, STORY_NOUNS, STORY_NAMES, STORY_TEMPLATES, nounFor } from './stories.js';
 export { columnAdd, lineSteps } from './addition.js';

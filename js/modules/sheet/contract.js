@@ -341,6 +341,13 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     'mult3-choose': 'Pick an easy pair. Multiply it first.',
     'mult3-both': 'Multiply both ways. Write each product.',
     'mult3-missing': 'Write the missing factor.',
+    // common-lists card (2027-01-01), APPEND ONLY: two lists, then the numbers in both (number_theory:common_lists and its presets).
+    'common-factors': 'Circle the numbers in both lists. Write them.',
+    'common-factors-started': 'Finish both lists. Write the common factors.',
+    'common-factors-empty': 'Write both lists. Write the common factors.',
+    'common-multiples': 'Circle the numbers in both lists. Write them.',
+    'common-multiples-started': 'Finish both lists. Write the common multiples.',
+    'common-multiples-empty': 'Write both lists. Write the common multiples.',
     // The five the DEFAULT ADAPTER may choose from, and nothing else (section 4.5).
     'default-write': 'Solve. Write the answer.',
     'default-circle': 'Circle the answer.',

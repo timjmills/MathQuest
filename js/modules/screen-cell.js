@@ -1495,7 +1495,11 @@ export function wireLiveCorrect(root, { q = null, kind = null, single = null } =
         const join = joinEl ? joinEl.getAttribute('data-mq-join') : ', ';
         const exp = _slotExpectations(q, boxes.length, join);
         if (q.ftCheck) n += _bindFunctionTable(boxes, q.ftCheck);
-        else if (exp) boxes.forEach((b, k) => { if (_liveBind(b, exp[k])) n++; });
+        // (a set of numbers, right in any order: a box is right when its number is in the set and in no other box)
+        else if (exp && joinEl && joinEl.hasAttribute('data-mq-set')) {
+            const set = new Set(exp.map((x) => String(Array.isArray(x) ? x[0] : x).trim()));
+            boxes.forEach((b) => { if (_liveBindFn(b, (v) => { const t = String(Number(v)); return set.has(t) && !boxes.some((o) => o !== b && String(Number(o.value || NaN)) === t); }, boxes)) n++; });
+        } else if (exp) boxes.forEach((b, k) => { if (_liveBind(b, exp[k])) n++; });
     }
     // 2b. WAVE 1 / A2: the older drawings that answer in their own boxes. Each judges against the
     // value its own checker uses (never a stricter one):
@@ -2253,6 +2257,7 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
     if (!cellEl || !input) return false;
     wireOpsWork(cellEl);
     wireSwipeRows(cellEl);
+    if (cellEl.querySelector('.mq-listwork')) _wireListKeys();
     const slots = Array.from(cellEl.querySelectorAll('[data-mq-cell]'));
     if (!slots.length) return false;
     // (critic sizes r3 F10) the long-multiplication grid lists its boxes in the order they are WRITTEN, ones first; its answer is
@@ -2332,6 +2337,9 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
             }
             return out;
         }
+        // (an answer that is a SET of numbers, data-mq-set - the two lists' common factors: right in any order, so a full row is handed to
+        // the host in the key's order; a row with an empty box keeps the boxes' own places. A number typed twice stays twice: not the set.)
+        if (joinEl && joinEl.hasAttribute('data-mq-set') && v.every((x) => /^\d+$/.test(x))) return v.map(Number).sort((x, y) => x - y).join(join);
         if (!mixed) return v.join(join);
         const [w, n, d] = v;
         return `${w}${w && (n || d) ? ' ' : ''}${n || d ? `${n}/${d}` : ''}`;
@@ -4374,6 +4382,23 @@ function wordsTwin(q, categoryId) {
  * in place and never graded (`mq-work`); the one product takes the host's answer box; two groupings take one box each,
  * joined "60, 60" as the key reads. Returns null when the item is not a chain.
  */
+let _listKeys = false;
+/** Space, a comma or Enter in a working list box (common-lists.js: typed, never marked) goes on to the next empty box of its item. */
+function _wireListKeys() {
+    if (_listKeys || typeof document === 'undefined') return;
+    _listKeys = true;
+    document.addEventListener('keydown', (e) => {
+        const el = e.target;
+        if (![' ', ',', 'Enter'].includes(e.key) || !el || !el.classList || !el.classList.contains('mq-listwork')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key !== 'Enter' && !String(el.value || '').trim()) return;
+        const twin = el.closest('.cl-group');
+        const boxes = twin ? Array.from(twin.querySelectorAll('input:not(:disabled)')) : [];
+        const next = boxes.slice(boxes.indexOf(el) + 1).concat(boxes).find((b) => b !== el && !String(b.value || '').trim());
+        if (next) next.focus();
+    }, true);
+}
 let _chainKeys = false;
 /** Enter in a chain's working box goes on to the chain's next empty box; it never checks an answer that is not written yet. */
 function _wireChainKeys() {

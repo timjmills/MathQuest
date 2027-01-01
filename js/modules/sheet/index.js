@@ -145,6 +145,7 @@ export { FAMILY_CHECK } from './cells/family-check.js';
 // ---- lane lf-algebra (2026-11-07), APPEND ONLY: patterns:notice_patterns and patterns:growing_shape_patterns.
 import './cells/notice.js';
 import './cells/growing-pattern.js';
+import './cells/common-lists.js';
 export { noticeStatements, NOTICE_TEMPLATE } from './cells/notice.js';
 export { growthCells, growCount, GROW_TEMPLATE } from './cells/growing-pattern.js';
 // ---- end lf-algebra

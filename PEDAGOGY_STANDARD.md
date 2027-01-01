@@ -1331,6 +1331,12 @@ The two judge wordings are not interchangeable. A page where the pupil then writ
 | `mult3-choose` | Pick an easy pair. Multiply it first. | multiply_three_numbers, bracket off: the pupil writes the pair's product and the number left |
 | `mult3-both` | Multiply both ways. Write each product. | mult_three_two_ways: the two groupings, a product each (associative property) |
 | `mult3-missing` | Write the missing factor. | mult_three_missing_factor: one box in a three-factor fact |
+| `common-factors` | Circle the numbers in both lists. Write them. | common_factors: both lists printed; the pupil compares them (common-lists card, added 2027-01-01) |
+| `common-factors-started` | Finish both lists. Write the common factors. | common_lists: 1 and the number itself printed (added 2027-01-01) |
+| `common-factors-empty` | Write both lists. Write the common factors. | common_factors_write_lists: both lists empty (added 2027-01-01) |
+| `common-multiples` | Circle the numbers in both lists. Write them. | common_multiples: both lists printed (added 2027-01-01) |
+| `common-multiples-started` | Finish both lists. Write the common multiples. | common_lists, multiples: the first 3 printed (added 2027-01-01) |
+| `common-multiples-empty` | Write both lists. Write the common multiples. | common_lists, multiples: both lists empty (added 2027-01-01) |
 | `default-write` | Solve. Write the answer. | default adapter: skills with no provider, number or text answer |
 | `default-circle` | Circle the answer. | default adapter: choice items |
 | `default-circle-all` | Circle all the correct answers. | default adapter: multi-select items |

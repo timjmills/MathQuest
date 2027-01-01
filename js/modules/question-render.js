@@ -1584,6 +1584,9 @@ function _firstWriteBox(visualAid) {
             .find((el) => !el.disabled && el.getAttribute('data-mq-kind') !== 'regroup' && !(el.classList.contains('mq-wwork') && el.getAttribute('data-mq-expect') === ''));
         if (box) return box;
     }
+    // (common-lists: the two lists are written before the answer row)
+    const list = visualAid.querySelector('.cl-group input.mq-listwork');
+    if (list) return list;
     // (SP-20, critic sizes r3 F10: a long multiplication starts in the ones box of its first partial row)
     return visualAid.querySelector('.ws-ops-longmult input.mq-opswork-row') || visualAid.querySelector('input.mq-cellslot');
 }
@@ -1709,7 +1712,7 @@ function _applyScreenCell() {
         // (the fact-family check too: its three numbers are in the triangle, the line above it says "Tap yes or no" -
         // visual-quality critic r1 F15)
         const _ktPrompt = qt && !paper.classList.contains('mq-twin') ? kitTwinPrompt(q, state.category) : '';
-        const _wwInstr = q.cell && (q.cell.template === 'word-work' || q.cell.template === 'family-check') && q.screenInstr ? screenInstruction(q.screenInstr)
+        const _wwInstr = q.cell && (q.cell.template === 'word-work' || q.cell.template === 'family-check' || q.cell.template === 'common-lists') && q.screenInstr ? screenInstruction(q.screenInstr)
             : _ktPrompt ? screenInstruction(_ktPrompt) : '';
         if (qt && (isNumberLineItem(q) || _wwInstr)) {
             qt.classList.remove('mq-dup');

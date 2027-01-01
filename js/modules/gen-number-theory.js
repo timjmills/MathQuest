@@ -3,6 +3,7 @@ import { state } from './state.js';
 import { randInt, shuffle, pick, buildNumericOptions } from './utils.js';
 import { createFactorLinksSVG } from './svg-factors.js';
 import { freshDeal, pageConstant, blockPermutation } from './page-deal.js';
+import { k2Twin } from './sheet/index.js';
 import { COLORS, STROKE, FONTS, softFill, categoricalFill } from './design-tokens.js';
 
 const STUDENT_DEF_PRIME_COMPOSITE = `<div class="student-def"><strong>Prime</strong> = a number with exactly 2 factors: 1 and itself (like 2, 3, 5, 7). <strong>Composite</strong> = a number with more than 2 factors (like 4, 6, 8, 9). Note: 1 is neither prime nor composite.</div>`;
@@ -12,7 +13,7 @@ const STUDENT_DEF_PRIME = `<div class="student-def"><strong>Prime</strong> = a n
 // number_theory:common_lists (WRM Y5.B3.S2 / S4, Y6.B2.S2 / S3; 6.NS.B.4, 4.OA.B.4; card design/cards/common-lists). Two labelled lists, then
 // the numbers in both: the ONE graded answer. Factors: every factor of both numbers, within 24 / 40 / 100 (`band`), at most 8 / 9 / 10 of
 // them, so a list is one row. Multiples: the first 10 of two numbers 2 to 6 / 10 / 12 (`clTo`), at least 2 of them common.
-const CL_FACTOR_BANDS = { 24: { above: 0, cols: 8 }, 40: { above: 24, cols: 9 }, 100: { above: 40, cols: 10 } };
+const CL_FACTOR_BANDS = { 24: { above: 0, cols: 8, long: 4 }, 40: { above: 24, cols: 9, long: 4 }, 100: { above: 40, cols: 10, long: 5 } };   // long: the longer list fills at least this many columns
 const CL_MULTIPLES = 10;
 const _clFactors = (n) => { const out = []; for (let i = 1; i <= n; i++) if (n % i === 0) out.push(i); return out; };
 /** A factors number: 3 or more factors (a prime has no list to search), no prime factor past 13 (34 = 2 × 17 and 92 = 4 × 23 are no table fact). */
@@ -27,13 +28,13 @@ export function commonListPools(task, size) {
     if (_CL_POOLS.has(k)) return _CL_POOLS.get(k);
     const pools = { rich: [], two: [], divides: [], one: [] };
     const factors = task === 'factors';
-    const { above, cols } = factors ? CL_FACTOR_BANDS[size] : { above: 0, cols: CL_MULTIPLES };
+    const { above, cols, long } = factors ? CL_FACTOR_BANDS[size] : { above: 0, cols: CL_MULTIPLES, long: 0 };
     const top = _clTop(size);
     const listOf = factors ? _clFactors : _clMultiples;
     for (let a = 2; a <= top; a++) for (let b = a + 1; b <= top; b++) {
         if (factors && b <= above) continue;                  // a bigger size deals bigger numbers, not the last size again
         const A = listOf(a), B = listOf(b);
-        if (factors && (!_clFactorable(a, A) || !_clFactorable(b, B) || A.length > cols || B.length > cols)) continue;
+        if (factors && (!_clFactorable(a, A) || !_clFactorable(b, B) || A.length > cols || B.length > cols || Math.max(A.length, B.length) < long)) continue;
         const common = A.filter((v) => B.includes(v));
         if (!factors && common.length < 2) continue;
         const kind = factors && common.length === 1 ? 'one' : b % a === 0 ? 'divides' : common.length === 2 ? 'two' : 'rich';
@@ -80,7 +81,7 @@ function genCommonLists(q) {
         task, rows: [{ n: a, list: A, shown: shown(A) }, { n: b, list: B, shown: shown(B) }], common, lists, cols,
         widest: factors ? _clTop(size) : size * CL_MULTIPLES,
     } };
-    q.visual = '';
+    try { q.visual = k2Twin('common-lists', q.cell.payload); } catch (e) { q.visual = ''; }
     q.selfAnswering = true;
     q.dupKey = `${key}:${a},${b}`;
     q.skillLabel = factors ? 'Common Factors' : 'Common Multiples';
