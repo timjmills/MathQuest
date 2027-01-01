@@ -52,7 +52,7 @@ for (const [digits, power] of [['1', 10], ['2', 10], ['1', 100], ['2', 100], ['1
     const help = L.workedStepsFor(q).map((x) => (x && x.text) || x).join(' ');
     if (added.length && !/Write 0/.test(help)) fail('ZERO', `${at}: the screen's help never says to write the 0`);
     if (added.length && !/Write 0/.test(L.hintFor(q))) fail('ZERO', `${at}: the hint never says to write the 0`);
-    for (const pl of added) { if (!words.includes(pl)) fail('ZERO', `${at}: the worked steps never name the empty ${pl}`); if (!steps.includes(pl)) fail('ZERO', `${at}: the Steps never name the empty ${pl}`); }
+    for (const pl of added) { if (!L.hintFor(q).includes(pl)) fail('ZERO', `${at}: the hint never names the empty ${pl}`); if (!words.includes(pl)) fail('ZERO', `${at}: the worked steps never name the empty ${pl}`); if (!steps.includes(pl)) fail('ZERO', `${at}: the Steps never name the empty ${pl}`); }
     const t = S.getCell('pv-support');
     const ctx = S.resolveCtx({ mode: 'print', size: 'L', look: 'ican', state: 'blank' });
     const rowOf = (h) => { const r = /data-ws-slot="answer"[^>]*>([\s\S]*?)<\/tr>/.exec(h); return r ? plain(r[1].replace(/<\/td>/g, '|')) : ''; };

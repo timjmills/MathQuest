@@ -867,7 +867,7 @@ function genTimesTen(q, skill, o) {
     const decChart = !!small && op === '/';
     const support = o.support === 'none' || !(whole || decChart) ? 'none' : 'shift';
     q.pv = { kind: 'x10', n, op, power, support };
-    if (decChart) q.hint += n >= 10 && power === 10 ? ' The point comes after the ones.' : ' Write 0 in each empty place before your digits.';
+    if (decChart) q.hint += [' The point comes after the ones.', ' No digit in the ones? Write 0 there.', ' Empty ones or tenths? Write 0 there.', ' Empty ones, tenths or hundredths? Write 0 there.'][Math.max(0, String(power).length - String(n).length)];   // (the places THIS answer leaves empty, never the tens)
     if (small) { q.pv.digits = o.digits; q.pv.one = powers.length === 1 && o.op !== 'both'; }
     if (support === 'shift') {
         // TX-1 … TX-4: the shift chart (PV-15) — the number in the top row, an empty answer row
