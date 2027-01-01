@@ -188,7 +188,10 @@ function divFactsPlainSection(sec) {
 function pageCapOf(sec, size) {
     const sk = sec && Array.isArray(sec.skills) && sec.skills.length === 1 ? sec.skills[0] : null;
     const id = sk && `${sk.categoryId}:${sk.skillId}`;
-    const c = sk && (PAGE_CAP[id] || (sk.opts && sk.opts.mtForm && PAGE_CAP[`${id}?mtForm=${sk.opts.mtForm}`]));
+    // (the three-number presets: the ceiling follows the form the page prints, not the preset's name - "both ways" set to one way kept
+    // its one problem a row, ws-options-verify --render H13)
+    const form3 = sk && sk.opts && sk.opts.mtForm && /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(id) ? sk.opts.mtForm : null;
+    const c = sk && (form3 ? PAGE_CAP[`multiplication:multiply_three_numbers?mtForm=${form3}`] : PAGE_CAP[id]);
     const v = c && Number(c[String(size || 'L').toUpperCase()]);
     return v > 0 ? v : Infinity;
 }
