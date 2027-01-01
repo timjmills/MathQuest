@@ -197,7 +197,7 @@ const drawnMm = (it, cols, level) => {
     const m = it && it.measured && it.measured[cols];
     if (!m || !Number.isFinite(m.hMm)) return 0;
     const at = m.atLevel && Number(m.atLevel[level]);
-    return (level < 3 && Number.isFinite(at) && at > 0 ? Math.min(m.hMm, at) : m.hMm) + 1;
+    return (level < 3 && Number.isFinite(at) && at > 0 ? Math.min(m.hMm, at) : m.hMm) + (it.template === 'scale-line' && level > 1 ? 2 : 1);   // (a line fills its row: the grid's own frame lines need their room, or the last one is covered)
 };
 /**
  * The probe the page is chosen from: wider than the page, so a mixed pool offers the Model's kind

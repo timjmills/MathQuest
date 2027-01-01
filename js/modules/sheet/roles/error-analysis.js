@@ -707,11 +707,17 @@ export function prepare(it, info = {}) {
         // the letters on the grey numbers the fix boxes are captioned with
         if (tagged) {
             tagged.forEach((id, i) => {
+                // (a number line's letter stands beside the box, not in it: a letter inside the box's own element, drawn past its
+                // edge, reads as an answer that ran out of the box)
+                if (it.template === 'scale-line') {
+                    body = body.replace(new RegExp(`<span class="sl-box" data-ws-slot="${id}"[^>]*?;width:([^;]+);[^>]*>[^<]*</span>`), (m0, w) => `${m0}<span style="position:relative;width:0;"><i class="mq-slottag" style="left:auto;right:calc(${w} + .6mm);top:0">${'ABCDEF'[i]}</i></span>`);
+                    return;
+                }
                 const re = new RegExp(`(<[a-z][a-z0-9]*\\b[^>]*\\sdata-ws-slot="${id}"[^>]*)>`, 'i');
                 // (lane lf-ops critic r1 D-MP-5 / D-AG-3: in an array's small answer boxes the letter printed over the grey
                 // made-up number; there it stands OUTSIDE the box, left of it, in room the box keeps for it)
                 const out = TAG_OUTSIDE.has(it.template) ? ' mq-tagout' : '';
-                body = body.replace(re, (m0, open) => `${open} data-ws-tagged="1"><i class="mq-slottag${out}"${it.template === 'scale-line' ? ' style="left:auto;right:100%;top:0;margin-right:.6mm"' : ''}>${'ABCDEF'[i]}</i>`);
+                body = body.replace(re, (m0, open) => `${open} data-ws-tagged="1"><i class="mq-slottag${out}">${'ABCDEF'[i]}</i>`);
             });
         }
         // the "<Name> wrote:" label rides on the work (absolute to it, in the room above it where the cell's label used to hold it),

@@ -178,7 +178,7 @@ function render(p, ctx) {
     const tip = y - (p.task === 'estimate' ? 1 : 2.8);
     if (p.task === 'read' || p.task === 'estimate') g += arrow(X(p.at), tip, aLen);
     // (in a Reason It panel the box holds a printed number, never the pupil's writing: lower, so the page holds two problems)
-    const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size] - (p.gapMm && !model ? 4 : 0);
+    const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size] - (p.gapMm && !model ? 2 : 0);
     if (p.task === 'missing' && !(ctx.chart && model && state === 'blank')) for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
     const svg = `<svg class="sl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" role="img" aria-label="Number line from ${fmtN(p.lo)} to ${fmtN(p.hi)}${p.task === 'estimate' ? '' : ` in ${p.n} equal spaces`}" style="display:block;width:100%;height:auto;overflow:visible;">${g}</svg>`;
 

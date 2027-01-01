@@ -259,6 +259,7 @@ export const ROUTINES = Object.freeze({
     // One method for every scale: what is one space worth, then count the spaces. The four steps are the provider's.
     'number-line-scales': {
         archetype: 'line',
+        ruleFromItems: true,   // (to mark, to fill in or to estimate: providers/number-line.js lessonSteps)
         casesPending: 'New with lane numberline (2027-01-01): its cases are declared when the lesson passes its critic.',
         concepts: [
             { id: 'equal', text: 'Every space on the line is worth the same.' },

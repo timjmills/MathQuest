@@ -49,6 +49,10 @@ const BY_TASK = {
         sayValues: (q) => { const p = lineOf(q); return p ? [fmt(half(p)), fmt(val(p, p.at))] : null; },
     },
 };
+// (the lesson chart's own step words, Rule and Remember line follow the task its example deals: lessons/families/placevalue.js
+// `ruleFromItems`. Reading is the routine as written)
+for (const k of ['missing', 'mark', 'estimate']) BY_TASK[k].lessonSteps = BY_TASK[k].steps;
+Object.assign(BY_TASK.estimate, { remember: 'Halfway helps you find a near number.', lessonRule: 'Find halfway. Then estimate.' });
 const STRINGS = Object.fromEntries(Object.entries(BY_TASK).map(([k, d]) => [k, strings({ ...d, vocabulary: k === 'estimate' ? ['number line', 'halfway', 'estimate'] : ['number line', 'space', 'mark'] })]));
 
 // A page that mixes tasks: one title and one line; each cell says its own task (scale-line.js DO).
