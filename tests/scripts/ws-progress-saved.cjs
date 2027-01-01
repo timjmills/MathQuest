@@ -8,6 +8,7 @@
 // Each row deals one question of the kind, answers it as a pupil does (real typing and taps) and compares what was
 // added to state.skillProgress with what was added to state.practiceLog. A kind that saves nothing, or saves a
 // different count, is a finding. MIX: in a mix of skills the answer is saved under the question's own skill.
+// SCORE: a right answer also adds one to the card's "Correct" score, however it was finished, and a wrong one nothing.
 // It also fails when a skill deals an answer kind that has no row here. Ends `ws-progress-saved: OK` or `FAIL` (exit 1).
 const fs = require('fs');
 const path = require('path');
@@ -56,7 +57,9 @@ function deal(c, k, kind, mix) {
     }
     if (!q) return 'no question of this kind';
     if (mix) q.skillId = k;
-    Object.assign(st, { quizMode: false, mapMode: false, category: mix ? 'all_mixed' : c, skill: mix ? 'custom_mixed' : k, gameMode: 'practice', isMixedMode: !!mix, hasAnswered: false, skillProgress: {}, practiceLog: {}, questionHistory: [], currentQAttempts: 0, qCount: 1, questionStartTime: Date.now(), currentQ: q });
+    Object.assign(st, { quizMode: false, mapMode: false, category: mix ? 'all_mixed' : c, skill: mix ? 'custom_mixed' : k, gameMode: 'practice', isMixedMode: !!mix, hasAnswered: false, skillProgress: {}, practiceLog: {}, questionHistory: [], currentQAttempts: 0, qCount: 1, score: 0, questionStartTime: Date.now(), currentQ: q });
+    const gs = document.getElementById('gameScore');
+    if (gs) gs.textContent = '0 Correct';
     window.showView('gameView');
     window.renderQuestion();
     return '';
@@ -66,7 +69,8 @@ function saved() {
     const st = window.state, p = {}, l = {};
     for (const [k, v] of Object.entries(st.skillProgress)) p[k] = `${v.correct}/${v.total}`;
     for (const d of Object.values(st.practiceLog)) for (const [k, v] of Object.entries(d)) l[k] = `${v.c}/${v.c + v.w}`;
-    return { p, l, score: st.score };
+    const gs = document.getElementById('gameScore');
+    return { p, l, score: st.score, shown: parseInt((gs && gs.textContent) || '', 10), qCount: st.qCount };
 }
 /** In the page: answer the question on the card, right or wrong, by taps and typing, then press its Check. */
 async function answer(kind, right, press, planSrc) {
@@ -158,6 +162,11 @@ async function answer(kind, right, press, planSrc) {
             if (!why && way !== 'wrong' && !pc) why = 'the right answer was not saved as right';
             if (!why && way === 'wrong' && pc === pt) why = 'the wrong answer was not saved as wrong';
             if (!why && way === 'mix' && !BY_CHECK_ANSWER.includes(kind) && !s.p[k]) why = `saved under ${Object.keys(s.p)}`;
+            // SCORE: a right answer adds one to the card's "Correct" score, in the state and as the pupil reads it
+            // (however it was finished: a Check, or boxes that finish by themselves); a wrong one adds nothing.
+            const want = way === 'wrong' ? 0 : 1;
+            if (!why && (s.score !== want || s.shown !== want)) why = `the "Correct" score is ${s.score}, shown as ${s.shown}, not ${want}`;
+            if (!why && way === 'wrong' && s.qCount !== 1) why = `one answer moved the question number to ${s.qCount}`;
             line.push(`${way} ${why ? 'FAIL (' + why + ')' : 'ok'}`);
             if (why) fails.push(`${kind} ${way}: ${why}`);
         }

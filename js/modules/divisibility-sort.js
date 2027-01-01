@@ -373,8 +373,9 @@ export function checkDivisibilitySortComplete(divisor) {
 
             // Update score (count this question once)
             state.lastAnswerCorrect = true;
-            state.correct = (state.correct || 0) + 1;
-            state.qCount = (state.qCount || 0) + 1;
+            state.score = (state.score || 0) + 1;      // (qCount is nextQuestion's: counted here too, it skipped a number)
+            const gs = document.getElementById('gameScore');
+            if (gs) gs.innerText = `${state.score} Correct`;
             if (firstSubmit && firstAttemptCorrect) {
                 state.streak = (state.streak || 0) + 1;
             }
@@ -390,6 +391,8 @@ export function checkDivisibilitySortComplete(divisor) {
                 window.recordMapAnswer({ correct: firstAttemptCorrect });
                 return;
             }
+            if (typeof window.updateGoalProgress === 'function') window.updateGoalProgress();
+            if (typeof window.checkProblemGoals === 'function' && window.checkProblemGoals()) return;   // (the run ends here)
             // Auto-advance
             setTimeout(() => { window.transitionToNextQuestion(); }, 750);
         } else {

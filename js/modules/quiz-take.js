@@ -384,7 +384,7 @@ function renderQuizQuestion(qItem, flatIdx) {
     const kind = msc ? null : cellKindFor({ ...qd, options: [] });
     const twin = (kind || msc) ? null : screenTwin({ ...qd, skillId: qd.skillId || q.skillId }, { typedOrder: true });
     const numeric = qd.answerType === 'number' || typeof qd.ans === 'number' || (!!kind);
-    const n = numeric ? answerDigits(qd) : Math.max(4, Math.min(16, String(qd.ans == null ? '' : qd.ans).length + 2));
+    const n = answerDigits(qd, { text: !numeric, categoryId: q.categoryId, skillId: q.skillId });
     const shape = kind && (kind.kind === 'fact' || kind.kind === 'division') ? ' mq-slot--box' : '';
     const inputHtml = `<input type="text" class="qt-answer-input mq-slot${shape}${numeric ? '' : ' mq-slot--text'}" id="qtAnswerInput"
             inputmode="${numeric ? 'numeric' : 'text'}" autocomplete="off" spellcheck="false" aria-label="answer"

@@ -1166,7 +1166,13 @@ export function wireBoxValidation(visualAidEl, q) {
                 // went red before it was right, with no wrong Check recorded, is a miss and then a hit).
                 if (itemWasHelped(document.getElementById('questionCard')) && !(state.currentQAttempts > 0)) _saveAnswer(false);
                 _saveAnswer(true);
+                state.score++;                         // (and it counts on the card, as any other right answer)
+                state.lastAnswerCorrect = true;
+                const gs = document.getElementById('gameScore');
+                if (gs) gs.innerText = `${state.score} Correct`;
                 state.hasAnswered = true;              // (an Enter during the slide must not hand it in again)
+                if (typeof window.updateGoalProgress === 'function') window.updateGoalProgress();
+                if (typeof window.checkProblemGoals === 'function' && window.checkProblemGoals()) return;   // (the run ends here)
                 window.transitionToNextQuestion();
             } else if (typeof window.submitAnswer === 'function') {
                 window.submitAnswer();
@@ -1610,7 +1616,7 @@ function _styleSlot(input, q, shape) {
     input.classList.add('mq-slot');
     input.classList.toggle('mq-slot--box', shape === 'box');
     input.classList.toggle('mq-slot--text', !numeric);
-    const n = numeric ? answerDigits(q) : Math.max(4, Math.min(16, String(q.ans == null ? '' : q.ans).length + 2));
+    const n = answerDigits(q, { text: !numeric, categoryId: state.category, skillId: state.skill });
     input.style.setProperty('--mq-n', String(n));
     input.style.removeProperty('width');                 // resizeInput()'s growth would leak the answer's length
     input.setAttribute('inputmode', numeric ? 'numeric' : 'text');
@@ -2043,7 +2049,13 @@ function _pressCheckProxy(proxy) {
         const fb = document.getElementById('feedbackArea');
         if (next) {
             try { next.focus(); } catch (e) { /* ignore */ }
-            if (fb && !next.value.trim()) { fb.style.display = 'block'; fb.className = 'feedback-area hint'; fb.innerHTML = 'Fill in every box.'; }
+            // (the red boxes alone said nothing in words: "Not yet" as every other Check; it goes as the pupil types on)
+            const empty = !next.value.trim(), red = cells.filter((c) => c.value.trim() && c.classList.contains('box-wrong')).length;
+            if (fb && (empty || proxy !== 'family')) {
+                fb.style.display = 'block'; fb.className = 'feedback-area ' + (empty ? 'hint' : 'incorrect');
+                fb.innerHTML = empty ? 'Fill in every box.' : red === 1 ? 'Not yet. Fix the red box.' : 'Not yet. Fix the red boxes.';
+                if (!empty) va.addEventListener('input', () => { if (/^Not yet\. Fix the red/.test(fb.textContent)) fb.style.display = 'none'; }, { once: true });
+            }
         }
         return;
     }
