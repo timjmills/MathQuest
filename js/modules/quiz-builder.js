@@ -12,7 +12,7 @@
 import { skillSearchScores, onSkillSearchReady } from './skill-finder.js';
 import { state } from './state.js';
 import { DOMAINS, SKILLS, GRADE_COLORS, getSkillGrade, sortByGrade, isMixedMetaSkill } from './data.js';
-import { shuffle, clickAllHtml } from './utils.js';
+import { shuffle, itemHtml } from './utils.js';
 import { saveTest, loadTest, listTests, deleteTest, exportTestJSON, importTestJSON, compressTestForURL, migrateTestToSections, getAllQuestionsFlat, getTotalQuestionCount } from './quiz-storage.js';
 import { icon, cleanLabel, levelText, copyText } from './teacher-ui.js';
 import { mountSample, mountQuestion } from './teacher-preview.js';
@@ -695,25 +695,25 @@ function renderPreview(q, categoryId, skillId) {
     </div>`;
 
     html += `<div class="qb-preview-section">`;
-    html += `<div class="qb-preview-question">${clickAllHtml(q, q.text || '')}</div>`;
+    html += `<div class="qb-preview-question">${itemHtml(q, q.text || '')}</div>`;
 
     if (q.visual) {
-        html += `<div class="qb-preview-visual">${q.visual}</div>`;
+        html += `<div class="qb-preview-visual">${itemHtml(q, q.visual)}</div>`;
     }
 
     if (q.options && q.options.length > 0) {
         html += `<div class="qb-preview-options">`;
         for (const opt of q.options) {
             const isCorrect = String(opt) === String(q.ans);
-            html += `<span class="qb-preview-option${isCorrect ? ' correct' : ''}">${opt}</span>`;
+            html += `<span class="qb-preview-option${isCorrect ? ' correct' : ''}">${itemHtml(q, opt)}</span>`;
         }
         html += `</div>`;
     }
 
-    html += `<div class="qb-preview-answer">Answer: ${q.ans}</div>`;
+    html += `<div class="qb-preview-answer">Answer: ${itemHtml(q, q.ans)}</div>`;
 
     if (q.hint) {
-        html += `<div style="font-size:0.78rem;color:var(--text-dim);margin-top:4px;">Hint: ${q.hint}</div>`;
+        html += `<div style="font-size:0.78rem;color:var(--text-dim);margin-top:4px;">Hint: ${itemHtml(q, q.hint)}</div>`;
     }
 
     html += `<button class="qb-preview-refresh" onclick="qbRefreshPreview()">&#x1f504; New Question</button>`;
@@ -1208,20 +1208,20 @@ function qbRenderQuestionCard(q, sectionIdx, localIdx, globalIdx) {
     // Visual preview
     html += `<div class="qb-q-preview">`;
     if (q.questionData.text) {
-        html += `<div class="qb-q-text">${clickAllHtml(q.questionData, q.questionData.text)}</div>`;
+        html += `<div class="qb-q-text">${itemHtml(q.questionData, q.questionData.text)}</div>`;
     }
     if (q.questionData.visual) {
-        html += `<div class="qb-q-visual">${q.questionData.visual}</div>`;
+        html += `<div class="qb-q-visual">${itemHtml(q.questionData, q.questionData.visual)}</div>`;
     }
     if (q.questionData.options && q.questionData.options.length > 0) {
         html += `<div class="qb-q-options">`;
         for (const opt of q.questionData.options) {
             const isCorrect = String(opt) === String(q.questionData.ans);
-            html += `<span class="qb-q-option${isCorrect ? ' correct' : ''}">${opt}</span>`;
+            html += `<span class="qb-q-option${isCorrect ? ' correct' : ''}">${itemHtml(q.questionData, opt)}</span>`;
         }
         html += `</div>`;
     }
-    html += `<div class="qb-q-answer">Answer: ${q.questionData.ans}</div>`;
+    html += `<div class="qb-q-answer">Answer: ${itemHtml(q.questionData, q.questionData.ans)}</div>`;
     html += `</div>`;
 
     // Actions row
@@ -1465,13 +1465,13 @@ function renderScreenPreview() {
             } else {
                 html += `<div class="qb-screen-question">`;
                 html += `<span class="qb-screen-q-num">Q${globalIdx}.</span> `;
-                html += `<span>${clickAllHtml(qd, qd.text || '')}</span>`;
-                if (qd.visual) html += `<div class="qb-screen-q-visual">${qd.visual}</div>`;
+                html += `<span>${itemHtml(qd, qd.text || '')}</span>`;
+                if (qd.visual) html += `<div class="qb-screen-q-visual">${itemHtml(qd, qd.visual)}</div>`;
                 if (qd.options && qd.options.length > 0 && qd.answerType === 'multiple-choice') {
                     html += `<div class="qb-screen-q-options">`;
                     const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
                     qd.options.forEach((opt, j) => {
-                        html += `<span class="qb-screen-q-option">${letters[j] || (j + 1)}. ${escHtml(String(opt))}</span>`;
+                        html += `<span class="qb-screen-q-option">${letters[j] || (j + 1)}. ${itemHtml(qd, escHtml(String(opt)))}</span>`;
                     });
                     html += `</div>`;
                 } else {
@@ -1539,15 +1539,15 @@ function renderPrintPreview() {
                 // Standard text format for word problems, visuals, etc.
                 html += `<div class="qb-print-question">`;
                 html += `<strong style="color:#8b5cf6;">Q${globalIdx}.</strong> `;
-                html += `${clickAllHtml(qd, qd.text || '')}`;
+                html += `${itemHtml(qd, qd.text || '')}`;
                 if (cols <= 2 && qd.visual) {
-                    html += `<div style="margin:4px 0;">${qd.visual}</div>`;
+                    html += `<div style="margin:4px 0;">${itemHtml(qd, qd.visual)}</div>`;
                 }
                 if (qd.options && qd.options.length > 0 && qd.answerType === 'multiple-choice') {
                     const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
                     html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:4px;font-size:0.8rem;">`;
                     qd.options.forEach((opt, j) => {
-                        html += `<span>${letters[j] || (j + 1)}. ${escHtml(String(opt))}</span>`;
+                        html += `<span>${letters[j] || (j + 1)}. ${itemHtml(qd, escHtml(String(opt)))}</span>`;
                     });
                     html += `</div>`;
                 } else {

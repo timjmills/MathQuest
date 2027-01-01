@@ -4,7 +4,7 @@ import { skipAfterFor, showSkipReturnIntro } from './skip-rule.js';
 import { isOrderFreeFamily, familyBoxVerdict } from './number-family-check.js';
 import { updateSkillProgress } from './progress.js';
 import { SKILLS, isMixedMetaSkill } from './data.js';
-import { shuffle, normalizeText, clickAllHtml } from './utils.js';
+import { shuffle, normalizeText, itemHtml, stackItemIn } from './utils.js';
 import { retryPlace, clickAllKey } from './page-deal.js';
 import { isTimeSkill, timeAnswersMatch } from './answer-check.js';
 import { openZoomModal, ZOOM_CLICK_IS_ANSWER_TYPES } from './question-render.js';
@@ -1608,7 +1608,7 @@ function _wsRenderCard(grid, q, i) {
         const visualHtml = (q.visual && !q.visual.includes(q.text || '__no_match__'))
             ? `<div class="ws-msc-visual">${q.visual}</div>`
             : '';
-        const textHtml = q.text ? `<div class="question-line">${clickAllHtml(q, q.text)}</div>` : '';
+        const textHtml = q.text ? `<div class="question-line">${itemHtml(q, q.text)}</div>` : '';
         questionDisplay = `${visualHtml}${textHtml}<div class="ws-msc-host" id="wsMscHost_${i}" data-msc-idx="${i}"></div>`;
     } else if (isClockSet) {
         // Render the clock-set widget into a per-card host. The widget is
@@ -1688,7 +1688,7 @@ function _wsRenderCard(grid, q, i) {
 
     // Generate hint content with visual if available
     const hintVisual = q.hintVisual ? `<div class="hint-visual">${q.hintVisual}</div>` : '';
-    const baseHint = clickAllHtml(q, q.hint || 'Think about this problem step by step.');
+    const baseHint = itemHtml(q, q.hint || 'Think about this problem step by step.');
     // the popup title already carries the bulb: the note under it does not repeat it
     const opHint = String(_wsOpHint(q) || '').replace(/^💡\s*/, '');
     let hintText = opHint
@@ -1835,6 +1835,7 @@ function _wsRenderCard(grid, q, i) {
                 else mountBuild(cellEl, q, inp);
             }
         }
+        stackItemIn(q, card.querySelector('.mq-wspaper'));
         monoCell(cellEl, {
             // a widget mounting late may print the question line again
             afterInk: (el) => {

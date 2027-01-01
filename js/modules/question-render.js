@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { clickAllHtml } from './utils.js';
+import { itemHtml, stackItemIn } from './utils.js';
 import { calcAllowedFor } from './skip-rule.js';
 import { syncPracticeRefLine, poolHost } from './refline-screen.js';
 import { isOrderFreeFamily, familyBoxVerdict } from './number-family-check.js';
@@ -1383,6 +1383,7 @@ export function renderQuestion() {
     _syncRefLine();
     _renderQuestionImpl();
     try { _applyScreenCell(); } catch (e) { console.error('screen cell:', e); }
+    ['questionText', 'visualAid', 'answerOptions'].forEach((id) => stackItemIn(state.currentQ, document.getElementById(id)));
     _syncRefLine();
     _guardRefLine();
     // the page may already sit scrolled from the last item (no scroll event follows): check once now
@@ -2265,8 +2266,8 @@ function _renderQuestionImpl() {
         // own code (not user input), so this is XSS-safe.
         const _formattedHtml = formatQuestionTextForScreen(q.text);
         questionTextEl.innerHTML = (typeof window !== 'undefined' && typeof window.linkVocabInText === 'function')
-            ? clickAllHtml(q, window.linkVocabInText(_formattedHtml))
-            : clickAllHtml(q, _formattedHtml);
+            ? itemHtml(q, window.linkVocabInText(_formattedHtml))
+            : itemHtml(q, _formattedHtml);
         // Clear any visually-hidden styling that the facts-column-visual
         // branch above may have applied on a previous question. Setting
         // cssText to '' removes inline style entirely so CSS rules (like

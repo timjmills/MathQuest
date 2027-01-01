@@ -3,7 +3,7 @@
 
 import { skillSearchScores, onSkillSearchReady } from './skill-finder.js';
 import { state } from './state.js';
-import { clickAllHtml } from './utils.js';
+import { itemHtml } from './utils.js';
 import { DOMAINS, SKILLS, GRADE_COLORS, getSkillGrade, gradeCircleHTML, sortByGrade, isMixedMetaSkill } from './data.js';
 import { UnifiedSkills } from './unified-skills.js';
 import { registerSkillOptionsHost, skillOptionsGearHTML, skillOptionsPanelHTML, skillOptionsSummaryHTML } from './skill-options-ui.js';
@@ -683,10 +683,10 @@ function renderPreview(q, categoryId, skillId) {
         };
 
         let html = `<div class="so-popup-label">${label}</div>${descLine}`;
-        html += `<div class="so-popup-question">${clickAllHtml(q, q.text || '')}</div>`;
+        html += `<div class="so-popup-question">${itemHtml(q, q.text || '')}</div>`;
 
         if (q.visual) {
-            html += `<div class="so-popup-visual">${q.visual}</div>`;
+            html += `<div class="so-popup-visual">${itemHtml(q, q.visual)}</div>`;
         }
 
         const ansKey = optKey(q.ans);
@@ -696,7 +696,7 @@ function renderPreview(q, categoryId, skillId) {
                 const optHTML = renderOptHTML(opt);
                 if (!optHTML) continue;
                 const isCorrect = optKey(opt) === ansKey;
-                html += `<span class="so-popup-option${isCorrect ? ' correct' : ''}">${clickAllHtml(q, optHTML)}</span>`;
+                html += `<span class="so-popup-option${isCorrect ? ' correct' : ''}">${itemHtml(q, optHTML)}</span>`;
             }
             html += `</div>`;
         }
@@ -704,7 +704,7 @@ function renderPreview(q, categoryId, skillId) {
         html += `<div class="so-popup-answer">Answer: ${renderAnswerHTML(q.ans)}</div>`;
 
         if (q.hint) {
-            html += `<div class="so-popup-hint">Hint: ${clickAllHtml(q, q.hint)}</div>`;
+            html += `<div class="so-popup-hint">Hint: ${itemHtml(q, q.hint)}</div>`;
         }
 
         html += `<button class="so-popup-refresh" onclick="soRefreshPreview()">Regenerate</button>`;

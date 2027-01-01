@@ -1,5 +1,5 @@
 import { DOMAINS, SKILLS, SKILL_FULL_LABELS, getSkillPrintSize, PRINT_SIZE_COLUMNS, getSkillGrade, gradeCircleHTML, getCategoryForSkill, getDomainByCategory, isMixedMetaSkill } from './data.js';
-import { randInt, shuffle, clickAllHtml } from './utils.js';
+import { randInt, shuffle, itemHtml } from './utils.js';
 import { generateQuestionFor as _generateQuestionFor, configuredItem } from './generate-question.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
@@ -1189,7 +1189,7 @@ export async function generateWorksheetFromSections(sections, numSets, title, pr
                 const opt = p.options.find(o => o.id === id);
                 return opt ? (opt.label || opt.id) : id;
             });
-            return clickAllHtml(p, labels.join(', '));
+            return labels.join(', ');
         }
         // dnd-generic with tiles array (ordering mode).
         if (Array.isArray(ans) && Array.isArray(p.tiles)) {
@@ -1499,7 +1499,7 @@ export async function generateWorksheetFromSections(sections, numSets, title, pr
                 // answer key even when the problem header uses the full name.
                 for (const group of groups) {
                     for (const item of group.items) {
-                        allAnswers.push({ idx: item.idx, ans: _formatAnsForKey(item.problem), label: _answerKeyLabel(item.problem), problem: item.problem });
+                        allAnswers.push({ idx: item.idx, ans: itemHtml(item.problem, _formatAnsForKey(item.problem)), label: _answerKeyLabel(item.problem), problem: item.problem });
                     }
                 }
                 globalProblemIdx = seqIdx;
@@ -1545,7 +1545,7 @@ export async function generateWorksheetFromSections(sections, numSets, title, pr
                 sectionsHTML += `${sectionLabel}<div class="worksheet-problems" style="grid-template-columns:repeat(${columns},1fr);gap:${gridGap};">${problemsHTML}</div>`;
 
                 problems.forEach((p, i) => {
-                    allAnswers.push({ idx: globalProblemIdx + i, ans: _formatAnsForKey(p), label: _answerKeyLabel(p), problem: p });
+                    allAnswers.push({ idx: globalProblemIdx + i, ans: itemHtml(p, _formatAnsForKey(p)), label: _answerKeyLabel(p), problem: p });
                 });
                 globalProblemIdx += problems.length;
             }

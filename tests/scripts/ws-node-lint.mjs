@@ -866,8 +866,8 @@ const find = (skill, rule, item, kind, detail, sig) => findings.push({ skill, ru
 function ruleNotation(key, cells) {
     let n = 0;
     cells.forEach(({ q, html }, i) => {
-        // (a "Click ALL" item's text reaches every screen through clickAllHtml, which stacks its fractions: lint what is shown)
-        const texts = [['cell', visibleText(html)], ['text', plainText(utils.clickAllHtml ? utils.clickAllHtml(q, q.text) : q.text)]];
+        // (a "Click ALL" item's text reaches every screen through itemHtml, which stacks its fractions: lint what is shown)
+        const texts = [['cell', visibleText(html)], ['text', plainText(utils.itemHtml ? utils.itemHtml(q, q.text) : q.text)]];
         const seen = new Set();
         for (const [where, t] of texts) {
             for (const h of notationHits(t)) {

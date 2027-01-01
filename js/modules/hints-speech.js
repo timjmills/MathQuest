@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { clickAllHtml } from './utils.js';
+import { itemHtml } from './utils.js';
 import { applyVoice } from './voice-picker.js';
 import { hintFor } from './support-ladder.js';
 
@@ -132,7 +132,7 @@ function _renderHintInline(where, titleHTML, bodyHTML) {
 }
 
 function _renderHintModal(titleHTML, bodyHTML) {
-    bodyHTML = clickAllHtml(state.currentQ, bodyHTML);
+    bodyHTML = itemHtml(state.currentQ, bodyHTML);
     const existing = document.getElementById('hintModal');
     if (existing && existing.classList.contains('mq-hint-inline')) {
         // Same Hint button closes the in-flow hint (toggle).
