@@ -7,7 +7,7 @@ Builder profile: mq-opus-medium
 Critic rounds: 0, none
 
 ## Trial record (owner, 2026-12-31: white space alone does not block this group)
-Start: 2027-01-01 00:45 UTC.
+Start: 2027-01-01 00:30 UTC (brief pushed).
 
 | Skill(s) | Round | Build or fix, min | Checks, min | Waiting (browser slot, critic, queue), min | Critic, min | List A | List B | Verdict | Would the full rule have failed it? |
 |---|---|---|---|---|---|---|---|---|---|

@@ -7,7 +7,7 @@ rule (`design/audit/RUBRIC.md`). When the group ends, the lead shows the owner t
 **Which group.** The lead names it here before its first build. One group only; do not copy this file to a second.
 Skills: `number_sense:number_line_scales` (host), `number_sense:number_line_to_20`, `number_sense:number_line_to_1000`,
 `number_sense:number_line_to_10000`, `number_sense:number_line_to_million`, `number_sense:number_line_estimate` · Lane: `numberline` ·
-Start: 2027-01-01, 00:45 UTC (brief written; first build commit is logged in `design/status/numberline.md`)
+Start: 2027-01-01, 00:30 UTC (brief written; first build commit is logged in `design/status/numberline.md`)
 
 **How to use it.** Paste this under the brief `ws-review-plan` writes for each critic (full, copy-light, batch or re-check).
 Where the two differ, this one wins, for this group only.
