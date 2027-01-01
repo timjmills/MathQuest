@@ -9,6 +9,7 @@
 //   WIDTH   the columns carry a minimum width, so a narrow cell never squeezes them
 //   SCREEN  (--screen, a browser) card, worksheet and quiz type into the chart's own row: no second answer place, the digits
 //           join with the point, a missing 0 is never right
+//   GAP     (--screen) on the printed Model each chart stands at least 3 mm above the line under it
 //   node tests/scripts/ws-shift-chart.mjs [--screen]       (about 2 s; about 15 s with --screen)
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -102,6 +103,26 @@ if (process.argv.includes('--screen')) {
             }
             const got = await app.page.evaluate(() => document.getElementById('answerInput').value);
             if (type === 'no zero' ? Number(got) === Number(q.ans) || !got.includes('?') : got !== q.ans) fail('SCREEN', `${at}: the boxes read "${got}", the answer is ${q.ans}`);
+        }
+        // GAP: on the printed Model every chart stands 3 mm clear of the line under it (the Say band at size L).
+        for (const size of ['M', 'L']) for (const digits of ['1', '2']) {
+            const gaps = await app.page.evaluate(async ({ size, digits }) => {
+                const r = await window.buildSheet({ role: 'scripted-model', size, look: 'ican', paper: 'A4', seed: 5, sections: [{ skills: [{ categoryId: 'placevalue', skillId: 'place_value_10x', opts: { op: '/', power: [10], decimals: true, digits } }], count: 1 }] });
+                const f = document.createElement('iframe');
+                f.style.cssText = 'width:210mm;height:297mm';
+                document.body.appendChild(f);
+                await new Promise((ok) => { f.onload = ok; f.srcdoc = window.sheetDocument(r.pupilHtml, 'gap', { paper: 'A4' }); });
+                await f.contentDocument.fonts.ready;
+                const out = [...f.contentDocument.querySelectorAll('tr[data-ws-slot="answer"]')].map((tr) => {
+                    let cell = tr.parentElement;
+                    while (cell && !cell.querySelector('.mq-steptext')) cell = cell.parentElement;
+                    return cell ? (cell.getBoundingClientRect().bottom - tr.getBoundingClientRect().bottom) * 25.4 / 96 : -1;
+                });
+                f.remove();
+                return out;
+            }, { size, digits });
+            if (gaps.length < 4 || Math.min(...gaps) < 3) fail('GAP', `Model ${size}, ${digits}-digit: ${gaps.map((g) => g.toFixed(1)).join(', ')} mm under the charts`);
+            else if (process.env.GAPS) console.log(size, digits, gaps);
         }
     } finally { await app.close(); }
 }
