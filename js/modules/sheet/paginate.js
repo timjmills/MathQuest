@@ -128,7 +128,7 @@ export const scorePoints = (items) => (items || []).reduce((a, it) => a + (it &&
  * A chunk is one page's worth of one section (from `paginate`). The first chunk of a section may
  * share the page its predecessor ended on when the instruction line and all of its rows fit
  * under what is already there; every later chunk of a section starts a new page (that is what
- * the section's pagination decided). Nothing is ever split (PG-21) and nothing shrinks (PG-20).
+ * the section's pagination decided). `newPage`: the section opens a page (a sheet of several skills over N pages). Nothing is ever split (PG-21) and nothing shrinks (PG-20).
  *
  * @param {{layout: {cellH: number, rows: number}, chunks: Object[], instrMm: number}[]} sections
  * @param {{bodyFirstMm: number, bodyContMm: number}} bodies  body heights of page 1 and pages 2+
@@ -155,7 +155,7 @@ export function placeSections(sections, { bodyFirstMm, bodyContMm }) {
             const shares = s.sharesWith !== undefined && s.sharesWith !== null && cur && ci === 0
                 && cur.parts.length > 0 && cur.parts[cur.parts.length - 1].section === s.sharesWith;
             let heightMm = (shares ? 0 : s.instrMm) + (Number(chunk.anchorMm) || 0) + gridMm;
-            const fitsHere = cur && ci === 0 && cur.usedMm + heightMm <= cur.bodyMm - SAFETY;
+            const fitsHere = cur && ci === 0 && !s.newPage && cur.usedMm + heightMm <= cur.bodyMm - SAFETY;
             if (!fitsHere) { open(); heightMm = s.instrMm + (Number(chunk.anchorMm) || 0) + gridMm; }
             cur.parts.push({ section: si, chunk, heightMm });
             cur.usedMm += heightMm;

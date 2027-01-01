@@ -874,7 +874,7 @@ function layoutSheet(role, sectionsIn, itemsBySection, { size, look, paper, head
         });
     }
     const pages = placeSections(
-        layouts.map((L, si) => ({ layout: L, chunks: chunksBySection[si], instrMm: instr, sharesWith: sectionsIn[si].splitOf })),
+        layouts.map((L, si) => ({ layout: L, chunks: chunksBySection[si], instrMm: instr, sharesWith: sectionsIn[si].splitOf, newPage: !!sectionsIn[si].newPage && (sectionsIn[si].splitOf === undefined || sectionsIn[si].splitOf === null) })),
         { bodyFirstMm: body, bodyContMm: bodyHeightMm(paper, headerFirst, { cont: true }) },
     );
     return { layouts, chunksBySection, pages };
