@@ -192,7 +192,7 @@ export function prepare(it, info = {}) {
     }).join('')}</div>` : '');
     // (fraction tables: a mixed number as it is written - its whole beside a stacked fraction, TY-7)
     const F = !!task.fractions;
-    const cellTxt = (v) => (F ? stackSlashFracs(`<i class="mq-stnum">${esc(String(v))}</i>`).replace(/font-size:\.7em/g, 'font-size:.85em') : esc(String(v)));
+    const cellTxt = (v) => (F ? stackSlashFracs(`<span class="mq-stnum">${esc(String(v))}</span>`).replace(/font-size:\.7em/g, 'font-size:.85em') : esc(String(v)));
     // (P-TH-17, PT-KEY-7: the key lists every way, up to 12 - the ones a full table has no row for stand beside the closing lines;
     // critic stretch-r6 SX1)
     const more = F && task.wide && task.keyRows.length < 12 ? task.keyRows.slice(nRows) : [];

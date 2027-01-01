@@ -237,7 +237,9 @@ export function prepare(it, info = {}) {
     // number tab at L - ws-empty-band TAB-CLEAR, lf-algebra mixed_numbers_intro)
     // (`panelKo`, a footprint's opt-in: the same start for a three-factor chain, whose A panel stood 0-0.7 mm from the number tab at L)
     // (and a FULL area model's A panel, which starts at the cell's top-left beside the number tab - ws-empty-band TAB-CLEAR)
-    const koTop = it.template === 'count-row' || amStacked || (it.footprint && it.footprint.panelKo) || (partition && !pwBarsOnce) || (line && wide) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
+    // (and a partition written as a number sentence, form 'eq', which keeps the plain layout: its A panel stood 0.7 mm from the tab at L)
+    const partitionEq = !!(it.q && it.q.cell && it.q.cell.template === 'frac-model' && it.q.cell.payload && it.q.cell.payload.task === 'partition' && it.q.cell.payload.form === 'eq');
+    const koTop = it.template === 'count-row' || amStacked || (it.footprint && it.footprint.panelKo) || (partition && !pwBarsOnce) || partitionEq || (line && wide) ? ';padding-top:max(0mm, var(--ws-koin, 0mm))' : '';
     const render = (c, o = {}) => head(c) + `<div class="mq-ab" style="${abStyle}${koTop}">`
         + `<div class="mq-abbox"${boxAt(c, 1, 1)}><span class="mq-abtag">A</span>${work(c, o, aRight ? correct : wrong.value, aRight ? null : wrongSlots)}</div>`
         + `<div class="mq-abbox"${boxAt(c, 1, 2)}><span class="mq-abtag">B</span>${work(c, o, aRight ? wrong.value : correct, aRight ? wrongSlots : null)}</div>`
