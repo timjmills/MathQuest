@@ -1,6 +1,7 @@
 // Teacher Skills library + MAP tests screens (teacher-library.js, teacher-map.js).
 //   node tests/scripts/ws-teacher-library.cjs
 //   node tests/scripts/ws-teacher-library.cjs --only PASS-CHIP-FILTER [--shots <dir>]   the 8/10 chip rule alone (backtests)
+//   node tests/scripts/ws-teacher-library.cjs --only SET-MENU-REACH [--shots <dir>]     the My sets menus alone (backtests)
 //
 // Drives both screens as a teacher in a real browser: search, filters, List | Thumbnails, select a
 // skill (paper-cell preview), every action (Practise now, Add to skill set, Print, Copy pupil link,
@@ -8,6 +9,8 @@
 // screens), the MAP setup (level, mode, domains, bands, link, start), then opens the MAP link as a
 // pupil in a fresh browser context and checks the session launches. Also checks the pupil side
 // still gets the legacy views, 44 px targets at 1280 / 1024 / 820, and no console errors.
+const fs = require('fs');
+const path = require('path');
 const { open, waitFor } = require('../lib/ws-harness.cjs');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -226,6 +229,66 @@ async function passChipFilter(page, check, { shots = '' } = {}) {
   check(!lost.length && !extra.length, `${tag}: unpressed, Grade 2 does not come back the same: ${lost.length} cards gone (${lost.slice(0, 3)}), ${extra.length} new (${extra.slice(0, 3)})`);
 }
 
+/* SET-MENU-REACH (2026-12-31): the "..." menu of EVERY saved set in My sets can be used. A left-hand card's menu grew to the
+   left, under the side menu, so Edit could not be clicked. At 1366, 1280, 1024 and 820, with the tray bar showing and the
+   card in the middle, at the top and at the foot of the window: each menu item is whole on screen and nothing lies over it
+   (hit test at its left, middle and right), Escape gives the focus back to the button, and a real mouse click on the first
+   card's Edit opens that set in the tray. */
+async function setMenuReach(page, check, { shots = '' } = {}) {
+  const tag = 'SET-MENU-REACH';
+  const sk = [{ categoryId: 'addition', skillId: 'add_facts' }, { categoryId: 'subtraction', skillId: 'sub_facts' }];
+  await page.evaluate((skills) => {
+    window.__setsWere = localStorage.getItem('mq_teacher_sets');
+    localStorage.setItem('mq_teacher_sets', JSON.stringify(Array.from({ length: 9 }, (_, i) => ({ id: `set_m${i}`, name: `Menu set ${i + 1}`, skills, created: 1000 + i, updated: 1000 + i }))));
+  }, sk);
+  for (const [w, h] of [[1366, 768], [1280, 900], [1024, 768], [820, 1180]]) {
+    await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
+    await page.evaluate(() => { window.tvCloseSheet?.(); window.tvGo('home'); window.tvGo('skills'); });
+    await waitFor(page, () => !!document.querySelector('[data-screen="skills"].is-active [data-act="browse"][data-arg="sets"]'), 20000, 'skills screen');
+    await page.$eval('[data-screen="skills"].is-active [data-act="browse"][data-arg="sets"]', (b) => b.click());
+    await waitFor(page, () => document.querySelectorAll('.ts-set-saved').length > 0, 10000, 'my sets');
+    const ids = await page.$$eval('.ts-set-saved', (c) => c.map((x) => x.dataset.setId));
+    await page.evaluate(() => document.querySelectorAll('.tt-toast').forEach((t) => t.remove()));   // a passing message is not what this judges
+    check(ids.length === 9, `${tag} @${w}: ${ids.length} saved sets listed, not 9`);
+    for (const block of ['center', 'start', 'end']) {
+      const bad = [];
+      for (const id of ids) {
+        const btn = `.ts-set-saved[data-set-id="${id}"] [data-act="setmenu"]`;
+        await page.$eval(btn, (b, bl) => { b.scrollIntoView({ block: bl }); }, block);
+        // the button itself may sit under a sticky bar at the very edge: press it as the keyboard would
+        await page.$eval(btn, (b) => { b.focus({ preventScroll: true }); b.click(); });
+        await sleep(60);
+        const r = await page.evaluate((i) => {
+          const items = [...document.querySelectorAll(`.ts-set-saved[data-set-id="${i}"] .ts-set-menu [role="menuitem"]`)];
+          const out = [];
+          for (const m of items) {
+            const q = m.getBoundingClientRect(), y = (q.top + q.bottom) / 2;
+            if (q.left < 0 || q.top < 0 || q.right > innerWidth || q.bottom > innerHeight) { out.push(`${m.textContent.trim()}: off the window`); continue; }
+            const over = [q.left + 4, (q.left + q.right) / 2, q.right - 4].map((x) => document.elementFromPoint(x, y)).find((e) => !e || !m.contains(e));
+            if (over !== undefined) out.push(`${m.textContent.trim()}: under ${over ? over.className || over.tagName : 'nothing'}`);
+          }
+          return { n: items.length, out };
+        }, id);
+        if (r.n !== 4 || r.out.length) bad.push(`${id} (${r.n} items) ${r.out.join('; ')}`);
+        if (shots && id === ids[0] && block === 'center') { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, `set-menu-${w}.png`) }); }
+        await page.keyboard.press('Escape');
+        const back = await page.evaluate((s) => !document.querySelector('.ts-set-menu') && document.activeElement === document.querySelector(s), btn);
+        if (!back) bad.push(`${id}: Escape does not close the menu and go back to its button`);
+      }
+      check(!bad.length, `${tag} @${w} card at ${block}: ${bad.length} of ${ids.length} menus cannot be used: ${bad.slice(0, 3).join(' | ')}`);
+    }
+    await page.click(`.ts-set-saved[data-set-id="${ids[0]}"] [data-act="setmenu"]`);
+    await sleep(100);
+    await page.click(`.ts-set-saved[data-set-id="${ids[0]}"] [data-act="setedit"]`);
+    await sleep(700);
+    const q = await page.evaluate(() => ({ q: (window.skillQueue || []).length, open: !!document.querySelector('.tt-layer:not([hidden])') }));
+    check(q.q === 2 && q.open, `${tag} @${w}: a click on Edit does not open the set in the tray ${JSON.stringify(q)}`);
+    await page.keyboard.press('Escape');
+    await sleep(200);
+  }
+  await page.evaluate(() => { const v = window.__setsWere; if (v === null) localStorage.removeItem('mq_teacher_sets'); else localStorage.setItem('mq_teacher_sets', v); window.UnifiedSkills.clear(); });
+}
+
 (async () => {
   const failures = [];
   const check = (ok, msg) => { if (!ok) failures.push(msg); };
@@ -235,6 +298,12 @@ async function passChipFilter(page, check, { shots = '' } = {}) {
   const onScreen = (key) => page.evaluate((k) => document.body.classList.contains('tv-on-screen')
     && !!document.querySelector(`#teacherMain .tv-screen.is-active[data-screen="${k}"]`), key);
   try {
+    if (ONLY === 'SET-MENU-REACH') {
+      await page.evaluate(() => window.setUserRole('teacher'));
+      await sleep(200);
+      await setMenuReach(page, check, { shots: SHOTS });
+      throw Object.assign(new Error('done'), { done: true });
+    }
     if (ONLY === 'PASS-CHIP-FILTER') {
       await page.evaluate(() => window.setUserRole('teacher'));
       await sleep(200);

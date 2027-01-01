@@ -547,14 +547,16 @@ export function hideNextButton() {
 export function startGame() {
     // If skills are in queue, use queue instead of dropdowns (both student and teacher modes)
     const isStudentMode = document.body.classList.contains('student-mode');
-    if (window.skillQueue.length > 0 && !state.isMixedMode) {
+    // (a lesson's You do brings its own skill and questions: lesson-player/youdo.js)
+    const lesson = state.lessonRun || null;
+    if (window.skillQueue.length > 0 && !state.isMixedMode && !lesson) {
         // Automatically use the skill queue with the SELECTED game mode
         playSelectedSkills(state.gameMode || 'practice');
         return;
     }
 
     // In student mode with empty queue, prompt to select skills
-    if (isStudentMode && window.skillQueue.length === 0 && !state.isMixedMode) {
+    if (isStudentMode && window.skillQueue.length === 0 && !state.isMixedMode && !lesson) {
         showModal("📚 Click on the Quick Skills above or use the search bar to choose what you want to practice, then click Start Game!");
         return;
     }
@@ -571,7 +573,10 @@ export function startGame() {
     const categorySelectEl = document.getElementById("categorySelect");
     const skillSelectEl = document.getElementById("skillSelect");
 
-    if (isCustomMixed) {
+    if (lesson) {
+        state.category = lesson.category;
+        state.skill = lesson.skill;
+    } else if (isCustomMixed) {
         // Use settings from mixedModeSettings instead of dropdowns
         state.range = state.mixedModeSettings.range || parseInt(rangeSelectEl?.value || '100', 10);
         state.decimalPlaces = state.mixedModeSettings.decimalPlaces !== undefined ?
@@ -722,7 +727,7 @@ export function startGame() {
     nextQuestion();
 
     // Fullscreen prompt (student mode only)
-    if (document.body.classList.contains('student-mode')) {
+    if (document.body.classList.contains('student-mode') && !lesson) {
         promptFullscreen();
     }
 }
@@ -926,7 +931,9 @@ export function nextQuestion() {
     state.questionStartTime = Date.now();
     
     try {
-        state.currentQ = generateQuestion();
+        // (a lesson's You do plays the questions the lesson dealt, in order)
+        state.currentQ = (state.lessonRun && state.lessonRun.questions[state.qCount - 1]) || generateQuestion();
+        if (state.lessonRun && state.currentQ.skillOptions) state.skillOptions = state.currentQ.skillOptions;
     } catch (err) {
         console.error("Error generating question:", err);
         state.currentQ = {
@@ -961,6 +968,8 @@ export function nextQuestion() {
             // A teacher-launched session (Run practice, the board) never opens it by itself:
             // the teacher opens it from "Show me how" when the class needs it.
             && !isTeacherLaunch()
+            // (a lesson has just shown the worked example: its I do)
+            && !state.lessonRun
             && window.shouldShowPreview(state.skill)) {
             try {
                 window.showWorkedPreview(state.skill, state.currentQ);

@@ -404,6 +404,17 @@ function chartSteps(q) {
         return out;
     }
     const out = [];
+    // (a short chart's lesson: one Step a square, in the Steps' own words, and every Step worked - critic short r1, page 1)
+    if (q.chartMoves) {
+        const top = Math.min(...parts.map((t) => Math.floor((t - 1) / 10)));
+        const last = parts[parts.length - 1];
+        return parts.map((t, k) => {
+            const down = !shows(t - 1) || (t - 1) % 10 === (win ? Math.min(...win.cols) : -1);
+            const [head, sum] = down && Math.floor((t - 1) / 10) === top ? ['Top row? Look down. Take away\u00a010.', `${t + 10} \u2212 10 = ${t}`]
+                : t === last ? ['Look up. Add 10.', `${t - 10} + 10 = ${t}`] : ['Look left. Add 1.', `${t - 1} + 1 = ${t}`];
+            return Object.assign(step(`${head} ${sum}.`, [{ slot: `b${k}`, value: String(t) }]), { head, sum });
+        });
+    }
     if (parts.length > 3) {
         // A bigger grid (three whole rows, the whole chart: 4 to 24 gaps). Each step works the gaps of one run of rows, in
         // reading order, at most 5 steps, and names every gap it writes; the last step checks the two patterns.
@@ -491,6 +502,8 @@ const HC_DEF = {
         sayFrame: chartSayFrame,
     };
 const HC_DEF_120 = { ...HC_DEF, iCan: 'I Can find missing numbers on a chart to 120' };
+/** The charts to 20, 30, 40 and 50 name themselves too, from the option (no hundreds chart is on the page). */
+const HC_SHORT = Object.fromEntries([20, 30, 40, 50].map((b) => [b, { ...HC_DEF, iCan: `I Can find missing numbers on a chart to ${b}` }]));
 /** Band 120: from the option (an item-less page, L28), the item's window (rows past 9) or its label. */
 function chartTo120(ref = {}) {
     if (Number(ref && ref.opts && ref.opts.band) === 120) return true;
@@ -501,7 +514,7 @@ function chartTo120(ref = {}) {
 }
 
 registerSkill('composing:hundreds_chart_fill', {
-    strings: stringsBy((t, ref) => (chartTo120(ref) ? HC_DEF_120 : null), HC_DEF),
+    strings: stringsBy((t, ref) => (chartTo120(ref) ? HC_DEF_120 : HC_SHORT[Number(ref && ref.opts && ref.opts.band)] || null), HC_DEF),
     misconceptions: ['wrong-row', 'reversed-digits', 'one-less'],
     workedSteps: chartSteps,
     wrongAnswer: (q) => chartWrong(q, (t) => {

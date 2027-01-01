@@ -36,6 +36,7 @@
 // screen hosts draw `q.visual`, made from the same drawings). Randomness is Math.random, which
 // generateQuestionFor() seeds, so a seed reprints the same page.
 
+import { chartSentence } from './chart-giveaway.js';
 import { state } from './state.js';
 import { randInt, shuffle } from './utils.js';
 import { dealIndex, freshDeal, onNewPage } from './page-deal.js';
@@ -642,8 +643,10 @@ function genMoreLess(q, skill, o) {
     // Step 0 is "both jumps the name promises" (1 and 10, or 10 and 100), dealt in turn with the
     // direction so a page of four already carries all four: 1 more, 1 less, 10 more, 10 less.
     const both = skill === 'more_less_100' ? [10, 100] : [1, 10];
-    const step = Number(o.step) || both[Math.floor(_at / 2) % 2];
-    const dir = o.dir === 'both' ? (slot(2) === 0 ? 'more' : 'less') : (o.dir || 'more');
+    // (a short chart lesson's practice page names its sentence: chart-giveaway.js chartSentences)
+    const pin = skill === 'more_less_10' ? chartSentence() : null;
+    const step = pin ? pin.step : Number(o.step) || both[Math.floor(_at / 2) % 2];
+    const dir = pin ? pin.dir : o.dir === 'both' ? (slot(2) === 0 ? 'more' : 'less') : (o.dir || 'more');
     const cap = capOf('placevalue', skill, o, 100);
     // Support is its own control (P-1): a strip of the hundreds chart, the chart rows, a number
     // line, or nothing. It changes the picture, never the numbers dealt, except that a chart
@@ -668,6 +671,7 @@ function genMoreLess(q, skill, o) {
         }
     }
     n = candidates.length ? candidates[randInt(0, candidates.length - 1)] : randInt(Math.max(nLo, 1), Math.max(Math.max(nLo, 1), nHi));
+    if (pin) n = pin.n;
     const result = dir === 'more' ? n + step : n - step;
     // ML-7: the unknown START, "47 is 10 more than ____" (the inverse; M-L4).
     const start = o.unknown === 'start';

@@ -1254,6 +1254,11 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - `ws-backtest --affected` picked 10 of 986 rows on this branch (86 s). `ws-build-sheet --widest`: 26 page sets of Compare Numbers in 2.5 min.
 - Found on the way: a full `ws-precritic-plan` takes over 9 minutes and is red on master at `sizes-area4-L-overflow`.
 
+### lf-builds chart lessons to 20-50, critic short r1 to r3 (2026-12-31)
+- Lost rounds: r1 failed the chart page, which the fix had not looked at: a page the packet prints is graded whether or not the change touched it. r2 failed on a chart printed twice in one packet: the rules read one page at a time.
+- Checks landed: PARTNER-RANGE, BAND-REASK (also across pages), BAND-SOLVE, BAND-FOOT, each proved on the state the critic failed.
+- Speed-up: two critics side by side took about 3 minutes a round; a rule about repeats is written for the whole packet from the start.
+
 ### Opening a printed page without the app behind it (2027-01-01)
 - "Draw once, measure many times" was the plan. Timing each step showed that drawing was not the cost: every page a check opened first loaded the
   whole app (372 requests here) and then waited for it to go quiet, about 1.6 s a page; reading the page takes 0.05 s. The checks
