@@ -5579,7 +5579,11 @@ async function buildLesson(n, metaOf) {
     // (PARTNER-RANGE: on a lesson whose chart stops at 20 to 50, the earlier skills beside it stop there too)
     const chartBand = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? Number(sk.opts && sk.opts.band) : 0;
     const withinChart = (list) => (chartBand > 0 && chartBand < 100 ? list.map((w) => Object.assign({}, w, { chartTop: chartBand })) : list);
-    const warmSkills = prereqs ? [] : data ? data.skills.map(skillRef) : withinChart(earlierSkills(sk, 2));
+    const warmSkills = prereqs ? [] : data ? data.skills.map(skillRef) : withinChart(earlierSkills(sk, 2))
+        // (a run down a column at L: its windows are three rows tall, and the Independent row had no room under a tall Warm-up cell - by 2 to
+        // 7 mm. There 10 and some more warms up alone, on 11 to 15: one row of dots beside the full ten. critic runs r1 F1)
+        .flatMap((w, i, all) => (!(n.size === 'L' && chartBand >= 30 && chartBand < 100 && sk.opts.gaps === 'column' && all.length > 1) ? [w]
+            : w.skillId === 'teen_compose' ? [Object.assign({}, w, { partnerMax: 15 })] : []));
     let st = { ccss: [], ee: [], approx: false };
     try { if (standardsMod) st = standardsMod.standardsFor(sk.categoryId, sk.skillId); } catch (e) { /* no tags */ }
     // The lesson's tags: the PRIMARY CCSS code (an approximate mapping is no tag) and its EEs.
@@ -5605,7 +5609,7 @@ async function buildLesson(n, metaOf) {
     const partN = lessonPartN(po);
     if (partN) lessonInput.partN = partN;
     // (the chart to 30 holds three windows whose answers barely repeat: one Guided and a row of two, as the chart to 20 prints)
-    if (sk.skillId === 'hundreds_chart_fill' && (chartBand === 30 || (chartBand > 30 && chartBand <= 50 && sk.opts.gaps === 'column')) && size === 'M' && !(partN && partN.wedo !== undefined)) lessonInput.partN = Object.assign({}, partN, { wedo: 1 });
+    if (sk.skillId === 'hundreds_chart_fill' && ((chartBand === 30 && size === 'M') || (chartBand >= 30 && chartBand <= 50 && sk.opts.gaps === 'column')) && !(partN && partN.wedo !== undefined)) lessonInput.partN = Object.assign({}, partN, { wedo: 1 });
     // THE PARTS (LR-18): what prints, what is built, and each part's seed. Without `parts` or `lessonSeeds` the
     // request's practicePages / mixed decide, exactly as before. A part printed alone is the same page it is in the
     // whole packet, so the parts before it are built too (they are what it avoids); a REFRESHED part (its seed not the
@@ -5647,13 +5651,16 @@ async function buildLesson(n, metaOf) {
     _cwModelGaps = cwPieces && _cwForceFirst ? String(chartOfQ(chartEx[0]).gaps) : '';
     _cwEdge = !!_cwForceFirst && _cw120(sk); setChartEdge(_cwEdge);
     let teach;
+    // (a run or every other square: no window of the packet is the Model's again, critic runs r1 F2)
+    const cwModelW = cwOnly ? chartEx.slice(0, 1).map(chartOfQ).filter(Boolean).map((w) => w.gaps) : [];
+    if (cwOnly) setChartPrior(cwModelW);
     // (at L three rows leave no room for Independent: the charts to 30 and 50 cut two-row windows there, as the chart to 40 does)
-    setChartPart(cwPieces && (_cwb === 30 || _cwb === 50 || cwColumn) && size === 'L' ? 'teach-two' : 'teach');
+    setChartPart(cwPieces && (_cwb === 30 || _cwb === 50) && !cwColumn && size === 'L' ? 'teach-two' : 'teach');
     try {
         teach = await buildRoleSheet(Object.assign({}, nz, {
             role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'sheet' }),
         }), metaOf);
-    } finally { _cwForceFirst = null; setChartPart(null); }
+    } finally { _cwForceFirst = null; setChartPart(null); setChartPrior(null); }
     // (critic blanks B2: the teaching sheet's worked examples are SHOWN windows too, registered before the practice pages deal)
     { const ex = ((teach.plan && teach.plan.meta && teach.plan.meta.exampleQs) || []).map(chartOfQ).filter(Boolean); if (cwShort) _cwSheet.clear(); else if (ex.length) _cwSheet.set('lesson-examples-sheet', new Set(ex.map((c) => cwKey(c, true)))); }
     // LESSON-EMPTY-FIRST (lf-engine, owner's grade-3 review 2026-11-19): a lesson with no anchor-chart states (no lesson
@@ -5928,7 +5935,7 @@ async function buildLesson(n, metaOf) {
         _cwMixAsked = _cwMixPrior ? new Set(_cwMixPrior.flatMap((w) => w.gaps)) : null;
         _cwSheet.clear();
         _cwEdge = false; setChartEdge(false); setChartPart('mixed');
-        if (cwPieces) { const pw = []; for (const pl of teach.keyPlans || [teach.plan]) walkItems(pl, (it) => { const w = it.q && !it.anchor && !it.model && chartOfQ(it.q); if (w) pw.push(w.gaps); }); setChartPrior(pw); }
+        if (cwPieces) { const pw = cwModelW.slice(); for (const pl of [...(teach.keyPlans || [teach.plan]), ...(cwOnly ? parts.filter((p) => p.part === 'practice').flatMap((p) => p.res.keyPlans || [p.res.plan]) : [])]) walkItems(pl, (it) => { const w = it.q && !it.anchor && !it.model && chartOfQ(it.q); if (w) pw.push(w.gaps); }); setChartPrior(pw); }
         let res;
         try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwLessonFew = few0; _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); setChartPrior(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
         parts.push({ part: 'mixed', role: 'mixed-practice', res });
@@ -7046,6 +7053,7 @@ function chartPartnerOk(q, sk, seen) {
     const value = q.skillId === 'tens_foundation_visual' || sk.skillId === 'tens_foundation_visual' ? ans * 10 : ans;
     if (!(value >= 1 && value <= top) || said.some((v) => v > top)) return false;
     const id = partnerKey(q, sk);
+    if (sk.partnerMax && id && Number(id.split(':')[2]) > sk.partnerMax) return false;
     if (id && (seen.has(id) || (sk.partnerAvoid || []).includes(id))) return false;
     const gaps = shortGaps(seen);
     const given = q.pv && q.pv.kind === 'moreless' ? [q.pv.given] : said.filter((v) => v > 10);

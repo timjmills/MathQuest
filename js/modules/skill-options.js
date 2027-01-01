@@ -1337,7 +1337,7 @@ function _gridOptions() {
             id: 'gaps', label: 'Empty squares', type: 'enum', default: 'scatter', group: 'difficulty',
             values: [{ v: 'scatter', l: 'Scattered anywhere (default)' }, { v: 'row', l: 'A run along one row (count on by 1)' },
                 { v: 'column', l: 'A run down one column (count on by 10)' }, { v: 'pattern', l: 'Every other square in a row' }],
-            help: '"Numbers to fill in" says how many (in each row, on three rows or the whole chart). A run stays one square in from the edge, so a printed number stands at each end to count from: a run along a row is two or more boxes, a run down a column needs three rows, so the chart to 20 gets scattered squares. In a lesson on a chart to 20, 30, 40 or 50 a run can reach the edge: every empty square is read from the number to its left, or above it. The whole chart with every other square varies from page to page. Every other square needs a row of at least four. On the chart to 120 a run along a row is not offered: its windows all sit on the same three rows, so only three row runs fit a page without one window giving another\'s answer away - those pages get scattered squares.',
+            help: '"Numbers to fill in" says how many. A run along a row is two or more boxes: count on by 1. A run down a column is boxes one under another: count on by 10. It needs three rows, so the chart to 20 gets scattered squares. Every other square needs a row of at least four. On the chart to 120 a run along a row is not offered: those pages get scattered squares.',
         },
     ];
 }

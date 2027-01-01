@@ -648,7 +648,8 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             if (on('BAND-SOLVE')) { const p1 = ((d.querySelector('.ws-page') || {}).textContent || ''); const miss = looks.filter((w) => !p1.includes(w)); if (miss.length) out.push(`BAND-SOLVE ${key} band ${bk} lesson ${size} seed ${s} chart page: "${miss.join('", "')}" is a Step no panel works`);
                                 const all = d.textContent || '', idle = ['Look left', 'Look up', 'Look down'].filter((w) => !looks.includes(w) && all.includes(w)); if (idle.length) out.push(`BAND-SOLVE ${key} band ${bk} lesson ${size} seed ${s}: "${idle.join('", "')}" is a Step this setting never needs`); }
                             // BAND-REASK (critic short r1 F3): "10 + 3 = __" and "10 + __ = 13" are one question; none comes twice, nor a Warm-up's again
-                            const asked = new Map(), taught = [];
+                            const asked = new Map(), taught = [], practised = [];
+                            const shown = ((rb.partPlans || []).filter((x) => x.part === 'chart').flatMap((x) => (x.plans || []).flatMap((pl) => ((pl && pl.meta && pl.meta.exampleQs) || []).map(winOf).filter(Boolean))));
                             // PARTNER-RANGE / BAND-REASK / BAND-SOLVE (critic mixed r2 F1, F2): each page of the packet by itself
                             const at = `${key} band ${bk} lesson ${size} seed ${s}`;
                             for (const x of (rb.partPlans || [])) if (['teach', 'practice', 'mixed'].includes(x.part)) for (const pl of x.plans || []) for (const pg0 of (pl && pl.pages) || []) {
@@ -664,11 +665,20 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 if (on('LESSON-BANDS') && kind !== 'scatter') ws.forEach((w) => {
                                     const has = (n) => w.gaps.includes(n), row = (n) => Math.floor((n - 1) / 10), top = Math.min(...w.rows);
                                     const off = w.gaps.filter((n) => { const side = (has(n - 1) && row(n - 1) === row(n)) || (has(n + 1) && row(n + 1) === row(n)), down = has(n - 10) || has(n + 10), two = (has(n - 2) && row(n - 2) === row(n)) || (has(n + 2) && row(n + 2) === row(n));
-                                        return kind === 'row' ? !side : kind === 'column' ? side || row(n) === top || (w.rows.length > 2 && !down) : side || !two; });
+                                        return kind === 'row' ? !side : kind === 'column' ? side || row(n) === top || !down : side || !two; });
                                     if (off.length || !w.gaps.length) out.push(`LESSON-BANDS ${at} ${x.part}: a window's empty squares ${w.gaps.join(', ')} are not "${kind}" (${off.join(', ')})`);
                                 });
                                 if (on('BAND-SOLVE') && kind !== 'scatter') others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.ans) - Number(it.q.pv && it.q.pv.given) !== (kind === 'column' ? 10 : 1)) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" is not the move this setting teaches`); });
                                 if (on('BAND-SOLVE')) others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) - Number(it.q.ans) === 1) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" - no Step takes away 1`); });
+                                // (critic runs r1, the run and every-other-square settings: the chart page's own worked chart again; a Mixed chart
+                                // whose numbers the practice page asked; at 50, room enough, one row printed twice)
+                                if (x.part === 'practice') practised.push(...ws.map((w) => w.gaps));
+                                if (on('BAND-REASK') && kind !== 'scatter') {
+                                    const k0 = (w) => w.gaps.slice().sort((a1, a2) => a1 - a2).join(', ');
+                                    ws.forEach((w) => { if (shown.some((v) => k0(v) === k0(w))) out.push(`BAND-REASK ${at} ${x.part}: a window asks ${k0(w)}, the chart page's worked answers`); });
+                                    if (x.part === 'mixed') ws.forEach((w) => { const n = Math.max(...practised.map((v) => v.filter((y) => w.gaps.includes(y)).length)); if (n > w.gaps.length / 2) out.push(`BAND-REASK ${at} mixed: ${n} of a window's ${w.gaps.length} numbers (${k0(w)}) were asked on one practice chart`); });
+                                    if (b === 50 && kind !== 'column') { const tw = [...diff].filter((n) => gaps.filter((y) => y === n).length > 1); if (tw.length) out.push(`BAND-REASK ${at} ${x.part}: ${tw.join(', ')} asked twice (five rows hold four windows that share none)`); }
+                                }
                                 if (on('BAND-REASK') && x.part === 'teach' && diff.size < 6) out.push(`BAND-REASK ${at} teach: the page asks only ${diff.size} different numbers (at least 6)`);
                                 if (on('BAND-REASK')) {
                                     const cnt = (n) => gaps.filter((y) => y === n).length, over = [...diff].filter((n) => cnt(n) > (x.part === 'practice' ? 1 : 2));
