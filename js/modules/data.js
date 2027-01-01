@@ -325,6 +325,7 @@ export const SKILL_GRADES = {
     'follow_given_rule': 4,
     'vocab_grade_pictures': 'M',
     'vocab_pick3_words': 'M',
+    'number_line_scales': 'M',
 };
 
 // Look up grade for a skill, resolving category collisions
@@ -1411,6 +1412,7 @@ export const SKILLS = {
         { v: "near_doubles", l: "Near Doubles (Doubles Plus One, Doubles Minus One)", presetOf: "doubles_near_doubles" },
         // APPENDED 2026-10-17 — PRESET skills, batch 2 (skill-presets.js; owner: every "ask owner" row is a preset).
         { v: "reasonable_quotients", l: "Is the Quotient Reasonable?", presetOf: "estimate_quotient" },
+        { v: "number_line_scales", l: "Numbers on a Number Line" },
     ],
     number_theory: [
         { v: "prime_composite", l: "Prime vs Composite" },
@@ -2386,6 +2388,7 @@ export const SKILL_PRINT_SIZE = {
     notice_patterns: "medium",
     growing_shape_patterns: "wide",
     vocab_grade_pictures: "wide",
+    number_line_scales: "wide",
 };
 
 // PRESET skills (skill-presets.js, SKILLS entries carrying `presetOf`) inherit their host's print

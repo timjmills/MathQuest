@@ -326,6 +326,11 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     'grow-next': 'Draw Term 4. Write how many each term has.',
     'grow-rule': 'Draw Term 4. Write how many each term has. Write the rule.',
     'grow-far': 'Draw Term 4. Write how many each term has, up to Term 10.',
+    // lane numberline (2027-01-01), APPEND ONLY: number_line_scales, one line a task
+    'line-arrow': 'Write the number at the arrow.',
+    'line-missing': 'Write the missing numbers on the line.',
+    'line-draw-arrow': 'Draw an arrow to the number on the line.',
+    'line-estimate': 'Estimate. Write the number at the arrow.',
     // The five the DEFAULT ADAPTER may choose from, and nothing else (section 4.5).
     'default-write': 'Solve. Write the answer.',
     'default-circle': 'Circle the answer.',

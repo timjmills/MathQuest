@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "lanes": {
+  "numberline": {
+   "mergeOrder": 80,
+   "skills": [
+    "number_sense:number_line_scales"
+   ],
+   "providers": [],
+   "lessons": [],
+   "hash": "92f475399e8c0a83"
+  }
+ }
+}

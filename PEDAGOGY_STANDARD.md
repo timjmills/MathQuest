@@ -1327,6 +1327,10 @@ The two judge wordings are not interchangeable. A page where the pupil then writ
 | `grow-next` | Draw Term 4. Write how many it has. | growing_shape_patterns: the next term (screen: Make Term 4 on the grid. Type how many it has.) |
 | `grow-rule` | Draw Term 4. Write how many it has. Write the rule. | growing_shape_patterns: the next term and the rule |
 | `grow-far` | Find the rule. Write how many Term 10 has. | growing_shape_patterns: a later term |
+| `line-arrow` | Write the number at the arrow. | number_line_scales: a number line of any scale, an arrow at a mark (lane numberline, added 2027-01-01; screen: Type the number at the arrow.) |
+| `line-missing` | Write the missing numbers on the line. | number_line_scales: two or three numbers under the line are boxes (screen: Type the missing numbers.) |
+| `line-draw-arrow` | Draw an arrow to the number on the line. | number_line_scales: the number stands over the line (screen: Tap the line where the number goes.) |
+| `line-estimate` | Estimate. Write the number at the arrow. | number_line_scales / number_line_estimate: only the ends numbered, no marks between; any number within one tenth of the line is right |
 | `default-write` | Solve. Write the answer. | default adapter: skills with no provider, number or text answer |
 | `default-circle` | Circle the answer. | default adapter: choice items |
 | `default-circle-all` | Circle all the correct answers. | default adapter: multi-select items |

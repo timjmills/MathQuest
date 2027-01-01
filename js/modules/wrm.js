@@ -1188,6 +1188,7 @@ export const SKILL_WRM = {
     'patterns:growing_shape_patterns': [{ step: 'Y6.B7.S1', partial: 'the one-step rule of a growing pattern of shapes (term 4, term 10), not yet the rule in words for any term' }],
     'patterns:pattern_features': [{ step: 'Y5.B12.S9', partial: 'features of a sequence that its rule does not state (odd / even, the ones digits), with whole numbers, not decimals' }],
     'patterns:follow_given_rule': [{ step: 'Y5.B12.S9', partial: 'extend a whole-number sequence from a given rule (add, subtract, double), not decimals' }],
+    'number_sense:number_line_scales': ['Y1.B6.S6', 'Y1.B12.S4', 'Y2.B1.S9', 'Y2.B1.S10', 'Y3.B1.S3'],
 };
 
 export const WRM_PROPOSALS = {

@@ -12,7 +12,8 @@
 //   KEY       the answer is worked out AGAIN from the printed sum with exact fractions, by code that shares nothing with the app:
 //             "a op b = ?", chains with × ÷ before + −, brackets, a missing number ("65 − ___ = 20 + 30"), "a R b", decimals,
 //             fractions, and < > = signs. A problem that is not a printed sum (a story, a picture) is NOT judged, and the report
-//             says how many were: it is never counted as checked.
+//             says how many were: it is never counted as checked. A number line (cell `scale-line`) is judged from its drawing:
+//             lineFaults reads the printed numerals, the marks and the arrow, and works the number out from where they stand.
 //   ANSWER    no answer, NaN, "undefined" or [object Object] in the answer or in the words of the problem; the generator threw
 //   CHOICES   the right choice is there exactly once; no two choices alike or worth the same as the right one; "click all" ids and marks agree
 //   RANGE     a name that says "within N": sum, first number of a − or ÷, or product at most N (CLAUDE.md: "within N" bounds the answer)
@@ -161,6 +162,61 @@ export function rangeFault(N, s) {
 }
 const sigOf = (q) => JSON.stringify([plain(q.text), q.ans, q.options, q.cell && q.cell.payload, q.cell ? '' : String(q.visual || '')]).replace(/"uid":"[^"]*",?/g, '').replace(/\bid=\\"[^"\\]*\\"|#[\w-]+/g, '');
 
+/* ------------------------------------------------------------------ number lines (cell `scale-line`, lane numberline 2027-01-01) */
+/**
+ * The key of a number-line item, worked out again from the DRAWING: nothing of the payload, the generator or the cell's own
+ * arithmetic is read. The numerals and where they stand are taken from the printed page; the two furthest numerals give the
+ * scale; the arrow (or the lines that join the boxes) gives the place; place x scale is the answer. Also: every other numeral
+ * stands where the scale puts it, the marks are evenly spaced, the arrow stands on a mark (an estimate has none), the answer
+ * is not printed on the pupil page, the key writes it, and an estimate's range is the answer ± one tenth of the line.
+ * @param {{text, ans, acceptRange}} q  @param {string} page the pupil cell  @param {string} key the key cell
+ */
+export function lineFaults(q, page, key) {
+    const bad = [], n = (s) => Number(String(s).replace(/,/g, ''));
+    const all = (re, s) => [...s.matchAll(re)].map((m) => m.slice(1));
+    const labels = all(/<text x="([\d.]+)"[^>]*data-sl-label="1"[^>]*>([\d,]+)</g, page).map(([x, v]) => ({ x: +x, v: n(v) })).sort((a, b) => a.x - b.x);
+    const ticks = all(/<line x1="([\d.]+)"[^>]*data-sl-tick="\d+"/g, page).map(([x]) => +x).sort((a, b) => a - b);
+    if (labels.length < 2 || ticks.length < 2) return ['the line has no scale: fewer than two numbers or marks'];
+    const a = labels[0], b = labels[labels.length - 1], at = (x) => a.v + ((x - a.x) * (b.v - a.v)) / (b.x - a.x);
+    const len = ticks[ticks.length - 1] - ticks[0], slack = Math.abs(at(0.02) - at(0)) * 2 + 1e-9;
+    const near = (x, v) => Math.abs(at(x) - v) <= slack;
+    const onTick = (x) => ticks.some((t) => Math.abs(t - x) < 0.02);
+    for (const l of labels) { if (!near(l.x, l.v)) bad.push(`${l.v} stands where ${Math.round(at(l.x))} belongs`); if (!onTick(l.x)) bad.push(`the number ${l.v} has no mark`); }
+    const gaps = ticks.slice(1).map((t, i) => t - ticks[i]); if (Math.max(...gaps) - Math.min(...gaps) > 0.03) bad.push('the spaces are not equal');
+    const arrows = (s) => all(/<g data-sl-arrow="1"[^>]*>.*?<path d="M([\d.]+) /g, s).map(([x]) => +x);
+    const leads = all(/<line x1="([\d.]+)"[^>]*data-sl-lead="\d+"/g, page).map(([x]) => +x).sort((c, d) => c - d);
+    const shown = [...labels.map((l) => l.v), ...all(/class="sl-num"[^>]*>([\d,]+)</g, page).map(([v]) => n(v))];
+    const boxes = all(/<span class="sl-box"[^>]*>([^<]*)</g, key).map(([v]) => n(v));
+    const want = String(q.ans).split(', ').map(Number);
+    const given = all(/class="sl-num"[^>]*>([\d,]+)</g, page).map(([v]) => n(v));
+    if (leads.length) {
+        if (want.length !== leads.length) bad.push(`${leads.length} boxes, ${want.length} answers`);
+        leads.forEach((x, i) => { if (!near(x, want[i])) bad.push(`the key says ${want[i]}, box ${i + 1} stands at ${Math.round(at(x))}`); if (!onTick(x)) bad.push(`box ${i + 1} is on no mark`); });
+        want.forEach((v, i) => { if (boxes[i] !== v) bad.push(`the key page writes ${boxes[i]}, the answer is ${v}`); });
+    } else if (given.length) {
+        if (arrows(page).length) bad.push('the pupil page already has the arrow');
+        const k = arrows(key); if (k.length !== 1 || !near(k[0], given[0])) bad.push(`asks for ${given[0]}, the key's arrow is at ${k.length ? Math.round(at(k[0])) : 'nowhere'}`);
+        if (want[0] !== given[0]) bad.push(`asks for ${given[0]}, the answer is ${want[0]}`);
+        if (labels.some((l) => l.v === want[0])) bad.push(`the number ${want[0]} is printed under the line`);
+        return bad;
+    } else {
+        const x = arrows(page); if (x.length !== 1) return [...bad, `${x.length} arrows on the line`];
+        if (!near(x[0], want[0])) bad.push(`the key says ${want[0]}, the arrow is at ${Math.round(at(x[0]))}`);
+        if (boxes[0] !== want[0]) bad.push(`the key page writes ${boxes[0]}, the answer is ${want[0]}`);
+        const open = ticks.length === 2;
+        if (!open && !onTick(x[0])) bad.push('the arrow points between two marks');
+        if (open !== Array.isArray(q.acceptRange)) bad.push(open ? 'an estimate with no accepted range' : 'an exact reading with an accepted range');
+        if (open && q.acceptRange) {
+            const tenth = Math.abs(at(ticks[1]) - at(ticks[0])) / 10, r = q.acceptRange;
+            if (Math.abs(r[0] - (want[0] - tenth)) > slack || Math.abs(r[1] - (want[0] + tenth)) > slack) bad.push(`accepts ${r.join(' to ')}, one tenth each side of ${want[0]} is ${want[0] - tenth} to ${want[0] + tenth}`);
+            const note = all(/class="sl-range"[^>]*>([\d,]+) to ([\d,]+) is right/g, key)[0]; if (!note || n(note[0]) !== r[0] || n(note[1]) !== r[1]) bad.push('the key page does not print the accepted range');
+        }
+    }
+    for (const v of want) if (shown.includes(v)) bad.push(`the answer ${v} is printed on the page`);
+    if (!(len > 130)) bad.push(`the line is ${len.toFixed(0)} mm long`);
+    return bad;
+}
+
 /* ------------------------------------------------------------------ self-test */
 function selfTest() {
     const bad = []; let n = 0;
@@ -183,6 +239,17 @@ function selfTest() {
     const S = (t, a) => keyOf({ text: t, ans: a }).sum, T = withinOf('add_20', 'Add within 20');
     eq('within: the answer', [!!rangeFault(T, S('15 + 6 = ?', 21)), !!rangeFault(T, S('15 + 5 = ?', 20)), !!rangeFault(T, S('21 − 3 = ?', 18))], [true, false, true]);
     eq('within: no such name', withinOf('add', 'Add'), null);
+    // number lines: a small page drawn here, its right key, then one planted fault at a time
+    const L = (marks, nums, extra = '') => marks.map((x, i) => `<line x1="${x}" y1="1" data-sl-tick="${i}"/>`).join('') + nums.map(([x, v]) => `<text x="${x}" y="9" data-sl-label="1">${v}</text>`).join('') + extra;
+    const T10 = Array.from({ length: 11 }, (_, i) => 10 + 15 * i), AR = (x) => `<g data-sl-arrow="1"><line x1="${x}"/><path d="M${x} 9 l1"/></g>`, BX = (v) => `<span class="sl-box">${v}</span>`;
+    const pg = L(T10, [[10, '0'], [160, '100']], AR(115)), F = (ans, p = pg, k = pg + BX(ans), r) => lineFaults({ ans, acceptRange: r }, p, k).length > 0;
+    eq('line: the right key', F(70), false); eq('line: a planted wrong key (marks counted)', F(80), true); eq('line: a planted wrong key (each space as 1)', F(7), true); eq('line: the key page writes another number', F(70, pg, pg + BX(60)), true);
+    eq('line: the answer is printed', F(70, L(T10, [[10, '0'], [115, '70'], [160, '100']], AR(115))), true); eq('line: a number in the wrong place', F(70, L(T10, [[10, '0'], [55, '40'], [160, '100']], AR(115))), true);
+    eq('line: the arrow between two marks', F(75, L(T10, [[10, '0'], [160, '100']], AR(122.5))), true);
+    const M = (x, v) => L(T10, [[10, '0'], [160, '100']], `<line x1="${x}" data-sl-lead="1"/>`); eq('line: a missing number', F(40, M(70)), false); eq('line: a wrong missing number', F(50, M(70)), true);
+    const E = L([10, 160], [[10, '0'], [160, '100']], AR(115)), EK = (a, b) => `${E}${BX(70)}<span class="sl-range">${a} to ${b} is right</span>`;
+    eq('line: an estimate', F(70, E, EK(60, 80), [60, 80]), false); eq('line: a range too wide', F(70, E, EK(50, 90), [50, 90]), true); eq('line: an estimate with no range', F(70, E, EK(60, 80)), true);
+    const G = L(T10, [[10, '0'], [160, '100']]) + '<div class="sl-num">70</div>'; eq('line: draw the arrow', F(70, G, G + AR(115)), false); eq('line: the key draws it one mark off', F(70, G, G + AR(130)), true);
     say(bad.length ? bad.map((b) => `  ${b}`).join('\n') : ''); say(`${TOOL} --self-test: ${bad.length ? `FAIL (${bad.length} of ${n})` : `OK (${n} cases)`}`);
     process.exit(bad.length ? 1 : 0);
 }
@@ -234,7 +301,13 @@ async function main() {
                     for (const t of answerFaults(q)) find('ANSWER', t, opts, seed);
                     for (const t of choiceFaults(q)) find('CHOICES', t, opts, seed);
                     const k = keyOf(q);
-                    if (k) { st.judged++; judged++; if (!k.ok) find('KEY', k.why, opts, seed); const r = k.ok && rangeFault(N0, k.sum); if (r) find('RANGE', r, opts, seed); }
+                    if (q.cell && q.cell.template === 'scale-line') {       // a drawing: the key read back off the line, at both sizes
+                        st.judged++; judged++;
+                        for (const size of ['L', 'M']) {
+                            const draw = (state) => kit.renderCell(q, { mode: state === 'blank' ? 'print' : 'key', size, look: 'ican', state });
+                            for (const t of lineFaults(q, draw('blank'), draw('answered'))) find('KEY', `${size}: ${t}`, opts, seed);
+                        }
+                    } else if (k) { st.judged++; judged++; if (!k.ok) find('KEY', k.why, opts, seed); const r = k.ok && rangeFault(N0, k.sum); if (r) find('RANGE', r, opts, seed); }
                     if (provider && typeof provider.wrongAnswer === 'function') {
                         let w = null; try { w = provider.wrongAnswer(q); } catch (e) { find('WRONG', `wrongAnswer threw: ${e.message}`, opts, seed); }
                         const wv = w && typeof w === 'object' ? w.value : w;

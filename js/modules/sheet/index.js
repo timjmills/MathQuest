@@ -226,3 +226,6 @@ export {
 /* ------------------------------------------------------------------------ the footer hook (lane lf-vocab r3, Q-A) */
 export { applySheetTags, shortCcss } from './sheet-tags.js';
 export { ROLE_CAPACITY, roleCapacity, atCeiling, capacityGaps } from './role-capacity.js';
+// ---- lane numberline (2027-01-01), APPEND ONLY: number_sense:number_line_scales.
+import './cells/scale-line.js';
+export { SCALE_TEMPLATE, SCALE_TASKS, scaleAnswer, scaleDisplay, shownTicks, blanksFit } from './cells/scale-line.js';

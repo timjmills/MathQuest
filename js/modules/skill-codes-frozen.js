@@ -390,6 +390,7 @@ export const FROZEN_SKILL_CODES = {
     "multiplication:area_model_2by2": "ZN", "multiplication:area_model_3by2": "ZP",
     // ---- 2026-12-31 preset (placevalue:compare, "Numbers to" 10,000,000 alone). ZQ, the next free code after ZP. APPEND ONLY. ----
     "placevalue:compare_to_ten_million": "ZQ",
+    "number_sense:number_line_scales": "ZR",
 };
 
 // Per-category positional order (index = the number used by settings codes, MX- codes and

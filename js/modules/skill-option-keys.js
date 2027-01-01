@@ -246,7 +246,11 @@ export const MULTI_KEYS = Object.freeze({
     // lane lf-placevalue compare-opts (2026-11-21): placevalue:compare's decimal places, a LEVEL SET (one tick = the digit,
     // several = "Y" + length-prefixed digits; skill-option-codec.js)
     dp: '6F',
-    // NEXT FREE IN BLOCK 6: 6G.
+    // lane numberline (2027-01-01): number_sense:number_line_scales (`ticks` is 2E, `band` B)
+    lineTask: '6G',      // what to do: read / missing / mark / estimate (one or more)
+    lineSpan: '6H',      // the line: whole / part / parts (one or more)
+    lineHelp: '6I',      // the hint: none / space / half
+    // NEXT FREE IN BLOCK 6: 6J.
     // Wave 1 lane A (sub-range 6X-6Z, pupil practice): the calculator button and the Skip rule.
     calculator: '6X',    // every skill: show the pupil a calculator button (default off)
     skipAfter: '6Y',     // every skill: wrong tries before Skip appears (default 5, 0 = off)
@@ -440,6 +444,10 @@ export const VALUE_TOKENS = Object.freeze({
         '1/2': 'B', '1/3': 'C', '1/4': 'D', '1/5': 'E', '1/6': 'G', '1/8': 'I', '1/10': 'J', '1/12': 'L', '0.1': 'M', '0.01': 'N' }),
     nlLabels: Object.freeze({ auto: 'A', all: 'L', 2: '2', 5: '5', 10: 'T', ends: 'E', none: 'N' }),
     nlMinor: Object.freeze({ auto: 'A', 0: '0', 2: '2', 4: '4', 5: '5', 10: 'T' }),
+    // lane numberline (2027-01-01)
+    lineTask: Object.freeze({ read: 'R', missing: 'X', mark: 'K', estimate: 'E' }),
+    lineSpan: Object.freeze({ whole: 'W', part: 'P', parts: 'F' }),
+    lineHelp: Object.freeze({ none: 'N', space: 'S', half: 'H' }),
 });
 
 // Every member a numeric SET option takes on any skill, written as itself in base 36 (7 -> "7",

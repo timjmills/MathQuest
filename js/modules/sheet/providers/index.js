@@ -30,6 +30,8 @@ import './figures.js';
 import './titles.js';
 import './patterns.js';
 import './vocabulary.js';
+// lane numberline (2027-01-01): whole numbers on number lines of every size
+import './number-line.js';
 
 export { storiesFor, STORY_NOUNS, STORY_NAMES, STORY_TEMPLATES, nounFor } from './stories.js';
 export { columnAdd, lineSteps } from './addition.js';

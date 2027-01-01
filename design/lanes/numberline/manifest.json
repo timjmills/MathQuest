@@ -1,0 +1,21 @@
+{
+  "$schema": "../manifest.schema.json",
+  "version": 1,
+  "lane": "numberline",
+  "mergeOrder": 80,
+  "description": "Lane numberline (2027-01-01): number_sense:number_line_scales (build-list nl_20), the host of six number-line skills. Generator js/modules/gen-number-line.js, cell sheet/cells/scale-line.js, provider sheet/providers/number-line.js. Code ZR (ws-code-tail 2027-01-01). Its five presets are added in the next step.",
+  "skills": [
+    {
+      "key": "number_sense:number_line_scales",
+      "entry": { "v": "number_line_scales", "l": "Numbers on a Number Line" },
+      "code": "ZR",
+      "grade": "M",
+      "printSize": "wide",
+      "standards": { "ccss": ["2.MD.B.6", "1.NBT.A.1", "2.NBT.A.1"], "ee": ["M.EE.2.MD.6", "M.EE.1.NBT.1", "M.EE.2.NBT.1"] },
+      "wrm": ["Y1.B6.S6", "Y1.B12.S4", "Y2.B1.S9", "Y2.B1.S10", "Y3.B1.S3"],
+      "terms": ["numbers on a number line", "number line any scale", "read a number line", "number line to 50", "number line to 100", "what number is the arrow pointing to", "missing numbers on a number line", "label a number line", "number line in 10s", "scale on a number line", "what is one space worth", "number line to 100000"],
+      "concepts": ["number_line"],
+      "generatorCategory": "number_line"
+    }
+  ]
+}

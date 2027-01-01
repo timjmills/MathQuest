@@ -17,3 +17,5 @@ Start: 2027-01-01 00:30 UTC (brief pushed).
 |---|---|---|---|---|
 
 ## Log
+- 00:42 UTC 2027-01-01: first build commit (generator, drawing, provider, option values, judge).
+- 00:42 UTC: maths green. ws-maths-first 6,400 items, every key worked out again from the drawing at M and L; 7,776 items over every task x numbers-to x line x labels, 0 faults; a planted wrong key (+ one space) fails.

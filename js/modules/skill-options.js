@@ -4112,6 +4112,61 @@ const LF_ALGEBRA_OPTIONS = {
 Object.assign(SKILL_OPTIONS, LF_ALGEBRA_OPTIONS);
 // ---- end lf-algebra
 
+// ===========================================================================
+// lane numberline (2027-01-01) · APPEND ONLY · number_sense:number_line_scales
+// ===========================================================================
+// Read by js/modules/gen-number-line.js. Keys: lineTask 6G, lineSpan 6H, lineHelp 6I; `band` is B, `ticks` 2E. The presets
+// (to 20, to 1,000, to 10,000, to 1,000,000, estimate) are these options' values (skill-presets.js). Card: design/cards/scale-line.
+const NUMBERLINE_OPTIONS = {
+    'number_sense:number_line_scales': [
+        {
+            id: 'lineTask', label: 'What to do', type: 'set', default: ['read'], group: 'difficulty',
+            values: [
+                { v: 'read', l: 'Write the number at the arrow' },
+                { v: 'missing', l: 'Write the missing numbers' },
+                { v: 'mark', l: 'Mark the number (draw the arrow)' },
+                { v: 'estimate', l: 'Estimate (only the ends are numbered)' },
+            ],
+            addsDrawingValues: ['missing', 'mark', 'estimate'],
+            helpShort: 'Tick one, or more to mix them on a page.',
+            help: 'Write: an arrow points at a mark, the pupil writes its number. Missing: two or three numbers under the line are boxes. Mark: a number is given, the pupil draws the arrow. '
+                + 'Estimate: no marks between the ends; any number within one tenth of the line is right, and the key prints the range.',
+        },
+        {
+            id: 'band', label: 'Numbers to', type: 'enum', default: 100, group: 'difficulty',
+            values: [
+                { v: 10, l: '10' }, { v: 20, l: '20' }, { v: 50, l: '50' }, { v: 100, l: '100' }, { v: 1000, l: '1,000' },
+                { v: 10000, l: '10,000' }, { v: 100000, l: '100,000' }, { v: 1000000, l: '1,000,000' }, { v: 10000000, l: '10,000,000' },
+            ],
+            help: 'The biggest number on any line of the page.',
+        },
+        {
+            id: 'lineSpan', label: 'The line', type: 'set', default: ['whole', 'part'], group: 'difficulty',
+            values: [
+                { v: 'whole', l: 'From 0 to the top number' },
+                { v: 'part', l: 'A part (one ten, hundred or thousand to the next)' },
+                { v: 'parts', l: '4 or 5 spaces (25s, 20s, 250s)' },
+            ],
+            helpShort: 'What one space is worth follows from the line.',
+            help: 'To 100: the whole line goes 0, 10, 20 … 100; a part goes from one ten to the next in ones (30 to 40). To 1,000: the whole line goes in hundreds, a part in tens. '
+                + 'To 20: 21 marks in ones. 4 or 5 spaces: the pupil has to work out a space that is not 1, 10 or 100. An estimate uses a whole line or a part.',
+        },
+        {
+            id: 'ticks', label: 'Numbers on the line', type: 'enum', default: 'one', group: 'support',
+            values: [{ v: 'one', l: 'Every mark (as many as fit)' }, { v: 'some', l: 'Every 5th mark' }, { v: 'ends', l: 'Only the two ends' }],
+            help: 'Which marks carry a number. The marks never move. The number the pupil has to find is never printed. Long numbers are written at every 2nd mark so they stay big. Estimate lines number only the ends.',
+        },
+        {
+            id: 'lineHelp', label: 'Hint', type: 'enum', default: 'none', group: 'support',
+            values: [{ v: 'none', l: 'None' }, { v: 'space', l: 'One space = __' }, { v: 'half', l: 'Halfway marked' }],
+            help: 'One space = __ : a small box to write what one space is worth first (working, not marked). Halfway: the middle of the line is named. An estimate line always uses halfway. '
+                + 'Model and Guided pages show the hint by themselves; a test never does.',
+        },
+    ],
+};
+Object.assign(SKILL_OPTIONS, NUMBERLINE_OPTIONS);
+// ---- end numberline
+
 /** The option definitions for a skill: its own, then the measured ones, then the universal ones. */
 export function optionsFor(categoryId, skillId) {
     const pre = _presetDefs(categoryId, skillId, optionsFor);

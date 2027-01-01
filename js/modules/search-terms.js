@@ -351,6 +351,7 @@ export const CONCEPT_RULES = [
     [/^algebra:(multi_step_word(_plain)?|two_step_\w+)$/, ['two_step', 'word_problems']],
     [/^vocabulary:vocab_grade_pictures$/, ['vocabulary']],
     [/^vocabulary:vocab_pick3_words$/, ['vocabulary']],
+    [/^number_sense:number_line_scales$/, ['number_line']],
 ];
 
 /* ================================================================= hand-written terms */
@@ -674,6 +675,7 @@ export const SKILL_TERMS = {
     'patterns:follow_given_rule': ['follow a given rule', 'follow the rule', 'extend a number pattern', 'use the rule', 'given rule pattern', 'continue the pattern from the rule', 'start at 3 add 4', 'rule add each time', 'generate a number pattern', 'next numbers in the pattern'],
     'vocabulary:vocab_grade_pictures': ['vocabulary pictures', 'match 3 pictures', 'match the word to the picture', 'write the letter of the picture', 'picture word match', 'lesson vocabulary', 'picture vocabulary', 'match words and pictures'],
     'vocabulary:vocab_pick3_words': ['one picture three words', '1 picture 3 words', 'word bank picture', 'copy the word for the picture', 'name the picture vocabulary', 'which word is the picture'],
+    'number_sense:number_line_scales': ['numbers on a number line', 'number line any scale', 'read a number line', 'number line to 50', 'number line to 100', 'what number is the arrow pointing to', 'missing numbers on a number line', 'label a number line', 'number line in 10s', 'scale on a number line', 'what is one space worth', 'number line to 100000'],
 };
 
 /* ================================================================= misspellings */

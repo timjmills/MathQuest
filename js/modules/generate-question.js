@@ -32,6 +32,8 @@ import { poolMemberOptions } from './skill-options-pools.js';
 import { queueUsesInPlay } from './skill-option-store.js';
 // lane lf-algebra (2026-11-07): notice_patterns and growing_shape_patterns (skillCategoryOverride -> 'patterns_notice').
 import { generatePatternsNotice } from './gen-patterns-notice.js';
+// lane numberline (2027-01-01): number_line_scales (skillCategoryOverride -> 'number_line').
+import { generateNumberLine } from './gen-number-line.js';
 
 // P12: "What the items ask" (`forms` with a `variantKey`, skill-options.js formsOption). When the
 // teacher has ticked some of a skill's item forms, pickVariant() for that key deals only those,
@@ -850,6 +852,7 @@ function generateResolvedQuestion() {
         'build_expr_addsub': 'operations',
         'notice_patterns': 'patterns_notice',
         'growing_shape_patterns': 'patterns_notice',
+        'number_line_scales': 'number_line',
     };
     if (!forcedMappedCategory && skillCategoryOverride[mappedSkill]) {
         mappedCategory = skillCategoryOverride[mappedSkill];
@@ -899,6 +902,10 @@ function generateResolvedQuestion() {
         // lane lf-algebra (2026-11-07): the two kit-cell patterns skills (gen-patterns-notice.js)
         case "patterns_notice":
             generatePatternsNotice(q, mappedSkill);
+            break;
+        // lane numberline (2027-01-01): whole numbers on number lines of every size (gen-number-line.js)
+        case "number_line":
+            generateNumberLine(q, mappedSkill);
             break;
         case "rounding":
             generateRoundingQuestion(q, mappedSkill, helpers);
