@@ -303,7 +303,7 @@ register('pv-support', {
             const eq = String((p.base && p.base.frame) || '').replace(/_+\s*$/, '').trim();
             const eqHtml = `<div class="ws-eq pv-frame" style="font-weight:700;justify-content:center;font-size:${pt(m.digitPt)};">${esc(eq)}</div>`;
             const chart = shiftChartHTML(p.shift || {}, { size: pt(m.digitPt * 0.8), showAnswer: answered(ctx), answerText: wrongText, answerSlot: true, marks: ctx.shiftMarks || null, headPt: m.zonePt });
-            return `<div class="pv-cell">${eqHtml}<div style="text-align:center;margin:2mm 0 ${p.shift && p.shift.dp > 0 ? 2 : 1}mm;">${chart}</div></div>`;
+            return `<div class="pv-cell">${eqHtml}<div style="text-align:center;${p.shift && p.shift.dp > 0 ? 'padding:2mm 0 4mm' : 'margin:2mm 0 1mm'};">${chart}</div></div>`;
         }
         // more / less and the sort: the picture above the `pv` cell, unchanged.
         return `<div class="pv-cell">${pic}${renderCell(baseOf(p), ctx)}</div>`;
