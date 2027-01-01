@@ -186,6 +186,12 @@ export const SKILL_PRESETS = Object.freeze({
     // (lead ruling A18 as corrected, 2026-11-20: read the bars and write the mixed number AND its parts - mnTask 'name', a
     // distinct task, a preset by the 10-17 rule)
     'fractions:name_mixed_from_model': { skill: 'mixed_numbers_intro', opts: { mnTask: 'name' } },
+    // 2027-01-01 (square-cube card): each task is a lesson of its own (WRM Y5.B3.S6, Y5.B3.S7, Y6.B2.S6; 6.EE.A.1 "write");
+    // sqMax, sqHelp and sqPow stay plain options.
+    'number_theory:square_number_arrays': { skill: 'square_and_cube_numbers', opts: { sqTask: 'square' } },
+    'number_theory:cube_number_blocks': { skill: 'square_and_cube_numbers', opts: { sqTask: 'cube' } },
+    'number_theory:is_it_square': { skill: 'square_and_cube_numbers', opts: { sqTask: 'check' } },
+    'number_theory:write_as_power': { skill: 'square_and_cube_numbers', opts: { sqTask: 'power' } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */

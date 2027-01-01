@@ -4212,6 +4212,60 @@ const LF_ALGEBRA_MIXED_OPTIONS = {
 Object.assign(SKILL_OPTIONS, LF_ALGEBRA_MIXED_OPTIONS);
 // ---- end lf-algebra mixed_numbers_intro
 
+// ===========================================================================
+// square-cube card (2027-01-01) · APPEND ONLY · number_theory:square_and_cube_numbers (design/cards/square-cube)
+// ===========================================================================
+// Read by gen-number-theory.js _genSquareCube. Keys (build lane numtheory, 8P-8Z): sqTask 8P, sqMax 8Q, sqHelp 8R, sqPow 8S. Each
+// task but 'both' is ALSO a preset skill (skill-presets.js).
+SKILL_OPTIONS['number_theory:square_and_cube_numbers'] = [
+    {
+        id: 'sqTask', label: 'Task', type: 'enum', default: 'both', group: 'difficulty',
+        values: [
+            { v: 'both', l: 'Square and cube numbers together' },
+            { v: 'square', l: 'Square numbers: 4² = 4 × 4' },
+            { v: 'cube', l: 'Cube numbers: 3³ = 3 × 3 × 3' },
+            { v: 'check', l: 'Is it a square number? Yes or No' },
+            { v: 'power', l: 'Write 5 × 5 × 5 as a power' },
+        ],
+        addsDrawingValues: ['cube', 'check'],
+        helpShort: 'Find square and cube numbers from a picture, judge whether a number is square, or write a repeated product as a power.',
+        help: 'Square numbers: an array of unit squares over one number sentence. Cube numbers: a stack of unit cubes, with a box for one layer. '
+            + 'Is it a square number: a dot array and a Yes or No box. Write as a power: the pupil writes the small raised number, then the value.',
+    },
+    {
+        id: 'sqMax', label: 'Numbers up to', type: 'enum', default: 10, group: 'difficulty',
+        values: [
+            { v: 5, l: 'Squares to 5², cubes to 4³' },
+            { v: 10, l: 'Squares to 10², cubes to 5³ (6³ and 10³ only with no picture)' },
+            { v: 12, l: 'Squares to 12², cubes to 5³ (6³ and 10³ only with no picture)' },
+        ],
+        // (a page of cubes alone is the same at 10 and 12)
+        valueLock: (cur) => ((cur || {}).sqTask === 'cube' ? { 12: 'Cube numbers stop at 10³: 12 changes only the square numbers.' } : null),
+        helpShort: 'The biggest number that is multiplied by itself.',
+        help: 'A stack of cubes is never drawn past 5 × 5 × 5. The bigger cubes, 6³ and 10³, come only on problems with no picture. '
+            + 'For Is it a square number, the numbers go up to 25, 100 or 144.',
+    },
+    {
+        id: 'sqHelp', label: 'Help shown', type: 'enum', default: 'all', group: 'support',
+        values: [
+            { v: 'all', l: 'On every problem' },
+            { v: 'first', l: 'On the first two problems' },
+            { v: 'none', l: 'No help' },
+        ],
+        addsDrawingValues: ['all', 'first'],
+        helpShort: 'The help fades: when the picture goes, the pupil writes the factors.',
+        help: 'With help, the picture is drawn and the factors are printed: 4² = 4 × 4. Without it, the pupil writes the factors. '
+            + 'Write as a power has no picture: with help the big number of the power is printed; without it the pupil writes that too.',
+    },
+    {
+        id: 'sqPow', label: 'Small raised number', type: 'enum', default: 3, group: 'difficulty',
+        values: [{ v: 3, l: '2 and 3 (squares and cubes)' }, { v: 5, l: '2 to 5 (3⁴, 2⁵)' }],
+        appliesTo: (cur) => cur.sqTask === 'power', appliesBase: { sqTask: 'power' },
+        help: 'Write as a power only. How many times the number is multiplied. With 4 and 5 the big number is small: 2⁴, 2⁵, 3⁴, and 10⁴ past the first step.',
+    },
+];
+// ---- end square-cube
+
 /** The option definitions for a skill: its own, then the measured ones, then the universal ones. */
 export function optionsFor(categoryId, skillId) {
     const pre = _presetDefs(categoryId, skillId, optionsFor);
