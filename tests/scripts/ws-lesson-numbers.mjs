@@ -106,6 +106,7 @@ async function main() {
     const { generateQuestionFor } = await imp('generate-question.js');
     const W = await imp('wrm-links.js');
     const { SKILLS } = await imp('data.js');
+    const P = await imp('lessons/prereqs.js');
     console.log = log;
     const dir = path.join(ROOT, 'data/curriculum/links');
     for (const y of JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')).years) W.addCuratedYear(JSON.parse(fs.readFileSync(path.join(dir, `${y}.json`), 'utf8')));
@@ -143,6 +144,12 @@ async function main() {
         const why = breaks(claim, items);
         if (has('list')) console.log(`  ${why ? 'x' : ' '} ${id} "${l.title}" ${claim.kind} ${d.key} ${JSON.stringify(d.opts || {})}: ${why || items.map((q) => q.text.slice(0, 40)).join(' ; ')}`);
         if (why) found.push({ id, title: l.title, kind: claim.kind, skill: d.key, why });
+        // WARM-UP: a lesson on 1- or 2-digit numbers by 10 or 100 warms up on numbers of that size too (it printed 958,304)
+        if (d.key === 'placevalue:place_value_10x') {
+            const refs = P.earlierByOption ? P.earlierByOption(category, skill, d.opts) : null;
+            const big = refs && Math.max(...refs.flatMap((r) => [0, 1, 2, 3].flatMap((i) => read(generateQuestionFor({ category: r.categoryId, skill: r.skillId, opts: r.opts, seed: i + 1, itemIndex: i })).nums)));
+            if (!refs || big > 120) found.push({ id: `${id}:warm-up`, title: l.title, kind: 'WARM-UP', skill: d.key, why: refs ? `the Warm-up uses ${big}` : 'the Warm-up takes the skills listed before it, at their own size' });
+        }
     }
     const known = (() => { try { return JSON.parse(fs.readFileSync(KNOWN, 'utf8')).lessons; } catch (e) { return {}; } })();
     if (has('write-known')) {
