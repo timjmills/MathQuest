@@ -20,6 +20,7 @@ import { isTeacher, note, goQuizzes } from './teacher-quiz-ui.js';
 import { quizQuestionData } from './quiz-take.js';
 import { roleOptions } from './sheet/index.js';
 import { dealPastWindows } from './chart-giveaway.js';
+import { clickAllKey } from './page-deal.js';
 
 // ========= MODULE STATE =========
 const qb = {
@@ -878,6 +879,19 @@ export function moveQuestionToSection(fromSIdx, qIdx, toSIdx) {
 }
 
 // ========= QUESTION MANAGEMENT =========
+/** What tells two questions apart for the pupil: the words, the drawing and the answer (choices in any order). */
+function questionKey(d) {
+    const payload = d.cell && d.cell.payload;
+    return JSON.stringify([d.text, clickAllKey(d) || d.ans, payload || d.visual || '']).replace(/\bid=\\"[^"\\]*\\"|#[\w-]+/g, '');
+}
+/** A question the section does not hold yet: up to 24 draws, the last one stands when the skill has no more. */
+function dealNewQuestion(gen, others) {
+    const held = new Set(others.filter(Boolean).map(questionKey));
+    let q = dealPastWindows(gen, others);
+    for (let k = 1; k < 24 && q && held.has(questionKey(q)); k++) q = dealPastWindows(gen, others) || q;
+    return q;
+}
+
 export function addQuizQuestion(skillId) {
     addMultipleQuestions(skillId, 1);
 }
@@ -899,7 +913,7 @@ export function addMultipleQuestions(skillId, count, categoryId) {
             // "=": lf-placevalue compare r4, critic r2 N7; no other generator reads it)
             state.setPosition = section.questions.length;
             // (CROSS-GIVEAWAY on the quiz, chart_120 critic r2 N2: never the squares of a chart window already in the section)
-            const qData = dealPastWindows(() => safeGenerateQuestion(catKey, skillId), section.questions.map((x) => x.questionData));
+            const qData = dealNewQuestion(() => safeGenerateQuestion(catKey, skillId), section.questions.map((x) => x.questionData));
             if (qData) {
                 section.questions.push({
                     id: section.questions.length,
@@ -932,7 +946,7 @@ export function regenerateQuizQuestion(sectionIdx, questionIdx) {
     try {
         state.setPosition = questionIdx;
         const others = builderTest.sections[sectionIdx].questions.filter((x) => x !== q).map((x) => x.questionData);
-        const qData = dealPastWindows(() => safeGenerateQuestion(catKey, q.skillId), others);
+        const qData = dealNewQuestion(() => safeGenerateQuestion(catKey, q.skillId), others);
         if (qData) {
             q.questionData = quizQuestionData(qData);
             qbRenderSectionList();
@@ -955,7 +969,7 @@ export function duplicateQuizQuestion(sectionIdx, questionIdx) {
     if (!catKey) return;
 
     try {
-        const qData = dealPastWindows(() => safeGenerateQuestion(catKey, q.skillId), section.questions.map((x) => x.questionData));
+        const qData = dealNewQuestion(() => safeGenerateQuestion(catKey, q.skillId), section.questions.map((x) => x.questionData));
         if (qData) {
             section.questions.splice(questionIdx + 1, 0, {
                 id: section.questions.length,

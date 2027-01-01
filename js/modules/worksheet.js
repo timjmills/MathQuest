@@ -5,6 +5,7 @@ import { isOrderFreeFamily, familyBoxVerdict } from './number-family-check.js';
 import { updateSkillProgress } from './progress.js';
 import { SKILLS, isMixedMetaSkill } from './data.js';
 import { shuffle, normalizeText } from './utils.js';
+import { retryPlace, clickAllKey } from './page-deal.js';
 import { isTimeSkill, timeAnswersMatch } from './answer-check.js';
 import { openZoomModal, ZOOM_CLICK_IS_ANSWER_TYPES } from './question-render.js';
 import { generateQuestion, generateQuestionFor } from './generate-question.js';
@@ -839,7 +840,8 @@ export function initWorksheet() {
 // settles for an item that at least differs from the one just before it.
 function _wsItemKey(q) {
     if (!q) return '';
-    return plainText(q.text) + '\u0001' + String(q.ans) + '\u0001' + plainText(q.visual || '');
+    if (typeof q.dupKey === 'string' && q.dupKey) return `dup:${q.dupKey}`;   // as print-sheet.js signature()
+    return plainText(q.text) + '\u0001' + (clickAllKey(q) || String(q.ans)) + '\u0001' + plainText(q.visual || '');
 }
 const WS_K2_POOL_CATS = new Set(['counting', 'comparing', 'composing', 'counting_mixed']);
 // a kit member the SCREEN draws as its kit twin (the paper cell's static twin, or its build model):
@@ -868,7 +870,10 @@ function _wsGenerate(i) {
     // window - with other gaps it prints that card's answers - as the paper deal (chart-giveaway.js). Band 120 has six
     // windows, so a chart sheet draws more tries before it relaxes.
     const cwSeen = chartSeen(earlier);
-    const tries = kitPool ? 24 : cwSeen.size ? 48 : 12;
+    // Then 12 more tries at later places, as the paper deal does (page-deal.js retryPlace): a place whose dealt problem the
+    // sheet already holds deals it again on every seed.
+    const own = kitPool ? 24 : cwSeen.size ? 48 : 12;
+    const tries = cwSeen.size ? own : own + 12;
     for (let attempt = 0; attempt < tries; attempt++) {
         const seed = attempt === 0 ? deriveSeed(base, 'item', i) : deriveSeed(base, 'item', i, 'retry', attempt);
         let cand = null;
@@ -876,7 +881,7 @@ function _wsGenerate(i) {
             // (a chart sheet whose tries at this card's place all repeat a window draws the second half of its tries at the
             // next places of the ladder: band 120's crossing items - one in three - have only the two edge windows, and two
             // of them with cards between can find both taken; r2 N2)
-            const at = cwSeen.size && attempt >= tries / 2 ? i + 1 + (attempt % 2) : i;
+            const at = cwSeen.size ? (attempt >= tries / 2 ? i + 1 + (attempt % 2) : i) : retryPlace(i, attempt, own);
             if (cwSeen.size) setChartSheet(cwSeen);
             cand = generateQuestionFor({
                 category: state.category, skill: state.skill, opts: state.skillOptions,
