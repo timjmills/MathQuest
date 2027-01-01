@@ -1202,6 +1202,24 @@ function setsHTML() {
 }
 
 let setMenu = null;   // the id of the saved set whose ⋯ menu is open
+/** The open ⋯ menu stays in the free part of the window: right of the side menu and above the tray bar. It hangs from the
+ *  button's right edge and opens below; it hangs from the left edge, or opens above, when it would not fit that way. */
+function placeSetMenu() {
+    const m = setMenu && groot && groot.querySelector('.ts-set-menu');
+    if (!m) return;
+    m.classList.remove('is-left', 'is-up');
+    const main = document.getElementById('teacherMain'), bar = document.getElementById('tvTray');
+    const left = main ? main.getBoundingClientRect().left : 0;
+    const vh = document.documentElement.clientHeight;
+    const barTop = bar && bar.offsetHeight ? bar.getBoundingClientRect().top : vh;
+    const foot = Math.min(vh, barTop) - 4;
+    const b = m.parentElement.getBoundingClientRect(), r = m.getBoundingClientRect();
+    if (r.left < left + 4) m.classList.add('is-left');
+    if (r.bottom > foot) {
+        if (b.top - 4 - r.height >= 4) m.classList.add('is-up');
+        else window.scrollBy(0, r.bottom - foot);
+    }
+}
 // check r3 nit: the ⋯ menu closes on Escape (focus back on ⋯) and on a click outside it
 function closeSetMenu(focus) {
     if (!setMenu || !groot || !groot.isConnected) { setMenu = null; return; }
@@ -1375,7 +1393,7 @@ function gAction(act, arg, b) {
         case 'setquiz': case 'setsend': case 'setprint': case 'setedit': case 'setrename': case 'setcopy': case 'setdelete': case 'setmenu': {
             const st = setsShown[Number(arg)];
             if (!st) return;
-            if (act === 'setmenu') { setMenu = setMenu === st.id ? null : st.id; gRender(); groot.querySelector(`.ts-set[data-set-id="${CSS.escape(st.id)}"] ${setMenu ? '.ts-set-menu button' : '[data-act="setmenu"]'}`)?.focus({ preventScroll: true }); return; }
+            if (act === 'setmenu') { setMenu = setMenu === st.id ? null : st.id; gRender(); placeSetMenu(); groot.querySelector(`.ts-set[data-set-id="${CSS.escape(st.id)}"] ${setMenu ? '.ts-set-menu button' : '[data-act="setmenu"]'}`)?.focus({ preventScroll: true }); return; }
             setMenu = null;
             if (act === 'setquiz') { openSetIn(st, 'quiz'); return; }
             if (act === 'setsend') { openSetIn(st, 'share'); return; }
