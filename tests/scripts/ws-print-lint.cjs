@@ -197,6 +197,7 @@ const puppeteer = require('puppeteer');
 const { ROOT, chromePath, startServer, open, waitFor, listSkills, renderPrint, hideOverlays } = require('../lib/ws-harness.cjs');
 const { GEOM_PROBE, MIN_SEG_MM, HEAD_GAP_MM } = require('../lib/ws-geom-probe.cjs');
 const FONTS = require('../lib/ws-fonts.cjs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 
 const argv = process.argv.slice(2);
 // --jobs: while one job of a jobs file runs, its flags are read in place of the command line's
@@ -2895,9 +2896,10 @@ async function lintHtmlInSheetPage(app, html, id, mode, items = null, { pool = f
     sheet.on('response', r => { if (r.status() >= 400 && /stylesheet|font/.test(r.request().resourceType())) failed.push(`${r.status()} ${r.url()}`); });
     try {
         await sheet.setViewport({ width: 794, height: 1100, deviceScaleFactor: 1 });
-        await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' });   // same origin: relative assets resolve
+        // same origin: relative assets resolve (the legacy documents keep the app behind them)
+        if (mode === 'kit') await SHEET.openBlank(sheet, app.page.url()); else await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' });
         failed.length = 0;
-        await sheet.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
+        if (mode === 'kit') await SHEET.setSheet(sheet, html); else await sheet.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
         // a sheet linted without its own stylesheets or fonts measures nothing real
         if (failed.length) throw new Error(`the document's stylesheet / font requests failed: ${failed.slice(0, 3).join(', ')}`);
         // D1 fix r1: a multi-skill sheet's cells get the skill of the item they draw (and the saved document

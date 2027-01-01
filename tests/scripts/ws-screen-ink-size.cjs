@@ -72,6 +72,7 @@
 // --no-baseline judges raw.
 'use strict';
 const fs = require('fs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..', '..');   // the pin is read from this checkout (MQ_ROOT serves another tree)
 
@@ -808,8 +809,8 @@ async function main() {
                 let prints = []; let printTexts = [];
                 try {
                     await sh.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-                    await sh.goto(page.url(), { waitUntil: 'domcontentloaded' });
-                    await sh.setContent(doc.html, { waitUntil: 'networkidle0', timeout: 60000 });
+                    await SHEET.openBlank(sh, page.url());
+                    await SHEET.setSheet(sh, doc.html);
                     await sh.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
                     await sh.emulateMediaType('print');
                     const pr = await sh.evaluate(readDrawingsInPage, { scope: 'body', cellSel: '[data-ws-cell]', withText: true });
@@ -874,8 +875,8 @@ async function main() {
                                 const sh2 = await app.browser.newPage();
                                 try {
                                     await sh2.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-                                    await sh2.goto(page.url(), { waitUntil: 'domcontentloaded' });
-                                    await sh2.setContent(dd.html, { waitUntil: 'networkidle0', timeout: 60000 });
+                                    await SHEET.openBlank(sh2, page.url());
+                                    await SHEET.setSheet(sh2, dd.html);
                                     await sh2.emulateMediaType('print');
                                     const r2 = await sh2.evaluate(readDrawingsInPage, { scope: 'body', cellSel: '[data-ws-cell]' });
                                     renders++;

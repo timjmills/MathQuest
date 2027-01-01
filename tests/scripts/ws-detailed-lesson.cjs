@@ -36,6 +36,7 @@
 // JSON (`#v21-pool`), whose `places` list is the kit's equivalent of V22's data-item / data-rep /
 // data-row hooks (the bridge knows every dealt item and its page; the kit's cells do not carry them).
 const fs = require('fs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { ROOT, open } = require('../lib/ws-harness.cjs');
@@ -918,8 +919,8 @@ else (async () => {
         const base = app.page.url().replace(/index\.html.*$/, '');
         const sheet = await app.browser.newPage();
         await sheet.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-        await sheet.goto(app.page.url(), { waitUntil: 'domcontentloaded' });
-        await sheet.setContent(built.html, { waitUntil: 'networkidle0', timeout: 60000 });
+        await SHEET.openBlank(sheet, app.page.url());
+        await SHEET.setSheet(sheet, built.html);
         await sheet.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
         await sheet.evaluate(() => document.fonts && document.fonts.ready);
         // E2 asserts Andika 700 + 400: wait for both (bounded retry); a declared face that never arrives is ERROR, not a FAIL
