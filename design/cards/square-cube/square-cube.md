@@ -1,6 +1,6 @@
 <!-- spec-card
-{"card":"square-cube","kind":"template","template":"square-cube","families":["number_theory"],"match":{"templates":["square-cube"]},"config":"design/cards/square-cube/card.json","indexSha":"0c273008db6719f8c7750a5100ce1fa20a484a3b","bodySha":"edd989290789e720","format":2,"configSha":"15d628b58cad"}
-{"cited":"","rules":"AK-1 a0cc12 2 d4709f H13 36f579 RP-1 d529bd 81 1602ef 122 79b97e TY-25 b0a223 6 abca40 SL-2 f404d5 VQ-1 dea36a 2 f15b47 3 db17cc 4 b89965 9 0b5532 10 2ed85c SL-1 e3b064 3 f5cbcc 3a b8219f 4 911174 7 1c59c4 11 fc569a CL-4 1a96ce 5 75480a 6 102a92 INK-1 0e2b59 3 b9f1f1 4 fe5b27 5 631a6d 10 7755c0 DN-11 6fa438 22 9d3337 TY-10 4b6b7f 11a 964111 P-35 4b32c0 1 5a3076 7 aa3040 10 256ad3 21 ce35dc SCC-01 8aa70b SCC-T15 fc9373 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H5@RUBRIC b3892d H6 e90105 8 44c23b 14 395d48 15 cfa87a 16 ad15de 17 eabdac L1 4f7d0c 2 885b43 3 901e56 6 6e19d8 10 d2ca35 AX-4 2eb6c1 C1 a670d9 2 a51365 3 075ae0 4 e59efd H4 464c24 7 3d3d38 9 fd82d1 10 fbd802 11 bef034 12 2de4f7 L5 4d48a8 PG-12 8e75fd 14 64a88e PT-FRM-6 daac17 PT-FRW-5 e5cd7b 6 754eb7 PT-REV-3 d5e0d9 DN-1a 6ecf1e TY-10a 5e59f3","entries":"D%3AsqTask%3Dboth 972948 D%3AsqTask%3Dsquare 972948 D%3AsqTask%3Dcube 972948 D%3AsqTask%3Dcheck 972948 D%3AsqTask%3Dpower 972948 D%3AsqMax%3D5 972948 D%3AsqMax%3D10 972948 D%3AsqMax%3D12 972948 D%3AsqHelp%3Dall 972948 D%3AsqHelp%3Dfirst 972948 D%3AsqHelp%3Dnone 972948 D%3AsqPow%3D3 972948 D%3AsqPow%3D5 972948 D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Aopener 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Alesson 972948 D%3Arole%3Aword-problems 11baa8 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card 972948 D%3Ahost%3Aonline-worksheet 972948 D%3Ahost%3Aquiz 972948 D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
+{"card":"square-cube","kind":"template","template":"square-cube","families":["number_theory"],"match":{"templates":["square-cube"]},"config":"design/cards/square-cube/card.json","indexSha":"0c273008db6719f8c7750a5100ce1fa20a484a3b","bodySha":"34f17dfdbe32180e","format":2,"configSha":"7136e1658336"}
+{"cited":"","rules":"AK-1 a0cc12 2 d4709f H13 36f579 RP-1 d529bd 81 1602ef 122 79b97e TY-25 b0a223 6 abca40 SL-2 f404d5 VQ-1 dea36a 2 f15b47 3 db17cc 4 b89965 9 0b5532 10 2ed85c SL-1 e3b064 3 f5cbcc 3a b8219f 4 911174 7 1c59c4 11 fc569a CL-4 1a96ce 5 75480a 6 102a92 INK-1 0e2b59 3 b9f1f1 4 fe5b27 5 631a6d 10 7755c0 DN-11 6fa438 22 9d3337 TY-10 4b6b7f 11a 964111 P-35 4b32c0 1 5a3076 7 aa3040 10 256ad3 21 ce35dc SCC-01 8aa70b SCC-T15 fc9373 H1@RUBRIC bf4b29 H2@RUBRIC f5bba0 H3@RUBRIC d7f21f H5@RUBRIC b3892d H6 e90105 8 44c23b 14 395d48 15 cfa87a 16 ad15de 17 eabdac L1 4f7d0c 2 885b43 3 901e56 6 6e19d8 10 d2ca35 AX-4 2eb6c1 C1 a670d9 2 a51365 3 075ae0 4 e59efd H4 464c24 7 3d3d38 9 fd82d1 10 fbd802 11 bef034 12 2de4f7 L5 4d48a8 PG-12 8e75fd 14 64a88e PT-FRM-6 daac17 PT-FRW-5 e5cd7b 6 754eb7 PT-REV-3 d5e0d9 DN-1a 6ecf1e TY-10a 5e59f3","entries":"D%3AsqTask%3Dboth 972948 D%3AsqTask%3Dsquare 972948 D%3AsqTask%3Dcube 972948 D%3AsqTask%3Dcheck 972948 D%3AsqTask%3Dpower 972948 D%3AsqTask%3Dcubecheck 972948 D%3AsqMax%3D5 972948 D%3AsqMax%3D10 972948 D%3AsqMax%3D12 972948 D%3AsqHelp%3Dall 972948 D%3AsqHelp%3Dfirst 972948 D%3AsqHelp%3Dnone 972948 D%3AsqPow%3D3 972948 D%3AsqPow%3D5 972948 D%3Acalculator%3Dtrue 11baa8 D%3Acalculator%3Dfalse 11baa8 D%3AskipAfter%3D* 11baa8 D%3Arole%3Aindependent 972948 D%3Arole%3Amore-practice 972948 D%3Arole%3Atest 972948 D%3Arole%3Aopener 972948 D%3Arole%3Ascripted-model 972948 D%3Arole%3Aguided 972948 D%3Arole%3Aerror-analysis 972948 D%3Arole%3Areview 972948 D%3Arole%3Apre-skill-check 972948 D%3Arole%3Amixed-practice 972948 D%3Arole%3Atrue-false 972948 D%3Arole%3Areason-it 972948 D%3Arole%3Astretch 972948 D%3Arole%3Alesson 972948 D%3Arole%3Aword-problems 11baa8 D%3Arole%3Afact-rows 11baa8 D%3Arole%3Afact-probe 11baa8 D%3Ahost%3Apractice-card 972948 D%3Ahost%3Aonline-worksheet 972948 D%3Ahost%3Aquiz 972948 D%3Ahost%3Aboss 11baa8 D%3Ahost%3Arace 11baa8 D%3Ahost%3Amap 11baa8 D%3Ahost%3Amode-dark 11baa8 D%3Ahost%3Amode-bigboard 11baa8"}
 -->
 <!-- rulings
 {"v": 1, "card": "square-cube",
@@ -19,17 +19,17 @@
  {"id":"T-9.3","source":"§9.3","text":"Does a page with the picture on every problem ever deal 6³ or 10³?"},
  {"id":"T-9.4","source":"§9.4","text":"Grades?"},
  {"id":"T-9.5","source":"§9.5","text":"Exponents above 3 in the power task?"},
- {"id":"T-9.6","source":"§9.6","text":"Y5.B3.S7 in Y5.json also names recognising cube numbers; no task here asks 'Is 27 a cub..."},
+ {"id":"T-9.6","source":"§9.6","text":"Y5.B3.S7 in Y5.json also names recognising cube numbers; add the task 'Is 27 a cube num..."},
  {"id":"T-9.7","source":"§9.7","text":"Small pools (cubes to 4³ has four numbers, squares to 5² five): a short page, or a repeat?"},
  {"id":"T-9.8","source":"§9.8","text":"Working boxes (one layer, the pupil's factors): graded?"}
 ]
 }
 -->
-# Spec card: Square and cube numbers: a picture over ONE number sentence, on a new `square-cube` template (number_theory:square_and_cube_numbers, NEW, with four presets)
+# Spec card: Square and cube numbers: a picture over ONE number sentence, on a new `square-cube` template (number_theory:square_and_cube_numbers, NEW, with five presets)
 
 Generated by `node tests/scripts/ws-spec-card.mjs --template square-cube` from `design/cards/square-cube/card.json` and the repo. Do not edit by hand: edit card.json and regenerate. Builders read this card; critics keep reading the full standards and RUBRIC.
 
-ONE new skill, number_theory:square_and_cube_numbers 'Square and Cube Numbers' (WRM Y5.B3.S6, Y5.B3.S7, Y6.B2.S6; 6.EE.A.1; school grade 4). Each cell is a picture over one number sentence: an n x n array of unit squares over '4² = 4 × 4 = ___', or a stack of unit cubes over '3³ = 3 × 3 × 3 = ___' with a working box for one layer. The host deals the two together (its name's promise). Four presets: Square Numbers with Arrays, Cube Numbers with Blocks, Is It a Square Number? (a dot array, Yes or No), Write a Repeated Product as a Power ('5 × 5 × 5 = 5^[ ] = ___'). The picture is the hint that fades; when it goes, the factors become the pupil's. The sentence is structural. Paper, key and the three screen hosts are one drawing. The notation-only pages order_of_operations:square_numbers and cube_numbers stay, as related skills.
+ONE new skill, number_theory:square_and_cube_numbers 'Square and Cube Numbers' (WRM Y5.B3.S6, Y5.B3.S7, Y6.B2.S6; 6.EE.A.1; school grade 4). Each cell is a picture over one number sentence: an n x n array of unit squares over '4² = 4 × 4 = ___', or a stack of unit cubes over '3³ = 3 × 3 × 3 = ___' with a working box for one layer. The host deals the two together (its name's promise). Five presets: Square Numbers with Arrays, Cube Numbers with Blocks, Is It a Square Number? (a dot array, Yes or No), Is It a Cube Number? (a block stack, Yes or No), Write a Repeated Product as a Power ('5 × 5 × 5 = 5^[ ] = ___'). The picture is the hint that fades; when it goes, the factors become the pupil's. The sentence is structural. Paper, key and the three screen hosts are one drawing. The notation-only pages order_of_operations:square_numbers and cube_numbers stay, as related skills.
 
 ## 1. What it teaches
 
@@ -55,29 +55,30 @@ ONE new skill, number_theory:square_and_cube_numbers 'Square and Cube Numbers' (
 - cube: an n x n x n stack of unit cubes over '3³ = 3 × 3 × 3 = ___', with 'one layer 3 × 3 = [ ]' as an ungraded working box; one graded answer.
 - both (default): the two kinds on one page in even shares, in random order.
 - check: 'Is 12 a square number?' under a dot array of that many dots in its nearest-square rows (3 rows of 4); Yes / No check boxes, one answer area. Not-square numbers: 6 8 10 12 15 18 20 24, then 28 to 99, then 96 to 143.
+- cubecheck: 'Is 18 a cube number?' over a block stack in its nearest-cube layers (3 x 3 x 2 is not a cube, 3 x 3 x 3 is); Yes / No check boxes, the one graded answer. Not-cube numbers: unfinished or overfull stacks 4 12 18 32 36 48, then 50 75 80 100; with no picture also the error values 6 9 15, then 25 30. No picture: '[ ] × [ ] × [ ]' as ungraded working.
 - power: '5 × 5 × 5 = 5^[ ]' then '= ___': the exponent and the value, two graded slots; without help the base is the pupil's too.
 
 **Progression** (one new thing per step, P-1)
 
-1. 1 square with arrays to 5² -> 2 to 10² -> 3 is it a square number? -> 4 cube with blocks to 4³, then 5³ -> 5 squares and cubes together -> 6 no picture, the pupil writes the factors (and 6³, 10³) -> 7 write the power, exponents 2 and 3 -> 8 exponents to 5.
-2. Ladder (sqMax, bounds the base): 5 = squares to 5², cubes to 4³; 10 = squares to 10², cubes to 5³ (6³ and 10³ only with no picture); 12 = squares to 12², cubes as at 10. For check the numbers go to 25 / 100 / 144.
+1. 1 square with arrays to 5² -> 2 to 10² -> 3 is it a square number? -> 4 cube with blocks to 4³, then 5³ -> 5 is it a cube number? -> 6 squares and cubes together -> 7 no picture, the pupil writes the factors (and 6³, 10³) -> 8 write the power, exponents 2 and 3 -> 9 exponents to 5.
+2. Ladder (sqMax, bounds the base): 5 = squares to 5², cubes to 4³; 10 = squares to 10², cubes to 5³ (6³ and 10³ only with no picture); 12 = squares to 12², cubes as at 10. For check the numbers go to 25 / 100 / 144; for cubecheck to 64, then 125 (1000 with no picture).
 3. Structural (every item, every step): the sentence with its power, the layer box of a cube, the answer line. Hint (fades): the picture with the printed factors; on power, the printed base.
 
 ## 3. The drawing
 
-Template `square-cube` — `js/modules/sheet/cells/square-cube.js`; also A NEW DRAWING (first build at medium effort). One cell, four tasks: a picture (unit-square array / unit-cube stack / dot array / none) above one number sentence. Generator: gen-number-theory.js _genSquareCube (BUILT in phase 1); provider js/modules/sheet/providers/ (strings, workedSteps, wrongAnswer, footprint, misconceptions); screen-cell.js draws the same cell on the practice card, online worksheet and quiz. The working boxes and the '=' column follow the passed three-factor chain of cells/equation.js. Oblique stack: RP-122..
+Template `square-cube` — `js/modules/sheet/cells/square-cube.js`; also A NEW DRAWING (first build at medium effort). One cell, six tasks: a picture (unit-square array / unit-cube stack / dot array / none) above one number sentence. Generator: gen-number-theory.js _genSquareCube (BUILT in phase 1); provider js/modules/sheet/providers/ (strings, workedSteps, wrongAnswer, footprint, misconceptions); screen-cell.js draws the same cell on the practice card, online worksheet and quiz. The working boxes and the '=' column follow the passed three-factor chain of cells/equation.js. Oblique stack: RP-122..
 
 **Sizes S / M / L:** PROPOSED, fixed by the widest-first draw in phase 2. Sentence at the working digit size 22 / 28 pt (M / L), 1 em slots for × and =. Exponent 0.6 em = 13 / 17 pt (never under 10 pt), its foot above the middle of the base digit so 4² is never read as 42. Unit square 5 / 6 mm at every base, so a bigger square is a bigger picture: 5² 25 / 30 mm, 10² 50 / 60 mm, 12² 60 / 72 mm; outline 1.5 pt, unit lines 0.75 pt, white faces. Dots of check at pitch 5 / 6 mm with the 1.5 mm gap after the 5th row and column (RP-81); widest 11 x 13. Cube stack: unit edge 6 / 7 mm, oblique depth 0.4 at 30 degrees (RP-122), every visible unit edge 0.75 pt, outline 1.5 pt, white faces, the top face in the single grey; 5³ is about 41 x 36 mm (M), 48 x 42 mm (L). Layer box, factor boxes: B(2) / B(3) x (Hw + 2), 0.75 pt, slot radius 1.25 / 1.5 mm. Exponent box on paper 8 / 10 mm square, raised; on screen a 48 px target. Answer line sized for the section's longest answer (SL-2).
 
-- Payload (BUILT): {task: 'square'|'cube', n, e, value, pic: 'squares'|'cubes'|'none', factors: 'printed'|'blank', layer (cube)}; {task: 'check', N, rows, cols, pic: 'dots'|'none', yes}; {task: 'power', n, e, value, base: 'printed'|'blank'}.
-- Without a picture the cell is a chain with '=' in one column: '6² = [ ] × [ ]', '= ___'; '6³ = [ ] × [ ] × [ ]', '= [ ] × [ ]', '= ___' (the product of two factors, then the number left: 'one layer' has no meaning with no stack). Power: '5 × 5 × 5', '= 5^[ ]', '= ___'. 10 × 10 × 10 × 10 is the widest line, about 73 mm at L.
-- Capacity (PROPOSED, measured at build; content never shrinks): square and both 4 (2 x 2) at M and L at 10 and 12, 6 / 4 at 5; cube 4 / 4; check 4 / 4 at 100 and 144, 6 / 4 at 25; no picture 8 / 6; power 8 / 6. Items of like height share a row (EB-BAND: 2² beside 10² leaves a band).
+- Payload (BUILT): {task: 'square'|'cube', n, e, value, pic: 'squares'|'cubes'|'none', factors: 'printed'|'blank', layer (cube)}; {task: 'check', N, rows, cols, pic: 'dots'|'none', yes}; {task: 'cubecheck', N, rows, cols, layers, pic: 'cubes'|'none', factors: 'none'|'blank', yes}; {task: 'power', n, e, value, base: 'printed'|'blank'}.
+- Without a picture the cell is a chain with '=' in one column: '6² = [ ] × [ ]', '= ___'; '6³ = [ ] × [ ] × [ ]', '= [ ] × [ ]', '= ___' (the product of two factors, then the number left: 'one layer' has no meaning with no stack). Power: '5 × 5 × 5', '= 5^[ ]', '= ___'. Cubecheck: '[ ] × [ ] × [ ]' under the question; the key of a not-cube writes its nearest factors (18: 3 × 3 × 2) beside No. 10 × 10 × 10 × 10 is the widest line, about 73 mm at L.
+- Capacity (PROPOSED, measured at build; content never shrinks): square and both 4 (2 x 2) at M and L at 10 and 12, 6 / 4 at 5; cube and cubecheck 4 / 4; check 4 / 4 at 100 and 144, 6 / 4 at 25; no picture 8 / 6; power 8 / 6. Items of like height share a row (EB-BAND: 2² beside 10² leaves a band).
 - Item guards (BUILT): no number twice on a page while its pool has another; 1² and 1³ only after the others are used; two kinds and Yes / No dealt in even shares from a random deck, never by position; rows by columns of a not-square array turned at random; with help on the first two of a mixed page, one is a square and one a cube. A pool smaller than the page (cubes to 4³: four; drawn cubes: five; squares to 5²: five) prints a short page or repeats after all are used.
-- Answer slots: square, cube - ONE graded line; layer and factor boxes are working places (ungraded, marked as typed on screen). check - one pair of check boxes. power - ans '3, 125' (without help '5, 3, 125'), each slot graded.
+- Answer slots: square, cube - ONE graded line; layer and factor boxes are working places (ungraded, marked as typed on screen). check, cubecheck - one pair of check boxes (the three factor boxes of cubecheck are working, ungraded). power - ans '3, 125' (without help '5, 3, 125'), each slot graded.
 - Key: the same cell with the layer, factors, exponent and value written in place in key ink.
 - Say frame (model's Say: band only): '4 squared is 4 times 4. That is 16.' / '3 cubed is 3 times 3 times 3. That is 27.' / '12 dots make 3 rows of 4. 12 is not a square number.' / '5 times 5 times 5 is 5 to the power of 3.' Routine: 1 Read the big number and the small number. 2 Write the big number that many times. 3 Multiply. 4 Say it. Chant: 'The small number tells how many times.'
 - Instruction strings (contract.js, NEW in phase 2, keys already on the items): square-write 'Write the square number.'; square-cubes 'Write the cube number.'; square-cube 'Write the square or cube number.'; square-factors 'Write the factors. Then multiply.'; square-check 'Check Yes or No.'; square-power 'Write the power. Then write its value.'. iCan: 'I can find square and cube numbers.' and one for each preset.
-- Appearance (O6): none offered, for this reason: each picture IS the meaning of its task (squares for a square number, cubes for a cube number, dots to arrange for the check).
+- Appearance (O6): none offered, for this reason: each picture IS the meaning of its task (squares for a square number, cubes for a cube number, dots to arrange for the check, blocks for the cube check).
 
 ## 4. Rules that apply
 
@@ -143,13 +144,14 @@ For answer keys, `wrongAnswer`, error analysis, True or False? and Reason It (P-
 - **M-SC3** stops at one layer (cu-one-layer) — e.g. 3³: writes 9
 - **M-SC4** reads the small number as a digit (sq-digit) — e.g. 4²: reads 42
 - **M-SC5** calls any full rectangle of dots a square number (sq-rectangle) — e.g. 12 is 3 rows of 4: checks Yes
+- **M-SC7** calls any stack of full square layers a cube number (cu-any-stack) — e.g. 18 is 3 × 3 × 2: checks Yes
 - **M-SC6** swaps the base and the exponent (pow-swap) — e.g. 5 × 5 × 5: writes 3 to the power of 5
 
 ## 7. Options and presets
 
-- Options (BUILT; keys in the numtheory sub-range): sqTask 8P (both | square | cube | check | power, default both); sqMax 8Q (O2, 5 | 10 | 12, default 10); sqHelp 8R (O3, all | first | none, default all); sqPow 8S (power only: 3 = exponents 2 and 3, 5 = 2 to 5, default 3). On a page of cubes alone 12 is greyed with its reason (it deals the same as 10).
-- The 2026-10-17 check: every sqTask value but the host's default is ALSO a preset skill (Z4 square_number_arrays, Z5 cube_number_blocks, Z6 is_it_square, Z7 write_as_power; host Z3). sqMax, sqHelp and sqPow are size, support and complexity: plain.
-- Search terms (phase 2, ws-search-terms): square number, squared, square array, cube number, cubed, cube of cubes, is it square, perfect square, power, exponent, index, repeated multiplication, write as a power. order_of_operations:square_numbers keeps its first place for the bare '5 squared'.
+- Options (BUILT; keys in the numtheory sub-range): sqTask 8P (both | square | cube | check | power | cubecheck, default both); sqMax 8Q (O2, 5 | 10 | 12, default 10); sqHelp 8R (O3, all | first | none, default all); sqPow 8S (power only: 3 = exponents 2 and 3, 5 = 2 to 5, default 3). On a page of cubes alone (cube, cubecheck) 12 is greyed with its reason (it deals the same as 10).
+- The 2026-10-17 check: every sqTask value but the host's default is ALSO a preset skill (Z4 square_number_arrays, Z5 cube_number_blocks, Z6 is_it_square, Z7 write_as_power, Z8 is_it_cube; host Z3). sqMax, sqHelp and sqPow are size, support and complexity: plain.
+- Search terms (phase 2, ws-search-terms): square number, squared, square array, cube number, cubed, cube of cubes, is it square, is it a cube number, perfect square, power, exponent, index, repeated multiplication, write as a power. order_of_operations:square_numbers keeps its first place for the bare '5 squared'.
 - Pool: not added to number_theory:mixed_number_theory (a changed pool changes every saved seed).
 
 What the repo offers today (every option value, role and screen host, each with its decision) and the options and preset skills declared in the repo are listed after the Signed line (§7b, informational, not signed).
@@ -160,7 +162,7 @@ What the critic grades and the panel may show. Each live line in §7b needs one 
 
 **Option values (offeredOptionsFor)**
 
-- `sqTask=both | square | cube | check | power` — **offered** (PROPOSED) — the task; each but both is ALSO a preset skill (lead brief 2027-01-01 (square-cube card))
+- `sqTask=both | square | cube | check | power | cubecheck` — **offered** (PROPOSED) — the task; each but both is ALSO a preset skill (lead brief 2027-01-01 (square-cube card))
 - `sqMax=5 | 10 | 12` — **offered** (PROPOSED) — the number-size ladder; bounds the base (lead brief 2027-01-01 (square-cube card))
 - `sqHelp=all | first | none` — **offered** (PROPOSED) — the fading support: picture and printed factors (lead brief 2027-01-01 (square-cube card))
 - `sqPow=3 | 5` — **offered** (PROPOSED) — power only: the exponents (this card Q5 (builder's proposal))
@@ -175,7 +177,7 @@ What the critic grades and the panel may show. Each live line in §7b needs one 
 - `role:opener` — **offered** (PROPOSED) — any skill on any page type (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
 - `role:scripted-model` — **offered** (PROPOSED) — provider workedSteps to write: read the small number, write the factors, one layer (cubes), multiply, Say (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
 - `role:guided` — **offered** (PROPOSED) — provider workedSteps; picture on the Model and first tries, then the pupil writes the factors (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
-- `role:error-analysis` — **offered** (PROPOSED) — provider wrongAnswer to write: M-SC1..M-SC6, never equal to the right answer (2 × 2 = 2² has no doubling error) (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
+- `role:error-analysis` — **offered** (PROPOSED) — provider wrongAnswer to write: M-SC1..M-SC7, never equal to the right answer (2 × 2 = 2² has no doubling error) (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
 - `role:review` — **offered** (PROPOSED) — any skill on any page type (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
 - `role:pre-skill-check` — **offered** (PROPOSED) — times facts with equal factors (mult_facts) and arrays (dot_array_mult); cubes: three numbers multiplied (multiply_three_numbers) (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
 - `role:mixed-practice` — **offered** (PROPOSED) — any skill on any page type (CLAUDE.md (any skill on any page type, every page prints a key); RUBRIC scope notes 2026-09-26)
@@ -203,8 +205,8 @@ What the critic grades and the panel may show. Each live line in §7b needs one 
 Each runs as `node tests/scripts/<script> …`.
 
 - `ws-square-cube-unit.mjs` — keys worked out again from the printed words; promise, help, unique, cycle, leak. ws-maths-first does not read these sentences as printed sums
-- `ws-maths-first.mjs --skill number_theory:square_and_cube_numbers` — and the four presets
-- `ws-precritic.cjs --skill number_theory:square_and_cube_numbers --strict` — and the four presets
+- `ws-maths-first.mjs --skill number_theory:square_and_cube_numbers` — and the five presets
+- `ws-precritic.cjs --skill number_theory:square_and_cube_numbers --strict` — and the five presets
 - `ws-content-audit.cjs --skill number_theory:square_and_cube_numbers` — the name's promise
 - `ws-visual-quality.mjs --skill number_theory:square_and_cube_numbers` — VQ-REP, VQ-ONEANSWER, VQ-NOLEGACY
 - `ws-empty-band.cjs --skill number_theory:square_and_cube_numbers` — EB-BAND: small and large pictures in one grid
@@ -221,9 +223,9 @@ Each runs as `node tests/scripts/<script> …`.
 1. **Accept every role, host and option decision marked PROPOSED in section 7a?** Recommended: Yes, all as proposed.
 2. **The first ladder step for cubes: the brief bounds squares to 5² and cubes to 5³ drawn. Cubes to 4³ on that step?** Recommended: Yes: 5³ needs 25 × 5, too much for the first step, and with the same cubes at 5 and 10 the option would change nothing on a page of cubes.
 3. **Does a page with the picture on every problem ever deal 6³ or 10³?** Recommended: No: 'on every problem' stays true. They come only when the help is on the first two or off.
-4. **Grades?** Recommended: 4 for the host and the square, cube and check presets (WRM Y5); 5 for Write a Repeated Product as a Power (WRM Y6).
+4. **Grades?** Recommended: 4 for the host and the square, cube, check and cube check presets (WRM Y5); 5 for Write a Repeated Product as a Power (WRM Y6).
 5. **Exponents above 3 in the power task?** Recommended: An option (2 to 5), default 2 and 3; the 6.EE.A.1 'write' clause (3 × 3 × 3 × 3 = 3⁴) is closed by it.
-6. **Y5.B3.S7 in Y5.json also names recognising cube numbers; no task here asks 'Is 27 a cube number?'. Add it?** Recommended: Not in this build: link Y5.B3.S7 as partial with that clause named, so the gap stays visible, and propose a later preset 'Is It a Cube Number?'.
+6. **Y5.B3.S7 in Y5.json also names recognising cube numbers; add the task 'Is 27 a cube number?'?** Recommended: Yes (lead, 2027-01-01): task cubecheck and preset 'Is It a Cube Number?' (Z8), so Y5.B3.S7 closes in full.
 7. **Small pools (cubes to 4³ has four numbers, squares to 5² five): a short page, or a repeat?** Recommended: A short page where the page engine allows it; a repeat only after every number is used, never next to itself.
 8. **Working boxes (one layer, the pupil's factors): graded?** Recommended: No: ungraded working, marked as typed on screen, as in the three-factor chain. The base and exponent of a power ARE graded: they are what is asked.
 
@@ -234,13 +236,14 @@ Signed: (not yet signed)
 
 Listed from the repo at generation. The decisions are signed in §7a; `--check-signed` re-derives this listing from the repo and FAILS on any line without a decision (`[UNDECIDED]`). Not part of the signed card.
 
-**Option values (offeredOptionsFor)** (16 lines; 0 undecided)
+**Option values (offeredOptionsFor)** (17 lines; 0 undecided)
 
 - `sqTask=both` Task [difficulty], default (all 1) [offered, PROPOSED]
 - `sqTask=square` Task [difficulty] (all 1) [offered, PROPOSED]
 - `sqTask=cube` Task [difficulty] (all 1) [offered, PROPOSED]
 - `sqTask=check` Task [difficulty] (all 1) [offered, PROPOSED]
 - `sqTask=power` Task [difficulty] (all 1) [offered, PROPOSED]
+- `sqTask=cubecheck` Task [difficulty] (all 1) [offered, PROPOSED]
 - `sqMax=5` Numbers up to [difficulty] (all 1) [offered, PROPOSED]
 - `sqMax=10` Numbers up to [difficulty], default (all 1) [offered, PROPOSED]
 - `sqMax=12` Numbers up to [difficulty] (all 1) [offered, PROPOSED]
@@ -289,7 +292,7 @@ Listed from the repo at generation. The decisions are signed in §7a; `--check-s
 - `sqHelp` Help shown: all / first / none (1)
 - `sqMax` Numbers up to: 5 / 10 / 12 (1)
 - `sqPow` Small raised number: 3 / 5 (1)
-- `sqTask` Task: both / square / cube / check / power (1)
+- `sqTask` Task: both / square / cube / check / power / cubecheck (1)
 
-**Preset skills on these hosts** (`js/modules/skill-presets.js`): `number_theory:cube_number_blocks` → `number_theory:square_and_cube_numbers` {"sqTask":"cube"}; `number_theory:is_it_square` → `number_theory:square_and_cube_numbers` {"sqTask":"check"}; `number_theory:square_number_arrays` → `number_theory:square_and_cube_numbers` {"sqTask":"square"}; `number_theory:write_as_power` → `number_theory:square_and_cube_numbers` {"sqTask":"power"}
+**Preset skills on these hosts** (`js/modules/skill-presets.js`): `number_theory:cube_number_blocks` → `number_theory:square_and_cube_numbers` {"sqTask":"cube"}; `number_theory:is_it_cube` → `number_theory:square_and_cube_numbers` {"sqTask":"cubecheck"}; `number_theory:is_it_square` → `number_theory:square_and_cube_numbers` {"sqTask":"check"}; `number_theory:square_number_arrays` → `number_theory:square_and_cube_numbers` {"sqTask":"square"}; `number_theory:write_as_power` → `number_theory:square_and_cube_numbers` {"sqTask":"power"}
 <!-- /informational -->

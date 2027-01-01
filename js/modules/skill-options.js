@@ -4226,11 +4226,12 @@ SKILL_OPTIONS['number_theory:square_and_cube_numbers'] = [
             { v: 'cube', l: 'Cube numbers: 3³ = 3 × 3 × 3' },
             { v: 'check', l: 'Is it a square number? Yes or No' },
             { v: 'power', l: 'Write 5 × 5 × 5 as a power' },
+            { v: 'cubecheck', l: 'Is it a cube number? Yes or No' },
         ],
-        addsDrawingValues: ['cube', 'check'],
-        helpShort: 'Find square and cube numbers from a picture, judge whether a number is square, or write a repeated product as a power.',
+        addsDrawingValues: ['cube', 'check', 'cubecheck'],
+        helpShort: 'Find square and cube numbers from a picture, judge whether a number is square or a cube, or write a repeated product as a power.',
         help: 'Square numbers: an array of unit squares over one number sentence. Cube numbers: a stack of unit cubes, with a box for one layer. '
-            + 'Is it a square number: a dot array and a Yes or No box. Write as a power: the pupil writes the small raised number, then the value.',
+            + 'Is it a square number: a dot array and a Yes or No box. Is it a cube number: a stack of cubes and a Yes or No box. Write as a power: the pupil writes the small raised number, then the value.',
     },
     {
         id: 'sqMax', label: 'Numbers up to', type: 'enum', default: 10, group: 'difficulty',
@@ -4240,10 +4241,10 @@ SKILL_OPTIONS['number_theory:square_and_cube_numbers'] = [
             { v: 12, l: 'Squares to 12², cubes to 5³ (6³ and 10³ only with no picture)' },
         ],
         // (a page of cubes alone is the same at 10 and 12)
-        valueLock: (cur) => ((cur || {}).sqTask === 'cube' ? { 12: 'Cube numbers stop at 10³: 12 changes only the square numbers.' } : null),
+        valueLock: (cur) => (['cube', 'cubecheck'].includes((cur || {}).sqTask) ? { 12: 'Cube numbers stop at 10³: 12 changes only the square numbers.' } : null),
         helpShort: 'The biggest number that is multiplied by itself.',
         help: 'A stack of cubes is never drawn past 5 × 5 × 5. The bigger cubes, 6³ and 10³, come only on problems with no picture. '
-            + 'For Is it a square number, the numbers go up to 25, 100 or 144.',
+            + 'For Is it a square number, the numbers go up to 25, 100 or 144; for Is it a cube number, up to 64 or 125 with a picture and 1000 without.',
     },
     {
         id: 'sqHelp', label: 'Help shown', type: 'enum', default: 'all', group: 'support',
@@ -4254,7 +4255,7 @@ SKILL_OPTIONS['number_theory:square_and_cube_numbers'] = [
         ],
         addsDrawingValues: ['all', 'first'],
         helpShort: 'The help fades: when the picture goes, the pupil writes the factors.',
-        help: 'With help, the picture is drawn and the factors are printed: 4² = 4 × 4. Without it, the pupil writes the factors. '
+        help: 'With help, the picture is drawn and the factors are printed: 4² = 4 × 4. Without it, the pupil writes the factors, or judges from the number alone. '
             + 'Write as a power has no picture: with help the big number of the power is printed; without it the pupil writes that too.',
     },
     {

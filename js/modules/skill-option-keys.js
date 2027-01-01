@@ -276,7 +276,7 @@ export const MULTI_KEYS = Object.freeze({
     wpBar: '8C',         // a bar model with blank labels under the story
     // NEXT FREE IN BLOCK 8: 8D.
     // Build lane numtheory (sub-range 8P-8Z): number_theory:square_and_cube_numbers (square-cube card, 2027-01-01)
-    sqTask: '8P',        // the task: both (squares and cubes) / square / cube / check (is it square?) / power (write the power)
+    sqTask: '8P',        // the task: both (squares and cubes) / square / cube / check (is it square?) / power (write the power) / cubecheck (is it a cube?)
     sqMax: '8Q',         // the biggest base: 5 / 10 / 12
     sqHelp: '8R',        // the help that fades: on every problem / the first two / none
     sqPow: '8S',         // power only: exponents 2 and 3 / 2 to 5
@@ -353,7 +353,7 @@ export const VALUE_TOKENS = Object.freeze({
     mnDenoms: Object.freeze({ 'halves-quarters': 'H', 'to-8': 'E' }),
     mnForm: Object.freeze({ diagram: 'D', eq: 'E' }),
     // square-cube card (2027-01-01): number_theory:square_and_cube_numbers
-    sqTask: Object.freeze({ both: 'B', square: 'S', cube: 'C', check: 'K', power: 'P' }),
+    sqTask: Object.freeze({ both: 'B', square: 'S', cube: 'C', check: 'K', power: 'P', cubecheck: 'U' }),
     sqHelp: Object.freeze({ all: 'A', first: 'F', none: 'N' }),
     // lane lf-vocab (2026-11-07)
     vocabTask: Object.freeze({ match3: 'M', pick3: 'P' }),

@@ -192,6 +192,7 @@ export const SKILL_PRESETS = Object.freeze({
     'number_theory:cube_number_blocks': { skill: 'square_and_cube_numbers', opts: { sqTask: 'cube' } },
     'number_theory:is_it_square': { skill: 'square_and_cube_numbers', opts: { sqTask: 'check' } },
     'number_theory:write_as_power': { skill: 'square_and_cube_numbers', opts: { sqTask: 'power' } },
+    'number_theory:is_it_cube': { skill: 'square_and_cube_numbers', opts: { sqTask: 'cubecheck' } },
 });
 
 /** The host a preset opens, or null when the pair is not a preset. */
