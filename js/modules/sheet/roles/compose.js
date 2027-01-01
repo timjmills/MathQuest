@@ -399,6 +399,8 @@ export function answerPlace(id, correct, it = null, others = []) {
     // (lane numberline: a "draw the arrow" item prints its number; "The answer is __" would only have it copied, H16)
     if (it && it.template === 'scale-line' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'mark') return { kind: 'none', slots: {}, parts: null };
     const parts = answerListOf(correct);
+    // (a number line's numbers print with the commas the line itself carries: 3,000,000)
+    const show = (v) => (it && it.template === 'scale-line' && /^\d{4,}$/.test(String(v)) ? Number(v).toLocaleString('en-US') : v);
     // numbers joined by unit words ("2 hundreds 9 tens 7 ones"): a line a number, its word printed after it - one value a
     // line (critic precritic r2: unit_form Reason It key wrote the whole unit form on one 2-digit line, off the cell)
     const tok = String(correct).trim().split(/(\d[\d,.]*)/);
@@ -415,9 +417,9 @@ export function answerPlace(id, correct, it = null, others = []) {
     // (a word answer's line may drop under "The answer is" in a narrow response column - identify Reason It at L)
     // (a number line holds the longer of the right and the wrong answer - sized to the right one, a 2-digit line ruled out a shown
     // 141 against 29: critic r6d E1; ws-roles-unit LINE-TELL)
-    if (!parts) return Object.assign({ kind: 'one', slots: { [id]: correct }, parts: null, digits: Math.max(width(correct), ...(others || []).filter((v) => v !== undefined && v !== null && v !== '').map(width)) }, width(correct) === 6 && !/[0-9]/.test(String(correct)) ? { word: true } : {});
+    if (!parts) return Object.assign({ kind: 'one', slots: { [id]: show(correct) }, parts: null, digits: Math.max(width(correct), ...(others || []).filter((v) => v !== undefined && v !== null && v !== '').map(width)) }, width(correct) === 6 && !/[0-9]/.test(String(correct)) ? { word: true } : {});
     const slots = {};
-    parts.forEach((v, i) => { slots[`${id}-${i}`] = v; });
+    parts.forEach((v, i) => { slots[`${id}-${i}`] = show(v); });
     // LIST-HOMOGENEOUS (lf-roles critic r2 N1): a list whose LAST part is another kind - a count row's rule after its missing
     // terms ("13, 15, 17, 19, 21, 2") - names that part with the item's own words ("Rule: add [ ] each time."), never a sixth
     // unlabelled blank

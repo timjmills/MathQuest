@@ -198,6 +198,8 @@ export function lineFaults(q, page, key) {
         const k = arrows(key); if (k.length !== 1 || !near(k[0], given[0])) bad.push(`asks for ${given[0]}, the key's arrow is at ${k.length ? Math.round(at(k[0])) : 'nowhere'}`);
         if (want[0] !== given[0]) bad.push(`asks for ${given[0]}, the answer is ${want[0]}`);
         if (labels.some((l) => l.v === want[0])) bad.push(`the number ${want[0]} is printed under the line`);
+        // (the one mark with no numeral in a full row IS the answer: nothing to count)
+        const bare = ticks.filter((t) => !labels.some((l) => Math.abs(l.x - t) < 0.02)); if (ticks.length > 3 && bare.length === 1) bad.push(`${want[0]} stands at the only mark with no number: the gap gives the answer`);
         return bad;
     } else {
         const x = arrows(page); if (x.length !== 1) return [...bad, `${x.length} arrows on the line`];
@@ -209,7 +211,7 @@ export function lineFaults(q, page, key) {
         if (open && q.acceptRange) {
             const tenth = Math.abs(at(ticks[1]) - at(ticks[0])) / 10, r = q.acceptRange;
             if (Math.abs(r[0] - (want[0] - tenth)) > slack || Math.abs(r[1] - (want[0] + tenth)) > slack) bad.push(`accepts ${r.join(' to ')}, one tenth each side of ${want[0]} is ${want[0] - tenth} to ${want[0] + tenth}`);
-            const note = all(/class="sl-range"[^>]*>([\d,]+) to ([\d,]+) is right/g, key)[0]; if (!note || n(note[0]) !== r[0] || n(note[1]) !== r[1]) bad.push('the key page does not print the accepted range');
+            const note = all(/class="sl-range"[^>]*>([\d,]+) to(?: |<br>)([\d,]+) is right/g, key)[0]; if (!note || n(note[0]) !== r[0] || n(note[1]) !== r[1]) bad.push('the key page does not print the accepted range');
         }
     }
     for (const v of want) if (shown.includes(v)) bad.push(`the answer ${v} is printed on the page`);
@@ -249,7 +251,7 @@ function selfTest() {
     const M = (x, v) => L(T10, [[10, '0'], [160, '100']], `<line x1="${x}" data-sl-lead="1"/>`); eq('line: a missing number', F(40, M(70)), false); eq('line: a wrong missing number', F(50, M(70)), true);
     const E = L([10, 160], [[10, '0'], [160, '100']], AR(115)), EK = (a, b) => `${E}${BX(70)}<span class="sl-range">${a} to ${b} is right</span>`;
     eq('line: an estimate', F(70, E, EK(60, 80), [60, 80]), false); eq('line: a range too wide', F(70, E, EK(50, 90), [50, 90]), true); eq('line: an estimate with no range', F(70, E, EK(60, 80)), true);
-    const G = L(T10, [[10, '0'], [160, '100']]) + '<div class="sl-num">70</div>'; eq('line: draw the arrow', F(70, G, G + AR(115)), false); eq('line: the key draws it one mark off', F(70, G, G + AR(130)), true);
+    const G = L(T10, [[10, '0'], [160, '100']]) + '<div class="sl-num">70</div>'; eq('line: draw the arrow', F(70, G, G + AR(115)), false); eq('line: the only gap in a full row is the answer', F(70, L(T10, T10.map((x, i) => [x, String(i * 10)]).filter(([, v]) => v !== '70')) + '<div class="sl-num">70</div>', L(T10, [[10, '0'], [160, '100']], AR(115))), true); eq('line: the key draws it one mark off', F(70, G, G + AR(130)), true);
     say(bad.length ? bad.map((b) => `  ${b}`).join('\n') : ''); say(`${TOOL} --self-test: ${bad.length ? `FAIL (${bad.length} of ${n})` : `OK (${n} cases)`}`);
     process.exit(bad.length ? 1 : 0);
 }

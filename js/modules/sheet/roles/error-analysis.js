@@ -796,7 +796,7 @@ export function prepare(it, info = {}) {
         // in their own width, and its judgement column is already one place a column)
         const workMm = Number((it.footprint && (it.footprint.inkWMm || it.footprint.wMm)) || fp0.wMm) || 0;
         if (Number(o.fixW) > 0 && it.template === 'chartwindow' && fix && (Number(o.cols) || 1) === 1 && workMm + 6 + Number(o.fixW) <= cellIn + 4) fix = fix.replace(/^<span class="([^"]*mq-fixslot[^"]*)"/, `<span class="$1" style="min-width:${Number(o.fixW).toFixed(1)}mm;justify-content:flex-start"`);
-        const below = kind === 'redo';
+        const below = kind === 'redo' || (kind === 'draw' && it.template === 'scale-line');   // (a whole line to draw on: under the boxes, at the cell's full width)
         const judge = judgeGroup('ea-judge', `${checkLine('ea-ok', JUDGE_LABELS.correct, c, key, { graded: false })}`
             + `<span class="mq-fixrow">${checkLine('ea-fix', JUDGE_LABELS.fixIt, c, key, { graded: false })}${below ? '' : fix}</span>`);
         // An item with its own answer column (a graph and its question): the judgement goes under

@@ -76,6 +76,13 @@ export function shownTicks(p, all = false) {
     if (p.task !== 'estimate') for (const k of [1, 2, 5]) if (p.every && k >= p.every && p.n % k === 0 && fits(set(k))) { s = set(k); break; }
     if (all) return s;
     const hide = new Set(p.task === 'missing' ? p.blanks : [p.at]);
+    // "Draw an arrow to the number": one gap in a full row of numerals would BE the answer (L-LEAK). Other marks lose their numeral
+    // too, chosen from the line and the place, so the pupil counts spaces to find it.
+    if (p.task === 'mark' && p.every === 1 && s.includes(p.at)) {
+        const rest = s.filter((i) => i !== 0 && i !== p.n && i !== p.at);
+        const more = rest.length >= 6 ? 3 : rest.length >= 2 ? 1 : 0;
+        for (let k = 0, j = (p.at * 2 + 1) % (rest.length || 1); k < more; k++) { hide.add(rest[j]); rest.splice(j, 1); j = (j + 2) % (rest.length || 1); }
+    }
     return s.filter((i) => !hide.has(i));
 }
 
@@ -196,7 +203,7 @@ function render(p, ctx) {
             // the range stands beside the box, on the side with room: out of the flow, so the key keeps the page's rows
             const right = X(p.at) < W / 2;
             const edge = n2((Math.max(boxW / 2, Math.min(W - boxW / 2, X(p.at))) + (right ? 1 : -1) * (boxW / 2 + 2)) / W * 100);
-            note = `<span class="sl-range" data-ws-note="range" style="position:absolute;top:50%;${right ? `left:${edge}%` : `right:${n2(100 - edge)}%`};transform:translateY(-50%);font-size:${P(ctx, textPt(ctx))};white-space:nowrap;color:${INK};">${fmtN(p.range[0])} to ${fmtN(p.range[1])} is right</span>`;
+            note = `<span class="sl-range" data-ws-note="range" style="position:absolute;top:50%;${right ? `left:${edge}%` : `right:${n2(100 - edge)}%`};transform:translateY(-50%);font-size:${P(ctx, textPt(ctx))};white-space:nowrap;line-height:1.25;text-align:left;color:${INK};">${fmtN(p.range[0])} to${p.digits > 4 ? '<br>' : ' '}${fmtN(p.range[1])} is right</span>`;
         }
         body = row(box('answer', p.at, shownVal('answer', v), v, 'blank') + note) + svg;
     }
@@ -211,7 +218,7 @@ function render(p, ctx) {
         body += `<div class="sl-space" data-ws-hint="fade" style="display:flex;justify-content:center;align-items:center;gap:${L(ctx, 2)};margin-top:${L(ctx, 2)};font-size:${P(ctx, textPt(ctx))};font-weight:700;line-height:1;"><span>One space =</span>${slot}</div>`;
     }
     // (several kinds of task on one page: each cell says its own; on screen the card's instruction line says it)
-    if (p.mixed && !twin && !model && !p.gapMm) body = `<div class="sl-do" style="font-size:${P(ctx, textPt(ctx))};line-height:1.2;text-align:left;padding-left:${L(ctx, 6)};margin-bottom:${L(ctx, 2)};">${esc(DO[p.task])}</div>${body}`;
+    if (p.mixed && !twin && !model && !p.gapMm && !p.statement) body = `<div class="sl-do" style="font-size:${P(ctx, textPt(ctx))};line-height:1.2;text-align:left;padding-left:${L(ctx, 6)};margin-bottom:${L(ctx, 2)};">${esc(DO[p.task])}</div>${body}`;
     const join = p.task === 'missing' ? ' data-mq-join=", "' : '';
     return root(ctx, `sl-cell sl-${p.task}`, `<div class="sl" style="width:${L(ctx, W)};max-width:100%;margin:0 auto;">${body}</div>`, { attrs: ` data-read${join}` });
 }
