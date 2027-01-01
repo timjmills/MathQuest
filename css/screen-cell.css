@@ -2112,14 +2112,14 @@ html body .mq-scell .mq-cellbox:has(> input.ib-cell.mq-active-box:is(.mq-live-wr
    tapped word lands there), so the line is its next answer box: before an answer it carries the O-1 next outline through the
    same switch (--mq-next-*); the word pills stay plain. After a tap (a pill pressed) or once judged (.mq-vfb) it has none -
    a wrong word's line keeps its red outline. Screen hosts only; additive. ws-next-box NB7. */
-html body :is(#gameView #questionCard #questionPaper, #worksheetView .problem-card.mq-active-problem, #quizTakeView .qt-question-card) .mq-vp:not(.mq-vfb):not(:has(button[data-mq-choice][aria-pressed="true"])) .mq-vp-line {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView .problem-card.mq-active-problem, #quizTakeView .qt-question-card, .mq-lp-qhost) .mq-vp:not(.mq-vfb):not(:has(button[data-mq-choice][aria-pressed="true"])) .mq-vp-line {
     background-color: var(--mq-next-fill) !important;
     box-shadow: inset 0 0 0 var(--mq-next-w) var(--mq-next-color), inset 0 0 0 var(--mq-next-ring) var(--mq-next-glow) !important;
     border-radius: 2px;
     animation: mq-next-switch-pulse 1.4s ease-in-out infinite !important;
 }
 @media (prefers-reduced-motion: reduce) {
-    html body :is(#gameView #questionCard #questionPaper, #worksheetView .problem-card.mq-active-problem, #quizTakeView .qt-question-card) .mq-vp:not(.mq-vfb):not(:has(button[data-mq-choice][aria-pressed="true"])) .mq-vp-line {
+    html body :is(#gameView #questionCard #questionPaper, #worksheetView .problem-card.mq-active-problem, #quizTakeView .qt-question-card, .mq-lp-qhost) .mq-vp:not(.mq-vfb):not(:has(button[data-mq-choice][aria-pressed="true"])) .mq-vp-line {
         animation: none !important; --mq-next-ring: var(--mq-next-w); --mq-next-fill: var(--mq-next-fill-a);
     }
 }
@@ -2130,10 +2130,10 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView .problem-ca
 /* lf-vocab r10 (critic r9 #1): a picture-vocabulary letter box judged wrong keeps its red dashed edge when it is focused - the
    host's black / purple focus outline never covers it - and its box carries no next ring or pulse (the box's :focus-within).
    Screen hosts only; additive. ws-next-box NB8. */
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-vm .mq-vm-box > input.mq-live-wrong.mq-live-wrong:is(:focus, :focus-visible) {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-vm .mq-vm-box > input.mq-live-wrong.mq-live-wrong:is(:focus, :focus-visible) {
     outline: 3px dashed var(--mq-box-bad) !important; outline-offset: -3px !important; box-shadow: none !important;
 }
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-vm .mq-vm-box.mq-vm-box:has(> input.mq-live-wrong) {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-vm .mq-vm-box.mq-vm-box:has(> input.mq-live-wrong) {
     box-shadow: none !important; animation: none !important;
 }
 /* lf-vocab r12 (critic r11 #4): a wrong vocab slot shows no text caret, on every host (additive) */
@@ -2190,7 +2190,7 @@ html body .mq-wscard .mq-scell .k2-chart:not(.k2-chart-ten) td input.mq-cellslot
    transparent padding around the drawn interior, pulled out of the layout by an equal negative margin (the kit line-slot rule's
    pattern). Every fill (white, the next-box yellow, green / red) is clipped to the drawn interior, and every ring is an outline
    set back by the padding onto it. ADDITIVE. ws-phone-card TOUCH-TARGET is the check (every host at 390). */
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot {
     --mq-tp: 4px;
     box-sizing: border-box !important; flex: none !important;
     width: calc(100% + 2 * var(--mq-tp)) !important; min-width: 48px !important; max-width: none !important;
@@ -2199,11 +2199,11 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
     background-clip: content-box !important; background-origin: content-box !important;
     box-shadow: none !important; outline: none;
 }
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot:is(:focus, :focus-visible):not(.mq-live-wrong):not(.mq-wd-empty):not(.mq-wrong-digit) {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot:is(:focus, :focus-visible):not(.mq-live-wrong):not(.mq-wd-empty):not(.mq-wrong-digit):not([data-mq-lp="bad"]) {
     box-shadow: none !important; background-color: var(--mq-next-fill, #fff) !important;
     outline: var(--mq-next-w, 4px) solid var(--mq-next-color, #1565d8) !important; outline-offset: calc(0px - var(--mq-next-w, 4px) - var(--mq-tp)) !important;
 }
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot.mq-active-box:not(.mq-live-wrong):not(.mq-wd-empty):not(.mq-wrong-digit) {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot.mq-active-box:not(.mq-live-wrong):not(.mq-wd-empty):not(.mq-wrong-digit):not([data-mq-lp="bad"]) {
     box-shadow: none !important; background-color: var(--mq-next-fill, #fff) !important;
     outline: var(--mq-next-w, 4px) solid var(--mq-next-color, #1565d8) !important; outline-offset: calc(0px - var(--mq-next-w, 4px) - var(--mq-tp)) !important;
 }
@@ -2214,7 +2214,7 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
    black focus outline, as a column stack's carry boxes do. (F4) the 44 px boxes sat on a 47 px pitch, so the 48 px touch boxes overlapped 1 px and a tap on a box's right edge
    focused its neighbour: a column-work grid that holds answer boxes on a screen host opens its column gap to >= 4 px (pitch
    >= 48). The drawn boxes keep their size. ws-phone-card FOCUS-RING and TOUCH-UNIQUE are the checks. ADDITIVE. */
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-wwcols:has(> * > .mq-wwans[data-mq-cell]) {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-wwcols:has(> * > .mq-wwans[data-mq-cell]) {
     column-gap: max(4px, var(--mq-wwgap, 0px)) !important;
 }
 
@@ -2230,10 +2230,10 @@ html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeV
    margin (nothing drawn moves), and the input is lifted above later neighbours in hit-testing order (position:relative +
    z-index, no offsets). ADDITIVE. ws-phone-card TOUCH-HIT (real page.mouse.click 1 px inside the edge midpoints and corners of
    every typed box's touch area) is the check. */
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-wwans.mq-wwans[data-mq-cell] > input.mq-cellslot.mq-cellslot {
     position: relative !important; z-index: 2 !important;
 }
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) div[style*="overflow-x:auto"]:has(.mq-wwans[data-mq-cell] > input.mq-cellslot) {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) div[style*="overflow-x:auto"]:has(.mq-wwans[data-mq-cell] > input.mq-cellslot) {
     padding: 8px !important; margin: -8px !important; max-width: calc(100% + 16px) !important;
 }
 
@@ -2298,7 +2298,7 @@ html body.student-mode :is(#gameView, #mapSessionView) #questionCard#questionCar
 }
 html body #questionCard .mq-hint-inline :is(.mq-hint-inline-btn, .mq-hint-inline-got, .hint-speak-btn),
 html body #questionCard button.mq-lw-speak { min-height: 48px !important; min-width: 48px !important; box-sizing: border-box; }
-html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, body > .zoom-overlay .zoom-content) .mq-gl-sentence > input.mq-gl-sign {
+html body :is(#gameView #questionCard #questionPaper, #worksheetView, #quizTakeView, .mq-lp-qhost, body > .zoom-overlay .zoom-content) .mq-gl-sentence > input.mq-gl-sign {
     --mq-sd: max(44px, calc(var(--mq-k2, 3.4px) * 11));
     --mq-sg: max(48px, var(--mq-sd));
     width: var(--mq-sg) !important; height: var(--mq-sg) !important; min-width: 48px !important; min-height: 48px !important;

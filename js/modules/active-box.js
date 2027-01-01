@@ -145,6 +145,7 @@ function revealSettled(active) {
 }
 
 function selectIfLoose(active) {
+    if (active.closest('.mq-lp-qhost')) return;   // the lesson player gives the caret itself (the board's keys stay the teacher's)
     // a new box, or the same box under a new question (#answerInput is reused from item to item)
     const paper = active.closest('#questionPaper, .mq-qtpaper, .mq-wspaper, ' + HOSTS);
     const sig = paper ? paper.textContent : '';

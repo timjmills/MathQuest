@@ -14,6 +14,7 @@
 // place that holds its right value turns green at once (the owner's rule, 2026-09-25): an input
 // takes the hosts' own `mq-live-correct` mark (css/screen-cell.css), a tapped sign or unit word
 // the same green. A wrong value stays neutral while the pupil works (only Check marks wrong).
+// Inside [data-mq-blind] (the lesson player: nothing is marked before its Check) no place turns green.
 // Nothing here changes the host's verdict: the scored place is the host's input in "Answer:".
 //
 // Layer 4 (DOM only; no state).
@@ -25,13 +26,16 @@ const SIGN = (v) => {
 
 const GREEN_BORDER = '#1B7A43', GREEN_FILL = '#E3F4EA';   // the hosts' live-correct feedback (SP-30)
 
-function paint(el, ok) {
+function paint(el, right) {
+    const ok = right && !blind(el);
     // the class is the hosts' feedback mark, which their mono pass leaves alone (SP-30)
     el.classList.toggle('mq-live-correct', ok);
     if (el.tagName === 'INPUT') return;
     el.style.borderColor = ok ? GREEN_BORDER : '';
     el.style.background = ok ? GREEN_FILL : '';
 }
+
+const blind = (el) => !!el.closest('[data-mq-blind]');
 
 function mark(el, value) {
     const want = el.getAttribute('data-mq-expect');
@@ -84,7 +88,7 @@ function onInput(e) {
     if (box) {
         const want = box.getAttribute('data-mq-expect') || '';
         const v = String(el.value).replace(/[^0-9]/g, '');
-        el.classList.toggle('mq-live-correct', v !== '' && want !== '' && v === want);
+        el.classList.toggle('mq-live-correct', v !== '' && want !== '' && v === want && !blind(el));
         return;
     }
     if (!el.classList.contains('mq-wwork')) return;

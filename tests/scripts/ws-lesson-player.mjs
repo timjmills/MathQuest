@@ -81,8 +81,10 @@
 //   --youdo         a pupil's You do is the practice card with the lesson's six new questions; the board saves nothing (D9)
 //   --exit          three new items, no help or mark before the one Check, one "Lesson exit" row, the board saves nothing (D7)
 //   --card-in-lesson  the practice card in the lesson (critic s3 r1): marks on their box, Check in sight, the caret never lost
-//   --every-lesson  every library lesson at 1366 x 650: a part is either answerable - each item has its inputs, none over a
-//                   printed digit, the Steps, cell and strip inside the stage - or says "coming soon"
+//   --every-lesson  every library lesson at 1366 x 650: every part plays - each item has its inputs, none over a
+//                   printed digit, the Steps, cell and strip inside the stage, digits >= 56 px - and the board's
+//                   Answer is right on Check (--every-board / --every-pupil: one mode alone)
+//   --every-exit    every lesson's Exit ticket typed by a pupil: 2 of 3, kept on Next / Back, no mark before the Check
 //   SLICE 2 critic board r2 / pupil r1 checks:
 //   --retry         a wrong answer can be put right with ordinary taps and keys: tap the box, or type over it, or Backspace;
 //                   changing it clears the verdict; a shown answer can be typed over (board)
@@ -125,6 +127,8 @@ const MODES = ['unit', 'render', 'reveal', 'any-part', 'leave'];
 const S2 = argv.includes('--slice2') || !process.env.MQ_ROOT;
 // SLICE 3 (You do + Exit ticket): on by default on this tree; a backtest checkout runs it only with --slice3
 const S3 = argv.includes('--slice3') || !process.env.MQ_ROOT;
+// SLICE 4 (every part of every lesson plays): on by default on this tree; a backtest checkout judges it only with --slice4
+const S4 = argv.includes('--slice4') || !process.env.MQ_ROOT;
 const LATER = Object.assign(S2 ? {} : { hints: 'slice 2 (We do)' }, S3 ? {} : { exit: 'slice 3 (Exit ticket)', youdo: 'slice 3 (You do)' }, { 'sheet-to-play': 'slice 5 (D12 itemsFor)' });
 if (S2 && !MODES.includes('hints')) MODES.push('hints');
 if (S3) MODES.push('youdo', 'exit');
@@ -132,7 +136,7 @@ let modes = MODES.filter((m) => argv.includes(`--${m}`));
 const later = Object.keys(LATER).filter((m) => argv.includes(`--${m}`));
 // SLICE 2 critic r1 (lf-hosts player s2 critic r1 F1-F7): each check is part of its parent mode on this tree; a backtest
 // checkout (MQ_ROOT set) runs one only when its own flag is given; a flag alone runs that check alone.
-const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render', keypad: 'hints', 'keypad-touch': 'hints', 'card-in-lesson': 'youdo' };
+const R1 = { 'column-grade': 'hints', 'board-ink': 'hints', showme: 'hints', 'rung1-marks': 'hints', feedback: 'hints', 'hint-words': 'hints', 'slot-frame': 'render', 'board-keys': 'hints', 'warmup-live': 'hints', 'short-window': 'render', 'every-lesson': 'any-part', 'every-exit': 'exit', retry: 'hints', 'help-stays': 'hints', 'screen-words': 'hints', 'warmup-bond': 'render', 'pupil-fill': 'render', 'pupil-fill-all': 'render', keypad: 'hints', 'keypad-touch': 'hints', 'card-in-lesson': 'youdo' };
 const r1Given = Object.keys(R1).filter((k) => argv.includes(`--${k}`));
 if (!modes.length && !later.length && !r1Given.length) modes = MODES.slice();
 const r1On = (k) => r1Given.includes(k) || (!process.env.MQ_ROOT && modes.includes(R1[k]));
@@ -1986,6 +1990,16 @@ const insideInPage = () => {
     for (const e of document.querySelectorAll('.mq-lp-steps, .mq-lp-cell, .mq-lp-fb')) if (q(e).bottom > st.bottom + 1 || q(e).right > st.right + 1) out.push(`${e.className.split(' ')[0]} runs past the stage`);
     const fb = document.querySelector('.mq-lp-fb');
     if (fb && fb.scrollHeight > fb.clientHeight + 1) out.push('the strip cuts its words');
+    // (slice 4: a question cell - any kind of answer, at its own size or larger; a longer one scrolls and says "More")
+    if (cell.classList.contains('mq-lp-hosted')) {
+        const seen = [...cell.querySelectorAll('input:not([type=hidden]), button, [role="button"], [role="radio"], [role="checkbox"], .msc-opt')].filter((e) => e.getClientRects().length);
+        const z = Number(document.getElementById('mqLessonPlayer').dataset.cellZoom) || 0;
+        if (z < 1) out.push(`the question is drawn at ${z} of its size`);
+        if (cell.scrollWidth > cell.clientWidth + 2) out.push(`the question is ${cell.scrollWidth - cell.clientWidth} px wider than its cell`);
+        const over = cell.scrollHeight > cell.clientHeight + 12, more = document.querySelector('.mq-lp-more');
+        if (over && !(more && more.getClientRects().length)) out.push('the question runs on below its cell with no "More" key');
+        return { out, boxes: seen.length, digit: 0, hosted: true, over };
+    }
     const ins = [...cell.querySelectorAll('input.mq-lp-in')];
     for (const e of [...ins, ...cell.querySelectorAll('.mq-lp-badge, svg')]) { const b = q(e); if (b.width && (b.bottom > c.bottom + 0.5 || b.right > c.right + 0.5 || b.left < c.left - 0.5)) out.push(`${e.tagName.toLowerCase()}.${e.getAttribute('class') || ''} runs past the cell`); }
     for (const b of cell.querySelectorAll('.mq-lp-badge')) for (const x of ins) if (b.dataset.for !== x.id) { const a = q(b), d = q(x); if (Math.min(a.right, d.right) - Math.max(a.left, d.left) > 1 && Math.min(a.bottom, d.bottom) - Math.max(a.top, d.top) > 1) out.push('a mark lies on another box'); }
@@ -2032,6 +2046,7 @@ async function everyLesson() {
     const ids = Object.keys(L.LESSONS);
     let bad = 0;
     const played = { warmup: 0, wedo: 0, youdo: 0, exit: 0 };
+    let hosted = 0;
     const PARTS = S3 ? ['warmup', 'wedo', 'youdo', 'exit'] : ['warmup', 'wedo'];
     const run = async (list, mode) => {
         const h = await H.open({ viewport: { width: 1366, height: 650, deviceScaleFactor: 1 } });
@@ -2049,18 +2064,23 @@ async function everyLesson() {
                     for (const o of c.out) { fail(M, `pupil ${id} youdo: ${o}`); bad++; }
                     continue;
                 }
-                if (!n) {
-                    if (!(await page.evaluate(() => !!document.querySelector('.mq-lp-soon')))) { fail(M, `${id} ${part}: no items and no "coming soon"`); bad++; }
-                    continue;
-                }
+                if (!n && !S4 && await page.evaluate(() => !!document.querySelector('.mq-lp-soon'))) continue;
+                if (!n) { fail(M, `${mode} ${id} ${part}: nothing to answer ("coming soon" or empty)`); bad++; continue; }
                 if (mode === 'board') played[part]++;
                 for (let i = 0; i < n; i++) {
                     const m = await page.evaluate(insideInPage);
                     const ans = await page.evaluate(() => String(window.__lp().itemAns));
                     if (!m.boxes) m.out.push('no answer box');
-                    if (!/^\d+$/.test(ans)) m.out.push(`the answer "${ans}" cannot be typed`);
+                    if (m.hosted) hosted++;
+                    else if (S4 && m.digit < 56) m.out.push(`digits ${m.digit} px, under the 56 px floor`);
+                    if (!m.hosted && !/^\d+$/.test(ans)) m.out.push(`the answer "${ans}" cannot be typed`);
                     for (const o of m.out) { fail(M, `${mode === 'pupil' ? 'pupil ' : ''}${id} ${part} item ${i + 1}: ${o}`); bad++; }
-                    if (mode === 'pupil' && part !== 'exit') {
+                    if (S4 && mode === 'board') {
+                        // (the teacher's Answer fills the item, and the item's own judge calls that right)
+                        const v = await page.evaluate(async () => { const c = (a2) => document.querySelector(`.mq-lp-bar [data-act="${a2}"]`).click(); c('show'); await new Promise((r) => setTimeout(r, 90)); c('check'); await new Promise((r) => setTimeout(r, 30)); return window.__lp().checked; });
+                        if (v !== 'right') { fail(M, `${id} ${part} item ${i + 1}: Answer, then Check says "${v}" (${ans})`); bad++; }
+                    }
+                    if (mode === 'pupil' && part !== 'exit' && !m.hosted) {
                         // (a wrong Check: its longest marks and words stay inside too)
                         const m2 = await page.evaluate((a2) => { const x = [...document.querySelectorAll('.mq-lp-cell input.mq-lp-in')], e = x[x.length - 1]; e.value = x.length > 1 ? String((Number(a2.slice(-1)) + 1) % 10) : String(Number(a2) + 1); e.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.mq-lp-check').click(); }, ans).then(() => page.evaluate(insideInPage));
                         for (const o of m2.out) { fail(M, `pupil ${id} ${part} item ${i + 1} after a wrong Check: ${o}`); bad++; }
@@ -2072,8 +2092,94 @@ async function everyLesson() {
     };
     // (pupil too, with its keypad beside the cell; a backtest checkout from before the keypad judges the board alone)
     const md = process.env.MQ_ROOT ? ['board'] : ['board', 'pupil'];
-    await Promise.all(md.flatMap((m) => [0, 1].map((k) => run(ids.filter((x, i) => i % 2 === k), m))));
-    if (!bad) ok(M, `${ids.length} library lessons: Warm-up plays in ${played.warmup}, We do in ${played.wedo}, the board's You do in ${played.youdo} and Exit ticket in ${played.exit} (a pupil's You do in all), every other one says "coming soon"`);
+    // (--every-board / --every-pupil: one mode alone, so the two can run side by side)
+    const only = argv.includes('--every-board') ? ['board'] : argv.includes('--every-pupil') ? ['pupil'] : md;
+    await Promise.all(only.flatMap((m) => Array.from({ length: only.length > 1 ? 2 : 3 }, (x, k, a) => k).map((k, x, a) => run(ids.filter((y, i) => i % a.length === k), m))));
+    if (!bad) ok(M, `${ids.length} library lessons: Warm-up plays in ${played.warmup}, We do in ${played.wedo}, the board's You do in ${played.youdo} and Exit ticket in ${played.exit} (a pupil's You do in all); ${hosted} items are question cells; each item's Answer is right on Check`);
+}
+
+/**
+ * Slice 4: every lesson's Exit ticket in pupil mode, TYPED: the board's Answer on the same seed is the key; items 1 and 3
+ * are given right and item 2 wrong by one digit (or the other choice). 2 of 3, whatever the kind of question; what was typed
+ * is still there after Next and Back; nothing is marked or turns green before the one Check; the checked problems are drawn
+ * large enough to read. A wrong Check in We do crosses a box the pupil can see.
+ */
+async function everyExit() {
+    const M = 'every-exit';
+    const L = await import(pathToFileURL(join(ROOT, 'js/modules/lessons/library.js')).href);
+    const ids = Object.keys(L.LESSONS).filter((id) => !argv.includes('--lesson') || id === LESSON);
+    let bad = 0, n = 0;
+    const no = (msg) => { fail(M, msg); bad++; };
+    const PRESS = 'button, [role="button"], [role="radio"], [role="checkbox"], [aria-pressed], .msc-opt';
+    const inputs = () => [...document.querySelectorAll('.mq-lp-cell input:not([type=hidden])')].map((x) => (x.getClientRects().length ? x.value : ''));
+    const run = async (list) => {
+        const h = await H.open({ viewport: { width: 1366, height: 650, deviceScaleFactor: 1 } });
+        try {
+            const { page } = h;
+            await H.waitFor(page, () => typeof window.openLessonPlayer === 'function' && document.readyState === 'complete', 60000, 'app');
+            const open = async (id, mode, part = 'exit') => { await page.evaluate((l, m, p) => window.openLessonPlayer({ lesson: l, part: p, partGiven: true, mode: m, seed: 777 }), id, mode, part); await wait(150); };
+            const next = () => page.evaluate(() => document.querySelector('.mq-lp-next').click());
+            for (const id of list) {
+                await open(id, 'board');
+                const key = [];
+                for (let i = 0; i < 3; i++) {
+                    key.push(await page.evaluate(async (PRESS) => {
+                        document.querySelector('.mq-lp-bar [data-act="show"]').click();
+                        await new Promise((r) => setTimeout(r, 90));
+                        const c = document.querySelector('.mq-lp-cell'), on = (b) => b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-checked') === 'true' || b.classList.contains('selected');
+                        return { v: [...c.querySelectorAll('input:not([type=hidden])')].map((x) => (x.getClientRects().length ? x.value : '')), b: [...c.querySelectorAll(PRESS)].map(on), t: window.lessonPlayerState().itemText };
+                    }, PRESS));
+                    if (i < 2) await next();
+                }
+                await open(id, 'pupil');
+                for (let i = 0; i < 3; i++) {
+                    if ((await state(page)).itemText !== key[i].t) no(`${id} item ${i + 1}: the board and the pupil get different problems on one seed`);
+                    const v = key[i].v.slice(), b = key[i].b.slice();
+                    if (i === 1) {
+                        let j = v.length - 1;
+                        while (j >= 0 && !/\d$/.test(v[j])) j--;
+                        if (j >= 0) v[j] = v[j].slice(0, -1) + ((Number(v[j].slice(-1)) + 1) % 10);
+                        else if (b.some(Boolean)) { const a = b.indexOf(true); b[a] = false; b[a ? 0 : 1] = true; } else { j = v.findIndex(Boolean); v[j] = { A: 'B', '<': '>', '>': '<', '=': '<', ones: 'tens' }[v[j]] || (v[j].length === 1 ? 'A' : 'ones'); }
+                    }
+                    for (let j = 0; j < b.length; j++) if (b[j]) await page.evaluate((k, P) => document.querySelector('.mq-lp-cell').querySelectorAll(P)[k].click(), j, PRESS);
+                    for (let j = 0; j < v.length; j++) if (v[j]) { await page.evaluate((k) => { const e = document.querySelectorAll('.mq-lp-cell input:not([type=hidden])')[k]; e.focus(); e.select(); }, j); await page.keyboard.type(v[j]); }
+                    const early = await page.evaluate(() => document.querySelectorAll('.mq-lp-cell .mq-live-correct, .mq-lp-cell .mq-live-wrong, .mq-lp-cell [data-mq-lp="ok"], .mq-lp-cell [data-mq-lp="bad"], .mq-lp-cellwrap[data-verdict]').length);
+                    if (early) no(`${id} item ${i + 1}: ${early} mark(s) before the Check`);
+                    if (i === 0) {
+                        await next(); await page.evaluate(() => document.querySelector('.mq-lp-bar [data-act="back"]').click());
+                        const kept = (await page.evaluate(inputs)).join('|');
+                        if (kept !== v.join('|')) no(`${id}: typed ${v.join('|')}, after Next and Back ${kept}`);
+                    }
+                    if (i < 2) await next();
+                }
+                await page.evaluate(() => document.querySelector('.mq-lp-check').click());
+                await wait(80);
+                const r = await page.evaluate(() => ({ x: window.lessonPlayerState().exit, z: Math.min(...[...document.querySelectorAll('.mq-lp-mini .mq-lp-zoom')].map((e) => Number(e.style.zoom))), wide: [...document.querySelectorAll('.mq-lp-mini')].filter((c) => { const d = c.querySelector('.mq-lp-zoom').getBoundingClientRect(), a = c.getBoundingClientRect(); return d.left < a.left - 1 || d.right > a.right + 1 || d.bottom > a.bottom + 1; }).length }));
+                if (!r.x || r.x.score !== 2 || r.x.marks[1].ok) no(`${id}: two right and one wrong scored ${JSON.stringify(r.x)}`);
+                if (r.z < 0.75) no(`${id}: the checked problems are drawn at ${r.z} of their size`);
+                if (r.wide) no(`${id}: ${r.wide} checked problem(s) over their cell`);
+                n++;
+                // (We do, a wrong Check: every box counted as wrong is drawn as wrong)
+                await open(id, 'pupil', 'wedo');
+                const m = await page.evaluate(async () => {
+                    const c = document.querySelector('.mq-lp-hosted');
+                    if (!c) return null;
+                    const xs = [...c.querySelectorAll('input:not([type=hidden])')].filter((x) => x.getClientRects().length && x.inputMode === 'none');
+                    xs.forEach((x) => { x.value = '1'; x.dispatchEvent(new Event('input', { bubbles: true })); });
+                    if (!xs.length) return null;
+                    document.querySelector('.mq-lp-check').click();
+                    await new Promise((r2) => setTimeout(r2, 60));
+                    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+                    const marked = [...c.querySelectorAll('input[data-mq-lp="bad"]')];
+                    return { v: window.lessonPlayerState().checked, marked: marked.length, unseen: marked.filter((x) => getComputedStyle(x).outlineStyle !== 'dashed').length };
+                });
+                if (m && m.v !== 'right' && (m.v !== 'wrong' || m.unseen)) no(`${id} We do, a wrong Check: verdict "${m.v}", ${m.unseen} of ${m.marked} wrong boxes not drawn as wrong`);
+            }
+            if (h.problems.length) no(`console errors: ${h.problems.map((p) => p.text).join(' | ').slice(0, 300)}`);
+        } finally { await h.close(); }
+    };
+    await Promise.all([0, 1, 2, 3].map((k) => run(ids.filter((x, i) => i % 4 === k))));
+    if (!bad) ok(M, `${n} lessons: three typed Exit answers score 2 of 3, are kept on Next and Back, show no mark before the Check and read at 0.75 or more of their size after it`);
 }
 
 /** The strip's words agree with the Hint button, and with the number of crossed boxes. */
@@ -2512,6 +2618,7 @@ async function exitTicket() {
         if (r1On('screen-words')) await screenWords();
         if (r1On('short-window')) await shortWindow();
         if (r1On('every-lesson')) await everyLesson();
+        if (r1On('every-exit')) await everyExit();
     } catch (e) { fail('run', e.stack || String(e)); }
     for (const n of notes) console.log(`  note ${n}`);
     console.log(fails.length ? `${TOOL}: FAIL (${fails.length})` : `${TOOL}: OK`);

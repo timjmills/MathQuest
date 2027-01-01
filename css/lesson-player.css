@@ -439,3 +439,55 @@ body.mq-lp-open .floating-timer { display: none !important; }
 .mq-lp-stage-card #questionCard.correct-bg > .mq-qactions, .mq-lp-stage-card #questionCard.correct-bg > .next-btn-container { background: inherit !important; }
 /* (the strip runs down to the row: no stub of the question's frame between them) */
 .mq-lp-stage-card #questionCard:not(.correct-bg) > #feedbackArea:not(:empty) { box-shadow: 0 10px 0 #fff; }
+
+/* =========================================================================
+   Slice 4: an item of any kind is the quiz's question cell on the lesson's stage (qcell.js).
+   ========================================================================= */
+.mq-lp .mq-lp-hosted { display: flex; flex-direction: column; overflow: auto; }
+.mq-lp .mq-lp-hosted .mq-lp-work { flex: 1 0 auto; align-items: center; justify-content: center; }
+.mq-lp .mq-lp-hosted .mq-lp-draw { flex: none; }
+.mq-lp .mq-lp-qhost { background: none; border: 0; box-shadow: none; padding: 0; margin: 0; max-width: none; text-align: left; }
+.mq-lp .mq-lp-qhost .mq-qtpaper { width: 100%; max-width: none; margin: 0; padding: 0; }
+.mq-lp .mq-lp-qhost .ws-cell.mq-scell { border: 0 !important; box-shadow: none !important; }
+#mqLessonPlayer#mqLessonPlayer .mq-lp-qhost input[data-mq-lp="bad"] { outline: 2px dashed #cf222e !important; outline-offset: 2px; }
+#mqLessonPlayer#mqLessonPlayer .mq-lp-qhost input[data-mq-lp="ok"] { outline: 2px solid #1a7f37 !important; outline-offset: 2px; }
+.mq-lp .mq-lp-qhost input:focus { outline: 3px solid #1f6feb !important; outline-offset: 2px; }
+
+.mq-lp .mq-lp-hosted .mq-lp-words { font-size: calc(30px * var(--lp-k)); }
+.mq-lp[data-tight] .mq-lp-steps { padding: 8px calc(12px * var(--lp-k)); }
+.mq-lp[data-tight] .mq-lp-stage-wedo:not(.has-pad) { grid-template-columns: minmax(250px, 27%) minmax(0, 1fr); }
+.mq-lp[data-tight] .mq-lp-stage-wedo.has-pad { grid-template-columns: minmax(230px, 24%) minmax(0, 1fr) auto; }
+.mq-lp[data-tight] .mq-lp-steps h2 { margin-bottom: 2px; font-size: calc(20px * var(--lp-k)); }
+.mq-lp[data-tight] .mq-lp-steps ol { gap: 2px; }
+.mq-lp[data-tight] .mq-lp-step { grid-template-columns: calc(38px * var(--lp-k)) minmax(0, 1fr); gap: calc(8px * var(--lp-k)); font-size: calc(23px * var(--lp-k)); line-height: 1.15; padding: 2px; }
+.mq-lp[data-tight] .mq-lp-step .mq-lnum { width: calc(38px * var(--lp-k)); height: calc(38px * var(--lp-k)); font-size: calc(24px * var(--lp-k)); }
+.mq-lp[data-tight] .mq-lp-chant { margin-top: 4px; font-size: calc(23px * var(--lp-k)); line-height: 1.15; }
+.mq-lp .mq-lp-qhost .mq-instr { margin: 0 0 4px; }
+.mq-lp .mq-lp-cellwrap { position: relative; }
+.mq-lp .mq-lp-more { position: absolute; z-index: 2; min-height: 44px; padding: 0 16px; border: 2px solid #fff; border-radius: 10px; background: #1b2540; color: #fff; font: 700 20px 'Andika', sans-serif; cursor: pointer; }
+.mq-lp .mq-lp-more[hidden] { display: none; }
+.mq-lp .mq-lp-qhost .ws-cell.mq-scell { padding: 4px 12px !important; }
+.mq-lp .mq-lp-qhost .mq-instr { padding-bottom: 2px !important; }
+.mq-lp[data-mode="pupil"] .mq-lp-qhost .k2-keys-type { display: none; }
+.mq-lp .mq-lp-hosted ~ .mq-lp-fb { padding-right: 130px; }
+.mq-lp .mq-lp-hosted[data-long="1"] .mq-lp-work { align-items: flex-start; }
+.mq-lp .mq-lp-hosted[data-long="1"] .mq-lp-work:not([data-stack]) .mq-lp-side { align-self: flex-start; position: sticky; top: 0; }
+.mq-lp .mq-lp-hosted[data-longwords] .mq-lp-side { position: static !important; }
+.mq-lp[data-mode="pupil"] .mq-lp-hosted .mq-lp-words { font-size: calc(27px * var(--lp-k)); }
+/* the checked Exit ticket, long problems: under each other, each beside its words, the page scrolls */
+.mq-lp .mq-lp-stage-exitdone:has(.mq-lp-exits[data-list]) { overflow: auto; align-items: flex-start; }
+.mq-lp .mq-lp-stage-exitdone:has(.mq-lp-exits[data-list]) .mq-lp-result { height: auto; min-height: 100%; width: 100%; }
+.mq-lp .mq-lp-exits[data-list] { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; gap: 14px; }
+.mq-lp .mq-lp-exits[data-list] .mq-lp-exitcell { flex-direction: row; align-items: stretch; }
+.mq-lp .mq-lp-exits[data-list] .mq-lp-mini { flex: 1 1 auto; min-width: 0; padding: 10px; }
+.mq-lp .mq-lp-exits[data-list] figcaption { flex: 0 0 30%; align-self: flex-start; position: sticky; top: 8px; font-size: calc(28px * var(--lp-k)); }
+.mq-lp-exitnav { display: flex; justify-content: center; gap: 12px; }
+.mq-lp-exitgo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; color: #fff; background: #1a7f37; font: 700 24px 'Andika', sans-serif; cursor: pointer; }
+.mq-lp-exitgo[data-mark="bad"] { background: #8a1c24; }
+.mq-lp-exitgo .mq-lp-fbmark { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: #fff; color: #1a7f37; }
+.mq-lp-exitgo[data-mark="bad"] .mq-lp-fbmark { color: #8a1c24; }
+.mq-lp-exitgo .mq-lp-fbmark svg { width: 72%; height: 72%; }
+.mq-lp .mq-lp-stage-exitdone:has(.mq-lp-exits[data-list]) .mq-lp-result { gap: 12px; }
+/* the choice a pupil has tapped is ringed */
+.mq-lp .mq-lp-qhost button.mq-choicebtn[aria-pressed="true"], .mq-lp .mq-lp-qhost button.mq-wwword[aria-pressed="true"] { outline: 4px solid #000 !important; outline-offset: 3px !important; }
+.mq-lp .mq-lp-pad { position: relative; z-index: 1; }   /* (the cell's wrap runs under the keys) */

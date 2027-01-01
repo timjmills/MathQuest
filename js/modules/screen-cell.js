@@ -845,7 +845,7 @@ function _badgeTrack(el) {
 const MIRRORS = new Map();
 // the expected value of a box bound by a judge (mixed / improper fractions): its digits can still be compared
 const LIVE_WANT = new WeakMap();
-const _inQuiz = (el) => !!(el && el.closest && el.closest('#quizTakeView'));
+const _inQuiz = (el) => !!(el && el.closest && el.closest('#quizTakeView, .mq-lp-qhost'));
 function _mirrorDrop(el) {
     const m = MIRRORS.get(el);
     if (m) { m.remove(); MIRRORS.delete(el); }

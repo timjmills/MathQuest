@@ -29,7 +29,9 @@
 // item cell. The Exit ticket is a test (P-ON-10): no hint, no mark until the whole set is checked, once; then the score, saved
 // as one history row and three answers of the skill (D7) - a pupil's only: the board never saves (M-LP4).
 
+import { refreshActiveBox } from '../active-box.js';
 import { planLesson, parseLaunch, launchSearch, chartRequest, PLAYER_PARTS, PART_IDS, partOf, lessonSeedOf, BUILT_MODES, partSeed, RUNG3_WORDS, WARM_MAX, WEDO_MAX, YOUDO_N, EXIT_N, dealPractice } from './plan.js';
+import { makeQCell } from './qcell.js';
 import { startRun, stopRun, lendView, returnView } from './youdo.js';
 import { updateSkillProgress } from '../progress.js';
 import { saveLessonExit } from '../game-flow.js';
@@ -79,7 +81,7 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
     // (D4: a pupil link with no ?part= resumes at the last part reached)
     if (l.mode === 'pupil' && !l.partGiven) { const back = reachedOf(l.lesson); if (back && PART_IDS.includes(back)) l.part = back; }
     S = { launch: l, plan: null, part: PART_IDS.includes(l.part) ? l.part : 'ido', pos: {}, visited: new Set(), done: new Set(), ready: false, spoke: '', autoSpoke: '', item: null, fit: null,
-        hosts: { warmup: [], wedo: [], youdo: [], exit: [] }, exit: null, youdo: null, vals: {}, checked: {}, wrongs: {}, rungs: {}, starts: {}, shown: {} };
+        hosts: { warmup: [], wedo: [], youdo: [], exit: [] }, exit: null, youdo: null, vals: {}, cells: {}, checked: {}, wrongs: {}, rungs: {}, starts: {}, shown: {} };
     mountShell({ title: 'Lesson', mode: l.mode });
     stageMessage('Getting the lesson ready…', 'The worked example is being made from the lesson.');
     try {
@@ -102,8 +104,9 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
         S.tries = tries || 0;
         S.hosts.youdo = youDoQs.map((q) => ps.lessonPlayerItem(q));
         S.hosts.exit = exitQs.map((q) => ps.lessonPlayerItem(q));
-        // (the practice card draws every kind of answer; the item cell only those answerable() finds)
-        for (const p of S.plan.parts) if (ITEM_PARTS.includes(p.part)) p.built = p.part === 'youdo' && l.mode === 'pupil' ? p.items.length > 0 : answerable(p.part);
+        S.qs = { warmup: warmQs.slice(0, WARM_MAX).map((list) => list[0]), wedo: weDoQs.slice(0, WEDO_MAX), youdo: youDoQs, exit: exitQs };
+        // (slice 4: an item whose drawing has one plain answer slot is typed in that drawing; any other kind is the quiz's own cell)
+        for (const p of S.plan.parts) if (ITEM_PARTS.includes(p.part)) { p.built = p.items.length > 0; p.items.forEach((it, i) => { it.cell = !answerable(p.part, i); }); }
         S.ready = true;
     } catch (e) {
         console.warn('[lesson-player] the lesson did not build', e);
@@ -720,22 +723,31 @@ const PART_LABEL = { warmup: 'Warm-up', wedo: 'We do', youdo: 'You do', exit: 'E
 /** A pupil's Exit ticket: a test - no marks, no hint, one Check for the whole set. */
 const isTest = () => !!S && S.part === 'exit' && S.launch.mode === 'pupil';
 /**
- * Can every item of this part be answered in its own drawing? One answer slot, empty on paper, holding a whole number - the
- * drawings adoptSlots turns into inputs. A stack, a table, a choice, a word answer or a number-sentence frame needs its own
- * inputs (slice 4, every library lesson); until then that lesson's part says "coming soon", never a box over the sum.
+ * Can this item be answered in its own drawing? One answer slot, empty on paper, holding a whole number - the drawings
+ * adoptSlots turns into inputs. Every other kind (a stack, a table, a choice, a word, a number-sentence frame) is a question
+ * cell with inputs of its own (qcell.js), never a box over the sum.
  */
-function answerable(part) {
-    const items = partPlan(part).items || [];
+function answerable(part, i) {
+    const it = (partPlan(part).items || [])[i];
+    if (!it || !/^\d+$/.test(String(it.ans).trim())) return false;
+    // (an answer that is drawn, not typed, needs its own tool)
+    if (/^\s*(Draw|Shade|Colou?r|Trace|Cut|Glue|Sort|Join|Match)\b/i.test(part === 'wedo' ? partPlan(part).instr || it.text : it.instr || it.text)) return false;
     const box = document.createElement('div');
-    return items.length > 0 && items.every((it, i) => {
-        if (!/^\d+$/.test(String(it.ans).trim())) return false;
-        // (an answer that is drawn, not typed, needs its own tool)
-        if (/^\s*(Draw|Shade|Colou?r|Trace|Cut|Glue|Sort|Join|Match)\b/i.test(part === 'wedo' ? partPlan(part).instr || it.text : it.instr || it.text)) return false;
-        box.innerHTML = itemDrawing(part, i, 2);
-        const slots = [...box.querySelectorAll('[data-ws-slot]')].filter((e) => e.getAttribute('data-ws-slot') !== 'draw');
-        return slots.length === 1 && /^(ans|answer)$/.test(slots[0].getAttribute('data-ws-slot')) && !slots[0].textContent.trim();
-    });
+    box.innerHTML = itemDrawing(part, i, 2);
+    if (box.querySelector('.ws-legacy')) return false;      // (an old print drawing: small digits and paper-only lines)
+    const slots = [...box.querySelectorAll('[data-ws-slot]')].filter((e) => e.getAttribute('data-ws-slot') !== 'draw');
+    return slots.length === 1 && /^(ans|answer)$/.test(slots[0].getAttribute('data-ws-slot')) && !slots[0].textContent.trim();
 }
+/** The question cell of item i, made once and kept for the whole lesson (what the pupil wrote stays in it); null = its own drawing. */
+function cellOf(part, i) {
+    const it = partPlan(part).items[i];
+    if (!it || !it.cell) return null;
+    const k = `${part}:${i}`;
+    if (!S.cells[k]) S.cells[k] = makeQCell(S.qs[part][i], { id: `mqlpq-${part}-${i}` });
+    return S.cells[k];
+}
+/** The question cell on the stage now, or null. */
+const cellNow = () => (S && S.plan && isItemPart(S.part) ? cellOf(S.part, S.pos[S.part] || 0) : null);
 const partBuilt = (id) => !!(partOf(id) || {}).built && !(S && S.plan && partPlan(id).built === false);
 function partPlan(id) { return (S && S.plan && S.plan.parts.find((p) => p.part === id)) || { items: [] }; }
 const plainQ = (t) => String(t || '').replace(/<[^>]*>/g, '').replace(/\?(?=\s*$)/, '?').trim();
@@ -822,7 +834,9 @@ function startRung(i) {
     return r;
 }
 function rungOf(i) { return S.rungs[i] !== undefined ? S.rungs[i] : startRung(i); }
-function wordsOf(i) { const it = partPlan('wedo').items[i] || {}; return rungOf(i) >= 3 ? RUNG3_WORDS : screenInstruction(it.sentence || ''); }
+// (rung 1 is the next step's marks in the drawing; a question cell has no such drawing, so its rung 1 says the steps after it too)
+const wordsAt = (it, rung) => (rung >= 3 ? RUNG3_WORDS : screenInstruction([it.sentence || '', it.cell && rung <= 1 && it.show !== it.sentence ? it.show || '' : ''].filter(Boolean).join(' ')));
+function wordsOf(i) { return wordsAt(partPlan('wedo').items[i] || {}, rungOf(i)); }
 
 function syncButtons(r) {
     const item = isItemPart(S.part);
@@ -879,12 +893,12 @@ function hint() {
     if (S.launch.mode === 'pupil') { const t = [wordsOf(i), more].filter(Boolean).join(' '); try { speakExplanation(t); } catch (e) { /* no voice */ } }
 }
 
-function cellInputs() { const r = rootEl(); return r ? [...r.querySelectorAll('.mq-lp-cell input.mq-lp-in')] : []; }
-function keepVals() { if (S && isItemPart(S.part)) S.vals[`${S.part}:${S.pos[S.part] || 0}`] = cellInputs().map((x) => x.value); }
+function cellInputs() { const r = rootEl(), c = cellNow(); return c ? c.inputs() : r ? [...r.querySelectorAll('.mq-lp-cell input.mq-lp-in')] : []; }
+function keepVals() { if (S && isItemPart(S.part) && !cellNow()) S.vals[`${S.part}:${S.pos[S.part] || 0}`] = cellInputs().map((x) => x.value); }
 const valueOf = () => cellInputs().map((x) => x.value.trim()).join('');
 // (the digit boxes of an answer slot, right-aligned: the right-most is the ones box)
 const PLACE_NAMES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands'];
-const digitBoxes = () => { const ins = cellInputs(); return ins.length > 1 && ins.every((x) => x.dataset.digit === '1') ? ins : null; };
+const digitBoxes = () => { const c = cellNow(); if (c) return c.el.querySelector('input.mq-qt-digit') ? c.answers() : null; const ins = cellInputs(); return ins.length > 1 && ins.every((x) => x.dataset.digit === '1') ? ins : null; };
 
 /**
  * Critic s2 r1 F1: an answer in digit boxes is judged PER COLUMN - each box against its own place (a ones digit typed into
@@ -938,11 +952,15 @@ function wrongMsg(wrongs, part, it, canHint = true, missed2 = false) {
 function caretBox() {
     const ins = cellInputs();
     if (!ins.length) return null;
-    const byRight = ins.slice().sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right);
+    const qc = cellNow();
+    // (an untouched question cell starts where the drawing starts: a story's first number, a working row's ones)
+    if (qc && ins.every((x) => !x.value)) { if (!ins.includes(document.activeElement)) refreshActiveBox(); const a = ins.find((x) => x.classList.contains('mq-active-box')); if (a) return a; }
+    if (qc && !digitBoxes()) { const own = qc.answers(); return own.find((x) => x.dataset.mqLp === 'bad') || own.find((x) => !x.value) || own[0]; }
+    const byRight = (qc ? qc.answers() : ins).slice().sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right);
     const wrong = byRight.filter((x) => x.dataset.mqLp === 'bad');
     if (wrong.length) return wrong[wrong.length - 1];
     // (the box the pupil was in, unless nothing is typed yet)
-    const was = ins[(S.caret || {})[`${S.part}:${S.pos[S.part] || 0}`]];
+    const was = qc ? null : ins[(S.caret || {})[`${S.part}:${S.pos[S.part] || 0}`]];
     if (was && valueOf()) return was;
     const empty = byRight.filter((x) => !x.value);
     return empty.length ? empty[empty.length - 1] : byRight[0];
@@ -963,23 +981,34 @@ function checkItem() {
     const i = S.pos[S.part] || 0;
     const it = partPlan(S.part).items[i] || {};
     const k = `${S.part}:${i}`;
-    const v = valueOf();
+    const qc = cellNow();
+    const v = qc ? (qc.empty() ? '' : qc.value()) : valueOf();
     // (the board: the keys belong to the teacher's clicker, so a Check always leaves the boxes; a pupil's caret goes to a box)
     if (S.launch.mode === 'board') releaseBox();
     if (!v) { feedback(BLANK_WORDS, ''); if (S.launch.mode === 'pupil') focusCaret(false); return; }
-    const jd = judge(it.ans);
+    if (qc && qc.partial() && !qc.right()) { feedback(FILL_WORDS, ''); if (S.launch.mode === 'pupil') focusCaret(false); return; }
+    const jd = qc ? { right: qc.right(), wrongs: [] } : judge(it.ans);
     const right = jd.right;
     S.checked[k] = right ? 'right' : 'wrong';
     if (!right) S.wrongs[k] = (S.wrongs[k] || 0) + 1;
     else markDone(S.part);
     keepVals();
-    cellInputs().forEach((x) => markInput(x, true));
+    const qm = qc && !right ? qc.mark() : null;
+    if (!qc) cellInputs().forEach((x) => markInput(x, true));
     const cell = rootEl().querySelector('.mq-lp-cell');
     if (cell) cell.closest('.mq-lp-cellwrap').dataset.verdict = S.checked[k];
-    feedback(right ? 'Right!' : wrongMsg(jd.wrongs, S.part, it, S.part === 'wedo' && rungOf(i) > 1, S.wrongs[k] >= 2), right ? 'right' : 'wrong');
+    feedback(right ? 'Right!' : qc ? cellWrong(qm, it, S.part === 'wedo' && rungOf(i) > 1, S.wrongs[k] >= 2) : wrongMsg(jd.wrongs, S.part, it, S.part === 'wedo' && rungOf(i) > 1, S.wrongs[k] >= 2), right ? 'right' : 'wrong');
     syncButtons(rootEl());
     // (a right answer lets go of the caret, so a stray digit cannot undo it)
     if (S.launch.mode === 'pupil') { if (right) releaseBox(); else focusCaret(true); }
+}
+
+const FILL_WORDS = 'Fill every box first.';
+/** A question cell's wrong answer in words: how many boxes are not right, where the answer falls into boxes; then what to do. */
+function cellWrong(m, it, canHint, missed2) {
+    const which = m && m.boxes > 1 && m.bad ? (m.bad === 1 ? ' One box is not right.' : ` ${m.bad} boxes are not right.`) : '';
+    const miss = S.part === 'warmup' && S.launch.mode === 'board' && it.ifMissed ? ` If missed: lesson ${it.ifMissed.lesson}, “${it.ifMissed.title || it.ifMissed.lesson}”.` : '';
+    return `Not yet.${which}${missed2 && it.show ? SHOW_TAIL : S.part === 'wedo' && canHint ? HINT_TAIL : RETRY_TAIL}${miss}`;
 }
 
 /** Show answer (A, board only): the teacher's reveal - the answer written in the boxes, marked as shown; again hides it. */
@@ -994,11 +1023,13 @@ function showAnswer() {
     const cell = rootEl().querySelector('.mq-lp-cellwrap');
     if (cell) delete cell.dataset.verdict;
     S.shown[k] = !S.shown[k];
-    const ins = cellInputs();
-    fillBoxes(ins, S.shown[k] ? String(it.ans) : '');
+    const qc = cellNow();
+    if (qc) { S.filling = true; qc.clear(); if (S.shown[k]) qc.fill(); S.filling = false; }
+    const ins = qc ? [] : cellInputs();
+    if (!qc) fillBoxes(ins, S.shown[k] ? String(it.ans) : '');
     ins.forEach((x) => { if (S.shown[k]) x.dataset.mqShown = '1'; else delete x.dataset.mqShown; clearMark(x); });
     keepVals();
-    if (S.shown[k]) { markDone(S.part); feedback(`The answer is ${it.ans}.`, 'shown'); } else feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), '');
+    if (S.shown[k]) { markDone(S.part); feedback(`The answer is ${qc ? qc.text() : it.ans}.`, 'shown'); } else feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), '');
     syncButtons(rootEl());
 }
 
@@ -1013,8 +1044,10 @@ function fillBoxes(ins, val) {
     ins.forEach((e, j) => { e.value = j >= pad ? val.charAt(j - pad) : ''; });
 }
 
+/** The item is answered by typing (else by pressing a choice). */
+const typedNow = () => { const c = cellNow(); return !c || c.inputs().length > 0; };
 /** The strip's words before a Check. */
-const promptOf = (part, rung) => (isTest() ? `Show what you know. ${digitBoxes() ? 'Type the ones digit first' : 'Type your answer'}${(S.pos.exit || 0) < partPlan('exit').items.length - 1 ? '.' : ', then press Check.'}` : S.launch.mode === 'pupil' ? (digitBoxes() ? 'Type the ones digit first. Then press Check.' : 'Type your answer, then press Check.')
+const promptOf = (part, rung) => (isTest() ? `Show what you know. ${digitBoxes() ? 'Type the ones digit first' : typedNow() ? 'Type your answer' : 'Choose your answer'}${(S.pos.exit || 0) < partPlan('exit').items.length - 1 ? '.' : ', then press Check.'}` : S.launch.mode === 'pupil' ? (digitBoxes() ? 'Type the ones digit first. Then press Check.' : `${typedNow() ? 'Type' : 'Choose'} your answer, then press Check.`)
     : part !== 'wedo' ? 'Answer together, then Check.' : rung > 1 ? 'Work it together. Hint gives more help.' : 'Work it together, then Check.');
 
 function feedback(text, kind) {
@@ -1075,7 +1108,7 @@ function stepBox(inp, d) {
  * the cell. A key writes into the caret's box exactly as the same key on a keyboard does (one 'input' path, adoptSlots), and
  * the boxes keep the device's own keyboard down (inputmode none), so nothing ever covers the question.
  */
-const hasPad = () => !!S && S.launch.mode === 'pupil';
+const hasPad = () => !!S && S.launch.mode === 'pupil' && (!cellNow() || !!cellNow().digits);
 const DEL_ICON = '<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M9 2h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9L2 10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 6.5l7 7M20 6.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function padHtml() {
     const key = (d) => `<button type="button" class="mq-lp-key" data-key="${d}" tabindex="-1">${d}</button>`;
@@ -1120,7 +1153,9 @@ function padKey(key) {
         return;
     }
     const a = inp.selectionStart, b = inp.selectionEnd;
-    inp.value = a !== b ? inp.value.slice(0, a) + key + inp.value.slice(b) : inp.value + key;
+    // (a full box of a question cell: the new digit replaces the old one)
+    if (cellNow() && inp.maxLength > 0 && a === b && inp.value.length >= inp.maxLength) inp.value = key;
+    else inp.value = a !== b ? inp.value.slice(0, a) + key + inp.value.slice(b) : inp.value + key;
     inp.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: key }));
 }
 /** The keys rest once the answer is right, as the caret does: a stray tap cannot undo it. */
@@ -1134,12 +1169,13 @@ function retouch(inp) {
     if (!S || !isItemPart(S.part) || !inp.isConnected) return;
     const i = S.pos[S.part] || 0, k = `${S.part}:${i}`;
     const old = S.fb && S.fb[k];
-    if (!S.checked[k] && !S.shown[k]) { if (old && old.text === BLANK_WORDS) feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), ''); return; }
-    if (S.shown[k]) cellInputs().forEach((x) => { delete x.dataset.mqShown; if (x !== inp) x.value = ''; });
+    if (!S.checked[k] && !S.shown[k]) { if (old && (old.text === BLANK_WORDS || old.text === FILL_WORDS)) feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), ''); return; }
+    const qc = cellNow();
+    if (S.shown[k] && !qc) cellInputs().forEach((x) => { delete x.dataset.mqShown; if (x !== inp) x.value = ''; });
     delete S.checked[k]; S.shown[k] = false;
     const wrap = rootEl().querySelector('.mq-lp-cellwrap');
     if (wrap) delete wrap.dataset.verdict;
-    cellInputs().forEach((x) => { if (S.part === 'wedo') markInput(x, false); else clearMark(x); });
+    if (qc) qc.unmark(); else cellInputs().forEach((x) => { if (S.part === 'wedo') markInput(x, false); else clearMark(x); });
     feedback(promptOf(S.part, S.part === 'wedo' ? rungOf(i) : 0), '');
     syncButtons(rootEl());
 }
@@ -1304,7 +1340,7 @@ function fitCard(st) {
 function checkExit() {
     keepVals();
     const items = partPlan('exit').items;
-    const given = items.map((it, i) => (S.vals[`exit:${i}`] || []).map((v) => String(v || '').trim()));
+    const given = items.map((it, i) => (cellOf('exit', i) ? [cellOf('exit', i).empty() ? '' : cellOf('exit', i).value()] : S.vals[`exit:${i}`] || []).map((v) => String(v || '').trim()));
     const empty = given.map((g, i) => (g.join('') ? 0 : i + 1)).filter(Boolean);
     if (empty.length && S.exitAsked === empty.join() && Date.now() - S.exitAskedAt < 1500) return;      // (a double press: the words are still to be read)
     if (empty.length && S.exitAsked !== empty.join()) {
@@ -1316,6 +1352,8 @@ function checkExit() {
     }
     try { stopSpeaking(); } catch (e) { /* no speech */ }
     const marks = items.map((it, i) => {
+        const qc = cellOf('exit', i);
+        if (qc) return { given: given[i].join(''), ans: qc.text(), ok: qc.right(), place: '' };
         const ans = String(it.ans), typed = given[i].join(''), ok = sameAnswer(given[i], ans);
         // (the right digits in the wrong boxes: said as that, not as a wrong number)
         return { given: typed, ans, ok, place: !ok && typed === ans ? PLACE_NAMES[ans.length - 1] : '' };
@@ -1346,10 +1384,12 @@ function renderExitResult(r) {
     st.style.height = '';
     st.className = 'mq-lp-stage mq-lp-stage-result mq-lp-stage-exitdone';
     st.innerHTML = `<div class="mq-lp-result"><h2>You got ${x.score} of ${x.of} right.</h2>
-<div class="mq-lp-exits">${x.marks.map((m, i) => `<figure class="mq-lp-exitcell" data-mark="${m.ok ? 'ok' : 'bad'}"><div class="mq-scell mq-lp-mini"><div class="mq-lp-draw">${kit(itemDrawing('exit', i, 0))}</div></div>`
+<div class="mq-lp-exits">${x.marks.map((m, i) => `<figure class="mq-lp-exitcell" data-mark="${m.ok ? 'ok' : 'bad'}"><div class="mq-scell mq-lp-mini"><div class="mq-lp-draw">${cellOf('exit', i) ? '<div class="mq-lp-zoom"></div>' : kit(itemDrawing('exit', i, 0))}</div></div>`
         + `<figcaption><span class="mq-lp-fbmark" aria-hidden="true">${m.ok ? BADGE_OK : BADGE_BAD}</span><span>${m.ok ? 'Right' : m.place ? `Not yet. Put the ${esc(m.ans.charAt(0))} in the ${m.place} box.` : `${m.given ? 'Not yet' : 'No answer'}. The answer is ${esc(m.ans)}.`}</span></figcaption></figure>`).join('')}</div>`
         + `${again ? '<div class="mq-lp-again"><p>Look at the steps again.</p><button type="button" class="mq-lp-btn mq-lp-reteach" data-act="reteach">Show me I do again</button></div>' : ''}</div>`;
     st.querySelectorAll('.mq-lp-mini').forEach((c, i) => {
+        const qc = cellOf('exit', i);
+        if (qc) { c.classList.add('mq-lp-mini-q'); c.querySelector('.mq-lp-zoom').appendChild(qc.el); qc.mount(); qc.el.inert = true; return; }
         adoptSlots(c, x.marks[i].ans, 'exitdone', i);
         const ins = [...c.querySelectorAll('input.mq-lp-in')];
         (S.vals[`exit:${i}`] || []).forEach((v, j) => { if (ins[j]) ins[j].value = v; });
@@ -1370,11 +1410,35 @@ function fitMini(st) {
         const q = zs[i].getBoundingClientRect(), cs = getComputedStyle(c);
         z = Math.min(z, (c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / q.width, (c.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / q.height);
     });
-    zs.forEach((e) => { e.style.zoom = String(+Math.max(0.2, z).toFixed(4)); });
+    const box = st.querySelector('.mq-lp-exits');
+    if (z >= 0.75 || box.dataset.list) { if (!box.dataset.list) zs.forEach((e) => { e.style.zoom = String(+z.toFixed(4)); }); return; }
+    // (long problems would be too small to read three across: under each other at their own size, the page scrolls)
+    box.dataset.list = '1';
+    // (the three marks stand under the score too; a press brings its problem into view)
+    const row = document.createElement('div');
+    row.className = 'mq-lp-exitnav';
+    S.exit.marks.forEach((m, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mq-lp-exitgo';
+        b.dataset.mark = m.ok ? 'ok' : 'bad';
+        b.setAttribute('aria-label', `Problem ${i + 1}: ${m.ok ? 'right' : 'not yet'}`);
+        b.innerHTML = `<span>${i + 1}</span><span class="mq-lp-fbmark" aria-hidden="true">${m.ok ? BADGE_OK : BADGE_BAD}</span>`;
+        b.addEventListener('click', () => cells[i].scrollIntoView({ block: 'start' }));
+        row.appendChild(b);
+    });
+    box.before(row);
+    cells.forEach((c, i) => {
+        const cs = getComputedStyle(c), w = c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        zs[i].style.zoom = '1';
+        zs[i].style.width = 'max-content';
+        zs[i].style.maxWidth = `${Math.floor(w)}px`;
+    });
 }
 
 function renderItem(r, part) {
     const st = r.querySelector('.mq-lp-stage');
+    delete r.dataset.tight;
     const pp = partPlan(part);
     const n = pp.items.length;
     const i = Math.min(S.pos[part] || 0, Math.max(0, n - 1));
@@ -1383,7 +1447,8 @@ function renderItem(r, part) {
     st.className = `mq-lp-stage mq-lp-stage-item mq-lp-stage-${part}`;
     if (!n) { st.innerHTML = '<div class="mq-lp-msg"><h2>No items</h2><p>This lesson deals nothing for this part.</p></div>'; setBar(''); return; }
     const rung = part === 'wedo' ? rungOf(i) : 0;
-    const instr = screenInstruction(part === 'wedo' ? (pp.instr || '') : (it.instr || plainQ(it.text)));
+    const qc = cellOf(part, i);
+    const instr = qc ? '' : screenInstruction(part === 'wedo' ? (pp.instr || '') : (it.instr || plainQ(it.text)));
     const ido = idoPart();
     const stepsHtml = part === 'wedo' && ido.steps.length ? `<aside class="mq-lp-steps" aria-label="Steps"><h2>Steps</h2><ol>${(it.names && it.names.length ? it.names : ido.steps.map((s0) => s0.name)).map((name, j) => {
         const now = rung >= 3 && j === (it.hintStep || 0);
@@ -1393,31 +1458,38 @@ function renderItem(r, part) {
     const k = `${part}:${i}`;
     st.innerHTML = `${stepsHtml}
 <section class="mq-lp-cellwrap"${S.checked[k] ? ` data-verdict="${S.checked[k]}"` : ''}>
-  <div class="mq-scell mq-lp-cell mq-lp-qcell" role="group" aria-label="${esc(PART_LABEL[part])}, item ${i + 1} of ${n}" data-item="${i + 1}" data-rung="${rung}">
+  <div class="mq-scell mq-lp-cell mq-lp-qcell${qc ? ' mq-lp-hosted' : ''}" role="group" aria-label="${esc(PART_LABEL[part])}, item ${i + 1} of ${n}" data-item="${i + 1}" data-rung="${rung}">
     ${instr ? `<div class="mq-lp-instr">${esc(instr)}</div>` : ''}
     <div class="mq-lp-work" data-variant="${part === 'wedo' ? 'row' : 'col'}">
-      <div class="mq-lp-group"><div class="mq-lp-draw">${kit(itemDrawing(part, i, rung))}</div>${words}</div>
+      <div class="mq-lp-group"><div class="mq-lp-draw">${qc ? '<div class="mq-lp-zoom"></div>' : kit(itemDrawing(part, i, rung))}</div>${words}</div>
     </div>
   </div>
   <div class="mq-lp-fb" aria-live="polite"></div>
-</section>${hasPad() ? padHtml() : ''}`;
+</section>`;
+    if (qc) {
+        st.querySelector('.mq-lp-zoom').appendChild(qc.el);
+        mountCell(qc);
+    }
+    if (hasPad()) st.insertAdjacentHTML('beforeend', padHtml());
     if (hasPad()) { st.classList.add('has-pad'); bindPad(st.querySelector('.mq-lp-pad')); }
     const draw = st.querySelector('.mq-lp-draw');
-    adoptSlots(draw, it.ans, part, i);
-    const saved = S.vals[k];
+    if (!qc) adoptSlots(draw, it.ans, part, i);
+    const saved = qc ? null : S.vals[k];
     if (saved) cellInputs().forEach((x, j) => { if (saved[j] !== undefined) x.value = saved[j]; });
-    if (S.shown[k]) cellInputs().forEach((x) => { x.dataset.mqShown = '1'; });
-    if (S.checked[k] || (part === 'wedo' && !S.shown[k])) cellInputs().forEach((x) => markInput(x, !!S.checked[k]));
+    if (S.shown[k] && !qc) cellInputs().forEach((x) => { x.dataset.mqShown = '1'; });
+    if (!qc && (S.checked[k] || (part === 'wedo' && !S.shown[k]))) cellInputs().forEach((x) => markInput(x, !!S.checked[k]));
     const fbs = S.fb && S.fb[k];
     if (fbs && fbs.kind) feedback(rung <= 1 ? fbs.text.replace(HINT_TAIL, RETRY_TAIL) : fbs.text, fbs.kind);
     else feedback(promptOf(part, rung), '');
     const label0 = `Item ${i + 1} of ${n}`;
     setBar(esc(label0));
     syncButtons(r);
-    fitItem(r, part, i);
+    if (qc) fitCell(r, part, i, qc); else fitItem(r, part, i);
     // (pupil: the caret waits in the ONES box - the right-most (SP-32; critic s2 r1 F1), or the right-most wrong box after a
     // wrong Check; the board is the teacher's clicker - nothing takes the keys from it)
     if (S.launch.mode === 'pupil') focusCaret(S.checked[k] === 'wrong');
+    // (a long question is read from its top: the caret's first box may be further down)
+    if (qc && qc.empty()) { const c = st.querySelector('.mq-lp-cell'), top = () => { if (c.isConnected && qc.empty()) c.scrollTop = 0; }; top(); requestAnimationFrame(() => requestAnimationFrame(top)); }
 }
 
 /**
@@ -1432,10 +1504,11 @@ function fitItem(r, part, i) {
     const zoomEl = r.querySelector('.mq-lp-draw > .mq-lp-zoom');
     // (a Steps strip taller than the stage would push the cell and the strip off the screen: it becomes the chip row)
     delete r.dataset.chips;
+    delete r.dataset.tight;
     const st = r.querySelector('.mq-lp-stage'), steps = r.querySelector('.mq-lp-steps');
     // (the keypad's height follows the cell: an older cell's height must not hold the stage open while this one is measured)
     st.style.removeProperty('--lp-cellh');
-    if (steps && steps.getBoundingClientRect().bottom > st.getBoundingClientRect().bottom - 4) r.dataset.chips = '1';
+    closeSteps(r, st, steps);
     if (!cell || !work || !zoomEl) return;
     const k = kOf(r);
     // the drawing's box and digit size at zoom 1, over every rung's drawing of this item (they keep one size)
@@ -1540,6 +1613,119 @@ function fitItem(r, part, i) {
     st.style.setProperty('--lp-cellh', `${Math.floor(full)}px`);
     r.dataset.digitPx = String(Math.round(base * best.z));
     r.dataset.digitTarget = String(Math.round(digitTarget(r)));
+}
+
+/** A question cell just put on the stage: wired once, and its typing or its choice takes an old verdict away. */
+function mountCell(qc) {
+    qc.mount();
+    if (qc.ready) return;
+    qc.ready = true;
+    // (the lesson's keypad answers it when every box holds digits only; else the device's own keyboard)
+    const ins = qc.inputs();
+    qc.digits = ins.length > 0 && ins.every((x) => x.inputMode === 'numeric' || x.inputMode === 'none');
+    if (qc.digits && S.launch.mode === 'pupil') ins.forEach((x) => x.setAttribute('inputmode', 'none'));
+    // (a box sends its value again when the caret leaves it: only a changed answer takes a verdict away)
+    const now = () => qc.inputs().map((x) => x.value).join('|') + [...qc.el.querySelectorAll('[aria-pressed="true"], [aria-checked="true"], .selected')].map((b) => b.textContent).join('|');
+    qc.sig = now();
+    const touched = (e) => { const was = qc.sig; qc.sig = now(); if (S && !S.filling && cellNow() === qc && was !== qc.sig) retouch(e.target); };
+    qc.el.addEventListener('input', touched);
+    qc.el.addEventListener('click', (e) => { if (e.target.closest('button, [role="button"], [role="checkbox"], .msc-opt')) touched(e); });
+}
+
+/** A Steps column a little too tall for the stage closes up first; only then is it the chip row, which takes the sum's height. */
+function closeSteps(r, st, steps) {
+    const tall = () => !!steps && steps.getBoundingClientRect().bottom > st.getBoundingClientRect().bottom - 4;
+    delete r.dataset.tight;
+    if (!tall()) return;
+    r.dataset.tight = '1';
+    if (tall()) { delete r.dataset.tight; r.dataset.chips = '1'; }
+}
+
+/**
+ * Size a question cell: drawn as large as the stage takes (at most the signed digit size, 1.7 x), its words beside it where
+ * they fit, else above it. Below 1 x it is never drawn: a longer problem scrolls inside its cell, the strip and keys stay.
+ */
+function fitCell(r, part, i, qc) {
+    const cell = r.querySelector('.mq-lp-cell'), wrap = r.querySelector('.mq-lp-cellwrap'), work = r.querySelector('.mq-lp-work'), z = r.querySelector('.mq-lp-draw > .mq-lp-zoom');
+    const st = r.querySelector('.mq-lp-stage'), steps = r.querySelector('.mq-lp-steps'), side = r.querySelector('.mq-lp-side'), wb = r.querySelector('.mq-lp-wordsbox');
+    delete r.dataset.chips;
+    st.style.removeProperty('--lp-cellh');
+    closeSteps(r, st, steps);
+    if (!cell || !z) return;
+    const k = kOf(r), it = partPlan(part).items[i] || {};
+    // (the strip keeps the height of its longest message from the start, so a Check moves nothing)
+    const fb = r.querySelector('.mq-lp-fb'), keep = { html: fb.innerHTML, kind: fb.dataset.kind || '' };
+    fb.style.minHeight = '';
+    let hm = fb.getBoundingClientRect().height;
+    for (const t of [cellWrong({ boxes: 2, bad: 2 }, it, true, true), it.show || '']) {
+        fb.dataset.kind = 'wrong';
+        fb.innerHTML = `<span class="mq-lp-fbmark">${BADGE_BAD}</span><span class="mq-lp-fbtext"></span>`;
+        fb.lastChild.textContent = t;
+        hm = Math.max(hm, fb.getBoundingClientRect().height);
+    }
+    fb.innerHTML = keep.html; fb.dataset.kind = keep.kind;
+    fb.style.minHeight = `${Math.ceil(hm)}px`;
+    const H = wrap.clientHeight - Math.ceil(hm) - parseFloat(getComputedStyle(wrap).rowGap || 0);
+    cell.style.height = `${Math.floor(H)}px`;
+    if (hasPad()) st.style.setProperty('--lp-cellh', `${Math.floor(H)}px`);
+    const cs = getComputedStyle(work);
+    const W = cell.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), availH = cell.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const all = wb ? [1, 2, 3].map((n) => wordsAt(it, n)).sort((x, y) => y.length - x.length)[0] : '';
+    const now = wb ? wb.innerHTML : '';
+    const wordsH = (w) => { if (!wb) return 0; wb.style.width = `${Math.floor(w)}px`; wb.innerHTML = `<p class="mq-lp-words">${esc(all)}</p>`; const h = wb.scrollWidth > wb.clientWidth + 1 ? 1e5 : wb.getBoundingClientRect().height; wb.innerHTML = now; return h; };   // (an equation that does not fit the width: not this width)
+    const gap = 24 * k;
+    const sized = (zz, w) => { z.style.zoom = String(zz); z.style.width = `${Math.floor(w / zz)}px`; qc.el.style.width = 'auto'; return z.getBoundingClientRect().height; };
+    const over = () => z.scrollWidth > z.clientWidth + 1 || [...qc.el.querySelectorAll('.qt-cell')].some((e) => e.scrollWidth > e.clientWidth + 1);
+    let best = null;
+    for (let zz = 1.7; zz >= 1 && !best; zz = +(zz - 0.05).toFixed(2)) {
+        for (const f of wb ? [0.26, 0.34, 0.42] : []) {
+            const sw = W * f, w = W - sw - gap;
+            if (sw < 200 * k || w < 280 * zz || wordsH(sw) > availH) continue;
+            if (sized(zz, w) <= availH && !over()) { best = { zz, stack: false, sw, w }; break; }
+        }
+        if (best) break;
+        const top = wb ? wordsH(W) + gap / 2 : 0;
+        if (sized(zz, W) <= availH - top && !over()) best = { zz, stack: true, sw: W, w: W };
+    }
+    // (too tall even at 1 x: the words stay beside it, so the question itself starts at the top of its cell)
+    for (const f of !best && wb ? [0.34, 0.4, 0.46, 0.52] : []) {
+        const sw = W * f, w = W - sw - gap;
+        if (w >= 250 && wordsH(sw) < 1e5 && sized(1, w) && !over()) { best = { zz: 1, stack: false, sw, w }; break; }
+    }
+    if (!best) best = { zz: 1, stack: true, sw: W, w: W };
+    setLayout(r, { chips: r.dataset.chips === '1', stack: best.stack && !!wb });
+    if (wb) wb.style.width = `${Math.floor(best.sw)}px`;
+    const h = sized(best.zz, best.w);
+    r.dataset.cellZoom = String(best.zz);
+    const words = wb ? wordsH(best.sw) : 0;
+    // (a drawing that settles a moment later - a font, a box that grows when it is lit - is measured again)
+    if (qc.ro) qc.ro.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+        qc.ro = new ResizeObserver(() => {
+            if (!S || !qc.el.isConnected || cellNow() !== qc || (qc.refits || 0) > 6) return;
+            if (Math.abs(z.getBoundingClientRect().height - h) > 3) { qc.refits = (qc.refits || 0) + 1; fitCell(r, part, i, qc); }
+        });
+        qc.ro.observe(qc.el);
+    }
+    cell.dataset.long = (best.stack ? h + (wb ? words + gap / 2 : 0) : Math.max(h, words)) > availH + 1 ? '1' : '';
+    if (words > availH) cell.dataset.longwords = '1'; else delete cell.dataset.longwords;
+    moreBelow(cell);
+}
+
+/** A question longer than its cell says so: a "More" key at the end of the strip under it until the end is in view. */
+function moreBelow(cell) {
+    const wrap = cell.parentElement, fb = wrap.querySelector('.mq-lp-fb'), old = wrap.querySelector('.mq-lp-more');
+    if (old) old.remove();
+    if (!cell.dataset.long) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mq-lp-more';
+    b.innerHTML = 'More <span aria-hidden="true">▼</span>';
+    b.addEventListener('click', () => { cell.scrollTop = cell.scrollHeight; });
+    wrap.appendChild(b);
+    const place = () => { b.style.top = `${fb.offsetTop + (fb.offsetHeight - b.offsetHeight) / 2}px`; b.style.left = `${fb.offsetLeft + fb.offsetWidth - b.offsetWidth - 6}px`; b.hidden = cell.scrollTop + cell.clientHeight >= cell.scrollHeight - 12; };
+    cell.addEventListener('scroll', place);
+    place();
 }
 
 /** Widen a fact's digit tracks so each digit box is at least `minPx` wide at zoom 1 (0.72 em on paper). */
