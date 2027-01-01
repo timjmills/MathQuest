@@ -96,6 +96,59 @@ function shownValues(p, ctx, slots) {
 }
 
 /**
+ * The part of a big chart that A and B of a Reason It pair differ in: a window of up to 4 rows x 5 columns, as the same chart with
+ * fewer rows and columns (two whole charts, up to 182 mm wide each, do not fit one page). `wrong` is the item's wrong answer
+ * ({value, slots}). The window holds a box the two answers fill differently, and as many more of them, and of the chart's other
+ * answers, as it can.
+ * @returns {{payload: object, right: string, wrong: string}|null} the window and what each panel writes (or shades) in it
+ */
+export function chartPairWindow(p, wrong, maxRows = 4, maxCols = 5) {
+    const rows = p.rows || [], cols = p.cols || [];
+    const slots = gridSlots(p);
+    const shade = Number(p.shade) > 0;
+    const given = shade ? pickedProducts(p, wrong && wrong.value) : shownValues(p, { state: 'wrong', wrong }, slots);
+    const marks = [];   // every answer place: {i?, j?, diff}
+    if (shade) {
+        rows.forEach((r, i) => cols.forEach((c, j) => {
+            const right = (r * c) % Number(p.shade) === 0;
+            if (right || given.has(r * c)) marks.push({ i, j, diff: right !== given.has(r * c) });
+        }));
+    } else slots.forEach((s, n) => { if (s.kind !== 'rule') marks.push({ i: s.i, j: s.j, diff: given[n] !== s.value }); });
+    const R = Math.min(maxRows, rows.length), C = Math.min(maxCols, cols.length);
+    const ruleRow = p.ruleBox && (p.blanks || []).length ? p.blanks[0][0] : null;   // (the pattern task: its one row stays in)
+    const ruleDiff = slots.some((s, n) => s.kind === 'rule' && given[n] !== s.value);
+    let best = null;
+    for (let i0 = 0; i0 + R <= rows.length; i0++) for (let j0 = 0; j0 + C <= cols.length; j0++) {
+        if (ruleRow !== null && (ruleRow < i0 || ruleRow >= i0 + R)) continue;
+        const inside = marks.filter((m) => (m.i === undefined || (m.i >= i0 && m.i < i0 + R)) && (m.j === undefined || (m.j >= j0 && m.j < j0 + C)));
+        const diff = inside.filter((m) => m.diff).length;
+        if (!diff && !ruleDiff) continue;
+        const score = diff * 3 + inside.length;
+        if (!best || score > best.score) best = { i0, j0, score };
+    }
+    if (!best) return null;
+    const { i0, j0 } = best;
+    const cut = (list, from, n) => (list || []).map((k) => k - from).filter((k) => k >= 0 && k < n);
+    const payload = Object.assign({}, p, {
+        rows: rows.slice(i0, i0 + R), cols: cols.slice(j0, j0 + C),
+        blanks: (p.blanks || []).map(([i, j]) => [i - i0, j - j0]).filter(([i, j]) => i >= 0 && i < R && j >= 0 && j < C),
+    });
+    if (p.hdr) payload.hdr = { rows: cut(p.hdr.rows, i0, R), cols: cut(p.hdr.cols, j0, C) };
+    if (shade) return { payload, right: shadeList(payload).join(', '), wrong: [...given].join(', ') };
+    const placeOf = (s, di = 0, dj = 0) => `${s.kind}:${s.i === undefined ? '' : s.i + di}:${s.j === undefined ? '' : s.j + dj}`;
+    const was = new Map(slots.map((s, n) => [placeOf(s), given[n]]));
+    const now = gridSlots(payload);
+    return { payload, right: now.map((s) => s.value).join(', '), wrong: now.map((s) => was.get(placeOf(s, i0, j0))).join(', ') };
+}
+
+/** The products a pupil shaded: option ids 'opt<k>' into the chart's distinct products, or the numbers themselves. */
+function pickedProducts(p, value) {
+    const distinct = [...new Set((p.rows || []).flatMap((r) => (p.cols || []).map((cc) => r * cc)))].sort((a, b) => a - b);
+    const raw = Array.isArray(value) ? value : String(value || '').split(/\s*,\s*/);
+    return new Set(raw.map((v) => (/^opt\d+$/.test(String(v)) ? distinct[Number(String(v).slice(3))] : Number(v))).filter(Number.isFinite));
+}
+
+/**
  * The anchor-chart step states of an even-products window (detailed lesson 4; marks 'even-rows',
  * 'even-cols', 'odd-odd' from the countby provider's CHART_STEPS.even): state k shades the boxes of
  * every step up to k; the NEWEST step's row / column numbers are ringed grey (P-LC-9), and the last
@@ -145,11 +198,7 @@ register('mult-grid', {
         // (ctx.wrong.value: option ids 'opt<k>' into the chart's distinct products, or numbers).
         const shadeOn = Number(p.shade) > 0 && (ctx.state === 'answered' || ctx.state === 'traced');
         let shadedByPupil = null;
-        if (Number(p.shade) > 0 && ctx.state === 'wrong' && ctx.wrong) {
-            const distinct = [...new Set(rows.flatMap((r) => cols.map((cc) => r * cc)))].sort((a, b) => a - b);
-            const raw = Array.isArray(ctx.wrong.value) ? ctx.wrong.value : String(ctx.wrong.value || '').split(/\s*,\s*/);
-            shadedByPupil = new Set(raw.map((v) => (/^opt\d+$/.test(String(v)) ? distinct[Number(String(v).slice(3))] : Number(v))).filter(Number.isFinite));
-        }
+        if (Number(p.shade) > 0 && ctx.state === 'wrong' && ctx.wrong) shadedByPupil = pickedProducts(p, ctx.wrong.value);
         const base = `box-sizing:border-box;width:${L(ctx, c)};min-width:${L(ctx, c)};height:${L(ctx, rh)};padding:0;text-align:center;vertical-align:middle;`
             + `font-size:${P(ctx, pt)};line-height:1;white-space:nowrap;`;
         const slotTd = (n, extra) => {
@@ -204,8 +253,11 @@ register('mult-grid', {
             const vInk = v !== '' ? ink : null;
             const hook = isTwin(ctx) ? ' data-mq-cell="1"' : '';
             const bw = S(ctx).writeMm + 6;
-            ruleFrame = `<div class="k2-rulebox" style="display:flex;align-items:center;justify-content:center;gap:${L(ctx, 2)};margin-top:${L(ctx, 3)};font-size:${P(ctx, textPt(ctx))};white-space:nowrap;">`
-                + `<span>${esc(p.ruleBox.pre || '')}</span><span data-ws-slot="rule" data-ws-shape="box"${vInk ? ` data-ws-ink="${vInk}"` : ''}${hook} style="display:inline-flex;align-items:center;justify-content:center;`
+            // (`twoLines`, a Reason It panel half a page wide: "Across the 7 row," stands over "add [ ] each time", not past the panel's side)
+            const [, lead, pre] = (p.ruleBox.twoLines && /^(.*,)\s+(\S.*)$/.exec(p.ruleBox.pre || '')) || [null, '', p.ruleBox.pre || ''];
+            ruleFrame = (lead ? `<div style="text-align:center;margin-top:${L(ctx, 1.5)};font-size:${P(ctx, textPt(ctx))};line-height:1.1;">${esc(lead)}</div>` : '')
+                + `<div class="k2-rulebox" style="display:flex;align-items:center;justify-content:center;gap:${L(ctx, 2)};margin-top:${L(ctx, lead ? 0.5 : 3)};font-size:${P(ctx, textPt(ctx))};white-space:nowrap;">`
+                + `<span>${esc(pre)}</span><span data-ws-slot="rule" data-ws-shape="box"${vInk ? ` data-ws-ink="${vInk}"` : ''}${hook} style="display:inline-flex;align-items:center;justify-content:center;`
                 + `box-sizing:border-box;width:${L(ctx, Math.max(14, bw))};height:${L(ctx, S(ctx).writeMm + 3)};border:${B(ctx, 1.5)} solid ${INK};border-radius:${L(ctx, 1.25)};`
                 + `font-size:${P(ctx, pt)};font-weight:700;color:${vInk === 'trace' ? GREY : INK};${KEY_FEATURES}">${esc(v)}</span>`
                 + `${p.ruleBox.post ? `<span>${esc(p.ruleBox.post)}</span>` : ''}</div>`;
@@ -217,7 +269,7 @@ register('mult-grid', {
         // whole line would run under the item's letter: it says "Multiples of 9", and the page's instruction says to shade them.
         const ask = !isTwin(ctx) && asksNumber(p)
             ? `<div class="k2-multgrid-ask" style="text-align:center;font-size:${P(ctx, textPt(ctx))};line-height:1.1;margin:${L(ctx, -1.25)} 0 ${L(ctx, 0.75)};padding-left:${L(ctx, 2.5)};">${cols.length > 3 ? 'Shade the multiples' : 'Multiples'} of <b>${Number(p.shade)}</b>${cols.length > 3 ? '.' : ''}</div>` : '';
-        const scroll = isTwin(ctx) ? 'overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;' : (ask ? `padding-top:${L(ctx, 0.05)};margin-bottom:${L(ctx, -1.75)};` : `padding-top:${L(ctx, 4.5)};`);   // (its own line is that band, no taller, so a page holds as many charts)
+        const scroll = isTwin(ctx) ? 'overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;' : (ask ? `padding-top:${L(ctx, 0.05)};margin-bottom:${L(ctx, -1.75)};` : p.ruleBox && p.ruleBox.twoLines ? '' : `padding-top:${L(ctx, 4.5)};`);   // (its own line is that band, no taller, so a page holds as many charts)
         return root(ctx, 'k2-multgrid-cell', `<div data-mq-join=", " data-mq-scroll style="${scroll}">${ask}${table}${ruleFrame}</div>`);
     },
     answerKey(p) {

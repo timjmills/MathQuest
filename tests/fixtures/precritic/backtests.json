@@ -17763,6 +17763,46 @@
    }
   },
   {
+   "id": "chart-reason-in-box",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-chart-reason CHART-FITS",
+   "check": "a multiplication chart on Reason It stays inside its A / B panel, and the ringed panel is the right one",
+   "command": "node tests/scripts/ws-chart-reason.mjs --seeds 1 --sizes M",
+   "fail": {
+    "commit": "3408caa1e",
+    "state": "the charts ran 8-10 mm past the box, whole charts 50 mm"
+   },
+   "pass": {
+    "commit": "ea3ebe35f",
+    "state": "fixed (misdrawn charts and bar models, 2027-01-01)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "tape-one-bar",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-tape-diagram TAPE-ONE-BAR",
+   "check": "the two parts of a printed tape stand side by side under a bracket with both ends",
+   "command": "node tests/scripts/ws-tape-diagram.mjs --seeds 4",
+   "fail": {
+    "commit": "3408caa1e",
+    "state": "the second part under the first, the bracket with no left end"
+   },
+   "pass": {
+    "commit": "ea3ebe35f",
+    "state": "fixed (misdrawn charts and bar models, 2027-01-01)"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "c120b-gaps-row-hidden",
    "kind": "commit-pair",
    "browser": false,

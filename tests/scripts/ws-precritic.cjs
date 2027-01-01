@@ -1380,6 +1380,10 @@ function buildPlan(ctx) {
         // ---- lead ruling 2026-11-20 (lf-builds chart blanks): at band 120 the gaps value "A run along one row" is not offered
         // (ws-chart-offer: OFFER + the host's honest help NOTE). Node only; on the path whenever a chart skill is in scope.
         if (keys.some((k) => /^composing:(hundreds_chart_fill|chart_to_120)$/.test(k))) add(gate('chart-offer', 'ws-chart-offer (band 120 offers no gaps="row"; the host help says so)', 'composing:chart_to_120 + host help', 'node', 'ws-chart-offer', [], { missingMsg: 'ws-chart-offer is not in this tree' }));
+        // (2026-12-31, printed faults: a multiplication chart stays in its A / B panel on Reason It, one panel right; a tape's two
+        // parts make ONE bar under a whole bracket, each label inside its part)
+        if (keys.some((k) => /^multiplication:mult_chart/.test(k))) add(gate('chart-reason', 'ws-chart-reason (CHART-FITS, CHART-PAIR, CHART-TWO: the chart on a Reason It page, every task and chart size)', 'multiplication charts × reason-it × M/L × 2 seeds + option values', 'browser', 'ws-chart-reason', ['--skill', keys.join(',')], { missingMsg: 'ws-chart-reason is not in this tree' }));
+        if (keys.includes('algebra:tape_diagram')) add(gate('tape-diagram', 'ws-tape-diagram (TAPE-LABEL-INSIDE, TAPE-ONE-BAR)', 'algebra:tape_diagram × independent, mixed practice × M/L × 24 seeds + screen 342 / 760 px', 'browser', 'ws-tape-diagram', ['--skill', keys.join(',')], { missingMsg: 'ws-tape-diagram is not in this tree' }));
         add(gate('text-misconception', 'ws-text-misconception (a text-only misconception reaches the screen card and Reason It; no chart square holds more digits than its window)', `${scope} × reason-it, error-analysis, true-false × M/L`, 'browser', 'ws-text-misconception', ['--skills', keys.join(',')], { missingMsg: 'ws-text-misconception is not in this tree' }));
         // ---- lf-roles critic r8b on chart_120 (D5, n5): no Guided try shows the Model's own picture (GUIDED-MODEL-ECHO), and
         // a page's Score equals the answer places of its scored cells (SCORE-SLOTS; chartwindow, the template that scores slots)
