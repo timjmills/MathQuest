@@ -101,4 +101,13 @@ export function skillRef(entry) {
     return ref;
 }
 
-export default { LESSONS, STEP_ICONS, lessonFor, optionLesson, lessonDataById, skillRef };
+/** The earlier steps (Warm-up and Mixed review) of a skill set to SMALL numbers, or null. Without this the skills listed before it in
+ *  its category are taken at their own size: "Divide a 1-digit number by 10" warmed up on 958,304. Held by ws-lesson-numbers. */
+export function earlierByOption(categoryId, skillId, opts) {
+    if (`${categoryId}:${skillId}` !== 'placevalue:place_value_10x' || !opts || !opts.digits || opts.digits === 'any') return null;
+    const facts = opts.op === '/' ? { categoryId: 'division', skillId: 'div_facts', opts: { constant: [10] } }
+        : { categoryId: 'multiplication', skillId: 'mult_facts', opts: { constant: [10] } };
+    return [facts, { categoryId: 'placevalue', skillId: 'value', opts: { band: 99 } }];
+}
+
+export default { LESSONS, STEP_ICONS, earlierByOption, lessonFor, optionLesson, lessonDataById, skillRef };
