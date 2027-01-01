@@ -1272,3 +1272,17 @@ vocab_grade_pictures (lf-vocab), MIN-PT 43 documents (owner ruling 2026-12-31, T
 - Checks landed: TIMES-LESSON (own lesson, array = table, ring = answer, dot size, ring gap, empty side, answer edge, no repeat, second lesson differs).
 - Speed-up: reviewers got pictures already made and needed no browser, so a round over 136 pages took about 3 minutes. Do not edit the tree while
   `ws-lesson-baseline` runs: it reads the files live; run it in a second worktree.
+
+### Opening a printed page without the app behind it (2027-01-01)
+- "Draw once, measure many times" was the plan. Timing each step showed that drawing was not the cost: every page a check opened first loaded the
+  whole app (372 requests here) and then waited for it to go quiet, about 1.6 s a page; reading the page takes 0.05 s. The checks
+  also use different problems on purpose, so sharing one drawing would have checked fewer pages. Pages now open on an empty page (`tests/lib/ws-sheet-page.cjs`).
+- print-lint, empty-band and raster-fit on two skills x 6 page types at L: 144 s before, 50 s now; findings and all 37 saved files identical.
+- Full `ws-precritic --strict` on Compare Numbers and its 10-million partner: 52 min before (2026-12-31), 32 min now. The 31 rows that open pages this way: 2,013 s the old way,
+  800 s now, every result the same.
+- No lesson page moved: 3,088 page hashes the same as master's.
+- Found on the way, in the app: the first print of every session waited 4 s for a stylesheet link that has no address yet. Fixed in print-sheet.js.
+- Lost round: the first review found `ws-slot-clip --doc-fixture` broken (the new import sat inside one function). The gate `ws-sheet-page` now checks it.
+- A race the old slowness hid: switching a page to print starts its fonts over, so one lesson check (E2) read the page without Andika. Comparing
+  31 rows old against new found it; the opener now waits after the switch, and the gate fails without that wait.
+- Largest rows left: ws-phone-card 433 s, ws-sibling-compare 311 s, ws-fit-floor 305 s.

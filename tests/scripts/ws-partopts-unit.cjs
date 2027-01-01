@@ -66,6 +66,7 @@
 // and exits 2: it has found nothing, so it is never read as a FAIL.
 'use strict';
 const path = require('path');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const { pathToFileURL } = require('url');
 
 const argv = process.argv.slice(2);
@@ -288,8 +289,8 @@ async function browser() {
             const sh = await browser.newPage();
             try {
                 await sh.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-                await sh.goto(page.url(), { waitUntil: 'domcontentloaded' });
-                await sh.setContent(doc, { waitUntil: 'networkidle0', timeout: 60000 });
+                await SHEET.openBlank(sh, page.url());
+                await SHEET.setSheet(sh, doc);
                 await sh.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
                 await sh.emulateMediaType('print');
                 const cells = await sh.evaluate(measureCells, 'body > section.ws-page, body > .ws-page');
