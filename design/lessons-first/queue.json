@@ -40,9 +40,9 @@
   "products": 1628,
   "longPassed": 6,
   "ready": 49,
-  "skillsNotPassed": 222,
-  "blocked": 546,
-  "skills": 356,
+  "skillsNotPassed": 226,
+  "blocked": 542,
+  "skills": 360,
   "skillsPassed": 31,
   "buildEntries": 299,
   "buildEntriesLinksOnly": 122,
@@ -126,13 +126,13 @@
    "ccssLessons": 85,
    "buildLessons": 11,
    "products": 166,
-   "newSkills": 65,
+   "newSkills": 67,
    "newSkillsPassed": 14,
-   "builds": 29,
+   "builds": 28,
    "lanes": {
     "k2": 9,
     "algebra": 16,
-    "placevalue": 13,
+    "placevalue": 15,
     "operations": 7,
     "numtheory": 6
    }
@@ -143,14 +143,14 @@
    "ccssLessons": 112,
    "buildLessons": 8,
    "products": 223,
-   "newSkills": 79,
+   "newSkills": 80,
    "newSkillsPassed": 8,
    "builds": 43,
    "lanes": {
     "k2": 3,
     "operations": 36,
     "algebra": 6,
-    "placevalue": 10,
+    "placevalue": 11,
     "fractions": 13,
     "numtheory": 3
    }
@@ -161,7 +161,7 @@
    "ccssLessons": 80,
    "buildLessons": 7,
    "products": 159,
-   "newSkills": 36,
+   "newSkills": 37,
    "newSkillsPassed": 1,
    "builds": 28,
    "lanes": {
@@ -169,7 +169,7 @@
     "geometry": 7,
     "algebra": 2,
     "operations": 10,
-    "placevalue": 8,
+    "placevalue": 9,
     "fractions": 7
    }
   },
@@ -325,7 +325,7 @@
    "products": 60,
    "newSkills": 5,
    "newSkillsPassed": 0,
-   "builds": 16,
+   "builds": 17,
    "lanes": {
     "measurement": 1,
     "fractions": 4
@@ -962,12 +962,12 @@
     "productsToMake": 34,
     "longPassed": 0,
     "ready": 6,
-    "skillsNotPassed": 1,
-    "blockedByGaps": 10,
-    "skills": 17,
+    "skillsNotPassed": 2,
+    "blockedByGaps": 9,
+    "skills": 18,
     "skillsPassed": 9,
-    "newSkills": 16,
-    "buildEntries": 9
+    "newSkills": 17,
+    "buildEntries": 8
    },
    "shapes": [
     "A2",
@@ -981,7 +981,7 @@
      "passed": 1
     },
     "placevalue": {
-     "skills": 8,
+     "skills": 9,
      "passed": 6
     },
     "algebra": {
@@ -1081,6 +1081,17 @@
      "passed": true
     },
     {
+     "key": "placevalue:flexible_partition",
+     "opts": {
+      "band": 99
+     },
+     "label": "Partition Numbers in Different Ways",
+     "live": true,
+     "category": "placevalue",
+     "lane": "placevalue",
+     "passed": false
+    },
+    {
      "key": "placevalue:combine",
      "opts": {
       "band": 99
@@ -1177,6 +1188,7 @@
     "placevalue:expand",
     "placevalue:unit_form",
     "composing:number_word_form",
+    "placevalue:flexible_partition",
     "placevalue:combine",
     "placevalue:compare",
     "placevalue:order_least_to_greatest",
@@ -1201,14 +1213,6 @@
      "skill": "composing:count_in_tens_groups",
      "name": "Count by Making Tens",
      "lane": "k2",
-     "source": "build-list"
-    },
-    {
-     "id": "flex_partition",
-     "kind": "new",
-     "skill": "placevalue:flexible_partition",
-     "name": "Partition Numbers Flexibly",
-     "lane": "placevalue",
      "source": "build-list"
     },
     {
@@ -1426,15 +1430,17 @@
       "W02",
       "W03"
      ],
-     "verdict": "gap",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
-     "partial": [],
-     "build": [
-      "flex_partition"
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "placevalue:flexible_partition"
      ],
+     "partial": [
+      "placevalue:flex_partition_ways"
+     ],
+     "build": [],
      "shape": "A4",
-     "short": null,
+     "short": "lesson data exists",
      "long": null
     },
     {
@@ -1738,12 +1744,12 @@
     "productsToMake": 27,
     "longPassed": 1,
     "ready": 5,
-    "skillsNotPassed": 3,
-    "blockedByGaps": 6,
-    "skills": 13,
+    "skillsNotPassed": 4,
+    "blockedByGaps": 5,
+    "skills": 14,
     "skillsPassed": 7,
-    "newSkills": 3,
-    "buildEntries": 4
+    "newSkills": 4,
+    "buildEntries": 3
    },
    "shapes": [
     "A3",
@@ -1756,7 +1762,7 @@
      "passed": 0
     },
     "placevalue": {
-     "skills": 10,
+     "skills": 11,
      "passed": 6
     },
     "algebra": {
@@ -1812,6 +1818,14 @@
       "band": 999
      },
      "label": "Read Place-Value Disks",
+     "live": true,
+     "category": "placevalue",
+     "lane": "placevalue",
+     "passed": false
+    },
+    {
+     "key": "placevalue:flex_partition_1000",
+     "label": "Partition Numbers to 1,000 in Different Ways",
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
@@ -1907,17 +1921,10 @@
    "newSkills": [
     "composing:base10_build_hundreds",
     "placevalue:place_value_disks",
+    "placevalue:flex_partition_1000",
     "placevalue:more_less_100"
    ],
    "builds": [
-    {
-     "id": "flex_partition",
-     "kind": "new",
-     "skill": "placevalue:flexible_partition",
-     "name": "Partition Numbers Flexibly",
-     "lane": "placevalue",
-     "source": "build-list"
-    },
     {
      "id": "count_50s",
      "kind": "option",
@@ -1986,10 +1993,10 @@
      "skills": [
       "placevalue:expand [8/10]"
      ],
-     "partial": [],
-     "build": [
-      "flex_partition"
+     "partial": [
+      "placevalue:flexible_partition"
      ],
+     "build": [],
      "shape": "A4",
      "short": "lesson data exists",
      "long": null
@@ -2083,13 +2090,15 @@
      "weeks": [
       "W02"
      ],
-     "verdict": "gap",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
-     "partial": [],
-     "build": [
-      "flex_partition"
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "placevalue:flex_partition_1000"
      ],
+     "partial": [
+      "placevalue:flex_partition_three"
+     ],
+     "build": [],
      "shape": "A4",
      "short": null,
      "long": null
@@ -7411,12 +7420,12 @@
     "productsToMake": 28,
     "longPassed": 0,
     "ready": 0,
-    "skillsNotPassed": 6,
-    "blockedByGaps": 8,
+    "skillsNotPassed": 7,
+    "blockedByGaps": 7,
     "skills": 21,
-    "skillsPassed": 4,
-    "newSkills": 8,
-    "buildEntries": 10
+    "skillsPassed": 3,
+    "newSkills": 9,
+    "buildEntries": 9
    },
    "shapes": [
     "A2",
@@ -7427,7 +7436,7 @@
    "lanes": {
     "placevalue": {
      "skills": 21,
-     "passed": 4
+     "passed": 3
     }
    },
    "skills": [
@@ -7539,12 +7548,12 @@
      "passed": false
     },
     {
-     "key": "placevalue:combine",
-     "label": "Standard Form",
+     "key": "placevalue:flex_partition_million",
+     "label": "Partition Numbers to 1,000,000 in Different Ways",
      "live": true,
      "category": "placevalue",
      "lane": "placevalue",
-     "passed": true
+     "passed": false
     },
     {
      "key": "placevalue:compare",
@@ -7633,6 +7642,7 @@
     "number_sense:nearest_100",
     "number_sense:rounding_table",
     "number_sense:round_nl_thousands",
+    "placevalue:flex_partition_million",
     "number_sense:round_nl_ten_thousands",
     "number_sense:round_sort_10000",
     "number_sense:round_nl_hundred_thousands",
@@ -7702,14 +7712,6 @@
      "name": "Basic Facts With Tens: × and ÷ (option)",
      "lane": "operations",
      "source": "links-proposal"
-    },
-    {
-     "id": "flex_partition",
-     "kind": "new",
-     "skill": "placevalue:flexible_partition",
-     "name": "Partition Numbers Flexibly",
-     "lane": "placevalue",
-     "source": "build-list"
     },
     {
      "id": "nl_20",
@@ -7982,19 +7984,16 @@
      "weeks": [
       "W07"
      ],
-     "verdict": "partial",
-     "skillSource": "SKILL_WRM",
+     "verdict": "full",
+     "skillSource": "links",
      "skills": [
-      "placevalue:expand [8/10]",
-      "placevalue:combine [8/10]"
+      "placevalue:flex_partition_million",
+      "placevalue:expand [8/10]"
      ],
      "partial": [
-      "placevalue:expand",
       "placevalue:combine"
      ],
-     "build": [
-      "flex_partition"
-     ],
+     "build": [],
      "shape": "A4",
      "short": "lesson data exists",
      "long": null
@@ -10685,12 +10684,12 @@
     "productsToMake": 32,
     "longPassed": 0,
     "ready": 3,
-    "skillsNotPassed": 7,
-    "blockedByGaps": 6,
-    "skills": 19,
+    "skillsNotPassed": 8,
+    "blockedByGaps": 5,
+    "skills": 20,
     "skillsPassed": 4,
-    "newSkills": 4,
-    "buildEntries": 5
+    "newSkills": 5,
+    "buildEntries": 4
    },
    "shapes": [
     "A3",
@@ -10703,7 +10702,7 @@
      "passed": 0
     },
     "placevalue": {
-     "skills": 18,
+     "skills": 19,
      "passed": 4
     }
    },
@@ -10873,6 +10872,14 @@
      "passed": false
     },
     {
+     "key": "placevalue:flex_partition_10000",
+     "label": "Partition Numbers to 10,000 in Different Ways",
+     "live": true,
+     "category": "placevalue",
+     "lane": "placevalue",
+     "passed": false
+    },
+    {
      "key": "placevalue:compare",
      "opts": {
       "band": 9999
@@ -10910,7 +10917,8 @@
     "placevalue:pv_disks_build",
     "number_sense:rounding_visual",
     "number_sense:round_sort_100",
-    "number_sense:round_sort_1000"
+    "number_sense:round_sort_1000",
+    "placevalue:flex_partition_10000"
    ],
    "builds": [
     {
@@ -10943,14 +10951,6 @@
      "skill": "patterns:count_by_step_up",
      "name": "Count in 50s, 100s and 1,000s (option)",
      "lane": "algebra",
-     "source": "build-list"
-    },
-    {
-     "id": "flex_partition",
-     "kind": "new",
-     "skill": "placevalue:flexible_partition",
-     "name": "Partition Numbers Flexibly",
-     "lane": "placevalue",
      "source": "build-list"
     }
    ],
@@ -11330,15 +11330,16 @@
      "weeks": [
       "W34"
      ],
-     "verdict": "partial",
-     "skillSource": "SKILL_WRM",
-     "skills": [],
+     "verdict": "full",
+     "skillSource": "links",
+     "skills": [
+      "placevalue:flex_partition_10000"
+     ],
      "partial": [
-      "placevalue:unit_form"
+      "placevalue:unit_form",
+      "placevalue:flex_partition_three"
      ],
-     "build": [
-      "flex_partition"
-     ],
+     "build": [],
      "shape": "A4",
      "short": null,
      "long": null
@@ -34225,9 +34226,9 @@
     },
     {
      "id": "flex_partition",
-     "kind": "new",
+     "kind": "option",
      "skill": "placevalue:flexible_partition",
-     "name": "Partition Numbers Flexibly",
+     "name": "Partition Decimals in Different Ways (option)",
      "lane": "placevalue",
      "source": "build-list"
     },

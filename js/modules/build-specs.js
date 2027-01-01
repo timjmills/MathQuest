@@ -507,9 +507,10 @@ export const WRM_SPECS = {
     nl_20: S(['number at the arrow', 'mark a number', 'count along', 'estimate on a line with only ends', 'scales of 1s, 10s, 100s'],
         ['number-line', 'value-line'], 'write the number; mark it', 'O2 0-20 → 0-100 → 0-1,000 → 0-1,000,000 · O3 all ticks labelled → some → ends · O6 labels',
         ['counts ticks not intervals', 'assumes steps of 1']),
-    flex_partition: S(['45 = 40 + 5 = 30 + 15', 'missing part', 'base-10 picture', 'three parts'],
-        ['bond', 'base10', 'pv'], 'write the other part', 'O2 2-digit → 3 → 4 · O3 base-10 picture → none · O6 cherry / bar',
-        ['only standard partitions', 'partitions into digits (45 = 4 + 5)']),
+    // (lane flexpart: whole numbers are built - placevalue:flexible_partition and its presets; decimals are left)
+    flex_partition: S(['3.45 = 3.4 + 0.05 = 2 + 1.45', 'missing decimal part', 'three parts', 'one decimal, many ways'],
+        ['part-whole'], 'write the missing part', 'O2 tenths → hundredths · O3 place-value counters → none · O6 part-whole / bar',
+        ['only the standard split (3.45 = 3 + 0.4 + 0.05)', 'lines the digits up from the right (3.45 = 3 + 0.045)']),
     roman_100: S(['numeral to number', 'number to numeral', 'no zero', 'compare'],
         ['equation'], 'write the value or the numeral', 'O2 to 20 → 50 → 100 · O3 key → none · O6 cards',
         ['IIII for 4', 'XL = 60']),

@@ -489,6 +489,13 @@
       "span": 10,
       "band": 100
      }
+    },
+    {
+     "key": "placevalue:flexible_partition",
+     "why": "Y2.B1.S7 Flexibly partition numbers to 100 (a later step, W2: the same tens and ones split another way, 45 = 30 + 15)",
+     "opts": {
+      "band": 99
+     }
     }
    ],
    "note": ""
@@ -591,13 +598,23 @@
   },
   "Y2.B1.S7": {
    "title": "Flexibly partition numbers to 100",
-   "direct": [],
-   "partial": [],
-   "verdict": "gap",
-   "missing": "partitioning a 2-digit number in more than one way (45 = 40 + 5 = 30 + 15 = 20 + 25) with base-10 and part-whole models",
-   "build": [
-    "flex_partition"
+   "direct": [
+    {
+     "key": "placevalue:flexible_partition",
+     "opts": {
+      "band": 99
+     }
+    }
    ],
+   "partial": [
+    {
+     "key": "placevalue:flex_partition_ways",
+     "missing": "the same number split three times, one ten moved each line (45 = 40 + 5 = 30 + 15 = 20 + 25); the step starts from one split at a time"
+    }
+   ],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "placevalue:expand",
@@ -667,7 +684,7 @@
      }
     }
    ],
-   "note": ""
+   "note": "flexible_partition deals the splits the step names (45 = 30 + 15, 20 + 25) in a part-whole with base-10 blocks; flex_partition_ways lists several splits of one number."
   },
   "Y2.B1.S8": {
    "title": "Write numbers to 100 in expanded form",
@@ -754,6 +771,10 @@
      "key": "comparing:compare_groups",
      "why": "Y2.B1.S12 Compare objects (a later step, W3: the same idea one step further)",
      "opts": {}
+    },
+    {
+     "key": "placevalue:flex_partition_ways",
+     "why": "several number sentences for one number (45 = 40 + 5 = 30 + 15): expanded form is the first of them"
     }
    ],
    "note": ""
@@ -2490,6 +2511,10 @@
        "across"
       ]
      }
+    },
+    {
+     "key": "placevalue:flex_partition_ways",
+     "why": "Y2.B1.S7 Flexibly partition numbers to 100: a ten moved to the ones (45 = 30 + 15) before the ones are taken away"
     }
    ],
    "preBuild": [],
@@ -3053,6 +3078,13 @@
      "key": "number_sense:make_a_ten",
      "why": "Y2.B2.S9 Add across a 10 (next step, W7: the same idea one step further)",
      "opts": {}
+    },
+    {
+     "key": "placevalue:flexible_partition",
+     "why": "the split an exchange makes (52 = 40 + 12)",
+     "opts": {
+      "band": 99
+     }
     }
    ],
    "note": ""
@@ -10483,30 +10515,6 @@
    "reused": true,
    "closes": {
     "Y2.B1.S2": "grouping loose objects into tens to count them (the skill shows ready-made tens rods)"
-   },
-   "kindText": "new skill"
-  },
-  "flex_partition": {
-   "kind": "new",
-   "skill": "placevalue:flexible_partition",
-   "name": "Partition Numbers Flexibly",
-   "teaches": "partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models",
-   "representation": "a part-whole diagram with one part given; base-10 picture beside it; write the other part",
-   "family": "placevalue",
-   "steps": [
-    "Y2.B1.S7",
-    "Y3.B1.S7",
-    "Y4.B1.S7"
-   ],
-   "ccss": [
-    "1.NBT.B.2",
-    "2.NBT.A.3",
-    "4.NBT.A.2"
-   ],
-   "why": "existing WRM_PROPOSALS entry; reused",
-   "reused": true,
-   "closes": {
-    "Y2.B1.S7": "partitioning a 2-digit number in more than one way (45 = 40 + 5 = 30 + 15 = 20 + 25) with base-10 and part-whole models"
    },
    "kindText": "new skill"
   },

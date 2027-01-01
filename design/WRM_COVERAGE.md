@@ -22,20 +22,20 @@ Sources:
 ## Summary
 
 - 7 years, 97 blocks, 872 small steps (Taskmaster and Year 6 Projects folders hold no small steps and are not counted).
-- Covered 516 (59%), partial only 151 (17%), gap 205 (24%).
+- Covered 519 (60%), partial only 151 (17%), gap 202 (23%).
 - Key vocabulary (the Teaching Guides' "Pre-teach" words, `data/curriculum/wrm-vocab.json`): 872 of 872 steps, 2857 words.
-- 416 skills carry WRM tags. 162 proposals (118 new skills, 44 options on existing skills) would close every gap.
+- 422 skills carry WRM tags. 162 proposals (117 new skills, 45 options on existing skills) would close every gap.
 
 | Year | US grade | Blocks | Steps | Covered | Partial only | Gap |
 |---|---|---|---|---|---|---|
 | Reception | PK | 18 | 119 | 58 (49%) | 28 | 33 |
 | Year 1 | K | 14 | 116 | 72 (62%) | 24 | 20 |
-| Year 2 | 1 | 11 | 124 | 80 (65%) | 19 | 25 |
-| Year 3 | 2 | 12 | 134 | 78 (58%) | 24 | 32 |
-| Year 4 | 3 | 14 | 129 | 83 (64%) | 19 | 27 |
+| Year 2 | 1 | 11 | 124 | 81 (65%) | 19 | 24 |
+| Year 3 | 2 | 12 | 134 | 79 (59%) | 24 | 31 |
+| Year 4 | 3 | 14 | 129 | 84 (65%) | 19 | 26 |
 | Year 5 | 4 | 15 | 136 | 82 (60%) | 22 | 32 |
 | Year 6 | 5 | 13 | 114 | 63 (55%) | 15 | 36 |
-| **All** | | **97** | **872** | **516 (59%)** | **151** | **205** |
+| **All** | | **97** | **872** | **519 (60%)** | **151** | **202** |
 
 ## Source disagreements
 
@@ -556,7 +556,7 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
   Closes (1): Y4.B4.S12 Divide a number by 1 and itself  
   _proposal id: div_by_itself_
 
-### placevalue (8 proposals, 33 steps)
+### placevalue (8 proposals, 31 steps)
 
 - **Numbers on a Number Line (any scale)** — new skill `number_sense:number_line_scales`. Teaches the number line as a counting and place-value tool: count along, find, place and estimate numbers on 0-20, 0-50, 0-100, 0-1,000, 0-10,000 and 0-1,000,000 lines, counting in 1s, 10s, 100s ... and with only some ticks labelled. Representation: a drawn number line with some ticks labelled; write the number at the arrow, or mark a number; option: scale; option: estimate on a line with only the ends marked.  
   Closes (17): Y1.B1.S15 The number line; Y1.B4.S8 The number line to 20; Y1.B4.S9 Use a number line to 20; Y1.B4.S10 Estimate on a number line to 20; Y1.B6.S6 The number line to 50; Y1.B6.S7 Estimate on a number line to 50; Y1.B12.S4 The number line to 100; Y2.B1.S9 10s on the number line to 100; Y2.B1.S10 10s and 1s on the number line to 100; Y2.B1.S11 Estimate numbers on a number line; Y3.B1.S3 Number line to 100; Y3.B1.S10 Number line to 1,000; Y3.B1.S11 Estimate on a number line to 1,000; Y4.B1.S3 Number line to 1,000; Y4.B1.S9 Number line to 10,000; Y4.B1.S10 Estimate on a number line to 10,000; Y5.B1.S9 Number line to 1,000,000  
@@ -564,13 +564,12 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
 - **Compare Numbers to 10 and 20 (option)** — option on `placevalue:compare`: band 10/20 and pictures. Teaches comparing and ordering numbers and groups of objects within 10 and 20 (and tens-and-ones pictures to 100) with <, >, = and the words greater than / less than / equal to (the lowest band today is 99). Representation: band options 10 and 20 on placevalue:compare and the two order skills, a ten-frame or tens-and-ones picture support level.  
   Closes (6): Y1.B1.S12 Less than, greater than, equal to; Y1.B1.S13 Compare numbers; Y1.B1.S14 Order objects and numbers; Y1.B4.S11 Compare numbers to 20; Y1.B4.S12 Order numbers to 20; Y2.B1.S12 Compare objects  
   _proposal id: compare_small_
-- **Partition Numbers Flexibly** — new skill `placevalue:flexible_partition`. Teaches partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models. Representation: a part-whole diagram with one part given; base-10 picture beside it; write the other part.  
-  Closes (3): Y2.B1.S7 Flexibly partition numbers to 100; Y3.B1.S7 Flexible partitioning of numbers to 1,000; Y4.B1.S7 Flexible partitioning of numbers to 10,000  
-  Strengthens: Y3.B1.S2  
-  _proposal id: flex_partition_
 - **Numbers to 10,000,000 (option)** — option on `placevalue:pv_digit_drag`: to 10,000,000. Teaches reading, writing, partitioning, comparing and placing numbers to ten million. Representation: band 9,999,999 on pv_digit_drag, number_word_names, compare and the number-line proposal.  
   Closes (3): Y6.B1.S2 Numbers to 10,000,000; Y6.B1.S3 Read and write numbers to 10,000,000; Y6.B1.S5 Number line to 10,000,000  
   _proposal id: big_numbers_
+- **Partition Decimals in Different Ways (option)** — option on `placevalue:flexible_partition`: decimals to hundredths. Teaches partitioning a decimal in more than one way (3.45 = 3.4 + 0.05 = 2 + 1.45). Representation: the part-whole diagram of the whole-number skill with decimals in the boxes; write the missing part.  
+  Closes (1): Y4.B9.S4 Flexibly partition decimals  
+  _proposal id: flex_partition_
 - **Roman Numerals** — new skill `placevalue:roman_numerals`. Teaches reading and writing Roman numerals to 100 (I, V, X, L, C) and knowing there is no zero. Representation: numeral cards with a symbol key; write the value or the numeral.  
   Closes (1): Y4.B1.S13 Roman numerals  
   _proposal id: roman_100_
@@ -1512,8 +1511,9 @@ whatever happens to the WRM gaps.
 - **Y2.B1.S6** Write numbers to 100 in words — covered. _1.NBT.A.1, 2.NBT.A.3, M.EE.1.NBT.1, M.EE.2.NBT.3_  
   Skills: Number Word Form (`composing:number_word_form`) {Max Number 100}; Write Numbers in Words (`composing:write_numbers_in_words`) {Max Number 100}  
   Vocabulary: numeral, word, tens word, ones word  
-- **Y2.B1.S7** Flexibly partition numbers to 100 — GAP. _1.NBT.B.2, M.EE.1.NBT.2_  
-  Proposal: Partition Numbers Flexibly  
+- **Y2.B1.S7** Flexibly partition numbers to 100 — covered. _1.NBT.B.2, M.EE.1.NBT.2_  
+  Skills: Partition Numbers in Different Ways (`placevalue:flexible_partition`) {band 99}  
+  Partial: One Number, Many Ways (`placevalue:flex_partition_ways`), missing several splits of one number, one ten moved each line; the step starts from one split at a time  
   Vocabulary: partition, unbundle, part-whole  
 - **Y2.B1.S8** Write numbers to 100 in expanded form — covered. _1.NBT.B.2, 2.NBT.A.3, M.EE.1.NBT.2, M.EE.2.NBT.3_  
   Skills: Expanded Form (`placevalue:expand`) {band 99}; Standard Form (`placevalue:combine`) {band 99}  
@@ -1934,7 +1934,7 @@ whatever happens to the WRM gaps.
 - **Y3.B1.S2** Partition numbers to 100 — covered. _2.NBT.A.1, 1.NBT.B.2, M.EE.2.NBT.1, M.EE.1.NBT.2_  
   Skills: Expanded Form (`placevalue:expand`) {band 99}  
   Partial: Build a Number with Base-10 Blocks (`composing:base10_build`), missing partitioning in more than one way  
-  Proposal: Partition Numbers Flexibly  
+  Partial: Partition Numbers in Different Ways (`placevalue:flexible_partition`), missing mostly other splits of a 2-digit number (45 = 30 + 15); the tens-and-ones split is at most one problem in four  
   Vocabulary: partition, whole, part  
 - **Y3.B1.S3** Number line to 100 — PARTIAL. _2.MD.B.6, 2.NBT.A.1, M.EE.2.MD.6, M.EE.2.NBT.1_  
   Partial: Mark a Number on a Number Line (`number_sense:place_on_number_line`), missing a whole 0-100 line counted in tens then ones (the skill's line spans one ten)  
@@ -1950,8 +1950,9 @@ whatever happens to the WRM gaps.
 - **Y3.B1.S6** Partition numbers to 1,000 — covered. _2.NBT.A.1, 2.NBT.A.3, M.EE.2.NBT.1, M.EE.2.NBT.3_  
   Skills: Expanded Form (`placevalue:expand`) {band 999}; Unit Form (4 hundreds 7 tens 6 ones) (`placevalue:unit_form`) {band 999}  
   Vocabulary: part, whole, partition  
-- **Y3.B1.S7** Flexible partitioning of numbers to 1,000 — GAP. _2.NBT.A.3, M.EE.2.NBT.3_  
-  Proposal: Partition Numbers Flexibly  
+- **Y3.B1.S7** Flexible partitioning of numbers to 1,000 — covered. _2.NBT.A.3, M.EE.2.NBT.3_  
+  Skills: Partition Numbers to 1,000 in Different Ways (`placevalue:flex_partition_1000`)  
+  Partial: Partition a Number into Three Parts (`placevalue:flex_partition_three`), missing three parts only (625 = 500 + 110 + 15)  
   Vocabulary: partition, exchange, the whole  
 - **Y3.B1.S8** Hundreds, tens and ones — covered. _2.NBT.A.1, M.EE.2.NBT.1_  
   Skills: Name the Place (`placevalue:identify`) {band 999}; Value of a Digit (`placevalue:value`) {band 999}; Unit Form (4 hundreds 7 tens 6 ones) (`placevalue:unit_form`) {band 999}  
@@ -2424,8 +2425,9 @@ whatever happens to the WRM gaps.
 - **Y4.B1.S6** Partition numbers to 10,000 — covered. _4.NBT.A.2, M.EE.4.NBT.2_  
   Skills: Expanded Form (`placevalue:expand`) {band 9999}; Standard Form (`placevalue:combine`) {band 9999}  
   Vocabulary: partition, digit, value  
-- **Y4.B1.S7** Flexible partitioning of numbers to 10,000 — GAP. _4.NBT.A.2, M.EE.4.NBT.2_  
-  Proposal: Partition Numbers Flexibly  
+- **Y4.B1.S7** Flexible partitioning of numbers to 10,000 — covered. _4.NBT.A.2, M.EE.4.NBT.2_  
+  Skills: Partition Numbers to 10,000 in Different Ways (`placevalue:flex_partition_10000`)  
+  Partial: Partition a Number into Three Parts (`placevalue:flex_partition_three`), missing three parts only, with numbers to 9,999 chosen  
   Vocabulary: exchange, flexible, non-standard, total  
 - **Y4.B1.S8** Find 1, 10, 100, 1,000 more or less — covered. _2.NBT.B.8, 4.NBT.A.1_  
   Skills: 10 More, 10 Less, 100 More, 100 Less (`placevalue:more_less_100`) {1, 10, 100 and 1,000}  
@@ -2753,7 +2755,7 @@ whatever happens to the WRM gaps.
   Proposal: Tenths and Hundredths in a Place-Value Chart  
   Vocabulary: tenth, hundredth, partition  
 - **Y4.B9.S4** Flexibly partition decimals — GAP. _4.NF.C.6, 5.NBT.A.3a, M.EE.5.NBT.3_  
-  Proposal: Tenths and Hundredths in a Place-Value Chart  
+  Proposal: Tenths and Hundredths in a Place-Value Chart; Partition Decimals in Different Ways (option)  
   Vocabulary: flexible partition, exchange, whole  
 - **Y4.B9.S5** Compare decimals — covered. _4.NF.C.7_  
   Skills: Comparing Decimals (`decimals:compare_decimal`)  
@@ -2903,7 +2905,7 @@ whatever happens to the WRM gaps.
   Proposal: 10,000 and 100,000 More or Less (option)  
   Vocabulary: place, more, less, exchange  
 - **Y5.B1.S8** Partition numbers to 1,000,000 — covered. _4.NBT.A.2, M.EE.4.NBT.2_  
-  Skills: Expanded Form (`placevalue:expand`) {band 999999}; Standard Form (`placevalue:combine`)  
+  Skills: Expanded Form (`placevalue:expand`) {band 999999}; Standard Form (`placevalue:combine`); Partition Numbers to 1,000,000 in Different Ways (`placevalue:flex_partition_million`)  
   Vocabulary: partition, value, exchange  
 - **Y5.B1.S9** Number line to 1,000,000 — GAP. _4.NBT.A.2, M.EE.4.NBT.2_  
   Proposal: Numbers on a Number Line (any scale)  

@@ -142,6 +142,10 @@
     {
      "key": "addition:add_sub_100s",
      "why": "adding the parts back together"
+    },
+    {
+     "key": "placevalue:flex_partition_1000",
+     "why": "Y3.B1.S7 Flexible partitioning of numbers to 1,000: the same numbers split another way"
     }
    ],
    "note": "WRM also draws the part-whole model; the kit part-whole visual is vis_bond_options (not needed for the verdict)."
@@ -461,13 +465,29 @@
     {
      "key": "addition:add_10k_no_regroup",
      "why": "recombining parts by column addition"
+    },
+    {
+     "key": "placevalue:flex_partition_10000",
+     "why": "Y4.B1.S7 Flexible partitioning of numbers to 10,000 (next step: the same number split another way)"
     }
    ],
    "note": ""
   },
   "Y4.B1.S7": {
    "title": "Flexible partitioning of numbers to 10,000",
-   "direct": [],
+   "direct": [
+    {
+     "key": "placevalue:flex_partition_10000"
+    },
+    {
+     "key": "placevalue:flex_partition_10000",
+     "opts": {
+      "fpTask": [
+       "three"
+      ]
+     }
+    }
+   ],
    "partial": [
     {
      "key": "placevalue:unit_form",
@@ -476,13 +496,18 @@
       "band": 9999,
       "rename": "more"
      }
+    },
+    {
+     "key": "placevalue:flex_partition_three",
+     "missing": "three parts only; the two-part splits are the 10,000 skill",
+     "opts": {
+      "band": 9999
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "non-standard partitions of 4-digit numbers into two or more parts, with a part-whole or bar model",
-   "build": [
-    "flex_partition"
-   ],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "placevalue:expand",
@@ -500,8 +525,15 @@
      }
     },
     {
-     "key": "composing:base10_regroup",
-     "why": "Y2.B1.S7 Flexibly partition numbers to 100 (prior learning wk W34; nearest live practice: base10_regroup is not tagged to Y2.B1.S7)"
+     "key": "placevalue:flex_partition_1000",
+     "why": "Y3.B1.S7 Flexible partitioning of numbers to 1,000 (lower grade, same idea)"
+    },
+    {
+     "key": "placevalue:flexible_partition",
+     "why": "Y2.B1.S7 Flexibly partition numbers to 100 (prior learning wk W34)",
+     "opts": {
+      "band": 99
+     }
     },
     {
      "key": "placevalue:place_value_disks",
@@ -528,19 +560,14 @@
     {
      "key": "subtraction:sub_10k_regroup",
      "why": "exchanging in subtraction is a flexible partition"
+    },
+    {
+     "key": "composing:base10_regroup",
+     "why": "blocks exchanged, one rod for ten ones"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "flex_partition",
-     "name": "Partition Numbers Flexibly",
-     "kind": "new skill placevalue:flexible_partition",
-     "teaches": "complete a part-whole model for a 4-digit number split in a non-standard way (3,452 = 2,000 + __ + 52)",
-     "closes": "non-standard partitions of 4-digit numbers into two or more parts, with a part-whole or bar model",
-     "representation": "a part-whole diagram with one part given"
-    }
-   ]
+   "note": "flex_partition_10000 deals two parts (6,450 = 5,000 + 1,450) and, with What to do set to three parts, three; the part-whole or the bar model. Its numbers have no picture: blocks stop at 999.",
+   "envision": []
   },
   "Y4.B1.S8": {
    "title": "Find 1, 10, 100, 1,000 more or less",
@@ -1531,6 +1558,10 @@
     {
      "key": "composing:base10_regroup",
      "why": "trading 1 ten for 10 ones with base-10 blocks (Grade 1-2 regrouping, the model of an exchange)"
+    },
+    {
+     "key": "placevalue:flex_partition_10000",
+     "why": "Y4.B1.S7 Flexible partitioning of numbers to 10,000: an exchange is a split like 6,450 = 5,000 + 1,450"
     }
    ],
    "preBuild": [],
@@ -1604,6 +1635,10 @@
     {
      "key": "composing:base10_regroup",
      "why": "trading 1 ten for 10 ones with base-10 blocks (Grade 1-2 regrouping, the model of an exchange)"
+    },
+    {
+     "key": "placevalue:flex_partition_10000",
+     "why": "Y4.B1.S7 Flexible partitioning of numbers to 10,000: an exchange is a split like 6,450 = 5,000 + 1,450"
     }
    ],
    "preBuild": [],
@@ -6962,6 +6997,10 @@
      "opts": {
       "band": 99
      }
+    },
+    {
+     "key": "placevalue:flex_partition_1000",
+     "why": "Y3.B1.S7 Flexible partitioning of numbers to 1,000 (lower grade, same idea with whole numbers)"
     }
    ],
    "preBuild": [
@@ -6977,8 +7016,8 @@
    "envision": [
     {
      "proposal": "flex_partition",
-     "name": "Partition Numbers Flexibly",
-     "kind": "new skill placevalue:flexible_partition",
+     "name": "Partition Decimals in Different Ways (option)",
+     "kind": "option on placevalue:flexible_partition",
      "teaches": "decimal band: partition a decimal in a second way in a part-whole model (3.45 = 3.4 + 0.05 = 2 + 1.45)",
      "closes": "partitioning decimals in more than one way (3.45 = 3.4 + 0.05 = 2 + 1.45) with a part-whole model",
      "representation": "a part-whole diagram with one part given"
@@ -8837,20 +8876,15 @@
    "source": "WRM_PROPOSALS"
   },
   "flex_partition": {
-   "kind": "new",
+   "kind": "option",
    "skill": "placevalue:flexible_partition",
-   "name": "Partition Numbers Flexibly",
-   "teaches": "partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models",
-   "representation": "a part-whole diagram with one part given; base-10 picture beside it; write the other part",
+   "option": "decimals to hundredths",
+   "name": "Partition Decimals in Different Ways (option)",
+   "teaches": "partitioning a decimal in more than one way (3.45 = 3.4 + 0.05 = 2 + 1.45)",
+   "representation": "the part-whole diagram of the whole-number skill with decimals in the boxes; write the missing part",
    "family": "placevalue",
    "steps": [
-    "Y4.B1.S7",
-    "Y4.B9.S4",
-    "Y2.B1.S7",
-    "Y3.B1.S7"
-   ],
-   "improves": [
-    "Y3.B1.S2"
+    "Y4.B9.S4"
    ],
    "reused": true,
    "source": "WRM_PROPOSALS"

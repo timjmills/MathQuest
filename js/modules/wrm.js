@@ -1029,6 +1029,20 @@ export const SKILL_WRM = {
         { step: 'Y4.B1.S2', note: 'band 999' },
     ],
 
+    // (lane flexpart) one number split in different ways, in a part-whole diagram or a bar model
+    'placevalue:flexible_partition': [
+        { step: 'Y2.B1.S7', note: 'band 99' },
+        { step: 'Y3.B1.S2', partial: 'mostly other splits of a 2-digit number (45 = 30 + 15); the tens-and-ones split is at most one problem in four' },
+    ],
+    'placevalue:flex_partition_1000': ['Y3.B1.S7'],
+    'placevalue:flex_partition_10000': ['Y4.B1.S7'],
+    'placevalue:flex_partition_million': ['Y5.B1.S8'],
+    'placevalue:flex_partition_three': [
+        { step: 'Y3.B1.S7', partial: 'three parts only (625 = 500 + 110 + 15)' },
+        { step: 'Y4.B1.S7', partial: 'three parts only, with numbers to 9,999 chosen' },
+    ],
+    'placevalue:flex_partition_ways': [{ step: 'Y2.B1.S7', partial: 'several splits of one number, one ten moved each line; the step starts from one split at a time' }],
+
     // ---- number_sense
     'number_sense:rounding_visual': ['Y4.B1.S14'],
     'number_sense:nearest_10': ['Y4.B1.S14'],
@@ -2455,14 +2469,15 @@ export const WRM_PROPOSALS = {
         family: 'placevalue',
         steps: ['Y1.B1.S15', 'Y1.B4.S8', 'Y1.B4.S9', 'Y1.B4.S10', 'Y1.B6.S6', 'Y1.B6.S7', 'Y1.B12.S4', 'Y2.B1.S9', 'Y2.B1.S10', 'Y2.B1.S11', 'Y3.B1.S3', 'Y3.B1.S10', 'Y3.B1.S11', 'Y4.B1.S3', 'Y4.B1.S9', 'Y4.B1.S10', 'Y5.B1.S9'],
     },
+    // (lane flexpart: whole numbers to 999,999 are BUILT as placevalue:flexible_partition and its presets; this entry keeps
+    // the decimals step as an option of that host)
     flex_partition: {
-        kind: 'new', skill: 'placevalue:flexible_partition',
-        name: 'Partition Numbers Flexibly',
-        teaches: 'partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models',
-        representation: 'a part-whole diagram with one part given; base-10 picture beside it; write the other part',
+        kind: 'option', skill: 'placevalue:flexible_partition', option: 'decimals to hundredths',
+        name: 'Partition Decimals in Different Ways (option)',
+        teaches: 'partitioning a decimal in more than one way (3.45 = 3.4 + 0.05 = 2 + 1.45)',
+        representation: 'the part-whole diagram of the whole-number skill with decimals in the boxes; write the missing part',
         family: 'placevalue',
-        steps: ['Y2.B1.S7', 'Y3.B1.S7', 'Y4.B1.S7'],
-        improves: ['Y3.B1.S2'],
+        steps: ['Y4.B9.S4'],
     },
     roman_100: {
         kind: 'new', skill: 'placevalue:roman_numerals',

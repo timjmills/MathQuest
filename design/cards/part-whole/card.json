@@ -142,6 +142,24 @@
     "C3",
     "C4"
    ]
+  },
+  {
+   "title": "Cited by critics on the place value family (coverage)",
+   "chars": 100,
+   "rules": [
+    "DN-1a",
+    "H4",
+    "H5@RUBRIC",
+    "H7",
+    "H9",
+    "H11",
+    "INK-5",
+    "L5",
+    "OC4",
+    "OC14",
+    "PT-GDP-1",
+    "PT-REV-3"
+   ]
   }
  ],
  "ownerRulings": [
@@ -281,7 +299,7 @@
      "placevalue:flexible_partition"
     ],
     "assert": "range",
-    "of": "ans",
+    "of": "payload.parts.1",
     "min": 1,
     "max": 89
    },
@@ -292,7 +310,7 @@
      "placevalue:flex_partition_1000"
     ],
     "assert": "range",
-    "of": "ans",
+    "of": "payload.parts.1",
     "min": 1,
     "max": 899
    }
@@ -324,7 +342,7 @@
  "options": [
   "fpTask (What to do; tick one or more): part (default) | three | ways. band (numbers to): 99 (default) | 999 | 9999 | 99999 | 999999. fpMove (how much moves): one | more. fpGap (which part is missing): rest | round | either. fpHelp (help): blocks | none, to 999 only. fpLook (look): diagram | bar.",
   "Rule of 2026-10-17, option by option: band 999, 9999 and 999999 are harder number sizes with a White Rose step of their own, so each is also a preset skill; 99999 is the step between two presets and stays an option. fpTask three and ways are tasks of their own, so each is also a preset skill. fpMove, fpGap, fpHelp and fpLook are small steps, a fading hint and a look: plain options.",
-  "Presets: flex_partition_1000 (band 999), flex_partition_10000 (band 9999), flex_partition_million (band 999999), flex_partition_three (fpTask three, band 999), flex_partition_ways (fpTask ways, band 99)."
+  "Presets: flex_partition_1000 (band 999), flex_partition_10000 (band 9999), flex_partition_million (band 999999), flex_partition_three (fpTask three, band 999, fpGap either: any of the three parts can be the missing one), flex_partition_ways (fpTask ways, band 99)."
  ],
  "gates": [
   {

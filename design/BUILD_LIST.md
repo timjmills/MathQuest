@@ -19,7 +19,7 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 
 ## Summary
 
-- 278 entries: **130 new skills, 92 new options, 2 repairs**, and **54 added from the visual catalogue** (1 wiring, 10 template, 6 pane, 29 option, 1 skill, 6 migration, 1 band).
+- 278 entries: **129 new skills, 93 new options, 2 repairs**, and **54 added from the visual catalogue** (1 wiring, 10 template, 6 pane, 29 option, 1 skill, 6 migration, 1 band).
 - 162 from the White Rose audit (41 extended for standards), 62 from the standards audit.
 - They close 113 CCSS leaves and parts and 36 Essential Elements that are not FULL today, and every White Rose small step without a full-coverage skill.
 - The visual catalogue: 210 representations (MATCH 6, PARTIAL 103, GAP 101); every PARTIAL and GAP one is on an entry below.
@@ -30,7 +30,7 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 |---|---|---|---|---|---|---|---|---|---|
 | Counting and early number (K-1 pictures) (`k2`) | 34 | 16 | 6 | 0 | 12 | 20 | 34 | 55 | 454 |
 | Operations (+ − × ÷, facts, multi-digit, integers arithmetic) (`operations`) | 44 | 18 | 13 | 1 | 12 | 22 | 48 | 35 | 316 |
-| Place value, rounding and estimation (the pv kit) (`placevalue`) | 21 | 4 | 8 | 0 | 9 | 8 | 36 | 23 | 327 |
+| Place value, rounding and estimation (the pv kit) (`placevalue`) | 21 | 3 | 9 | 0 | 9 | 8 | 34 | 23 | 327 |
 | Patterns, algebra, order of operations, strategies (gen-algebraic) (`algebra`) | 28 | 13 | 11 | 0 | 4 | 17 | 20 | 17 | 104 |
 | Fractions, decimals, conversions, ratio (`fractions`) | 45 | 16 | 22 | 0 | 7 | 19 | 48 | 23 | 233 |
 | Geometry, area, volume, coordinates (`geometry`) | 46 | 30 | 12 | 1 | 3 | 35 | 78 | 33 | 144 |
@@ -1240,17 +1240,17 @@ Owns: `js/modules/gen-pv.js`, `js/modules/sheet/cells/{pv,value-line,line-labels
 - **Ladder:** O2 × → ÷ → mixed · O3 shift arrows → none · O6 chart.
 - **Misconceptions:** adds zeros to decimals (3.4 × 10 = 3.40); shifts the wrong way.
 
-### 19. Partition Numbers Flexibly — `flex_partition`
+### 19. Partition Decimals in Different Ways (option) — `flex_partition`
 
-- **What:** new skill `placevalue:flexible_partition`. Grade 1-3 · family placevalue · source White Rose audit.
-- **Closes (standards):** none not already full · tag with CCSS 1.NBT.B.2, 2.NBT.A.3, 4.NBT.A.2, 2.NBT.A.1, EE M.EE.1.NBT.2, M.EE.2.NBT.3, M.EE.4.NBT.2, M.EE.2.NBT.1
-- **Closes (White Rose steps):** Y2.B1.S7, Y3.B1.S7, Y4.B1.S7 · strengthens Y3.B1.S2
-- **Teaches:** partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models.
-- **Problem types:** (1) 45 = 40 + 5 = 30 + 15; (2) missing part; (3) base-10 picture; (4) three parts.
-- **Representation:** a part-whole diagram with one part given; base-10 picture beside it; write the other part. Templates: `bond`, `base10`, `pv`.
-- **Answer:** write the other part.
-- **Ladder:** O2 2-digit → 3 → 4 · O3 base-10 picture → none · O6 cherry / bar.
-- **Misconceptions:** only standard partitions; partitions into digits (45 = 4 + 5).
+- **What:** option on `placevalue:flexible_partition`: decimals to hundredths. Grade 3 · family placevalue · source White Rose audit.
+- **Closes (standards):** none not already full · tag with CCSS 4.NF.C.6, 5.NBT.A.3a, EE M.EE.5.NBT.3
+- **Closes (White Rose steps):** Y4.B9.S4
+- **Teaches:** partitioning a decimal in more than one way (3.45 = 3.4 + 0.05 = 2 + 1.45).
+- **Problem types:** (1) 3.45 = 3.4 + 0.05 = 2 + 1.45; (2) missing decimal part; (3) three parts; (4) one decimal, many ways.
+- **Representation:** the part-whole diagram of the whole-number skill with decimals in the boxes; write the missing part. Templates: `part-whole`.
+- **Answer:** write the missing part.
+- **Ladder:** O2 tenths → hundredths · O3 place-value counters → none · O6 part-whole / bar.
+- **Misconceptions:** only the standard split (3.45 = 3 + 0.4 + 0.05); lines the digits up from the right (3.45 = 3 + 0.045).
 
 ### 20. Mental Calculation and Estimation — `mental_estimate`
 

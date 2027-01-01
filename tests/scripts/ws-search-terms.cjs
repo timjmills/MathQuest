@@ -288,6 +288,17 @@ const TOP1 = [
     // P3
     ['divide by 2', ['patterns:halve', 'division:div_facts']],
     ['round to the nearest hundred', ['number_sense:nearest_100']],
+    // lane flexpart: one number split in different ways
+    ['flexible partitioning', ['placevalue:flexible_partition']],
+    ['partition in different ways', ['placevalue:flexible_partition']],
+    ['break a number apart', ['placevalue:flexible_partition']],
+    ['number split', ['placevalue:flexible_partition']],
+    ['flexible partitioning to 1000', ['placevalue:flex_partition_1000']],
+    ['flexible partitioning to 10,000', ['placevalue:flex_partition_10000']],
+    ['partition numbers to a million', ['placevalue:flex_partition_million']],
+    ['partition into three parts', ['placevalue:flex_partition_three']],
+    ['ways to make a number', ['placevalue:flex_partition_ways']],
+    ['part whole model', ['composing:number_bonds', 'placevalue:flexible_partition']],
     ['number bonds to 20', ['composing:number_bonds', 'composing:make_ten']],
     ['less', ['placevalue:more_less_10', 'comparing:compare_groups', 'placevalue:compare']],
     ['square numbers', ['order_of_operations:square_numbers', 'order_of_operations:exponents_simple']],

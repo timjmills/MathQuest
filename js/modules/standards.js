@@ -829,6 +829,13 @@ export const SKILL_STANDARDS = {
     'placevalue:one_tenth_value': { ccss: ['4.NBT.A.1'], ee: ['M.EE.5.NBT.1'] }, // One Tenth of a Digit's Value (One Place Right)
     'placevalue:ten_times_story': { ccss: ['4.NBT.A.1'], ee: ['M.EE.5.NBT.1'] }, // How Many Times as Many? (700 ÷ 70 = 10)
     'placevalue:count_pv_disks': { ccss: ['2.NBT.A.1'], ee: ['M.EE.2.NBT.1'] }, // Count the Place-Value Disks in One Place
+    // lane flexpart: one drawing, one host and five presets, tagged by the size of the numbers each one opens with
+    'placevalue:flexible_partition': { ccss: ['1.NBT.B.2'], ee: ['M.EE.1.NBT.2'] }, // Partition Numbers in Different Ways (to 99)
+    'placevalue:flex_partition_1000': { ccss: ['2.NBT.A.1', '2.NBT.A.3'], ee: ['M.EE.2.NBT.1', 'M.EE.2.NBT.3'] }, // Partition Numbers to 1,000 in Different Ways (preset: band 999)
+    'placevalue:flex_partition_10000': { ccss: ['4.NBT.A.2'], ee: ['M.EE.4.NBT.2'] }, // Partition Numbers to 10,000 in Different Ways (preset: band 9999)
+    'placevalue:flex_partition_million': { ccss: ['4.NBT.A.2'], ee: ['M.EE.4.NBT.2'] }, // Partition Numbers to 1,000,000 in Different Ways (preset: band 999999)
+    'placevalue:flex_partition_three': { ccss: ['2.NBT.A.1', '2.NBT.A.3'], ee: ['M.EE.2.NBT.1', 'M.EE.2.NBT.3'] }, // Partition a Number into Three Parts (preset: fpTask three)
+    'placevalue:flex_partition_ways': { ccss: ['1.NBT.B.2'], ee: ['M.EE.1.NBT.2'] }, // One Number, Many Ways (preset: fpTask ways)
     'composing:chart_to_120': { ccss: ['1.NBT.A.1'], ee: ['M.EE.1.NBT.1'] }, // Count to 120 on the Chart (preset 2026-11-12: hundreds_chart_fill band 120)
     'composing:write_numbers_in_words': { ccss: ['2.NBT.A.3'], ee: ['M.EE.2.NBT.3'] }, // Write Numbers in Words
     'measurement:count_notes': { ccss: ['2.MD.C.8'], ee: ['M.EE.2.MD.8'] }, // Count Notes (Bills)

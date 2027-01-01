@@ -145,6 +145,10 @@
       "band": 9999
      },
      "why": "compare 4-digit numbers (Y5.B1.S10)"
+    },
+    {
+     "key": "placevalue:flex_partition_10000",
+     "why": "Y4.B1.S7 Flexible partitioning of numbers to 10,000: the same numbers split another way"
     }
    ],
    "note": "School week W05 is an assessment week; prior learning taken from Y4.B1."
@@ -317,6 +321,10 @@
     {
      "key": "number_sense:round_nl_hundred_thousands",
      "why": "a 6-digit number on a line"
+    },
+    {
+     "key": "placevalue:flex_partition_million",
+     "why": "Y5.B1.S8 Partition numbers to 1,000,000 (a later step: the same numbers split into parts)"
     }
    ],
    "note": "",
@@ -583,29 +591,38 @@
   },
   "Y5.B1.S8": {
    "title": "Partition numbers to 1,000,000",
-   "direct": [],
-   "partial": [
+   "direct": [
+    {
+     "key": "placevalue:flex_partition_million"
+    },
+    {
+     "key": "placevalue:flex_partition_million",
+     "opts": {
+      "fpTask": [
+       "three"
+      ]
+     }
+    },
     {
      "key": "placevalue:expand",
      "opts": {
       "band": 999999
-     },
-     "missing": "standard partitioning only (400,000 + 30,000 + …); no flexible partitioning and no part-whole or bar model"
-    },
+     }
+    }
+   ],
+   "partial": [
     {
      "key": "placevalue:combine",
      "opts": {
       "band": 999999,
       "order": "scrambled"
      },
-     "missing": "recombines standard parts only; no flexible partitioning and no part-whole or bar model"
+     "missing": "puts standard parts back together only; no other splits and no part-whole or bar model"
     }
    ],
-   "verdict": "partial",
-   "missing": "flexible (non-standard) partitioning of 6-digit numbers (250,000 = 150,000 + 100,000) and the part-whole / bar model",
-   "build": [
-    "flex_partition"
-   ],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "placevalue:expand",
@@ -620,6 +637,10 @@
       "band": 9999
      },
      "why": "Y4.B1.S6 Partition numbers to 10,000 (prior learning wk W07)"
+    },
+    {
+     "key": "placevalue:flex_partition_10000",
+     "why": "Y4.B1.S7 Flexible partitioning of numbers to 10,000 (prior learning wk W07)"
     },
     {
      "key": "placevalue:unit_form",
@@ -644,17 +665,8 @@
      "why": "part-whole bar"
     }
    ],
-   "note": "Prior-learning Y4.B1.S7 Flexible partitioning has no skill: flex_partition (preBuild) closes it and, extended to 6 digits, this step.",
-   "envision": [
-    {
-     "proposal": "flex_partition",
-     "name": "Partition Numbers Flexibly",
-     "kind": "new skill placevalue:flexible_partition",
-     "teaches": "partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models",
-     "closes": "flexible (non-standard) partitioning of 6-digit numbers (250,000 = 150,000 + 100,000) and the part-whole / bar model",
-     "representation": "a part-whole diagram with one part given"
-    }
-   ]
+   "note": "expand splits by place value; flex_partition_million makes the other splits (250,000 = 150,000 + 100,000), in two or three parts, as a part-whole or a bar model. Counters to exchange are not drawn.",
+   "envision": []
   },
   "Y5.B1.S9": {
    "title": "Number line to 1,000,000",
@@ -1266,6 +1278,10 @@
     {
      "key": "subtraction:number_line_sub",
      "why": "Y1.B2.S16 Subtraction on a number line (prior learning wk W09)"
+    },
+    {
+     "key": "placevalue:flex_partition_million",
+     "why": "Y5.B1.S8 Partition numbers to 1,000,000: an exchange is a split like 250,000 = 150,000 + 100,000"
     }
    ],
    "preBuild": [],
@@ -10757,28 +10773,6 @@
    "source": "VISUAL_BUILDS",
    "closes": {
     "Y5.B1.S7": "10,000 and 100,000 more or less, and numbers above 10,000"
-   }
-  },
-  "flex_partition": {
-   "kind": "new",
-   "skill": "placevalue:flexible_partition",
-   "name": "Partition Numbers Flexibly",
-   "teaches": "partitioning a 2-, 3- or 4-digit number in more than one way (45 = 40 + 5 = 30 + 15), with base-10 and part-whole models",
-   "representation": "a part-whole diagram with one part given; base-10 picture beside it; write the other part",
-   "family": "placevalue",
-   "steps": [
-    "Y2.B1.S7",
-    "Y3.B1.S7",
-    "Y4.B1.S7",
-    "Y5.B1.S8"
-   ],
-   "improves": [
-    "Y3.B1.S2"
-   ],
-   "reused": true,
-   "source": "WRM_PROPOSALS",
-   "closes": {
-    "Y5.B1.S8": "flexible (non-standard) partitioning of 6-digit numbers (250,000 = 150,000 + 100,000) and the part-whole / bar model"
    }
   },
   "nl_20": {

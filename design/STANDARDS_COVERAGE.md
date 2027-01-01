@@ -24,12 +24,12 @@ Sources:
 
 ## Summary
 
-- Skills mapped: 746 live skills; 637 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
+- Skills mapped: 752 live skills; 643 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
 - Database: 177 CCSS standards K-6 plus 61 lettered parts; 117 Wisconsin Essential Elements K-6.
 - **Full coverage: CCSS 77 of 177 standards FULL, 89 PARTIAL, 11 GAP** (tagged: 166). Counting leaves and lettered parts (217): 104 FULL, 91 PARTIAL, 22 GAP.
 - **Essential Elements: 81 of 117 FULL, 33 PARTIAL, 3 GAP** (tagged: 115).
 - Tag fixes: 8 mis-tags corrected, 1 broken skill flagged, 68 missing tags added (below).
-- The one build list: 278 entries — 130 new skills, 92 options on existing skills, 2 repairs; 162 from the White Rose audit (41 of them extended to close standards clauses), 62 from this audit, 54 added from the White Rose visual catalogue (`design/wrm-visuals/INDEX.md`).
+- The one build list: 278 entries — 129 new skills, 93 options on existing skills, 2 repairs; 162 from the White Rose audit (41 of them extended to close standards clauses), 62 from this audit, 54 added from the White Rose visual catalogue (`design/wrm-visuals/INDEX.md`).
 
 | Level | CCSS standards: full / partial / gap | Leaves and parts: full / partial / gap | Essential Elements: full / partial / gap | Tagged (old): CCSS, EE |
 |---|---|---|---|---|
@@ -335,9 +335,9 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 | 4 | **Ten Times the Place to the Right (option)** (`value_ten_times`) | option on `placevalue:value` | 4.NBT.A.1, 5.NBT.A.1 | - |
 | 5 | **Numbers to 10,000,000 (option)** (`big_numbers`) | option on `placevalue:pv_digit_drag` | - | 3 |
 | 6 | **Multiply and Divide Decimals: Missing Values (option)** (`dec_missing`) | option on `placevalue:place_value_10x` | 5.NBT.A.2 | 1 |
-| 7 | **Partition Numbers Flexibly** (`flex_partition`) | new `placevalue:flexible_partition` | - | 3 |
-| 8 | **How Many Hundreds? (option)** (`hundreds_foundation`) | option on `composing:tens_foundation_visual` | 2.NBT.A.1b | - |
-| 9 | **A Hundred Is Ten Tens (option)** (`regroup_hundreds`) | option on `composing:base10_regroup` | 2.NBT.A.1a | - |
+| 7 | **How Many Hundreds? (option)** (`hundreds_foundation`) | option on `composing:tens_foundation_visual` | 2.NBT.A.1b | - |
+| 8 | **A Hundred Is Ten Tens (option)** (`regroup_hundreds`) | option on `composing:base10_regroup` | 2.NBT.A.1a | - |
+| 9 | **Partition Decimals in Different Ways (option)** (`flex_partition`) | option on `placevalue:flexible_partition` | - | 1 |
 | 10 | **10,000 and 100,000 More or Less (option)** (`pv_more_less_big`) | option on `placevalue:more_less_100` | - | 1 |
 | 11 | **Roman Numerals** (`roman_100`) | new `placevalue:roman_numerals` | - | 1 |
 | 12 | **Roman Numerals to 1,000 (option)** (`roman_1000`) | option on `placevalue:roman_numerals` | - | 1 |
@@ -1164,7 +1164,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 
 - **1.NBT.B.2** — FULL. Understand that the two digits of a two-digit number represent amounts of tens and ones. Understand the following as special cases:  
   Taught by: Build a Number with Base-10 Blocks (`composing:base10_build`) — own clause: the two digits are tens and ones  
-  Also tagged: `composing:teen_compose`, `composing:tens_foundation_visual`, `composing:ten_frame_build_teen`, `composing:base10_regroup`
+  Also tagged: `composing:teen_compose`, `composing:tens_foundation_visual`, `composing:ten_frame_build_teen`, `composing:base10_regroup`, `placevalue:flexible_partition`, `placevalue:flex_partition_ways`
 -   **1.NBT.B.2a** — FULL. 10 can be thought of as a bundle of ten ones — called a “ten.”  
   Taught by: How Many Tens? (Visual) (`composing:tens_foundation_visual`); Regroup with Base-10 Blocks (`composing:base10_regroup`)  
 -   **1.NBT.B.2b** — FULL. The numbers from 11 to 19 are composed of a ten and one, two, three, four, five, six, seven, eight, or nine ones.  
@@ -1248,7 +1248,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **2.NBT.A.1** — PARTIAL. Understand that the three digits of a three-digit number represent amounts of hundreds, tens, and ones; e.g., 706 equals 7 hundreds, 0 tens, and 6 ones. Understand the following as special cases:  
   Taught by: Build 3-Digit Numbers with Flats (`composing:base10_build_hundreds`); Read Place-Value Disks (`placevalue:place_value_disks`); Unit Form (4 hundreds 7 tens 6 ones) (`placevalue:unit_form`) — own clause: three digits are hundreds, tens, ones (706 = 7 hundreds 0 tens 6 ones)  
   Not FULL because of its lettered parts.  
-  Also tagged: `composing:base10_build`, `placevalue:pv_disks_build`, `placevalue:identify`, `placevalue:value`, `placevalue:digit_value_unit_form`, `placevalue:digit_value_notation`, `placevalue:count_pv_disks`
+  Also tagged: `composing:base10_build`, `placevalue:pv_disks_build`, `placevalue:identify`, `placevalue:value`, `placevalue:digit_value_unit_form`, `placevalue:digit_value_notation`, `placevalue:count_pv_disks`, `placevalue:flex_partition_1000`, `placevalue:flex_partition_three`
 -   **2.NBT.A.1a** — GAP. 100 can be thought of as a bundle of ten tens — called a “hundred.”  
   Missing: 100 as a bundle of ten tens (composing:base10_regroup trades a ten for ten ones only: its tag was removed) → `regroup_hundreds`  
 -   **2.NBT.A.1b** — GAP. The numbers 100, 200, 300, 400, 500, 600, 700, 800, 900 refer to one, two, three, four, five, six, seven, eight, or nine hundreds (and 0 tens and 0 ones).  
@@ -1258,7 +1258,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Also tagged: `measurement:time_fives_ring`, `patterns:seq_2`, `patterns:count_by_fill`, `patterns:skip_count_grid`, `patterns:count_by_step_up`, `patterns:count_by_step_down`, `multiplication:count_by_2s`, `multiplication:count_by_5s`, `multiplication:count_by_10s`, `measurement:minutes_by_fives_all`
 - **2.NBT.A.3** — FULL. Read and write numbers to 1000 using base-ten numerals, number names, and expanded form.  
   Taught by: Number Word Form (`composing:number_word_form`); Expanded Form (`placevalue:expand`); Standard Form (`placevalue:combine`); Build 3-Digit Numbers with Flats (`composing:base10_build_hundreds`)  
-  Also tagged: `placevalue:pv_disks_build`, `placevalue:number_word_names`, `placevalue:unit_form`, `placevalue:expanded_notation`, `composing:write_numbers_in_words`
+  Also tagged: `placevalue:pv_disks_build`, `placevalue:number_word_names`, `placevalue:unit_form`, `placevalue:expanded_notation`, `placevalue:flex_partition_1000`, `placevalue:flex_partition_three`, `composing:write_numbers_in_words`
 - **2.NBT.A.4** — FULL. Compare two three-digit numbers based on meanings of the hundreds, tens, and ones digits, using >, =, and < symbols to record the results of comparisons.  
   Taught by: Compare Numbers (>, <, =) (`placevalue:compare`)  
   Also tagged: `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`
@@ -1507,7 +1507,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Also tagged: `multiplication:mult_by_ten`, `multiplication:mult_by_hundred`, `placevalue:digit_value_unit_form`, `placevalue:ten_times_value`, `placevalue:one_tenth_value`, `placevalue:ten_times_story`
 - **4.NBT.A.2** — FULL. Read and write multi-digit whole numbers using base-ten numerals, number names, and expanded form. Compare two multi-digit numbers based on meanings of the digits in each place, using >, =, and < symbols to record the results of comparisons.  
   Taught by: Choose the Word Name (`placevalue:number_word_names`); Expanded Form (`placevalue:expand`); Compare Numbers (>, <, =) (`placevalue:compare`); Standard Form (`placevalue:combine`)  
-  Also tagged: `composing:number_chart_fill`, `placevalue:pv_digit_drag`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`, `placevalue:expanded_notation`, `placevalue:digit_value_notation`, `placevalue:compare_to_ten_million`
+  Also tagged: `composing:number_chart_fill`, `placevalue:pv_digit_drag`, `placevalue:order_least_to_greatest`, `placevalue:order_greatest_to_least`, `placevalue:expanded_notation`, `placevalue:digit_value_notation`, `placevalue:compare_to_ten_million`, `placevalue:flex_partition_10000`, `placevalue:flex_partition_million`
 - **4.NBT.A.3** — FULL. Use place value understanding to round multi-digit whole numbers to any place.  
   Taught by: Round to Nearest 1,000 (`number_sense:nearest_1000`); Round to Nearest 10,000 (`number_sense:nearest_10000`); Round to Nearest 100,000 (`number_sense:nearest_100000`); Round on a Number Line: Thousands (`number_sense:round_nl_thousands`)  
   Also tagged: `number_sense:round_nl_ten_thousands`, `number_sense:round_nl_hundred_thousands`, `number_sense:nearest_million`, `number_sense:round_sort_1000`, `number_sense:round_sort_10000`, `number_sense:round_sort_100000`, `number_sense:round_sort_million`, `number_sense:estimate_products`
