@@ -51,6 +51,7 @@ const USES = {
     'scripts/ws-grade-render.cjs': 2,
     'scripts/ws-lesson-check.cjs': 2,
     'scripts/ws-lesson-hash.cjs': 2,
+    'scripts/ws-page-rules.cjs': 2,
     'scripts/ws-partopts-unit.cjs': 2,
     'scripts/ws-print-lint.cjs': 2,
     'scripts/ws-screen-ink-size.cjs': 4,
