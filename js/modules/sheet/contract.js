@@ -388,6 +388,7 @@ const SCREEN_VERB_MAP = Object.freeze([
     ['Write its word on the line', 'Tap its word'],
     ['Draw a line to match', 'Tap the two that match'],
     ['Mark the number on the line', 'Tap the number on the line'],
+    ['Draw an arrow to the number on the line', 'Tap the line where the number goes'],
     ['Mark each number on the line', 'Tap each number, then its tick on the line'],
     ['Mark the number with a dot', 'Tap the line to place the number'],
     ['Shade the fraction', 'Tap the parts of the fraction'],

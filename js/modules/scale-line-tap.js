@@ -45,6 +45,10 @@ export function mountScaleLine(el, write, locked) {
         e.preventDefault();
         put(e.key === 'Home' ? 0 : e.key === 'End' ? n : at === null ? (d > 0 ? 0 : n) : at + d);
     });
+    const cue = document.createElement('div');
+    cue.className = 'mq-buildcue';
+    cue.textContent = 'Tap the line where the number goes.';
+    el.after(cue);
     paint();
     return true;
 }

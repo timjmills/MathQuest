@@ -169,7 +169,7 @@ function render(p, ctx) {
     const box = (id, i, value, expect, hook) => {
         const cx = Math.max(boxW / 2, Math.min(W - boxW / 2, X(i)));
         const face = `position:absolute;top:0;left:${n2((cx / W) * 100)}%;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
-            + `width:${L(ctx, boxW)};height:${twin ? `max(48px, ${L(ctx, boxH)})` : L(ctx, boxH)};border:${B(ctx, 1.5)} solid ${INK};border-radius:${L(ctx, 1.25)};background:#fff;`
+            + `width:${twin ? `max(48px, ${n2((boxW / W) * 100)}%)` : L(ctx, boxW)};height:${twin ? `max(48px, ${L(ctx, boxH)})` : L(ctx, boxH)};border:${B(ctx, 1.5)} solid ${INK};border-radius:${L(ctx, 1.25)};background:#fff;`
             + `font-size:${P(ctx, twin ? 22 : digitPt(ctx))};font-weight:700;line-height:1;color:${value ? col : INK};white-space:nowrap;${KEY_FEATURES}`;
         const h2 = !twin ? '' : hook === 'blank' ? ' data-mq-blank="box"' : ` data-mq-cell="1" data-mq-w="${p.digits}" data-mq-label="${esc(id === 'answer' ? 'answer' : `box ${Number(id.slice(1)) + 1}`)}"`;
         return `<span class="sl-box" data-ws-slot="${id}" data-ws-shape="box"${value && ink ? ` data-ws-ink="${ink}"` : ''}${h2} style="${face}">${esc(value)}</span>`;

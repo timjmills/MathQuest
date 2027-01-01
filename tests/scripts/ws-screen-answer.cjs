@@ -124,6 +124,14 @@ function PLAN(rootSel, which) {
         return { plan, q: set.join(', ') };
     }
 
+    // "Draw an arrow to the number" (scale-line, lane numberline): tap the line at the number's mark
+    const sl = root.querySelector('[data-mq-model="scale-line"]');
+    if (sl) {
+        const k = (Number(ans) - Number(sl.dataset.slLo)) / Number(sl.dataset.slStep) / Number(sl.dataset.slN);
+        tag(sl, { type: 'atx', value: String(Number(sl.dataset.slX0) + (Number(sl.dataset.slX1) - Number(sl.dataset.slX0)) * k) });
+        return { plan, q: String(ans) };
+    }
+
     // the kit's model: tap boxes of the ten frame, or + under each base-ten zone
     const model = root.querySelector('[data-mq-model]');
     if (model && model.dataset.mqBuilt === '1') {
@@ -381,6 +389,11 @@ async function run(page, sel, which) {
         if (step.type === 'click') { await el.click(); await sleep(40); continue; }
         if (step.type === 'domclick') { await el.evaluate(e => (e.click ? e.click() : e.dispatchEvent(new MouseEvent('click', { bubbles: true })))); await sleep(40); continue; }
         if (step.type === 'evclick') { await el.evaluate(e => e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))); await sleep(60); continue; }
+        if (step.type === 'atx') {                         // a tap at a share of the element's width, by a real mouse
+            const b = await page.evaluate((sa) => { const e = document.querySelector(`[data-sa="${sa}"]`); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left, y: r.top + r.height * 0.6, w: r.width }; }, step.sa);
+            await page.mouse.click(b.x + b.w * Number(step.value), b.y);
+            continue;
+        }
         if (step.type === 'rl') {
             // A real mouse tap on the line at the number's place (the kit's line geometry).
             const pt = await el.evaluate((e, v) => {
