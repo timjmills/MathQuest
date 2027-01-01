@@ -23,6 +23,7 @@ import {
 } from './compose.js';
 import { getProvider } from '../index.js';
 import { oneRowMm } from '../layout.js';
+import { chartPairWindow } from '../cells/mult-grid.js';
 
 export const ROLE_ID = 'reason-it';
 const ROWS = { S: 4, M: 3, L: 2 };
@@ -65,9 +66,15 @@ export function prepare(it, info = {}) {
     // (the frame is a sentence: its number carries the comma of the page's text, lf-ops-sizes critic r1 F14, NUM-FMT)
     const run = runningText(it);
     if (place.kind === 'one' && !place.boxes) place.slots['ri-ans'] = run(place.slots['ri-ans']);
+    // (a multiplication chart over 4 rows or 5 columns - the whole chart, up to 182 mm wide - shows the part of it A and B differ in, a window
+    // of up to 4 rows x 5 columns: two whole charts ran over each other and 50 mm out of the cell)
+    const grid = it.template === 'mult-grid' ? (it.q && it.q.cell && it.q.cell.payload) || null : null;
+    // (a row-pattern chart keeps three rows, its rule line under them, so a large-size page holds two)
+    const gridRows = grid && grid.ruleBox ? 3 : 4;
+    const gridCut = grid && ((grid.cols || []).length > 5 || (grid.rows || []).length > gridRows) ? chartPairWindow(grid, wrong, gridRows) : null;
     // (lead ruling F8, 2026-11-13: the pupil circles A or B and writes the answer ONCE - "__ is correct." asked the same choice a
     // second time; PT-RSN-4 "Circle A or B. The answer is __.")
-    const key = slotKey(Object.assign({ 'ri-a': aRight ? 'A' : '', 'ri-b': aRight ? '' : 'B' }, place.slots), `${right}: ${run(correct)}`);
+    const key = slotKey(Object.assign({ 'ri-a': aRight ? 'A' : '', 'ri-b': aRight ? '' : 'B' }, place.slots), `${right}: ${run(gridCut ? gridCut.right : correct)}`);
     // (a sentence-layout story - word-work `layout: 'sentence'` - is a story over a number sentence 60+ mm wide: in a
     // third of the row its frame ran over the A panel's border; critic visual-quality r2 N4. It takes the wide form
     // below, B under A, drawn as a half-page column so its unit word still sits beside the box; the story once on top)
@@ -113,6 +120,10 @@ export function prepare(it, info = {}) {
     // the UNDER layout (one a page, ruled capacity); at M its narrower grid still fits beside, two a page.)
     const workW0 = (partition && Number(fp.pwInkMm)) || Number(fp.inkWMm) || (TRUE_W.has(it.template) ? Number(fp.wMm) || 0 : it.template === 'long-multiplication' ? (Number(fp.wMm) || 0) + 12
         // (the ten-times chart over its sentence, 60-76 mm: A | B take half the cell each, the letters under them)
+        // (a multiplication chart is a table of fixed squares, 4 mm narrower than its footprint: a 5-column window is 81-84 mm, so its A
+        // and B take half the cell each; beside the answer column they ran over each other and out of the cell. A rule line under the
+        // chart, on two lines here, is about 70 mm; a cut chart is a 5-column window)
+        : grid ? (gridCut ? 84 : Math.max((Number(fp.wMm) || 0) - 4, grid.ruleBox ? 70 : 0))
         : it.template === 'pv-times' && !pl.story ? 76 : 0);
     // Three layouts (critic r6c D1 / D3): beside (A | B | response) when the work fits half of the room left of the response
     // column; UNDER (A | B side by side at half the cell each, the response a full-width row under them) when it fits half the
@@ -225,6 +236,11 @@ export function prepare(it, info = {}) {
     const panelLive = (c) => LIVE_W_MM - (place.kind !== 'one' ? 36 : 52) - 10 - (stackTagOf(c) ? 13 : 4) - 6;
     const work0 = work;
     work = (c, o, v, slots) => {
+        if (grid && (gridCut || grid.ruleBox)) {
+            const pay = Object.assign({}, gridCut ? gridCut.payload : {}, grid.ruleBox ? { ruleBox: Object.assign({}, grid.ruleBox, { twoLines: true }) } : {});
+            const isRight = v === correct;
+            return it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { cols: 3, prompt: false, payload: pay, shown: gridCut ? (isRight ? gridCut.right : gridCut.wrong) : v }, slots && !gridCut ? { shownSlots: slots } : {}));
+        }
         if (partition) return work0(c, Object.assign({}, o, { payload: Object.assign({}, (o && o.payload) || {}, { model: 'none', _reason: pwBarsOnce ? 'bars' : true }) }), v, slots);
         if (!(it.template === 'count-row' && wide && !legacy)) return work0(c, o, v, slots);
         const colsF = 186 / (panelLive(c) + 14);

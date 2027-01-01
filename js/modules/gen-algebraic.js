@@ -4927,6 +4927,9 @@ export function generateAlgebraQuestion(q, mappedSkill, helpers) {
                 const tdItem = pick(tdItems);
                 const diagType = pick(["find_whole", "find_part"]);
                 const tdMax = Math.max(10, Math.min(algMax, 100));
+                // One bar: its parts stand side by side and share its width by their size, and a small part keeps room for its number.
+                // (`!important`: the print stylesheet wraps every flex row in a problem, which put the second part under the first.)
+                const tdPart = (n, chars = String(n).length) => `flex:${n} 1 0;min-width:${(0.62 * chars + 0.8).toFixed(2)}em;box-sizing:border-box;`;
 
                 if (diagType === "find_whole") {
                     // Given two parts, find the whole
@@ -4938,20 +4941,16 @@ export function generateAlgebraQuestion(q, mappedSkill, helpers) {
                     q.ans = whole;
                     q.hint = `Add the two parts together: ${part1} + ${part2}`;
 
-                    const totalW = 620;
-                    const part1W = Math.round((part1 / whole) * totalW);
-                    const part2W = totalW - part1W;
-
                     q.visual = `<div style="text-align:center;">
                         <div style="font-weight:700;margin-bottom:12px;color:var(--accent-purple);font-size:1.2rem;">Tape Diagram</div>
                         <div style="max-width:600px;width:100%;margin:0 auto;">
                             <div style="display:flex;margin-bottom:4px;">
-                                <div style="flex:1;border-top:2px solid var(--text-bright);border-left:2px solid var(--text-bright);border-right:2px solid var(--text-bright);height:14px;border-radius:4px 4px 0 0;"></div>
+                                <div style="flex:1;border-style:solid;border-width:2px 2px 0;border-color:var(--text-bright);height:14px;border-radius:4px 4px 0 0;"></div>
                             </div>
                             <div style="text-align:center;font-weight:700;font-size:1.2rem;color:var(--accent-orange);margin-bottom:8px;">? total</div>
-                            <div style="display:flex;gap:3px;">
-                                <div style="width:${part1W}px;height:110px;background:var(--accent-cyan);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.8rem;">${part1}</div>
-                                <div style="width:${part2W}px;height:110px;background:var(--accent-green);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.8rem;">${part2}</div>
+                            <div style="display:flex;flex-wrap:nowrap !important;gap:3px;">
+                                <div style="${tdPart(part1)}height:110px;background:var(--accent-cyan);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.8rem;">${part1}</div>
+                                <div style="${tdPart(part2)}height:110px;background:var(--accent-green);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.8rem;">${part2}</div>
                             </div>
                         </div>
                         <div style="font-size:1rem;color:var(--text-dim);margin-top:12px;">Add the two parts to find the whole.</div>
@@ -4971,20 +4970,16 @@ export function generateAlgebraQuestion(q, mappedSkill, helpers) {
                     q.ans = missingPart;
                     q.hint = `The whole is ${whole} and one part is ${knownPart}. Subtract to find the missing part: ${whole} - ${knownPart}`;
 
-                    const totalW = 620;
-                    const knownW = Math.round((knownPart / whole) * totalW);
-                    const missingW = totalW - knownW;
-
                     q.visual = `<div style="text-align:center;">
                         <div style="font-weight:700;margin-bottom:12px;color:var(--accent-purple);font-size:1.2rem;">Tape Diagram</div>
                         <div style="max-width:600px;width:100%;margin:0 auto;">
                             <div style="display:flex;margin-bottom:4px;">
-                                <div style="flex:1;border-top:2px solid var(--text-bright);border-left:2px solid var(--text-bright);border-right:2px solid var(--text-bright);height:14px;border-radius:4px 4px 0 0;"></div>
+                                <div style="flex:1;border-style:solid;border-width:2px 2px 0;border-color:var(--text-bright);height:14px;border-radius:4px 4px 0 0;"></div>
                             </div>
                             <div style="text-align:center;font-weight:700;font-size:1.2rem;color:var(--accent-cyan);margin-bottom:8px;">${whole} total</div>
-                            <div style="display:flex;gap:3px;">
-                                <div style="width:${knownW}px;height:110px;background:var(--accent-cyan);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.8rem;">${knownPart}</div>
-                                <div style="width:${missingW}px;height:110px;border:3px dashed var(--accent-orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:2rem;color:var(--accent-orange);background:rgba(255,159,28,0.08);">?</div>
+                            <div style="display:flex;flex-wrap:nowrap !important;gap:3px;">
+                                <div style="${tdPart(knownPart)}height:110px;background:var(--accent-cyan);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.8rem;">${knownPart}</div>
+                                <div style="${tdPart(missingPart, 1)}height:110px;border:3px dashed var(--accent-orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:2rem;color:var(--accent-orange);background:rgba(255,159,28,0.08);">?</div>
                             </div>
                         </div>
                         <div style="font-size:1rem;color:var(--text-dim);margin-top:12px;">Subtract the known part from the whole.</div>
