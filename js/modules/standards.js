@@ -848,6 +848,8 @@ export const SKILL_STANDARDS = {
     'number_theory:sort_prime_composite': { ccss: ['4.OA.B.4'], ee: ['M.EE.4.OA.4'] }, // Sort Numbers into Prime and Composite
     'number_theory:list_multiples': { ccss: ['4.OA.B.4'], ee: ['M.EE.4.OA.4'] }, // List the First Multiples of a Number
     'number_theory:missing_multiples': { ccss: ['4.OA.B.4'], ee: ['M.EE.4.OA.4'] }, // Fill In the Missing Multiples
+    'number_theory:common_lists': { ccss: ['6.NS.B.4', '4.OA.B.4'], ee: [] }, // Common Factors and Common Multiples (Lists)
+    'number_theory:common_factors_write_lists': { ccss: ['6.NS.B.4', '4.OA.B.4'], ee: [] }, // Common Factors: Write Both Lists
     'number_theory:common_factors': { ccss: ['6.NS.B.4', '4.OA.B.4'], ee: [] }, // Find Every Common Factor
     'number_theory:common_multiples': { ccss: ['6.NS.B.4', '4.OA.B.4'], ee: [] }, // Find Every Common Multiple
     'patterns:notice_patterns': { ccss: ['3.OA.D.9', '4.OA.C.5'], ee: ['M.EE.3.OA.8', 'M.EE.4.OA.5'] }, // What Do You Notice? Even and Odd Products, Pattern Features

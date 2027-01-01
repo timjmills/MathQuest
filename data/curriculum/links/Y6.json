@@ -796,6 +796,20 @@
    "title": "Common factors",
    "direct": [
     {
+     "key": "number_theory:common_factors",
+     "opts": {
+      "band": 100
+     },
+     "why": "every factor of two numbers to 100 in two lists, then every number in both"
+    },
+    {
+     "key": "number_theory:common_factors_write_lists",
+     "opts": {
+      "band": 100
+     },
+     "why": "the pupil writes both lists"
+    },
+    {
      "key": "number_theory:gcf_easy",
      "opts": {
       "forms": [
@@ -841,6 +855,10 @@
    "preBuild": [],
    "related": [
     {
+     "key": "number_theory:common_multiples",
+     "why": "the same two lists with multiples (next step)"
+    },
+    {
      "key": "number_theory:lcm",
      "why": "common multiples (next step)"
     },
@@ -857,11 +875,26 @@
      "why": "primes have only the factors 1 and themselves (Y6.B2.S5)"
     }
    ],
-   "note": "Full with the \"Click every common factor\" form; the Venn-diagram look of common_mf would add a picture, not a missing clause. The W09 prior list (Y4 Factor pairs, Use factor pairs; Y5 Factors, Common factors) grounds the pre-skills."
+   "note": "The two lists (common-lists card, 2027-01-01) and the \"Click every common factor\" form both teach it; the Venn diagram is a second picture (vis_sort_diagrams). The W09 prior list (Y4 Factor pairs, Use factor pairs; Y5 Factors, Common factors) grounds the pre-skills."
   },
   "Y6.B2.S3": {
    "title": "Common multiples",
    "direct": [
+    {
+     "key": "number_theory:common_multiples",
+     "opts": {
+      "clTo": 12
+     },
+     "why": "the first 10 multiples of two numbers to 12 in two lists, then every number in both"
+    },
+    {
+     "key": "number_theory:common_lists",
+     "opts": {
+      "clTask": "multiples",
+      "clTo": 12
+     },
+     "why": "the same with both lists started"
+    },
     {
      "key": "number_theory:lcm",
      "opts": {
@@ -889,12 +922,16 @@
      "why": "times-table recall"
     },
     {
-     "key": "number_theory:gcf_easy",
+     "key": "number_theory:common_factors",
      "why": "Y6.B2.S2 Common factors (taught the same week, W09): the common-factor list this step mirrors with multiples"
     }
    ],
    "preBuild": [],
    "related": [
+    {
+     "key": "number_theory:common_factors",
+     "why": "the same two lists with factors (step before)"
+    },
     {
      "key": "number_theory:mixed_number_theory",
      "why": "factors, multiples and primes mixed"
@@ -1904,6 +1941,10 @@
     {
      "key": "number_theory:factors_identify",
      "why": "factors of numerator and denominator"
+    },
+    {
+     "key": "number_theory:common_factors",
+     "why": "Y5.B3.S4 Common factors: every factor in both lists"
     }
    ],
    "preBuild": [],
@@ -2018,6 +2059,10 @@
     {
      "key": "fractions:equiv_frac_visual",
      "why": "equivalence with circle models (1/2 = 2/4): the same amount shown two ways"
+    },
+    {
+     "key": "number_theory:common_multiples",
+     "why": "Y5.B3.S2 Common multiples: every multiple in both lists"
     }
    ],
    "preBuild": [],

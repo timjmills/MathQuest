@@ -21,7 +21,7 @@ the first entry.
 
 - **575 year rows** (Reception 67, Year 1 79, Year 2 75, Year 3 84, Year 4 89, Year 5 92, Year 6 89) → **210 representations**.
 - **MATCH 6 · PARTIAL 103 · GAP 101.**
-- The 204 PARTIAL / GAP representations are closed by 92 existing build-list entries (merged) and 54 entries added from this catalogue.
+- The 204 PARTIAL / GAP representations are closed by 91 existing build-list entries (merged) and 54 entries added from this catalogue.
 
 | Lane | Representations it owns | MATCH | PARTIAL | GAP | Entries added from the catalogue |
 |---|---|---|---|---|---|
@@ -94,7 +94,7 @@ the first entry.
 | V040 | Sharing vs grouping counters; remainders | R R42 (GAP), R R43, Y1 R53 (MATCH), Y1 R54 (GAP), Y2 R40 (MATCH), Y3 R40 (MATCH) | 23 | PARTIAL | `template:counters`, `division:share_into_groups` | `share_group` | `operations` |
 | V041 | Linking-cube towers and staircases | R R06, R R24 (GAP / PARTIAL), Y1 R11 (GAP), Y2 R41 (GAP), Y3 R41 (GAP), Y5 R41 (GAP), Y6 R41 (GAP) | 31 | PARTIAL | `comparing:compare_objects`, `composing:teen_compose` | `vis_object_kinds`* | `k2` |
 | V042 | Multiplication grid (partial or non-consecutive headers) | Y3 R42 (MATCH), Y4 R35 (M/P) | 3 | PARTIAL | `template:mult-grid`, `template:mult-chart`, `multiplication:mult_chart` | `vis_array_options`* | `operations` |
-| V043 | Venn diagram (2 sets; universal set; nested) | Y2 R43, Y3 R43, Y5 R43, Y6 R43 | 10 | GAP | `number_theory:common_multiples`, `number_theory:common_factors` | `vis_sort_diagrams`*, `common_mf` | `k2` |
+| V043 | Venn diagram (2 sets; universal set; nested) | Y2 R43, Y3 R43, Y5 R43, Y6 R43 | 10 | GAP | `number_theory:common_multiples`, `number_theory:common_factors` | `vis_sort_diagrams`* | `k2` |
 | V044 | Carroll diagram (2 × 2) | Y2 R44, Y3 R44, Y5 R44, Y6 R44 | 7 | GAP | - | `vis_sort_diagrams`* | `k2` |
 | V045 | Stacked halving / nested bars | Y2 R45, Y3 R45, Y4 R23, Y6 R45 | 6 | GAP | - | `vis_bar_family`* | `operations` |
 | V046 | Ruler, cm with mm (offset start; decimal labels) | Y1 R60 (GAP), Y2 R46, Y3 R46, Y5 R46 | 14 | PARTIAL | `measurement:reading_ruler` | `ruler_cm`, `vis_migrate_measures`* | `measurement` |
@@ -370,7 +370,6 @@ Every entry of `design/BUILD_LIST.md` that draws a catalogued representation, wi
 | `compare_lengths` Compare Lengths | `measurement` | White Rose audit | V119 | 6 |
 | `metres` Measure in Metres (option) | `measurement` | White Rose audit | V047 | 4 |
 | `measure_two_units` Measure With Two Units (option) | `measurement` | standards audit | V120 | 4 |
-| `common_mf` Common Multiples and Common Factors (option) | `numtheory` | White Rose audit | V043 | 10 |
 | `vis_factor_diagrams` Factor Diagrams: Pair Table, Rainbow, Factor Tree | `numtheory` | added from visual catalogue | V159, V192 | 6 |
 | `square_cube` Square and Cube Numbers | `numtheory` | White Rose audit | V185 | 3 |
 | `vis_bar_family` The Bar-Model Family (every WRM bar) | `operations` | added from visual catalogue | V025, V026, V027, V028, V029, V045, V083, V196 | 122 |

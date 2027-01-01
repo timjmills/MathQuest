@@ -2998,7 +2998,9 @@ function nameDealtLevels(skills, items) {
 }
 
 // (+ mixed_numbers_intro, lf-algebra 2026-11-20: its title and instruction follow mnTask - compose / name write the mixed number)
-const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro']);
+const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro',
+    // (common-lists card, 2027-01-01: common factors or common multiples, from clTask)
+    'common_lists', 'common_factors', 'common_multiples', 'common_factors_write_lists']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 function skillMeta(sk, q) {
     // A ranged + / − id whose band (or regrouping, on a _mixed id) is set below its own name

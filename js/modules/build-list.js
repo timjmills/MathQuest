@@ -1079,7 +1079,6 @@ export const VISUAL_AFTER = {
     ruler_cm: ['vis_migrate_measures'], metres: ['vis_migrate_measures'], ruler_difference: ['vis_migrate_measures'], mass_scales: ['vis_migrate_measures'],
     measure_two_units: ['vis_migrate_measures'], order_length_tasks: ['vis_migrate_measures'],
     bar_graph_scale: ['vis_migrate_graphs'], pictogram_scale: ['vis_migrate_graphs'],
-    common_mf: ['vis_sort_diagrams'],
 };
 
 /* ================================================================ the unified list */

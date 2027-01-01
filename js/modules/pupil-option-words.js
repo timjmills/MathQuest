@@ -20,7 +20,7 @@ export const PUPIL_WITHHOLD = new Set([
     'tenChoice', 'tenPlain',            // the word bank and the drawing of a ten-times page
     'stimulus',                         // "What the pupil reads": the page's prompt form
     'midpoint',                         // "At least one on every page": a page-seeding choice (its default)
-    'task|Task', 'response|Task', 'patTask|Task', 'ftTask|Task', 'vocabTask|Task', 'mtForm|Task', 'mnTask|Task', 'task|Order items ask', 'task|The pupil reads',
+    'task|Task', 'response|Task', 'patTask|Task', 'ftTask|Task', 'vocabTask|Task', 'mtForm|Task', 'mnTask|Task', 'clTask|Task', 'task|Order items ask', 'task|The pupil reads',
     'tiles|Bars', 'tiles|Bars to draw', 'tiles|Rows', 'tiles|Rows to draw', 'tiles|How many clocks', 'tiles|Data points',
     'tiles|Objects to order', 'tiles|Kinds of shape', 'tiles|Empty boxes',
 ]);
@@ -47,6 +47,9 @@ export const PUPIL_WORDS = {
     'poolSize': null,
 
     // ---- choices
+    'clLists:given': 'Printed',
+    'clLists:started': 'Started',
+    'clLists:empty': 'Empty',
     'range:null': 'Usual',
     'decimals:null': 'Usual',
     'step:null|Mixed (set by Max Number)': 'Mixed',

@@ -89,7 +89,7 @@ export const VISUALS = {
     V041: ['Y3:R41', 'Linking-cube towers and staircases', ['vis_object_kinds']],
     V042: ['Y3:R42', 'Multiplication grid (partial or non-consecutive headers)', ['vis_array_options']],
     // ---- sorting, measures, fractions, data, geometry (R43–R84)
-    V043: ['Y3:R43', 'Venn diagram (2 sets; universal set; nested)', ['vis_sort_diagrams', 'common_mf']],
+    V043: ['Y3:R43', 'Venn diagram (2 sets; universal set; nested)', ['vis_sort_diagrams']],
     V044: ['Y3:R44', 'Carroll diagram (2 × 2)', ['vis_sort_diagrams']],
     V045: ['Y3:R45', 'Stacked halving / nested bars', ['vis_bar_family']],
     V046: ['Y3:R46', 'Ruler, cm with mm (offset start; decimal labels)', ['ruler_cm', 'vis_migrate_measures']],

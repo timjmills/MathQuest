@@ -1191,8 +1191,11 @@ export const SKILL_WRM = {
     'measurement:convert_km_to_m': [{ step: 'Y4.B6.S2', note: 'km and m' }],
     'measurement:minutes_by_fives_all': ['Y2.B9.S5'],
     'number_theory:list_multiples': ['Y5.B3.S1'],
-    'number_theory:common_factors': [{ step: 'Y5.B3.S4', partial: 'picking every common factor from a set of numbers, not writing the list' }, { step: 'Y6.B2.S2', partial: 'picking every common factor from a set, not writing the list' }],
-    'number_theory:common_multiples': [{ step: 'Y5.B3.S2', partial: 'picking every common multiple from a set of numbers, not writing the list' }, { step: 'Y6.B2.S3', partial: 'picking every common multiple from a set, not writing the list' }],
+    // (common-lists card, 2027-01-01: two labelled lists, then every number in both - the whole step, so no partial)
+    'number_theory:common_lists': ['Y5.B3.S2', 'Y5.B3.S4', 'Y6.B2.S2', 'Y6.B2.S3'],
+    'number_theory:common_factors_write_lists': ['Y5.B3.S4', 'Y6.B2.S2'],
+    'number_theory:common_factors': ['Y5.B3.S4', 'Y6.B2.S2'],
+    'number_theory:common_multiples': ['Y5.B3.S2', 'Y6.B2.S3'],
     'patterns:notice_patterns': [{ step: 'Y4.B4.S6', partial: 'the patterns in the times-tables: even and odd products, the ones digits (not the 3, 6, 9 doubling link)' }],
     'patterns:growing_shape_patterns': [{ step: 'Y6.B7.S1', partial: 'the one-step rule of a growing pattern of shapes (term 4, term 10), not yet the rule in words for any term' }],
     'patterns:pattern_features': [{ step: 'Y5.B12.S9', partial: 'features of a sequence that its rule does not state (odd / even, the ones digits), with whole numbers, not decimals' }],
@@ -2189,14 +2192,6 @@ export const WRM_PROPOSALS = {
         representation: 'a base option limited to 2, 5 and 10 with numbers to 100',
         family: 'number_theory',
         steps: ['Y3.B3.S3', 'Y3.B3.S4'],
-    },
-    common_mf: {
-        kind: 'option', skill: 'number_theory:multiples', option: 'common multiples and factors',
-        name: 'Common Multiples and Common Factors (option)',
-        teaches: 'listing multiples and factors of two numbers and circling those they share (all of them, not only the least or greatest)',
-        representation: 'two lists side by side or a Venn diagram; circle the common ones',
-        family: 'number_theory',
-        steps: ['Y5.B3.S2', 'Y5.B3.S4', 'Y6.B2.S2', 'Y6.B2.S3'],
     },
     square_cube: {
         kind: 'new', skill: 'number_theory:square_and_cube_numbers',

@@ -22,9 +22,9 @@ Sources:
 ## Summary
 
 - 7 years, 97 blocks, 872 small steps (Taskmaster and Year 6 Projects folders hold no small steps and are not counted).
-- Covered 516 (59%), partial only 151 (17%), gap 205 (24%).
+- Covered 520 (60%), partial only 147 (17%), gap 205 (24%).
 - Key vocabulary (the Teaching Guides' "Pre-teach" words, `data/curriculum/wrm-vocab.json`): 872 of 872 steps, 2857 words.
-- 416 skills carry WRM tags. 162 proposals (118 new skills, 44 options on existing skills) would close every gap.
+- 418 skills carry WRM tags. 161 proposals (118 new skills, 43 options on existing skills) would close every gap.
 
 | Year | US grade | Blocks | Steps | Covered | Partial only | Gap |
 |---|---|---|---|---|---|---|
@@ -33,9 +33,9 @@ Sources:
 | Year 2 | 1 | 11 | 124 | 80 (65%) | 19 | 25 |
 | Year 3 | 2 | 12 | 134 | 78 (58%) | 24 | 32 |
 | Year 4 | 3 | 14 | 129 | 83 (64%) | 19 | 27 |
-| Year 5 | 4 | 15 | 136 | 82 (60%) | 22 | 32 |
-| Year 6 | 5 | 13 | 114 | 63 (55%) | 15 | 36 |
-| **All** | | **97** | **872** | **516 (59%)** | **151** | **205** |
+| Year 5 | 4 | 15 | 136 | 84 (62%) | 20 | 32 |
+| Year 6 | 5 | 13 | 114 | 65 (57%) | 13 | 36 |
+| **All** | | **97** | **872** | **520 (60%)** | **147** | **205** |
 
 ## Source disagreements
 
@@ -453,11 +453,8 @@ existing skill instead of adding a new id ("a ladder step is a skill plus option
   Closes (1): Y6.B10.S6 Area of a parallelogram  
   _proposal id: parallelogram_
 
-### number_theory (4 proposals, 10 steps)
+### number_theory (3 proposals, 6 steps)
 
-- **Common Multiples and Common Factors (option)** — option on `number_theory:multiples`: common multiples and factors. Teaches listing multiples and factors of two numbers and circling those they share (all of them, not only the least or greatest). Representation: two lists side by side or a Venn diagram; circle the common ones.  
-  Closes (4): Y5.B3.S2 Common multiples; Y5.B3.S4 Common factors; Y6.B2.S2 Common factors; Y6.B2.S3 Common multiples  
-  _proposal id: common_mf_
 - **Square and Cube Numbers** — new skill `number_theory:square_and_cube_numbers`. Teaches square numbers as square arrays and cube numbers as cubes, with the notation 5² and 2³. Representation: dot arrays and cube drawings; write the number and the notation; option: is it square?.  
   Closes (3): Y5.B3.S6 Square numbers; Y5.B3.S7 Cube numbers; Y6.B2.S6 Square and cube numbers  
   _proposal id: square_cube_
@@ -2957,18 +2954,16 @@ whatever happens to the WRM gaps.
 - **Y5.B3.S1** Multiples — covered. _4.OA.B.4, M.EE.4.OA.4_  
   Skills: Multiples of a Number (`number_theory:multiples`); List the First Multiples of a Number (`number_theory:list_multiples`)  
   Vocabulary: multiple, times-table, digit sum  
-- **Y5.B3.S2** Common multiples — PARTIAL. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+- **Y5.B3.S2** Common multiples — covered. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+  Skills: Common Factors and Common Multiples (Lists) (`number_theory:common_lists`); Find Every Common Multiple (`number_theory:common_multiples`)  
   Partial: Least Common Multiple (`number_theory:lcm`), missing listing all the common multiples, not only the least  
-  Partial: Find Every Common Multiple (`number_theory:common_multiples`), missing picking every common multiple from a set of numbers, not writing the list  
-  Proposal: Common Multiples and Common Factors (option)  
   Vocabulary: multiple, common, common multiple  
 - **Y5.B3.S3** Factors — covered. _4.OA.B.4, M.EE.4.OA.4_  
   Skills: Identify Factors (Circle All) (`number_theory:factors_identify`); Factor T-Chart - Medium (Visual) (`number_theory:factor_tchart_medium`)  
   Vocabulary: factor, factor pair, product  
-- **Y5.B3.S4** Common factors — PARTIAL. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+- **Y5.B3.S4** Common factors — covered. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+  Skills: Common Factors and Common Multiples (Lists) (`number_theory:common_lists`); Common Factors: Write Both Lists (`number_theory:common_factors_write_lists`); Find Every Common Factor (`number_theory:common_factors`)  
   Partial: Greatest Common Factor (Easy) (`number_theory:gcf_easy`), missing listing all the common factors, not only the greatest  
-  Partial: Find Every Common Factor (`number_theory:common_factors`), missing picking every common factor from a set of numbers, not writing the list  
-  Proposal: Common Multiples and Common Factors (option)  
   Vocabulary: factor, common, common factor  
 - **Y5.B3.S5** Prime numbers — covered. _4.OA.B.4, M.EE.4.OA.4_  
   Skills: Prime vs Composite (`number_theory:prime_composite`)  
@@ -3406,15 +3401,13 @@ whatever happens to the WRM gaps.
 - **Y6.B2.S1** Add and subtract integers — covered. _4.NBT.B.4, M.EE.4.NBT.4_  
   Skills: Add within 1,000,000 (`addition:add_1m_mixed`); Subtract within 1,000,000 (`subtraction:sub_1m_mixed`)  
   Vocabulary: integer, exchange, column  
-- **Y6.B2.S2** Common factors — PARTIAL. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+- **Y6.B2.S2** Common factors — covered. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+  Skills: Common Factors and Common Multiples (Lists) (`number_theory:common_lists`); Common Factors: Write Both Lists (`number_theory:common_factors_write_lists`); Find Every Common Factor (`number_theory:common_factors`)  
   Partial: Greatest Common Factor (Easy) (`number_theory:gcf_easy`), missing listing all common factors  
-  Partial: Find Every Common Factor (`number_theory:common_factors`), missing picking every common factor from a set, not writing the list  
-  Proposal: Common Multiples and Common Factors (option)  
   Vocabulary: factor, common, pair  
-- **Y6.B2.S3** Common multiples — PARTIAL. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+- **Y6.B2.S3** Common multiples — covered. _4.OA.B.4, 6.NS.B.4, M.EE.4.OA.4_  
+  Skills: Common Factors and Common Multiples (Lists) (`number_theory:common_lists`); Find Every Common Multiple (`number_theory:common_multiples`)  
   Partial: Least Common Multiple (`number_theory:lcm`), missing listing all common multiples  
-  Partial: Find Every Common Multiple (`number_theory:common_multiples`), missing picking every common multiple from a set, not writing the list  
-  Proposal: Common Multiples and Common Factors (option)  
   Vocabulary: multiple, common, common multiple  
 - **Y6.B2.S4** Rules of divisibility — PARTIAL. _4.OA.B.4, M.EE.4.OA.4_  
   Partial: Divisibility Sort (`number_theory:divisibility_sort`), missing stating and applying the divisibility rules  

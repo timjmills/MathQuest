@@ -2345,3 +2345,8 @@ html body .mq-scell .mq-chaintwin .mq-cellbox > input.mq-cellslot { height: 100%
 .mq-scell .mq-chaintwin .ws-mt-both { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.6em !important; margin: 0 auto; }
 .mq-scell .mq-chaintwin .ws-mt-rule { display: none !important; }
 .mq-scell .mq-chaintwin .ws-mt-chain, .mq-scell .mq-chaintwin .ws-mt-expr { align-items: center !important; }
+
+/* common-lists (2027-01-01; additive): a working box of the two lists is part of one rounded strip - no fill of its own, so the strip keeps
+   its corners, and the box being typed in has the same blue ring as an answer box, inside its own sides. */
+html body .mq-scell .cl-strip input.mq-listwork { background: transparent !important; border: 0 !important; border-radius: 0 !important; }
+html body .mq-scell .cl-strip input.mq-listwork:focus { outline: none !important; }

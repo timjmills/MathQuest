@@ -679,6 +679,8 @@ export const SKILL_TERMS = {
     'number_theory:sort_prime_composite': ['sort prime and composite', 'prime composite sort', 'sorting primes', 'prime or composite sort', 'classify prime numbers', 'prime numbers sort'],
     'number_theory:list_multiples': ['list multiples', 'first multiples', 'write the multiples', 'first five multiples', 'multiples list', 'list the first ten multiples'],
     'number_theory:missing_multiples': ['missing multiples', 'fill in the multiples', 'multiples sequence missing', 'complete the multiples', 'multiples gaps', 'find the missing multiple'],
+    'number_theory:common_lists': ['common factors and multiples', 'two lists', 'common factors lists', 'common multiples lists', 'lists of factors', 'lists of multiples', 'numbers in both lists', 'circle the common factors'],
+    'number_theory:common_factors_write_lists': ['write the factors of two numbers', 'write both factor lists', 'list the factors of both numbers', 'common factors write lists', 'list factors then common factors', 'write lists common factors'],
     'number_theory:common_factors': ['common factors', 'find the common factors', 'all common factors', 'shared factors', 'factors in common', 'list common factors'],
     'number_theory:common_multiples': ['common multiples', 'find the common multiples', 'all common multiples', 'shared multiples', 'multiples in common', 'list common multiples'],
     'patterns:halve': ['divide by 2', 'half of', 'halving', 'halve', 'find half', 'half of a number'],
@@ -717,6 +719,8 @@ export const PRIMARY_SKILLS = {
         'turnaround facts addition', 'addition turnaround facts', 'turn around facts addition'],
     'multiplication:count_by_tables': ['skip counting', 'skip count', 'skipcounting', 'skip countin', 'count by', 'counting by',
         'count in', 'counting in', 'counting in multiples', 'skip counting by 1 to 12'],
+    // (2027-01-01: the two-lists skill carries both words in its label; the plain words still open the first factors skill)
+    'number_theory:factors_identify': ['factors and multiples'],
     'multiplication:mult_facts': ['times tables', 'times table', 'timestables', 'multiplication tables', 'multiplication facts', 'times', 'multiply', 'multiplication', 'x', 'times x'],
     'addition:add_facts': ['plus', 'add', 'adding', 'addition', 'addition facts', 'sum'],
     'subtraction:sub_facts': ['take away', 'takeaway', 'minus', 'subtract', 'subtraction', 'subtraction facts', 'difference'],

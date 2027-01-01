@@ -19,8 +19,8 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 
 ## Summary
 
-- 278 entries: **130 new skills, 92 new options, 2 repairs**, and **54 added from the visual catalogue** (1 wiring, 10 template, 6 pane, 29 option, 1 skill, 6 migration, 1 band).
-- 162 from the White Rose audit (41 extended for standards), 62 from the standards audit.
+- 277 entries: **130 new skills, 91 new options, 2 repairs**, and **54 added from the visual catalogue** (1 wiring, 10 template, 6 pane, 29 option, 1 skill, 6 migration, 1 band).
+- 161 from the White Rose audit (41 extended for standards), 62 from the standards audit.
 - They close 113 CCSS leaves and parts and 36 Essential Elements that are not FULL today, and every White Rose small step without a full-coverage skill.
 - The visual catalogue: 210 representations (MATCH 6, PARTIAL 103, GAP 101); every PARTIAL and GAP one is on an entry below.
 - 30 new sheet-kit templates and panes are needed; each is owned by one lane.
@@ -37,7 +37,7 @@ FULL in `standards-audit.js`, and delete the entry (the WRM gate and `ws-standar
 | Measurement (length, mass, capacity, conversions) (`measurement`) | 23 | 12 | 9 | 0 | 2 | 14 | 34 | 11 | 74 |
 | Time and money (`timemoney`) | 17 | 10 | 5 | 0 | 2 | 8 | 30 | 18 | 81 |
 | Data and statistics (`data`) | 14 | 10 | 2 | 0 | 2 | 12 | 18 | 9 | 93 |
-| Number theory (`numtheory`) | 6 | 1 | 4 | 0 | 1 | 2 | 10 | 4 | 17 |
+| Number theory (`numtheory`) | 5 | 1 | 3 | 0 | 1 | 2 | 6 | 3 | 8 |
 
 ## File ownership
 
@@ -76,7 +76,7 @@ positions are share codes, so nothing is spliced and the integrator fixes the fi
 |---|---|---|---|
 | `bar-model` | `operations` | part-whole and comparison bars (tape diagrams), fraction bars of an amount, with labelled parts and one blank | 17 entries |
 | `picture-row` | `k2` | a row or small grid of line-drawn pictures with letter tags: match, odd one out, order events, repeating patterns | 15 entries |
-| `sort-rings` | `k2` | two or three sorting rings, a Carroll two-box table or a two-set Venn, with tiles written in by letter | 4 entries |
+| `sort-rings` | `k2` | two or three sorting rings, a Carroll two-box table or a two-set Venn, with tiles written in by letter | 3 entries |
 | `shape-grid` | `geometry` | a square or dot grid with shapes, mirror lines, arrows: draw, complete, reflect, translate, area/perimeter on squares | 22 entries |
 | `coord-grid` | `geometry` | a coordinate plane (quadrant I or four quadrants) with labelled axes: plot, read, join, translate, reflect | 8 entries |
 | `angle-kit` | `geometry` | rays, lines, segments, angles, turns and a protractor overlay; parts of a circle | 11 entries |
@@ -3475,25 +3475,11 @@ Owns: `js/modules/gen-data-stats.js`. Builds templates: `graph-axes`, `data-tabl
 - **After:** `vis_migrate_graphs`.
 - **Done means:** B&W kit drawing on every page type and screen host, answer-free where it is a support, ≥ 8 on the RUBRIC and OPTIONS-RUBRIC; then set each representation it closes to MATCH in its year catalogue.
 
-## Lane `numtheory`: Number theory (6)
+## Lane `numtheory`: Number theory (5)
 
 Owns: `js/modules/gen-number-theory.js`, `js/modules/svg-factors.js`, `js/modules/sheet/cells/{factor-pairs,factor-tree}.js`. Builds templates: `factor-pairs`, `factor-tree`.
 
-### 1. Common Multiples and Common Factors (option) — `common_mf`
-
-- **What:** option on `number_theory:multiples`: common multiples and factors. Grade 4-5 · family number_theory · source White Rose audit.
-- **Closes (standards):** none not already full · tag with CCSS 4.OA.B.4, 6.NS.B.4, EE M.EE.4.OA.4
-- **Closes (White Rose steps):** Y5.B3.S2, Y5.B3.S4, Y6.B2.S2, Y6.B2.S3
-- **Teaches:** listing multiples and factors of two numbers and circling those they share (all of them, not only the least or greatest).
-- **Problem types:** (1) list factors of two numbers, circle the common ones; (2) list multiples, circle the common ones; (3) Venn diagram; (4) find all common factors to 100.
-- **Representation:** two lists side by side or a Venn diagram; circle the common ones. Templates: `legacy`; new: `sort-rings`.
-- **Answer:** write the lists; circle.
-- **Ladder:** O2 small numbers → to 100 · O3 lists started → none · O6 lists / Venn.
-- **Misconceptions:** lists only the greatest; stops the list early.
-- **After:** `vis_sort_diagrams` (lane `k2`).
-- **Visual catalogue:** also draws V043 Venn diagram (2 sets; universal set; nested) (reach 10 steps).
-
-### 2. Square and Cube Numbers — `square_cube`
+### 1. Square and Cube Numbers — `square_cube`
 
 - **What:** new skill `number_theory:square_and_cube_numbers`. Grade 4-5 · family number_theory · source White Rose audit.
 - **Closes (standards):** 6.EE.A.1 · tag with CCSS 6.EE.A.1, EE M.EE.6.EE.1-2
@@ -3507,7 +3493,7 @@ Owns: `js/modules/gen-number-theory.js`, `js/modules/svg-factors.js`, `js/module
 - **Misconceptions:** 5² = 10; 2³ = 6.
 - **Visual catalogue:** also draws V185 Square and cube notation (reach 3 steps).
 
-### 3. Factor Diagrams: Pair Table, Rainbow, Factor Tree — `vis_factor_diagrams`
+### 2. Factor Diagrams: Pair Table, Rainbow, Factor Tree — `vis_factor_diagrams`
 
 - **Added from visual catalogue.** template · grade 3-5 · lane `numtheory`.
 - **Build:** factor_tchart_* and factor_links_* leave the legacy drag visuals for a B&W factor-pairs template (a systematic two-row table with crossed-out non-factors; the factor rainbow / bug), and a new factor-tree template (prime factors; the halving tree) used by prime_composite and the operations entry div_factors.
@@ -3517,7 +3503,7 @@ Owns: `js/modules/gen-number-theory.js`, `js/modules/svg-factors.js`, `js/module
 - **Reach:** 6 White Rose small steps use these pictures.
 - **Done means:** B&W kit drawing on every page type and screen host, answer-free where it is a support, ≥ 8 on the RUBRIC and OPTIONS-RUBRIC; then set each representation it closes to MATCH in its year catalogue.
 
-### 4. Factor a Sum With the GCF (option) — `gcf_distributive`
+### 3. Factor a Sum With the GCF (option) — `gcf_distributive`
 
 - **What:** option on `number_theory:gcf_easy`: task "write the sum as a product": 36 + 8 = 4 × (9 + 2) (also a named preset skill once built, design/PRESET_SKILLS.md). Grade 6 · family number_theory · source standards audit.
 - **Closes (standards):** 6.NS.B.4 · tag with CCSS 6.NS.B.4, EE -
@@ -3529,7 +3515,7 @@ Owns: `js/modules/gen-number-theory.js`, `js/modules/svg-factors.js`, `js/module
 - **Ladder:** O2 small sums → to 100 · O3 GCF given → none · O6 plain.
 - **Misconceptions:** uses a common factor that is not the greatest; 4 × (9 + 8).
 
-### 5. Multiples of 2, 5 and 10 (option) — `multiples_2_5_10`
+### 4. Multiples of 2, 5 and 10 (option) — `multiples_2_5_10`
 
 - **What:** option on `number_theory:multiples`: 2, 5, 10 at Grade 2. Grade 2 · family number_theory · source White Rose audit.
 - **Closes (standards):** none not already full · tag with CCSS 2.OA.C.3, 2.OA.C.4, 2.NBT.A.2, EE M.EE.2.OA.3, M.EE.2.OA.4, M.EE.2.NBT.2
@@ -3541,7 +3527,7 @@ Owns: `js/modules/gen-number-theory.js`, `js/modules/svg-factors.js`, `js/module
 - **Ladder:** O2 to 50 → to 100 · O3 hundred square shaded → none · O6 chart / list.
 - **Misconceptions:** 15 is a multiple of 10; even numbers end in 0 only.
 
-### 6. Rules of Divisibility (option) — `divisibility_rules`
+### 5. Rules of Divisibility (option) — `divisibility_rules`
 
 - **What:** option on `number_theory:divisibility_sort`: rules. Grade 5 · family number_theory · source White Rose audit.
 - **Closes (standards):** none not already full · tag with CCSS 4.OA.B.4, EE M.EE.4.OA.4

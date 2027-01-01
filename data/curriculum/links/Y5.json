@@ -1716,6 +1716,10 @@
     {
      "key": "multiplication:mult_chart_easy",
      "why": "multiples in the chart"
+    },
+    {
+     "key": "number_theory:common_multiples",
+     "why": "two lists of multiples compared (next step, Y5.B3.S2)"
     }
    ],
    "note": "WRM lists multiples of 15, 25 and 50 as well as the times-tables; multiples_2digit closes them.",
@@ -1732,23 +1736,24 @@
   },
   "Y5.B3.S2": {
    "title": "Common multiples",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_theory:lcm",
+     "key": "number_theory:common_multiples",
+     "opts": {},
+     "why": "the first 10 multiples of two numbers, one list under the other, then every number in both"
+    },
+    {
+     "key": "number_theory:common_lists",
      "opts": {
-      "forms": [
-       1
-      ]
+      "clTask": "multiples"
      },
-     "missing": "listing both sets of multiples side by side or in a Venn diagram and circling the shared ones; the click-all form only picks from a printed set and pairs stay small (to about 60)"
+     "why": "the same with both lists started: the pupil finishes them first"
     }
    ],
-   "verdict": "partial",
-   "missing": "listing multiples of two numbers and finding all the common ones (two lists / Venn diagram)",
-   "build": [
-    "common_mf"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_theory:multiples",
@@ -1790,6 +1795,19 @@
    "preBuild": [],
    "related": [
     {
+     "key": "number_theory:lcm",
+     "opts": {
+      "forms": [
+       1
+      ]
+     },
+     "why": "picking every common multiple from a printed set"
+    },
+    {
+     "key": "number_theory:common_factors",
+     "why": "the same two lists with factors (Y5.B3.S4)"
+    },
+    {
      "key": "number_theory:gcf_easy",
      "why": "common factors (Y5.B3.S4)"
     },
@@ -1801,17 +1819,7 @@
      "why": "sort by divisor"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "common_mf",
-     "name": "Common Multiples and Common Factors (option)",
-     "kind": "option on number_theory:multiples",
-     "teaches": "listing multiples and factors of two numbers and circling those they share (all of them, not only the least or greatest)",
-     "closes": "listing multiples of two numbers and finding all the common ones (two lists / Venn diagram)",
-     "representation": "two lists side by side or a Venn diagram"
-    }
-   ]
+   "note": "The two lists are the whole step (common-lists card, 2027-01-01). The Venn diagram is a second picture of it: vis_sort_diagrams."
   },
   "Y5.B3.S3": {
    "title": "Factors",
@@ -1866,29 +1874,39 @@
     {
      "key": "number_theory:gcf_easy",
      "why": "common factors"
+    },
+    {
+     "key": "number_theory:common_factors_write_lists",
+     "why": "both factor lists written, then compared (next step, Y5.B3.S4)"
     }
    ],
    "note": ""
   },
   "Y5.B3.S4": {
    "title": "Common factors",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
-     "key": "number_theory:gcf_easy",
+     "key": "number_theory:common_factors",
+     "opts": {},
+     "why": "every factor of two numbers, one list under the other, then every number in both"
+    },
+    {
+     "key": "number_theory:common_lists",
      "opts": {
-      "forms": [
-       1
-      ]
+      "clTask": "factors"
      },
-     "missing": "listing all factors of both numbers (two lists / Venn) and circling every common one; the click-all form only picks from a printed set"
+     "why": "the same with both lists started: the pupil finishes them first"
+    },
+    {
+     "key": "number_theory:common_factors_write_lists",
+     "opts": {},
+     "why": "the pupil writes both lists"
     }
    ],
-   "verdict": "partial",
-   "missing": "listing factors of two numbers and finding all the common ones (two lists / Venn diagram)",
-   "build": [
-    "common_mf"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "number_theory:factors_identify",
@@ -1910,6 +1928,19 @@
    "preBuild": [],
    "related": [
     {
+     "key": "number_theory:gcf_easy",
+     "opts": {
+      "forms": [
+       1
+      ]
+     },
+     "why": "picking every common factor from a printed set"
+    },
+    {
+     "key": "number_theory:common_multiples",
+     "why": "the same two lists with multiples (Y5.B3.S2)"
+    },
+    {
      "key": "number_theory:lcm",
      "why": "common multiples (Y5.B3.S2)"
     },
@@ -1926,17 +1957,7 @@
      "why": "factor pairs as links"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "common_mf",
-     "name": "Common Multiples and Common Factors (option)",
-     "kind": "option on number_theory:multiples",
-     "teaches": "listing multiples and factors of two numbers and circling those they share (all of them, not only the least or greatest)",
-     "closes": "listing factors of two numbers and finding all the common ones (two lists / Venn diagram)",
-     "representation": "two lists side by side or a Venn diagram"
-    }
-   ]
+   "note": "The two lists are the whole step (common-lists card, 2027-01-01). The Venn diagram is a second picture of it: vis_sort_diagrams."
   },
   "Y5.B3.S5": {
    "title": "Prime numbers",
@@ -1956,7 +1977,7 @@
      "why": "Y5.B3.S3 Factors (earlier Y5 step)"
     },
     {
-     "key": "number_theory:gcf_easy",
+     "key": "number_theory:common_factors",
      "why": "Y5.B3.S4 Common factors (previous step)"
     },
     {
@@ -3624,7 +3645,7 @@
     },
     {
      "key": "multiplication:mult_multiples_of_ten",
-     "why": "each part is a digit times tens (6 \u00d7 40): the step below, not the 4-digit \u00d7 1-digit step the block lists before it"
+     "why": "each part is a digit times tens (6 × 40): the step below, not the 4-digit × 1-digit step the block lists before it"
     }
    ],
    "preBuild": [],
@@ -11015,27 +11036,6 @@
     "Y5.B3.S1": "multiples of 2-digit numbers (15, 25, 50) and multiples past 12 × 12; every generated item is a multiple of 2-12"
    }
   },
-  "common_mf": {
-   "kind": "option",
-   "skill": "number_theory:multiples",
-   "option": "common multiples and factors",
-   "name": "Common Multiples and Common Factors (option)",
-   "teaches": "listing multiples and factors of two numbers and circling those they share (all of them, not only the least or greatest)",
-   "representation": "two lists side by side or a Venn diagram; circle the common ones",
-   "family": "number_theory",
-   "steps": [
-    "Y5.B3.S2",
-    "Y5.B3.S4",
-    "Y6.B2.S2",
-    "Y6.B2.S3"
-   ],
-   "reused": true,
-   "source": "WRM_PROPOSALS",
-   "closes": {
-    "Y5.B3.S2": "listing multiples of two numbers and finding all the common ones (two lists / Venn diagram)",
-    "Y5.B3.S4": "listing factors of two numbers and finding all the common ones (two lists / Venn diagram)"
-   }
-  },
   "square_cube": {
    "kind": "new",
    "skill": "number_theory:square_and_cube_numbers",
@@ -13295,34 +13295,10 @@
    "why": "tagged full; generated items teach only part of the step"
   },
   {
-   "key": "number_theory:lcm",
-   "step": "Y5.B3.S2",
-   "action": "partial",
-   "partial": "listing both sets of multiples side by side or in a Venn diagram and circling the shared ones; the click-all form only picks from a printed set and pairs stay small (to about 60)",
-   "why": "tagged partial; the clause is replaced by what the generated items leave out",
-   "opts": {
-    "forms": [
-     1
-    ]
-   }
-  },
-  {
    "key": "number_theory:factor_links_medium",
    "step": "Y5.B3.S3",
    "action": "add",
    "why": "not tagged yet; generated items teach this step"
-  },
-  {
-   "key": "number_theory:gcf_easy",
-   "step": "Y5.B3.S4",
-   "action": "partial",
-   "partial": "listing all factors of both numbers (two lists / Venn) and circling every common one; the click-all form only picks from a printed set",
-   "why": "tagged partial; the clause is replaced by what the generated items leave out",
-   "opts": {
-    "forms": [
-     1
-    ]
-   }
   },
   {
    "key": "order_of_operations:exponents_simple",

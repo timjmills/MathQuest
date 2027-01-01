@@ -24,12 +24,12 @@ Sources:
 
 ## Summary
 
-- Skills mapped: 746 live skills; 637 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
+- Skills mapped: 748 live skills; 639 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
 - Database: 177 CCSS standards K-6 plus 61 lettered parts; 117 Wisconsin Essential Elements K-6.
 - **Full coverage: CCSS 77 of 177 standards FULL, 89 PARTIAL, 11 GAP** (tagged: 166). Counting leaves and lettered parts (217): 104 FULL, 91 PARTIAL, 22 GAP.
 - **Essential Elements: 81 of 117 FULL, 33 PARTIAL, 3 GAP** (tagged: 115).
 - Tag fixes: 8 mis-tags corrected, 1 broken skill flagged, 68 missing tags added (below).
-- The one build list: 278 entries — 130 new skills, 92 options on existing skills, 2 repairs; 162 from the White Rose audit (41 of them extended to close standards clauses), 62 from this audit, 54 added from the White Rose visual catalogue (`design/wrm-visuals/INDEX.md`).
+- The one build list: 277 entries — 130 new skills, 91 options on existing skills, 2 repairs; 161 from the White Rose audit (41 of them extended to close standards clauses), 62 from this audit, 54 added from the White Rose visual catalogue (`design/wrm-visuals/INDEX.md`).
 
 | Level | CCSS standards: full / partial / gap | Leaves and parts: full / partial / gap | Essential Elements: full / partial / gap | Tagged (old): CCSS, EE |
 |---|---|---|---|---|
@@ -402,15 +402,14 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 | 1 | **Count Through Zero** (`negative_count`) | new `integers:count_through_zero` | 6.NS.C.5, 6.NS.C.7b, M.EE.6.NS.5, M.EE.6.NS.6, M.EE.6.NS.7, M.EE.6.NS.8 | 3 |
 | 2 | **Absolute Value in Context (option)** (`abs_context`) | option on `integers:abs_value` | 6.NS.C.7c, 6.NS.C.7d | - |
 
-### Number theory (5)
+### Number theory (4)
 
 | # | Entry | Kind | Closes standards | Closes WRM steps |
 |---|---|---|---|---|
 | 1 | **Square and Cube Numbers** (`square_cube`) | new `number_theory:square_and_cube_numbers` | 6.EE.A.1 | 3 |
-| 2 | **Common Multiples and Common Factors (option)** (`common_mf`) | option on `number_theory:multiples` | - | 4 |
-| 3 | **Factor a Sum With the GCF (option)** (`gcf_distributive`) | option on `number_theory:gcf_easy` | 6.NS.B.4 | - |
-| 4 | **Multiples of 2, 5 and 10 (option)** (`multiples_2_5_10`) | option on `number_theory:multiples` | - | 2 |
-| 5 | **Rules of Divisibility (option)** (`divisibility_rules`) | option on `number_theory:divisibility_sort` | - | 1 |
+| 2 | **Factor a Sum With the GCF (option)** (`gcf_distributive`) | option on `number_theory:gcf_easy` | 6.NS.B.4 | - |
+| 3 | **Multiples of 2, 5 and 10 (option)** (`multiples_2_5_10`) | option on `number_theory:multiples` | - | 2 |
+| 4 | **Rules of Divisibility (option)** (`divisibility_rules`) | option on `number_theory:divisibility_sort` | - | 1 |
 
 ### Ratio and proportion (5)
 
@@ -905,7 +904,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Missing: multiply a decimal by a decimal with the standard algorithm (mult_decimal multiplies by a whole number)  
   Build: Multiply Decimals by Decimals (option) (`mult_dec_dec`)
 - **6.NS.B.4** — PARTIAL. Find the greatest common factor of two whole numbers less than or equal to 100 and the least common multiple of two whole numbers less than or equal to 12. Use the distributive property to express a sum of two whole numbers 1–100 with a common factor as a multiple of a sum of two whole numbers with no common factor. For example, express 36 + 8 as 4 (9 + 2).  
-  Taught in part by: Greatest Common Factor (Easy) (`number_theory:gcf_easy`); Greatest Common Factor (Hard) (`number_theory:gcf_hard`); Least Common Multiple (`number_theory:lcm`)  
+  Taught in part by: Greatest Common Factor (Easy) (`number_theory:gcf_easy`); Greatest Common Factor (Hard) (`number_theory:gcf_hard`); Least Common Multiple (`number_theory:lcm`); Common Factors and Common Multiples (Lists) (`number_theory:common_lists`)  
   Missing: the distributive property to write a sum as the GCF × a sum (36 + 8 = 4 × (9 + 2))  
   Build: Factor a Sum With the GCF (option) (`gcf_distributive`)
 - **6.NS.C.5** — PARTIAL. Understand that positive and negative numbers are used together to describe quantities having opposite directions or values (e.g., temperature above/below zero, elevation above/below sea level, credits/debits, positive/negative electric charge); use positive and negative numbers to represent quantities in real-world contexts, explaining the meaning of 0 in each situation.  
@@ -1490,8 +1489,8 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 *B. Gain familiarity with factors and multiples.*
 
 - **4.OA.B.4** — FULL. Find all factor pairs for a whole number in the range 1–100. Recognize that a whole number is a multiple of each of its factors. Determine whether a given whole number in the range 1–100 is a multiple of a given one-digit number. Determine whether a given whole number in the range 1–100 is prime or composite.  
-  Taught by: Factor T-Chart - Easy (Visual) (`number_theory:factor_tchart_easy`); Identify Factors (Circle All) (`number_theory:factors_identify`); Multiples of a Number (`number_theory:multiples`); Prime vs Composite (`number_theory:prime_composite`); Divisibility Sort (`number_theory:divisibility_sort`)  
-  Also tagged: `number_theory:factor_tchart_medium`, `number_theory:factor_tchart_hard`, `number_theory:factor_links_easy`, `number_theory:factor_links_medium`, `number_theory:factor_links_hard`, `number_theory:sort_prime_composite`, `number_theory:list_multiples`, `number_theory:missing_multiples`, `number_theory:common_factors`, `number_theory:common_multiples`
+  Taught by: Factor T-Chart - Easy (Visual) (`number_theory:factor_tchart_easy`); Identify Factors (Circle All) (`number_theory:factors_identify`); Multiples of a Number (`number_theory:multiples`); Prime vs Composite (`number_theory:prime_composite`); Divisibility Sort (`number_theory:divisibility_sort`); Common Factors and Common Multiples (Lists) (`number_theory:common_lists`)  
+  Also tagged: `number_theory:factor_tchart_medium`, `number_theory:factor_tchart_hard`, `number_theory:factor_links_easy`, `number_theory:factor_links_medium`, `number_theory:factor_links_hard`, `number_theory:sort_prime_composite`, `number_theory:list_multiples`, `number_theory:missing_multiples`, `number_theory:common_factors_write_lists`, `number_theory:common_factors`, `number_theory:common_multiples`
 *C. Generate and analyze patterns.*
 
 - **4.OA.C.5** — FULL. Generate a number or shape pattern that follows a given rule. Identify apparent features of the pattern that were not explicit in the rule itself. For example, given the rule “Add 3” and the starting number 1, generate terms in the resulting sequence and observe that the terms appear to alternate between odd and even numbers. Explain informally why the numbers will continue to alternate in this way.  
@@ -1791,9 +1790,9 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Missing: multiply a decimal by a decimal with the standard algorithm (mult_decimal multiplies by a whole number) → `mult_dec_dec`  
   Also tagged: `decimals:div_by_decimal`
 - **6.NS.B.4** — PARTIAL. Find the greatest common factor of two whole numbers less than or equal to 100 and the least common multiple of two whole numbers less than or equal to 12. Use the distributive property to express a sum of two whole numbers 1–100 with a common factor as a multiple of a sum of two whole numbers with no common factor. For example, express 36 + 8 as 4 (9 + 2).  
-  In part: Greatest Common Factor (Easy) (`number_theory:gcf_easy`); Greatest Common Factor (Hard) (`number_theory:gcf_hard`); Least Common Multiple (`number_theory:lcm`)  
+  In part: Greatest Common Factor (Easy) (`number_theory:gcf_easy`); Greatest Common Factor (Hard) (`number_theory:gcf_hard`); Least Common Multiple (`number_theory:lcm`); Common Factors and Common Multiples (Lists) (`number_theory:common_lists`)  
   Missing: the distributive property to write a sum as the GCF × a sum (36 + 8 = 4 × (9 + 2)) → `gcf_distributive`  
-  Also tagged: `fractions:simplify_with_gcf`, `algebra:factor_out_gcf`, `number_theory:common_factors`, `number_theory:common_multiples`
+  Also tagged: `fractions:simplify_with_gcf`, `algebra:factor_out_gcf`, `number_theory:common_factors_write_lists`, `number_theory:common_factors`, `number_theory:common_multiples`
 *C. Apply and extend previous understandings of numbers to the system of rational numbers.*
 
 - **6.NS.C.5** — PARTIAL. Understand that positive and negative numbers are used together to describe quantities having opposite directions or values (e.g., temperature above/below zero, elevation above/below sea level, credits/debits, positive/negative electric charge); use positive and negative numbers to represent quantities in real-world contexts, explaining the meaning of 0 in each situation.  
