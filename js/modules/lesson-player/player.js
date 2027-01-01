@@ -161,7 +161,7 @@ function itemState() {
     const it = p.items[i] || {};
     const k = `${S.part}:${i}`;
     return { item: i, items: p.items.length, rung: S.part === 'wedo' ? rungOf(i) : 0, itemAns: it.ans, itemText: it.text, checked: S.checked[k] || '',
-        wrongChecks: S.wrongs[k] || 0, words: S.part === 'wedo' ? wordsOf(i) : '', nextSentence: S.part === 'wedo' ? it.sentence || '' : '', ifMissed: S.part === 'warmup' ? it.ifMissed || null : null };
+        wrongChecks: S.wrongs[k] || 0, words: S.part === 'wedo' ? wordsOf(i) : '', show: it.show || '', names: it.names || [], nextSentence: S.part === 'wedo' ? it.sentence || '' : '', ifMissed: S.part === 'warmup' ? it.ifMissed || null : null };
 }
 
 /* ============================================================== the shell */
