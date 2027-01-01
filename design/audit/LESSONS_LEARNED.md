@@ -96,6 +96,14 @@ These rules come from `design/IMPROVEMENT_PLAN.md` (§1.3 – §1.7, §4.3). The
    `--between` 30 min 29 s with 30 checks carried; it caught the put-back fault (ws-level-pages EDGE-ROOM, 6 lines) and no other
    verdict differed. 28 checks were red on that tree, so a clean lane, with no sibling pages to draw (703 s), gains more. A fix
    that changes every page (fd8baef24) still runs nearly everything. *Check:* `ws-affected --self-test` (deploy gate); `--strict` refuses `--between`.
+0e. **Cheap checks first (speed-up tips 2, 3, 5 and 6, 2026-12-31).** In this order, for every skill:
+   (1) *Read one page:* `design/cards/<id>/ONE_PAGE.md` (sizes, widest problems, the five most common faults; written by `ws-build-sheet --write`).
+   (2) *Maths first:* `ws-maths-first --skill X` is OK before a page is drawn. It deals 2,000 problems and 200 under each option value and works
+   out every printed sum again with its own exact arithmetic. A story or a picture is NOT judged, and the report says how many: read those
+   by hand. `ws-precritic` runs it first and stops there on FAIL. Known faults are pinned in `maths-first.json`, which may only shrink.
+   (3) *One skill all the way, widest numbers first:* the first skill of a group is `ws-build-sheet --widest`'s widest problem on every page type at
+   M and L (26 pages in 2.5 minutes for Compare Numbers). Look at every page and fix the shared causes; only then build the other skills.
+   (4) *Old faults:* a round runs `ws-backtest --affected` (rows that are new, or whose check changed on the branch), never the whole table. The deploy run is unchanged.
 0c. **Every engine change is proved against master before hand-over (lead, lf-engine landing, 2026-11-09).** A change to the
    lesson engine (sheet/roles/lesson.js, sheet/lesson-pages/*, print-sheet.js buildLesson, lessons/library.js or the lesson
    records) runs `node tests/scripts/ws-lesson-baseline.cjs --all-lessons --sizes M,L --seeds 4242,1 --per-lesson --check

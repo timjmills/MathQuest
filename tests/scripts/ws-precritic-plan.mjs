@@ -2,7 +2,7 @@
 // because the rows called ws-print-lint on the pilot skill directly, while `ws-precritic --skill <that skill>` never linted
 // its lesson page.) "A check that is not on the lane's path is not wired."
 //
-//   node tests/scripts/ws-precritic-plan.mjs              # every row of tests/fixtures/precritic/backtests.json
+//   node tests/scripts/ws-precritic-plan.mjs              # every row of tests/fixtures/precritic/backtests.json (--row a,b: only those)
 //   node tests/scripts/ws-precritic-plan.mjs --self-test  # the command reader + the ledger sweep on planted rows, no precritic run
 //   node tests/scripts/ws-precritic-plan.mjs --checks-from-critics   # ONLY the ledger sweep (below); also run by default
 //   node tests/scripts/ws-precritic-plan.mjs --no-sweep   # the path check without the ledger sweep
@@ -510,7 +510,8 @@ else if (args.includes('--checks-from-critics')) {
     const C = ctx();
     const { table, live, plan } = C;
     const fails = []; const na = []; let checked = 0;
-    for (const row of table.rows || []) {
+    const oi = args.indexOf('--row'), onlyIds = oi >= 0 ? new Set(String(args[oi + 1] || '').split(',')) : null;   // ws-backtest --affected
+    for (const row of (table.rows || []).filter((r) => !onlyIds || onlyIds.has(r.id))) {
         const v = rowPath(row);
         if (v.status === 'NA') { na.push(v.na); continue; }
         checked++;

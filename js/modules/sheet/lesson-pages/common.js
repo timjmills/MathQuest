@@ -132,9 +132,10 @@ export function namedSteps(steps, data, { general = false } = {}) {
     const rules = data && Array.isArray(data.words) ? data.words : [];
     const say = (t) => rules.reduce((w, r) => w.replace(new RegExp(r.from), r.to), String(t || ''));
     return steps.map((s, i) => ({
-        name: own ? own[i].text : general ? generalStep(s.text) : s.text,
+        // (a step that comes in two parts - `head` its name, `sum` its working - prints the working under the drawing)
+        name: own ? own[i].text : general ? generalStep(s.text) : s.head || s.text,
         icon: own ? (own[i].icon || iconForText(own[i].text)) : iconForText(s.text),
-        words: own ? say(s.text) : '',
+        words: own ? say(s.text) : !general && s.head ? s.sum || '' : '',
         // Lessons r3: a rule the step needs for another case ("0 tens? Leave it empty.").
         note: data && data.notes && data.notes[i] ? String(data.notes[i]) : '',
     }));

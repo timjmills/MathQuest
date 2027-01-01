@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T00:12:07.719Z",
- "head": "32cbef141",
+ "generated": "2027-01-01T00:42:45.444Z",
+ "head": "72f3ac200",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -1061,7 +1061,7 @@
    },
    "todoChecks": 9,
    "liveRecorded": true,
-   "ledgerAdded": 87,
+   "ledgerAdded": 89,
    "added": {
     "skills": 6,
     "passed": 7,
@@ -1078,16 +1078,16 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "32cbef141",
+   "rev": "72f3ac200",
    "skills": 748,
    "retired": 10,
    "presets": 136,
    "core": 602,
    "corePassed": 29,
    "passed": 40,
-   "gates": 187,
-   "backtests": 988,
-   "ledger": 833,
+   "gates": 189,
+   "backtests": 994,
+   "ledger": 835,
    "lessons": 64,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1171,8 +1171,8 @@
    "added": {
     "skills": 0,
     "passed": 0,
-    "gates": 1,
-    "backtests": 0,
+    "gates": 3,
+    "backtests": 6,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
@@ -2486,6 +2486,14 @@
     "from": "STATUS.md"
    }
   ],
-  "2026-12-31": []
+  "2026-12-31": [
+   {
+    "date": "2026-12-31",
+    "title": "gates for the My sets menu fix; gate timings",
+    "detail": "",
+    "kind": "check",
+    "from": "git"
+   }
+  ]
  }
 }

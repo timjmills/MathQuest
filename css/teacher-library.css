@@ -521,6 +521,9 @@ html:has(#teacherMain .tv-screen.is-active[data-screen="library"] .tvl-bar:not([
 #teacherApp .ts-set-acts { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
 #teacherApp .ts-set-acts .tv-menu { right: 0; left: auto; z-index: 20; }
 #teacherApp .ts-set-menu { display: grid; min-width: 220px; }
+/* placeSetMenu(): beside the side menu the ⋯ menu hangs from its button's left edge; over the tray bar it opens upwards */
+#teacherApp .ts-set-acts .ts-set-menu.is-left { left: 0; right: auto; }
+#teacherApp .ts-set-acts .ts-set-menu.is-up { top: auto; bottom: calc(100% + 4px); }
 #teacherApp .ts-set-menu button { height: 44px; }
 #teacherApp .ts-set-rename { font-size: var(--fs-20); font-weight: var(--fw-700); width: 100%; min-width: 0; }
 

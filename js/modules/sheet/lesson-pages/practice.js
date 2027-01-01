@@ -205,7 +205,7 @@ export function practiceBlocksOf(data) {
 /**
  * The sections of a block Practice page: each the lesson's practice skill ref `sk` with the block's `opts` merged over its
  * own, the block's grid [count, cols] as its own page ceiling, and `blockShare` (its rows) - the body under the strip is
- * shared by rows (print-sheet.js buildSheet).
+ * shared by rows (print-sheet.js buildSheet). A block's own `skill` ref (a chart lesson's 1 / 10 more and less) replaces the lesson's.
  */
 export function practiceBlockSections(blocks, sk) {
     // (a compare lesson on decimals with matching places: its second block stays so - 5.9 and 5.90 need the missing-0 rule, which
@@ -214,7 +214,7 @@ export function practiceBlockSections(blocks, sk) {
     const samePlaces = [].concat(so.dp || 0).some((d) => Number(d) > 0) && (so.lengths || 'equal') === 'equal';
     return blocks.map((b0) => {
         const b = samePlaces && b0.opts && b0.opts.lengths ? Object.assign({}, b0, { opts: Object.assign({}, b0.opts, { lengths: 'equal' }) }) : b0;
-        const skill = b.opts ? Object.assign({}, sk, { opts: Object.assign({}, (sk && sk.opts) || {}, b.opts) }) : sk;
+        const skill = b.skill ? b.skill : b.opts ? Object.assign({}, sk, { opts: Object.assign({}, (sk && sk.opts) || {}, b.opts) }) : sk;
         const [count, cols] = b.shape;
         return Object.assign({ skills: [skill], count, columns: cols, noCap: true, pageCap: count, blockShare: Math.ceil(count / cols) },
             skill && skill.instructionKey ? { instructionKey: skill.instructionKey } : {});
