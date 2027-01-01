@@ -137,7 +137,15 @@
     "vocabTask": "6C",
     "vocabGrade": "6D",
     "vocabSet": "6E",
-    "dp": "6F"
+    "dp": "6F",
+    "mtForm": "4X",
+    "mtPair": "4Y",
+    "mtBracket": "4Z",
+    "mtBand": "5X",
+    "mnTask": "6G",
+    "mnDenoms": "6H",
+    "mnWholes": "6J",
+    "mnForm": "6K"
   },
   "blocks": {
     "0": {
@@ -272,7 +280,9 @@
     },
     "simplestForm": {},
     "pictures": {},
-    "band": {},
+    "band": {
+      "auto": "A"
+    },
     "step": {
       "0": "0",
       "1": "1",
@@ -848,7 +858,33 @@
     },
     "vocabGrade": {},
     "vocabSet": {},
-    "dp": {}
+    "dp": {},
+    "mtForm": {
+      "solve": "S",
+      "both": "B",
+      "missing": "M"
+    },
+    "mtPair": {
+      "ten": "T",
+      "any": "A"
+    },
+    "mtBracket": {},
+    "mtBand": {},
+    "mnTask": {
+      "partition": "P",
+      "ones": "O",
+      "compose": "C",
+      "name": "N"
+    },
+    "mnDenoms": {
+      "halves-quarters": "H",
+      "to-8": "E"
+    },
+    "mnWholes": {},
+    "mnForm": {
+      "diagram": "D",
+      "eq": "E"
+    }
   },
   "scalarOnly": {
     "range": "decimal",
@@ -901,7 +937,10 @@
     "writeValue": "bool",
     "vocabGrade": "decimal",
     "vocabSet": "decimal",
-    "dp": "decimal"
+    "dp": "decimal",
+    "mtBracket": "bool",
+    "mtBand": "decimal",
+    "mnWholes": "decimal"
   },
   "subranges": {
     "3B-3M": "build lane k2 (BUILD_LIST.md)",

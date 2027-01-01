@@ -21,7 +21,7 @@ the first entry.
 
 - **575 year rows** (Reception 67, Year 1 79, Year 2 75, Year 3 84, Year 4 89, Year 5 92, Year 6 89) → **210 representations**.
 - **MATCH 6 · PARTIAL 103 · GAP 101.**
-- The 204 PARTIAL / GAP representations are closed by 93 existing build-list entries (merged) and 54 entries added from this catalogue.
+- The 204 PARTIAL / GAP representations are closed by 92 existing build-list entries (merged) and 54 entries added from this catalogue.
 
 | Lane | Representations it owns | MATCH | PARTIAL | GAP | Entries added from the catalogue |
 |---|---|---|---|---|---|
@@ -209,13 +209,13 @@ the first entry.
 | V155 | Gattegno chart (rows 1–9 × powers of ten, decimal rows) | Y4 R06, Y5 N5-04, Y6 N02 | 16 | GAP | `placevalue:place_value_10x` | `vis_gattegno`* | `placevalue` |
 | V156 | Rounding table | Y4 R15 | 1 | MATCH | `number_sense:rounding_table` | - | - |
 | V157 | Constant difference (matching hops on two lines) | Y4 R19 | 1 | GAP | `number_sense:compensation` | `vis_strategy_pictures`* | `algebra` |
-| V158 | Array of arrays (three factors) | Y4 R33 | 1 | GAP | `multiplication:mult_properties` | `vis_array_options`*, `mult_three` | `operations` |
+| V158 | Array of arrays (three factors) | Y4 R33 | 1 | GAP | `multiplication:mult_properties` | `vis_array_options`* | `operations` |
 | V159 | Factor pairs: arrays of n, factor bug / rainbow, pair table | Y4 R36, Y5 N5-12 | 4 | PARTIAL | - | `vis_factor_diagrams`* | `numtheory` |
 | V160 | Two stacked PV charts with a × / ÷ 10, 100 shift arrow | Y4 R37 (GAP), Y6 N03 (MATCH) | 10 | PARTIAL | `placevalue:place_value_10x`, `multiplication:mult_zeros` | `mult_multiples` | `operations` |
 | V161 | Short multiplication column; expanded partial-product column | Y4 R38 (MATCH / GAP) | 2 | PARTIAL | `template:stack`, `multiplication:multiply`, `multiplication:mult_missing_digit` | `vis_stack_layouts`*, `vis_carry_below`* | `operations` |
 | V162 | Area by unit squares (half squares; same area) | Y4 R43, Y6 N31 | 5 | PARTIAL | `area_perimeter:area_unit_squares`, `area_perimeter:area` | `area_compare`, `same_area`, `vis_migrate_area_volume`* | `geometry` |
 | V163 | Regular polygons with equal-side hatch marks | Y4 R46 | 3 | GAP | `area_perimeter:perimeter` | `regular_polygon`, `polygons` | `geometry` |
-| V164 | Mixed numbers / improper fractions across several wholes | Y4 R50 | 9 | PARTIAL | `fractions:mixed_improper_visual`, `fractions:improper_mixed` | `vis_frac_bar_modes`*, `frac_beyond_1` | `fractions` |
+| V164 | Mixed numbers / improper fractions across several wholes | Y4 R50 (PARTIAL (S3 MATCH 2026-11-20: the stacked bars of `fractions:mixed_numbers_intro`)) | 9 | PARTIAL | `fractions:mixed_improper_visual`, `fractions:improper_mixed` | `vis_frac_bar_modes`*, `frac_beyond_1` | `fractions` |
 | V165 | Fraction counters ringed into wholes | Y4 R56 | 1 | GAP | `template:counters`, `fractions:improper_mixed` | `vis_migrate_fraction_ops`* | `fractions` |
 | V166 | Tenths pictured (bar, frame, 0–1 line) | Y4 R59 | 4 | PARTIAL | `decimals:decimal_nl_drag` | `vis_frac_bar_modes`*, `decimal_pv` | `fractions` |
 | V167 | Decimal place-value chart and counters (Tth, Hth, Thth) | Y4 R60, Y4 R61, Y5 N5-03, Y6 N01 | 39 | GAP | `template:pv`, `placevalue:expand`, `placevalue:place_value_disks`, `placevalue:pv_disks_build`, `placevalue:value` | `vis_pv_decimal_places`*, `decimal_pv`, `thousandths_pv` | `placevalue` |
@@ -301,7 +301,7 @@ Every entry of `design/BUILD_LIST.md` that draws a catalogued representation, wi
 | `frac_nl_equiv` Equivalent Fractions on a Number Line (option) | `fractions` | White Rose audit | V056 | 12 |
 | `vis_operator_arcs` Operator Arcs (pane) | `fractions` | added from visual catalogue | V187 | 12 |
 | `percent_multi` Percentages: Multi-Step and Missing Values (option) | `fractions` | White Rose audit | V196 | 11 |
-| `frac_beyond_1` Fractions Beyond 1 | `fractions` | White Rose audit | V164 | 9 |
+| `frac_beyond_1` Fractions Beyond 1 (option) | `fractions` | White Rose audit | V164 | 9 |
 | `ratio_problems` Ratio and Proportion Problems | `fractions` | White Rose audit | V028 | 8 |
 | `scale` Scale Drawing and Scale Factors | `fractions` | White Rose audit | V173, V197 | 5 |
 | `frac_count` Count in Fractions | `fractions` | White Rose audit | V093 | 1 |
@@ -394,7 +394,6 @@ Every entry of `design/BUILD_LIST.md` that draws a catalogued representation, wi
 | `tens_any` Add and Subtract Multiples of Ten (option) | `operations` | standards audit | V089 | 2 |
 | `long_div_rem` Long Division with Remainders (option) | `operations` | White Rose audit | V190 | 2 |
 | `div_factors` Division Using Factors | `operations` | White Rose audit | V192 | 2 |
-| `mult_three` Multiply Three Numbers | `operations` | White Rose audit | V158 | 1 |
 | `known_facts` Reason from Known Facts | `operations` | White Rose audit | V193 | 1 |
 | `vis_supports_wiring` Wire the Built Picture Panes as Supports | `placevalue` | added from visual catalogue | V001, V003, V004, V020, V025, V085, V102, V113, V114 | 239 |
 | `vis_pv_bands_millions` Widen Place Value to 7 Digits (millions) | `placevalue` | added from visual catalogue | V003, V004, V006, V175, V186 | 86 |

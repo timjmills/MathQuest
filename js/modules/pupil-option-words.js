@@ -20,7 +20,7 @@ export const PUPIL_WITHHOLD = new Set([
     'tenChoice', 'tenPlain',            // the word bank and the drawing of a ten-times page
     'stimulus',                         // "What the pupil reads": the page's prompt form
     'midpoint',                         // "At least one on every page": a page-seeding choice (its default)
-    'task|Task', 'response|Task', 'patTask|Task', 'ftTask|Task', 'vocabTask|Task', 'task|Order items ask', 'task|The pupil reads',
+    'task|Task', 'response|Task', 'patTask|Task', 'ftTask|Task', 'vocabTask|Task', 'mtForm|Task', 'mnTask|Task', 'task|Order items ask', 'task|The pupil reads',
     'tiles|Bars', 'tiles|Bars to draw', 'tiles|Rows', 'tiles|Rows to draw', 'tiles|How many clocks', 'tiles|Data points',
     'tiles|Objects to order', 'tiles|Kinds of shape', 'tiles|Empty boxes',
 ]);
@@ -124,6 +124,8 @@ export const PUPIL_WORDS = {
     'members:pattern_features': 'Number pattern features',
     'members:skip_count_line': 'Skip count on a number line',
     'members:ten_times_value': '10 times and one tenth',
+    'mnDenoms:to-8': 'Halves to eighths',
+    'members:write_mixed_from_parts': 'Write a mixed number from its parts',
     'members:two_step_add_then_div': 'Two steps: add, then divide',
     'members:two_step_add_then_mult': 'Two steps: add, then multiply',
 };
