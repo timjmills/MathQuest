@@ -189,7 +189,7 @@ export function prepare(it, info = {}) {
     // to 32 % - ws-empty-band EB-BAND)
     // (a count row's three-line panels at L: the gutter tag too - with the tag band each item stood 115 mm, over L's 113.5 mm
     // cell, and the page held ONE item; ws-cell-checks LONE-PAGE, lf-ops-props cbt r2)
-    const stackTagOf = (c) => (wide && !legacy && c && (c.size !== 'L' || it.template === 'count-row') ? `;padding:2.5mm 2mm 2.5mm 11mm;align-items:${line ? 'center' : 'flex-start'}` : '');
+    const stackTagOf = (c) => (wide && !legacy && c && (c.size !== 'L' || it.template === 'count-row' || it.template === 'scale-line') ? `;padding:2.5mm 2mm 2.5mm 11mm;align-items:${line ? 'center' : 'flex-start'}` : '');
     const boxAt = (c, col, row) => (stackTagOf(c) ? ` style="grid-column:${col};grid-row:${row}${stackTagOf(c)}"` : at(col, row));
     // (critic cbt r1 D6: wrapToCell + a fractional column count make the row take MORE LINES at the size's own box width - it
     // squeezed six boxes a line to 8-10 mm, two-digit numbers touching the box sides; count-row narrowLive caps at 186 / c - 14)

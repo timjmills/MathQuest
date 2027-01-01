@@ -177,7 +177,8 @@ function render(p, ctx) {
     // ---- the arrow
     const tip = y - (p.task === 'estimate' ? 1 : 2.8);
     if (p.task === 'read' || p.task === 'estimate') g += arrow(X(p.at), tip, aLen);
-    const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size];
+    // (in a Reason It panel the box holds a printed number, never the pupil's writing: lower, so the page holds two problems)
+    const boxW = boxWmm(p, size), boxH = twin ? TWIN_H : BOX_H[size] - (p.gapMm && !model ? 4 : 0);
     if (p.task === 'missing' && !(ctx.chart && model && state === 'blank')) for (const i of p.blanks) g += line(X(i), 0, X(i), y - 1.5, HAIR, INK, ` data-sl-lead="${i}"`);
     const svg = `<svg class="sl-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${n2(h)}" role="img" aria-label="Number line from ${fmtN(p.lo)} to ${fmtN(p.hi)}${p.task === 'estimate' ? '' : ` in ${p.n} equal spaces`}" style="display:block;width:100%;height:auto;overflow:visible;">${g}</svg>`;
 
@@ -230,7 +231,7 @@ function render(p, ctx) {
         const slot = twin
             ? `<input type="text" class="mq-wwork" data-mq-kind="number" data-mq-expect="${p.step}" data-ws-graded="0" inputmode="numeric" maxlength="${Math.max(2, fmtN(p.step).length)}" autocomplete="off" spellcheck="false" aria-label="one space" style="${face}padding:0;margin:0;">`
             : `<span data-ws-slot="space" data-ws-shape="box" data-ws-graded="0"${sv ? ` data-ws-ink="${sInk}"` : ''} style="${face}">${sv}</span>`;
-        body += `<div class="sl-space" data-ws-hint="fade" style="display:flex;justify-content:center;align-items:center;gap:${L(ctx, 2)};margin-top:${L(ctx, 2)};font-size:${P(ctx, textPt(ctx))};font-weight:700;line-height:1;"><span>One space =</span>${slot}</div>`;
+        body += `<div class="sl-space" data-ws-hint="fade" style="display:flex;justify-content:center;align-items:center;gap:${L(ctx, 2)};margin-top:${L(ctx, 1.5)};font-size:${P(ctx, textPt(ctx))};font-weight:700;line-height:1;"><span>One space =</span>${slot}</div>`;
     }
     // (several kinds of task on one page: each cell says its own; on screen the card's instruction line says it)
     if (p.mixed && !twin && !model && !p.gapMm && !p.statement) body = `<div class="sl-do" style="font-size:${P(ctx, textPt(ctx))};line-height:1.2;text-align:left;padding-left:${L(ctx, 6)};margin-bottom:${L(ctx, 2)};">${esc(DO[p.task])}</div>${body}`;

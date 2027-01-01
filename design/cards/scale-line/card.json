@@ -641,16 +641,6 @@
         "why": "workedSteps + wrongAnswer, A over B at full width"
       },
       {
-        "key": "role:stretch",
-        "d": "offered",
-        "skills": [
-          "number_sense:number_line_scales"
-        ],
-        "proposed": false,
-        "source": "CLAUDE.md: any skill on any page type, every page with a key",
-        "why": "the skill's own items at harder option values"
-      },
-      {
         "key": "role:lesson",
         "d": "offered",
         "skills": [
@@ -659,6 +649,16 @@
         "proposed": false,
         "source": "CLAUDE.md: any skill on any page type, every page with a key",
         "why": "own lesson data: lessons/families/placevalue.js, warm-up count by 1 and by 10"
+      },
+      {
+        "key": "role:stretch",
+        "d": "out of scope",
+        "skills": [
+          "number_sense:number_line_scales"
+        ],
+        "proposed": false,
+        "source": "CLAUDE.md (fact layouts are for fact skills); mixed-pages lane",
+        "why": "the skill has no open problem of its own, so the app composes no Stretch page for it"
       },
       {
         "key": "role:word-problems",
