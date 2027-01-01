@@ -20,6 +20,9 @@ calls pass `subagent_type: "mq-opus-medium"` and no `model` (the profile pins it
    L16–L21), `design/audit/RUBRIC.md` and this plan's §3 (pipeline) and §6 (checks) before building.
 2. **Checks first.** Write the machine check for each known defect, prove it FAILS on the current head, then fix; each check
    gets a backtest row in `tests/fixtures/precritic/backtests.json` and must be on precritic's path (`ws-precritic-plan`).
+   Prove them with `ws-backtest --affected`: only the rows whose check changed, never the whole table in a round.
+   **Before drawing** (process rule 0e): read the drawing's `ONE_PAGE.md`, get `ws-maths-first` OK, then take ONE skill with its widest numbers
+   (`ws-build-sheet --widest`) through every page type at M and L before building the others.
 3. **Clean before critic** (rule 0b): `ws-precritic … --strict` and the unit gates green on the lane branch MERGED WITH the
    current integration branch. From round 2 on, `--between` replaces `--strict`: only the checks the fix affects. The full
    `--strict` set runs once more, before going live (process rule 0d). A critic never sees a red page. The builder's report is the precritic table.

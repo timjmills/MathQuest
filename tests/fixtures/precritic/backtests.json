@@ -17063,6 +17063,26 @@
    }
   },
   {
+   "id": "mysets-menu-reach",
+   "check": "SET-MENU-REACH: every item of a saved set's ... menu is on screen with nothing over it, at 1366, 1280, 1024 and 820",
+   "kind": "commit-pair",
+   "rule": "ws-teacher-library SET-MENU-REACH (live bug found by lf-wrmsend, 2026-12-31)",
+   "browser": true,
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "master: a left-hand card's menu opens under the side menu"
+   },
+   "pass": {
+    "commit": "7cce0186d",
+    "state": "the fix"
+   },
+   "command": "node tests/scripts/ws-teacher-library.cjs --only SET-MENU-REACH",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "wrmsend-save-right-set",
    "check": "SEND-USE: SAVE-RIGHT-SET (Save in the tray never offers the set held before), PRACTICE-WEIGHT",
    "kind": "commit-pair",
@@ -18016,6 +18036,106 @@
    "pass": {
     "commit": "77ce76250",
     "state": "each page is its own sheet on the short charts"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-partner-range",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo PARTNER-RANGE",
+   "check": "on a chart lesson to 20-50 the earlier skills stay within the chart",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only PARTNER-RANGE",
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "the Mixed page of a chart to 20 asks for 9 tens"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "partners stop at the last number of the chart"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-band-reask",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-REASK",
+   "check": "a page of a short chart lesson does not ask the same number again and again",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-REASK",
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "six numbers asked up to 6 times on one practice page"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "the practice page prints the whole chart once"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-band-foot",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-FOOT",
+   "check": "at most a fifth of a short chart page is empty under its frame",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-FOOT",
+   "fail": {
+    "commit": "34b5f20c1",
+    "state": "30 % of the practice page to 20 is empty"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "sentences read off the chart fill the page"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-band-solve",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-SOLVE",
+   "check": "the chart page works every Step the pupil pages print, and nothing asks for a step that is not taught",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes M --screen-seeds 0 --score-roles lesson --seed-list 6 --no-mixed --only BAND-SOLVE",
+   "fail": {
+    "commit": "b9be7c12c",
+    "state": "the chart page only counts on by 1 and the practice page asks '1 less'"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "one panel for each Step, no 1 less"
+   },
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
+   "id": "short-mixed-reprint",
+   "kind": "commit-pair",
+   "browser": true,
+   "rule": "ws-guided-echo BAND-REASK",
+   "check": "the Mixed page never reprints a chart of the teaching page",
+   "command": "node tests/scripts/ws-guided-echo.cjs --skills composing:hundreds_chart_fill --sizes L --screen-seeds 0 --score-roles lesson --seed-list 203 --no-mixed --only BAND-REASK",
+   "fail": {
+    "commit": "330fdaafb",
+    "state": "both Mixed charts to 20 are the Independent charts"
+   },
+   "pass": {
+    "commit": "1897ea78c",
+    "state": "at most half of a teaching chart is asked again"
    },
    "expect": {
     "fail": "FAIL",
