@@ -145,7 +145,7 @@ const DO = { read: 'Write the number at the arrow.', missing: 'Write the missing
 const line = (x1, y1, x2, y2, w, c = INK, a = '') => `<line x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}" stroke="${c}" stroke-width="${w}"${a}/>`;
 const text = (x, y, s, pt, c = INK, w = 400, a = '') => `<text x="${n2(x)}" y="${n2(y)}" text-anchor="middle" font-size="${n2(pt * PT_MM)}" font-weight="${w}" font-family="Andika, sans-serif" fill="${c}"${a}>${esc(s)}</text>`;
 /** A down arrow with a solid head, its tip at (x, y). */
-const arrow = (x, y, len, c = INK, a = '') => `<g data-sl-arrow="1"${a}>${line(x, y - len, x, y - 3, HEAVY, c)}<path d="M${n2(x)} ${n2(y)} l-1.8 -3.8 h3.6 z" fill="${c}"/></g>`;
+const arrow = (x, y, len, c = INK, a = '') => `<g data-sl-arrow="1"${a}>${line(x, y - len, x, y - 3, HEAVY, c)}<path d="M${n2(x)} ${n2(y)} l-1.7 -3.8 h3.4 z" fill="${c}"/></g>`;
 
 /** Which hint the cell shows: '', 'space' or 'half'. */
 function helpOf(p, ctx) {
