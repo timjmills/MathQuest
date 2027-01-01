@@ -91,6 +91,9 @@ node tests/scripts/ws-precritic.cjs --skill cat:skill --strict   # GATE before a
 node tests/scripts/ws-precritic.cjs --skill cat:skill --between  # BETWEEN review rounds: only the checks the fix affects (add --dry-run to see which and why)
 node tests/scripts/ws-precritic.cjs --role lesson --strict       #   ... and per page role (H13 on lesson Warm-up cells)
 node tests/scripts/ws-spec-card.mjs --check-signed design/cards/<family>/<family>.md   # GATE at build start: card signed, every hosts-and-roles line decided
+node tests/scripts/ws-maths-first.mjs --skill cat:skill   # BEFORE ANYTHING IS DRAWN: thousands of problems, keys worked out again (ws-precritic stops on FAIL)
+node tests/scripts/ws-build-sheet.mjs --card <id>         # the builder's one page for a drawing (design/cards/<id>/ONE_PAGE.md); --widest cat:skill = what to draw first
+node tests/scripts/ws-backtest.mjs --affected             # during review rounds: only the old-fault rows whose check changed
 node tests/scripts/ws-backtest.mjs           # every check FAILS on the state a critic failed and PASSES on its fix, and is on precritic's path (ws-precritic-plan)
 bash tests/scripts/ws-deploy-gates.sh        # BEFORE EVERY DEPLOY: the deploy gate sessions (--list for the plan)
 node tests/scripts/ws-code-tail.mjs --next 3  # the next free share codes; a clash with master FAILS (ws-merge-master runs it on every merge)
