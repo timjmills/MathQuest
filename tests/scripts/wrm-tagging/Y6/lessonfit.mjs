@@ -381,11 +381,11 @@ for (const [id, s] of Object.entries(d.lessons || {})) {
     for (const e of s[role]) { const sg = sigOf(probe(e.key, e.opts || {}, e.maxNumber || 10000));
       if (ownSig.has(sg)) fails.push(`${role} ${e.key}${JSON.stringify(e.opts || {})}: deals the same items as the lesson's own ${ownSig.get(sg)} (class F)`);
       if (seen.has(sg)) fails.push(`${role} ${e.key}: duplicate of ${seen.get(sg)} (same items)`); else seen.set(sg, e.key); } }
-  // G: a FULL lesson that names decimals deals a decimal operand
+  // G: a FULL lesson that names decimals deals a decimal operand ("Divide a 2-digit number by 100" names whole numbers: its decimals are the answers)
   if (s.verdict === 'full') {
     const cc = (s.site && s.site.ccss) || [];
     const names = /decimal/i.test(s.title) || (cc.length && cc.every(c => /decimal/i.test(CCT[c] || CCT[c.replace(/[a-d]$/, '')] || '')));
-    if (names && !s.direct.some(e => probe(e.key, e.opts || {}, e.maxNumber || 10000).items.some(i => /(?<![\d,])\d*\.\d/.test(i.text || '')))) fails.push('G: full, and its title / CCSS names decimals, but no direct item has a decimal in its question');
+    if (names && !s.direct.some(e => probe(e.key, e.opts || {}, e.maxNumber || 10000).items.some(i => /(?<![\d,])\d*\.\d/.test(i.text || '') || (/^Divide a (\d- or )?\d-digit number by 10/.test(s.title) && /\d\.\d/.test(i.a || ''))))) fails.push('G: full, and its title / CCSS names decimals, but no direct item has a decimal in its question');
   }
   for (const f of missedOptions(s)) fails.push(`M: ${f}`);
   // TITLEREP and RANGE on this lesson alone

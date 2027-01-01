@@ -2287,6 +2287,12 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
         const ch = [...baseValue.replace(/\s/g, '')];
         saved = ch.length <= slots.length ? [...Array(slots.length - ch.length).fill(''), ...ch] : saved;
     }
+    // A decimal written one digit a place (shiftTwin, data-mq-join="point"): `data-mq-whole` boxes stand before the printed point
+    const whole = join === 'point' ? Number(joinEl.getAttribute('data-mq-whole')) || 1 : 0;
+    if (whole) {
+        const [ip = '', fp = ''] = baseValue.replace(/\s/g, '').split('.');
+        saved = slots.map((_, k) => (k < whole ? ip[ip.length - whole + k] : fp[k - whole]) || '').map((t) => (t === '?' ? '' : t));
+    }
     const boxes = slots.map((slot, k) => {
         const el = document.createElement('input');
         el.type = 'text';
@@ -2332,6 +2338,14 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
             }
             return out;
         }
+        if (whole) {
+            // (an empty place between or before the digits reads "?": ".4" and "0. 8" are never right, the 0 is the lesson)
+            if (v.every((x) => !x)) return '';
+            const at = v.findIndex(Boolean), last = v.length - 1 - [...v].reverse().findIndex(Boolean);
+            const ip = v.slice(Math.min(at, whole - 1), whole).map((x) => x || '?').join('');
+            const fp = v.slice(whole, last + 1).map((x) => x || '?').join('');
+            return fp ? `${ip}.${fp}` : ip;
+        }
         if (!mixed) return v.join(join);
         const [w, n, d] = v;
         return `${w}${w && (n || d) ? ' ' : ''}${n || d ? `${n}/${d}` : ''}`;
@@ -2345,6 +2359,15 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
         });
         b.addEventListener('change', () => { if (onChange) onChange(compose()); });
         b.addEventListener('keydown', (e) => {
+            // a decimal typed straight through, "0.8" from the tens box: the point puts the whole digits against it and goes on
+            if (whole && e.key === '.') {
+                e.preventDefault();
+                const ip = boxes.slice(0, whole).map((x) => (x.value || '').trim()).join('');
+                boxes.slice(0, whole).forEach((x, i) => { x.value = ip[ip.length - whole + i] || ''; });
+                boxes[0].dispatchEvent(new Event('input', { bubbles: true }));
+                boxes[whole].focus({ preventScroll: true });
+                return;
+            }
             // a LIST of numbers (a count-by row): Space or a comma after a number moves on to the next box, as a pupil writes
             // a gap (a box keeps digits only, so a comma is never part of a number here)
             const list = join.trim() === ',' && !b.dataset.mqKind;
@@ -4368,6 +4391,38 @@ function wordsTwin(q, categoryId) {
 }
 
 /**
+ * The decimal shift chart on screen (place_value_10x "Digits in the first number"): the paper's own chart, its answer row
+ * typed one digit a column. The printed point stands between the boxes and joins the digits (data-mq-join="point"), so the
+ * chart holds the one answer place, as on paper.
+ */
+function shiftTwin(q, categoryId) {
+    if (typeof document === 'undefined') return null;
+    let html = '';
+    let digitPt = 28;
+    try {
+        const ctx = resolveCtx({ mode: 'print', size: 'L', look: 'ican', state: 'blank' });
+        digitPt = (ctx.metrics && ctx.metrics.digitPt) || 28;
+        html = renderCell(q, ctx);
+    } catch (e) { return null; }
+    const tpl = document.createElement('template');
+    tpl.innerHTML = _screenSizes(html || '', digitPt);
+    const row = tpl.content.querySelector('.pv-shift-dec tr[data-ws-slot="answer"]');
+    if (!row) return null;
+    const PLACE = ['tens', 'ones', 'tenths', 'hundredths', 'thousandths'];
+    row.removeAttribute('data-ws-slot');
+    row.setAttribute('data-mq-join', 'point');
+    row.setAttribute('data-mq-whole', String(Number(q.cell.payload.shift.hi) + 1));
+    Array.from(row.children).filter((td) => td.textContent.trim() !== '.').forEach((td, k) => {
+        td.innerHTML = cellSlot(1, `${PLACE[k + 1 - Number(q.cell.payload.shift.hi)] || 'digit'} digit`, true);
+        td.firstChild.classList.add('mq-cellbox--chart');
+    });
+    const wrap = document.createElement('div');
+    wrap.appendChild(tpl.content);
+    return { mode: 'slots', html: `<div class="ws-sheet ws-L ws-ican mq-kit mq-kittwin" data-mq-kit="pv-support">${wrap.innerHTML}</div>`,
+        instr: q.screenInstr || printInstructionFor(q, categoryId) || plainText(q.text), count: 0, kit: 'pv-support' };
+}
+
+/**
  * The three-factor chain (`equation` cell, payload `chain`: multiply_three_numbers and its presets): the screen draws the
  * paper's own lines. The hosts had dropped the chain's boxes and printed its symbols run together over a loose answer box
  * ("(2×)×6=602×6="), and the online worksheet drew no sum at all (ws-screen-slots, 2026-12-31). The working boxes are typed
@@ -4440,6 +4495,7 @@ export function kitCellTwin(q, { categoryId = '', typedOrder = false } = {}) {
     const c = q && q.cell;
     if (c && c.template === 'pv-times' && c.payload) return pvTimesTwin(q, categoryId);
     if (c && c.template === 'words' && c.payload) return wordsTwin(q, categoryId);
+    if (c && c.template === 'pv-support' && c.payload && c.payload.shift && c.payload.shift.dp > 0) return shiftTwin(q, categoryId);
     if (c && c.template === 'equation' && c.payload && c.payload.chain) return chainTwin(q, categoryId);
     const eqTwin = equationKitTwin(q, categoryId);
     if (eqTwin !== undefined) return eqTwin;

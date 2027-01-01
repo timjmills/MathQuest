@@ -30,6 +30,9 @@ export function pickExample(items, data, opt = {}) {
     // (critic blanks B2: a lesson's teaching sheet works the chart page's example - the host deals it first, pinned)
     const pinned = items.find((it) => it && it.q && it.q.cwExample);
     if (pinned) return pinned;
+    // (1- and 2-digit first numbers on one page: the 1-digit one models, 8 ÷ 100 = 0.08, which needs a 0 in two places)
+    const hard = items.find((it) => it && it.q && it.q.pv && it.q.pv.digits === '1-2' && it.q.pv.op === '/' && it.q.pv.n < 10);
+    if (hard) return hard;
     const re = data && data.example && data.example.match ? new RegExp(data.example.match, 'i') : null;
     const want = data && Array.isArray(data.steps) ? data.steps.length : 0;
     const all0 = items.map((it, i) => ({ it, i, steps: workedStepsOf(it) })).filter((x) => x.steps.length >= 2);
