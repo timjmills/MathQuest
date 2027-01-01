@@ -702,3 +702,7 @@
    prompt clears the tab, so the cell takes no tab spacer above it. Only the review band prints .mq-revcell. */
 :is(.ws-page, .ws-sheet) .ws-cell.mq-revcell { justify-content: flex-start !important; }
 :is(.ws-page .ws-grid, .ws-sheet) > .ws-cell.mq-revcell::before { display: none !important; }
+
+/* A times-table lesson's fact with its dot array beside it (`cueBy`): the pair stands in the middle of its cell - at the left it
+   left a third of the cell empty (H13). Only cells that carry data-ws-cueby. Additive. */
+.ws-page .ws-grid > .ws-cell .ws-with-pane[data-ws-pane-place="beside"]:has(svg[data-ws-cueby]) { justify-content: center !important; }

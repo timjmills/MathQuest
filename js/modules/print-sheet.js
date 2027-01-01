@@ -1081,7 +1081,8 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
             const factKey = (c) => `fact:${key}:${refOperands(c).join(',')}`;
             const held = (c) => seen.has(signature(c)) || (!!sk.turnSpare && seen.has(factKey(c)));
             for (let k = 0; k <= tries; k++) {
-                const seed = (runSeed + i + 7919 * k) >>> 0;
+                // (`seedShift`, a times-table lesson: the step's own place in the run, so two lessons of one table deal different facts)
+                const seed = (runSeed + i + 7919 * k + 1009 * (Number(sk.seedShift) || 0)) >>> 0;
                 let cand = null;
                 // (Lane D r6) A page dealer (page-deal.js) gives a kept item the same slot on every retry, so a
                 // slot whose choice the page already holds (a number family's block of 6 pairs dealt a second
@@ -5576,6 +5577,9 @@ async function buildLesson(n, metaOf) {
     // (`cellPayload`, lesson data: fields of the lesson's own cells - a times-table lesson's arrays count by its table)
     if (data0 && data0.cellPayload) flags.cellPayload = data0.cellPayload;
     if (data0 && data0.turnSpare) flags.turnSpare = true;
+    const runStep = data0 && data0.timesTable ? Number(n.lessonVariant !== null && n.lessonVariant !== undefined ? n.lessonVariant : data0.variant) || 0 : 0;
+    if (runStep) flags.seedShift = runStep;
+    const stepped = (ref) => (runStep ? Object.assign({}, ref, { seedShift: runStep }) : ref);
     let sk = Object.keys(flags).length ? Object.assign({}, sk0b, flags) : sk0b;
     // Practice-page supports a lesson never draws (critic visual-quality r2 N1): the blank family chart is working
     // space for the practice pages; on the lesson's model, steps and guided frames it crowds the step column off
@@ -5603,7 +5607,7 @@ async function buildLesson(n, metaOf) {
     // (PARTNER-RANGE: on a lesson whose chart stops at 20 to 50, the earlier skills beside it stop there too)
     const chartBand = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? Number(sk.opts && sk.opts.band) : 0;
     const withinChart = (list) => (chartBand > 0 && chartBand < 100 ? list.map((w) => Object.assign({}, w, { chartTop: chartBand })) : list);
-    const warmSkills = prereqs ? [] : data ? data.skills.map(skillRef) : withinChart(earlierSkills(sk, 2));
+    const warmSkills = prereqs ? [] : data ? data.skills.map(skillRef).map(stepped) : withinChart(earlierSkills(sk, 2));
     let st = { ccss: [], ee: [], approx: false };
     try { if (standardsMod) st = standardsMod.standardsFor(sk.categoryId, sk.skillId); } catch (e) { /* no tags */ }
     // The lesson's tags: the PRIMARY CCSS code (an approximate mapping is no tag) and its EEs.
@@ -5909,7 +5913,7 @@ async function buildLesson(n, metaOf) {
     // 3. Mixed practice (optional): the lesson skill with EARLIER skills only (lessons r1), each
     // skill its own section, the page filled in one frame per section.
     const buildMixed = (seed, avoid = (r) => r, avoidTexts = practiceTexts) => {
-        const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef) : withinChart(cwPieces ? shortPartners(earlierSkills(sk, 2)) : earlierSkills(sk, 2)));
+        const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef).map(stepped) : withinChart(cwPieces ? shortPartners(earlierSkills(sk, 2)) : earlierSkills(sk, 2)));
         const withSkills = (packNums ? withSkills0.map((w) => Object.assign({}, w, { avoidKeys: packNums.slice(), tries: Math.max(200, Number(w.tries) || 0), lr6: true })) : withSkills0).map(avoid);
         // (`mixedOpts`, lesson data: options the lesson's skill takes on its Mixed page alone - a times-table lesson's arrays stop here)
         const mixedSk = data && data.mixedOpts ? Object.assign({}, practiceSk, { opts: Object.assign({}, practiceSk.opts, data.mixedOpts) }) : practiceSk;

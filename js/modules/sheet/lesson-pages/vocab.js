@@ -174,6 +174,15 @@ export function vocabPicture(pic, c) {
             // (dots at the arrays template's floor: at least 4 mm across - RP-21)
             const pitch = { S: 5.4, M: 5.6, L: 5.8 }[c.size] || 5.8, r = 2.05;
             const R = Math.min(5, pic.rows || 1), C = Math.min(5, pic.cols || 1);
+            // (`whole`, a times-table lesson: every dot of a group of up to 12, a gap after the fifth, in the width of a third of the page)
+            if (pic.whole && pic.cols > 5) {
+                const n = Math.min(12, pic.cols), g = 1.6, p = Math.min(pitch, (55 - 2 * g) / n), rr = Math.min(r, p * 0.43), x = (j) => p / 2 + j * p + Math.floor(j / 5) * g;
+                const W = n * p + Math.floor((n - 1) / 5) * g, H = R * p;
+                let d = '';
+                for (let i = 0; i < R; i++) for (let j = 0; j < n; j++) d += `<circle cx="${x(j).toFixed(2)}" cy="${(p / 2 + i * p).toFixed(2)}" r="${rr.toFixed(2)}" fill="#000"/>`;
+                if (pic.mark === 'row') d += `<rect x="0.2" y="0.2" width="${(W - 0.4).toFixed(2)}" height="${(p - 0.4).toFixed(2)}" rx="${(p / 2).toFixed(2)}" fill="none" stroke="#000" stroke-width="${(0.75 * PT_MM).toFixed(3)}"/>`;
+                return `<svg viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}" width="${mm(W)}" height="${mm(H)}" data-per-row="${n}" aria-hidden="true">${d}</svg>`;
+            }
             const one = (rows, cols, x0) => { let b = ''; for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) b += `<circle cx="${(x0 + pitch / 2 + j * pitch).toFixed(2)}" cy="${(pitch / 2 + i * pitch).toFixed(2)}" r="${r.toFixed(2)}" fill="#000"/>`; return b; };
             let b = one(R, C, 0), W = C * pitch, H = R * pitch;
             if (pic.mark === 'row') b += `<rect x="0.3" y="0.3" width="${(W - 0.6).toFixed(2)}" height="${(pitch - 0.6).toFixed(2)}" rx="${(pitch / 2).toFixed(2)}" fill="none" stroke="#000" stroke-width="${(0.75 * PT_MM).toFixed(3)}"/>`;

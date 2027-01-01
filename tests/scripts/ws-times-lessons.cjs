@@ -12,6 +12,11 @@
 //   ROWS      a try's array has the fact's groups as rows and the table as dots
 //   INDEP     the lesson sheet keeps its Independent row
 //   INSIDE    no drawing runs past its cell (measured)
+//   VOCAB     the "groups" picture holds rows of the table, and the fact printed with its answer is on no Guided or Independent cell
+//   RING      the ringed number of every worked panel is the answer (a division rings its last row's number)
+//   SIDE      a fact with its array beside it stands in the middle: neither side of its cell is 30 % empty
+//   PARTNER   the Mixed page divides by the table last divided by before this step (its own table for the second lesson of a table)
+//   PAIR      two steps of one table share no page: not the sheet, the Practice page or the Mixed page
 //   RUN       two steps of one table do not open on the same fact
 // Prints `ws-times-lessons: OK (n)` / `FAIL (n)`.
 'use strict';
@@ -21,6 +26,8 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 
 const STEPS = [['Y2.B5.S9', 2], ['Y2.B5.S13', 10], ['Y2.B5.S15', 5], ['Y3.B3.S6', 3], ['Y3.B3.S8', 3], ['Y3.B3.S9', 4], ['Y3.B3.S11', 4],
     ['Y3.B3.S12', 8], ['Y3.B3.S14', 8], ['Y4.B4.S2', 6, 1], ['Y4.B4.S3', 6], ['Y4.B4.S4', 9, 1], ['Y4.B4.S5', 9], ['Y4.B4.S7', 7, 1], ['Y4.B4.S8', 7],
     ['Y4.B4.S9', 11], ['Y4.B4.S10', 12]];
+// the table each step's Mixed page divides by (0: no division taught yet)
+const PARTNER = { 'Y2.B5.S9': 0, 'Y2.B5.S13': 2, 'Y2.B5.S15': 10, 'Y3.B3.S6': 2, 'Y3.B3.S8': 3, 'Y3.B3.S9': 3, 'Y3.B3.S11': 4, 'Y3.B3.S12': 4, 'Y3.B3.S14': 8 };
 const only = arg('lessons', '').split(',').filter(Boolean);
 const SIZES = arg('sizes', 'M,L').split(',');
 const SEEDS = arg('seeds', '4242').split(',').map(Number);
@@ -52,13 +59,22 @@ const READ = async (a) => {
         };
         const arr = (c) => { const s = c.querySelector('svg.mq-tarray'); if (s) return [Number(s.dataset.rows), Number(s.dataset.perRow)]; const g = c.querySelector('svg.ws-factcue-svg'); const m = g && /(\d+) rows? of (\d+)/.exec(g.getAttribute('aria-label') || ''); return m ? [Number(m[1]), Number(m[2])] : null; };
         const out = (c) => { const box = c.getBoundingClientRect(); return [...c.querySelectorAll('svg, .ws-fact, .ws-eq, .ws-line')].some((s) => { const b = s.getBoundingClientRect(); return b.width > 0 && (b.right > box.right + 1 || b.left < box.left - 1 || b.bottom > box.bottom + 1); }); };
-        const read = (c) => ({ f: fact(c), r: arr(c), out: out(c) });
+        const ring = (c) => { const s = c.querySelector('svg.mq-tarray'); const m = s && s.querySelector('rect[data-ws-mark]'); if (!m) return null; const t = m.previousElementSibling; return t ? Number(t.textContent) : null; };
+        const side = (c) => {
+            const pane = c.querySelector('.ws-with-pane[data-ws-pane-place="beside"]');
+            if (!pane) return 0;
+            const b = c.getBoundingClientRect(), x = [...pane.querySelectorAll('.ws-fact, svg')].map((e) => e.getBoundingClientRect());
+            return Math.max(Math.min(...x.map((r) => r.left)) - b.left, b.right - Math.max(...x.map((r) => r.right))) / b.width;
+        };
+        const read = (c) => ({ f: fact(c), r: arr(c), out: out(c), ring: ring(c), side: side(c) });
         const P = [...d.querySelectorAll('.ws-page')];
         const res = {
             own: r.pageCount, title: (d.querySelector('.ws-title') || {}).textContent || '',
             panels: [...(P[0] || d).querySelectorAll('.mq-cstate')].map((c) => Object.assign(read(c), { mark: c.querySelector('.mq-cdraw') ? c.querySelector('.mq-cdraw').innerHTML : '' })),
             finals: [...(P[0] || d).querySelectorAll('.mq-cfinalcell')].map(read),
             pages: P.slice(1).map((p) => [...p.querySelectorAll('.ws-cell.fact, .ws-cell[data-ws-cell="equation"]')].map(read)),
+            text: P.map((p) => p.querySelector('.ws-body') ? p.querySelector('.ws-body').textContent.replace(/\s+/g, ' ') : p.textContent),
+            vocab: { perRow: Math.max(0, ...[...(P[1] || d).querySelectorAll('.mq-lvocab svg')].map((s) => Number(s.dataset.perRow) || new Set([...s.querySelectorAll('circle')].map((o) => o.getAttribute('cx'))).size)), fact: (/(\d+)\s*×\s*(\d+)\s*=/.exec((P[1] || d).textContent) || []).slice(1).map(Number) },
             indep: /Independent Practice/.test((P[1] || d.body).textContent),
         };
         res.panels.forEach((p, i, all) => { p.same = all.findIndex((q) => q.mark === p.mark) < i; });
@@ -71,7 +87,7 @@ const READ = async (a) => {
 (async () => {
     const jobs = [];
     for (const [id, table, array] of STEPS) if (!only.length || only.includes(id)) for (const size of SIZES) for (const seed of SEEDS) jobs.push({ id, table, array: !!array, size, seed, by: BY, variant: Number(id.split('.S')[1]) });
-    const fails = [], opens = {};
+    const fails = [], opens = {}, texts = {};
     const check = (j, r) => {
         const tag = `${j.id} (${j.table}s) ${j.size} seed ${j.seed}`;
         const bad = (k, s) => fails.push(`${k} ${tag}: ${s}`);
@@ -102,11 +118,21 @@ const READ = async (a) => {
         });
         const worked = new Set([...r.panels, ...r.finals].filter((p) => p.f && p.f.op === '×').map((p) => pair(p.f)));
         for (const c of r.pages[0] || []) if (c.f && worked.has(pair(c.f))) bad('REPEAT', `the sheet tries ${say(c.f)}, which the chart works`);
+        for (const p of [...r.panels, ...r.finals]) if (p.ring !== null && p.f && p.ring !== (p.f.op === '÷' ? p.f.a / p.f.b : p.f.a * p.f.b)) bad('RING', `${say(p.f)} rings ${p.ring}`);
+        for (const c of r.pages.flat()) if (c.side >= 0.3) { bad('SIDE', `${say(c.f)} leaves ${Math.round(c.side * 100)} % of its cell empty on one side`); break; }
+        if (r.vocab.perRow !== j.table) bad('VOCAB', `the "groups" picture has rows of ${r.vocab.perRow}`);
+        if ((r.pages[0] || []).some((c) => c.f && c.f.op === '×' && pair(c.f) === r.vocab.fact.slice().sort((x, y) => x - y).join('x'))) bad('VOCAB', `prints ${r.vocab.fact.join(' × ')} with its answer, and the sheet asks it`);
+        const want = j.id in PARTNER ? PARTNER[j.id] : j.table;
+        const divs = [...new Set((r.pages[2] || []).filter((c) => c.f && c.f.op === '÷').map((c) => c.f.b))];
+        if (want ? divs.join() !== String(want) : divs.length) bad('PARTNER', `Mixed divides by ${divs.join(', ') || 'nothing'}, not ${want || 'nothing'}`);
         if (!r.indep) bad('INDEP', 'no Independent row');
         const o = opens[`${j.table} ${j.size} ${j.seed}`] = opens[`${j.table} ${j.size} ${j.seed}`] || {};
         const first = say(r.panels[0] && r.panels[0].f);
         for (const [id, f] of Object.entries(o)) if (f === first) bad('RUN', `opens on ${first}, as ${id} does`);
         o[j.id] = first;
+        const tx = texts[`${j.table} ${j.size} ${j.seed}`] = texts[`${j.table} ${j.size} ${j.seed}`] || {};
+        for (const [id, t] of Object.entries(tx)) for (const i of [1, 2, 3]) if (t[i] === r.text[i]) bad('PAIR', `page ${i + 1} is ${id}'s page again`);
+        tx[j.id] = r.text;
     };
     const workers = Math.min(2, jobs.length);
     const queue = jobs.slice();

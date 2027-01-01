@@ -152,6 +152,8 @@ export function freshFacts(items, shown, data) {
     if (!(data && data.timesTable)) return items;
     const pair = (it) => operandsOf((it && it.q) || {}).map(Number).sort((a, b) => a - b).join('x');
     const seen = new Set(shown.filter(Boolean).filter((it) => !/÷/.test(String((it.q && it.q.text) || ''))).map(pair));
+    // (`vocabFact`: the fact the Vocabulary band prints with its answer)
+    if (Array.isArray(data.vocabFact)) seen.add(data.vocabFact.slice().sort((a, b) => a - b).join('x'));
     return items.filter((it) => { const k = pair(it); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 

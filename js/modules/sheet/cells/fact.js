@@ -218,7 +218,7 @@ export function factCue(p, { px = 0, digitMm = 0 } = {}) {
             const gap = (n) => Math.floor(n / 5) * 1.2, span = (n) => n * pitch + gap(n - 1);
             let body = '';
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) body += dot(0.5 + x * pitch + pitch / 2 + gap(x), 0.5 + y * pitch + pitch / 2 + gap(y), r, false);
-            return wrap(span(cols) + 1, span(rows) + 1, body, `${rows} rows of ${cols}`);
+            return wrap(span(cols) + 1, span(rows) + 1, body, `${rows} rows of ${cols}`).replace('<svg class="ws-factcue-svg"', `<svg class="ws-factcue-svg" data-ws-cueby="${by}"`);
         }
         const pitch = Math.min(3, 36 / Math.max(cols, rows)), r = pitch * 0.32;
         let body = '';

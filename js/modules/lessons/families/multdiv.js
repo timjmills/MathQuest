@@ -50,13 +50,19 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
 // [table, the division table on the Mixed page (0: none taught yet)]
 const TABLE_LESSONS = [[2, 0], [3, 2], [4, 3], [5, 10], [6, 6], [7, 7], [8, 4], [9, 9], [10, 2], [11, 11], [12, 12]];
 const countRow = (n) => ({ step: n, start: 'step', dir: 'up' });
+const SECOND_STEP = { 3: 8, 4: 11, 8: 14, 6: 3, 9: 5, 7: 8 };
+const shareOf = (n) => ({ test: 'shareFact', label: `Divide? Count the groups of ${n}.`, ref: { categoryId: 'division', skillId: 'div_facts', opts: { constant: [n] }, edge: true, edgeTest: 'shareFact' } });
+const divideBy = (n) => ({ key: 'division:div_facts', opts: { constant: [n] }, minOperand: 2, ...(n >= 10 ? { mostAcross: 2 } : {}) });
+// (the Vocabulary band prints one fact with its answer: 11 groups, a fact the rest of the sheet leaves out - never a Guided item's answer)
+const spare = (n) => (n === 11 ? 10 : 11);
 const tableEntry = ([n, share]) => ({
     timesTable: n,
+    vocabFact: [spare(n), n],
     cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 },
     vocab: [
-        { word: 'groups', meaning: `5 × ${n} is 5 groups of ${n}`, picture: { kind: 'array', rows: 2, cols: Math.min(n, 5), mark: 'row' } },
+        { word: 'groups', meaning: `5 × ${n} is 5 groups of ${n}`, picture: { kind: 'array', rows: 2, cols: n, whole: true, mark: 'row' } },
         { word: 'count by', meaning: `say every ${n}th number`, picture: { kind: 'text', text: [1, 2, 3].map((k) => k * n).join(', ') } },
-        { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: `2 × ${n} =`, ans: String(2 * n) } },
+        { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: `${spare(n)} × ${n} =`, ans: String(spare(n) * n) } },
     ],
     steps: [
         { icon: 'look', text: 'Read the groups.' },
@@ -69,30 +75,39 @@ const tableEntry = ([n, share]) => ({
     // (the Guided cells' own deal: few groups, the table's number second, as the chart's example has it)
     tries: { ref: { minOperand: 2, edge: true, edgeTest: `fewSecond${n}`, tries: 200, cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 } } },
     guided: ['fewSecond', 'fewGroups', 'fewSecond'],
-    second: { test: `tableFirst${n}`, label: `${n} on top? Still count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirst${n}` } },
-    // (the second 6s and 7s lessons, steps 3 and 8, open on 5 groups and turn a bigger fact, so their Guided arrays stay 2, 3 and
-    // 4 rows and the sheet keeps its Independent row; every other lesson turns a fact of 4 groups)
-    ...(n === 6 || n === 7 ? { atVariant: { [n === 6 ? 3 : 8]: { second: { test: `tableFirstBig${n}`, label: `${n} on top? Still count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirstBig${n}` } } } } } : {}),
-    third: share === n ? { test: 'shareFact', label: `Divide? Count the groups of ${n}.`, ref: { categoryId: 'division', skillId: 'div_facts', opts: { constant: [n] }, edge: true, edgeTest: 'shareFact' } }
+    second: { test: `tableFirst${n}`, label: `Turn it: ${n === 4 ? 3 : 4} × ${n}. Count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirst${n}` } },
+    // (the second lesson of a table, after its division lesson: the table's number on top in the Guided facts, and the division just
+    // taught on the chart and on the Mixed page. The 6s and 7s open on 5 groups there and turn a bigger fact, so their Guided arrays stay small
+    // enough for the sheet to keep its Independent row)
+    ...(SECOND_STEP[n] ? { atVariant: { [SECOND_STEP[n]]: {
+        tries: { ref: { minOperand: 2, edge: true, edgeTest: `fewFirst${n}`, tries: 200, cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 } } },
+        guided: ['fewGroups', 'fewGroups', 'fewGroups'],
+        ...(n === 6 || n === 7 ? { second: { test: `tableFirstBig${n}`, label: `Turn it: ${n === 6 ? 7 : 6} × ${n}. Count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirstBig${n}` } } } : {}),
+        third: shareOf(n),
+        mixWith: [divideBy(n)],
+    } } } : {}),
+    third: share === n ? shareOf(n)
         : { test: `pastFive${n}`, label: `Know 5 × ${n}? Count on from ${5 * n}.`, ref: { minOperand: 2, edge: true, edgeTest: `pastFive${n}` } },
     // (one Warm-up: the count itself, a full-width row - a second band sent Guided Practice to another page)
     skills: [{ key: 'multiplication:count_by_tables', opts: { rows: [countRow(n)] }, instructionKey: 'missing-many', why: `Counting by ${n} says the ${n} times-table in order.` }],
-    mixWith: [share ? { key: 'division:div_facts', opts: { constant: [share] }, minOperand: 2, ...(share >= 10 ? { mostAcross: 2 } : {}) } : { key: 'addition:add_facts', opts: { band: 20 } }],
+    mixWith: [share ? divideBy(share) : { key: 'addition:add_facts', opts: { band: 20 } }],
 });
 
 export const ROUTINES = Object.freeze({
     // ------------------------------------------------------------- The times-tables (Y2.B5, Y3.B3, Y4.B4; 3.OA.C.7)
     'mult-table': {
+        vocabFact: [11, 5],
         archetype: 'fact',
         casesPending: 'Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules.',
         concepts: [
-            { id: 'groups', text: 'A times fact is equal groups.' },
+            { id: 'groups', text: 'A times fact shows equal groups.' },
             { id: 'count-by', text: 'Count by the group size, once for each group.' },
             { id: 'turn', text: 'Turn the fact round: the product is the same.' },
         ],
         vocab: [
             { word: 'groups', meaning: '3 × 5 is 3 groups of 5', picture: { kind: 'array', rows: 3, cols: 5, mark: 'row' } },
-            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: '3 × 5 =', ans: '15' } },
+            { word: 'count by', meaning: 'say every 5th number', picture: { kind: 'text', text: '5, 10, 15' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'answer', text: '11 × 5 =', ans: '55' } },
         ],
         steps: [
             { icon: 'look', text: 'Read the groups.' },
@@ -681,18 +696,15 @@ export const LESSONS = Object.freeze({
         teach: { variant: Number(id.split('.S')[1]) },
         prereqsPending: TABLE_PREREQS,
         warmup: tableEntry(TABLE_LESSONS.find((t) => t[0] === n)).skills,
-        mixWith: tableEntry(TABLE_LESSONS.find((t) => t[0] === n)).mixWith,
+        mixWith: id.endsWith(`.S${SECOND_STEP[n]}`) ? [divideBy(n)] : tableEntry(TABLE_LESSONS.find((t) => t[0] === n)).mixWith,
     }])),
     'skill:multiplication:mult_facts': {
         routine: 'mult-table',
         practice: { skill: 'multiplication:mult_facts' },
         defaultFor: true,
         prereqsPending: TABLE_PREREQS,
-        warmup: [
-            { key: 'counting:number_seq_fill', opts: { step: 5, dir: 'forward', shape: 'box' }, why: 'Skip counting by 5s: a times fact is a count by the group size.' },
-            { key: 'addition:add_facts', opts: { band: 20 }, why: 'Equal groups are added.' },
-        ],
-        mixWith: [{ key: 'division:div_facts' }, { key: 'counting:number_seq_fill', opts: { step: 5, dir: 'forward', shape: 'box' } }],
+        warmup: [{ key: 'multiplication:count_by_tables', opts: { rows: [countRow(5)] }, instructionKey: 'missing-many', why: 'Counting by 5s: a times fact is a count by the group size.' }],
+        mixWith: [{ key: 'division:div_facts', minOperand: 2 }],
     },
     'skill:division:div_facts': {
         routine: 'div-think-times',
