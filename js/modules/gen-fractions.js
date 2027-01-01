@@ -5,6 +5,7 @@ import { fracHTML, fracCircleSVG, fracBarHTML } from './svg-fractions.js';
 import { getSkillGrade, maxDenominatorForGrade } from './data.js';
 import { COLORS, STROKE, FONTS, softFill, categoricalFill } from './design-tokens.js';
 import { optionsFor } from './skill-options.js';
+import { freshDeal } from './page-deal.js';
 import { fracModelSVG, fracModelSizedHTML, fracStackHTML, fracTwin, tickLabelSet, nlPlacePayload, nlPlaceAnswer, nlPlaceTwin } from './sheet/index.js';
 
 // ---- O6 APPEARANCE (lane AP3, 2026-09-25) --------------------------------------------------
@@ -120,6 +121,95 @@ function _fSentenceKit(q, terms, ops, kind, { mixed = false, wholeMm = 26, stack
     if (area && !_fPicturesOff()) payload.area = area;
     _fKit(q, payload);
     q.fractionModel = k;
+}
+
+/* ---- fractions:mixed_numbers_intro (lane lf-algebra 2026-11-20, card design/cards/mixed-partition) ---------------------- */
+const _MN_DENOMS = Object.freeze({ 'halves-quarters': [2, 4], 'to-8': [2, 3, 4, 5, 6, 8] });
+/** The option values of a mixed_numbers_intro item, its defaults filled in. */
+function _mnOpts() {
+    const o = state.skillOptions || {};
+    const task = ['partition', 'ones', 'compose', 'name'].includes(o.mnTask) ? o.mnTask : 'partition';
+    const denoms = _MN_DENOMS[o.mnDenoms] ? o.mnDenoms : 'halves-quarters';
+    const wholes = [1, 2, 3, 5].includes(Number(o.mnWholes)) ? Number(o.mnWholes) : 3;
+    const model = o.model === 'none' ? 'none' : 'bar';
+    // (compose and name read the bars: no equation form, A18)
+    const form = o.mnForm === 'eq' && task !== 'compose' && task !== 'name' ? 'eq' : 'diagram';
+    return { task, denoms, wholes, model, form };
+}
+/**
+ * One item: (w, n, d) dealt fresh on the page (no repeat, L10), each attribute its own seeded draw: w 1..mnWholes,
+ * d from the denominator set, n 1..d-1 (never 0: a whole number; never d: w + 1). The bar model (a hint) is drawn on
+ * the first two items of a printed page (then the cells stand two across), on every live screen item, and never past
+ * 3 wholes (four bars is the most a cell holds) or in the equation form.
+ */
+function _mnItem(q) {
+    const o = _mnOpts();
+    const dens = _MN_DENOMS[o.denoms];
+    // compose and name read the number from the bars (A18): the bars are always drawn, so at most 3 wholes (four bars)
+    const reads = o.task === 'compose' || o.task === 'name';
+    const most = reads ? Math.min(3, o.wholes) : o.wholes;
+    // (the fraction first, none twice until the set is used up - critic r1 D10 / MN17: every item of a page had 1/2 - then the wholes)
+    const pool = dens.flatMap((dd) => Array.from({ length: dd - 1 }, (_, i) => [i + 1, dd]));
+    const [n, d] = freshDeal(`mnf:${o.denoms}`, () => {
+        const dd = dens[Math.floor(Math.random() * dens.length)];
+        return [randInt(1, dd - 1), dd];
+    }, { sig: (v) => v.join(':'), window: Math.min(12, pool.length - 1), tries: 200 });
+    // (critic r2 V1: a page of six could hold one whole six times. The wholes go round - none again before every whole was used - and
+    // the go-round's whole is tried first; only a mixed number the page already holds draws another)
+    const [turn] = freshDeal(`mnw:${most}`, () => [randInt(1, most)], { sig: (v) => v.join(':'), window: Math.max(1, most - 1), tries: 200 });
+    let first = true;
+    const [w] = freshDeal(`mn:${o.denoms}:${most}`, () => { const x = first ? turn : randInt(1, most); first = false; return [x, n, d]; }, { sig: (v) => v.join(':'), window: 12 });
+    const onPage = Number.isFinite(state.itemIndex);
+    // (the online worksheet is a screen: every card keeps the bars, as the practice card does - a page of cards with and
+    // without them left short cards in tall rows, ws-empty-band)
+    const paper = onPage && state.gameMode !== 'worksheet';
+    const model = reads || (o.model === 'bar' && o.form !== 'eq' && w <= 3 && (!paper || state.itemIndex < 2)) ? 'bar' : 'none';
+    const form = o.form === 'eq' ? 'eq' : o.task === 'ones' ? 'ones' : o.task === 'compose' ? 'compose' : o.task === 'name' ? 'name' : 'two';
+    const ones = o.task === 'ones';
+    const payload = { task: 'partition', w, n, d, form, model, answer: { w, n, d } };
+    if (o.form === 'eq' && o.task === 'ones') payload.ones = true;
+    // (the Stretch reads the band the page deals from: providers/fractions.js mnOpen)
+    payload.most = most; payload.dens = o.denoms;
+    // (the bars are on, but this place of the page prints without them, the hint fading: the lesson sheet - page 1 teaches the bars -
+    // draws them again, print-sheet.js, critic r1 MN3)
+    if (model === 'none' && !reads && o.model === 'bar' && o.form !== 'eq' && w <= 3) payload.faded = true;
+    // ('ones' to 3 wholes or more: four part boxes need the full row, so every item of the page takes one - a page never mixes widths)
+    if (o.form !== 'eq' && o.task === 'ones' && most >= 3) payload.fullRow = true;
+    // (a page whose numbers reach 3 wholes: its bar models share one 2 x 2 area at M, frac-model.js pwGrid)
+    // ('ones' has a part box for every whole: beside a 2 x 2 area they do not fit, so its bars stay stacked)
+    if (model === 'bar' && most >= 3 && !ones) payload.barGrid = true;
+    const frac = `${n}/${d}`;
+    q.skillLabel = 'Partition a Mixed Number';
+    q.answerType = 'text';
+    q.options = [];
+    // the boxes compose the answer exactly as written (screen-cell.js wireCellSlots, data-mq-join="parts"): an equivalent
+    // fraction or the improper fraction is not the partition asked for
+    q.noSimplify = true;
+    if (o.task === 'name') {
+        q.text = 'Write the mixed number. Then split it into wholes and a fraction.';
+        q.screenInstr = 'Type the mixed number. Then split it into wholes and a fraction.';
+        q.ans = `${w} ${frac} = ${w} + ${frac}`;
+        q.hint = 'Count the full bars: they are the wholes. The last bar shows the fraction. Write the mixed number, then split it.';
+    } else if (o.task === 'compose') {
+        q.text = 'Write the mixed number.';
+        q.screenInstr = 'Type the mixed number.';
+        q.ans = `${w} ${frac}`;
+        q.hint = 'Write the wholes first. Then write the fraction beside them.';
+    } else {
+        // the instruction library's strings (contract.js mixed-*): every instruction starts with a print verb (PEDAGOGY 10.2)
+        q.text = o.form === 'eq' ? 'Write the wholes and the fraction.' : ones ? 'Write the mixed number as ones and a fraction.' : 'Write the mixed number as wholes and a fraction.';
+        q.screenInstr = q.text.replace(/^Write/, 'Type');
+        q.ans = ones ? [...Array.from({ length: w }, () => '1'), frac].join(' + ') : `${w} + ${frac}`;
+        q.hint = ones ? 'Each whole is 1: write 1 for each whole. Then write the fraction.'
+            : 'The whole number is the wholes. The fraction is the part of the last bar.';
+    }
+    // the screen's Say line: the lesson's chant (the Say frame with this item's numbers would say the answer)
+    q.sayText = 'Wholes first. Then the part.';
+    q.mixedParts = { w, n, d };
+    // the bar model fades down a page: the rows print in the dealt order (sheet/layout.js groupByHeight)
+    q.keepDealOrder = true;
+    _fKit(q, payload);
+    q.fractionModel = model === 'bar' ? 'bar' : null;
 }
 
 // P12: a SET option the teacher changed from its default (skill-options.js), else null.
@@ -3708,6 +3798,14 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 }
                 return;
 
+            } else if (fracSkill === "mixed_numbers_intro") {
+                // WRM Y4.B7.S3 "Partition a mixed number" (4.NF.B.3b; school grade 3; lane lf-algebra 2026-11-20, card
+                // design/cards/mixed-partition): the mixed number printed in the whole box of a part-whole diagram, the pupil
+                // writes the wholes and the fraction in the part boxes (the kit's frac-model task 'partition'). Options
+                // (skill-options.js): mnTask partition / ones / compose, mnDenoms, mnWholes, model bar / none, mnForm diagram / eq.
+                _mnItem(q);
+                return;
+
             } else if (fracSkill === "whole_as_fraction") {
                 // Grade 3 (3.NF.A.3c): a whole number as a fraction, as the kit's `frac-model`
                 // sentence "4 = [ ]/1" (Wave 1 lane D, 2026-10-02): ONE prompt (the page's
@@ -4926,6 +5024,10 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 const idVariant = window.pickVariant
                     ? window.pickVariant('identify', ['standard', 'pickModel', 'partLabel'], state)
                     : pick(['standard', 'pickModel', 'partLabel']);
+                // (a page dealt from `forms` 0 alone holds write items only: its instruction names that one task, never
+                // "..., or circle the model that shows it." over nothing to circle - lf-algebra, mixed_numbers_intro Warm-up)
+                const idForms = (state.skillOptions || {}).forms;
+                if (Array.isArray(idForms) && idForms.length === 1 && Number(idForms[0]) === 0) q.instructionKey = 'write-fraction';
                 if (idVariant === 'pickModel') {
                     // Pick the model that shows a target fraction
                     const tDen = pick([2, 3, 4, 5, 6, 8]);

@@ -19,7 +19,7 @@ const arg = (k, d) => { const i = argv.indexOf('--' + k); return i > -1 ? argv[i
 const has = (k) => argv.includes('--' + k);
 const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boolean);
 const TOOL = 'ws-instr-slots';
-const ALL_RULES = ['KIND-UNNAMED', 'VERB-ABSENT', 'SCREEN-VERB', 'ONE-PLACE', 'SLOT-NAME'];
+const ALL_RULES = ['KIND-UNNAMED', 'VERB-ABSENT', 'SCREEN-VERB', 'ONE-PLACE', 'SLOT-NAME', 'BRACKET-ABSENT'];
 const RULES = list(arg('rules', ALL_RULES.join(',')));
 const ROLES = list(arg('roles', 'independent,more-practice,guided,test,opener,pre-skill-check,lesson'));
 const SIZES = list(arg('size', 'M,L'));
@@ -27,6 +27,8 @@ const SEED = Number(arg('seed', 4242));
 
 const PLANTED = [
     // [name, html, rules expected to fire]
+    ['brackets named, none printed', '<section data-ws-page="1"><div class="ws-instrline">Multiply the pair in brackets first.</div><div class="ws-cell">2 × 5 × 7 = <span data-ws-slot="answer" data-ws-shape="line"></span></div></section>', ['BRACKET-ABSENT']],
+    ['brackets named and printed', '<section data-ws-page="1"><div class="ws-instrline">Multiply the pair in brackets first.</div><div class="ws-cell">(2 × 5) × 7 = <span data-ws-slot="answer" data-ws-shape="line"></span></div></section>', []],
     ['circle over ticks', '<section data-ws-page="1"><div class="ws-instrline">Is the product even or odd? Circle one.</div><div class="ws-cell"><span data-ws-slot="answer" data-ws-shape="check"></span></div></section>', ['VERB-ABSENT', 'KIND-UNNAMED']],
     ['tick over ticks', '<section data-ws-page="1"><div class="ws-instrline">Read the pattern. Check the sentence that is true.</div><div class="ws-cell"><span data-ws-slot="answer" data-ws-shape="check"></span></div></section>', []],
     ['tiles never named', '<section data-ws-page="1"><div class="ws-instrline">Read the pattern. Check the sentence that is true.</div><div class="ws-cell"><span data-ws-slot="w1" data-ws-shape="box"></span><span data-ws-slot="answer" data-ws-shape="check"></span></div></section>', ['KIND-UNNAMED']],
