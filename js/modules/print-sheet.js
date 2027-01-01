@@ -2218,7 +2218,9 @@ async function measureDocument() {
             for (const a of [...dst.attributes]) if (!src.hasAttribute(a.name)) dst.removeAttribute(a.name);
             for (const a of [...src.attributes]) if (dst.getAttribute(a.name) !== a.value) dst.setAttribute(a.name, a.value);
         }
-        const sheets = [...document.querySelectorAll('link[rel~="stylesheet"], style')].filter((n) => !d.contains(n));
+        // (a link with no href yet - the lazily loaded pupil stylesheets - fires neither load nor error: waiting for it held every
+        // session's first print for the full 4 s below; it joins the signature, and the frame, once it has an href)
+        const sheets = [...document.querySelectorAll('link[rel~="stylesheet"], style')].filter((n) => !d.contains(n) && (n.tagName !== 'LINK' || n.getAttribute('href')));
         const sig = sheets.map((n) => (n.tagName === 'LINK' ? `L${n.href}|${n.media}|${n.disabled}` : `S${n.media}|${n.textContent}`)).join('\n');
         if (sig !== MEASURE_SIG) {
             for (const n of [...d.head.querySelectorAll('link, style')]) n.remove();

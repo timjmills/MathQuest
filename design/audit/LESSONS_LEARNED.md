@@ -107,6 +107,10 @@ These rules come from `design/IMPROVEMENT_PLAN.md` (§1.3 – §1.7, §4.3). The
    (3) *One skill all the way, widest numbers first:* the first skill of a group is `ws-build-sheet --widest`'s widest problem on every page type at
    M and L (26 pages in 2.5 minutes for Compare Numbers). Look at every page and fix the shared causes; only then build the other skills.
    (4) *Old faults:* a round runs `ws-backtest --affected` (rows that are new, or whose check changed on the branch), never the whole table. The deploy run is unchanged.
+   (5) *A new check that measures a printed sheet opens it with `tests/lib/ws-sheet-page.cjs`* (`openBlank` + `setSheet`). Loading the app's own
+   address and writing over it starts the whole app behind every page: about 1.6 s a page, where reading the page takes 0.05 s. The gate counts
+   the places that still load it (`STILL_OLD`), and that list may only get shorter.
+   Gate: `ws-sheet-page` (the sheet must measure exactly the same both ways).
 0c. **Every engine change is proved against master before hand-over (lead, lf-engine landing, 2026-11-09).** A change to the
    lesson engine (sheet/roles/lesson.js, sheet/lesson-pages/*, print-sheet.js buildLesson, lessons/library.js or the lesson
    records) runs `node tests/scripts/ws-lesson-baseline.cjs --all-lessons --sizes M,L --seeds 4242,1 --per-lesson --check
