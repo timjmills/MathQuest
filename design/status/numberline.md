@@ -11,7 +11,7 @@ Start: 2027-01-01 00:30 UTC (brief pushed).
 
 | Skill(s) | Round | Build or fix, min | Checks, min | Waiting (browser slot, critic, queue), min | Critic, min | List A | List B | Verdict | Would the full rule have failed it? |
 |---|---|---|---|---|---|---|---|---|---|
-| number_sense:number_line_scales (host) | build, before round 1 | about 76 building outside the strict runs (00:30 to 04:25 is 235; the other 159 passed while the three abandoned runs held the browser, with some fixing done meanwhile) | 235: three abandoned strict runs 159 (53 + 30 + 76), then the run of record 76 | 465 s summed over the run's gates | not run yet | none open; shared with master: see Log | see below | not graded yet | yes: ws-empty-band, ws-role-cover, ws-options-verify --render and ws-sibling-compare stay red on white space alone |
+| number_sense:number_line_scales (host) | build, before round 1 | about 76 building outside the strict runs (00:30 to 04:25 is 235; the other 159 passed while the three abandoned runs held the browser, with some fixing done meanwhile) | 235: three abandoned strict runs 159 (53 + 30 + 76), then the run of record 76 | 465 s summed over the run's gates | not run yet | none open; shared with master: see Log | see below | not graded yet | yes: ws-empty-band, ws-role-cover and ws-sibling-compare stay red on white space alone |
 
 ## List B, by cause
 | Cause | Where the gap comes from | Skills and pages | mm or % | C3 |
@@ -20,9 +20,10 @@ Start: 2027-01-01 00:30 UTC (brief pushed).
 | True or False? true statement has no box, so a mark item is shorter than its neighbours | EB-BAND | true-false, tasks mixed, M and L | 34.1 to 35.9 % (limit 28) | |
 | Vocabulary picture of a whole line is flat | EB-VOCAB | lesson p2, M and L | 68 % of the box height (limit 70) | |
 | Error Analysis at L holds 2 items; a third row fits | EB-LASTPAGE, CAP-PARITY | error-analysis L (read, mark, estimate, to 10, two parts) | 78.8 mm, 33 % (limit 30) | |
-| The Model's row is planned with room for its working | EB-STRETCH | opener M and L; scripted-model M (mark) | 3.5 to 3.6 mm over | |
+| The Model's row is planned with room for its working | EB-STRETCH | opener M and L; scripted-model M (mark), M and L (lines to 100,000) | 3.5 to 3.7 mm over; 5.3 to 7.1 mm | |
 | Rows of a page that mixes tasks share one height | EB-STRETCH | independent M and L (tasks mixed); lesson p2 (estimate) | 1.7 to 2.1 mm over; lesson L 6.2 mm | |
 | The "One space" strip makes the cell taller, so one row fewer fits | PAGEFILL, EB-PAGE, ws-options-verify --render | independent and more-practice L (22 %), lesson L p3 (48 %), "One space" shown | 51 mm; 112 mm | |
+| A hinted try is taller, so page 2 holds three tries, not four | not flagged by a check, seen on the page | guided M, "One space" shown, p2 | about 24 % empty | |
 | No approved sibling of this drawing yet, so its counts are unproven | ws-sibling-compare: DN-2, PG-23, LONE, PAGEFILL, SPREAD, H13 | sections pages, M and L | 12 counts, 0 above a sibling | |
 
 ## Size of the numbers under the marks, on screen (measured, browser, rendered px)
@@ -67,3 +68,4 @@ The 5-space lines are the weak ones: all six numbers stay, so they step down to 
 - Other skills left alone (origin/master e22c21542 against this tree): ws-lesson-baseline --all-lessons, 2 sizes, 3,350 hashes identical; 14 skills x 12 page types x M and L, 330 composed pages and keys identical; 14 skills x 4 page types x 3 example layouts x M and L, 336 identical. Screens: 11 skills x 8 pictures, no content change (one 4 px shift, fractions:compare at 1024, came out the same in both trees in three more runs each).
 - 07:10 to 08:28 UTC: precritic --between on 5cd2ba6b3 (nothing could be carried over, the merge touched shared files): 71 PASS, 9 FAIL, 4 N/A, 1 INCOMPLETE. Two real faults, both fixed: Guided M with the "One space" strip ran 1.6 mm over page 2 (my wider sweep, every hint x task x number size, found 19 such sheets, up to 6 mm; now 0 of 280); at L on lines to 100,000 the first answer box sat under the question's number.
 - ws-skip (SKIP-COUNT-MATCH, worksheet) is unsteady on master too: in three runs each, master failed 2 and this tree 1, at a different width each time. It is not this lane's.
+- 09:34 to 10:46 UTC: precritic --between on 918da3f68, run of record: 57 PASS, 16 carried, 7 FAIL, 4 N/A, 1 INCOMPLETE (card unsigned). White space: ws-empty-band, ws-role-cover (both halves), ws-sibling-compare. Size, left red by the ruling: ws-screen-slots SCREEN-DIGIT (12). On master too: ws-skip, ws-guided-echo TF-FALSE. ws-screen-ink-size (TEXT-SIZE) passes.
