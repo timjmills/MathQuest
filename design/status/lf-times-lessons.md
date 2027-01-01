@@ -9,7 +9,7 @@ Seventeen White Rose steps (Y2.B5 S9 S13 S15; Y3.B3 S6 S8 S9 S11 S12 S14; Y4.B4 
 - The second lesson of a table (after its division step) opens on another fact, puts the table's number on top in Guided, and divides by
   its own table on the chart and on Mixed. 11s and 12s have one lesson each.
 - Review: r1 5 of 17 passed; r2 all earlier faults fixed, dots too small and the ring too tight; r3 all 17 passed at 8 or better on every page
-  graded. The skill's own lesson failed r3 on one lost row at L; fixed after it, held by the INDEP check, not seen by a critic again.
+  graded. The skill's own lesson failed r3 on one lost row at L; fixed, and a narrow re-check passed it (M 8/8/8/9, L 8/8/8/9).
 - Check: `ws-times-lessons` (18 lessons, both sizes, by id and the way the White Rose page asks), on precritic's path for the skill; backtest row
   `times-lessons`.
 
