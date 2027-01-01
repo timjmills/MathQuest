@@ -131,6 +131,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const SW = require('../lib/ws-screen-widths.cjs');
 const { ROOT, open } = require('../lib/ws-harness.cjs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 // The opt-in flags, spelled out for ws-precritic's srcHas (it reads a flag from `'--flag'` or the first 80 lines; the master merge
 // of 2026-11-13 pushed EB-PARITY / EB-VOCAB's lines past line 80, so the lf-placevalue opt-in row silently ran without them)
 // ONE literal for both lanes' opt-in flags (lf-checks' header list + lf-placevalue's --grid-foot / --columns), merged 2026-11-13
@@ -1318,8 +1319,8 @@ async function htmlMain() {
     try {
         const sh = await app.browser.newPage();
         await sh.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-        await sh.goto(app.page.url(), { waitUntil: 'domcontentloaded' });
-        await sh.setContent(fs.readFileSync(path.resolve(process.cwd(), HTML), 'utf8'), { waitUntil: 'networkidle0', timeout: 60000 });
+        await SHEET.openBlank(sh, app.page.url());
+        await SHEET.setSheet(sh, fs.readFileSync(path.resolve(process.cwd(), HTML), 'utf8'));
         // a screen fixture (critic eb-r3 D5): a B&W screen cell (.mq-scell) inside #gameView, read as a host reads it (no print media)
         const screen = await sh.evaluate(() => !document.querySelector('.ws-page') && !!document.querySelector('#gameView .mq-scell, #worksheetView .mq-scell, #quizTakeView .mq-scell'));
         if (!screen) await sh.emulateMediaType('print');
@@ -1404,8 +1405,8 @@ async function main() {
                 const sh = await app.browser.newPage();
                 try {
                     await sh.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-                    await sh.goto(page.url(), { waitUntil: 'domcontentloaded' });
-                    await sh.setContent(b.html, { waitUntil: 'networkidle0', timeout: 60000 });
+                    await SHEET.openBlank(sh, page.url());
+                    await SHEET.setSheet(sh, b.html);
                     await sh.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
                     await sh.emulateMediaType('print');
                     const cells = await pixRead(sh, await sh.evaluate(measureCells, 'body > section.ws-page, body > .ws-page'), false);
@@ -1422,8 +1423,8 @@ async function main() {
                         const kp = await app.browser.newPage();
                         try {
                             await kp.setViewport({ width: 900, height: 1200, deviceScaleFactor: 1 });
-                            await kp.goto(page.url(), { waitUntil: 'domcontentloaded' });
-                            await kp.setContent(b.keyDoc, { waitUntil: 'networkidle0', timeout: 60000 });
+                            await SHEET.openBlank(kp, page.url());
+                            await SHEET.setSheet(kp, b.keyDoc);
                             await kp.waitForFunction(() => document.documentElement.getAttribute('data-ws-fonts') === 'ready', { timeout: 15000 }).catch(() => {});
                             await kp.emulateMediaType('print');
                             clipTabFindings(await kp.evaluate(measureCells, 'body > section.ws-page, body > .ws-page'), `${key} ${j.tag} key`, F);
