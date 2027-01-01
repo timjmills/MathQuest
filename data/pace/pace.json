@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T00:30:32.995Z",
- "head": "17c056ef7",
+ "generated": "2027-01-01T00:42:45.444Z",
+ "head": "72f3ac200",
  "weeks": [
   {
    "start": "2026-10-15",
@@ -1061,7 +1061,7 @@
    },
    "todoChecks": 9,
    "liveRecorded": true,
-   "ledgerAdded": 87,
+   "ledgerAdded": 89,
    "added": {
     "skills": 6,
     "passed": 7,
@@ -1078,7 +1078,7 @@
    "done": false,
    "usagePct": null,
    "usageEstimated": null,
-   "rev": "17c056ef7",
+   "rev": "72f3ac200",
    "skills": 748,
    "retired": 10,
    "presets": 136,
@@ -1086,8 +1086,8 @@
    "corePassed": 29,
    "passed": 40,
    "gates": 189,
-   "backtests": 989,
-   "ledger": 833,
+   "backtests": 994,
+   "ledger": 835,
    "lessons": 64,
    "lessonsPassed": 0,
    "lessonsPending": 6,
@@ -1172,7 +1172,7 @@
     "skills": 0,
     "passed": 0,
     "gates": 3,
-    "backtests": 1,
+    "backtests": 6,
     "lessons": 0,
     "lessonsPassed": 0,
     "wrmCovered": 0
