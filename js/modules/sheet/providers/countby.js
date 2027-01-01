@@ -379,7 +379,6 @@ function chartProvider() {
                         : 'I Can use a multiplication chart to find products',
                 instructionKey: task === 'headers' ? 'chart-headers' : task === 'even' ? 'shade-even' : task === 'shade' ? 'shade-multiples' : task === 'pattern' ? 'chart-row-rule'
                     : complete ? 'chart-fill-all' : 'chart-fill',
-                instructionVars: task === 'shade' ? (item) => ({ n: (item && item.shadeOf) || 2 }) : undefined,
                 steps: CHART_STEPS[task] || CHART_STEPS.fill,
                 say: '__ times __ equals __.',
                 sayValues: (item) => {
