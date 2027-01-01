@@ -135,6 +135,7 @@ function generateFlex(q) {
         window: 20, tries: 120,
     });
     const p = Object.assign({ task, band, n: v.n, digits: String(band).length, look, help }, v.lines ? { lines: v.lines, blank: col } : { parts: v.parts, blank: task === 'three' ? col3 : col });
+    if (tasks.length > 1) p.mix = 1;                     // (a page of several tasks: the blocks stand under every diagram, so its rows are of one height)
     q.cell = { template: PARTS_TEMPLATE, v: 1, payload: p };
     q.ans = task === 'ways' ? partsAnswer(p) : Number(partsAnswer(p));
     q.answerType = task === 'ways' ? 'text' : 'number';

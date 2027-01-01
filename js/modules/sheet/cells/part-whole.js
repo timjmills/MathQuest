@@ -20,7 +20,7 @@
 //             not fit a cell). `ways` draws the whole once with no ring. A Test never draws them (scaffoldLevel 0).
 //
 // payload: {task: 'part' | 'three' | 'ways', band, n, digits, look: 'diagram' | 'bar', help: 'blocks' | 'none',
-//           parts: [..], blank: index}   or, for ways, {lines: [[round, rest] x 3], blank: 0 | 1}
+//           parts: [..], blank: index, mix?: 1}   or, for ways, {lines: [[round, rest] x 3], blank: 0 | 1}
 //
 // Pure module (SCC-01): no window, no DOM, no state, no Math.random.
 
@@ -39,7 +39,7 @@ const sizeKey = (ctx) => (isTwin(ctx) ? 'L' : sizeOf(ctx) === 'M' ? 'M' : 'L');
 // heights and gaps, mm. GAP: the least white between two part boxes; SPREAD: the most their columns open in a wide cell.
 const G = Object.freeze({
     M: { boxH: 13, drop: 8, gap: 6, spread: 18, lineGap: 2 },
-    L: { boxH: 15, drop: 8, gap: 6, spread: 18, lineGap: 3 },
+    L: { boxH: 15, drop: 8, gap: 6, spread: 18, lineGap: 4.5 },
 });
 const commas = (d) => (d > 3 ? 1 : 0);
 /** One box: the width the widest number of the chosen size needs. */
@@ -88,7 +88,7 @@ const KIT = Object.freeze({
     999: { M: { sq: 6.2, sg: 1.2, st: 2.3, d: 3, gap: 1.8 }, L: { sq: 7, sg: 1.3, st: 2.5, d: 3.4, gap: 2 } },
 });
 /** The blocks stand beside the boxes (two parts, to 99) or under them, so two cells stand side by side at M and L. */
-const besideOf = (p) => p.band <= 99 && !(p.parts && p.parts.length > 2);
+const besideOf = (p) => p.band <= 99 && (p.task === 'ways' || (!p.mix && p.parts.length < 3));
 /** The whole number's blocks: one group a part, ringed when the part is given (`ringInk`: none yet on a model's first step). */
 function blocksOf(p, ctx) {
     const k = KIT[p.band <= 99 ? 99 : 999][sizeKey(ctx)];
@@ -96,8 +96,11 @@ function blocksOf(p, ctx) {
     const given = (i) => p.task !== 'ways' && i !== p.blank;
     const rInk = ctx.pwRing === undefined ? INK : ctx.pwRing;
     const gs = vals.map((v) => group(v, p.band, k));
-    let x = 0, body = '';
-    const gapG = 2.4;
+    // (the groups spread over one place, the same width in every cell: the first stands under - or nearest - the first box, the last at the
+    // right, so the ringed part and the part that is left read as two things and a small number leaves no empty side)
+    const place = blocksW(p, sizeKey(ctx)), inkW = gs.reduce((a, g, i) => a + g.w + (given(i) ? 2 * (PAD + SW.heavy) : 0), 0);
+    const gapG = gs.length > 1 ? Math.max(2.4, (place - inkW) / (gs.length - 1)) : 2.4;
+    let x = gs.length > 1 ? 0 : Math.max(0, (place - inkW) / 2), body = '';
     gs.forEach((g, i) => {
         const r = given(i) ? PAD + SW.heavy : 0;
         x += r;
@@ -105,7 +108,7 @@ function blocksOf(p, ctx) {
         if (given(i) && rInk) body += ring(x - PAD - SW.heavy / 2, SW.heavy / 2, g.w + 2 * PAD + SW.heavy, g.h + 2 * PAD + SW.heavy, rInk);
         x += g.w + r + (i < gs.length - 1 ? gapG : 0);
     });
-    return { w: x, h: gs[0].h + 2 * (PAD + SW.heavy), body };
+    return { w: Math.max(x, place), h: gs[0].h + 2 * (PAD + SW.heavy), body };
 }
 /** The widest blocks a choice can draw, so every cell of a page is measured alike. */
 const BLOCKS_W = { 99: { M: 39, L: 39 }, 999: { M: 74, L: 82 } };
@@ -182,6 +185,12 @@ function sentences(p, ctx, under = '') {
         + `<div style="display:flex;flex-direction:column;align-items:center;gap:${L(ctx, 3)};">${face(p, ctx, 'whole', fmtN(p.n), { fixed: true })}${under}</div><div style="display:flex;flex-direction:column;gap:${L(ctx, g.lineGap)};">${rows}</div></div>`;
 }
 
+/** A page of several tasks: the height every cell takes, mm - the tallest of its tasks - so its rows are one height and none runs over. */
+function mixHeight(p, ctx) {
+    const size = sizeKey(ctx), g = G[size], on = showsBlocks(p, ctx), b = on ? 3 + (p.band <= 99 ? 20 : 3 * KIT[999][size].sq + 2 * KIT[999][size].sg) + 2 * (PAD + SW.heavy) : 0;
+    return p.look === 'bar' ? Math.max(4 * g.boxH + (on && p.band > 99 ? b : 0), 2 * g.boxH + b) : Math.max(3 * g.boxH + 2 * g.lineGap, 2 * g.boxH + g.drop + b);
+}
+
 function render(p, ctx) {
     const on = showsBlocks(p, ctx);
     const b = on ? blocksOf(p, ctx) : null;
@@ -197,7 +206,7 @@ function render(p, ctx) {
             + (beside ? main : `<div style="display:flex;justify-content:center;width:100%;">${main}</div>`) + (pic ? `<div style="flex:none;">${pic}</div>` : '') + '</div>';
     }
     // (`pw-wide`: three boxes of six digits need more than the card's usual width, css/screen-cell.css)
-    return root(ctx, `pw-cell pw-${p.task}${p.task === 'three' && p.digits > 5 ? ' pw-wide' : ''}`, body, { attrs: ` data-read data-pw-look="${p.look}"${p.task === 'ways' ? ' data-mq-join=", "' : ''}`, style: 'width:100%;' });
+    return root(ctx, `pw-cell pw-${p.task}${p.task === 'three' && p.digits > 5 ? ' pw-wide' : ''}`, body, { attrs: ` data-read data-pw-look="${p.look}"${p.task === 'ways' ? ' data-mq-join=", "' : ''}`, style: `width:100%;${p.mix && !isTwin(ctx) && ctx.pwRing === undefined ? `min-height:${n2(mixHeight(p, ctx))}mm;` : ''}${p.look === 'bar' && !isTwin(ctx) && ctx.pwRing === undefined ? 'padding-top:max(0mm, var(--ws-koin, 0mm));' : ''}${!isTwin(ctx) && ctx.pwRing !== undefined ? 'box-sizing:border-box;padding-left:clamp(0mm, calc(100% - 88mm), 5mm);' : ''}` });   // (a model's state: clear of the step's words beside it)
 }
 
 /** The natural width of a cell's drawing, mm. */
@@ -230,7 +239,7 @@ register(PARTS_TEMPLATE, {
     footprint(p, ctx) {
         const w = widthMm(p, ctx), tight = tightMm(p, ctx);
         // (a cell's live width is its column less the pads: 87 mm at two columns, 56 at three)
-        return { wMm: Math.min(186, w + 6), inkWMm: tight, hMm: null, measure: true, factLike: false, hardCap: true, panelKo: true, noTabRoom: true, guidedFull: tight, openerFull: tight > 86, paneCols: tight > 86 ? 1 : 2, maxCols: w <= 54 ? 3 : w <= 87 ? 2 : 1 };
+        return { wMm: Math.min(186, w + 6), inkWMm: tight, hMm: null, measure: true, factLike: false, hardCap: true, panelKo: true, noTabRoom: true, guidedFull: tight > 86 ? tight : 0, statesRow: true, guidedTight: true, guidedFitMax: true, openerFull: tight > 86, paneCols: tight > 86 ? 1 : 2, maxCols: w <= 54 && !(p.mix || (p.parts && p.parts.length > 2)) ? 3 : w <= 87 ? 2 : 1 };
     },
     inputs(p) { return partSlots(p).map((id, k) => ({ id, kind: 'number', shape: 'box', graded: true, order: k, inputmode: 'numeric', scopes: ['full', 'answer-only'] })); },
     layout(p) { return { card: 'card-wide-visual', checker: p && p.task === 'ways' ? 'list' : 'number', requiresVisual: true }; },

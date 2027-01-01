@@ -144,6 +144,7 @@ function partOpen(q) {
             prompt: [`Partition ${fmt(p.n)} in different ways.`, `Use only ${names[P]} in the first part.`],
             columns: [`Part (${names[P]})`, 'Part', 'Check: the whole'], example: [...ways[0], p.n].map(fmt), keyRows: ways.slice(1).map((w) => [...w, p.n].map(fmt)),
             total: ways.length, wide: true,
+            ask: 'Check two of your ways. Add the parts.', frames: ways.slice(1, 3).map((w) => ({ parts: ['_', '+', '_', '=', fmt(p.n)], ans: w.map(fmt), boxMm: Math.max(18, p.digits * 7 + 4) })),
         };
     }
     return null;
@@ -163,18 +164,31 @@ registerSkill('placevalue:flexible_partition', {
     // the page held one item that ran out of its cell. Reason It past 10,000 judges two parts, not three, for the same reason: A and B do
     // not stand side by side. Every writing page keeps its own task at every size)
     roleOpts: (role, opts, { skillId = '' } = {}) => {
-        const judge = /^(error-analysis|check-it|true-false|reason)/.test(String(role));
+        const judge = /^(error-analysis|check-it|true-false|reason)/.test(String(role)), reason = /^reason/.test(String(role));
         if (!judge && !/^test/.test(String(role))) return null;
         const o = Object.assign({}, opts, { fpHelp: 'none' }), own = OWN[skillId] || {}, band = Number(o.band || own.band || 99);
-        const t = [].concat(o.fpTask || own.task || 'part'), wide = (x) => (x === 'ways' && band > 999) || (x === 'three' && band > 9999 && /^reason/.test(String(role)));
-        if (judge && t.some(wide)) o.fpTask = [...new Set(t.map((x) => (wide(x) ? 'part' : x)))];
+        const t = [].concat(o.fpTask || own.task || 'part'), wide = (x) => (x === 'ways' && band > 999) || (x === 'three' && band > 9999 && reason);
+        // (Reason It: A and B of three lines stand over their answer, the diagrams beside it - one page keeps one layout)
+        if (reason && t.length > 1 && t.includes('ways')) o.fpTask = t.filter((x) => x !== 'ways').map((x) => (wide(x) ? 'part' : x)).filter((x, i, a) => a.indexOf(x) === i);
+        else if (judge && t.some(wide)) o.fpTask = [...new Set(t.map((x) => (wide(x) ? 'part' : x)))];
         return o;
     },
-    preSkills: () => [
-        { categoryId: 'placevalue', skillId: 'expand', opts: { band: 99 } },
-        { categoryId: 'placevalue', skillId: 'unit_form', opts: { band: 99 } },
-        { categoryId: 'composing', skillId: 'number_bonds', opts: {} },
-    ],
+    // (the size of the page decides: 2-digit work checks bonds, tens and ones; longer numbers check the usual split at their own size
+    // and this skill one size down)
+    preSkills: ({ skillId = '', opts } = {}) => {
+        const band = Number((opts && opts.band) || (OWN[skillId] || {}).band || 99), P = 'placevalue';
+        if (band <= 99) return [
+            { categoryId: P, skillId: 'combine', opts: { band: 99 } },
+            { categoryId: P, skillId: 'unit_form', opts: { band: 99 } },
+            { categoryId: 'composing', skillId: 'number_bonds', opts: {} },
+        ];
+        const b = Math.min(band, 99999);
+        return [
+            { categoryId: P, skillId: 'flexible_partition', opts: { band: band > 99999 ? 9999 : (band - 9) / 10 } },
+            { categoryId: P, skillId: 'expand', opts: { band: b } },
+            { categoryId: P, skillId: 'combine', opts: { band: b } },
+        ];
+    },
     // (on screen the steps teach the route and leave the answer as the Say line's one gap)
     screenHelp: (q) => { const p = partsOf(q); return p ? { steps: BY_TASK[p.task].steps } : null; },
     footprint: { kind: 'picture', factLike: false, maxCols: 2, measure: true },

@@ -64,7 +64,7 @@ function providerTask(q, size) {
         // (optional, the same: the closing frames UNDER the table rather than beside it - a short table under a figure)
         closingUnder: !!t.closingUnder || !!t.wide,
         // (optional, multiply_three_numbers 2026-12-31: the table as wide as the cell with taller rows, and one question to answer
-        // under it - `ask`, a prompt over `frames`: equation frames of number boxes, {parts, ans} with '_' for a box, never a write line
+        // under it - `ask`, a prompt over `frames`: equation frames of number boxes, {parts, ans, boxMm?} with '_' for a box (18 mm wide, or boxMm), never a write line
         // (P-TH-1, P-TH-19; critic stretch-r5 ST1) - so the one-problem page is filled with work)
         wide: !!t.wide, ask: t.ask ? String(t.ask) : '', frames: Array.isArray(t.frames) ? t.frames : [],
         // (optional, lf-algebra critic r1 D8 / D9: the table holds fractions - "1 1/4" - stacked over their bar, its columns equal and wide
@@ -186,7 +186,7 @@ export function prepare(it, info = {}) {
         const parts = f.parts.map((p) => {
             if (p !== '_') return `<span>${esc(p)}</span>`;
             const v = c.state === 'answered' ? f.ans[b] : '';
-            return `<span data-ws-slot="st-chk-${k}-${b++}" data-ws-shape="open" data-ws-graded="0" style="display:inline-flex;align-items:center;justify-content:center;width:18mm;height:${lineMm - 3}mm;border:1pt solid #000;border-radius:1mm;box-sizing:border-box">${v ? `<b data-ws-ink="solid">${esc(String(v))}</b>` : ''}</span>`;
+            return `<span data-ws-slot="st-chk-${k}-${b++}" data-ws-shape="open" data-ws-graded="0" style="display:inline-flex;align-items:center;justify-content:center;width:${Number(f.boxMm) || 18}mm;height:${lineMm - 3}mm;border:1pt solid #000;border-radius:1mm;box-sizing:border-box">${v ? `<b data-ws-ink="solid">${esc(String(v))}</b>` : ''}</span>`;
         }).join('');
         return `<div class="mq-askline" style="height:${lineMm}mm;display:flex;align-items:flex-end;gap:2mm;font-size:var(--ws-digit)"><span style="display:contents">${parts}</span></div>`;
     }).join('')}</div>` : '');

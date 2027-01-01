@@ -269,7 +269,7 @@ export function intoAnswerColumn(html, extra) {
 const REDO = new Set(['seqstrip', 'count-row', 'cloze-bank']);
 // A template whose ink starts flush with its box (a count row's tiles) lifts the "<Name> wrote:" label a little more,
 // so the label's foot stays 2-4 mm over the ink (PT-ERR-4; ws-cell-checks PUPILTAG; lead order 5, 2026-11-13)
-const TAG_LIFT = { 'count-row': 0.5, 'function-table': 0.5 };
+const TAG_LIFT = { 'count-row': 0.5, 'function-table': 0.5, 'part-whole': 0.5 };
 // ... and a column multiplication's stack, whose carry boxes over the top number are its first ink, flush with the work's top
 // (lane lf-ops sizes fix 2026-11-20: mult_4by1_column Error analysis M, the label 1.8 mm over the boxes; ws-cell-checks PUPILTAG)
 // ... and an area model starts 3 mm under its box's top (the white over its part numbers), so its label comes 3 mm down (PUPILTAG, 6.4-6.9 mm)

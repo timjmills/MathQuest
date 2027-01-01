@@ -4232,7 +4232,7 @@ SKILL_OPTIONS['placevalue:flexible_partition'] = [
     },
     {
         ..._pvBand([99, 999, 9999, 99999, 999999], 99),
-        help: 'The biggest whole number on the page. Longer numbers end in zeros (6,450; 250,000), so the work is the split.',
+        help: 'The biggest whole number on the page. Longer numbers end in zeros, so the work is the split.',
     },
     {
         id: 'fpMove', label: 'How much moves', type: 'enum', default: 'one', group: 'difficulty',

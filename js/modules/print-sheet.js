@@ -4708,7 +4708,7 @@ const EARLIER_STEPS = Object.freeze({
     // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
     'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
     // (lane flexpart: listed just before it are the ten-times skills and comparing to 10,000,000; it builds on the standard split of a 2-digit number)
-    'placevalue:flexible_partition': [{ categoryId: 'placevalue', skillId: 'expand', opts: { band: 99 } }, { categoryId: 'placevalue', skillId: 'unit_form', opts: { band: 99 } }, { categoryId: 'composing', skillId: 'number_bonds' }],
+    'placevalue:flexible_partition': [{ categoryId: 'composing', skillId: 'number_bonds' }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 99 } }, { categoryId: 'placevalue', skillId: 'unit_form', opts: { band: 99 } }],
     'placevalue:flex_partition_1000': [{ categoryId: 'placevalue', skillId: 'flexible_partition' }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 999 } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
     'placevalue:flex_partition_10000': [{ categoryId: 'placevalue', skillId: 'flex_partition_1000', opts: { band: 999, fpHelp: 'none' } }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 9999 } }, { categoryId: 'placevalue', skillId: 'unit_form' }],
     'placevalue:flex_partition_million': [{ categoryId: 'placevalue', skillId: 'flex_partition_10000', opts: { band: 9999 } }, { categoryId: 'placevalue', skillId: 'expand', opts: { band: 99999 } }, { categoryId: 'placevalue', skillId: 'value' }],

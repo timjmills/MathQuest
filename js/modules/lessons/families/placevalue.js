@@ -282,7 +282,7 @@ export const ROUTINES = Object.freeze({
             kind: 'numbered steps with icons + a chant',
             why: 'The same four moves split a number of any size; the chant is the question pupils skip when they write only the ones.',
         },
-        practiceShapes: [[8, 2], [6, 2], [4, 2], [4, 1], [3, 1]],
+        practiceShapes: [[10, 2], [8, 2], [6, 2], [4, 2], [5, 1], [4, 1], [3, 1]],
     },
 });
 
