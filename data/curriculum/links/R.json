@@ -380,22 +380,19 @@
   },
   "R.B3.S1": {
    "title": "Find 1, 2 and 3",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:count_objects",
      "opts": {
-      "band": 5,
+      "only": "1-3",
       "objects": "pictures"
-     },
-     "missing": "groups of 1-3 only (band 5 deals 4 and 5 in most items)"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "finding groups of exactly 1, 2 and 3 (the smallest band is 5)",
-   "build": [
-    "band_3"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "comparing:classify_count",
@@ -435,17 +432,16 @@
     {
      "key": "counting:count_objects",
      "opts": {
-      "band": 5,
+      "only": "1-3",
       "objects": "dice"
      },
-     "missing": "recognising 1-3 at a glance; band 5 also deals 4 and 5"
+     "missing": "recognising 1, 2 and 3 at a glance: the dice dots are counted, not seen for a moment"
     }
    ],
    "verdict": "partial",
    "missing": "perceptual subitising of 1, 2 and 3 (seen, not counted)",
    "build": [
-    "subitise",
-    "band_3"
+    "subitise"
    ],
    "pre": [
     {
@@ -481,21 +477,18 @@
   },
   "R.B3.S3": {
    "title": "Represent 1, 2 and 3",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:ten_frame_build",
      "opts": {
-      "band": 5
-     },
-     "missing": "1-3 only (band 5 deals 4 and 5)"
+      "only": "1-3"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "representing 1, 2 and 3 only",
-   "build": [
-    "band_3"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_objects",
@@ -654,21 +647,18 @@
   },
   "R.B3.S6": {
    "title": "Composition of 1, 2 and 3",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:number_bonds",
      "opts": {
-      "band": 5
-     },
-     "missing": "whole 1 and a zero part never appear; band 5 deals wholes 2-5, mostly 4 and 5"
+      "only": "2-3"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "composition of 1, 2 and 3 only",
-   "build": [
-    "band_3"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_objects",
@@ -825,22 +815,19 @@
   },
   "R.B5.S1": {
    "title": "Find 4 and 5",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:count_objects",
      "opts": {
-      "band": 5,
+      "only": "4-5",
       "objects": "pictures"
-     },
-     "missing": "groups of exactly 4 and 5: band 5 deals 1-3 in 5 of 8 items"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "finding groups of exactly 4 and 5 (band 5 deals 1-5, mostly 1-3)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:ten_frame_build",
@@ -879,10 +866,10 @@
     {
      "key": "counting:count_objects",
      "opts": {
-      "band": 5,
+      "only": "4-5",
       "objects": "dice"
      },
-     "missing": "recognising 4 and 5 at a glance"
+     "missing": "recognising 4 and 5 at a glance: the dice dots are counted, not seen for a moment"
     }
    ],
    "verdict": "partial",
@@ -923,21 +910,18 @@
   },
   "R.B5.S3": {
    "title": "Represent 4 and 5",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:ten_frame_build",
      "opts": {
-      "band": 5
-     },
-     "missing": "4 and 5 only: band 5 builds 1-5, mostly 1-3"
+      "only": "4-5"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "representing exactly 4 and 5 (band 5 deals 1-5, mostly 1-3)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_objects",
@@ -1078,21 +1062,18 @@
   },
   "R.B5.S6": {
    "title": "Composition of 4 and 5",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:number_bonds",
      "opts": {
-      "band": 5
-     },
-     "missing": "the wholes 4 and 5 only (band 5 also deals wholes 2 and 3)"
+      "only": "4-5"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "the wholes 4 and 5 only (band 5 also deals wholes 2 and 3)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_objects",
@@ -1121,7 +1102,7 @@
     "band_3"
    ],
    "related": [],
-   "note": "band 5 deals wholes 2-5; never 1 and never a zero part. A numeral bond, no pictured parts. Related: none; the candidate links are make_ten (it deals numbers to 10, past this step (5)); number_families_add (it is a symbol equation or number line, not a Reception response); number_bonds (a direct skill here); add_three (a three-addend sum (1.OA.A.2)); add_20_no_regroup (it is a symbol equation or number line, not a Reception response)."
+   "note": "Never a zero part. A numeral bond, no pictured parts. Related: none; the candidate links are make_ten (it deals numbers to 10, past this step (5)); number_families_add (it is a symbol equation or number line, not a Reception response); number_bonds (a direct skill here); add_three (a three-addend sum (1.OA.A.2)); add_20_no_regroup (it is a symbol equation or number line, not a Reception response)."
   },
   "R.B5.S7": {
    "title": "Composition of 1 - 5",
@@ -1764,22 +1745,19 @@
   },
   "R.B9.S1": {
    "title": "Find 6, 7 and 8",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:count_objects",
      "opts": {
-      "band": 10,
+      "only": "6-8",
       "objects": "frame"
-     },
-     "missing": "groups of 6-8 only (band 10 deals 1-10)"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "finding groups of exactly 6, 7 and 8",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:ten_frame_build",
@@ -1821,21 +1799,18 @@
   },
   "R.B9.S2": {
    "title": "Represent 6, 7 and 8",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:ten_frame_build",
      "opts": {
-      "band": 10
-     },
-     "missing": "6-8 only (band 10 deals 1-10)"
+      "only": "6-8"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "representing 6, 7 and 8 only",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_objects",
@@ -2004,13 +1979,13 @@
     {
      "key": "composing:number_bonds",
      "opts": {
-      "band": 10
+      "only": "6-8"
      },
-     "missing": "wholes 6-8 only, pictured parts (band 10 deals wholes 2-10: in 192 items whole 2 once, 3-5 in 45, 6-10 in 146)"
+     "missing": "the two parts as pictures (the bond shows numbers only)"
     }
    ],
    "verdict": "partial",
-   "missing": "composition of 6, 7 and 8 only, with pictured parts",
+   "missing": "the two parts of 6, 7 and 8 as pictures (the bond shows numbers only)",
    "build": [
     "number_focus"
    ],
@@ -2497,22 +2472,19 @@
   },
   "R.B11.S1": {
    "title": "Find 9 and 10",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:count_objects",
      "opts": {
-      "band": 10,
+      "only": "9-10",
       "objects": "frame"
-     },
-     "missing": "groups of exactly 9 and 10: band 10 deals 1-10, mostly below 9"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "finding groups of exactly 9 and 10 (band 10 deals 1-10, mostly below 9)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:ten_frame_build",
@@ -2616,21 +2588,18 @@
   },
   "R.B11.S3": {
    "title": "Represent 9 and 10",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:ten_frame_build",
      "opts": {
-      "band": 10
-     },
-     "missing": "9 and 10 only: band 10 builds 1-10"
+      "only": "9-10"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "representing exactly 9 and 10 (band 10 builds 1-10, mostly below 9)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_objects",
@@ -3432,28 +3401,18 @@
   },
   "R.B13.S1": {
    "title": "Build numbers beyond 10 (10 -13)",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "composing:teen_compose",
      "opts": {
-      "band": 15
-     },
-     "missing": "10-13 only (band 15 deals 11-15)"
-    },
-    {
-     "key": "composing:ten_frame_build_teen",
-     "opts": {
-      "band": 15
-     },
-     "missing": "10-13 only (band 15 deals 11-15)"
+      "only": "11-13"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "building 10, 11, 12 and 13 only",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "counting:count_sequence",
@@ -3493,31 +3452,18 @@
   },
   "R.B13.S2": {
    "title": "Continue patterns beyond 10 (10-13)",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:count_sequence",
      "opts": {
-      "band": 20,
-      "dir": "forward"
-     },
-     "missing": "counting on in 10-13 (band 20 deals 1-20)"
-    },
-    {
-     "key": "counting:number_seq_fill",
-     "opts": {
-      "step": 1,
-      "dir": "forward",
-      "range": 20
-     },
-     "missing": "tracks inside 10-13"
+      "only": "10-13"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "continuing the count 10, 11, 12, 13 only",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:teen_compose",
@@ -3560,9 +3506,9 @@
     {
      "key": "composing:teen_compose",
      "opts": {
-      "band": 19
+      "only": "14-19"
      },
-     "missing": "20 as two tens; 11-13 also appear"
+     "missing": "20 as two full tens (the page stops at 19)"
     },
     {
      "key": "composing:ten_frame_build_teen",
@@ -3573,7 +3519,7 @@
     }
    ],
    "verdict": "partial",
-   "missing": "14 to 20, with 20 as two full tens (the band stops at 19 and starts at 11)",
+   "missing": "20 as two full tens (the pages stop at 19)",
    "build": [
     "number_focus",
     "teen_structure"
@@ -3632,31 +3578,19 @@
   },
   "R.B13.S4": {
    "title": "Continue patterns beyond 10 (14-20)",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "counting:count_sequence",
      "opts": {
-      "band": 20,
+      "only": "14-20",
       "dir": "forward"
-     },
-     "missing": "14-20 only: band 20 asks after 4, 6, 8 (5 of 8 below 14)"
-    },
-    {
-     "key": "counting:number_seq_fill",
-     "opts": {
-      "step": 1,
-      "dir": "forward",
-      "range": 20
-     },
-     "missing": "tracks inside 14-20: range 20 deals tracks from 1 (6 of 8 below 14)"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "continuing the count 14, 15 … 20 only (the band and the tracks start from 1)",
-   "build": [
-    "number_focus"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "composing:teen_compose",

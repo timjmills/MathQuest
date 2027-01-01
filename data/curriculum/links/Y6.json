@@ -111,9 +111,9 @@
    "partial": [
     {
      "key": "placevalue:pv_digit_drag",
-     "missing": "numbers with a millions digit (the band stops at 999,999)",
+     "missing": "a chart with the millions, thousands and ones grouped: each place has its own column, but no group heading",
      "opts": {
-      "band": 999999
+      "band": 9999999
      }
     },
     {
@@ -125,7 +125,7 @@
     }
    ],
    "verdict": "partial",
-   "missing": "representing and partitioning 7-digit numbers (1,000,000 to 9,999,999) in a place-value chart with a Millions period",
+   "missing": "writing a 7-digit number in expanded form (that skill stops at 999,999), and a place-value chart with a Millions group",
    "build": [
     "big_numbers",
     "vis_pv_bands_millions"
@@ -183,14 +183,14 @@
      "why": "compare 7-digit numbers from the millions place (Y6.B1.S6)"
     }
    ],
-   "note": "Partial, not gap: the method (chart, partition) is taught to 999,999; only the millions period is missing.",
+   "note": "Partial: numbers to 9,999,999 are written in a place-value chart from expanded form; expanded form itself stops at 999,999.",
    "envision": [
     {
      "proposal": "big_numbers",
      "name": "Numbers to 10,000,000 (option)",
      "kind": "option on placevalue:pv_digit_drag",
      "teaches": "reading, writing, partitioning, comparing and placing numbers to ten million",
-     "closes": "representing and partitioning 7-digit numbers (1,000,000 to 9,999,999)",
+     "closes": "writing a 7-digit number in expanded form (that skill stops at 999,999)",
      "representation": "band 9,999,999 on pv_digit_drag, number_word_names, compare and the number-line proposal"
     },
     {
@@ -198,7 +198,7 @@
      "name": "Widen Place Value to 7 Digits (millions)",
      "kind": "visual option on placevalue:place_value_disks, placevalue:pv_disks_build, placevalue:compare",
      "teaches": "read, build and partition 7-digit numbers in a place-value chart with a Millions period (commas in threes)",
-     "closes": "in a place-value chart with a Millions period",
+     "closes": "a place-value chart with a Millions group",
      "representation": "place-value chart with a Millions | Thousands | Ones period head, digit slots"
     }
    ]
@@ -209,22 +209,22 @@
    "partial": [
     {
      "key": "placevalue:number_word_names",
-     "missing": "7-digit numbers and the word \"million\" (the band stops at 999,999)",
+     "missing": "writing the words: the pupil chooses the word name from four",
      "opts": {
-      "band": 999999
+      "band": 9999999
      }
     },
     {
      "key": "placevalue:pv_digit_drag",
-     "missing": "7-digit numbers read from words (the band stops at 999,999)",
+     "missing": "a chart with the millions, thousands and ones grouped",
      "opts": {
       "source": "word",
-      "band": 999999
+      "band": 9999999
      }
     }
    ],
    "verdict": "partial",
-   "missing": "reading and writing numbers from 1,000,000 to 10,000,000 in words and numerals, with commas in threes",
+   "missing": "writing a 7-digit number in words (the pupil chooses the word name from four), and a place-value chart with a Millions group",
    "build": [
     "big_numbers",
     "vis_pv_bands_millions"
@@ -282,7 +282,7 @@
      "name": "Numbers to 10,000,000 (option)",
      "kind": "option on placevalue:pv_digit_drag",
      "teaches": "reading, writing, partitioning, comparing and placing numbers to ten million",
-     "closes": "reading and writing numbers from 1,000,000 to 10,000,000 in words and numerals",
+     "closes": "writing a 7-digit number in words (the pupil chooses the word name from four)",
      "representation": "band 9,999,999 on pv_digit_drag, number_word_names, compare and the number-line proposal"
     },
     {
@@ -290,7 +290,7 @@
      "name": "Widen Place Value to 7 Digits (millions)",
      "kind": "visual option on placevalue:place_value_disks, placevalue:pv_disks_build, placevalue:compare",
      "teaches": "read, build and partition 7-digit numbers in a place-value chart with a Millions period (commas in threes)",
-     "closes": "with commas in threes (the Millions period of the chart)",
+     "closes": "a place-value chart with a Millions group",
      "representation": "place-value chart with a Millions | Thousands | Ones period head, digit slots"
     }
    ]
@@ -383,10 +383,10 @@
    "partial": [
     {
      "key": "number_sense:place_on_number_line",
-     "missing": "lines between hundred-thousands and millions: its widest line spans one thousand and its numbers stop at 10,000",
+     "missing": "reading a number at an arrow, and estimating on a line with only the ends marked",
      "opts": {
-      "span": 1000,
-      "band": 10000
+      "span": 1000000,
+      "band": 10000000
      }
     },
     {
@@ -395,7 +395,7 @@
     }
    ],
    "verdict": "partial",
-   "missing": "reading, placing and estimating 6- and 7-digit numbers on number lines to 10,000,000",
+   "missing": "reading a number at an arrow and estimating with only the ends marked, on lines to 10,000,000",
    "build": [
     "nl_20",
     "big_numbers"

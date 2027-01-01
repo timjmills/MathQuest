@@ -3801,9 +3801,9 @@
     {
      "key": "multiplication:mult_placeholder_zero",
      "opts": {
-      "tiles": 32
+      "tiles": 42
      },
-     "missing": "4-digit × 2-digit worked to the end: top number stops at 3 digits and only the placeholder is asked"
+     "missing": "a 4-digit by 2-digit multiplication worked to the end: only the zero that starts the second row is asked"
     }
    ],
    "verdict": "partial",

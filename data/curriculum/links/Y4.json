@@ -1339,18 +1339,19 @@
   },
   "Y4.B2.S3": {
    "title": "Add two 4-digit numbers - one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "addition:add_10k_regroup",
-     "missing": "generated items mix one and several exchanges and include 3-digit + 3-digit (868 + 697)"
+     "opts": {
+      "lengths": "same",
+      "exchanges": "one"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item has exactly one exchange (in any one column)",
-   "build": [
-    "exchange_count_add"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "addition:add_10k_no_regroup",
@@ -1384,32 +1385,23 @@
      "why": "word problems with 4-digit sums"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "exchange_count_add",
-     "name": "How Many Exchanges? Addition (option)",
-     "kind": "option on addition:add_10k_regroup",
-     "teaches": "set exchanges \"exactly one\": add two 4-digit numbers in columns where exactly one column exchanges",
-     "closes": "a page where every item has exactly one exchange (in any one column)",
-     "representation": "the existing stack cell with regroup boxes (structural, every level)"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S4": {
    "title": "Add two 4-digit numbers - more than one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "addition:add_10k_regroup",
-     "missing": "generated items mix one and several exchanges (8,357 + 484 has two, 1,678 + 235 has two, 4,678 + 4,813 three)"
+     "opts": {
+      "lengths": "same",
+      "exchanges": "more"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item has two or more exchanges (including a chain such as 2,999 + 1)",
-   "build": [
-    "exchange_count_add"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "addition:add_10k_regroup",
@@ -1446,17 +1438,7 @@
      "why": "word problems"
     }
    ],
-   "note": "Existing tag lists add_10k_regroup as full for S3 and S4; it is partial for both until the exchange-count option exists.",
-   "envision": [
-    {
-     "proposal": "exchange_count_add",
-     "name": "How Many Exchanges? Addition (option)",
-     "kind": "option on addition:add_10k_regroup",
-     "teaches": "set exchanges \"two or more\": add two 4-digit numbers in columns with two or more exchanges, including a chain (2,999 + 1,001)",
-     "closes": "a page where every item has two or more exchanges (including a chain such as 2,999 + 1)",
-     "representation": "the existing stack cell with regroup boxes (structural, every level)"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S5": {
    "title": "Subtract two 4-digit numbers - no exchange",
@@ -1503,18 +1485,19 @@
   },
   "Y4.B2.S6": {
    "title": "Subtract two 4-digit numbers - one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "subtraction:sub_10k_regroup",
-     "missing": "items cannot be held to exactly ONE exchange"
+     "opts": {
+      "lengths": "same",
+      "exchanges": "one"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item has exactly one exchange",
-   "build": [
-    "exchange_count_sub"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "subtraction:sub_10k_no_regroup",
@@ -1548,39 +1531,23 @@
      "why": "word problems"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "exchange_count_sub",
-     "name": "How Many Exchanges? Subtraction (option)",
-     "kind": "option on subtraction:sub_10k_regroup",
-     "teaches": "set exchanges \"exactly one\": subtract two 4-digit numbers in columns where exactly one column exchanges",
-     "closes": "a page where every item has exactly one exchange",
-     "representation": "the existing stack cell with exchange boxes"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S7": {
    "title": "Subtract two 4-digit numbers - more than one exchange",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "subtraction:sub_10k_regroup",
-     "missing": "generated items mix one and several exchanges (5,710 − 2,907 has one, 4,266 − 2,398 three); a page cannot be held to two or more"
-    },
-    {
-     "key": "subtraction:sub_across_zeros",
-     "missing": "generated: only exchanges across zeros, and half the items are 3- or 2-digit (900 − 205, 700 − 515, 100 − 29)",
      "opts": {
-      "band": 10000
+      "lengths": "same",
+      "exchanges": "more"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page where every item is two 4-digit numbers with two or more exchanges, including numbers without zeros (5,342 − 2,868)",
-   "build": [
-    "exchange_count_sub"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "subtraction:sub_10k_regroup",
@@ -1621,17 +1588,7 @@
      "why": "a mental alternative (Y4.B2.S8)"
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "exchange_count_sub",
-     "name": "How Many Exchanges? Subtraction (option)",
-     "kind": "option on subtraction:sub_10k_regroup",
-     "teaches": "set exchanges \"two or more\": subtract two 4-digit numbers with two or more exchanges, with and without zeros (5,342 − 2,868; 4,003 − 1,467)",
-     "closes": "a page where every item is two 4-digit numbers with two or more exchanges, including numbers without zeros (5,342 − 2,868)",
-     "representation": "the existing stack cell with exchange boxes"
-    }
-   ]
+   "note": ""
   },
   "Y4.B2.S8": {
    "title": "Efficient subtraction",

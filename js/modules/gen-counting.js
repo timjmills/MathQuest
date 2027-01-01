@@ -36,7 +36,7 @@ import { dealIndex, freshDeal, pageConstant, blockPermutation } from './page-dea
 import { randInt, shuffle, pick } from './utils.js';
 import { MONO, MONO_STROKE } from './design-tokens.js';
 import { k2Twin, K2_SHAPES } from './sheet/index.js';
-import { optionsFor } from './skill-options.js';
+import { optionsFor, onlyRange } from './skill-options.js';
 import { fadeRung } from './sheet/index.js';
 import { onNewPage } from './page-deal.js';
 import { chartSheet, chartGapCap, CHART_TILES_DEFAULT, chartEdge, chartPageGrid, chartPiece, chartPrior, sentencePlan, chartPageGridMax, chartAsked, chartLesson, chartPart } from './chart-giveaway.js';
@@ -196,6 +196,15 @@ const _kPerm = {};
 function _kDealShuffled(n) {
     if (_kAt === 0 || !_kPerm[n]) _kPerm[n] = shuffle(Array.from({ length: n }, (_, i) => i));
     return _kPerm[n][((_kAt % n) + n) % n];
+}
+/**
+ * One of a few numbers ("only 6, 7 and 8"), each once per block. The block number shifts the start, so a number is not tied
+ * to the form dealt beside it (three wholes and three places for the gap: 8 always had its second part missing).
+ */
+function _kDealFew(n) {
+    if (_kAt === 0 || !_kPerm[n]) _kPerm[n] = shuffle(Array.from({ length: n }, (_, i) => i));
+    const at = Math.max(0, _kAt);
+    return _kPerm[n][(at + Math.floor(at / n)) % n];
 }
 
 /**
@@ -517,7 +526,8 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // a page spreads it instead of rolling six numbers that may repeat.
         // P11: "Count to" 5 / 10 / 20 (20 is the stand-alone default).
         const band = Number(_kOpt('band')) || 20;
-        const count = band <= 5 ? 1 + _kDealShuffled(5)
+        const only = onlyRange(_kOpt('only'));
+        const count = only ? only[0] + _kDealFew(only[1] - only[0] + 1) : band <= 5 ? 1 + _kDealShuffled(5)
             : band <= 10 ? ((_kAt % 10 === 9) ? rng(1, 2) : 3 + _kDealShuffled(8))
                 : (_kAt % 10 === 9) ? rng(1, 2) : 3 + _kDealShuffled(18);
         const objects = _kOpt('objects') || 'shapes';
@@ -544,7 +554,7 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         if (layout === 'line' || layout === 'scattered') _coPayload.layout = layout;
         if (layout === 'scattered' && objects !== 'frame' && objects !== 'dice') _coPayload.pos = _kScatter(count, rng);
         const lvl = _kLevel(1);
-        if (lvl >= 2) _coPayload.track = band;          // a number track 1..band to point along (hint)
+        if (lvl >= 2) _coPayload.track = only ? (only[1] <= 5 ? 5 : 10) : band;          // a number track 1..band to point along (hint)
         if (lvl >= 3) _coPayload.traced = true;         // the answer written in grey to trace
         q.supportLevel = lvl;
         _kSetCell(q, 'counters', _coPayload);
@@ -562,25 +572,27 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // P11: "Which number" (after / before / all three) and "Count to" (10 / 20 / 100).
         const _csDir = _kOpt('dir');
         const form = _csDir === 'forward' ? 'after' : _csDir === 'back' ? 'before' : FORMS[_kDeal(3)];
+        const _csOnly = onlyRange(_kOpt('only'));          // every number asked about, and its answer, is in the group
         const _csTop = Number(_kOpt('band')) || 20;
         let answer, questionText, blankPos, anchor;
         if (form === 'after') {
             // num 3..19 keeps the whole five-box window inside 0..20 without clamping.
-            anchor = rng(3, _csTop - 1);
+            anchor = _csOnly ? _csOnly[0] + _kDealFew(_csOnly[1] - _csOnly[0]) : rng(3, _csTop - 1);
             answer = anchor + 1;
             questionText = `What number comes after ${anchor}?`;
             blankPos = 4;
         } else if (form === 'before') {
-            anchor = rng(1, _csTop - 3);
+            anchor = _csOnly ? _csOnly[0] + 1 + _kDealFew(_csOnly[1] - _csOnly[0]) : rng(1, _csTop - 3);
             answer = anchor - 1;
             questionText = `What number comes before ${anchor}?`;
             blankPos = 0;
         } else {
-            answer = rng(2, _csTop - 2);
+            answer = _csOnly ? _csOnly[0] + 1 + _kDealFew(_csOnly[1] - _csOnly[0] - 1) : rng(2, _csTop - 2);
             questionText = `What number goes between ${answer - 1} and ${answer + 1}?`;
             blankPos = 2;
         }
-        const start = answer - blankPos;
+        // (the five-box path stays in the group too; a group of four starts one box early: 9 to 13)
+        const start = _csOnly ? Math.max(Math.min(answer - blankPos, _csOnly[1] - 4), Math.min(_csOnly[0], _csOnly[1] - 4)) : answer - blankPos;
         const pathNums = [0, 1, 2, 3, 4].map(i => start + i);
 
         const boxW = 54, boxH = 46, gap = 8, pad = 6;
@@ -858,8 +870,17 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         const _nbU = { answer: 'whole', first: 'A', second: 'B' }[_kOpt('unknown')];
         const unknown = _nbU || ['A', 'B', 'whole'][_kDeal(3)];
         const _nbTop = Number(_kOpt('band')) || 10;
+        const _nbOnly = onlyRange(_kOpt('only'));
         let total, partA, partB, answer;
-        if (unknown === 'whole') {
+        if (_nbOnly) {
+            // Only these wholes: the whole is dealt, then its parts (never 0), so 6, 7 and 8 come equally often.
+            total = _nbOnly[0] + _kDealFew(_nbOnly[1] - _nbOnly[0] + 1);
+            // (each whole comes once per block, so the block number walks its splits: 1 + 7, 2 + 6 ...)
+            if (_kAt === 0 || !_kPerm[`s${total}`]) _kPerm[`s${total}`] = shuffle(Array.from({ length: total - 1 }, (_, i) => i + 1));
+            partA = _kPerm[`s${total}`][Math.floor(Math.max(0, _kAt) / (_nbOnly[1] - _nbOnly[0] + 1)) % (total - 1)];
+            partB = total - partA;
+            answer = unknown === 'whole' ? total : unknown === 'A' ? partA : partB;
+        } else if (unknown === 'whole') {
             total = 3 + _kDealShuffled(_nbTop - 2);       // 3..10: a whole of 2 is only 1 + 1
             partA = rng(1, total - 1);
             partB = total - partA;
@@ -937,7 +958,9 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
     // ========================================
     else if (mappedSkill === "teen_compose") {
         // "Teen numbers to" 15 keeps the loose ones to one row of five (option-panel round 3).
-        const ones = 1 + _kDeal(Number(_kOpt('band')) === 15 ? 5 : 9);   // 1..9 -> 11..19 (or 11..15)
+        const _tcOnly = onlyRange(_kOpt('only'));
+        const ones = _tcOnly ? _tcOnly[0] - 10 + _kDealFew(_tcOnly[1] - _tcOnly[0] + 1)
+            : 1 + _kDeal(Number(_kOpt('band')) === 15 ? 5 : 9);   // 1..9 -> 11..19 (or 11..15)
         const teen = 10 + ones;
         const askTotal = _kDeal(2) === 1;
 
@@ -1504,7 +1527,8 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
         // P10 (critic, regrade 2026-09-25): the kit's `tenframe` cell — the target printed big
         // beside a 55 x 22 mm frame of 11 mm cells (the RP-10 "pupil draws counters" size), and
         // the cell is sized to that frame, never a frame at the top of a half-empty cell.
-        const target = 1 + _kDealShuffled(Number(_kOpt('band')) === 5 ? 5 : 10);  // 1..10 (P11: or 1..5), shuffled
+        const _tfOnly = onlyRange(_kOpt('only'));
+        const target = _tfOnly ? _tfOnly[0] + _kDealFew(_tfOnly[1] - _tfOnly[0] + 1) : 1 + _kDealShuffled(Number(_kOpt('band')) === 5 ? 5 : 10);  // 1..10 (P11: or 1..5), shuffled
         q.text = `Build ${target} on the ten frame.`;
         q.printText = `Draw counters to show the number.`;
         q.target = target;
@@ -1755,20 +1779,21 @@ export function generateCountingQuestion(q, mappedSkill, helpers) {
     // ========================================
     else if (mappedSkill === "number_seq_fill") {
         const range = Number(state.range) || 100;
-        const cap = Math.max(10, Math.min(range, 999));
-        const steps = cap < 20 ? [1] : cap <= 20 ? [1, 2] : cap <= 100 ? [1, 2, 5, 10] : [2, 5, 10, 100];
+        const _sfStep = Number(_kOpt('step'));
+        const _sfOnly = _sfStep === 10 ? null : onlyRange(_kOpt('only'));   // (the whole track stays inside the group)
+        const cap = _sfOnly ? _sfOnly[1] : Math.max(10, Math.min(range, 999));
+        const steps = _sfOnly ? [1, 2, 5] : cap < 20 ? [1] : cap <= 20 ? [1, 2] : cap <= 100 ? [1, 2, 5, 10] : [2, 5, 10, 100];
         const LEN = 5;
         // P11: "Count by" fixes the step and "Direction" the way the track runs; the defaults deal both.
-        const _sfStep = Number(_kOpt('step'));
         const step = [1, 2, 5, 10].includes(_sfStep) ? _sfStep : steps[_kDeal(steps.length)];
         const _sfDir = _kOpt('dir');
         const down = _sfDir === 'forward' ? false : _sfDir === 'back' ? true : _kDeal(4) === 3;
         const span = step * (LEN - 1);
-        const lo = step >= 10 ? 1 : (step === 1 ? 0 : 1);
+        const lo = _sfOnly ? _sfOnly[0] : step >= 10 ? 1 : (step === 1 ? 0 : 1);
         let start;
         if (step >= 5 && _kDeal(2) === 0) {
             // on the decade / on the step (5, 10, 15 ... or 20, 30, 40 ...)
-            start = step * rng(1, Math.max(1, Math.floor((cap - span) / step)));
+            start = step * rng(_sfOnly ? Math.ceil(lo / step) : 1, Math.max(1, Math.floor((cap - span) / step)));
         } else {
             start = rng(lo, Math.max(lo, cap - span));
         }

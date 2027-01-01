@@ -30,7 +30,7 @@ import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
 const generateQuestionFor = (req) => configuredItem(_generateQuestionFor(req), req && req.category);
-import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop } from './skill-options.js';
+import { levelSetLabel, factSetTitle, optionsFor, normalizeOptions, numberLineFits, divFactsMaxDividend, DIV_ARRAY_MAX, optsForRole, factTableTop, numbersTitle } from './skill-options.js';
 import { mergedSkillFor } from './skill-aliases.js';
 import { mergedLine } from './refline-screen.js';
 import { opsRoutedSkill } from './gen-operations.js';
@@ -2960,6 +2960,8 @@ function optionTitleBase(sk, baseICan) {
 function optionTitle(sk, baseICan) {
     // (lane lf-ops critic r1 D-CB-2, count-row card §9 Q6: the 15-jump row no longer adds "(15 jumps)" - an option value is
     // never part of the I Can line)
+    // (a page kept to one group of numbers, or to one number length, is named by it: "I Can count groups of 6, 7 and 8")
+    try { const t = numbersTitle(sk.categoryId, sk.skillId, sk.opts || {}); if (t) return t; } catch (e) { /* the skill's own title */ }
     return optionTitleBase(sk, baseICan);
 }
 

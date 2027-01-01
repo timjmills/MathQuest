@@ -1251,11 +1251,12 @@ function words999(n) {
     if (r) out.push(r < 20 ? ONES_W[r] : TENS_W[Math.floor(r / 10)] + (r % 10 ? `-${ONES_W[r % 10]}` : ''));
     return out.join(' ');
 }
-/** The word name of a whole number below a million ("forty thousand, three hundred six"). */
+/** The word name of a whole number below a thousand million ("forty thousand, three hundred six"). */
 export function numberWords(n) {
     if (n === 0) return 'zero';
-    const th = Math.floor(n / 1000), r = n % 1000;
+    const mil = Math.floor(n / 1e6), th = Math.floor(n / 1000) % 1000, r = n % 1000;
     const out = [];
+    if (mil) out.push(`${words999(mil)} million`);
     if (th) out.push(`${words999(th)} thousand`);
     if (r) out.push(words999(r));
     return out.join(', ');
@@ -1280,7 +1281,7 @@ function genDigitChart(q, skill, o) {
     q.places = places;
     q.ans = n;
     q.answerType = 'pv-digit-drag';
-    q.hint = source === 'word' ? 'Write the thousands first, then the hundreds, tens and ones. A place with nothing gets a 0.'
+    q.hint = source === 'word' ? `Write the ${n >= 1e6 ? 'millions' : 'thousands'} first, then the ${n >= 1e6 ? 'thousands, ' : ''}hundreds, tens and ones. A place with nothing gets a 0.`
         : 'Each part goes in its own place. A place with no part gets a 0.';
     q.skillLabel = 'Place-Value Chart';
     q.printFormat = 'pv-cell';
@@ -1598,7 +1599,8 @@ function genPlaceOnLine(q, skill, o) {
     const P = Number(o.span) || 10;
     const cap = capOf('number_sense', skill, o, P * 10);
     const tick = P / 10;
-    const lo = randInt(1, Math.max(1, Math.floor(cap / P) - 1)) * P;
+    // (a line to 50 may start at 0: 0 to 10 is part of it)
+    const lo = randInt(cap <= 50 ? 0 : 1, Math.max(1, Math.floor(cap / P) - 1)) * P;
     // A tick inside the line, never an end; halfway is dealt one item in six.
     const k = slot(6) === 1 ? 5 : randInt(1, 9);
     const n = lo + k * tick;
