@@ -83,7 +83,7 @@ export function grid(cells, { cols, rows, labels = 'none', start = 1, cls = '', 
     // own framed strip - never as empty space inside the cells. Only with a fixed height.
     const Hmm = parseFloat(height);
     if (rowGap > 0 && r > 1 && Number.isFinite(Hmm)) {
-        const fr = /repeat\(/.test(rowsTpl || 'repeat(') ? Array(r).fill(1) : String(rowsTpl).split(/\s+/).map((t) => parseFloat(t) || 1);
+        const fr = /repeat\(/.test(rowsTpl || 'repeat(') ? Array(r).fill(1) : String(rowsTpl).split(/\s+/).map((t) => parseFloat(t.replace('minmax(0,', '')) || 1);
         const sum = fr.reduce((a, b) => a + b, 0);
         const inner = Hmm - rowGap * (r - 1);
         const rowsHtml = [];

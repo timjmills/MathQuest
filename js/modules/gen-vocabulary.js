@@ -268,12 +268,17 @@ function _genMatch(q, pool, grade, domain) {
     q.vocabMode = mode;
 }
 
+// The first n cards whose word (or definition) differs: a pool of several grades holds "Product" more than once.
+function firstDistinct(cards, key, n) {
+    return cards.filter((c, i) => cards.findIndex(d => d[key] === c[key]) === i).slice(0, n);
+}
+
 // ---------- variant: multiple choice — definition shown, pick the word ----------
 
 function _genMcDefToWord(q, pool, grade, domain) {
     const correct = pick(pool);
     const distractorPool = pool.filter(c => c.id !== correct.id && c.word !== correct.word);
-    const wrongs = shuffle(distractorPool).slice(0, 3);
+    const wrongs = firstDistinct(shuffle(distractorPool), 'word', 3);
     if (wrongs.length < 3) { _genMatch(q, pool, grade, domain); return; }
 
     const options = shuffle([correct.word, ...wrongs.map(c => c.word)]);
@@ -296,7 +301,7 @@ function _genMcWordToDef(q, pool, grade, domain) {
         c.id !== correct.id &&
         c.definition !== correct.definition
     );
-    const wrongs = shuffle(distractorPool).slice(0, 3);
+    const wrongs = firstDistinct(shuffle(distractorPool), 'definition', 3);
     if (wrongs.length < 3) { _genMatch(q, pool, grade, domain); return; }
 
     const options = shuffle([correct.definition, ...wrongs.map(c => c.definition)]);
@@ -360,7 +365,7 @@ function _genPictureToWord(q, pool, grade, domain) {
     if (!visualHtml) { _genMatch(q, pool, grade, domain); return; }
 
     const distractorPool = pool.filter(c => c.id !== correct.id && c.word !== correct.word);
-    const wrongs = shuffle(distractorPool).slice(0, 3);
+    const wrongs = firstDistinct(shuffle(distractorPool), 'word', 3);
     if (wrongs.length < 3) { _genMatch(q, pool, grade, domain); return; }
 
     const options = shuffle([correct.word, ...wrongs.map(c => c.word)]);

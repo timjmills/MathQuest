@@ -213,7 +213,11 @@ export const MULTI_KEYS = Object.freeze({
     patTask: '4U',       // the task: parity / feature / truefalse (notice), next / rule / far (growing)
     patShow: '4V',       // the fading hint: factor labels, the printed numbers / row, the counts of Terms 1-3
     growShape: '4W',     // growing_shape_patterns: dots / squares / mixed
-    // NEXT FREE IN 4P-4Z: 4X (lane A/B fixers take 4Z downwards).
+    // lane lf-algebra (2026-11-20): multiplication:multiply_three_numbers (multiply-three card)
+    mtForm: '4X',        // the task: solve / both (two groupings) / missing (a factor)
+    mtPair: '4Y',        // the easy pair: ten (2 and 5) / any (a known fact)
+    mtBracket: '4Z',     // the printed bracket (the hint that fades) on / off
+    // 4P-4Z is full.
 
     // Block 5 — P12 (were "XA"–"XM" before any of them shipped)
     members: '5A',       // mixed pools: which member skills / categories the pool draws from
@@ -233,7 +237,8 @@ export const MULTI_KEYS = Object.freeze({
     // (Lane D 2026-10-16 had 5P / 5Q, which main gave to answerSlot / winRows; the port moved them to 5V / 5W.)
     amEdges: '5V',       // area models: the numbers around the box given / pupil writes them / mixed (2026-10-16)
     amForm: '5W',        // area-model division: the problem shown as ÷ sign / long division / fraction (a set)
-    // NEXT FREE IN BLOCK 5: 5X (5P-5U are taken above: answerSlot, winRows, winCols, minFactor, ftTrap, ftFactors).
+    mtBand: '5X',        // multiply_three_numbers (lane lf-algebra 2026-11-20; 4P-4Z full): products within 30 / 60 / 100
+    // NEXT FREE IN BLOCK 5: 5Y (5P-5U are taken above: answerSlot, winRows, winCols, minFactor, ftTrap, ftFactors; 5X mtBand).
 
     // Block 6 — O2 easier / harder ladders (design/audit/OPTIONS-CRITIC-R2.md §5 #5, #13; 2026-09-25).
     // The other new ladders reuse `band` (B, a scalar: every number on the item, the answer too).
@@ -246,7 +251,12 @@ export const MULTI_KEYS = Object.freeze({
     // lane lf-placevalue compare-opts (2026-11-21): placevalue:compare's decimal places, a LEVEL SET (one tick = the digit,
     // several = "Y" + length-prefixed digits; skill-option-codec.js)
     dp: '6F',
-    // NEXT FREE IN BLOCK 6: 6G.
+    // lane lf-algebra (2026-11-20, mixed-partition card; the fractions sub-range 6C-6P): fractions:mixed_numbers_intro
+    mnTask: '6G',        // the task: partition (wholes + fraction) / ones (1 + 1 + fraction) / compose (write the mixed number)
+    mnDenoms: '6H',      // the denominators: halves and quarters / 2 to 8
+    mnWholes: '6J',      // the most wholes: 1 / 2 / 3 / 5
+    mnForm: '6K',        // the response form: the part-whole diagram / the equation frame
+    // NEXT FREE IN BLOCK 6: 6L.
     // Wave 1 lane A (sub-range 6X-6Z, pupil practice): the calculator button and the Skip rule.
     calculator: '6X',    // every skill: show the pupil a calculator button (default off)
     skipAfter: '6Y',     // every skill: wrong tries before Skip appears (default 5, 0 = off)
@@ -329,6 +339,13 @@ export const VALUE_TOKENS = Object.freeze({
     // lane lf-algebra (2026-11-07)
     patTask: Object.freeze({ parity: 'P', feature: 'F', truefalse: 'T', next: 'N', rule: 'R', far: 'X' }),
     growShape: Object.freeze({ dots: 'D', squares: 'S', mixed: 'M' }),
+    // lane lf-algebra (2026-11-20): multiply_three_numbers
+    mtForm: Object.freeze({ solve: 'S', both: 'B', missing: 'M' }),
+    mtPair: Object.freeze({ ten: 'T', any: 'A' }),
+    // lane lf-algebra (2026-11-20): fractions:mixed_numbers_intro
+    mnTask: Object.freeze({ partition: 'P', ones: 'O', compose: 'C', name: 'N' }),
+    mnDenoms: Object.freeze({ 'halves-quarters': 'H', 'to-8': 'E' }),
+    mnForm: Object.freeze({ diagram: 'D', eq: 'E' }),
     // lane lf-vocab (2026-11-07)
     vocabTask: Object.freeze({ match3: 'M', pick3: 'P' }),
     answerSlot: Object.freeze({ line: 'L', hto: 'H' }),
@@ -440,6 +457,8 @@ export const VALUE_TOKENS = Object.freeze({
         '1/2': 'B', '1/3': 'C', '1/4': 'D', '1/5': 'E', '1/6': 'G', '1/8': 'I', '1/10': 'J', '1/12': 'L', '0.1': 'M', '0.01': 'N' }),
     nlLabels: Object.freeze({ auto: 'A', all: 'L', 2: '2', 5: '5', 10: 'T', ends: 'E', none: 'N' }),
     nlMinor: Object.freeze({ auto: 'A', 0: '0', 2: '2', 4: '4', 5: '5', 10: 'T' }),
+    // lane lf-algebra (2026-11-20): growing_shape_patterns band default 'auto' (20, or 50 on the Term 10 task); numbers stay decimal
+    band: Object.freeze({ auto: 'A' }),
 });
 
 // Every member a numeric SET option takes on any skill, written as itself in base 36 (7 -> "7",
@@ -503,6 +522,12 @@ export const SCALAR_ONLY = Object.freeze({
     patShow: 'bool',
     // lane lf-placevalue compare-opts (2026-11-21): a level set of decimal places (0-3), written as digits
     dp: 'decimal',
+    // lane lf-algebra (2026-11-20)
+    mtBracket: 'bool', mtBand: 'decimal',
+    // lane lf-algebra lesson 7 r3: multi_step_word(_plain) choose the answer A-D
+    msChoose: 'bool',
+    // lane lf-algebra (2026-11-20): the most wholes, 1 / 2 / 3 / 5
+    mnWholes: 'decimal',
 });
 
 /**

@@ -48,7 +48,7 @@ export function prepare(it, info = {}) {
     // PT-TOF-2: a True statement needs no correction, so its key leaves the frame empty (critic r1/r2 R5: the key filled it,
     // telling the teacher to expect writing a pupil was never asked for); a False one writes the true answer there
     // (the frame is a sentence: its number carries the comma of the page's text, NUM-FMT)
-    if (place.kind === 'one') place.slots['tf-ans'] = run(place.slots['tf-ans']);
+    if (place.kind === 'one' && !place.boxes) place.slots['tf-ans'] = run(place.slots['tf-ans']);
     const frameKey = isFalse ? place.slots : Object.fromEntries(Object.keys(place.slots).map((k) => [k, '']));
     const key = slotKey(Object.assign({ 'tf-true': isFalse ? '' : '✓', 'tf-false': isFalse ? '✓' : '' }, frameKey), correct);
     // the short key's line (critic r1, B2): the judgement, then the answer the frame asks for
@@ -61,7 +61,45 @@ export function prepare(it, info = {}) {
     // a list's lines keep their handwriting width, so its stem is the short "Answer:" - "The answer is" wrapped a 5-part list
     // at L and cost the page an item (lf-roles critic r1 R3: follow_given_rule True or False? L 4 -> 3)
     const stem = eq || (place.kind === 'list' ? 'Answer: ' : 'The answer is ');
+    // (a mixed-number partition that reads its bars - frac-model task 'partition', compose / name, lf-algebra - at L: the diagram with
+    // its bars in one row under it on the left, the judgement and the frame beside it; with the frame under a stacked bar model an L
+    // page held one item and stood half white, PAGEFILL 48 %)
+    const pw = it.q && it.q.cell && it.q.cell.template === 'frac-model' ? it.q.cell.payload || {} : {};
+    const pwSide = pw.task === 'partition' && pw.model === 'bar' && pw.form !== 'eq' && place.kind === 'one';
+    // (two ways of a three-factor chain, one over the other - multiply_three_numbers mtForm 'both' - at L: the judgement and the two
+    // answers stand beside the chains, one item across; under them a second row missed the page and 47 % of it stood white, critic D16)
+    const ch = it.q && it.q.cell && it.q.cell.template === 'equation' ? it.q.cell.payload || {} : {};
+    const chainSide = !!ch.chain && ch.form === 'both' && place.kind === 'list';
+    // (critic r1 D5 / MN6: its answer is boxes 31 mm tall, so True / False stand one over the other and the frame beside them - under them
+    // the row cost the page its second row)
+    const judge = (c, st) => judgeGroup('tf-judge', `${checkLine('tf-true', 'True', c, key, { graded: false })}${checkLine('tf-false', 'False', c, key, { graded: false })}`, st ? `" style="${st}` : '');
+    const boxFrame = (c, stack) => `<div class="${isFalse ? '' : 'mq-tofblank '}${answerFrameCls(place)}" style="align-items:${stack ? 'flex-start' : 'center'};flex-direction:${stack ? 'column' : 'row'};gap:2mm 3mm;padding:0">`
+        + `<span>The answer is</span>${answerPlaceHtml(place, 'tf-ans', c, key)}</div>`;
     const render = (c, o = {}) => {
+        if (chainSide && c.size === 'L') {
+            const w = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false }, isFalse && wrong.slots ? { shownSlots: wrong.slots } : {}));
+            return `<div class="mq-judge mq-tf" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6mm;align-items:center">`
+                + `<div class="mq-judge-work">${w}</div><div style="display:flex;flex-direction:column;gap:12mm;min-width:0">`
+                + judgeGroup('tf-judge', `${checkLine('tf-true', 'True', c, key, { graded: false })}${checkLine('tf-false', 'False', c, key, { graded: false })}`)
+                + `<div class="${isFalse ? '' : 'mq-tofblank '}${answerFrameCls(place)}">${esc(stem)}${answerPlaceHtml(place, 'tf-ans', c, key)}</div></div></div>`;
+        }
+        if (place.boxes) {
+            const side = c.size === 'L' && pw.form !== 'eq';
+            const full = Number(o.cols) <= 1 || !Number(o.cols);
+            const wMm = pwSide ? 112 : 96;
+            const work = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false, ...(isFalse && wrong.slots ? { shownSlots: wrong.slots } : {}), payload: Object.assign({}, o.payload || {}, side && pwSide ? { _barsRow: 112 } : {}) }));
+            if (side && full) return `<div class="mq-judge mq-tf" style="grid-template-columns:${wMm}mm minmax(0,1fr);column-gap:4mm;align-items:center"><div class="mq-judge-work">${work}</div>`
+                + `<div style="display:flex;flex-direction:column;gap:6mm;min-width:0">${judge(c, 'flex-direction:row;gap:8mm;padding:0')}${boxFrame(c, true)}</div></div>`;
+            return `<div class="mq-judge mq-tf"><div class="mq-judge-work">${work}</div>`
+                + `<div style="display:flex;align-items:center;gap:${full ? 14 : 7}mm;padding-left:${full ? 8 : 2}mm">${judge(c, 'flex-direction:column;gap:4mm;padding:0')}${boxFrame(c, !full)}</div></div>`;
+        }
+        if (pwSide && c.size === 'L') {
+            const w = it.render(Object.assign({}, c, { state: 'blank' }), Object.assign({}, o, { shown, prompt: false, payload: Object.assign({}, o.payload || {}, { _barsRow: 112 }) }));
+            return `<div class="mq-judge mq-tf" style="grid-template-columns:112mm minmax(0,1fr);column-gap:6mm;align-items:center">`
+                + `<div class="mq-judge-work">${w}</div><div style="display:flex;flex-direction:column;gap:8mm;min-width:0">`
+                + judgeGroup('tf-judge', `${checkLine('tf-true', 'True', c, key, { graded: false })}${checkLine('tf-false', 'False', c, key, { graded: false })}`)
+                + `<div class="${isFalse ? '' : 'mq-tofblank '}${answerFrameCls(place, 56)}">${esc(stem)}${answerPlaceHtml(place, 'tf-ans', c, key)}.</div></div></div>`;
+        }
         // (EA-WORK-COHERENT, lf-ops sizes r2 / critic r1 F12: a False statement whose error names SEVERAL boxes - an area model's
         // parts and total - draws every box it names, so the work shows the error it claims, not the right part beside a short total)
         const multi = isFalse && wrong.slots && Object.keys(wrong.slots).length >= 2 ? { shownSlots: wrong.slots } : {};
@@ -82,7 +120,7 @@ export function prepare(it, info = {}) {
         render, key, measured: null, drawsAnswer: true,
         // The judgement column sits beside the work, so a cell is at most half the page wide; a
         // word problem or a wide picture keeps its own single column (PT-WPR-1).
-        footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(2, (it.footprint && it.footprint.maxCols) || 2) }),
+        footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: chainSide && info.size === 'L' ? 1 : Math.min(2, (it.footprint && it.footprint.maxCols) || 2) }),
         fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong: isFalse, frame: place.kind, ...(place.ring ? { ring: true } : {}), misconception: isFalse ? wrong.misconception || '' : '' },
         cellCls: [it.cellCls || '', 'mq-thinkcell'].join(' ').trim(),
     });

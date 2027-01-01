@@ -1,8 +1,8 @@
 {
-  "skills": 748,
-  "withPupil": 681,
+  "skills": 754,
+  "withPupil": 687,
   "byGroup": {
-    "difficulty": 1110,
+    "difficulty": 1125,
     "facts": 5
   },
   "byId": {
@@ -26,8 +26,13 @@
     "lengths": 10,
     "members": 56,
     "minFactor": 4,
+    "mnDenoms": 3,
+    "mnForm": 3,
+    "mnWholes": 3,
     "most": 5,
     "msOps": 7,
+    "mtBand": 3,
+    "mtPair": 3,
     "noon": 7,
     "op": 1,
     "order": 1,

@@ -1314,7 +1314,7 @@ function buildPlan(ctx) {
         add(gate('screen-slots', `ws-screen-slots --skills${ss.includes('--screen-digit') ? ' --screen-digit' : ''}`, scope, 'browser', 'ws-screen-slots', ss, { parse: PARSE.screenSlots, needFlags: ['skills'], expect: { skills: keys.length, hosts: 4 } }));
         add(gate('screen-answer', 'ws-screen-answer --skills', scope, 'browser', 'ws-screen-answer', ['--skills', keys.join(',')], { needFlags: ['skills'], expect: { mention: keys } }));
         // lf-ops div_facts screen critic r1 D1-D4: the screen supports are paper's (structure, cue size, one place a worksheet)
-        add(gate('screen-support-eq', 'ws-screen-support-eq --skills (SCREEN-SUPPORT-EQ, SCREEN-CUE-SIZE, SCREEN-SUPPORT-PLACE, ARRAY-ORIENT, ARRAY-DOT-MIN, ARRAY-CAPTION, SCREEN-ANSWER-PLACE)', scope, 'browser', 'ws-screen-support-eq', ['--skills', keys.join(',')], { needFlags: ['skills'], expect: { mention: keys }, missingMsg: 'ws-screen-support-eq is not in this tree' }));
+        add(gate('screen-support-eq', 'ws-screen-support-eq --skills (SCREEN-SUPPORT-EQ, SCREEN-CUE-SIZE, SCREEN-SUPPORT-PLACE, ARRAY-ORIENT, ARRAY-DOT-MIN, ARRAY-CAPTION, SCREEN-ANSWER-PLACE)', scope, 'browser', 'ws-screen-support-eq', ['--skills', keys.join(',')], { parse: PARSE.screenSupportEq, needFlags: ['skills'], expect: { mention: keys }, missingMsg: 'ws-screen-support-eq is not in this tree' }));
         // (lf-hosts 2026-11-13) the screen grades a word-work story's letter equation / estimate exactly as its paper key does
         if (skills.some((sk) => /^algebra:(multi_step_word(_plain)?|two_step_\w+)$/.test(sk.key))) {
             const ww = keys.filter((k) => /^algebra:(multi_step_word(_plain)?|two_step_\w+)$/.test(k));
@@ -1386,6 +1386,9 @@ function buildPlan(ctx) {
         // (chart_120 critic r1, 2026-11-13: + TF-FALSE, EA-PATTERN, STRIP-NUMBERS, SCORE-SLOTS on every scored role, and
         // CROSS-GIVEAWAY over the chart's band x grid values - `--variants`)
         add(gate('guided-echo', 'ws-guided-echo (GUIDED-MODEL-ECHO: no try repeats the Model; SCORE-SLOTS: Score = answer places on every scored role; TF-FALSE; EA-PATTERN; CROSS-GIVEAWAY incl. the screen worksheet / quiz deals; STRIP-NUMBERS; MODEL-STATE-MARKS; SAY-AGREE)', `${scope} × guided + scored roles + scripted model × M/L × 6 seeds + band x grid values + 20 screen deals`, 'browser', 'ws-guided-echo', ['--skills', keys.join(','), '--seeds', '6', '--variants'], { missingMsg: 'ws-guided-echo is not in this tree' }));
+        // ---- lf-algebra critic r1 (2026-12-31): the mixed-number partition's pages (MN1-MN8, D1-D13), three skills only
+        if (keys.some((k) => /^fractions:(mixed_numbers_intro|write_mixed_from_parts|name_mixed_from_model)$/.test(k))) add(gate('mixed-page', 'ws-mixed-page (WHOLE-BOX, BOXED-ANSWER, PAGE-HOLDS, TEACH-BARS, STRETCH-COUNT / -TABLE, FRACTION-ONCE, WHOLE-VARY, TAG-OVER, EA-TWO, EA-FIX, TITLE-FORM, WARM-DIFFER, PANELS, LABEL-PT, HINT-P1, CHECK-SEEN)', `${scope} × 10 roles × M/L × 5 seeds + option values + card 1280`, 'browser', 'ws-mixed-page', ['--skill', keys.join(',')], { missingMsg: 'ws-mixed-page is not in this tree' }));
+        if (keys.some((k) => /^(fractions:(mixed_numbers_intro|write_mixed_from_parts|name_mixed_from_model)|multiplication:(multiply_three_numbers|mult_three_\w+))$/.test(k))) add(gate('page-rules', 'ws-page-rules (FOOT-RULE, HEAD-CLEAR, CHECK-FOOT, EXAMPLE-SHOWN: the printed page)', `${scope} × 7 roles × M/L`, 'browser', 'ws-page-rules', ['--skill', keys.join(',')], { missingMsg: 'ws-page-rules is not in this tree' }));
         // ---- lane S1 (2026-10-24): dealer uniformity, and the lesson-data / option-help / wrong-answer-fit node rules
         add(gate('dealer-uniform', 'ws-dealer-uniform (120 seeded items: digits and values even, page caps, no pinned case position)', scope, 'node', 'ws-dealer-uniform', ['--skill', keys.join(',')], { parse: PARSE.dealerUniform, keys }));
         // ---- the visual-quality lane (2026-10-31, design/audit/VISUAL_QUALITY.md §4.2): the visual CHOICE rules VQ-REP,
@@ -1398,6 +1401,12 @@ function buildPlan(ctx) {
         // ---- SOL-TEXT (lf-placevalue 2026-11-20; HINT-NO-BLANK r3 R3-3 / R3-4): the Show Solution popup prints readable text:
         // no "[object" / undefined / NaN (SOL-OBJECT), and its "Problem:" line restates the question (SOL-PROBLEM)
         add(gate('solution-text', 'ws-solution-text (SOL-OBJECT: no [object / undefined / NaN in Show Solution; SOL-PROBLEM: the Problem line restates the question, no "? + ___"; SOL-DROPPED: broken branch lines the wrapper repairs, pinned)', `${scope} × 4 seeds`, 'browser', 'ws-solution-text', ['--skill', keys.join(',')], { missingMsg: 'ws-solution-text is not in this tree' }));
+        // ---- lane lf-algebra (2026-12-31, critic round 1 D1-D13): the item rules of "multiply three numbers" and its two presets
+        // (turn line only when it helps, no set twice on a page, products inside the band, two ways with different first products,
+        // the bracket on the easier / known pair, wrong work and open problems inside the skill). Default parse: its last line.
+        if (keys.some((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k))) {
+            add(gate('mult-three-unit', 'ws-mult-three-unit (multiply three numbers: item guards, bracket, words, warm-up, stretch)', scope, 'node', 'ws-mult-three-unit', ['--skills', keys.filter((k) => /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(k)).join(',')]));
+        }
         // ---- lane lf-vocab (2026-11-07; design/cards/vocabulary): the picture vocabulary rules V1-V7 (every word drawn, one
         // right answer an item, no word twice on a page, every lesson set splits into two clash-free trios) whenever a picture
         // vocabulary skill is in scope. Default parse: its last "ws-vocab-unit: OK|FAIL" line and its exit code.

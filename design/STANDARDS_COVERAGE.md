@@ -24,23 +24,23 @@ Sources:
 
 ## Summary
 
-- Skills mapped: 735 live skills; 626 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
+- Skills mapped: 746 live skills; 637 carry at least one CCSS code, 31 of them approximately; 56 are mixed review pools; 53 have no standard, with a reason (50 vocabulary games, 3 beyond grade 6).
 - Database: 177 CCSS standards K-6 plus 61 lettered parts; 117 Wisconsin Essential Elements K-6.
-- **Full coverage: CCSS 76 of 177 standards FULL, 90 PARTIAL, 11 GAP** (tagged: 166). Counting leaves and lettered parts (217): 103 FULL, 92 PARTIAL, 22 GAP.
+- **Full coverage: CCSS 77 of 177 standards FULL, 89 PARTIAL, 11 GAP** (tagged: 166). Counting leaves and lettered parts (217): 104 FULL, 91 PARTIAL, 22 GAP.
 - **Essential Elements: 81 of 117 FULL, 33 PARTIAL, 3 GAP** (tagged: 115).
 - Tag fixes: 8 mis-tags corrected, 1 broken skill flagged, 68 missing tags added (below).
-- The one build list: 278 entries — 132 new skills, 90 options on existing skills, 2 repairs; 162 from the White Rose audit (42 of them extended to close standards clauses), 62 from this audit, 54 added from the White Rose visual catalogue (`design/wrm-visuals/INDEX.md`).
+- The one build list: 278 entries — 130 new skills, 92 options on existing skills, 2 repairs; 162 from the White Rose audit (41 of them extended to close standards clauses), 62 from this audit, 54 added from the White Rose visual catalogue (`design/wrm-visuals/INDEX.md`).
 
 | Level | CCSS standards: full / partial / gap | Leaves and parts: full / partial / gap | Essential Elements: full / partial / gap | Tagged (old): CCSS, EE |
 |---|---|---|---|---|
 | K | 10 / 11 / 1 of 22 (45% full) | 11 / 12 / 1 of 24 | 6 / 4 / 0 of 10 (60% full) | 21/22, 10/10 |
 | 1 | 10 / 11 / 0 of 21 (48% full) | 12 / 11 / 0 of 23 | 10 / 5 / 1 of 16 (63% full) | 21/21, 16/16 |
 | 2 | 11 / 11 / 4 of 26 (42% full) | 11 / 10 / 6 of 27 | 11 / 7 / 1 of 19 (58% full) | 22/26, 18/19 |
-| 3 | 13 / 12 / 0 of 25 (52% full) | 19 / 14 / 0 of 33 | 15 / 2 / 0 of 17 (88% full) | 25/25, 17/17 |
+| 3 | 14 / 11 / 0 of 25 (56% full) | 20 / 13 / 0 of 33 | 15 / 2 / 0 of 17 (88% full) | 25/25, 17/17 |
 | 4 | 15 / 12 / 1 of 28 (54% full) | 20 / 12 / 2 of 34 | 16 / 4 / 0 of 20 (80% full) | 27/28, 20/20 |
 | 5 | 10 / 14 / 2 of 26 (38% full) | 16 / 13 / 5 of 34 | 13 / 4 / 1 of 18 (72% full) | 24/26, 17/18 |
 | 6 | 7 / 19 / 3 of 29 (24% full) | 14 / 20 / 8 of 42 | 10 / 7 / 0 of 17 (59% full) | 26/29, 17/17 |
-| **All** | **76 / 90 / 11 of 177 (43% full)** | **103 / 92 / 22 of 217** | **81 / 33 / 3 of 117 (69% full)** | 166/177, 115/117 |
+| **All** | **77 / 89 / 11 of 177 (44% full)** | **104 / 91 / 22 of 217** | **81 / 33 / 3 of 117 (69% full)** | 166/177, 115/117 |
 
 ## Tag fixes made by this audit
 
@@ -238,34 +238,34 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 | 1 | **Share and Make Groups** (`share_group`) | new `division:share_and_group_early` | M.EE.2.OA.3 | 13 |
 | 2 | **Number Bonds in Order** (`systematic_bonds`) | new `composing:bonds_in_order` | K.OA.A.3, M.EE.1.NBT.4, M.EE.1.NBT.6, M.EE.2.NBT.6 | 1 |
 | 3 | **Spot the Pattern (+/−)** (`add_sub_patterns`) | new `addition:add_sub_patterns` | 2.NBT.B.9 | 4 |
-| 4 | **Long Multiplication and Division (4-digit)** (`long_mult`) | new `multiplication:long_multiplication_4x2` | 5.NBT.B.5 | 4 |
-| 5 | **Compare Calculations** (`compare_calcs`) | new `algebra:compare_calculations` | 5.OA.A.2, M.EE.6.EE.3 | 1 |
+| 4 | **Compare Calculations** (`compare_calcs`) | new `algebra:compare_calculations` | 5.OA.A.2, M.EE.6.EE.3 | 1 |
+| 5 | **Long Multiplication and Division (4-digit)** (`long_mult`) | new `multiplication:long_multiplication_4x2` | 5.NBT.B.5 | 3 |
 | 6 | **To the Next Ten** (`add_next_10`) | new `addition:bridge_to_next_ten` | - | 4 |
 | 7 | **Add Three Numbers: Stories and Make a Ten First (option)** (`add_three_forms`) | option on `addition:add_three` | 1.OA.A.2, 1.OA.B.3 | - |
 | 8 | **Add and Subtract 10s Across 100 (option)** (`cross_100`) | option on `addition:add_sub_100s` | 2.NBT.B.7 | 2 |
 | 9 | **How Many Were Added? How Many Went? (change unknown)** (`map_change_unknown_story`) | option on `addition:add_word_problems` | 1.OA.A.1, 2.OA.A.1 | - |
 | 10 | **Compare Stories: Find the Smaller Amount** (`map_compare_smaller_unknown`) | option on `subtraction:sub_word_problems` | 1.OA.A.1, 2.OA.A.1 | - |
 | 11 | **Multi-Digit Multiplication: Standard Algorithm** (`mult_standard`) | new `multiplication:mult_standard` | 4.NBT.B.5, 5.NBT.B.5 | - |
-| 12 | **Multiply Three Numbers** (`mult_three`) | new `multiplication:multiply_three_numbers` | 3.OA.B.5 | 2 |
-| 13 | **Add and Subtract With a Base-10 Picture (option)** (`stack_base10_support`) | option on `addition:add_100_mixed` | 1.NBT.C.4, 2.NBT.B.7 | - |
-| 14 | **Related Times-Tables** (`tables_links`) | new `multiplication:related_tables` | - | 4 |
-| 15 | **Add and Subtract Multiples of Ten (option)** (`tens_any`) | option on `addition:add_sub_10s` | 1.NBT.C.4, 1.NBT.C.6 | - |
-| 16 | **Add or Multiply?** (`add_or_mult`) | new `algebra:add_or_multiply` | 4.OA.A.2 | 1 |
-| 17 | **Add or Subtract 1 or 2** (`add_sub_1_2`) | new `addition:add_sub_1_or_2` | K.CC.B.4c | 1 |
-| 18 | **Compare Number Sentences** (`compare_sentences`) | new `algebra:compare_number_sentences` | 1.OA.D.7 | 1 |
-| 19 | **Make Equal Groups** (`equal_groups_early`) | new `multiplication:make_equal_groups` | 2.OA.C.4 | 1 |
-| 20 | **Part-Whole Model** (`part_whole`) | new `composing:part_whole_model` | K.OA.A.1 | 1 |
-| 21 | **Bonds to 100** (`bonds_100`) | new `addition:bonds_to_100` | - | 2 |
-| 22 | **Times as Many: Statements and Equations (option)** (`comparison_statements`) | option on `multiplication:mult_comparison` | 4.OA.A.1 | - |
-| 23 | **True or False Equations (repair)** (`equal_sign_repair`) | repair on `addition:equal_sign` | 1.OA.D.7 | - |
-| 24 | **Why Does It Work?** (`explain_strategy`) | new `number_sense:why_it_works` | 2.NBT.B.9 | - |
-| 25 | **Subtract Back Through Ten (option)** (`make_ten_subtract`) | option on `number_sense:make_a_ten` | 1.OA.C.6 | - |
-| 26 | **Multiply a 4-Digit Number by a 1-Digit Number (option)** (`mult_4x1`) | option on `multiplication:multiply` | 4.NBT.B.5 | - |
-| 27 | **Write the Number Sentence for the Picture (option)** (`pictures_to_sentence`) | option on `addition:add_5_pictures` | K.OA.A.1 | - |
-| 28 | **What Do +, − and = Mean? (option)** (`sign_meanings`) | option on `number_ops_mixed:which_sign` | M.EE.2.NBT.5 | - |
-| 29 | **Number Bonds to 20** (`bonds_20`) | new `composing:bonds_to_20` | - | 1 |
-| 30 | **Correspondence Problems** (`correspondence`) | new `multiplication:correspondence_problems` | - | 1 |
-| 31 | **Find the Difference** (`difference`) | new `subtraction:find_the_difference` | - | 1 |
+| 12 | **Add and Subtract With a Base-10 Picture (option)** (`stack_base10_support`) | option on `addition:add_100_mixed` | 1.NBT.C.4, 2.NBT.B.7 | - |
+| 13 | **Related Times-Tables** (`tables_links`) | new `multiplication:related_tables` | - | 4 |
+| 14 | **Add and Subtract Multiples of Ten (option)** (`tens_any`) | option on `addition:add_sub_10s` | 1.NBT.C.4, 1.NBT.C.6 | - |
+| 15 | **Add or Multiply?** (`add_or_mult`) | new `algebra:add_or_multiply` | 4.OA.A.2 | 1 |
+| 16 | **Add or Subtract 1 or 2** (`add_sub_1_2`) | new `addition:add_sub_1_or_2` | K.CC.B.4c | 1 |
+| 17 | **Compare Number Sentences** (`compare_sentences`) | new `algebra:compare_number_sentences` | 1.OA.D.7 | 1 |
+| 18 | **Make Equal Groups** (`equal_groups_early`) | new `multiplication:make_equal_groups` | 2.OA.C.4 | 1 |
+| 19 | **Part-Whole Model** (`part_whole`) | new `composing:part_whole_model` | K.OA.A.1 | 1 |
+| 20 | **Bonds to 100** (`bonds_100`) | new `addition:bonds_to_100` | - | 2 |
+| 21 | **Times as Many: Statements and Equations (option)** (`comparison_statements`) | option on `multiplication:mult_comparison` | 4.OA.A.1 | - |
+| 22 | **True or False Equations (repair)** (`equal_sign_repair`) | repair on `addition:equal_sign` | 1.OA.D.7 | - |
+| 23 | **Why Does It Work?** (`explain_strategy`) | new `number_sense:why_it_works` | 2.NBT.B.9 | - |
+| 24 | **Subtract Back Through Ten (option)** (`make_ten_subtract`) | option on `number_sense:make_a_ten` | 1.OA.C.6 | - |
+| 25 | **Multiply a 4-Digit Number by a 1-Digit Number (option)** (`mult_4x1`) | option on `multiplication:multiply` | 4.NBT.B.5 | - |
+| 26 | **Write the Number Sentence for the Picture (option)** (`pictures_to_sentence`) | option on `addition:add_5_pictures` | K.OA.A.1 | - |
+| 27 | **What Do +, − and = Mean? (option)** (`sign_meanings`) | option on `number_ops_mixed:which_sign` | M.EE.2.NBT.5 | - |
+| 28 | **Number Bonds to 20** (`bonds_20`) | new `composing:bonds_to_20` | - | 1 |
+| 29 | **Correspondence Problems** (`correspondence`) | new `multiplication:correspondence_problems` | - | 1 |
+| 30 | **Find the Difference** (`difference`) | new `subtraction:find_the_difference` | - | 1 |
+| 31 | **Divide by 1 and by Itself (option)** (`div_by_itself`) | option on `division:div_facts` | - | 1 |
 | 32 | **Division Using Factors** (`div_factors`) | new `division:divide_using_factors` | - | 1 |
 | 33 | **How Many Ways?** (`how_many_ways`) | new `multiplication:how_many_ways` | - | 1 |
 | 34 | **Inverse Operations (option)** (`inverse_check`) | option on `subtraction:sub_check_by_adding` | - | 1 |
@@ -286,12 +286,12 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 | 3 | **Compare Fractions With the Same Numerator or Denominator (option)** (`compare_numerator`) | option on `fractions:compare` | 3.NF.A.3d, M.EE.6.NS.1 | 1 |
 | 4 | **Compare Fractions of the Same Whole (option)** (`frac_same_whole`) | option on `fractions:compare` | 3.NF.A.3d, 4.NF.A.2 | - |
 | 5 | **Halves and Quarters** (`half_quarter`) | new `fractions:halves_and_quarters` | 1.G.A.3 | 2 |
-| 6 | **Fractions Beyond 1** (`frac_beyond_1`) | new `fractions:mixed_numbers_intro` | - | 3 |
-| 7 | **Multi-Step Fraction Problems** (`frac_multistep`) | new `fraction_operations:fraction_multi_step_problems` | 5.NF.A.2 | 1 |
-| 8 | **Equivalent Fractions on a Number Line (option)** (`frac_nl_equiv`) | option on `fractions:equiv_frac_visual` | 3.NF.A.3a | 1 |
-| 9 | **Multiply a Mixed Number by an Integer (option)** (`mult_mixed_int`) | option on `fraction_operations:mult_frac_whole` | 5.NF.B.6 | 1 |
-| 10 | **Divide Fractions by Fractions** (`div_frac_frac`) | new `fraction_operations:div_frac_frac` | 6.NS.A.1 | - |
-| 11 | **Add and Subtract More Fractions (option)** (`frac_add_multi`) | option on `fraction_operations:add_fractions_like` | - | 2 |
+| 6 | **Multi-Step Fraction Problems** (`frac_multistep`) | new `fraction_operations:fraction_multi_step_problems` | 5.NF.A.2 | 1 |
+| 7 | **Equivalent Fractions on a Number Line (option)** (`frac_nl_equiv`) | option on `fractions:equiv_frac_visual` | 3.NF.A.3a | 1 |
+| 8 | **Multiply a Mixed Number by an Integer (option)** (`mult_mixed_int`) | option on `fraction_operations:mult_frac_whole` | 5.NF.B.6 | 1 |
+| 9 | **Divide Fractions by Fractions** (`div_frac_frac`) | new `fraction_operations:div_frac_frac` | 6.NS.A.1 | - |
+| 10 | **Add and Subtract More Fractions (option)** (`frac_add_multi`) | option on `fraction_operations:add_fractions_like` | - | 2 |
+| 11 | **Fractions Beyond 1 (option)** (`frac_beyond_1`) | option on `fractions:mixed_numbers_intro` | - | 2 |
 | 12 | **Fraction Word Problems With Unlike Denominators (option)** (`frac_wp_unlike`) | option on `fraction_operations:frac_word_problems` | 5.NF.A.2 | - |
 | 13 | **Mixed Fraction Questions** (`mixed_frac_qs`) | new `fraction_operations:mixed_fraction_questions` | - | 2 |
 | 14 | **Fractions That Equal Whole Numbers (option)** (`whole_frac_reverse`) | option on `composing:whole_as_fraction` | 3.NF.A.3c | - |
@@ -661,10 +661,6 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 
 ### Level 3
 
-- **3.OA.B.5** — PARTIAL. Apply properties of operations as strategies to multiply and divide. Examples: If 6 × 4 = 24 is known, then 4 × 6 = 24 is also known. (Commutative property of multiplication.) 3 × 5 × 2 can be found by 3 × 5 = 15, then 15 × 2 = 30, or by 5 × 2 = 10, then 3 × 10 = 30. (Associative property of multiplication.) Knowing that 8 × 5 = 40 and 8 × 2 = 16, one can find 8 × 7 as 8 × (5 + 2) = (8 × 5) + (8 × 2) = 40 + 16 = 56. (Distributive property.)  
-  Taught in part by: Multiplication Properties (Visual) (`multiplication:mult_properties`)  
-  Missing: the associative property (3 × 5 × 2 = 3 × 10); the skill offers order, breaking apart, × 1 and × 0  
-  Build: Multiply Three Numbers (`mult_three`)
 - **3.OA.D.9** — PARTIAL. Identify arithmetic patterns (including patterns in the addition table or multiplication table), and explain them using properties of operations. For example, observe that 4 times a number is always even, and explain why 4 times a number can be decomposed into two equal addends.  
   Taught in part by: Multiplication Chart (Visual) (`multiplication:mult_chart`); Number Patterns: Count On, Count Back, Double (`patterns:number_patterns_rule`); Count-By Fill-In (1-12) (`patterns:count_by_fill`); What Do You Notice? Even and Odd Products, Pattern Features (`patterns:notice_patterns`)  
   Missing: patterns in the addition table  
@@ -1352,10 +1348,9 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Also tagged: `number_ops_mixed:which_sign`, `multiplication:mult_chart_headers`
 *B. Understand properties of multiplication and the relationship between multiplication and division.*
 
-- **3.OA.B.5** — PARTIAL. Apply properties of operations as strategies to multiply and divide. Examples: If 6 × 4 = 24 is known, then 4 × 6 = 24 is also known. (Commutative property of multiplication.) 3 × 5 × 2 can be found by 3 × 5 = 15, then 15 × 2 = 30, or by 5 × 2 = 10, then 3 × 10 = 30. (Associative property of multiplication.) Knowing that 8 × 5 = 40 and 8 × 2 = 16, one can find 8 × 7 as 8 × (5 + 2) = (8 × 5) + (8 × 2) = 40 + 16 = 56. (Distributive property.)  
-  In part: Multiplication Properties (Visual) (`multiplication:mult_properties`)  
-  Missing: the associative property (3 × 5 × 2 = 3 × 10); the skill offers order, breaking apart, × 1 and × 0 → `mult_three`  
-  Also tagged: `multiplication:mult_break_apart`, `vocabulary:vocab_grade_pictures`, `vocabulary:vocab_pick3_words`
+- **3.OA.B.5** — FULL. Apply properties of operations as strategies to multiply and divide. Examples: If 6 × 4 = 24 is known, then 4 × 6 = 24 is also known. (Commutative property of multiplication.) 3 × 5 × 2 can be found by 3 × 5 = 15, then 15 × 2 = 30, or by 5 × 2 = 10, then 3 × 10 = 30. (Associative property of multiplication.) Knowing that 8 × 5 = 40 and 8 × 2 = 16, one can find 8 × 7 as 8 × (5 + 2) = (8 × 5) + (8 × 2) = 40 + 16 = 56. (Distributive property.)  
+  Taught by: Multiplication Properties (Visual) (`multiplication:mult_properties`); Multiply Three Numbers (`multiplication:multiply_three_numbers`); Multiply Three Numbers Two Ways (Associative Property) (`multiplication:mult_three_two_ways`)  
+  Also tagged: `multiplication:mult_three_missing_factor`, `multiplication:mult_break_apart`, `vocabulary:vocab_grade_pictures`, `vocabulary:vocab_pick3_words`
 - **3.OA.B.6** — FULL. Understand division as an unknown-factor problem. For example, find 32 ÷ 8 by finding the number that makes 32 when multiplied by 8.  
   Taught by: Multiplication Fact Families (`multiplication:mult_div_fact_family`); Missing Factors (×/÷) (`division:missing_mult_div`)  
   Also tagged: `multiplication:number_families_mult`, `division:div_check_by_multiplying`, `number_ops_mixed:number_families_mixed`
@@ -1392,7 +1387,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 
 - **3.NF.A.1** — FULL. Understand a fraction 1/b as the quantity formed by 1 part when a whole is partitioned into b equal parts; understand a fraction a/b as the quantity formed by a parts of size 1/b.  
   Taught by: Identify Fractions (Visual) (`fractions:identify`); Write the Fraction Shown (`fractions:write_fraction`); Shade the Fraction (`fractions:shade_fraction`); Compose 1 Whole from Unit Fractions (`composing:compose_whole`)  
-  Also tagged: `fractions:fraction_of_set`, `fractions:identify_nv`, `fractions:fraction_of_set_nv`, `fractions:identify_fraction_nl`, `fractions:write_fraction_nl`
+  Also tagged: `fractions:fraction_of_set`, `fractions:identify_nv`, `fractions:fraction_of_set_nv`, `fractions:identify_fraction_nl`, `fractions:write_fraction_nl`, `fractions:mixed_numbers_intro`, `fractions:write_mixed_from_parts`, `fractions:name_mixed_from_model`
 - **3.NF.A.2** — FULL (from its parts). Understand a fraction as a number on the number line; represent fractions on a number line diagram.  
 -   **3.NF.A.2a** — FULL. Represent a fraction 1/b on a number line diagram by defining the interval from 0 to 1 as the whole and partitioning it into b equal parts. Recognize that each part has size 1/b and that the endpoint of the part based at 0 locates the number 1/b on the number line.  
   Taught by: Fractions on Number Line (Visual) (`composing:fraction_number_line`); Place Fractions on Number Line (`fractions:graph_fractions`); Place Fractions on a Number Line (`fractions:fraction_nl_drag`)  
@@ -1524,7 +1519,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **4.NBT.B.5** — PARTIAL. Multiply a whole number of up to four digits by a one-digit whole number, and multiply two two-digit numbers, using strategies based on place value and the properties of operations. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.  
   In part: Basic Multiplication (`multiplication:multiply`); Area Model Multiplication (`multiplication:area_model_mult`); Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`)  
   Missing: a 4-digit number × a 1-digit number (the sizes stop at 3 × 1); a dedicated standard-algorithm skill with the sizes 2 × 1 to 3 × 2 (owner 2026-10-17) → `mult_4x1`, `mult_standard`  
-  Also tagged: `multiplication:mult_placeholder_zero`, `multiplication:mult_missing_digit`, `multiplication:mult_2by1_column`, `multiplication:mult_3by1_column`, `multiplication:mult_2by2_standard`, `multiplication:mult_facts_15`, `multiplication:area_model_2by1`, `multiplication:area_model_3by1`
+  Also tagged: `multiplication:mult_placeholder_zero`, `multiplication:mult_missing_digit`, `multiplication:mult_2by1_column`, `multiplication:mult_3by1_column`, `multiplication:mult_2by2_standard`, `multiplication:mult_facts_15`, `multiplication:area_model_2by1`, `multiplication:area_model_3by1`, `multiplication:mult_4by1_column`, `multiplication:area_model_4by1`, `multiplication:area_model_2by2`, `multiplication:area_model_3by2`
 - **4.NBT.B.6** — FULL. Find whole-number quotients and remainders with up to four-digit dividends and one-digit divisors, using strategies based on place value, the properties of operations, and/or the relationship between multiplication and division. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.  
   Taught by: Basic Division (`division:divide`); Box Method Division (3÷1 digit) (`division:box_division_hard`); Area Model Division (3÷1 digit) (`division:area_model_div_3by1`); Division with Remainders (Visual) (`division:div_remainders`) — divide at tiles 41 is 4-digit ÷ 1-digit  
   Also tagged: `division:box_division_easy`, `division:area_model_div_2by1`, `division:div_zero_in_quotient`, `division:remainder_too_big`, `division:div_check_by_multiplying`, `number_sense:estimate_quotient`, `division:div_2by1_long`, `division:div_3by1_long`, `division:div_4by1_long`, `division:div_facts_long`, `number_sense:reasonable_quotients`
@@ -1546,8 +1541,8 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
   Taught by: Add Fractions (Like Denom) (Visual) (`fraction_operations:add_fractions_like`); Subtract Fractions (Like Denom) (Visual) (`fraction_operations:sub_fractions_like`); Fraction Bar Operations (Visual) (`fractions:fraction_bar_ops`)  
   Also tagged: `fractions:compose_target_frac`, `fraction_operations:add_frac_like_nv`, `fraction_operations:sub_frac_like_nv`
 -   **4.NF.B.3b** — FULL. Decompose a fraction into a sum of fractions with the same denominator in more than one way, recording each decomposition by an equation. Justify decompositions, e.g., by using a visual fraction model. Examples: 3/8 = 1/8 + 1/8 + 1/8 ; 3/8 = 1/8 + 2/8 ; 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8.  
-  Taught by: Decompose to Unit Fractions (Visual) (`fraction_operations:decompose_fractions`); Decompose to Unit Fractions (No Visuals) (`fraction_operations:decompose_frac_nv`); Compose a Target Fraction (`fractions:compose_target_frac`)  
-  Also tagged: `fractions:improper_mixed`, `fractions:mixed_improper_visual`
+  Taught by: Decompose to Unit Fractions (Visual) (`fraction_operations:decompose_fractions`); Decompose to Unit Fractions (No Visuals) (`fraction_operations:decompose_frac_nv`); Compose a Target Fraction (`fractions:compose_target_frac`); Partition a Mixed Number (`fractions:mixed_numbers_intro`)  
+  Also tagged: `fractions:improper_mixed`, `fractions:mixed_improper_visual`, `fractions:write_mixed_from_parts`, `fractions:name_mixed_from_model`
 -   **4.NF.B.3c** — FULL. Add and subtract mixed numbers with like denominators, e.g., by replacing each mixed number with an equivalent fraction, and/or by using properties of operations and the relationship between addition and subtraction.  
   Taught by: Add Mixed Numbers (Like Denom) (Visual) (`fraction_operations:add_mixed_like`); Subtract Mixed Numbers (Like Denom) (Visual) (`fraction_operations:sub_mixed_like`)  
   Also tagged: `fractions:improper_mixed`, `fractions:mixed_improper_visual`, `fraction_operations:add_mixed_like_nv`, `fraction_operations:sub_mixed_like_nv`
@@ -1660,7 +1655,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **5.NBT.B.5** — PARTIAL. Fluently multiply multi-digit whole numbers using the standard algorithm.  
   In part: Basic Multiplication (`multiplication:multiply`); Area Model (2×2 and 2×3) (`multiplication:area_model_mult_hard`); Write the Placeholder Zero (`multiplication:mult_placeholder_zero`)  
   Missing: the standard algorithm beyond 2 × 2 digits (3- and 4-digit × 2-digit) worked to the end → `long_mult`, `mult_standard`  
-  Also tagged: `multiplication:mult_2by2_standard`
+  Also tagged: `multiplication:mult_2by2_standard`, `multiplication:mult_3by2_standard`, `multiplication:area_model_3by2`
 - **5.NBT.B.6** — FULL. Find whole-number quotients of whole numbers with up to four-digit dividends and two-digit divisors, using strategies based on place value, the properties of operations, and/or the relationship between multiplication and division. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.  
   Taught by: Divide by 2-Digit Numbers (Visual) (`division:long_div_2digit`); Fix the Estimate (Long Division) (`division:div_fix_estimate`); Zero in the Quotient (`division:div_zero_in_quotient`)  
   Also tagged: `division:div_3by2_long`, `division:div_facts_15`
@@ -2100,7 +2095,7 @@ representation, answer, option ladder, misconceptions, lane and file ownership �
 - **M.EE.4.NF.2** — FULL. Identify models of one half (½) and one fourth (¼). (CCSS 4.NF.A.2)  
   Taught by: Identify Fractions (Visual) (`fractions:identify`); Benchmark Fractions (0, ¼, ½, ¾, 1) (`fractions:benchmark_fractions`)  
 - **M.EE.4.NF.3** — FULL. Differentiate between whole and half. (CCSS 4.NF.B.3)  
-  Taught by: Identify Fractions (Visual) (`fractions:identify`)  
+  Taught by: Identify Fractions (Visual) (`fractions:identify`); Partition a Mixed Number (`fractions:mixed_numbers_intro`)  
 - **M.EE.4.MD.1** — FULL. Identify the smaller measurement unit that comprises a larger unit within a measurement system including inches/foot, centimeter/meter, minutes/hour. (CCSS 4.MD.A.1)  
   Taught by: Customary Length (in/ft/yd/mi) (`measurement:length_customary`); Metric Length (mm/cm/m/km) (`measurement:length_metric`); Measurement Conversions (Visual) (`measurement:unit_conversions`)  
 - **M.EE.4.MD.2** — PARTIAL. Apply concepts of measurement. (CCSS 4.MD.A.2)  

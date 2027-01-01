@@ -174,7 +174,10 @@ export function answerParts(it, correct) {
     // slashed three-box slot on the next).
     if (['w', 'n', 'd'].every((id) => id in slots) && ids.length >= 1 && ids.every((id) => ['w', 'n', 'd'].includes(id))) {
         const v = (id) => String(slots[id].value === undefined || slots[id].value === null ? '' : slots[id].value);
-        return { parts: ['w', 'n', 'd'].map((id) => ({ id, value: v(id) })), display, glue: ['', ' ', '/', ''] };
+        // (a mixed-number partition that asks for its two parts - "3 + 1/2" - is fixed as the two parts: the mixed number is printed in the
+        // cell already, critic lf-algebra r1 MN5)
+        const pw = it.template === 'frac-model' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'partition' ? it.q.cell.payload : null;
+        return { parts: ['w', 'n', 'd'].map((id) => ({ id, value: v(id) })), display, glue: ['', pw && (pw.form === 'two' || pw.form === 'eq') ? ' + ' : ' ', '/', ''] };
     }
     if (ids.length > 1) return { parts: ids.map((id) => ({ id, value: String(slots[id].value) })), display };
     if (/;\s/.test(correct) && correct.split(/;\s*/).every((v) => /\d/.test(v))) return { parts: correct.split(/;\s*/).map((v, i) => ({ id: `t${i}`, value: v })), display: correct };
@@ -303,6 +306,8 @@ function partLabels(it, parts, c) {
         for (let i = 1; i <= 12; i++) if (!given.has(i)) pos.push(i);
         return pos.length === n ? pos.map((k) => ({ text: `at ${k}` })) : null;
     }
+    // the two chains of a three-factor problem, one over the other: each product by its chain (lettered, no chain carried the letter)
+    if (it.template === 'equation' && p.chain && p.form === 'both' && n === 2) return [{ text: 'top' }, { text: 'bottom' }];
     if (it.template === 'mult-grid' && every(/^mc\d+$/)) {
         try {
             const g = gridSlots(p);
@@ -492,7 +497,11 @@ export function prepare(it, info = {}) {
     const who = PUPILS[(Number(info.index) || 0) % PUPILS.length];
     // The word-work cell draws its own finished working (sign, columns, answer): no extra line.
     const story = (it.fclass === 'word' || it.template === 'wordpic') && it.template !== 'word-work';
-    const fp0 = it.footprint || {};
+    // (a mixed-number partition whose answer is one mixed number and that reads its bars - compose, lf-algebra - at L: the diagram with its
+    // bars in one row under it, 112 mm wide, so the judgement stands beside it and two items fill the page; stacked, they stood side by
+    // side over a page 40 % white)
+    const pwC = it.template === 'frac-model' && it.q && it.q.cell && it.q.cell.payload && it.q.cell.payload.task === 'partition' && it.q.cell.payload.form === 'compose' && it.q.cell.payload.model === 'bar' && info.size === 'L';
+    const fp0 = pwC ? Object.assign({}, it.footprint || {}, { wMm: 112, hardCap: true, maxCols: 1 }) : it.footprint || {};
     // The item's answer slots, and what the pupil wrote in each (critic round 3): a correct item
     // shows the RIGHT value in every slot ("10 + 30 = 40", never "40 + 40 = 40"), a wrong one the
     // wrong answer split into the same slots ("4 | 6 | 2", never "462" in every column).
@@ -646,6 +655,7 @@ export function prepare(it, info = {}) {
     // a fraction ("n/d") or a mixed number ("w n/d") is fixed as one: the last two parts over a bar
     const fracFix = kind === 'parts' && !labels && glue && (P.parts.length === 2 || P.parts.length === 3) && glue[glue.length - 2].trim() === '/'
         && !glue[0].trim() && !glue[glue.length - 1].trim() && (P.parts.length === 2 || !glue[1].trim());
+    const partitionFix = it.template === 'frac-model' && !!(q.cell && q.cell.payload && q.cell.payload.task === 'partition');
     // The fix's width on paper (mm), so a wide fix goes under the work, never over the edge.
     const fixWidth = (size) => {
         if (kind === 'value') return Math.max(26, room * digitMm(size) + 10);
@@ -682,7 +692,7 @@ export function prepare(it, info = {}) {
         const workOf = (fixOpts) => {
             try {
                 return it.render(Object.assign({}, c, { state: 'blank', options: Object.assign({}, c.options || {}, fixOpts) }), Object.assign({}, o, {
-                    shown, prompt: false, shownSlots,
+                    shown, prompt: false, shownSlots, ...(pwC ? { payload: Object.assign({}, (o && o.payload) || {}, { _barsRow: 112 }) } : {}),
                 }));
             } catch (e) { return ''; }
         };
@@ -736,7 +746,13 @@ export function prepare(it, info = {}) {
         // arrays-turn and Reason It fixes are; the work and the cell height do not move.)
         const tagLeft = kind === 'redo' && it.template === 'count-row' ? 'max(0mm, calc(var(--ws-koin, 0mm) + 0.5mm))' : '0';
         // (rowcap-s2 F3: every tag starts past the number tab, TAB_CLEAR_LEFT; master's REDO count-row inset kept - the larger wins)
-        const shownWork = `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
+        // (a partition's bars are printed, its diagram is what the pupil wrote: the tag stands over the diagram, not over the gap between them -
+        // critic lf-algebra r1 D11)
+        const overDiagram = partitionFix && !story && kind !== 'draw' && /<span class="fm-pw" /.test(body);
+        const tagAt = (html) => (overDiagram ? html.replace(/(<(?:span|div)[^<>]*? style=")([^"]*"[^<>]*>)(?=<span class="fm-pw" )/, `$1position:relative;$2<span class="mq-pupiltag" style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:50%;transform:translateX(-50%)">${esc(who)} ${verb}:</span>`) : html);
+        const shownWork = overDiagram ? `<div class="mq-judge-work" style="position:relative${workW}">${task}${tagAt(noLeadMargin(pupilInk(body)))}`
+            + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>'
+            : `<div class="mq-judge-work" style="position:relative${workW}"><span class="mq-pupiltag${story ? ' mq-pupiltag-flow' : ''}"${story ? ` style="margin-left:${TAB_CLEAR_LEFT}"` : ` style="top:auto;bottom:calc(100% + ${(c.size === 'S' ? 1.25 : 0.75) + tagLiftOf(it)}mm);left:max(${TAB_CLEAR_LEFT}, ${tagLeft})"`}>${esc(who)} ${verb}:</span>${task}${noLeadMargin(kind === 'draw' ? body : pupilInk(body))}`
             + (work ? `<div class="mq-pupilwork mq-pupil" data-ws-ink="solid">${esc(work)}</div>` : '') + '</div>';
         const box = (id, w, text) => blank({ id, kind: 'number', shape: 'box', widthMm: w, graded: false }, c, slotOnly(key, id)) + (text ? '' : '');
         let fix = '';
@@ -774,7 +790,12 @@ export function prepare(it, info = {}) {
                 fix = fracFix
                     ? `<span class="mq-fixpat mq-fixslot">${k0 ? box('ea-ans-0', w(P.parts[0], 0)) : ''}<span class="mq-frac mq-fixfrac"><span>${box(`ea-ans-${k0}`, w(P.parts[k0], k0))}</span><span>${box(`ea-ans-${k0 + 1}`, w(P.parts[k0 + 1], k0 + 1))}</span></span></span>`
                     : `<span class="mq-fixpat mq-fixslot${cols ? ' mq-fixcols' : ''}">${g(glue[0])}`
-                    + P.parts.map((x, i) => box(`ea-ans-${i}`, w(x, i)) + g(glue[i + 1])).join('')
+                    + (partitionFix
+                        // (a mixed-number partition's "2 3/4 = 2 + 3/4", lf-algebra: each fraction two boxes over its bar, TY-7)
+                        ? P.parts.map((x, i) => (glue[i + 1] !== undefined && glue[i + 1].trim() === '/' && P.parts[i + 1]
+                            ? `<span class="mq-frac mq-fixfrac"><span>${box(`ea-ans-${i}`, w(x, i))}</span><span>${box(`ea-ans-${i + 1}`, w(P.parts[i + 1], i + 1))}</span></span>${g(glue[i + 2] || '')}`
+                            : i > 0 && glue[i].trim() === '/' ? '' : box(`ea-ans-${i}`, w(x, i)) + g(glue[i + 1]))).join('')
+                        : P.parts.map((x, i) => box(`ea-ans-${i}`, w(x, i)) + g(glue[i + 1])).join(''))
                     + '</span>';
             }
         } else if (kind === 'line' && !askedFix) {
@@ -869,7 +890,7 @@ export function prepare(it, info = {}) {
         // own single column (PT-WPR-1).
         // (a template that scores each empty slot - `slotPoints`, chartwindow: SCORE-SLOTS - is ONE judgement here: the pupil
         // marks the shown work and fixes it, never fills its squares; lf-builds chart_120, lf-roles critic r8b n5)
-        footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(3, (it.footprint && it.footprint.maxCols) || 3) }, it.footprint && it.footprint.slotPoints ? { points: 1 } : {}),
+        footprint: Object.assign({}, pwC ? fp0 : it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(3, (it.footprint && it.footprint.maxCols) || 3) }, it.footprint && it.footprint.slotPoints ? { points: 1 } : {}),
         fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong, basis: wrong ? wrong.basis : '', kind, redraw, misconception: wrong ? wrong.misconception || '' : '' },
         cellCls: [it.cellCls || '', 'mq-thinkcell mq-eacell'].join(' ').trim(),
     });

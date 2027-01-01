@@ -9,6 +9,115 @@ Builder profile: mq-opus-medium
 Critic rounds: 2 (r1 2026-11-13: all six FAIL; fix r8. r2 2026-11-13: no skill passes, notice clean on its graded pages; fix r10)
 
 ## Now
+
+- **2026-12-31 - both families passed (six skills), branch w-join / w-layouts.** Critics r4 narrow PASS (549 pages), Stretch r7 PASS (36), example
+  layouts: both ways / missing factor r3 PASS, mixed numbers r2 PASS. Cards signed. Rule 00, what the last rounds found and what now catches it:
+  a written "How do you check?" on the Stretch (MT-ASK); an L key that left out ways (STRETCH-KEY); an L page that asked for examples and printed
+  none (EXAMPLE-SHOWN); one problem under its worked example on a four-skill sheet (EXAMPLE-ONE, which then found the same fault on all three
+  mixed number skills before a critic did); ws-options-verify still held the Skip rule from before the always-on Skip (corrected).
+  Shared, opt-in: `exampleShort` (frac-model footprint: the example band is as tall as the example it prints, two problems follow it or none is
+  printed and the note says so), `beside` (equation both ways with an example), `ownPage` for it. Known, shared, not ours: a sheet of several skills
+  with 2 pages asked for prints one row on page 1 (page planner; add_100_regroup, mult_facts and expand do the same on master).
+  Owner ruling 2026-12-31: go live with the three sibling-compare rows recorded (siblings.json `mainRed`, counts capped); the planner is its own job.
+
+- **2026-12-31 - mixed-number partition, fixes of critic round 1 (three skills; w-fixB c3a4a34fb).** Whole box drawn on paper; True or False? and
+  Reason It answered in boxes; bars and bar-counting steps on the Opener and lesson page 1; Stretch counts distinct unordered ways (the example is
+  one of the count); no fraction twice on a page until the set is used; two items on every Error Analysis and Reason It page; task "ones" shows its
+  bars in one row on screen. New gate `ws-mixed-page` (backtest `mixed-page-r1`). Next: the lead's precritic, then critic round 2.
+
+
+- **2026-12-31 multiply three numbers (branch w-fixA), critic round 1 fixed, ready for round 2.** `multiplication:multiply_three_numbers`,
+  `mult_three_two_ways`, `mult_three_missing_factor`: dealer guards on every band (no needless turn line, no set twice on a page, two ways never
+  the same first product), the two ways stacked with a rule and a 1.5 times gap (M 4, L 4), the bracket on the easier / known pair, stacked steps on
+  the missing-factor Scripted Model, open problems inside the band. New checks: `ws-mult-three-unit`, ws-cell-checks WAYS-GAP (both backtested).
+  Shared, opt-in: `statesRow` (scripted-model), `wide` / `ask` (stretch), `chainSide` (true-false), `chainGap` (guided), `noTurnaround`
+  (print-sheet, prereqs), `dealTiered` (page-deal). Card `multiply-three` regenerated and UNSIGNED: capacity, dealing, routine and Stretch lines
+  changed; it needs signing again. Open: Review L of two ways has no Mixed Review row (no room); the three lessons' baseline pins change on purpose.
+
+- **2026-12-31 mixed numbers (branch w-mixed), ready for its first critic.** `fractions:mixed_numbers_intro` and its presets
+  `write_mixed_from_parts`, `name_mixed_from_model`: frac-model `partition` cells fill M and L on every role and option value; compose / name
+  print 2 by 2 at full bar size (M three full-width rows, L two). Last fixes: screen help steps; a printed wrong answer fills every box
+  (AK-2); the first box is wholly in view at 1280 x 900. Shared, opt-in: `ownPage` / carried rows (print-sheet, paginate),
+  `data-mq-stack-dir` (screen-cell). Open: precritic reds that come only from the blocked CDN (console tunnel error), and
+  `skipAfter` 2 / 20 in ws-options-verify (master fails the same way).
+
+- 2026-11-21 round 2 of precritic to green (Opus medium, lead rulings A29), branch lfa-mixed on 49a4b0021:
+  BACK TO THE SIGNED CARD (A29 (1)): the L one-model-row path (`modelL` / `pwAt`) is removed - L prints 2 model rows a page, M 3;
+  SIZE-ORDER clears (Independent M 3 >= L 2). PAGEFILL at L (~22-25 % white at its ceiling) accepted as a note (A29 (2)).
+  Own reds fixed at their cause: Scripted Model rows were laid 3 / 4 mm under the partition state they draw (the role took the
+  tab keep-out off a measure that holds none; in print the grid row grew and covered the frame's foot - RR-BOX, EB-CLIP):
+  frac-model `stateKeepOutMm` (partition: 0), read by scripted-model (additive hook, every other template unchanged). Reason It:
+  the partition's A / B panels start under the cell tab's keep-out (as count rows; TAB-CLEAR). Lesson Warm-up identify:
+  forms [0] (TAB-CLEAR in the half-width cell at L). Error Analysis M: shown work's joins 9 mm, three items a page (EB-LASTPAGE).
+  L model rows on practice pages: joins 21 mm, the diagram as tall as the 4-bar model (EB-STRETCH, lesson L practice); Model /
+  Guided / Opener states keep 18.
+- 2026-11-21 mixed_numbers_intro precritic fix (Opus medium, first skill on its drawing), branch lfa-mixed merged with master e0c90f8ad
+  (4e1eba565). Codes unchanged: ZM / ZN / ZP (no clash: ws-code-snapshot OK, 744 codes, 0 moved).
+  (REMOVED in round 2, A29 (1):) DEPARTURE FROM THE CARD (lead ruling 2026-11-21 (1)): at size L a printed practice page holds ONE model row - the bar model
+  on the page's first item only (payload `modelL: 'none'` from item 2, read by frac-model at L, scaffold level 1); the
+  model-off diagrams stand two (or three) across under it (their joins carry data-ws-natural on practice pages, so the measure
+  no longer reads a two-across diagram as a shrunk picture). The card said "model on, wholes <= 2: L 2 a page".
+  Ruling (2): compose / name lesson chart panels draw the bars in one row under the diagram (frac-model `_barsUnder`, from
+  stepState with a chart ctx), `headFirst` on both byOption entries (two drawn panels). Stretch: provider `figure` (the
+  number's bars beside its printed part-whole, form 'shown') and `closingUnder` at M for 3-4 rows (stretch.js opt-in,
+  additive). Reason It: footprint inkWMm of a model-off diagram is its least width, so A | B stand beside the response
+  column (two pairs a page at L).
+- 2026-12-31 Multiply three numbers (multiply_three_numbers, mult_three_two_ways, mult_three_missing_factor), before their critic:
+  - Print: the missing-factor cell has generous rows (M 10 / L 8), with a second working line; the two-ways cell stacks its chains (M 6 / L 4).
+    White between the lines is set per place (`MISSING_WHITE`, `chainRender`), so no band passes 28 %.
+  - Lessons: each preset runs its own routine, also when the host skill is set to that task or to no bracket.
+  - Screens: card, worksheet and quiz draw the kit chain, working boxes included (`chainTwin`).
+  - Shared, additive: `roleOpts` is told which skill asked (sheet/contract.js).
+  - Red with a known cause: sibling-compare and the two-page two-skill sheets. A partner's tall block does not fit under our row,
+    so the engine breaks the page (passed families do the same on master). Needs an engine fix or a lead ruling.
+- 2026-11-21 PARKED on the lead's budget STOP: mixed_numbers_intro WIP head ec976fba9, on claude/sweet-newton-c8wrv1-lf-algebra-mixed.
+  No precritic ran on it, and the lesson baseline is not re-pinned.
+  Round 3 fixed:
+  - Lesson M PAGEFILL: an opt-in split in paginate.js plus per-size lesson shapes.
+  - roleOpts now returns null on roles that don't judge.
+  - TY-7 slash fractions in the key.
+  - compose Reason It / Opener overflow.
+  Still red or unchecked:
+  - compose / name lesson M PAGEFILL and L DN-2.
+  - compose M practice PAGEFILL and EB-STRETCH: two rows at the 16 mm bar minimum fill about 70 % (needs a lead call).
+  - Opener name M 1.3 mm overflow.
+  - mnForm=eq EB-BAND on Guided, Opener and Scripted Model.
+  - eq lesson PAGEFILL 24-27 %.
+  - Scripted Model L lone-state fix not yet linted.
+  - Re-pin our lesson hashes.
+  NEXT: finish those, re-pin, run the 3 precritics in the foreground, then the critic. #1 is still parked.
+- 2026-11-20 lead rulings (A25):
+  - "Write the mixed number as…" is ACCEPTED.
+  - The 14 mm L joins and the diagram up to 140 mm are ACCEPTED, as long as cell-fit and EB pass.
+  - sibling-compare: exempt with the reason "first of its drawing; no siblings".
+  - Share codes are taken at merge time from the live tail, never reserved on a branch. Whichever ships second re-takes its codes after
+    ws-merge-master, and ws-code-snapshot must show 0 moved. TODO: add a CODE-TAIL guard if ws-merge-master misses two branches claiming one code.
+  - The lead rules next week on POOL-MIN at L and the compose / name overflow. Bring the L page with 2 model rows and the chart panel the bars need.
+  - NEXT WEEK: #2 precritic to green -> full critic -> deploy; then #1 (medium) -> narrow critic; then the next grade-3 lessons.
+- 2026-11-20 PARKED (budget + precritic red, so no critic under rule 0b): fractions:mixed_numbers_intro + presets write_mixed_from_parts,
+  name_mixed_from_model, on branch claude/sweet-newton-c8wrv1-lf-algebra-mixed (6bc11d096). It is NOT for deploy.
+  Built on frac-model (task partition), on the re-signed card (A18: mnTask 'name', no `blank`). Fully linked (4.NF.B.3b / 3.NF.A.1, EE, Y4.B7.S3 direct, search terms).
+  The last precritic had 13 FAIL; ws-screen-answer and ws-hint-no-blank are fixed since, and it has not been re-run. Still red:
+  - Stretch empty band 42-50 %.
+  - L density POOL-MIN: the card's L 2 rows conflict with the gate.
+  - Lesson bands 29-33 %, over the 28 % limit.
+  - Reason It L LONE-PAGE.
+  - compose / name lesson overflow: bars beside the diagram do not fit the chart panels.
+  - sibling-compare: a new drawing has no siblings.
+  - role-cover shards 1 and 2.
+  CODE CLASH: this branch gives ZM to mixed_numbers_intro (ZN / ZP to the presets), but the mult3 branch gives ZM to mult_three_missing_factor.
+  Whichever ships second must re-take its codes.
+- 2026-11-20 ~18:10 PARKED (budget): multiplication:multiply_three_numbers (ZK) + presets mult_three_two_ways (ZL),
+  mult_three_missing_factor (ZM), card RE-SIGNED, branch claude/sweet-newton-c8wrv1-lf-algebra-mult3 (NOT for deploy until clean).
+  Built + linked (3.OA.B.5 full; Y4.B4.S13 direct; option keys mtForm 4X / mtPair 4Y / mtBracket 4Z / mtBand 5X); div_facts byte-identical.
+  Low build hit the round cap -> medium rebuild 911b69f18 / 1b56b31d3: EB 116 -> 19 (chain top-aligned; Stretch four-factor items built;
+  Reason It L 2-up; a key defect fixed), codec-registry OK (only ours pinned: mt*, msChoose 4T, band.auto). STILL RED (next): Test M bands
+  36 %, opener M 29 %, missing-factor L EB-FOOT 54 % (needs a hold-to-ink rule Guided does not misread; tightRows breaks Guided); lesson
+  both-ways OVERFLOW M/L; two_ways EA / TF / RI KEYFIT-KEYJOIN (12, not investigated); missing-factor Review L OVERFLOW (+ frame-title,
+  capacity-pin); node-lint: the presets need prereqs.js LESSONS entries; options-verify mtBracket=false prints the default sheet.
+  Codec entries of OTHER lanes still unpinned (for the lead to route): SU-C pilot e59987029 (zeros 3N, lengths same/shorter); Lesson 6
+  2b2904a27 (tenChoice 4J); lf-placevalue a2c0e6355 (writeValue 4L); dbb3c9c2b (answerAs 4M); Lane D 25f32bea8 (amEdges 5V, amForm 5W);
+  lf-vocab 436d455a8 (vocabTask 6C, vocabGrade 6D, vocabSet 6E); t15 5e4385f60 (constant 14/15).
 - 2026-11-20 ~14:00 PATTERNS r4 PASS (narrow, critic-r4/verdict.md) on 70b163833: all 22 versions that failed r3 with fixes in this lane now
   >= 8 on every criterion. r3 (57 / 85) -> fix round (INSTR-SLOTS general check ws-instr-slots + 9 backtest rows) -> r4 PASS. Closed:
   R3-1/2/3/5/8/9/10; part: R3-6 ("Drag" fixed; doubled answer areas -> lf-roles PSC build), R3-7 (Term 10 named; chart example in
@@ -1555,3 +1664,11 @@ Remaining non-green rows and owners:
   lf-ops' (ask for changes, its 'train' look is number_patterns_rule's track); read-only use of the mult-grid payload is fine.
 - 2026-11-07: lane started; branch from origin/claude/sweet-newton-c8wrv1 @ 9398c3a; re-aim recorded; asked lf-ops about
   number_patterns_rule file ownership (gen-mult-patterns.js, providers/countby.js, cells/count-row.js).
+
+## 2027-01-01 full run and deploy checks (six skills)
+- Full strict precritic: 89 PASS of 102. Fixed: Reason It number-sentence panel clear of the number tab at L; Stretch table numbers upright;
+  three-number presets hold the problems their chosen form prints; pupil words for the mixed-number settings; one-page card summaries.
+- Checks corrected: ws-guided-echo (a number written again in a new place), the ws-screen-support-eq row's parser, ws-precritic-plan (every-role tools).
+- Left as known (owner, 2027-01-01): a practice sheet of several skills with 2 pages asked for spreads thinly. It is the shared page planner,
+  seen with live skills on master too (ws-print-lint --kind sections --pages 2), and has its own pull request (66).
+- Other lessons: 0 of 3,088 page hashes differ from master built on the same day; the six new lessons are pinned.

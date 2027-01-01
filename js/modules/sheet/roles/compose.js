@@ -424,6 +424,15 @@ export function answerPlace(id, correct, it = null, others = []) {
     // digits wide and the key's "hundreds" ran past it: lf-roles r10, identify Reason It key)
     const width = (v) => (/[0-9]/.test(String(v)) || !/[a-z]/i.test(String(v)) ? Math.max(2, Math.min(6, String(v).replace(/[^0-9]/g, '').length || 2)) : 6);
     if (isProseAnswer(correct)) return { kind: 'none', slots: {}, parts: null };
+    // (a mixed-number partition, lead ruling 2026-12-31 on critic r1 D5 / MN6: "3 + 1/2" or "1 3/4 = 1 + 3/4" is written in boxes, the
+    // shape Error Analysis fixes it in - on a 20 mm line the pupil had no room and the key's fraction was 9 pt)
+    const pwCell = it && it.q && it.q.cell && it.q.cell.template === 'frac-model' && it.q.cell.payload && it.q.cell.payload.task === 'partition';
+    if (pwCell) {
+        const v = [...String(correct).matchAll(/([=+])?\s*(\d+)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ sign: m[1] || '', a: m[2], b: m[3] || '' }));
+        const slots = {};
+        v.forEach((t, i) => { slots[`${id}-${i}`] = t.a; if (t.b) slots[`${id}-${i}d`] = t.b; });
+        return { kind: 'one', slots, parts: null, boxes: v };
+    }
     const parts = answerListOf(correct);
     // numbers joined by unit words ("2 hundreds 9 tens 7 ones"): a line a number, its word printed after it - one value a
     // line (critic precritic r2: unit_form Reason It key wrote the whole unit form on one 2-digit line, off the cell)
@@ -452,10 +461,32 @@ export function answerPlace(id, correct, it = null, others = []) {
     return { kind: 'list', slots, parts, digits: parts.map(width), tail };
 }
 
+/** Every "n/d" in the TEXT of `html` (never in a tag or attribute) stacked over its bar (TY-7) at 0.7 of the line's size (the class's
+ * 0.55 em printed the key's digits at 7.1 pt, TY-11); html with none is returned as is. */
+export function stackSlashFracs(html) {
+    const s = String(html);
+    if (!/>[^<]*\d\s*\/\s*\d/.test(s)) return s;
+    return s.replace(/>([^<]*)</g, (m, t) => `>${t.replace(/(\d+)\s*\/\s*(\d+)/g, '<span class="mq-frac" style="font-size:.7em;vertical-align:middle;margin:0 .3mm"><span>$1</span><span>$2</span></span>')}<`);
+}
+
 /** The write line(s) of an `answerPlace` ('' for 'none'); a list carries its own closing full stop. */
 export function answerPlaceHtml(place, id, ctx, key) {
     if (place.kind === 'none') return '';
-    if (place.kind === 'one') return writeLine(id, ctx, key, place.digits);
+    if (place.boxes) {
+        // (a row of ones and the fraction, four boxes at L: 15 mm each, so the row stays one line)
+        const w = place.boxes.length > 3 ? 15 : { M: 16, L: 18 }[ctx.size] || 16;
+        const box = (sid) => blank({ id: sid, kind: 'number', shape: 'box', widthMm: w, graded: false }, ctx, slotOnly(key, sid));
+        const html = place.boxes.map((t, i) => (t.sign ? `<span class="mq-fixglue mq-fixsym">${t.sign}</span>` : '')
+            + (t.b ? `<span class="mq-frac mq-fixfrac"><span>${box(`${id}-${i}`)}</span><span>${box(`${id}-${i}d`)}</span></span>` : box(`${id}-${i}`)));
+        // one line, but "1 3/4 | = 1 + 3/4" may break before its "=" and a row of ones before a "+"
+        const groups = [];
+        const ones = place.boxes.length > 3 && !place.boxes.some((t) => t.sign === '=');
+        place.boxes.forEach((t, i) => { if (!groups.length || t.sign === '=' || (ones && t.sign)) groups.push(html[i]); else groups[groups.length - 1] += html[i]; });
+        return `<span class="mq-boxans" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:3mm 1.5mm;min-width:0">${groups.map((g) => `<span class="mq-fixpat">${g}</span>`).join('')}</span>`;
+    }
+    // (TY-7, lf-algebra mixed_numbers_intro r3: a key answer that holds a fraction - "3 + 1/2" - prints it stacked over its bar,
+    // never with a slash; a line with no slash fraction in its text is unchanged, byte for byte)
+    if (place.kind === 'one') return stackSlashFracs(writeLine(id, ctx, key, place.digits));
     // a part and its comma never part; the list wraps under the frame's words in a narrow cell (.mq-framelist)
     const n = place.parts.length;
     if (place.ring) {

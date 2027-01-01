@@ -164,6 +164,31 @@ export function dealIndex(key, n, weights = null) {
     return dealAt(key, n, at, weights);
 }
 
+const _LIVE_MIN = 4;   // the fewest items a live deal goes round on
+/**
+ * An index into a list whose parts are used UP in order (multiply_three_numbers, 2026-12-31): `sizes` = [n1, n2, ...]. A page takes
+ * every item of the first part before any of the second, so a small pool never repeats an item while a later part still has one. With
+ * no page position (a practice card, a quiz) the first part is what the option promises, so it is dealt round and round (critic r3
+ * P1: "pairs that make 10" dealt 7 x 3 x 3); a first part under `_LIVE_MIN` items runs on through the later parts, as a page does.
+ * A redraw on a page is a plain deal over the whole list.
+ */
+export function dealTiered(key, sizes) {
+    const n = sizes.reduce((a, b) => a + b, 0);
+    let pos = state.itemIndex;
+    if (!Number.isFinite(pos)) {
+        if (_redraw || sizes[0] >= _LIVE_MIN) return dealIndex(key, sizes[0]);
+        pos = _cursors.get(key) || 0;
+        _cursors.set(key, pos + 1);
+    } else if (_redraw) return dealIndex(key, n);
+    const block = Math.floor(pos / n);
+    let at = pos % n, base = 0;
+    for (const [t, size] of sizes.entries()) {
+        if (at < size) return base + blockPermutation(`${key}:${t}`, size, block)[at];
+        at -= size; base += size;
+    }
+    return 0;
+}
+
 /**
  * A random order of 0..n-1 for block `block` of a page, drawn once (at its first use after the
  * page opens) from the seeded rng. For "k of the n places in each block" deals: take the first k.
@@ -177,6 +202,22 @@ export function blockPermutation(key, n, block = 0) {
         _consts.set(k, p);
     }
     return _consts.get(k);
+}
+
+/**
+ * The page position a RETRY asks for. A dealt choice belongs to its place, so when the page already holds what that place
+ * deals ("50 cents with the fewest coins" at the ninth), another seed deals the same problem again. Once `fixed` tries at
+ * its own place are spent, the item is asked for at later places, which deal from a fresh block. The printed page, the
+ * online worksheet and ws-maths-first all retry by this one rule.
+ */
+export function retryPlace(at, attempt, fixed) {
+    return attempt >= fixed ? at + 6 * (attempt - Math.floor(fixed) + 1) + (attempt % 5) : at;
+}
+
+/** What a "click ALL" item offers, in any order (its `ans` is only the ids of the places the right choices landed in); '' for any other item. */
+export function clickAllKey(q) {
+    if (!q || q.answerType !== 'multi-select-check' || !Array.isArray(q.options)) return '';
+    return q.options.map((o) => JSON.stringify(o && typeof o === 'object' ? Object.assign({}, o, { id: 0 }) : o)).sort().join('~');
 }
 
 /** One element of `list`, dealt under `key` (see dealIndex). */

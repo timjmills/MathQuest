@@ -1,10 +1,11 @@
 // gen-fractions.js - Fractions, Decimals & Conversions question generation
 import { state } from './state.js';
-import { randInt, shuffle, pick, buildNumericOptions, simplifyFraction, fractionToPercent, pickName, pickTwoNames, pickNoun, denomAllowed } from './utils.js';
+import { randInt, shuffle, pick, buildNumericOptions, simplifyFraction, fractionToPercent, pickName, pickTwoNames, pickNoun, denomAllowed, isWrongChoice } from './utils.js';
 import { fracHTML, fracCircleSVG, fracBarHTML } from './svg-fractions.js';
 import { getSkillGrade, maxDenominatorForGrade } from './data.js';
 import { COLORS, STROKE, FONTS, softFill, categoricalFill } from './design-tokens.js';
 import { optionsFor } from './skill-options.js';
+import { freshDeal } from './page-deal.js';
 import { fracModelSVG, fracModelSizedHTML, fracStackHTML, fracTwin, tickLabelSet, nlPlacePayload, nlPlaceAnswer, nlPlaceTwin } from './sheet/index.js';
 
 // ---- O6 APPEARANCE (lane AP3, 2026-09-25) --------------------------------------------------
@@ -120,6 +121,95 @@ function _fSentenceKit(q, terms, ops, kind, { mixed = false, wholeMm = 26, stack
     if (area && !_fPicturesOff()) payload.area = area;
     _fKit(q, payload);
     q.fractionModel = k;
+}
+
+/* ---- fractions:mixed_numbers_intro (lane lf-algebra 2026-11-20, card design/cards/mixed-partition) ---------------------- */
+const _MN_DENOMS = Object.freeze({ 'halves-quarters': [2, 4], 'to-8': [2, 3, 4, 5, 6, 8] });
+/** The option values of a mixed_numbers_intro item, its defaults filled in. */
+function _mnOpts() {
+    const o = state.skillOptions || {};
+    const task = ['partition', 'ones', 'compose', 'name'].includes(o.mnTask) ? o.mnTask : 'partition';
+    const denoms = _MN_DENOMS[o.mnDenoms] ? o.mnDenoms : 'halves-quarters';
+    const wholes = [1, 2, 3, 5].includes(Number(o.mnWholes)) ? Number(o.mnWholes) : 3;
+    const model = o.model === 'none' ? 'none' : 'bar';
+    // (compose and name read the bars: no equation form, A18)
+    const form = o.mnForm === 'eq' && task !== 'compose' && task !== 'name' ? 'eq' : 'diagram';
+    return { task, denoms, wholes, model, form };
+}
+/**
+ * One item: (w, n, d) dealt fresh on the page (no repeat, L10), each attribute its own seeded draw: w 1..mnWholes,
+ * d from the denominator set, n 1..d-1 (never 0: a whole number; never d: w + 1). The bar model (a hint) is drawn on
+ * the first two items of a printed page (then the cells stand two across), on every live screen item, and never past
+ * 3 wholes (four bars is the most a cell holds) or in the equation form.
+ */
+function _mnItem(q) {
+    const o = _mnOpts();
+    const dens = _MN_DENOMS[o.denoms];
+    // compose and name read the number from the bars (A18): the bars are always drawn, so at most 3 wholes (four bars)
+    const reads = o.task === 'compose' || o.task === 'name';
+    const most = reads ? Math.min(3, o.wholes) : o.wholes;
+    // (the fraction first, none twice until the set is used up - critic r1 D10 / MN17: every item of a page had 1/2 - then the wholes)
+    const pool = dens.flatMap((dd) => Array.from({ length: dd - 1 }, (_, i) => [i + 1, dd]));
+    const [n, d] = freshDeal(`mnf:${o.denoms}`, () => {
+        const dd = dens[Math.floor(Math.random() * dens.length)];
+        return [randInt(1, dd - 1), dd];
+    }, { sig: (v) => v.join(':'), window: Math.min(12, pool.length - 1), tries: 200 });
+    // (critic r2 V1: a page of six could hold one whole six times. The wholes go round - none again before every whole was used - and
+    // the go-round's whole is tried first; only a mixed number the page already holds draws another)
+    const [turn] = freshDeal(`mnw:${most}`, () => [randInt(1, most)], { sig: (v) => v.join(':'), window: Math.max(1, most - 1), tries: 200 });
+    let first = true;
+    const [w] = freshDeal(`mn:${o.denoms}:${most}`, () => { const x = first ? turn : randInt(1, most); first = false; return [x, n, d]; }, { sig: (v) => v.join(':'), window: 12 });
+    const onPage = Number.isFinite(state.itemIndex);
+    // (the online worksheet is a screen: every card keeps the bars, as the practice card does - a page of cards with and
+    // without them left short cards in tall rows, ws-empty-band)
+    const paper = onPage && state.gameMode !== 'worksheet';
+    const model = reads || (o.model === 'bar' && o.form !== 'eq' && w <= 3 && (!paper || state.itemIndex < 2)) ? 'bar' : 'none';
+    const form = o.form === 'eq' ? 'eq' : o.task === 'ones' ? 'ones' : o.task === 'compose' ? 'compose' : o.task === 'name' ? 'name' : 'two';
+    const ones = o.task === 'ones';
+    const payload = { task: 'partition', w, n, d, form, model, answer: { w, n, d } };
+    if (o.form === 'eq' && o.task === 'ones') payload.ones = true;
+    // (the Stretch reads the band the page deals from: providers/fractions.js mnOpen)
+    payload.most = most; payload.dens = o.denoms;
+    // (the bars are on, but this place of the page prints without them, the hint fading: the lesson sheet - page 1 teaches the bars -
+    // draws them again, print-sheet.js, critic r1 MN3)
+    if (model === 'none' && !reads && o.model === 'bar' && o.form !== 'eq' && w <= 3) payload.faded = true;
+    // ('ones' to 3 wholes or more: four part boxes need the full row, so every item of the page takes one - a page never mixes widths)
+    if (o.form !== 'eq' && o.task === 'ones' && most >= 3) payload.fullRow = true;
+    // (a page whose numbers reach 3 wholes: its bar models share one 2 x 2 area at M, frac-model.js pwGrid)
+    // ('ones' has a part box for every whole: beside a 2 x 2 area they do not fit, so its bars stay stacked)
+    if (model === 'bar' && most >= 3 && !ones) payload.barGrid = true;
+    const frac = `${n}/${d}`;
+    q.skillLabel = 'Partition a Mixed Number';
+    q.answerType = 'text';
+    q.options = [];
+    // the boxes compose the answer exactly as written (screen-cell.js wireCellSlots, data-mq-join="parts"): an equivalent
+    // fraction or the improper fraction is not the partition asked for
+    q.noSimplify = true;
+    if (o.task === 'name') {
+        q.text = 'Write the mixed number. Then split it into wholes and a fraction.';
+        q.screenInstr = 'Type the mixed number. Then split it into wholes and a fraction.';
+        q.ans = `${w} ${frac} = ${w} + ${frac}`;
+        q.hint = 'Count the full bars: they are the wholes. The last bar shows the fraction. Write the mixed number, then split it.';
+    } else if (o.task === 'compose') {
+        q.text = 'Write the mixed number.';
+        q.screenInstr = 'Type the mixed number.';
+        q.ans = `${w} ${frac}`;
+        q.hint = 'Write the wholes first. Then write the fraction beside them.';
+    } else {
+        // the instruction library's strings (contract.js mixed-*): every instruction starts with a print verb (PEDAGOGY 10.2)
+        q.text = o.form === 'eq' ? 'Write the wholes and the fraction.' : ones ? 'Write the mixed number as ones and a fraction.' : 'Write the mixed number as wholes and a fraction.';
+        q.screenInstr = q.text.replace(/^Write/, 'Type');
+        q.ans = ones ? [...Array.from({ length: w }, () => '1'), frac].join(' + ') : `${w} + ${frac}`;
+        q.hint = ones ? 'Each whole is 1: write 1 for each whole. Then write the fraction.'
+            : 'The whole number is the wholes. The fraction is the part of the last bar.';
+    }
+    // the screen's Say line: the lesson's chant (the Say frame with this item's numbers would say the answer)
+    q.sayText = 'Wholes first. Then the part.';
+    q.mixedParts = { w, n, d };
+    // the bar model fades down a page: the rows print in the dealt order (sheet/layout.js groupByHeight)
+    q.keepDealOrder = true;
+    _fKit(q, payload);
+    q.fractionModel = model === 'bar' ? 'bar' : null;
 }
 
 // P12: a SET option the teacher changed from its default (skill-options.js), else null.
@@ -619,16 +709,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${dWhole + chosenW.length + 3} × ${dDen}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${dWhole + more + 3} × ${dDen}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -672,8 +765,8 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
 
             } else if (fracSkill === "decompose_fractions" && Math.random() < 0.25) {
                 // Phase 4.5 batch 9: multi-select-check variant — click ALL valid decompositions
-                const dDen = pick([3, 4, 5, 6, 8]);
-                const dNum = rng(2, Math.min(dDen, 5));
+                const dDen = pick(_fDenPool([3, 4, 5, 6, 8], 1));
+                const dNum = Math.max(3, rng(2, Math.min(dDen, 5)));   // 2 parts have one way only: 1 + 1
                 const targetVal = dNum / dDen;
                 // Build correct decompositions: any way to add fractions /dDen that sum to dNum
                 const correctOpts = [];
@@ -690,21 +783,24 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                     `1/${dDen} + ${dNum}/${dDen}`,
                     `${dNum + 1}/${dDen}`,
                     `${dNum - 1}/${dDen} + ${dNum}/${dDen}`,
-                    `${dNum}/${dDen + 1} + ${dNum}/${dDen + 1}`,
+                    _fChanged('denoms') ? `${dNum}/${dDen * 2} + 1/${dDen * 2}` : `${dNum}/${dDen + 1} + ${dNum}/${dDen + 1}`,   // a ticked family keeps its denominators
                     Array.from({length: dNum + 1}, () => `1/${dDen}`).join(' + ')
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${dNum + chosenW.length + 2}/${dDen}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${dNum + more + 2}/${dDen}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -774,7 +870,8 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 let scenarioText, neededLabels;
                 if (isAddV) {
                     const aN = rng(1, Math.floor(den / 2));
-                    const bN = rng(1, Math.floor(den / 2));
+                    let bN = rng(1, Math.floor(den / 2));
+                    if (bN === aN) bN = aN > 1 ? aN - 1 : aN + 1;   // the two choices never read the same
                     scenarioText = `${n1Name} is ${ageDistract} years old. ${n1Name} ate ${aN}/${den} ${thing.unit} for lunch in ${minutesDistract} minutes. ${n2Name} ate ${bN}/${den}. How much did they eat in total?`;
                     neededLabels = [`${aN}/${den}`, `${bN}/${den}`];
                 } else {
@@ -884,16 +981,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = Math.min(correctOpts.length, randInt(2, 3));
                 const wCount = 6 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetN100 + chosenW.length + 7}/100`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetN100 + more + 7}/100`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -1955,16 +2055,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 6 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${total + chosenW.length}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${total + more}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2049,16 +2152,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 6 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${total + chosenW.length + 1}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${total + more + 1}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2146,16 +2252,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${dWhole + chosenW.length + 3} × ${dDen}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${dWhole + more + 3} × ${dDen}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2216,7 +2325,7 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
             } else if (fracSkill === "decompose_frac_nv" && Math.random() < 0.25) {
                 // Phase 4.5 batch 9: multi-select-check variant — click ALL valid decompositions (NV)
                 const dDen = pick([3, 4, 5, 6, 8]);
-                const dNum = rng(2, Math.min(dDen, 5));
+                const dNum = Math.max(3, rng(2, Math.min(dDen, 5)));   // 2 parts have one way only: 1 + 1
                 const correctOpts = [];
                 correctOpts.push(Array.from({length: dNum}, () => `1/${dDen}`).join(' + '));
                 for (let a = 1; a < dNum; a++) {
@@ -2233,16 +2342,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${dNum + chosenW.length + 2}/${dDen}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${dNum + more + 2}/${dDen}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2316,16 +2428,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = Math.min(correctOpts.length, randInt(2, 3));
                 const wCount = 6 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetN100 + chosenW.length + 7}/100`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetN100 + more + 7}/100`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2406,16 +2521,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetProdN + chosenW.length + 2}/${targetProdD}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetProdN + more + 2}/${targetProdD}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2493,16 +2611,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetVal + chosenW.length + 5}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetVal + more + 5}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2593,16 +2714,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${dA + chosenW.length + 5}/${dB}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${dA + more + 5}/${dB}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -2924,16 +3048,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetProdN + chosenW.length + 2}/${targetProdD}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetProdN + more + 2}/${targetProdD}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -3035,16 +3162,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetVal + chosenW.length + 5}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetVal + more + 5}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -3111,16 +3241,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${dA + chosenW.length + 5}/${dB}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${dA + more + 5}/${dB}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -3364,7 +3497,8 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
             } else if (fracSkill === "frac_mult_word" && Math.random() < 0.25) {
                 // Phase 4.5 batch 12: multi-select-check variant — click ALL the numbers needed to solve
                 const ageD = rng(7, 13);
-                const minutesD = rng(10, 50);
+                let minutesD = rng(10, 50);
+                if (minutesD === ageD) minutesD += 10;   // the choices never read the same
                 const variant = randInt(0, 3);
                 let textStr, neededLabels;
                 if (variant === 0) {
@@ -3382,8 +3516,9 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 } else if (variant === 2) {
                     const dG1 = pick([2, 3, 4]);
                     const nG1 = rng(1, dG1 - 1);
-                    const dG2 = pick([2, 3, 4, 5]);
+                    let dG2 = pick([2, 3, 4, 5]);
                     const nG2 = rng(1, dG2 - 1);
+                    if (nG1 === nG2 && dG1 === dG2) { dG2 = 5; }   // two different sides, so two different choices
                     textStr = `A garden bed is ${nG1}/${dG1} of a yard long and ${nG2}/${dG2} of a yard wide. The gardener works ${minutesD} minutes a day, ${ageD} days a month. What is the area of the bed?`;
                     neededLabels = [`${nG1}/${dG1}`, `${nG2}/${dG2}`];
                 } else {
@@ -3706,6 +3841,14 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                     _nlKit(q);
                     q.skillLabel = 'Fractions on a Number Line';
                 }
+                return;
+
+            } else if (fracSkill === "mixed_numbers_intro") {
+                // WRM Y4.B7.S3 "Partition a mixed number" (4.NF.B.3b; school grade 3; lane lf-algebra 2026-11-20, card
+                // design/cards/mixed-partition): the mixed number printed in the whole box of a part-whole diagram, the pupil
+                // writes the wholes and the fraction in the part boxes (the kit's frac-model task 'partition'). Options
+                // (skill-options.js): mnTask partition / ones / compose, mnDenoms, mnWholes, model bar / none, mnForm diagram / eq.
+                _mnItem(q);
                 return;
 
             } else if (fracSkill === "whole_as_fraction") {
@@ -4926,6 +5069,10 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 const idVariant = window.pickVariant
                     ? window.pickVariant('identify', ['standard', 'pickModel', 'partLabel'], state)
                     : pick(['standard', 'pickModel', 'partLabel']);
+                // (a page dealt from `forms` 0 alone holds write items only: its instruction names that one task, never
+                // "..., or circle the model that shows it." over nothing to circle - lf-algebra, mixed_numbers_intro Warm-up)
+                const idForms = (state.skillOptions || {}).forms;
+                if (Array.isArray(idForms) && idForms.length === 1 && Number(idForms[0]) === 0) q.instructionKey = 'write-fraction';
                 if (idVariant === 'pickModel') {
                     // Pick the model that shows a target fraction
                     const tDen = pick([2, 3, 4, 5, 6, 8]);
@@ -5094,7 +5241,7 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ].filter(f => {
                     if (f.d === 0 || f.n === 0 || f.n >= f.d) return false;
                     return (f.n / f.d) !== (sefRedNum / sefRedDen);
-                });
+                }).filter((f, i, all) => all.findIndex(g => g.n === f.n && g.d === f.d) === i);   // two misconceptions can land on one fraction
                 const wCount = 6 - correctPick.length;
                 // P12 `denoms`: keep the misconceptions that stay in a ticked family; top up with
                 // "the bottom was multiplied, the top was not" errors, which keep the family.
@@ -5700,16 +5847,19 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 6 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${targetTotalNum + chosenW.length + 5}/${targetDen}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${targetTotalNum + more + 5}/${targetDen}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -5743,7 +5893,7 @@ export function generateFractionsQuestion(q, mappedSkill, helpers) {
                     const wrongs = new Set();
                     wrongs.add(`${wholes + 1} ${extraNum}/${den}`);
                     wrongs.add(`${wholes - 1 > 0 ? wholes - 1 : wholes + 2} ${extraNum}/${den}`);
-                    wrongs.add(`${wholes} ${extraNum + 1 > den - 1 ? 1 : extraNum + 1}/${den}`);
+                    wrongs.add(den > 2 ? `${wholes} ${extraNum + 1 > den - 1 ? 1 : extraNum + 1}/${den}` : `${wholes + 2} ${extraNum}/${den}`);   // halves: 1/2 is the only part
                     q.options = shuffle([q.ans, ...Array.from(wrongs).slice(0, 3)]);
                     q.hint = `Divide ${totalNum} by ${den}. The quotient is the whole number, the remainder is the numerator.`;
 
@@ -6762,16 +6912,19 @@ export function generateConversionsQuestion(q, mappedSkill, helpers) {
                 ];
                 const cCount = randInt(2, 3);
                 const wCount = 5 - cCount;
-                const chosenC = shuffle(correctOpts.slice()).slice(0, cCount);
+                const chosenC = shuffle([...new Set(correctOpts)]).slice(0, cCount);
                 const seen = new Set(chosenC);
                 const chosenW = [];
                 let safety = 0;
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${c.ans + chosenW.length + 5}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${c.ans + more + 5}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
@@ -6922,9 +7075,12 @@ export function generateConversionsQuestion(q, mappedSkill, helpers) {
                 while (chosenW.length < wCount && safety < 30) {
                     safety++;
                     const w = pick(wrongOpts);
-                    if (!seen.has(w)) { seen.add(w); chosenW.push(w); }
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
                 }
-                while (chosenW.length < wCount) chosenW.push(`${c.whole + chosenW.length + 11}`);
+                for (let more = chosenW.length; chosenW.length < wCount; more++) {
+                    const w = `${c.whole + more + 11}`;
+                    if (!seen.has(w) && isWrongChoice(w, correctOpts)) { seen.add(w); chosenW.push(w); }
+                }
                 const all = shuffle([
                     ...chosenC.map(label => ({ label, correct: true })),
                     ...chosenW.map(label => ({ label, correct: false }))
