@@ -124,5 +124,25 @@ try {
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 
 for (const b of bad) console.log(`  FAIL ${b}`);
+/* which old-fault rows run again */
+{
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mq-rows-'));
+    for (const d of ['tests/scripts', 'tests/lib']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'tests/scripts/ws-x.cjs'), "require('../lib/ws-lib.cjs'); read('pins-x.json');");
+    fs.writeFileSync(path.join(dir, 'tests/scripts/ws-z.cjs'), '1;');
+    fs.writeFileSync(path.join(dir, 'tests/lib/ws-lib.cjs'), '1;');
+    const X = { id: 'x', kind: 'commit-pair', command: 'node tests/scripts/ws-x.cjs' }, Z = { id: 'z', kind: 'fixture', command: 'node tests/scripts/ws-z.cjs {fixture}', fail: { fixture: 'tests/fixtures/precritic/z.fail.mjs' } };
+    const pick = (changed, before = [X, Z]) => A.affectedRows({ rows: [X, Z], before, changed, root: dir }).map((p) => p.row.id).join();
+    eq('rows: nothing changed', pick([]), '');
+    eq('rows: the app changed', pick(['js/modules/sheet/cells/pv.js']), '');
+    eq('rows: its script changed', pick(['tests/scripts/ws-x.cjs']), 'x');
+    eq('rows: its library changed', pick(['tests/lib/ws-lib.cjs']), 'x');
+    eq('rows: its pin changed', pick(['tests/fixtures/pins-x.json']), 'x');
+    eq('rows: its fixture changed', pick(['tests/fixtures/precritic/z.fail.mjs']), 'z');
+    eq('rows: the table gained a row', pick(['tests/fixtures/precritic/backtests.json'], [X]), 'z');
+    eq('rows: a row was edited', pick([], [{ ...X, expect: 1 }, Z]), 'x');
+    fs.rmSync(dir, { recursive: true });
+}
+
 console.log(`ws-affected --self-test: ${bad.length ? `FAIL (${bad.length} of ${n})` : `OK (${n} cases)`}`);
 process.exitCode = bad.length ? 1 : 0;

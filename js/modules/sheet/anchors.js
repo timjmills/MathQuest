@@ -57,7 +57,7 @@ export function workedStepsOf(it) {
         if (!p || !Array.isArray(p.real) || !p.real.includes('workedSteps') || typeof p.workedSteps !== 'function') return [];
         const st = p.workedSteps(q);
         return (Array.isArray(st) ? st : [])
-            .map((s) => ({ text: String((s && s.text) || '').trim(), marks: Array.isArray(s && s.marks) ? s.marks : [] }))
+            .map((s) => ({ text: String((s && s.text) || '').trim(), marks: Array.isArray(s && s.marks) ? s.marks : [], ...(s && s.head ? { head: s.head, sum: s.sum } : {}) }))
             .filter((s) => s.text).slice(0, 6);
     } catch (e) { return []; }
 }
