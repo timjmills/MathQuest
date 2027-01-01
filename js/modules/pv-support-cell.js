@@ -160,6 +160,7 @@ export function stripHTML(strip, { size = '1em' } = {}) {
  * the arrow beside it. `showAnswer` writes the answer row (the key).
  */
 export function shiftChartHTML(shift, { size = '1em', showAnswer = false, answerText = null, answerSlot = false } = {}) {
+    if (shift.dp > 0) return decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot });
     const n = Number(shift.n), ans = Number(shift.ans);
     const width = Math.max(String(Math.trunc(n)).length, String(Math.trunc(ans)).length);
     const places = Array.from({ length: width }, (_, i) => 10 ** (width - 1 - i));
@@ -177,6 +178,31 @@ export function shiftChartHTML(shift, { size = '1em', showAnswer = false, answer
     return `<span class="pv-shift" style="display:inline-flex;align-items:center;gap:0.5em;font-size:${size};font-weight:700;color:#000;">`
         + `<table style="border-collapse:collapse;display:inline-table;color:#000;"><tr>${heads}</tr><tr>${digitRow(Math.trunc(n), true)}</tr>`
         + `<tr${answerSlot ? ' data-ws-slot="answer" data-ws-shape="cell"' : ''}>${digitRow(ansDigits, showAns)}</tr></table>`
+        + `<span style="font-size:0.8em;white-space:nowrap;">↓ ${esc(shift.label || '')}</span></span>`;
+}
+
+/**
+ * The shift chart with decimal columns (`dp`: how many; `hi`: the highest place's zeros): T O . tth hth. The point
+ * stands in its own narrow column of the answer row, printed, so the pupil writes digits only: 7 ÷ 10 is a 0 in the
+ * ones and a 7 in the tenths.
+ */
+function decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot }) {
+    const LET = { 1: 'T', 0: 'O', '-1': 'tth', '-2': 'hth', '-3': 'thth' };   // (the letters of the value_ten_times chart)
+    const bd = `border:${HAIR_PT}pt solid #000;`;
+    const cols = [];
+    for (let e = shift.hi; e >= -shift.dp; e--) { cols.push(e); if (e === 0) cols.push('.'); }
+    const digitAt = (v, e) => {
+        const [ip, fp = ''] = String(v).replace(/[^0-9.]/g, '').split('.');
+        return (e >= 0 ? ip[ip.length - 1 - e] : fp[-e - 1]) || '';
+    };
+    const row = (v, show, point) => cols.map((e) => (e === '.'
+        ? `<td style="${bd}width:0.5em;height:1.5em;text-align:center;padding:0;">${point ? '.' : ''}</td>`
+        : `<td style="${bd}width:1.5em;height:1.5em;text-align:center;padding:0;">${show ? digitAt(v, e) : ''}</td>`)).join('');
+    const heads = cols.map((e) => `<td style="text-align:center;font-size:0.55em;padding:0 0 0.2em;">${e === '.' ? '' : LET[e] || ''}</td>`).join('');
+    const own = answerText !== null && answerText !== undefined && answerText !== '';
+    return `<span class="pv-shift" style="display:inline-flex;align-items:center;gap:0.5em;font-size:${size};font-weight:700;color:#000;">`
+        + `<table style="border-collapse:collapse;display:inline-table;color:#000;"><tr>${heads}</tr><tr>${row(shift.n, true, false)}</tr>`
+        + `<tr${answerSlot ? ' data-ws-slot="answer" data-ws-shape="cell"' : ''}>${row(own ? answerText : shift.ans, showAnswer || own, true)}</tr></table>`
         + `<span style="font-size:0.8em;white-space:nowrap;">↓ ${esc(shift.label || '')}</span></span>`;
 }
 

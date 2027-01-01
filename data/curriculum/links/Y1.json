@@ -4428,11 +4428,11 @@
      "key": "patterns:skip_count_line",
      "opts": {
       "step": [
-       0
+       2
       ],
       "band": 50
      },
-     "missing": "10s alone on a page: the page mixes 2s, 5s and 10s, and 10s are only 2 of 30 items"
+     "missing": "counting past 50 in 10s: the line stops at 50"
     }
    ],
    "verdict": "partial",
@@ -4484,11 +4484,11 @@
      "key": "patterns:skip_count_line",
      "opts": {
       "step": [
-       0
+       1
       ],
       "band": 50
      },
-     "missing": "5s alone on a page; mixed with 2s and 10s, no hands"
+     "missing": "counting in 5s with hands: the line has numbers only"
     }
    ],
    "verdict": "partial",

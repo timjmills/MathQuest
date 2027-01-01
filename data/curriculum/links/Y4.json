@@ -547,17 +547,17 @@
    "direct": [],
    "partial": [
     {
-     "key": "placevalue:more_less_10",
-     "missing": "generated: 1 and 10 more or less, but only to 120 (99 + 1, 86 − 10); never a 4-digit number",
-     "opts": {
-      "step": 0
-     }
-    },
-    {
      "key": "placevalue:more_less_100",
      "missing": "only 1,000 more or less (4,890 + 1,000); never 1 or 10, never the four steps mixed",
      "opts": {
       "step": 1000
+     }
+    },
+    {
+     "key": "placevalue:more_less_10",
+     "missing": "generated: 1 and 10 more or less, but only to 120 (99 + 1, 86 − 10); never a 4-digit number",
+     "opts": {
+      "step": 0
      }
     },
     {
@@ -6290,25 +6290,23 @@
   },
   "Y4.B8.S5": {
    "title": "Divide a 1-digit number by 10",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
-     "missing": "generated items divide 3-digit numbers (274 ÷ 10); the step needs only 1-digit numbers ÷ 10 (7 ÷ 10 = 0.7)",
      "opts": {
       "op": "/",
       "power": [
        10
       ],
-      "decimals": true
+      "decimals": true,
+      "digits": "1"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "only 1-digit numbers ÷ 10 (7 ÷ 10 = 0.7)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "division:div_facts",
@@ -6342,39 +6340,27 @@
      }
     }
    ],
-   "note": "Generated place_value_10x {op:\"/\", power:[10], decimals:true}: 3-digit dividends (990 ÷ 10, 298 ÷ 10 = 29.8) on an H T O chart; div10_small_numbers closes it.",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "divide a 1-digit number by 10 on a shift chart (7 ÷ 10 = 0.7), the digit sliding into the tenths",
-     "closes": "only 1-digit numbers ÷ 10 (7 ÷ 10 = 0.7)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": ""
   },
   "Y4.B8.S6": {
    "title": "Divide a 2-digit number by 10",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
-     "missing": "generated items divide 3-digit numbers (274 ÷ 10); the step needs only 2-digit numbers ÷ 10 (34 ÷ 10 = 3.4)",
      "opts": {
       "op": "/",
       "power": [
        10
       ],
-      "decimals": true
+      "decimals": true,
+      "digits": "2"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "only 2-digit numbers ÷ 10 (34 ÷ 10 = 3.4)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "decimals:decimal_nl_drag",
@@ -6419,17 +6405,7 @@
      }
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "divide a 2-digit number by 10 on a shift chart (34 ÷ 10 = 3.4)",
-     "closes": "only 2-digit numbers ÷ 10 (34 ÷ 10 = 3.4)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": ""
   },
   "Y4.B8.S7": {
    "title": "Hundredths as fractions",
@@ -6672,25 +6648,23 @@
   },
   "Y4.B8.S10": {
    "title": "Divide a 1- or 2-digit number by 100",
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
-     "missing": "generated items divide 3-digit numbers (274 ÷ 100); the step needs 1- and 2-digit numbers ÷ 100 (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
      "opts": {
       "op": "/",
       "power": [
        100
       ],
-      "decimals": true
+      "decimals": true,
+      "digits": "1-2"
      }
     }
    ],
-   "verdict": "partial",
-   "missing": "1- and 2-digit numbers ÷ 100 (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "decimals:decimal_nl_drag",
@@ -6732,17 +6706,7 @@
      }
     }
    ],
-   "note": "",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "divide a 1- or 2-digit number by 100 on a shift chart (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
-     "closes": "1- and 2-digit numbers ÷ 100 (7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": ""
   },
   "Y4.B9.S1": {
    "title": "Make a whole with tenths",

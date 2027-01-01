@@ -154,18 +154,18 @@
    "direct": [],
    "partial": [
     {
-     "key": "placevalue:place_value_disks",
-     "opts": {
-      "band": 9999
-     },
-     "missing": "counters to 100,000: its bands stop at 9,999"
-    },
-    {
      "key": "placevalue:pv_digit_drag",
      "opts": {
       "band": 99999
      },
      "missing": "reads and writes 5-digit numbers in a place-value chart, but never with place-value counters or base-10"
+    },
+    {
+     "key": "placevalue:place_value_disks",
+     "opts": {
+      "band": 9999
+     },
+     "missing": "counters to 100,000: its bands stop at 9,999"
     },
     {
      "key": "placevalue:value",
@@ -10320,8 +10320,7 @@
     "block": null,
     "power": false
    },
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
      "opts": {
@@ -10329,16 +10328,15 @@
       "power": [
        100
       ],
-      "decimals": true
-     },
-     "missing": "divides 3- and 4-digit numbers by 100; the lesson needs a 1-digit number ÷ 100 (7 ÷ 100 = 0.07)"
+      "decimals": true,
+      "digits": "1"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "only 1-digit numbers divided by 100 (7 ÷ 100 = 0.07)",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "division:div_facts",
@@ -10365,17 +10363,7 @@
    ],
    "preBuild": [],
    "related": [],
-   "note": "Support lesson (site flag enrich-native, Year 4 \"Decimals A\"); nearest WRM step Y4.B8.S10 Divide a 1- or 2-digit number by 100. Reuses the Y4 lane's div10_small_numbers. No related skill fits: frac_10_100 (7/100 = 0.07) also deals thousandths, above the lesson's Year 4 source, and the other ÷ 100 skill is the lesson's own partial.",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "7 ÷ 10 = 0.7, 34 ÷ 10 = 3.4, 7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34 on a place-value chart with the digits sliding right",
-     "closes": "only 1-digit numbers divided by 100 (7 ÷ 100 = 0.07)",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": "Support lesson (site flag enrich-native, Year 4 \"Decimals A\"); nearest WRM step Y4.B8.S10 Divide a 1- or 2-digit number by 100. No related skill fits: frac_10_100 (7/100 = 0.07) also deals thousandths, above the lesson's Year 4 source, and the other ÷ 100 skill is the lesson's own partial."
   },
   "G4|-|hundredths": {
    "title": "Hundredths",

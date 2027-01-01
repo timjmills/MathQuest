@@ -412,6 +412,8 @@ export const VALUE_TOKENS = Object.freeze({
     zeros: Object.freeze({ off: 'F', on: 'N' }),
     source: Object.freeze({ word: 'W', expanded: 'E', numeral: 'N' }),
     rename: Object.freeze({ standard: 'S', more: 'M' }),
+    // place_value_10x: how many digits the first number has (the numeric 1 / 2 / 3 of the decimal skills keep their own characters)
+    digits: Object.freeze({ 1: '1', 2: '2', any: 'A', '1-2': 'B' }),
     // block 2 (2026-09-25)
     pattern: Object.freeze({ add: 'A', sub: 'S', double: 'D', times10: 'T', grow: 'G' }),
     chart: Object.freeze({ window: 'W', whole: 'F' }),

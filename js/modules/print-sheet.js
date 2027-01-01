@@ -3033,6 +3033,8 @@ function skillMeta(sk, q) {
     // chart_120 (card chartwindow §3, L28): the chart's I Can follows its band (band 120: "a chart to 120"), read from the options
     // (and the charts to 20, 30, 40 and 50: no hundreds chart is on the page)
     if (sk.skillId === 'hundreds_chart_fill' && sk.opts && [20, 30, 40, 50, 120].includes(Number(sk.opts.band))) titleOpts = { opts: { band: Number(sk.opts.band) } };
+    // (a page whose first number has a named size: "I Can divide a 1-digit number by 10")
+    if (sk.skillId === 'place_value_10x' && sk.opts && sk.opts.digits && sk.opts.digits !== 'any') titleOpts = { opts: normalizeOptions(sk.categoryId, sk.skillId, sk.opts) };
     const words = skillWords(Object.assign({ answerType: q && q.answerType, printFormat: q && q.printFormat }, meta, titleOpts, { skillId: nameId }));
     meta.iCan = sk.iCan || optionTitle(sk, words.iCan) || words.iCan;
     meta.instructionKey = q ? instructionKeyFor(q, words) : words.instructionKey;

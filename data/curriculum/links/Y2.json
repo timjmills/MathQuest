@@ -503,7 +503,7 @@
        "to_words",
        "to_number"
       ],
-      "range": 100
+      "band": 100
      }
     }
    ],

@@ -800,7 +800,18 @@ function genTimesTen(q, skill, o) {
     const cap = capOf('placevalue', skill, o, 10000);
     const kMax = Math.max(1, Math.floor(cap / power));
     let n, ans;
-    if (o.decimals && op === 'x') {
+    // A named size for the first number (`digits`): 7 ÷ 10 = 0.7, 34 ÷ 100 = 0.34. ÷ then always gives a decimal, on
+    // a chart with decimal columns; never a multiple of ten (30 ÷ 10 = 3 has no tenths to write).
+    const small = o.digits === '1' ? 1 : o.digits === '2' ? 2 : o.digits === '1-2' ? (_at % 2 === 0 ? 1 : 2) : 0;
+    if (small) {
+        // (1 digit: 1 to 9 each once before any comes back, so a page never asks 7 ÷ 10 twice while 4 ÷ 10 waits)
+        const turn = o.digits === '1-2' ? Math.floor(_at / 2) : _at;
+        n = small === 1 ? blockOrder(9)[((turn % 9) + 9) % 9] + 1 : 10 * randInt(1, 9);
+        // (two different digits: in 44 ÷ 10 nobody sees which 4 moved)
+        if (small === 2) { const o1 = randInt(1, 8); n += o1 >= n / 10 ? o1 + 1 : o1; }
+        if (o.decimals && op === 'x') n = n / 10;
+        ans = +(op === 'x' ? n * power : n / power).toFixed(4);
+    } else if (o.decimals && op === 'x') {
         // Level 5: one decimal place, shifted left past the point (5.NBT.A.2).
         const tenths = randInt(11, Math.max(11, Math.min(999, kMax * 10 - 1)));
         n = tenths / 10;
@@ -836,13 +847,17 @@ function genTimesTen(q, skill, o) {
     q.hint = op === 'x' ? 'Each digit moves to the left, one place for each zero.' : 'Each digit moves to the right, one place for each zero.';
     q.skillLabel = 'Multiply and Divide by 10, 100, 1,000';
     const whole = Number.isInteger(n) && Number.isInteger(ans);
-    const support = o.support === 'none' || !whole ? 'none' : 'shift';
+    const decChart = !!small && op === '/';
+    const support = o.support === 'none' || !(whole || decChart) ? 'none' : 'shift';
     q.pv = { kind: 'x10', n, op, power, support };
+    if (small) { q.pv.digits = o.digits; q.pv.one = powers.length === 1 && o.op !== 'both'; }
     if (support === 'shift') {
         // TX-1 … TX-4: the shift chart (PV-15) — the number in the top row, an empty answer row
         // under it, the move named on the arrow. The pupil writes the digits; the equation's line
         // takes the answer.
         const shift = { n, ans, label: `${glyph} ${fmt(power)}` };
+        // (one chart for every item of the page, T O . tth hth, so its width never tells how long the answer is)
+        if (decChart) { shift.hi = 1; shift.dp = Math.max(2, Math.round(Math.log10(Math.max(...powers)))); }
         q.visual = `<div style="text-align:center;">${shiftChartHTML(shift, { size: '1.25em' })}</div>`;
         q.cell = { template: 'pv-support', v: 1, payload: { picture: 'shift', shift, base: { keyValue: q.ans, kind: 'frame', frame: q.printText } } };
         q.printFormat = 'pv-cell';

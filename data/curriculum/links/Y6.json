@@ -9026,8 +9026,7 @@
     "block": null,
     "power": false
    },
-   "direct": [],
-   "partial": [
+   "direct": [
     {
      "key": "placevalue:place_value_10x",
      "opts": {
@@ -9035,16 +9034,15 @@
       "power": [
        100
       ],
-      "decimals": true
-     },
-     "missing": "divides 3-digit numbers by 100 (697 ÷ 100 = 6.97); now and then a 2-digit number (89 ÷ 100 = 0.89, about 1 item in 10), never a 1-digit number; no option gives a page of the small dividends"
+      "decimals": true,
+      "digits": "2"
+     }
     }
    ],
-   "verdict": "partial",
-   "missing": "a page of 1- and 2-digit numbers divided by 100 (34 ÷ 100 = 0.34; 7 ÷ 100 = 0.07), the digits moving two places right past the point",
-   "build": [
-    "div10_small_numbers"
-   ],
+   "partial": [],
+   "verdict": "full",
+   "missing": "",
+   "build": [],
    "pre": [
     {
      "key": "division:div_facts",
@@ -9081,17 +9079,7 @@
      "why": "fifths, tenths and hundredths written as decimals (50/100 = 0.5): the same 0.34 = 34/100 idea"
     }
    ],
-   "note": "Support lesson (site flag enrich-native, \"From Decimals A (Y4 Spring)\", source Grade 3); nearest WRM step Y4.B8.S10 Divide a 1- or 2-digit number by 100. Judged at its source year (Year 4). Reuses the Y4 lane's div10_small_numbers.",
-   "envision": [
-    {
-     "proposal": "div10_small_numbers",
-     "name": "Divide 1- and 2-Digit Numbers by 10 and 100 (option)",
-     "kind": "option on placevalue:place_value_10x",
-     "teaches": "7 ÷ 10 = 0.7, 34 ÷ 10 = 3.4, 7 ÷ 100 = 0.07, 34 ÷ 100 = 0.34 on a place-value chart with the digits sliding right",
-     "closes": "a page of 1- and 2-digit numbers divided by 100 (34 ÷ 100 = 0.34; 7 ÷ 100 = 0.07), the digits moving two places right past the point",
-     "representation": "the shift-chart cell with tenths and hundredths columns added (O . t h"
-    }
-   ]
+   "note": "Support lesson (site flag enrich-native, \"From Decimals A (Y4 Spring)\", source Grade 3); nearest WRM step Y4.B8.S10 Divide a 1- or 2-digit number by 100. Judged at its source year (Year 4)."
   },
   "G5|-|orderfractions": {
    "title": "Order fractions",

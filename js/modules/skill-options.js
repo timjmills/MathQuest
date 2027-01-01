@@ -861,6 +861,11 @@ const P9_PV_OPTIONS = {
         { id: 'support', label: 'Support', type: 'enum', default: 'shift', group: 'support',
             values: [{ v: 'shift', l: 'Shift chart (the digits move across the places)' }, { v: 'none', l: 'None: the equation only' }],
             help: 'The chart shows each digit moving one place for each zero; "None" is the fade.' },
+        // (White Rose Y4.B8.S5 / S6 / S10: "Divide a 1-digit number by 10" opened on 335 ÷ 10. Appended last: option codes keep their places.)
+        { id: 'digits', label: 'Digits in the first number', type: 'enum', default: 'any', group: 'difficulty',
+            values: [{ v: 'any', l: 'Any, up to the biggest number' }, { v: '1', l: '1 digit (7 × 10, 7 ÷ 10)' },
+                { v: '2', l: '2 digits (34 × 10, 34 ÷ 10)' }, { v: '1-2', l: '1 or 2 digits, in turn' }],
+            help: 'With 1 or 2 digits, every ÷ answer is a decimal (7 ÷ 10 = 0.7) and the chart has tenths and hundredths.' },
     ],
     'placevalue:unit_form': [_pvBand([99, 999, 9999], 999), {
         id: 'rename', label: 'More than 9 of one place', type: 'enum', default: 'standard', group: 'difficulty',
@@ -956,7 +961,8 @@ export function pvBandFloor(categoryId, skillId, opts) {
     if (skillId === 'pv_digit_drag') return 1000;
     if (skillId === 'place_value_10x') {
         const powers = (Array.isArray(o.power) && o.power.length ? o.power : [10]).map(Number);
-        return Math.max(...powers) * 10;
+        // (a 2-digit first number needs room for its × answer: 34 × 1,000)
+        return Math.max(...powers) * (o.digits === '2' || o.digits === '1-2' ? 100 : 10);
     }
     return 0;
 }
