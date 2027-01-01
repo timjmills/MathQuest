@@ -15,7 +15,7 @@ import { state } from './state.js';
 import { randInt } from './utils.js';
 import { dealPick, freshDeal } from './page-deal.js';
 import { optionsFor, normalizeOptions } from './skill-options.js';
-import { k2Twin, SCALE_TEMPLATE, SCALE_TASKS, scaleAnswer, scaleDisplay, shownTicks, blanksFit } from './sheet/index.js';
+import { k2Twin, SCALE_TEMPLATE, SCALE_TASKS, scaleAnswer, scaleDisplay, shownTicks, blanksFit, scaleFit } from './sheet/index.js';
 
 export const NUMBER_LINE_SKILLS = Object.freeze(['number_line_scales']);
 export const LINE_BANDS = Object.freeze([10, 20, 50, 100, 1000, 10000, 100000, 1000000, 10000000]);
@@ -57,11 +57,11 @@ function estimatePlaces(ln) {
 }
 
 /** A payload (before its marks are chosen). */
-function base(task, band, ln, every, help) {
+function base(task, band, ln, every, help, fit) {
     const e = task === 'estimate' ? estimatePlaces(ln) : null;
     return {
         task, band, lo: ln.lo, hi: ln.hi, n: e ? e.n : ln.n, step: e ? e.step : ln.step, every: task === 'estimate' ? 0 : every,
-        at: -1, blanks: [], digits: String(band - 1).length, help,
+        at: -1, blanks: [], digits: String(band - 1).length, help, fit,
     };
 }
 
@@ -105,9 +105,12 @@ function generateScales(q) {
     const every = o.ticks === 'some' ? 5 : o.ticks === 'ends' ? 0 : 1;
     const help = ['space', 'half'].includes(o.lineHelp) ? o.lineHelp : 'none';
     const lines = scaleLines(task, band, span);
+    // (one numeral size for every line this choice may deal: a page's rows never change size)
+    const exact = tasks.some((t) => t !== 'estimate');
+    const fit = scaleFit((spans.length ? spans : ['whole']).flatMap((s) => scaleLines(exact ? 'read' : 'estimate', band, s)), exact ? every : 0);
     const p = freshDeal(`scale:${task}:${band}:${span}`, () => {
         const ln = lines[randInt(0, lines.length - 1)];
-        const c = base(task, band, ln, every, help);
+        const c = base(task, band, ln, every, help, fit);
         if (task === 'missing') c.blanks = dealBlanks(c);
         else { const at = places(c); c.at = at[randInt(0, at.length - 1)]; }
         return c;

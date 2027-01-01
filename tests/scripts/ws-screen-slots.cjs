@@ -388,7 +388,11 @@ function readVerdict(host, r) {
     if (host !== 'map' && !(r.cells > 0)) return `0 [data-ws-cell] cells on the ${host} host: its checks read nothing (the worksheet and quiz cells carry it; screen parity)`;
     return null;
 }
-/** In the page: the largest-type run of digits under `rootSel` (labels, tabs, the instruction, screen-only chrome out). */
+/**
+ * In the page: the largest-type run of digits under `rootSel` (labels, tabs, the instruction, screen-only chrome out).
+ * A number inside an SVG is measured as the pupil sees it: its font-size is in the drawing's own units, so it is multiplied by the
+ * scale the drawing is shown at (getScreenCTM). Lane numberline, lead ruling 2027-01-01: 9.9 units shown at 57 px read as 9.9 px.
+ */
 function MEASURE_DIGIT(rootSel) {
     const root = document.querySelector(rootSel);
     if (!root) return null;
@@ -402,7 +406,8 @@ function MEASURE_DIGIT(rootSel) {
         // popup are not the item's numeral; number_word_form's worksheet read the badge when its paper held no numeral)
         if (el.closest('.ws-tab, [data-ws-label], .ws-letter, .mq-instr, .mq-tn-count, [data-mq-screen-only], .pv-tracks tr:first-child, input, button, label, .mq-wsbar, .hint-popup')) continue;
         const cs = getComputedStyle(el);
-        const px = parseFloat(cs.fontSize) || 0;
+        const m = el.ownerSVGElement && typeof el.getScreenCTM === 'function' ? el.getScreenCTM() : null;
+        const px = Math.round((parseFloat(cs.fontSize) || 0) * (m ? Math.hypot(m.a, m.b) : 1) * 10) / 10;
         if (!best || px > best.px) best = { px, weight: cs.fontWeight, family: cs.fontFamily, text: t.slice(0, 16) };
     }
     return best;
@@ -477,6 +482,26 @@ if (has('self-test')) {
     }
     for (const [name, m, wpx, want] of dcases) {
         const v = digitVerdict(m, wpx, !(m && m.bold === false), (m && m.host) || 'card', (m && m.minPx) || 0);
+        const ok = want ? !!v && want.test(v) : v === null;
+        if (!ok) bad++;
+        console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name}: ${v || 'passes'}`);
+    }
+    // (a number in an SVG, measured through its scale: MEASURE_DIGIT run on a one-number page made of stand-ins)
+    const svgPage = (fontSize, scale) => {
+        const el = { getClientRects: () => [1], closest: () => null, ownerSVGElement: scale ? {} : null, getScreenCTM: () => ({ a: scale, b: 0 }) };
+        const nodes = [{ parentElement: el, nodeValue: '40' }];
+        const was = [global.document, global.NodeFilter, global.getComputedStyle];
+        global.document = { querySelector: () => ({}), createTreeWalker: () => ({ nextNode: () => nodes.shift() || null }) };
+        global.NodeFilter = { SHOW_TEXT: 4 };
+        global.getComputedStyle = () => ({ fontSize: `${fontSize}px`, fontWeight: '700', fontFamily: 'Andika' });
+        try { return MEASURE_DIGIT('x'); } finally { [global.document, global.NodeFilter, global.getComputedStyle] = was; }
+    };
+    for (const [name, size, scale, want] of [
+        ['SCREEN-DIGIT svg: 9.9 units shown at 57 px passes', 9.9, 57 / 9.9, null],
+        ['SCREEN-DIGIT svg: 60 units shown at 20 px fails', 60, 20 / 60, /20 px \(want >= 56 px/],
+        ['SCREEN-DIGIT outside an SVG the font size is the size', 56, 0, null],
+    ]) {
+        const v = digitVerdict(svgPage(size, scale), 1280, true, 'card', 0);
         const ok = want ? !!v && want.test(v) : v === null;
         if (!ok) bad++;
         console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name}: ${v || 'passes'}`);

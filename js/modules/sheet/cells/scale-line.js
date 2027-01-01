@@ -41,7 +41,7 @@ const BOX_H = { M: 13, L: 15 };
 const TWIN_H = 14;                                // the screen box (never under 48 px)
 const ARC_H = 3.4;                                // the height of a model's arcs, mm
 const ARROW = { M: 8, L: 8 };                     // the arrow's length
-const GAP = 1.5;                                  // the least white between two numerals
+const gapAt = (pt) => Math.max(2, 0.4 * pt * PT_MM);   // the least white between two numerals: 0.4 em, so "90 100" never reads 90100
 /** Andika's advances in em, measured: a digit, a comma. */
 const DIGIT_EM = 0.586, COMMA_EM = 0.317;
 
@@ -49,34 +49,50 @@ export const fmtN = (v) => (Math.abs(v) >= 1000 ? Number(v).toLocaleString('en-U
 /** The width of a numeral in mm at a point size. */
 export const numeralMm = (v, pt) => { const s = fmtN(v); let em = 0; for (const c of s) em += c === ',' ? COMMA_EM : DIGIT_EM; return em * pt * PT_MM; };
 /**
- * The numerals under the line are what the pupil reads, so they are working digits (RP-50; lead ruling 2027-01-01): 22 pt at M,
- * 28 pt at L. Numerals that would come closer than GAP thin out first (every mark, every 2nd, every 5th). Only a line whose
- * numerals still do not fit takes the next size down, and never one under 13 / 15 pt. Judged at L, so both sizes carry the same numerals.
+ * The numerals under the line are what the pupil reads, so they are working digits (RP-50; lead rulings 2027-01-01): 22 pt at M and
+ * 28 pt at L, never under 18 / 22 pt, `gapAt` between them. Where they would come closer:
+ *   a line to 100 or less, and a line of 5 spaces, takes a smaller size of the ladder first;
+ *   every other line thins out first (every mark, every 2nd, every 5th);
+ *   a line of 5 spaces whose numerals do not fit at 18 / 22 pt is numbered at its two ends only.
+ * One size for a whole choice of "Numbers to" and "The line" (`scaleFit`, asked by the generator, carried as `fit`), so a page's rows
+ * never change size. Judged at L: both sizes carry the same numerals.
  */
-const LABEL_PT = [{ M: 22, L: 28 }, { M: 18, L: 24 }, { M: 16, L: 20 }, { M: 13, L: 15 }];
+const LABEL_PT = [{ M: 22, L: 28 }, { M: 20, L: 26 }, { M: 19, L: 24 }, { M: 18, L: 22 }];
+const LAST = LABEL_PT.length - 1;
 const ticksEvery = (p, k) => { const s = []; for (let i = 0; i <= p.n; i++) if (i === 0 || i === p.n || (k && i % k === 0)) s.push(i); return s; };
 const fitsAt = (p, s, pt) => {
     const { X } = lineAt(p, pt), v = (i) => p.lo + i * p.step;
-    return s.every((i, j) => j === 0 || X(i) - X(s[j - 1]) >= (numeralMm(v(i), pt) + numeralMm(v(s[j - 1]), pt)) / 2 + GAP);
+    return s.every((i, j) => j === 0 || X(i) - X(s[j - 1]) >= (numeralMm(v(i), pt) + numeralMm(v(s[j - 1]), pt)) / 2 + gapAt(pt));
 };
+/** The fullest numbering that fits at a point size: every mark 1, every 2nd 2, every 5th 5, the two ends 0. */
+const fullest = (p, pt) => (p.task === 'estimate' || !p.every ? 0
+    : [1, 2, 5].find((k) => k >= p.every && k < p.n && p.n % k === 0 && fitsAt(p, ticksEvery(p, k), pt)) || 0);
+/** The step of the ladder one line would take by itself. */
+function stepOf(p) {
+    const at = (k) => LABEL_PT.findIndex((z) => fitsAt(p, ticksEvery(p, k), z.L));
+    const sizeFirst = p.hi <= 100 || p.n === 5;
+    const k = sizeFirst ? fullest(p, LABEL_PT[LAST].L) : 0;
+    const i = sizeFirst ? at(k) : p.every && p.task !== 'estimate' ? LABEL_PT.findIndex((z) => fullest(p, z.L)) : at(0);
+    return i < 0 ? LAST : i;
+}
+/** One step of the ladder for a page that may draw any of these lines: [full width, Reason It panel]. */
+export const scaleFit = (lines, every = 1) => [0, 1].map((panel) => Math.max(0, ...lines.map((l) => stepOf({ task: 'read', every, lo: l.lo, hi: l.hi, n: l.n, step: l.step, gapMm: panel }))));
 function labelling(p) {
-    const fits = (s, pt) => fitsAt(p, s, pt);
-    if (p.task !== 'estimate' && p.every) for (const size of LABEL_PT) for (const k of [1, 2, 5]) {
-        // (k = n is the two ends alone: another step of the skill, "Numbers on the line: the ends", never the way to fit)
-        if (k >= p.every && k < p.n && p.n % k === 0 && fits(ticksEvery(p, k), size.L)) return { size, every: k };
-    }
-    return { size: LABEL_PT.find((size) => fits(ticksEvery(p, 0), size.L)) || LABEL_PT[LABEL_PT.length - 1], every: 0 };
+    const own = Array.isArray(p.fit) ? p.fit[p.gapMm ? 1 : 0] : stepOf(p);
+    const size = LABEL_PT[own] || LABEL_PT[LAST];
+    return { size, every: fullest(p, size.L) };
 }
 export const labelPt = (p, size) => labelling(p).size[size === 'M' ? 'M' : 'L'];
 const sizeKey = (ctx) => (isTwin(ctx) ? 'L' : sizeOf(ctx) === 'M' ? 'M' : 'L');
 
 /**
- * On screen the same numerals, larger where they still fit: the one-question hosts' digit floors, 56 px (41 pt on a card's line)
- * and 48 px (35 pt). The line keeps 120 mm and its boxes keep their room. The worksheet's cards keep 28 pt (css/screen-cell.css).
+ * On screen the same numerals, larger where they still fit: the one-question hosts' digit floors are 56 px (41 pt on a card's line)
+ * and 48 px (35 pt). The line keeps 120 mm and its boxes keep their room. The worksheet's cards keep the page's one size (--sl-pt,
+ * css/screen-cell.css).
  */
 function twinPt(p) {
     const s = ticksEvery(p, labelling(p).every);
-    return [41, 35].find((pt) => fitsAt(p, s, pt) && lineAt(p, pt).len >= 120 && (p.task !== 'missing' || blanksFit(p, p.blanks, pt))) || labelPt(p, 'L');
+    return [41, 38, 35, 32, 30, 28, 26, 24].find((pt) => pt > labelPt(p, 'L') && fitsAt(p, s, pt) && lineAt(p, pt).len >= 120 && (p.task !== 'missing' || blanksFit(p, p.blanks, pt))) || labelPt(p, 'L');
 }
 
 /** Where the line lies: x of a tick in mm. Each margin holds half its end numeral, and the arrowhead. */
@@ -145,6 +161,7 @@ function render(p, ctx) {
     const size = sizeKey(ctx);
     const pt = twin ? twinPt(p) : labelPt(p, size);
     const { W, m, e, len, X } = lineAt(p, pt);
+    const big = twin && pt > labelPt(p, 'L') ? ` data-sl-big="1" style="--sl-pt:${n2(labelPt(p, 'L') * PT_MM)}px"` : '';
     const val = (i) => p.lo + i * p.step;
     const state = ctx.state || 'blank';
     const ink = inkOf(ctx);
@@ -173,7 +190,7 @@ function render(p, ctx) {
         // (the asked mark is as tall as if it had its number: its size never tells which mark is asked)
         const tall = shown.has(i) || end || (p.every === 1 && full.has(i));
         g += line(X(i), y - (tall ? 2.5 : 1.5), X(i), y + (tall ? 2.5 : 1.5), tall ? HEAVY : HAIR, INK, ` data-sl-tick="${i}"`);
-        if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ` data-sl-label="1"${twin && pt > 28 ? ' data-sl-big="1"' : ''}`);
+        if (shown.has(i)) g += text(X(i), baseY, fmtN(val(i)), pt, INK, 400, ` data-sl-label="1"${big}`);
     }
     let h = baseY + 1.9;
     if (help === 'half') {

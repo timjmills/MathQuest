@@ -192,6 +192,10 @@ export function lineFaults(q, page, key) {
     const near = (x, v) => Math.abs(at(x) - v) <= slack;
     const onTick = (x) => ticks.some((t) => Math.abs(t - x) < 0.02);
     for (const l of labels) { if (!near(l.x, l.v)) bad.push(`${l.v} stands where ${Math.round(at(l.x))} belongs`); if (!onTick(l.x)) bad.push(`the number ${l.v} has no mark`); }
+    // (the numerals: 18 pt or more, and 0.4 em or 2 mm of white between two of them; Andika's advances, a digit 0.586 em, a comma 0.317)
+    const mm = all(/<text x="([\d.]+)"[^>]*font-size="([\d.]+)"[^>]*data-sl-label="1"[^>]*>([\d,]+)</g, page).map(([x, s, v]) => ({ x: +x, s: +s, v, w: [...v].reduce((w, c) => w + (c === ',' ? 0.317 : 0.586), 0) * s })).sort((c, d) => c.x - d.x);
+    if (mm.some((l) => l.s < 18 * 0.3527)) bad.push('a number under the line is smaller than 18 pt');
+    mm.slice(1).forEach((l, i) => { const k = mm[i], white = l.x - k.x - (l.w + k.w) / 2; if (white < Math.max(2, 0.4 * l.s) - 0.05) bad.push(`${k.v} and ${l.v} stand ${white.toFixed(1)} mm apart`); });
     const gaps = ticks.slice(1).map((t, i) => t - ticks[i]); if (Math.max(...gaps) - Math.min(...gaps) > 0.03) bad.push('the spaces are not equal');
     const arrows = (s) => all(/<g data-sl-arrow="1"[^>]*>.*?<path d="M([\d.]+) /g, s).map(([x]) => +x);
     const leads = all(/<line x1="([\d.]+)"[^>]*data-sl-lead="\d+"/g, page).map(([x]) => +x).sort((c, d) => c - d);
@@ -259,6 +263,8 @@ function selfTest() {
     const T10 = Array.from({ length: 11 }, (_, i) => 10 + 15 * i), AR = (x) => `<g data-sl-arrow="1"><line x1="${x}"/><path d="M${x} 9 l1"/></g>`, BX = (v) => `<span class="sl-box">${v}</span>`;
     const pg = L(T10, [[10, '0'], [160, '100']], AR(115)), F = (ans, p = pg, k = pg + BX(ans), r) => lineFaults({ ans, acceptRange: r }, p, k).length > 0;
     eq('line: the right key', F(70), false); eq('line: a planted wrong key (marks counted)', F(80), true); eq('line: a planted wrong key (each space as 1)', F(7), true); eq('line: the key page writes another number', F(70, pg, pg + BX(60)), true);
+    const TX = (s, x) => T10.map((t, i) => `<line x1="${t}" y1="1" data-sl-tick="${i}"/>`).join('') + [[10, '0'], [x, '90'], [160, '100']].map(([a, v]) => `<text x="${a}" y="9" font-size="${s}" data-sl-label="1">${v}</text>`).join('') + AR(115);
+    eq('line: numbers clear of each other', F(70, TX(7, 145)), false); eq('line: two numbers run together', F(70, TX(9.88, 145)), true); eq('line: a number too small', F(70, TX(5, 145)), true);
     eq('line: the answer is printed', F(70, L(T10, [[10, '0'], [115, '70'], [160, '100']], AR(115))), true); eq('line: a number in the wrong place', F(70, L(T10, [[10, '0'], [55, '40'], [160, '100']], AR(115))), true);
     eq('line: the arrow between two marks', F(75, L(T10, [[10, '0'], [160, '100']], AR(122.5))), true);
     const M = (x, v) => L(T10, [[10, '0'], [160, '100']], `<line x1="${x}" data-sl-lead="1"/>`); eq('line: a missing number', F(40, M(70)), false); eq('line: a wrong missing number', F(50, M(70)), true);

@@ -27,28 +27,25 @@ Start: 2027-01-01 00:30 UTC (brief pushed).
 | No approved sibling of this drawing yet, so its counts are unproven | ws-sibling-compare: DN-2, PG-23, LONE, PAGEFILL, SPREAD, H13 | sections pages, M and L | 12 counts, 0 above a sibling | |
 
 ## Size of the numbers under the marks, on screen (measured, browser, rendered px)
-Card and quiz: 25 problems of each line at 1280; one each at 1366, 1024 and 820 gives the same size, because the line is the same width (694 to 696 px). Worksheet: six problems of each line at each width.
-Floors: card and quiz 56 px at 1280 and 1366, 48 px at 1024 and 820; worksheet 29 px. SCREEN-DIGIT reports the font size in the drawing's own units (about 9.9), not these px; the tool is unchanged.
+Measured again after the second ruling (least white 0.4 em). Card and quiz: 25 problems of each line at 1280, smallest given; 1366, 1024 and 820 give the same size (the line is 694 to 696 px wide on all four). Worksheet: six problems of each line at each width.
+Floors: card and quiz 56 px at 1280 and 1366, 48 px at 1024 and 820; worksheet 29 px, met on every line. SCREEN-DIGIT now reads the shown size too.
 
-| Line | Card and quiz, px (smallest) | 56 floor (1280, 1366) | 48 floor (1024, 820) | Worksheet, px at 1280, 1366, 1024 / 820 | 29 floor |
+| Line | Print pt, M / L | Card and quiz, px | 56 floor | 48 floor | Worksheet, px at 1280, 1366, 1024 / 820 |
 |---|---|---|---|---|---|
-| 0 to 10 | 57 | met | met | 41.5 / 39.9 | met |
-| 0 to 20 | 49 | under | met | 41.5 / 39.9 | met |
-| 0 to 50 | 49 | under | met | 41.5 / 39.9 | met |
-| 0 to 100 | 39 | under | under | 41.5 / 39.9 | met |
-| Part of 0 to 100 | 49 (39 on 90 to 100) | under | met (39 under) | 41.5 / 39.9 | met |
-| 0 to 1,000 | 49 | under | met | 41.5 / 39.9 | met |
-| 0 to 10,000 | 39 | under | under | 41.5 / 39.9 | met |
-| 0 to 1,000,000 | 57 | met | met | 41.5 / 39.9 | met |
-| 0 to 10,000,000 | 49 | under | met | 41.5 / 39.9 | met |
-| Part of 0 to 10,000,000 | 39 | under | under | 41.5 / 39.9 | met |
-| 4 spaces, to 1,000 / 10,000 / 100,000 / 1,000,000 / 10,000,000 | 57 / 39 / 39 / 49 / 39 | met / under / under / under / under | met / under / under / met / under | not measured apart | |
-| 5 spaces, to 1,000 | 49 | under | met | not measured apart | |
-| 5 spaces, to 10,000 | 33.5 | under | under | not measured apart | |
-| 5 spaces, to 100,000 | 28 | under | under | not measured apart | |
-| 5 spaces, to 1,000,000 and 10,000,000 | 21 | under | under | 22.2 smallest seen (1,000,000) | under |
+| 0 to 10 | 22 / 28 | 49 | under | met | 41.5 / 39.9 |
+| 0 to 20, 0 to 50 | 22 / 28 | 39 | under | under | 41.5 / 39.9 |
+| 0 to 100 and its parts | 19 / 24 | 33.5 (most parts 39) | under | under | 35.6 / 34.2 |
+| 0 to 1,000 | 22 / 28 | 45 | under | under | 41.5 / 39.9 |
+| 0 to 10,000 | 22 / 28 | 57 | met | met | 41.5 / 39.9 |
+| 0 to 1,000,000 | 22 / 28 | 53 | under | met | 41.5 / 39.9 |
+| 0 to 10,000,000 (parts) | 22 / 28 | 49 (42) | under | met (parts under) | 41.5 / 39.9 |
+| 4 or 5 spaces to 1,000 | 22 / 28 | 45 | under | under | not measured apart |
+| 4 or 5 spaces to 10,000 | 19 / 24 | 33.5 | under | under | not measured apart |
+| 4 or 5 spaces to 100,000 | 18 / 22 | 31 | under | under | not measured apart |
+| 4 or 5 spaces to 1,000,000 | 22 / 28 | 49 | under | met | 41.5 / 39.9 |
+| 4 or 5 spaces to 10,000,000 | 22 / 28 | 42 | under | under | not measured apart |
 
-The 5-space lines are the weak ones: all six numbers stay, so they step down to 13 / 15 pt on paper too. Numbering only the two ends would keep 22 / 28 pt but makes a harder problem; left for the critic and the lead.
+No line falls below 18 / 22 pt. On lines of 5 spaces to 100,000 one line, 90,000 to 100,000, shows its two ends only; the other nine show every number.
 
 ## Log
 - 00:42 UTC 2027-01-01: first build commit (generator, drawing, provider, option values, judge).
@@ -69,3 +66,5 @@ The 5-space lines are the weak ones: all six numbers stay, so they step down to 
 - 07:10 to 08:28 UTC: precritic --between on 5cd2ba6b3 (nothing could be carried over, the merge touched shared files): 71 PASS, 9 FAIL, 4 N/A, 1 INCOMPLETE. Two real faults, both fixed: Guided M with the "One space" strip ran 1.6 mm over page 2 (my wider sweep, every hint x task x number size, found 19 such sheets, up to 6 mm; now 0 of 280); at L on lines to 100,000 the first answer box sat under the question's number.
 - ws-skip (SKIP-COUNT-MATCH, worksheet) is unsteady on master too: in three runs each, master failed 2 and this tree 1, at a different width each time. It is not this lane's.
 - 09:34 to 10:46 UTC: precritic --between on 918da3f68, run of record: 57 PASS, 16 carried, 7 FAIL, 4 N/A, 1 INCOMPLETE (card unsigned). White space: ws-empty-band, ws-role-cover (both halves), ws-sibling-compare. Size, left red by the ruling: ws-screen-slots SCREEN-DIGIT (12). On master too: ws-skip, ws-guided-echo TF-FALSE. ws-screen-ink-size (TEXT-SIZE) passes.
+- After the lead's second ruling: least white 0.4 em (2 mm or more), smaller sizes before thinning on lines to 100, two ends only on 5-space lines that do not fit, one size a choice. Maths judge now also fails numbers closer than that or under 18 pt (3 new self-test cases); 7,776 drawn items 0 faults; no page overflows (every page type, both hints).
+- ws-screen-slots SCREEN-DIGIT measures a number in an SVG at its shown size (font-size x getScreenCTM). Self-test both ways, backtest row `screen-digit-svg-scale`. Its pin (division:div_facts) gives the same verdict, OK at all four widths; the baseline file pins no digit finding. All 747 listed skills measured with the old and new tool (card at 1280; the 78 that read differently also as worksheet and at 820): none goes from pass to fail; 24 besides this one go from fail to pass on a host: addition:comparison_word, addition:fact_family_sort, area_perimeter:area_distributive_visual, area_perimeter:area_perimeter, area_perimeter:area_triangle, area_perimeter:composite_area_perimeter, area_perimeter:composite_shapes, area_perimeter:perimeter_grid, area_perimeter:perimeter_intro, counting:count_sequence, geo_mixed:geo_meas_all, graphs:line_plot_g2, integers:number_line_int, measurement:clock_parts, measurement:coin_value, measurement:count_notes, measurement:count_notes_and_coins, measurement:make_change_least_coins, measurement:money_notation, measurement:order_notes, number_sense:rounding_visual, shapes_early:shape_attributes, vocabulary:vocab_grade_pictures, vocabulary:vocab_pick3_words. No pin was touched.

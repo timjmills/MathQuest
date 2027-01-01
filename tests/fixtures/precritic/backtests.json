@@ -9025,6 +9025,26 @@
    }
   },
   {
+   "id": "screen-digit-svg-scale",
+   "check": "SCREEN-DIGIT measures a number inside an SVG at the size it is shown (font-size x the scale of getScreenCTM), not in the drawing's own units (lead ruling 2027-01-01, lane numberline)",
+   "kind": "fixture",
+   "rule": "ws-screen-slots --screen-digit SCREEN-DIGIT (SVG scale)",
+   "browser": true,
+   "fail": {
+    "fixture": "tests/fixtures/precritic/screen-digit/svg-fail.html",
+    "state": "60 drawing units shown at 20 px: too small for the card, and passed before the fix"
+   },
+   "pass": {
+    "fixture": "tests/fixtures/precritic/screen-digit/svg-pass.html",
+    "state": "9.9 drawing units shown at 57 px: passes, and failed before the fix"
+   },
+   "command": "node tests/scripts/ws-screen-slots.cjs --digit-fixture {fixture} --viewport 1280",
+   "expect": {
+    "fail": "FAIL",
+    "pass": "OK"
+   }
+  },
+  {
    "id": "screen-digit-no-numeral-skip",
    "check": "SCREEN-DIGIT SKIPS a screen cell with no numeral (a number-name skill's card or quiz) instead of failing it 'no numeral found' (lead ruling 2026-11-13 21:21 b). Each state runs its OWN ws-screen-slots on the same fixture: the ruling changes the check",
    "kind": "commit-pair",
