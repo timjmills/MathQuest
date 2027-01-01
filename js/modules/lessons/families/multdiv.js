@@ -68,6 +68,7 @@ const tableEntry = ([n, share]) => ({
     example: { match: 'groups of', groups: n >= 10 ? [6, 6, 6, 6] : n === 7 ? [5, 6, 5, 6] : n === 6 ? [5, 7, 7, 5] : [6, 7, 7, 6], ref: { minOperand: 2, edge: true, edgeTest: `modelOf${n}`, tries: 200 } },
     // (the Guided cells' own deal: few groups, the table's number second, as the chart's example has it)
     tries: { ref: { minOperand: 2, edge: true, edgeTest: `fewSecond${n}`, tries: 200, cellPayload: { cueBy: n, guideCue: 'array', mostAcross: 3 } } },
+    guided: ['fewSecond', 'fewGroups', 'fewSecond'],
     second: { test: `tableFirst${n}`, label: `${n} on top? Still count by ${n}.`, ref: { minOperand: 2, edge: true, edgeTest: `tableFirst${n}` } },
     // (the second 6s and 7s lessons, steps 3 and 8, open on 5 groups and turn a bigger fact, so their Guided arrays stay 2, 3 and
     // 4 rows and the sheet keeps its Independent row; every other lesson turns a fact of 4 groups)
@@ -83,7 +84,7 @@ export const ROUTINES = Object.freeze({
     // ------------------------------------------------------------- The times-tables (Y2.B5, Y3.B3, Y4.B4; 3.OA.C.7)
     'mult-table': {
         archetype: 'fact',
-        cases: ['turned fact: the table number is written first', 'division fact of the same table'],
+        casesPending: 'Its cases (the turned fact, the matching division fact) are the named cases of lesson-arch/times.js, not a case family of the rules.',
         concepts: [
             { id: 'groups', text: 'A times fact is equal groups.' },
             { id: 'count-by', text: 'Count by the group size, once for each group.' },
@@ -108,8 +109,13 @@ export const ROUTINES = Object.freeze({
         // (a times fact by 0 or 1 is its own lesson, Y4.B4.S11)
         minOperand: 2,
         timesTable: true,
+        // (the skill's own lesson, no table picked: small groups first, then a count by 10 and a division; a table's entry has its own)
+        example: { match: 'groups of', ref: { minOperand: 2, edge: true, edgeTest: 'easyFact', tries: 200 } },
+        tries: { ref: { minOperand: 2, edge: true, edgeTest: 'easyTry', distinctFirst: true, tries: 200, cellPayload: { guideCue: 'array', mostAcross: 3 } } },
+        second: { test: 'tensFact', label: 'Groups of 10? Count by 10.', ref: { minOperand: 2, edge: true, edgeTest: 'tensFact', tries: 200 } },
+        third: { test: 'easyShare', label: 'Divide? Count the groups.', ref: { categoryId: 'division', skillId: 'div_facts', opts: undefined, edge: true, edgeTest: 'easyShare', tries: 200 } },
         turnSpare: true,
-        guided: ['fewSecond', 'fewGroups', 'fewSecond'],
+        guided: ['easyTry', 'easyTry', 'easyTry'],
         warmOnStrip: true,
         growAll: true,
         mixedOpts: { support: [] },

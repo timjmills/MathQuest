@@ -523,16 +523,20 @@ eq(LIB.lessonIdOf('round-nearest-10'), 'Y4.B1.S14', 'library: lessonIdOf reads a
 eq(LIB.lessonIdOf('nope'), null, 'library: an unknown id is null');
 eq(LIB.practiceRef('Y1.B2.S9'), { categoryId: 'addition', skillId: 'add_facts', opts: { band: 10, constant: [1, 2, 3] } }, 'library: the practice options live in the lesson record');
 eq((LIB.defaultLessonForSkill('subtraction', 'sub_100_regroup') || {}).id, 'Y2.B2.S18', 'library: a skill finds its default lesson');
-eq(LIB.defaultLessonForSkill('multiplication', 'mult_facts'), null, 'library: a skill with no lesson has none');
+eq(LIB.defaultLessonForSkill('multiplication', 'mult_chart_shade'), null, 'library: a skill with no lesson has none');
 eq([SCHEMA.kindOf('Y2.B2.S18'), SCHEMA.kindOf('ccss:6.NS.A.1'), SCHEMA.kindOf('ee:M.EE.6.SP.1'), SCHEMA.kindOf('skill:addition:add_facts'), SCHEMA.kindOf('Y9.B1')].join(','), 'wrm,ccss,ee,skill,', 'library: lesson id kinds');
 
 // lessonData = lessonFor (the engine record, unchanged) + prereqs
 for (const id of Object.keys(LIB.LESSONS)) {
     const ref = LIB.practiceRef(id);
     const d = LIB.lessonData(id);
-    const f = PRE.lessonFor(ref.categoryId, ref.skillId);
+    const f0 = PRE.lessonFor(ref.categoryId, ref.skillId);
+    // (several lessons of one skill - the times-tables: each has its own Warm-up, its own Mixed partner and its own `teach` fields)
+    const own = LIB.LESSONS[id];
+    const f = (LIB.defaultLessonForSkill(ref.categoryId, ref.skillId) || {}).id === id ? f0 : Object.assign({}, f0, { skills: own.warmup || [] }, own.teach || {}, { mixWith: own.mixWith || [] });
     const { prereqs, prereqsLive, vocabZoom, roundOneNum, ...rest } = d;
-    eq(rest, JSON.parse(JSON.stringify(f)), `library: lessonData(${id}) is lessonFor(${ref.categoryId}, ${ref.skillId}) plus prereqs`);
+    const byKey = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+    eq(byKey(rest), byKey(JSON.parse(JSON.stringify(f))), `library: lessonData(${id}) is lessonFor(${ref.categoryId}, ${ref.skillId}) plus prereqs`);
     ok(!('archetype' in d) && !('cases' in d) && !('caps' in d) && !('casesPending' in d), `library: lessonData(${id}) hands no library-only field to the engine`);
     ok(!('prereqs' in f), `prereqs.js: lessonFor(${ref.categoryId}, ${ref.skillId}) carries no prereqs (byte-identical packets)`);
 }

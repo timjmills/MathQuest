@@ -281,9 +281,10 @@ const cueHMm = (p) => {
     const m = /height="([\d.]+)mm"/.exec(factCue(p));
     return m ? Math.ceil(Number(m[1]) + 4) : 0;
 };
+// (no table named: a x b is a groups of b, as the chart reads it, so its rows hold b dots)
 // (`guideCue`, a times-table lesson's ref: the help a fact with no cue of its own takes on a Guided cell - scaffold level 2 or 3 - and
 // loses below it)
-const cued = (p, ctx) => (p && !p.cue && p.guideCue && !(p.supports && (p.supports.on || []).length) && Number((ctx && ctx.scaffoldLevel) || 0) >= 2 ? Object.assign({}, p, { cue: p.guideCue }) : p);
+const cued = (p, ctx) => (p && !p.cue && p.guideCue && !(p.supports && (p.supports.on || []).length) && Number((ctx && ctx.scaffoldLevel) || 0) >= 2 ? Object.assign({}, p, { cue: p.guideCue }, p.cueBy || p.op !== '*' ? {} : { cueBy: p.b }) : p);
 const withCue = (html, p) => (p && p.cue ? `${html}<div class="ws-factcue" style="margin-top:3mm;">${factCue(p)}</div>` : html);
 
 /* ------------------------------------------------------------------ registry template */

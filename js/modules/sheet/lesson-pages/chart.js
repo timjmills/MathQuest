@@ -127,8 +127,9 @@ export function pickExample(items, data, opt = {}) {
 export function lessonExample(input, data, variant) {
     const main = poolItems(input, 'main');
     const runs = data && data.example && Array.isArray(data.example.groups) ? data.example.groups : null;
-    const own = runs ? poolItems(input, 'xexample').filter((it) => workedStepsOf(it).length >= 2) : [];
+    const own = data && data.timesTable ? poolItems(input, 'xexample').filter((it) => workedStepsOf(it).length >= 2) : [];
     if (!own.length) return pickExample(main, data, { variant });
+    if (!runs) return own[0];
     const groupsOf = (it) => Number(operandsOf(it.q || {})[0]);
     const v = Number.isFinite(Number(variant)) ? Math.abs(Math.floor(Number(variant))) : 0;
     const t = Number(data.timesTable);
