@@ -111,7 +111,9 @@ export function prepare(it, info = {}) {
     // true width, but BESIDE it the response column is wider than its 52 mm floor - "The answer is" and a 5-6 box strip, ~78 mm at
     // L - so the 52.8 mm grid ran 3.7 mm out of each 45 mm panel. It counts the panel pads and that wider column: at L the grid takes
     // the UNDER layout (one a page, ruled capacity); at M its narrower grid still fits beside, two a page.)
-    const workW0 = (partition && Number(fp.pwInkMm)) || Number(fp.inkWMm) || (TRUE_W.has(it.template) ? Number(fp.wMm) || 0 : it.template === 'long-multiplication' ? (Number(fp.wMm) || 0) + 12 : 0);
+    const workW0 = (partition && Number(fp.pwInkMm)) || Number(fp.inkWMm) || (TRUE_W.has(it.template) ? Number(fp.wMm) || 0 : it.template === 'long-multiplication' ? (Number(fp.wMm) || 0) + 12
+        // (the ten-times chart over its sentence, 60-76 mm: A | B take half the cell each, the letters under them)
+        : it.template === 'pv-times' && !pl.story ? 76 : 0);
     // Three layouts (critic r6c D1 / D3): beside (A | B | response) when the work fits half of the room left of the response
     // column; UNDER (A | B side by side at half the cell each, the response a full-width row under them) when it fits half the
     // cell; STACKED (A over B, the response beside, top start) only when it does not. The sentence story and the across

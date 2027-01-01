@@ -41,6 +41,20 @@ function slotState(p, ctx, id) {
     return ctx;
 }
 
+const grouped = (v) => (/^\d{4,}$/.test(String(v)) ? Number(v).toLocaleString('en-US') : String(v));
+/**
+ * A finished item shown by True or False?, Reason It or Error Analysis comes as ONE value ("30, 300, one tenth of"), or with
+ * some slots named: each part goes in its own place (the two worth boxes, the ring), never the whole answer in every box.
+ */
+function splitShown(p, ctx) {
+    if (ctx.state !== 'wrong' || p.story) return ctx;
+    const w = ctx.wrong || {};
+    const ids = [...(p.values ? ['v0', ...(p.oneValue ? [] : ['v1'])] : []), 'rel'];
+    const parts = String(w.value ?? '').split(/,\s+/);
+    const own = parts.length === ids.length ? Object.fromEntries(ids.map((id, i) => [id, grouped(parts[i])])) : {};
+    return Object.assign({}, ctx, { wrong: Object.assign({}, w, { slots: Object.assign({}, own, w.slots || {}) }) });
+}
+
 function chartHTML(p, ctx) {
     const m = ctx.metrics;
     const rows = (p.rows || []).map((r) => ({ ...r, d: digitsOf(r.n), e: Math.round(Math.log10(Number(r.place))) }));
@@ -84,6 +98,9 @@ function ringHTML(p, ctx) {
     const choice = (w) => `<span class="pv-choice" data-ws-slot="rel" data-ws-shape="ring" style="display:inline-block;white-space:nowrap;padding:0.6mm 2.4mm;margin:0 1mm;border-radius:999px;`
         + `${on === w ? `border:1.5pt solid ${grey ? 'var(--ws-grey)' : '#000'};` : 'border:1.5pt solid transparent;'}">${esc(w)}</span>`;
     const text = (t) => `<span style="font-weight:400;">${esc(t)}</span>`;
+    // (four choices in a cell drawn three or more across - Reason It's A / B panels - stand two and two: one line is wider than the panel)
+    const all = p.choices || [];
+    const lines = all.length > 2 && Number(ctx.columns) >= 3 ? [all.slice(0, 2), all.slice(2)] : [all];
     const d = esc(p.digit);
     const [a, b] = (p.rows || []).map((r) => esc(Number(r.n).toLocaleString('en-US', { maximumFractionDigits: 6 })));
     return `<div class="pv-times-say" style="font-size:${pt(ctx.metrics.textPt + (p.sayTwo ? 0 : 1))};line-height:1.3;text-align:left;">`
@@ -92,7 +109,7 @@ function ringHTML(p, ctx) {
             // stands beside the chart in four short lines)
             ? `<div style="white-space:nowrap;">${text('The')} <b>${d}</b> ${text('in')} <b>${a}</b> ${text('is')}</div>`
               + (p.choices || []).map((w) => `<div style="font-weight:700;white-space:nowrap;margin-left:-2.4mm;">${choice(w)}</div>`).join('')
-            : `<div>${text('The')} <b>${d}</b> ${text('in')} <b>${a}</b> ${text('is')}</div><div style="font-weight:700;white-space:nowrap;margin-left:-2.4mm;">${(p.choices || []).map(choice).join('')}</div>`)
+            : `<div>${text('The')} <b>${d}</b> ${text('in')} <b>${a}</b> ${text('is')}</div>${lines.map((l) => `<div style="font-weight:700;white-space:nowrap;margin-left:-2.4mm;">${l.map(choice).join('')}</div>`).join('')}`)
         + `<div>${text('the')} <b>${d}</b> ${text('in')} <b>${b}</b>.</div></div>`;
 }
 
@@ -105,7 +122,8 @@ function divisionHTML(p, ctx) {
         + `${box('b0', 0, 4)}${sign('÷')}${box('b1', 1, 3)}${sign('=')}${box('b2', 2, 2)}</div>`;
 }
 
-function renderTimes(p, ctx) {
+function renderTimes(p, ctx0) {
+    const ctx = splitShown(p, ctx0);
     if (p.story) {
         // (6 mm in from the left: the number tab stands in the cell's corner)
         // The story over its own two numbers in the place chart, the division beside them.
@@ -113,7 +131,7 @@ function renderTimes(p, ctx) {
             + `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10mm;row-gap:3mm;"><div>${chartHTML(p, ctx)}</div>${divisionHTML(p, ctx)}</div></div>`;
     }
     // The chart and its sentence side by side: one full-width row (the sentence is three short lines).
-    return `<div class="pv-cell pv-times" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:${p.sayTwo ? 4 : 7}mm;row-gap:2mm;">`
+    return `<div class="pv-cell pv-times" style="display:flex;${p.stacked ? 'flex-direction:column' : 'flex-wrap:wrap'};align-items:center;justify-content:center;column-gap:${p.sayTwo ? 4 : 7}mm;row-gap:2mm;">`
         + `<div>${chartHTML(p, ctx)}</div>${ringHTML(p, ctx)}</div>`;
 }
 
