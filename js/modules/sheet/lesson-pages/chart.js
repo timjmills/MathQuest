@@ -194,6 +194,9 @@ export function stateDrawing(it, steps, groups, k, c) {
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
         // (critic cbt r1 D8: a count row in a full-width chart panel takes two lines - count-row arcsGeom `twoLines`)
         if (it.q.cell.template === 'count-row' && c.chartTwoLines) payload.twoLines = true;
+        // (the ten-times chart stands over its sentence at every zoom: beside it at zoom 1 and under it once grown, the panel was
+        // measured short and its last line ran onto the rule)
+        if (it.q.cell.template === 'pv-times' && c.chartTwoLines) payload.stacked = true;
         let html = t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k }));
         if (it.q.cell.template === 'fact') html = factMarks(html, it, steps, groups, k, !!c.hops);
         return unslot(html);

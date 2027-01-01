@@ -157,6 +157,7 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     'check-fix': 'Check the work. Check one box: Correct or Fix it.',
     // Error analysis says where the fix goes (critic round 3).
     'check-fix-write': 'Is it right? Check one box. Fix it: write the right answer.',
+    'check-fix-ring': 'Is it right? Check one box. Fix it: write and circle.',
     'check-fix-draw': 'Is it right? Check one box. Fix it: draw it again.',
     'check-fix-mark': 'Is it right? Check one box. Fix it: mark it again.',
     'check-fix-check': 'Is it right? If not, check Fix it and the right one.',
@@ -168,6 +169,7 @@ export const INSTRUCTION_LIBRARY = Object.freeze({
     // (critic cbt r3 m2: a page whose frames are all write-line LISTS - a count row's "Answer: __, __, __" - has no sentence to
     // finish; the pupil writes the right numbers on a False one. ws-cell-checks SENTENCE-FRAME)
     'true-false-list': 'Check one box: True or False. If False, write the right numbers.',
+    'true-false-ring': 'Check one box: True or False. If False, write and circle.',
     spot: 'Find the mistake. Circle it. Write the correct answer.',
     'odd-one': 'Circle the one that does not belong. Finish the sentence.',
     asn: 'Check one box: Always, Sometimes or Never. Write an example.',

@@ -83,7 +83,7 @@ export function prepare(it, info = {}) {
         // The judgement column sits beside the work, so a cell is at most half the page wide; a
         // word problem or a wide picture keeps its own single column (PT-WPR-1).
         footprint: Object.assign({}, it.footprint || {}, { measure: true, hMm: null, maxCols: Math.min(2, (it.footprint && it.footprint.maxCols) || 2) }),
-        fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong: isFalse, frame: place.kind, misconception: isFalse ? wrong.misconception || '' : '' },
+        fclass: it.fclass === 'word' || it.fclass === 'wide' ? it.fclass : 'standard', thinking: { shown, correct, isWrong: isFalse, frame: place.kind, ...(place.ring ? { ring: true } : {}), misconception: isFalse ? wrong.misconception || '' : '' },
         cellCls: [it.cellCls || '', 'mq-thinkcell'].join(' ').trim(),
     });
 }
@@ -103,6 +103,7 @@ export const counts = (pools, input) => ({ main: layout(pools.main || [], input)
 // frame - write the right numbers (critic cbt r3 m2); else finish the sentence.
 const tfKey = (items) => {
     const fr = items.map((it) => (it.thinking && it.thinking.frame) || 'one');
+    if (items.length && items.every((it) => it.thinking && it.thinking.ring)) return 'true-false-ring';
     if (fr.length && fr.every((f) => f === 'none')) return 'true-false-judge';
     if (fr.length && fr.includes('list') && !fr.includes('one')) return 'true-false-list';
     return 'true-false';
