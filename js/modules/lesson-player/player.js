@@ -23,9 +23,17 @@
 // fade (P-ON-7): item i opens at rung i+1 - board: the teacher drives the rung with Hint / Next; pupil: a right Check moves
 // the next item down a rung, a wrong one keeps it - and no hint ever writes into a box (P-ON-8). Pupil mode is the board's
 // scale (D5), saves only the part reached and resumes there (D4); its I do reads itself, only while sound is on (D6, A17).
-// Later slices add their parts' renderers (youdo, exit) beside renderItem and their plans to plan.js.
+//
+// Slice 3: You do and Exit ticket, six and three new questions of the practice skill (plan.js dealPractice). A pupil's You do IS
+// the practice card, lent to this stage (youdo.js, D9); on the board, where nothing may be saved, the same six step through the
+// item cell. The Exit ticket is a test (P-ON-10): no hint, no mark until the whole set is checked, once; then the score, saved
+// as one history row and three answers of the skill (D7) - a pupil's only: the board never saves (M-LP4).
 
-import { planLesson, parseLaunch, launchSearch, chartRequest, PLAYER_PARTS, PART_IDS, partOf, lessonSeedOf, BUILT_MODES, partSeed, RUNG3_WORDS, WARM_MAX, WEDO_MAX } from './plan.js';
+import { planLesson, parseLaunch, launchSearch, chartRequest, PLAYER_PARTS, PART_IDS, partOf, lessonSeedOf, BUILT_MODES, partSeed, RUNG3_WORDS, WARM_MAX, WEDO_MAX, YOUDO_N, EXIT_N, dealPractice } from './plan.js';
+import { startRun, stopRun, lendView, returnView } from './youdo.js';
+import { updateSkillProgress } from '../progress.js';
+import { saveLessonExit } from '../game-flow.js';
+import { CASE_TESTS } from '../sheet/lesson-arch/index.js';
 import { stopSpeaking, speakExplanation } from '../hints-speech.js';
 import { weDoRender } from '../sheet/lesson-pages/we-do.js';
 import { state as appState } from '../state.js';
@@ -65,12 +73,13 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
         stageMessage('No such lesson', `There is no lesson called “${(l && l.raw) || ''}”. Check the link.`);
         return lessonPlayerState();
     }
+    stopRun();
     if (!BUILT_MODES.includes(l.mode)) l.mode = 'board';
     if (l.seed === undefined || l.seed === null) l.seed = lessonSeedOf(l.lesson);
     // (D4: a pupil link with no ?part= resumes at the last part reached)
     if (l.mode === 'pupil' && !l.partGiven) { const back = reachedOf(l.lesson); if (back && PART_IDS.includes(back)) l.part = back; }
     S = { launch: l, plan: null, part: PART_IDS.includes(l.part) ? l.part : 'ido', pos: {}, visited: new Set(), done: new Set(), ready: false, spoke: '', autoSpoke: '', item: null, fit: null,
-        hosts: { warmup: [], wedo: [] }, vals: {}, checked: {}, wrongs: {}, rungs: {}, starts: {}, shown: {} };
+        hosts: { warmup: [], wedo: [], youdo: [], exit: [] }, exit: null, youdo: null, vals: {}, checked: {}, wrongs: {}, rungs: {}, starts: {}, shown: {} };
     mountShell({ title: 'Lesson', mode: l.mode });
     stageMessage('Getting the lesson ready…', 'The worked example is being made from the lesson.');
     try {
@@ -82,12 +91,19 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
         let warmQs = (teach.warmQs || []).filter((x) => x && x.length);
         let weDoQs = (teach.weDoQs || []).filter(Boolean);
         if (!warmQs.length || !weDoQs.length) ({ warmQs, weDoQs } = await dealOwn(l, warmQs, weDoQs));
-        S.plan = planLesson(l.lesson, { seed: l.seed, mode: l.mode, example: exQ || null, title: (res && res.title) || '', warmQs, weDoQs, warmInstr: teach.warmInstr || [], weDoInstr: teach.weDoInstr || '' });
+        const { youDoQs, exitQs, tries } = await dealSets(l, ps, [exQ, ...weDoQs]);
+        const setInstr = teach.weDoInstr || (youDoQs[0] && ps.lessonPlayerItem(youDoQs[0]).cellPrompt) || '';
+        S.plan = planLesson(l.lesson, { seed: l.seed, mode: l.mode, example: exQ || null, title: (res && res.title) || '', warmQs, weDoQs, warmInstr: teach.warmInstr || [], weDoInstr: teach.weDoInstr || '', youDoQs, exitQs, setInstr });
         S.chartExample = (res && res.lesson && res.lesson.example) || '';
         S.item = exQ ? ps.lessonPlayerItem(exQ) : null;
         S.hosts.warmup = warmQs.slice(0, WARM_MAX).map((list) => ps.lessonPlayerItem(list[0]));
         S.hosts.wedo = weDoQs.slice(0, WEDO_MAX).map((q) => ps.lessonPlayerItem(q));
-        for (const p of S.plan.parts) if (ITEM_PARTS.includes(p.part)) p.built = answerable(p.part);
+        S.youDoQs = youDoQs;
+        S.tries = tries || 0;
+        S.hosts.youdo = youDoQs.map((q) => ps.lessonPlayerItem(q));
+        S.hosts.exit = exitQs.map((q) => ps.lessonPlayerItem(q));
+        // (the practice card draws every kind of answer; the item cell only those answerable() finds)
+        for (const p of S.plan.parts) if (ITEM_PARTS.includes(p.part)) p.built = p.part === 'youdo' && l.mode === 'pupil' ? p.items.length > 0 : answerable(p.part);
         S.ready = true;
     } catch (e) {
         console.warn('[lesson-player] the lesson did not build', e);
@@ -101,6 +117,7 @@ export async function openLessonPlayer(launch = (typeof location !== 'undefined'
 
 export function closeLessonPlayer() {
     try { stopSpeaking(); } catch (e) { /* no speech */ }
+    stopRun();
     const r = rootEl();
     if (r) r.remove();
     document.removeEventListener('keydown', onKey, true);
@@ -126,7 +143,9 @@ export function lessonPlayerState() {
         parts: S.plan ? S.plan.parts.map((p) => ({ part: p.part, built: !!p.built })) : [],
         autoSpoke: S.autoSpoke || '',
         practice: (S.plan && S.plan.practice && S.plan.practice.skillId) || '',
-        plan: S.plan ? { warmup: partPlan('warmup').items.map((x) => ({ text: x.text, ans: x.ans, seed: x.seed })), wedo: partPlan('wedo').items.map((x) => ({ text: x.text, ans: x.ans, seed: x.seed, rung: x.rung })) } : null,
+        plan: S.plan ? { warmup: partPlan('warmup').items.map((x) => ({ text: x.text, ans: x.ans, seed: x.seed })), wedo: partPlan('wedo').items.map((x) => ({ text: x.text, ans: x.ans, seed: x.seed, rung: x.rung })),
+            youdo: partPlan('youdo').items.map((x) => ({ text: x.text, ans: x.ans, seed: x.seed })), exit: partPlan('exit').items.map((x) => ({ text: x.text, ans: x.ans, seed: x.seed })) } : null,
+        youdo: S.youdo ? Object.assign({}, S.youdo) : null, exit: S.exit ? Object.assign({}, S.exit) : null,
         ...itemState(),
     };
 }
@@ -200,7 +219,8 @@ function mountShell({ title, mode }) {
         const b = e.target.closest('[data-act]');
         if (!b) return;
         if (b.dataset.act === 'check' && touched && Date.now() - touched < 3000) { touched = 0; return; }
-        if (b.dataset.act === 'next') next();
+        // (a checked Exit ticket is the end: Finish leaves the lesson - by a press only, never a stray Space)
+        if (b.dataset.act === 'next') { if (S && S.part === 'exit' && S.exit) closeLessonPlayer(); else next(); }
         else if (b.dataset.act === 'back') back();
         else if (b.dataset.act === 'read') readAloud();
         else if (b.dataset.act === 'hint') hint();
@@ -281,6 +301,8 @@ function back() {
 
 function onKey(e) {
     if (!rootEl()) return;
+    // (the You do's practice card has its own keys)
+    if (cardOn()) return;
     const t = e.target;
     const inInput = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
     if (inInput && !['Enter', 'Tab'].includes(e.key)) return;
@@ -301,7 +323,7 @@ function onKey(e) {
 let resizeT = 0;
 function onResize() {
     clearTimeout(resizeT);
-    resizeT = setTimeout(() => { if (S && S.ready) { S.fit = null; if (S.part === 'ido' || isItemPart(S.part)) render(); } }, 60);
+    resizeT = setTimeout(() => { if (S && S.ready) { S.fit = null; if (S.part === 'ido' || isItemPart(S.part) || (S.part === 'exit' && S.exit) || cardOn()) render(); } }, 60);
 }
 
 /* ============================================================== read aloud (D6: on demand on the board) */
@@ -315,6 +337,8 @@ function currentSpeech() {
         // (the item itself, the help it shows, and a Show me still in the strip)
         return [S.part === 'wedo' ? '' : screenInstruction(it.instr || ''), plainQ(it.text), S.part === 'wedo' ? wordsOf(i) : '', fb && fb.kind === 'show' ? fb.text : ''].filter(Boolean).join(' ');
     }
+    if (S.part === 'exit' && S.exit) return `You got ${S.exit.score} of ${S.exit.of} right.`;
+    if (S.part === 'youdo' && S.youdo && S.youdo.done) return `You got ${S.youdo.score} of ${S.youdo.of} right.`;
     if (S.part !== 'ido') return `${(partOf(S.part) || {}).name || ''}. Coming soon.`;
     const p = idoPart();
     const k = S.pos.ido || 0;
@@ -363,7 +387,10 @@ function render() {
     delete r.dataset.idle;
     if (S.part === 'ido' && idoPart().steps.length && (S.pos.ido || 0) >= idoPart().steps.length - 1) S.done.add('ido');
     syncButtons(r);
+    if (!cardOn()) { if (cardWatch) { cardWatch.disconnect(); cardWatch = null; } returnView(); delete r.dataset.run; }
     if (S.part === 'ido') renderIdo(r);
+    else if (S.part === 'youdo' && partBuilt('youdo') && S.launch.mode === 'pupil') renderCard(r);
+    else if (S.part === 'exit' && S.exit) renderExitResult(r);
     else if (isItemPart(S.part)) renderItem(r, S.part);
     else renderSoon(r, S.part);
 }
@@ -373,14 +400,14 @@ function nextLabel() {
     const p = idoPart();
     if (S.part === 'ido' && (S.pos.ido || 0) < p.steps.length - 1) return 'Next step';
     if (isItemPart(S.part) && (S.pos[S.part] || 0) < partPlan(S.part).items.length - 1) return 'Next item';
-    return i < PART_IDS.length - 1 ? `Next: ${partOf(PART_IDS[i + 1]).name}` : 'End of lesson';
+    return i < PART_IDS.length - 1 ? `Next: ${partOf(PART_IDS[i + 1]).name}` : S.exit ? 'Finish' : 'End of lesson';
 }
 
 function setBar(count) {
     const r = rootEl();
     const i = partIndex(S.part);
     const atStart = i === 0 && !(S.part === 'ido' && (S.pos.ido || 0) > 0) && !(isItemPart(S.part) && (S.pos[S.part] || 0) > 0);
-    const atEnd = i === PART_IDS.length - 1;
+    const atEnd = i === PART_IDS.length - 1 && !S.exit && !(isItemPart(S.part) && (S.pos[S.part] || 0) < partPlan(S.part).items.length - 1);
     r.querySelector('.mq-lp-count').innerHTML = count;
     const nb = r.querySelector('.mq-lp-next');
     const lbl = nextLabel();
@@ -686,8 +713,12 @@ function applyFit(r, f) {
 
 /* ============================================================== slice 2: Warm-up and We do (item parts) */
 
-const ITEM_PARTS = ['warmup', 'wedo'];
-function isItemPart(id) { return ITEM_PARTS.includes(id) && partPlan(id).built !== false; }
+const ITEM_PARTS = ['warmup', 'wedo', 'youdo', 'exit'];
+/** The part shows one item cell now (a pupil's You do is the practice card; a checked Exit ticket is its result). */
+function isItemPart(id) { return ITEM_PARTS.includes(id) && partPlan(id).built !== false && !(id === 'youdo' && S.launch.mode === 'pupil') && !(id === 'exit' && S.exit); }
+const PART_LABEL = { warmup: 'Warm-up', wedo: 'We do', youdo: 'You do', exit: 'Exit ticket' };
+/** A pupil's Exit ticket: a test - no marks, no hint, one Check for the whole set. */
+const isTest = () => !!S && S.part === 'exit' && S.launch.mode === 'pupil';
 /**
  * Can every item of this part be answered in its own drawing? One answer slot, empty on paper, holding a whole number - the
  * drawings adoptSlots turns into inputs. A stack, a table, a choice, a word answer or a number-sentence frame needs its own
@@ -749,6 +780,35 @@ async function dealOwn(l, warmQs, weDoQs) {
     return { warmQs, weDoQs };
 }
 
+/** How many times this lesson's Exit ticket was already finished here (D7: its rows in the session history). */
+const triesOf = (l) => (appState.sessionHistory || []).filter((h) => h && h.type === 'lesson-exit' && h.lessonId === l.lesson && Number(h.seed) === Number(l.seed)).length;
+
+/** The You do's six and the Exit ticket's three: the practice skill as the lesson sets it (its Practice page's first block). */
+async function dealSets(l, ps, before) {
+    const { lessonData: ld, practiceRef } = await import('../lessons/library.js');
+    const { generateQuestionFor } = await import('../generate-question.js');
+    const pr = practiceRef(l.lesson);
+    if (!pr) return { youDoQs: [], exitQs: [] };
+    const data = ld(l.lesson) || {};
+    const block = (data.practiceBlocks || [])[0];
+    const opts = Object.assign({}, pr.opts || {}, (block && block.opts) || {});
+    const keyOf = (q) => `${plainQ(q.text)}|${q.ans}|${JSON.stringify((q.cell && q.cell.payload) || '')}`;
+    const met = before.filter(Boolean).map(keyOf);
+    let again = 0;
+    const set = (part, n, wants = null) => {
+        const qs = dealPractice(part, l.seed, n, { keyOf, met, wants, again, deal: (seed, k) => { try { return generateQuestionFor({ category: pr.categoryId, skill: pr.skillId, opts, seed, itemIndex: k, itemCount: n, range: 100 }); } catch (e) { return null; } } });
+        met.push(...qs.map(keyOf));
+        return qs;
+    };
+    const youDoQs = set('youdo', YOUDO_N);
+    // (one Exit item per case of the lesson where it names three: round up, round down, ends in 5)
+    const cases = (data.guided || []).map((c) => CASE_TESTS[c]).filter(Boolean);
+    const wants = cases.length === EXIT_N ? cases.map((t) => (q) => { try { return !!t(ps.lessonPlayerItem(q)); } catch (e) { return false; } }) : null;
+    // (a ticket already checked on this device - its answers were shown - is never asked again: a later try has new questions)
+    again = l.mode === 'pupil' ? triesOf(l) : 0;
+    return { youDoQs, exitQs: set('exit', EXIT_N, wants), tries: again };
+}
+
 /** P-ON-7: a right item = one rung less help on the next; still wrong = the same rung; two misses on it = one rung more help. */
 const fadeOf = (i) => { const n = S.wrongs[`wedo:${i}`] || 0; return n >= 2 ? -1 : S.checked[`wedo:${i}`] === 'right' ? 1 : 0; };
 
@@ -771,8 +831,9 @@ function syncButtons(r) {
     const kNow = `${S.part}:${S.pos[S.part] || 0}`;
     const missed2 = (S.wrongs[kNow] || 0) >= 2;
     // (Warm-up is a probe: no hint, but "Show me" after two wrong Checks (SP-40); its room is kept so the bar never re-wraps)
-    show('hint', item);
-    show('check', item);
+    show('read', !cardOn());
+    show('hint', item && S.part !== 'exit');
+    show('check', item && (!isTest() || (S.pos.exit || 0) === partPlan('exit').items.length - 1));
     show('show', item && S.launch.mode === 'board');
     const sb = r.querySelector('.mq-lp-bar [data-act="show"]');
     if (sb && item) { const on = !!S.shown[`${S.part}:${S.pos[S.part] || 0}`]; sb.textContent = on ? 'Hide' : 'Answer'; sb.setAttribute('aria-label', on ? 'Hide the answer' : 'Show the answer'); }
@@ -795,7 +856,7 @@ function syncButtons(r) {
 const showText = () => { const it = partPlan(S.part).items[S.pos[S.part] || 0] || {}; return it.show || ''; };
 const canShow = () => !!showText();
 function hint() {
-    if (!S || !isItemPart(S.part)) return;
+    if (!S || !isItemPart(S.part) || S.part === 'exit') return;
     const i = S.pos[S.part] || 0;
     if (S.part !== 'wedo' || rungOf(i) <= 1) {
         // "Show me" with no rung left: the item's next step in words, in the strip and read aloud - never in a box (P-ON-8)
@@ -898,6 +959,7 @@ function releaseBox() { const a = document.activeElement; if (a && cellInputs().
 /** Check (Enter): the whole answer judged; right / wrong in chrome (SP-33); a wrong one keeps the rung (P-ON-7). */
 function checkItem() {
     if (!S || !isItemPart(S.part)) return;
+    if (isTest()) { if ((S.pos.exit || 0) < partPlan('exit').items.length - 1) next(); else checkExit(); return; }
     const i = S.pos[S.part] || 0;
     const it = partPlan(S.part).items[i] || {};
     const k = `${S.part}:${i}`;
@@ -952,7 +1014,7 @@ function fillBoxes(ins, val) {
 }
 
 /** The strip's words before a Check. */
-const promptOf = (part, rung) => (S.launch.mode === 'pupil' ? (digitBoxes() ? 'Type the ones digit first. Then press Check.' : 'Type your answer, then press Check.')
+const promptOf = (part, rung) => (isTest() ? `Show what you know. ${digitBoxes() ? 'Type the ones digit first' : 'Type your answer'}${(S.pos.exit || 0) < partPlan('exit').items.length - 1 ? '.' : ', then press Check.'}` : S.launch.mode === 'pupil' ? (digitBoxes() ? 'Type the ones digit first. Then press Check.' : 'Type your answer, then press Check.')
     : part !== 'wedo' ? 'Answer together, then Check.' : rung > 1 ? 'Work it together. Hint gives more help.' : 'Work it together, then Check.');
 
 function feedback(text, kind) {
@@ -1160,6 +1222,157 @@ function screenBond(html) {
         .replace(new RegExp(`font-size:calc\\(${U} \\* 0\\.52\\)`, 'g'), 'font-size:calc($1 * 0.75)');
 }
 
+/* ============================================================== slice 3: You do (the practice card) and the Exit ticket */
+
+/** The practice card is on the stage now. */
+const cardOn = () => !!S && !!S.ready && S.part === 'youdo' && S.launch.mode === 'pupil' && partBuilt('youdo') && !(S.youdo && S.youdo.done);
+
+/** A pupil's You do: the practice card on the stage until its run ends, then its score. */
+function renderCard(r) {
+    const st = r.querySelector('.mq-lp-stage');
+    st.style.height = '';
+    st.style.scrollPaddingBottom = '';
+    if (S.youdo && S.youdo.done) {
+        const y = S.youdo;
+        st.className = 'mq-lp-stage mq-lp-stage-result';
+        st.innerHTML = `<div class="mq-lp-result"><h2>You got ${y.score} of ${y.of} right.</h2>`
+            + `<ol class="mq-lp-marks" aria-label="Your problems">${y.marks.map((m, i) => `<li class="mq-lp-mark" data-mark="${m === 'correct' ? 'ok' : 'none'}"><span>${i + 1}</span>${m === 'correct' ? BADGE_OK : ''}<em>${m === 'correct' ? 'Right' : 'Skipped'}</em></li>`).join('')}</ol>`
+            + `${partBuilt('exit') ? '<p>Next, do the Exit ticket on your own.</p>' : ''}</div>`;
+        setBar('Finished');
+        return;
+    }
+    if (st.querySelector('#gameView')) { fitCard(st); return; }
+    returnView();
+    st.className = 'mq-lp-stage mq-lp-stage-card';
+    st.innerHTML = '';
+    // (the app's own pop-ups - a hint, a solution - open over the lesson while the card is on)
+    r.dataset.run = '1';
+    lendView(st);
+    setBar('');
+    if (!S.youdo) {
+        S.youdo = { done: false, score: 0, of: S.youDoQs.length, marks: [] };
+        const me = S;
+        startRun({ ref: S.plan.practice, questions: S.youDoQs, onEnd: (res) => {
+            if (S !== me) return;
+            S.youdo = Object.assign({ done: true }, res);
+            S.done.add('youdo');
+            render();
+        } });
+        lendView(st);
+    }
+    fitCard(st);
+}
+
+/**
+ * The practice card drawn as big as its problem allows: the whole card zoomed (at most to the signed digit size of the
+ * lesson, about 1.7 x), chosen when a problem opens; help that opens later makes it smaller rather than push Check off
+ * the stage. Below 1 x it is never drawn - then the stage scrolls, as the practice screen does.
+ */
+let cardWatch = null;
+function fitCard(st) {
+    const v = st.querySelector('#gameView');
+    if (cardWatch) { cardWatch.disconnect(); cardWatch = null; }
+    if (!v) return;
+    let q = null, z = 1, since = 0;
+    const fits = () => st.scrollHeight <= st.clientHeight + 1 && st.scrollWidth <= st.clientWidth + 1 && [...v.querySelectorAll('#questionPaper, .mq-qactions')].every((e) => e.scrollWidth <= e.clientWidth + 2);
+    // (the pinned row and the feedback words over it: their heights, so the words sit on the row and a box that takes the
+    // caret is scrolled clear of both)
+    const pin = () => {
+        const h = (e) => (e && e.offsetParent ? e.getBoundingClientRect().height : 0);
+        const row = Math.max(h(v.querySelector('#questionCard > .mq-qactions')), h(v.querySelector('#questionCard > .next-btn-container')));
+        st.style.setProperty('--lp-row', `${Math.floor(row / (parseFloat(v.style.zoom) || 1))}px`);
+        st.style.scrollPaddingBottom = `${Math.ceil(row + h(document.getElementById('feedbackArea')) + 16)}px`;
+    };
+    const fit = () => {
+        if (!v.isConnected || v.parentElement !== st || !v.offsetParent) return;
+        pin();
+        const now = appState.currentQ;
+        // (a new problem takes a moment to settle - fonts, its own fit: until then it may still grow)
+        if (now !== q) { q = now; since = Date.now(); [250, 600, 1000].forEach((ms) => setTimeout(fit, ms)); }
+        if (Date.now() - since < 1100 && !appState.currentQAttempts) z = 1.7;
+        v.style.zoom = String(z);
+        while (z > 1 && !fits()) { z = Math.max(1, +(z - 0.05).toFixed(2)); v.style.zoom = String(z); }
+        pin();
+    };
+    let due = 0;
+    cardWatch = new ResizeObserver(() => { cancelAnimationFrame(due); due = requestAnimationFrame(fit); });
+    [st, v, document.getElementById('questionCard'), document.getElementById('feedbackArea')].forEach((e) => e && cardWatch.observe(e));
+    fit();
+}
+
+/** The one Check of a pupil's Exit ticket: all three judged at once, saved once (D7). An empty answer is asked for first. */
+function checkExit() {
+    keepVals();
+    const items = partPlan('exit').items;
+    const given = items.map((it, i) => (S.vals[`exit:${i}`] || []).map((v) => String(v || '').trim()));
+    const empty = given.map((g, i) => (g.join('') ? 0 : i + 1)).filter(Boolean);
+    if (empty.length && S.exitAsked === empty.join() && Date.now() - S.exitAskedAt < 1500) return;      // (a double press: the words are still to be read)
+    if (empty.length && S.exitAsked !== empty.join()) {
+        S.exitAsked = empty.join();
+        S.exitAskedAt = Date.now();
+        feedback(`${empty.length > 1 ? `Items ${empty.slice(0, -1).join(', ')} and ${empty[empty.length - 1]} have` : `Item ${empty[0]} has`} no answer yet. Go back, or press Check to finish.`, '');
+        focusCaret(false);
+        return;
+    }
+    try { stopSpeaking(); } catch (e) { /* no speech */ }
+    const marks = items.map((it, i) => {
+        const ans = String(it.ans), typed = given[i].join(''), ok = sameAnswer(given[i], ans);
+        // (the right digits in the wrong boxes: said as that, not as a wrong number)
+        return { given: typed, ans, ok, place: !ok && typed === ans ? PLACE_NAMES[ans.length - 1] : '' };
+    });
+    const score = marks.filter((m) => m.ok).length;
+    S.exit = { score, of: items.length, marks };
+    S.done.add('exit');
+    const sk = S.plan.practice && S.plan.practice.skillId;
+    try {
+        if (sk) marks.forEach((m) => updateSkillProgress(sk, m.ok));
+        saveLessonExit({ lessonId: S.plan.id, title: S.plan.title, seed: S.plan.seed, score, of: items.length, attempt: (S.tries || 0) + 1 });
+        // (the skill has a record now, so the part reached can be kept with it, D4)
+        saveReached(S.launch.lesson, 'exit');
+    } catch (e) { console.warn('[lesson-player] the Exit ticket was not saved', e); }
+    render();
+}
+/** Digit boxes are judged place by place (a digit in the wrong box is wrong), one box as a number. */
+function sameAnswer(g, ans) {
+    if (g.length < 2) { const v = g.join(''); return v !== '' && Number(v) === Number(ans); }
+    const pad = g.length - ans.length;
+    return g.every((v, j) => v === (j >= pad ? ans.charAt(j - pad) : ''));
+}
+
+/** The checked Exit ticket: the score, then each item as the pupil left it, its mark, and the answer where it was missed. */
+function renderExitResult(r) {
+    const st = r.querySelector('.mq-lp-stage');
+    const x = S.exit, again = x.score <= 1;
+    st.style.height = '';
+    st.className = 'mq-lp-stage mq-lp-stage-result mq-lp-stage-exitdone';
+    st.innerHTML = `<div class="mq-lp-result"><h2>You got ${x.score} of ${x.of} right.</h2>
+<div class="mq-lp-exits">${x.marks.map((m, i) => `<figure class="mq-lp-exitcell" data-mark="${m.ok ? 'ok' : 'bad'}"><div class="mq-scell mq-lp-mini"><div class="mq-lp-draw">${kit(itemDrawing('exit', i, 0))}</div></div>`
+        + `<figcaption><span class="mq-lp-fbmark" aria-hidden="true">${m.ok ? BADGE_OK : BADGE_BAD}</span><span>${m.ok ? 'Right' : m.place ? `Not yet. Put the ${esc(m.ans.charAt(0))} in the ${m.place} box.` : `${m.given ? 'Not yet' : 'No answer'}. The answer is ${esc(m.ans)}.`}</span></figcaption></figure>`).join('')}</div>`
+        + `${again ? '<div class="mq-lp-again"><p>Look at the steps again.</p><button type="button" class="mq-lp-btn mq-lp-reteach" data-act="reteach">Show me I do again</button></div>' : ''}</div>`;
+    st.querySelectorAll('.mq-lp-mini').forEach((c, i) => {
+        adoptSlots(c, x.marks[i].ans, 'exitdone', i);
+        const ins = [...c.querySelectorAll('input.mq-lp-in')];
+        (S.vals[`exit:${i}`] || []).forEach((v, j) => { if (ins[j]) ins[j].value = v; });
+        ins.forEach((e) => { e.disabled = true; e.tabIndex = -1; });
+    });
+    const b = st.querySelector('[data-act="reteach"]');
+    if (b) b.addEventListener('click', () => goPart('ido', { at: 'start' }));
+    setBar('Finished');
+    fitMini(st);
+}
+/** One size for the three small cells: the largest at which every drawing fits its cell, at most the signed digit size. */
+function fitMini(st) {
+    const cells = [...st.querySelectorAll('.mq-lp-mini')];
+    const zs = cells.map((c) => c.querySelector('.mq-lp-zoom'));
+    let z = digitTarget(rootEl()) / basePxOf();
+    cells.forEach((c, i) => {
+        zs[i].style.zoom = '1';
+        const q = zs[i].getBoundingClientRect(), cs = getComputedStyle(c);
+        z = Math.min(z, (c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / q.width, (c.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / q.height);
+    });
+    zs.forEach((e) => { e.style.zoom = String(+Math.max(0.2, z).toFixed(4)); });
+}
+
 function renderItem(r, part) {
     const st = r.querySelector('.mq-lp-stage');
     const pp = partPlan(part);
@@ -1180,7 +1393,7 @@ function renderItem(r, part) {
     const k = `${part}:${i}`;
     st.innerHTML = `${stepsHtml}
 <section class="mq-lp-cellwrap"${S.checked[k] ? ` data-verdict="${S.checked[k]}"` : ''}>
-  <div class="mq-scell mq-lp-cell mq-lp-qcell" role="group" aria-label="${esc(part === 'wedo' ? 'We do' : 'Warm-up')}, item ${i + 1} of ${n}" data-item="${i + 1}" data-rung="${rung}">
+  <div class="mq-scell mq-lp-cell mq-lp-qcell" role="group" aria-label="${esc(PART_LABEL[part])}, item ${i + 1} of ${n}" data-item="${i + 1}" data-rung="${rung}">
     ${instr ? `<div class="mq-lp-instr">${esc(instr)}</div>` : ''}
     <div class="mq-lp-work" data-variant="${part === 'wedo' ? 'row' : 'col'}">
       <div class="mq-lp-group"><div class="mq-lp-draw">${kit(itemDrawing(part, i, rung))}</div>${words}</div>

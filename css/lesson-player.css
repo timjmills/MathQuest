@@ -370,3 +370,72 @@ body.mq-lp-open { overflow: hidden; }
 /* pupil: Check beside Next, nearest the keys - type, Check, Next read left to right */
 .mq-lp[data-mode="pupil"] .mq-lp-btn.mq-lp-check { order: 2; margin-left: auto; }
 .mq-lp[data-mode="pupil"][data-part="warmup"] .mq-lp-btn.mq-lp-next, .mq-lp[data-mode="pupil"][data-part="wedo"] .mq-lp-btn.mq-lp-next { order: 3; margin-left: 0; }
+
+/* =========================================================================
+   Slice 3: You do (the practice card on the stage, pupil) and the Exit ticket's result.
+   ========================================================================= */
+/* the practice card's own pop-ups (hint, solution, worked steps) open above the lesson while the card is on */
+.mq-lp[data-run] { z-index: 900; }
+.mq-lp-stage-card { overflow: auto; padding: calc(12px * var(--lp-k)) calc(24px * var(--lp-k)) 0; }
+.mq-lp-stage-card > #gameView { display: block; max-width: 1100px; margin: 0 auto; }
+/* (the lesson's own bar leaves the lesson; its part bar and title say where the pupil is) */
+.mq-lp-stage-card > #gameView > .game-header, .mq-lp-stage-card > #gameView > #skillProgressContainer { display: none !important; }
+.mq-lp[data-part="youdo"] .mq-lp-keys, .mq-lp[data-part="exit"] .mq-lp-keys { display: none; }
+.mq-lp[data-part="youdo"] .mq-lp-btn.mq-lp-next, .mq-lp[data-part="exit"] .mq-lp-btn.mq-lp-next { margin-left: auto; }
+.mq-lp[data-mode="pupil"][data-part="exit"] .mq-lp-btn.mq-lp-next { order: 3; }
+.mq-lp[data-mode="pupil"][data-part="exit"] .mq-lp-btn.mq-lp-check:not([hidden]) ~ .mq-lp-next { margin-left: 0; }
+.mq-lp[data-part="youdo"][data-mode="board"] .mq-lp-btn[data-act="hint"] { order: 1; }
+.mq-lp[data-part="youdo"][data-mode="board"] .mq-lp-btn.mq-lp-next { order: 2; }
+@media (orientation: portrait) { .mq-lp-stage-exit.has-pad { grid-template-rows: minmax(0, 1fr) auto; } }
+/* (the dot row clear of the card under it) */
+.mq-lp-stage-card > #gameView > .q-dots-row { padding-bottom: 8px !important; }
+.mq-lp-stage-result { display: flex; align-items: center; justify-content: center; }
+.mq-lp-result {
+    width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(20px * var(--lp-k)); color: var(--lp-chrome); text-align: center;
+}
+.mq-lp-result h2 { margin: 0; font-size: calc(44px * var(--lp-k)); }
+.mq-lp-result p { margin: 0; font-size: calc(26px * var(--lp-k)); }
+.mq-lp-marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(16px * var(--lp-k)); }
+.mq-lp-mark {
+    width: calc(120px * var(--lp-k)); padding: calc(12px * var(--lp-k)) 0; background: #fff; border: 3px solid #1a7f37; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: calc(28px * var(--lp-k)); font-weight: 700;
+}
+.mq-lp-mark svg { width: 1.6em; height: 1.6em; color: #1a7f37; }
+.mq-lp-mark em { font-style: normal; font-weight: 400; font-size: calc(20px * var(--lp-k)); margin-top: auto; }
+.mq-lp-mark[data-mark="none"] { border: 3px dashed var(--lp-chrome-line); }
+.mq-lp-stage-exitdone { align-items: stretch; }
+.mq-lp-exits { flex: 1 1 auto; min-height: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(20px * var(--lp-k)); }
+.mq-lp-exitcell { margin: 0; min-height: 0; display: flex; flex-direction: column; gap: calc(10px * var(--lp-k)); }
+.mq-scell.mq-lp-mini {
+    flex: 1 1 auto; min-height: 0; border: 3px solid #000; background: #fff; padding: calc(16px * var(--lp-k)); display: flex; align-items: center; justify-content: center; color: #000;
+}
+.mq-lp-exitcell figcaption {
+    flex: none; display: flex; align-items: center; justify-content: center; padding: calc(8px * var(--lp-k)) calc(12px * var(--lp-k)); min-height: calc(52px * var(--lp-k));
+    border-radius: 10px; color: #fff; background: #1a7f37; font-size: calc(24px * var(--lp-k)); line-height: 1.25; text-align: left;
+}
+.mq-lp-exitcell[data-mark="bad"] figcaption { background: #8a1c24; }
+.mq-lp-exitcell .mq-lp-fbmark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; margin-right: 0.5em; border-radius: 50%; background: #fff; color: #1a7f37; }
+.mq-lp-exitcell[data-mark="bad"] .mq-lp-fbmark { color: #8a1c24; }
+.mq-lp-exitcell .mq-lp-fbmark svg { width: 72%; height: 72%; }
+.mq-lp-again { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(16px * var(--lp-k)); }
+.mq-lp-btn.mq-lp-reteach { background: var(--lp-chrome); border-color: var(--lp-chrome); }
+/* a tablet held upright: the three problems under each other, each beside its words */
+@media (orientation: portrait) {
+    .mq-lp-exits { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+    .mq-lp-exitcell { flex-direction: row; align-items: stretch; }
+    .mq-lp-exitcell .mq-lp-mini { flex: 1 1 58%; }
+    .mq-lp-exitcell figcaption { align-self: center; flex: 1 1 42%; font-size: calc(30px * var(--lp-k)); }
+}
+/* (nothing of the app's own play screen stands over the lesson's bars) */
+body.mq-lp-open .floating-timer { display: none !important; }
+/* the card's buttons stay in sight when help makes it taller than the stage (as the practice screen pins them) */
+.mq-lp-stage-card > #gameView, .mq-lp-stage-card #questionCard { overflow: visible !important; }
+.mq-lp-stage-card #questionCard > .mq-qactions:has(> #qcCheckBtn.mq-show), .mq-lp-stage-card #questionCard > .next-btn-container {
+    position: sticky; bottom: 0; z-index: 30; background: #fff;
+}
+/* the words of a Check sit on that row, so they are read without scrolling */
+.mq-lp-stage-card #questionCard > #feedbackArea { position: sticky; bottom: var(--lp-row, 60px); z-index: 29; }
+.mq-lp-stage-card #questionCard > #feedbackArea:not(.correct):not(.incorrect) { background: #fff; }
+.mq-lp-stage-card #questionCard.correct-bg > .mq-qactions, .mq-lp-stage-card #questionCard.correct-bg > .next-btn-container { background: inherit !important; }
+/* (the strip runs down to the row: no stub of the question's frame between them) */
+.mq-lp-stage-card #questionCard:not(.correct-bg) > #feedbackArea:not(:empty) { box-shadow: 0 10px 0 #fff; }
