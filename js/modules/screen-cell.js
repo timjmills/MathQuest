@@ -4275,6 +4275,16 @@ function pvTimesTwin(q, categoryId) {
     if (!html) return null;
     const tpl = document.createElement('template');
     tpl.innerHTML = _screenSizes(html, digitPt);
+    if (p.story) {
+        // (the story's division: three typed boxes, one width for every item)
+        tpl.content.querySelectorAll('[data-ws-slot^="b"]').forEach((s, i) => { const t = document.createElement('template'); t.innerHTML = cellSlot([4, 3, 2][i], ['first number', 'second number', 'how many times'][i]); s.replaceWith(t.content.firstChild); });
+        const host = document.createElement('div');
+        host.appendChild(tpl.content);
+        const words = host.querySelector('.pv-times-text');
+        if (words) words.style.marginLeft = '0';   // (no number tab on screen)
+        return { mode: 'slots', html: `<div class="ws-sheet ws-L ws-ican mq-kit mq-kittwin mq-cloze" data-mq-join=", " data-mq-kit="pv-times">${host.innerHTML}</div>`,
+            instr: printInstructionFor(q, categoryId) || plainText(q.text), count: 3, kit: 'pv-times' };
+    }
     const boxes = Array.from(tpl.content.querySelectorAll('[data-ws-slot^="v"]'));
     const w = Math.max(2, ...(p.rows || []).map((r) => String(r.n).replace(/[^0-9]/g, '').length));
     boxes.forEach((s, k) => { const t = document.createElement('template'); t.innerHTML = cellSlot(w, `value ${k + 1}`); s.replaceWith(t.content.firstChild); });

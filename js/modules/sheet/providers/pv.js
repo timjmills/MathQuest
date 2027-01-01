@@ -187,6 +187,17 @@ const TIMES_VALUES = {
     sayValues: (q) => { const p = pvOf(q); return p.kind === 'times' ? [`${p.digit} in ${f(p.n)}`, p.rel, `${p.digit} in ${f(p.m)}`] : null; },
 };
 const TIMES_RING = { ...TIMES_VALUES, instructionKey: 'ten-times-ring' };
+const TIMES_STORY = {
+    iCan: 'I Can say how many times as many',
+    instructionKey: 'ten-times-story',
+    steps: ['Write the bigger number ÷ the smaller number.', 'The same digit, one place to the left, is 10 times as many.'],
+    say: '__ is 10 times __.',
+    sayValues: (q) => { const p = pvOf(q); return p.kind === 'times' ? [f(p.n), f(p.m)] : null; },
+};
+const timesStringsOf = (p) => (p.kind !== 'times' ? null : p.story ? TIMES_STORY : p.allTenth ? (p.values ? TENTH_VALUES : TENTH_RING) : p.values ? TIMES_VALUES : TIMES_RING);
+const TENTH_TITLE = { iCan: 'I Can find one tenth of a digit\'s value' };
+const TENTH_VALUES = { ...TIMES_VALUES, ...TENTH_TITLE };
+const TENTH_RING = { ...TIMES_RING, ...TENTH_TITLE };
 const VALUE_PLAIN = {
         iCan: 'I Can write the value of a digit',
         instructionKey: 'digit-value',
@@ -197,6 +208,11 @@ const VALUE_PLAIN = {
 };
 function timesSteps(q) {
     const p = pvOf(q);
+    if (p.story) {
+        return [step(`Write ${f(p.n)}\u00a0÷\u00a0${f(p.m)}.`, [{ slot: 'b0', value: f(p.n) }, { slot: 'b1', value: f(p.m) }]),
+            step(`The ${p.digit} in ${f(p.n)} is one place to the left. That is 10 times as many.`),
+            step('Write 10.', [{ slot: 'b2', value: '10' }])];
+    }
     const out = [];
     if (p.values) {
         out.push(step(`The ${p.digit} in ${f(p.n)} is worth ${f(p.v0)}. The ${p.digit} in ${f(p.m)} is worth ${f(p.v1)}.`,
@@ -207,6 +223,11 @@ function timesSteps(q) {
 }
 function timesWrong(q) {
     const p = pvOf(q);
+    if (p.story) {
+        const B = f(p.n), S = f(p.m);
+        const w = (v, misconception, explain) => ({ value: `${B} ÷ ${S} = ${v}`, misconception, explain, slots: { b0: B, b1: S, b2: v } });
+        return choose(q, [w('100', 'M-V14', 'Counted one place too many.'), w('1', 'M-V2', 'Saw the same digit and called the numbers equal.')]);
+    }
     const swap = p.dir === 'times' ? TEN_REL.tenth : TEN_REL.times;
     if (!p.values) {
         // (`tenChoice` four: every wrong answer is one of the four printed words - "100 times" on either direction)
@@ -233,7 +254,8 @@ function timesWrong(q) {
 }
 
 registerSkill('placevalue:value', {
-    strings: stringsBy((q) => (pvOf(q).kind === 'times' ? (pvOf(q).values ? TIMES_VALUES : TIMES_RING) : null), VALUE_PLAIN),
+    strings: stringsBy((q) => timesStringsOf(pvOf(q)), VALUE_PLAIN,
+        (o) => ({ pv: o.form === 'times' ? { kind: 'times', story: o.tenTask === 'story', allTenth: o.tenDir === 'tenth', values: o.tenValues !== false } : {} })),
     misconceptions: ['M-V2', 'M-V4', 'M-V5', 'M-V14', 'M-T1'],
     workedSteps: (q) => {
         if (pvOf(q).kind === 'times') return timesSteps(q);
