@@ -86,7 +86,8 @@ export function updateSkillProgress(skillId, isCorrect) {
     }
 
     saveSkillProgress();
-    updateProgressDisplay();
+    // (a mix has no progress of its own: its bar shows the skill just answered)
+    updateProgressDisplay(['custom_mixed', 'all_mixed'].includes(state.skill) ? skillId : undefined);
 }
 
 // Get mastery level for display
@@ -100,12 +101,12 @@ export function getMasteryLevel(mastery) {
 }
 
 // Update progress display in UI
-export function updateProgressDisplay() {
+export function updateProgressDisplay(skillId) {
     const progressBar = document.getElementById('skillProgressBar');
     const progressText = document.getElementById('skillProgressText');
     if (!progressBar || !progressText) return;
     
-    const currentSkill = state.skill || 'add';
+    const currentSkill = skillId || state.skill || 'add';
     const prog = state.skillProgress[currentSkill];
     
     if (prog) {

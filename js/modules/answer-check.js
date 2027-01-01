@@ -490,6 +490,11 @@ export function flushDeferredAdaptive() {
 
 /** The pools a queue, a shared link or a mixed review plays under: not a skill of their own. */
 const MIX_POOLS = ['custom_mixed', 'all_mixed'];
+/** The skill an answer's progress is saved under: the one being practised; in a mix, the one this question came from. */
+function progressSkill() {
+    const sk = state.skill || 'add';
+    return MIX_POOLS.includes(sk) ? (state.currentQ && state.currentQ.skillId) || sk : sk;
+}
 /**
  * Every scored answer of a practice question comes through here once, whatever its answer kind: the session row, the
  * skill's saved progress (with its spaced review) and the adaptive ladder. checkAnswer alone passes `progress: false`:
@@ -499,10 +504,9 @@ export function trackSkillAnswer(isCorrect, { defer = false, progress = true } =
     if (!defer) flushDeferredAdaptive();
     const skillId = (state.currentQ && state.currentQ.skillId) || state.skill || 'unknown';
     if (MIX_POOLS.includes(skillId)) return;
-    // The skill being practised, as checkAnswer saves it; in a mix, the skill this question came from.
     // (MAP tests and quizzes keep their own results.)
     if (progress && !state.mapMode && !state.quizMode) {
-        updateSkillProgress(state.skill && !MIX_POOLS.includes(state.skill) ? state.skill : skillId, !!isCorrect);
+        updateSkillProgress(progressSkill(), !!isCorrect);
     }
     const timeMs = state.questionStartTime ? Math.max(0, Date.now() - state.questionStartTime) : 0;
     // Cap at 120s to exclude idle time
@@ -1144,7 +1148,7 @@ export function checkAnswer(userAns, btnElement) {
 
     // ===== PROGRESS TRACKING & ADAPTIVE DIFFICULTY =====
     // Update skill progress
-    const currentSkill = state.skill || 'add';
+    const currentSkill = progressSkill();
     // Wave 1 / A2 (owner 2026-10-02): an item whose box went red before it was checked right is
     // "helped" - still correct, but it is treated like a second-try correct: reduced XP, no streak
     // extension, and the progress / spaced-repetition record is a miss then a hit. When a Check
