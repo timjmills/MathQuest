@@ -1664,3 +1664,11 @@ Remaining non-green rows and owners:
   lf-ops' (ask for changes, its 'train' look is number_patterns_rule's track); read-only use of the mult-grid payload is fine.
 - 2026-11-07: lane started; branch from origin/claude/sweet-newton-c8wrv1 @ 9398c3a; re-aim recorded; asked lf-ops about
   number_patterns_rule file ownership (gen-mult-patterns.js, providers/countby.js, cells/count-row.js).
+
+## 2027-01-01 full run and deploy checks (six skills)
+- Full strict precritic: 89 PASS of 102. Fixed: Reason It number-sentence panel clear of the number tab at L; Stretch table numbers upright;
+  three-number presets hold the problems their chosen form prints; pupil words for the mixed-number settings; one-page card summaries.
+- Checks corrected: ws-guided-echo (a number written again in a new place), the ws-screen-support-eq row's parser, ws-precritic-plan (every-role tools).
+- Left as known (owner, 2027-01-01): a practice sheet of several skills with 2 pages asked for spreads thinly. It is the shared page planner,
+  seen with live skills on master too (ws-print-lint --kind sections --pages 2), and has its own pull request (66).
+- Other lessons: 0 of 3,088 page hashes differ from master built on the same day; the six new lessons are pinned.
