@@ -20221,7 +20221,7 @@
     "state": "25 and 26 asked in six of six windows"
    },
    "pass": {
-    "commit": "2cacdb480",
+    "commit": "34469a629",
     "state": "each page asks each number once or twice"
    },
    "expect": {
@@ -20241,7 +20241,7 @@
     "state": "look up and look down printed for a run along a row"
    },
    "pass": {
-    "commit": "2cacdb480",
+    "commit": "34469a629",
     "state": "one Step: look left, or look up"
    },
    "expect": {
@@ -20261,7 +20261,7 @@
     "state": "one chart on a page, 70 % of it empty"
    },
    "pass": {
-    "commit": "2cacdb480",
+    "commit": "34469a629",
     "state": "every page full"
    },
    "expect": {
@@ -20281,7 +20281,7 @@
     "state": "one window on the teaching page; two windows with the same answers"
    },
    "pass": {
-    "commit": "2cacdb480",
+    "commit": "34469a629",
     "state": "three, one and two windows, each a run or every other square"
    },
    "expect": {
