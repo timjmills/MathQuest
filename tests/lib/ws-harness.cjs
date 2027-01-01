@@ -20,6 +20,8 @@ function startServer(port = 0) {
     const server = http.createServer((req, res) => {
       let rel = decodeURIComponent(req.url.split('?')[0]);
       if (rel.endsWith('/')) rel += 'index.html';
+      // the empty page a printed sheet is written into (tests/lib/ws-sheet-page.cjs); no file, so any served tree has it
+      if (rel === '/__ws-blank.html') { res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store' }); return res.end('<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"></head><body></body></html>'); }
       const file = path.normalize(path.join(ROOT, rel));
       if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
       fs.readFile(file, (err, buf) => {

@@ -15,6 +15,7 @@
 const fs = require('fs'), os = require('os'), path = require('path');
 const { execFile } = require('child_process');
 const { open } = require('../lib/ws-harness.cjs');
+const SHEET = require('../lib/ws-sheet-page.cjs');
 const FONTS = require('../lib/ws-fonts.cjs');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; };
 const SKILLS = arg('skill', arg('skills', '')).split(',').filter(Boolean);
@@ -42,8 +43,8 @@ const pgm = (f) => { const d = fs.readFileSync(f), m = /^P5\s+(\d+)\s+(\d+)\s+25
             try { const b = await window.buildSheet({ role, sections: [{ skills: [{ categoryId, skillId }], columns: 'auto' }], size, paper: 'A4', seed, key: false }); return window.sheetDocument(b.pupilHtml, 'x'); } catch (e) { return { none: String(e.message || e) }; }
         }, { key, role, size, seed });
         if (html.none) { if (VERBOSE) console.log(`  (${at}: ${html.none.slice(0, 90)})`); return; }
-        await tab.goto(app.page.url(), { waitUntil: 'domcontentloaded' });   // same origin: the page's fonts and styles resolve
-        await tab.setContent(html, { waitUntil: 'load' });
+        await SHEET.openBlank(tab, app.page.url());   // same origin: the page's fonts and styles resolve, without the app behind it
+        await SHEET.setSheet(tab, html);
         await tab.emulateMediaType('print');
         const fw = await FONTS.awaitFonts(tab);
         if (FONTS.isEnvError(fw)) throw new Error(`fonts: ${FONTS.describe(fw)}`);
