@@ -738,3 +738,8 @@ cells of the critic's spot lessons were never read; the rounding fix reached Pra
 | 6 (re-critic lf-engine-live-pm2) re-flow of a sheet fixed one measure (pages used) and broke another (tab clearance): number tab over the T head on sheet items 10-12, pages 27-35 % blank; 709605bb reverted | gate every page rule on the page you change: TAB-CLEAR on sheet Guided / Independent blocks; SHEET-2PG fails when a page >= 30 % blank while any row is below design height; pages balanced within 15 % (proposed, not yet built) | lesson-sheet-2pg PENDING (item 6 redone separately) | precritic lesson-samples-all | 1 round lost |
 
 - **(lf-placevalue compare, 2026-11-13) Fix the class, check the widest value.** A wrap / overflow fix keyed to one string recurs in its sibling strings; a check that builds only the default option never sees the widest number. Route every relation a step writes through one helper, and run layout checks (WRAP-SIGN, OVERFLOW) on the widest offered option value as well as the default.
+
+- **(shared pages, 2027-01-01) A sheet of several skills over N pages is planned page by page, never skill by skill.** Each skill's rows for
+  all N pages were placed before the next skill's, so 4 skills on 2 pages printed 5 pages: one row stretched down page 1, the rest
+  22-45 % full. Every gate read one-page sheets, and the matrix row that asks for two pages (`sections/pages-2`) was red and pinned. Check:
+  `ws-shared-pages` (deploy gate; backtest `shared-pages`): pages printed = pages asked, each at least 75 % full, every skill on every page.
