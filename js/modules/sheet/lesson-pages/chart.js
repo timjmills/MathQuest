@@ -175,6 +175,8 @@ export function stateDrawing(it, steps, groups, k, c) {
     const merged = groups.map((g) => ({ marks: g.marks }));
     // (`cellLiveMm`, lf-ops-props: the panel's own width travels past resolveCtx, which keeps only the kit's own keys)
     const ctx = Object.assign(resolveCtx(Object.assign({}, c, { state: 'blank', scaffoldLevel: 3, metrics: undefined })), Number(c.cellLiveMm) > 0 ? { cellLiveMm: Number(c.cellLiveMm) } : {});
+    // (a merged panel - `chartMaxStates` - shows the state after its LAST step)
+    if (isRound(it) && steps.length === 4 && groups.length < 4) k = groups[k].steps[groups[k].steps.length - 1];
     if (isRound(it)) return unslot(roundState(it, k, ctx, Number(c.chartLineMm) > 0 ? Number(c.chartLineMm) : ({ S: 44, M: 52, L: 58 }[c.size] || 58)));
     if (isExpand(it)) return unslot(expandState(it, merged, k, c));
     // (an even-products window, detailed lesson 4: its own step states - the rows, then the columns, then odd x odd)
@@ -192,6 +194,9 @@ export function stateDrawing(it, steps, groups, k, c) {
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
         // (critic cbt r1 D8: a count row in a full-width chart panel takes two lines - count-row arcsGeom `twoLines`)
         if (it.q.cell.template === 'count-row' && c.chartTwoLines) payload.twoLines = true;
+        // (the ten-times chart stands over its sentence at every zoom: beside it at zoom 1 and under it once grown, the panel was
+        // measured short and its last line ran onto the rule. `chartStack`: only the lesson with no record of its own, roles/lesson.js)
+        if (it.q.cell.template === 'pv-times' && c.chartStack) payload.stacked = true;
         let html = t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k }));
         if (it.q.cell.template === 'fact') html = factMarks(html, it, steps, groups, k, !!c.hops);
         return unslot(html);
@@ -288,6 +293,7 @@ export function stateItems(example, data) {
             const heads = headSteps(g).map((i) => `<div class="mq-chead">${stepMarker(i + 1)}${stepIcon(named[i].icon, c.size, { mm: iconMm })}<b>${esc(named[i].name)}</b></div>`).join('');
             const words = headSteps(g).map((i) => named[i].words).filter(Boolean);
             const notes = headSteps(g).map((i) => named[i].note).filter(Boolean);
+            const sum = headSteps(g).some((i) => steps[i] && steps[i].sum);
             const oneExpr = (w) => (data && data.chartRowFit ? joinExpr(w) : w);
             const wordsHtml = words.length || notes.length ? `<div class="mq-cwords">${words.map((w) => `<div>${esc(oneExpr(w))}</div>`).join('')}${notes.map((w) => `<div class="mq-cnote">${esc(w)}</div>`).join('')}</div>` : '';
             // Lessons r3: a panel whose step counts on draws the hops beside its words (the side
@@ -299,14 +305,15 @@ export function stateItems(example, data) {
             // 15-jump rows wrapped into 77 mm at 13 pt, 60 % of the panel)
             const rowFit = v === 'col' && cols <= 1 && !!(data && data.chartRowFit);
             const cellLiveMm = ((rowFit ? ROWFIT_DRAW_MM : v === 'row' ? 186 * 0.42 - 4 : 186 / Math.max(1, cols || (data && data.chartWide ? 1 : 2)) - 16)) / z;
-            const cz = Object.assign({}, c, { cellLiveMm }, v === 'row' ? {} : { hops: true }, data && data.chartWide ? { chartTwoLines: true } : {});
+            const cz = Object.assign({}, c, { cellLiveMm }, v === 'row' ? {} : { hops: true }, data && data.chartWide ? { chartTwoLines: true } : {}, data && data.chartStack ? { chartStack: true } : {});
             const draw = `<div class="mq-cdraw" style="zoom:${z}">${drawing(k, cz)}</div>`;
             return v === 'row'
                 ? `<div class="mq-cstate mq-cstate-row">${draw}<div class="mq-cside"><div class="mq-cheads">${heads}</div>${wordsHtml}${hops}</div></div>`
                 // (`chartHeadSide`: six panels of one step each, the step's name beside its drawing over its words, so three lie on a page)
                 : rowFit && data.chartHeadSide ? `<div class="mq-cstate mq-cstate-col mq-cstate-rowfit mq-cstate-headside"><div class="mq-crowfit">${draw}<div class="mq-cwords"><div class="mq-cheads">${heads}</div>${wordsHtml}</div></div></div>`
                 : rowFit ? `<div class="mq-cstate mq-cstate-col mq-cstate-rowfit"><div class="mq-cheads">${heads}</div><div class="mq-crowfit">${draw}${wordsHtml}</div></div>`
-                : `<div class="mq-cstate mq-cstate-col${cols >= 3 ? ' mq-cstate-n' : ''}"><div class="mq-cheads">${heads}</div>${draw}${wordsHtml}</div>`;
+                // (a step with a `sum`: the working stands large under the drawing, and the parts share the panel's height - no empty band, H13)
+                : `<div class="mq-cstate mq-cstate-col${cols >= 3 ? ' mq-cstate-n' : ''}"${sum ? ' style="flex:1 1 auto;justify-content:space-evenly"' : ''}><div class="mq-cheads">${heads}</div>${draw}${sum ? wordsHtml.replace('class="mq-cwords"', 'class="mq-cwords" style="font-size:1.5em;font-weight:700"') : wordsHtml}</div>`;
         },
     }));
     const draws = groups.map((g, k) => Object.assign({}, base, {

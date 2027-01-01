@@ -1,0 +1,4 @@
+{
+ "note": "Known faults ws-maths-first found on live skills (kind per skill, with one example). It may only shrink: fix the skill, then --write-baseline --skill <it>.",
+ "faults": {}
+}

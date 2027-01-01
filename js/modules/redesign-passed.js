@@ -74,7 +74,7 @@ const PVCM = 'Lane lf-placevalue, Compare Numbers levels (options Numbers to / D
 const PVCM_IDS = [
     'placevalue:compare_to_ten_million',
 ];
-const C120 = 'Lane lf-builds, chart_120 (composing:hundreds_chart_fill band 120 + preset composing:chart_to_120, signed chartwindow card): critic r1 FAIL, r2 FAIL (N1-N3; round-cap root cause, checks MODEL-STATE-MARKS / CROSS-GIVEAWAY screen / SAY-AGREE frames), r3 PASS (independent Opus medium critics; every offered page type at M / L, card 1366 / 820, worksheet and quiz 1366 / 820 >= 8; routed lesson-anchor / guided / pre-skill-check bands to lf-engine / lf-roles); design/audit/runs/lf-builds/chart120/critic-r1.md .. critic-r3.md, 2026-11-14';
+const C120 = 'Lane lf-builds, chart_120 (composing:hundreds_chart_fill band 120 + preset composing:chart_to_120, signed chartwindow card): critic r1 FAIL, r2 FAIL (N1-N3; round-cap root cause, checks MODEL-STATE-MARKS / CROSS-GIVEAWAY screen / SAY-AGREE frames), r3 PASS (independent Opus medium critics; every offered page type at M / L, card 1366 / 820, worksheet and quiz 1366 / 820 >= 8; routed lesson-anchor / guided / pre-skill-check bands to lf-engine / lf-roles); design/audit/runs/lf-builds/chart120/critic-r1.md .. critic-r3.md, 2026-11-14; lesson packet with the chart to 20 / 30 / 40 / 50: critic short r1 FAIL, r2 FAIL (Mixed page), r3 PASS 2026-12-31, design/audit/runs/lf-builds/chart120/critic-short-r3-mixed.md';
 const C120_IDS = [
     'composing:hundreds_chart_fill',
     'composing:chart_to_120',
@@ -92,5 +92,14 @@ const SZ_IDS = [
     'multiplication:area_model_2by2',
     'multiplication:area_model_3by2',
 ];
-export const REDESIGN_PASSED = new Set([...IDS, ...LD_IDS, ...VQ_IDS, ...VQ5_IDS, ...PV_IDS, ...PV3C_IDS, ...PV4_IDS, ...VOC_IDS, ...OPS_DF_IDS, ...PVW_IDS, ...PVC_IDS, ...PVCM_IDS, ...C120_IDS, ...CBT_IDS, ...SZ_IDS]);
-export const REDESIGN_EVIDENCE = Object.fromEntries([...IDS.map((id) => [id, S3]), ...VQ_IDS.map((id) => [id, VQ]), ...VQ5_IDS.map((id) => [id, VQ5]), ...LD_IDS.map((id) => [id, LD]), ...PV_IDS.map((id) => [id, PV]), ...PV3C_IDS.map((id) => [id, PV3C]), ...PV4_IDS.map((id) => [id, PV4]), ...VOC_IDS.map((id) => [id, VOC]), ...OPS_DF_IDS.map((id) => [id, OPS_DF]), ...PVW_IDS.map((id) => [id, PVW]), ...PVC_IDS.map((id) => [id, PVC]), ...PVCM_IDS.map((id) => [id, PVCM]), ...C120_IDS.map((id) => [id, C120]), ...CBT_IDS.map((id) => [id, CBT]), ...SZ_IDS.map((id) => [id, SZ])]);
+const M3 = 'Lane lf-algebra, multiply three numbers (card multiply-three) and partition a mixed number (card mixed-partition): three independent medium critics side by side, r1 FAIL, r2 FAIL (32 of 537 pages; round-cap root cause, checks ws-page-rules / WHOLE-VARY / MT-STRETCH), r3 FAIL (12 pages; MT-LIVE), r4 narrow PASS, 549 pages at M / L and every screen host, lowest 8; design/audit/runs/lf-algebra/critic-{1,2,3}-r4.md, 2026-12-31; Stretch redrawn, critic-stretch-r7.md PASS; practice pages with worked examples, critic-layouts-r3.md and critic-layouts-mixed-r2.md PASS, lowest 8';
+const M3_IDS = [
+    'multiplication:multiply_three_numbers',
+    'multiplication:mult_three_two_ways',
+    'multiplication:mult_three_missing_factor',
+    'fractions:mixed_numbers_intro',
+    'fractions:write_mixed_from_parts',
+    'fractions:name_mixed_from_model',
+];
+export const REDESIGN_PASSED = new Set([...IDS, ...LD_IDS, ...VQ_IDS, ...VQ5_IDS, ...PV_IDS, ...PV3C_IDS, ...PV4_IDS, ...VOC_IDS, ...OPS_DF_IDS, ...PVW_IDS, ...PVC_IDS, ...PVCM_IDS, ...C120_IDS, ...CBT_IDS, ...SZ_IDS, ...M3_IDS]);
+export const REDESIGN_EVIDENCE = Object.fromEntries([...M3_IDS.map((id) => [id, M3]), ...IDS.map((id) => [id, S3]), ...VQ_IDS.map((id) => [id, VQ]), ...VQ5_IDS.map((id) => [id, VQ5]), ...LD_IDS.map((id) => [id, LD]), ...PV_IDS.map((id) => [id, PV]), ...PV3C_IDS.map((id) => [id, PV3C]), ...PV4_IDS.map((id) => [id, PV4]), ...VOC_IDS.map((id) => [id, VOC]), ...OPS_DF_IDS.map((id) => [id, OPS_DF]), ...PVW_IDS.map((id) => [id, PVW]), ...PVC_IDS.map((id) => [id, PVC]), ...PVCM_IDS.map((id) => [id, PVCM]), ...C120_IDS.map((id) => [id, C120]), ...CBT_IDS.map((id) => [id, CBT]), ...SZ_IDS.map((id) => [id, SZ])]);

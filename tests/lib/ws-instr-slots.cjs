@@ -22,6 +22,7 @@
 //   SCREEN-VERB    a screen-only verb (Drag, Drop, Tap, Type, Click, Select, Press, Swipe) printed on paper (R3-6, H7)
 //   ONE-PLACE      a legacy cell with two or more answer places among: the kit's stamped Answer line, ".slot" boxes, "?"
 //                  boxes, its own "Answer:" line, "____" blanks (R3-6, VQ-2 one answer place per answer)
+//   BRACKET-ABSENT the instruction names brackets ("Multiply the pair in brackets first.") and no cell of its band prints one
 //   SLOT-NAME      a cell names its slots ("Term 4", "Term 10 has [ ]") and the instruction names some of them but not all
 //                  ("Draw Term 4. Write how many it has." over a Term 10 slot, R3-7)
 // Instruction texts: .ws-instrline, [data-ws-instruction], a band strip's span (not Say:, Rule:, the quad score), Steps
@@ -95,6 +96,11 @@ function instrSlotsInPage(html) {
                 const m = re.exec(t);
                 if (m && !kinds.has(kind)) findings.push({ rule: 'VERB-ABSENT', page: pno, msg: `${where}: "${t.slice(0, 80)}" says "${m[1]}" but the band has no ${kind} slot (${[...kinds].join(', ')})` });
             }
+            // BRACKET-ABSENT (lf-algebra multiply-three, 2026-12-31): the instruction sends the pupil to brackets the band's cells never
+            // print (the Test's unaided chain "2 × 5 × 7" under "Multiply the pair in brackets first.")
+            const bracketed = own.length ? own : wide;
+            const cellsText = [...new Set(u.slots.map((s) => s.closest('.ws-cell')).filter(Boolean))].map(txt).join(' ');
+            for (const t of bracketed) if (/\b(brackets?|parenthes[ei]s)\b/i.test(t) && cellsText && !/[([{]/.test(cellsText)) findings.push({ rule: 'BRACKET-ABSENT', page: pno, msg: `${where}: "${t.slice(0, 80)}" names brackets but no cell prints one` });
             // SLOT-NAME: per cell, the label just before each empty slot
             const cells = new Set(u.slots.map((s) => s.closest('.ws-cell')).filter(Boolean));
             const named = all.match(/\b([A-Z][a-z]+) (\d+)\b/g) || [];

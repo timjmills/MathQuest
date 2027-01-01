@@ -2273,7 +2273,14 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
     // with the paper key (wordWorkVerdict); a saved value's parts are not the answer's
     const partEls = Array.from(cellEl.querySelectorAll('[data-mq-part]'));
     const baseValue = partEls.length ? String(input.value || '').split(/\s*\|\s*(?=[\w-]+:)/)[0] : String(input.value || '');
-    let saved = mixed ? splitMixed(baseValue) : baseValue.split(join.trim() || ',').map((t) => t.trim());
+    // A part-whole of a mixed number (frac-model.js task 'partition', data-mq-join="parts"): the boxes in reading order, a
+    // numerator box (data-mq-pk="n") and the denominator box after it written "n/d", the terms joined by data-mq-sep
+    // ("2 + 3/4", "1 + 1 + 3/4", or "2 3/4" for the whole box); an empty box reads "?", so a part never reads as right
+    const parts = join === 'parts';
+    const sepOf = parts ? (joinEl.getAttribute('data-mq-sep') || ' + ') : '';
+    const splitParts = (v) => String(v || '').split(/\s*[=+]\s*|\s+/).map((t) => t.trim()).filter(Boolean)
+        .flatMap((t) => t.split('/')).map((t) => (t === '?' ? '' : t));
+    let saved = mixed ? splitMixed(baseValue) : parts ? splitParts(baseValue) : baseValue.split(join.trim() || ',').map((t) => t.trim());
     // A row that joins with NO separator (a word problem's answer digits, data-mq-join=""): "816" is one digit per box, the
     // digits in the rightmost boxes (the row's spare boxes stand on the left) - small fixes item 4, "[816|_|_|_]" on going back.
     if (!mixed && join === '' && slots.length > 1) {
@@ -2313,6 +2320,18 @@ export function wireCellSlots(cellEl, input, { onChange = null } = {}) {
     const compose = () => withParts(composeAnswer());
     const composeAnswer = () => {
         const v = boxes.map((b) => (b.value || '').trim());
+        if (parts) {
+            if (v.every((x) => !x)) return '';
+            // (a slot's data-mq-after names what follows its term: task 'name' writes "2 3/4 = 2 + 3/4", the top box first)
+            let out = '';
+            for (let k = 0; k < v.length; k++) {
+                const pk = slots[k].getAttribute('data-mq-pk');
+                let last = k;
+                if (pk === 'n' && k + 1 < v.length) { out += `${v[k] || '?'}/${v[k + 1] || '?'}`; last = ++k; } else out += v[k] || '?';
+                if (k < v.length - 1) { const after = slots[last].getAttribute('data-mq-after'); out += after !== null ? after : sepOf; }
+            }
+            return out;
+        }
         if (!mixed) return v.join(join);
         const [w, n, d] = v;
         return `${w}${w && (n || d) ? ' ' : ''}${n || d ? `${n}/${d}` : ''}`;
@@ -3868,7 +3887,9 @@ export function fitTwinRows(root) {
         });
         rows.forEach((row) => {
             if (row.dataset.mqWrapped === '1' || !_rowOverflows(row, box)) return;
-            row.style.setProperty('flex-wrap', 'wrap', 'important');
+            // (a row may name its stacking order, `data-mq-stack-dir`: a mixed-number partition puts its diagram first and its bars
+            // under it, as its narrow print cells do, so the diagrams of one worksheet row stand level whatever the bars)
+            row.style.setProperty('flex-wrap', row.dataset.mqStackDir === 'column-reverse' ? 'wrap-reverse' : 'wrap', 'important');
             row.style.setProperty('white-space', 'normal', 'important');
             row.style.setProperty('justify-content', 'center', 'important');
             if (!row.style.rowGap) row.style.rowGap = 'calc(var(--mq-k2, 3.4px) * 3)';
@@ -3941,7 +3962,7 @@ export function fitTwinRows(root) {
             if (kFloor > 0 && cur * (avail / need) < kFloor - 0.01) {
                 rows.forEach((row) => {
                     if (row.dataset.mqStacked === '1' || !_rowOverflows(row, box)) return;
-                    row.style.setProperty('flex-direction', 'column', 'important');
+                    row.style.setProperty('flex-direction', row.dataset.mqStackDir === 'column-reverse' ? 'column-reverse' : 'column', 'important');
                     row.style.setProperty('align-items', 'center', 'important');
                     row.dataset.mqStacked = '1';
                     changed = true;
@@ -4259,6 +4280,16 @@ function pvTimesTwin(q, categoryId) {
     if (!html) return null;
     const tpl = document.createElement('template');
     tpl.innerHTML = _screenSizes(html, digitPt);
+    if (p.story) {
+        // (the story's division: three typed boxes, one width for every item)
+        tpl.content.querySelectorAll('[data-ws-slot^="b"]').forEach((s, i) => { const t = document.createElement('template'); t.innerHTML = cellSlot([4, 3, 2][i], ['first number', 'second number', 'how many times'][i]); s.replaceWith(t.content.firstChild); });
+        const host = document.createElement('div');
+        host.appendChild(tpl.content);
+        const words = host.querySelector('.pv-times-text');
+        if (words) words.style.marginLeft = '0';   // (no number tab on screen)
+        return { mode: 'slots', html: `<div class="ws-sheet ws-L ws-ican mq-kit mq-kittwin mq-cloze" data-mq-join=", " data-mq-kit="pv-times">${host.innerHTML}</div>`,
+            instr: printInstructionFor(q, categoryId) || plainText(q.text), count: 3, kit: 'pv-times' };
+    }
     const boxes = Array.from(tpl.content.querySelectorAll('[data-ws-slot^="v"]'));
     const w = Math.max(2, ...(p.rows || []).map((r) => String(r.n).replace(/[^0-9]/g, '').length));
     boxes.forEach((s, k) => { const t = document.createElement('template'); t.innerHTML = cellSlot(w, `value ${k + 1}`); s.replaceWith(t.content.firstChild); });
@@ -4336,10 +4367,80 @@ function wordsTwin(q, categoryId) {
     return { mode, html: body, instr: printInstructionFor(q, categoryId) || plainText(q.text), count: 0, kit: 'words' };
 }
 
+/**
+ * The three-factor chain (`equation` cell, payload `chain`: multiply_three_numbers and its presets): the screen draws the
+ * paper's own lines. The hosts had dropped the chain's boxes and printed its symbols run together over a loose answer box
+ * ("(2×)×6=602×6="), and the online worksheet drew no sum at all (ws-screen-slots, 2026-12-31). The working boxes are typed
+ * in place and never graded (`mq-work`); the one product takes the host's answer box; two groupings take one box each,
+ * joined "60, 60" as the key reads. Returns null when the item is not a chain.
+ */
+let _chainKeys = false;
+/** Enter in a chain's working box goes on to the chain's next empty box; it never checks an answer that is not written yet. */
+function _wireChainKeys() {
+    if (_chainKeys || typeof document === 'undefined') return;
+    _chainKeys = true;
+    document.addEventListener('keydown', (e) => {
+        const el = e.target;
+        if (e.key !== 'Enter' || !el || !el.classList || !el.classList.contains('mq-chainwork')) return;
+        const twin = el.closest('.mq-chaintwin');
+        const boxes = twin ? Array.from(twin.querySelectorAll('input:not(:disabled)')) : [];
+        const next = boxes.slice(boxes.indexOf(el) + 1).concat(boxes).find((b) => b !== el && !String(b.value || '').trim());
+        e.preventDefault();
+        e.stopPropagation();
+        if (next) next.focus();
+    }, true);
+}
+
+function chainTwin(q, categoryId = '') {
+    const c = q && q.cell;
+    const p = c && c.template === 'equation' ? c.payload : null;
+    if (!p || !p.chain || typeof document === 'undefined') return null;
+    let html = '';
+    let digitPt = 28;
+    try {
+        const ctx = resolveCtx({ mode: 'print', size: 'L', look: 'ican', state: 'blank' });
+        digitPt = (ctx.metrics && ctx.metrics.digitPt) || 28;
+        html = renderCell(Object.assign({}, q, { cell: { template: 'equation', payload: p, v: 1 } }), ctx);
+    } catch (e) { return null; }
+    if (!html || /data-ws-refused/.test(html)) return null;
+    _wireChainKeys();
+    const tpl = document.createElement('template');
+    tpl.innerHTML = _screenSizes(html, digitPt);
+    const all = Array.from(tpl.content.querySelectorAll('[data-ws-slot]'));
+    const graded = all.filter((s) => s.getAttribute('data-ws-graded') !== '0');
+    const digits = Math.max(2, String(p.f.reduce((x, y) => x * y, 1)).length);
+    all.filter((s) => !graded.includes(s)).forEach((s, k) => {
+        const w = document.createElement('template');
+        w.innerHTML = `<input type="text" class="mq-work mq-chainwork" inputmode="numeric" maxlength="${digits}" autocomplete="off" spellcheck="false" tabindex="-1"`
+            + ` data-ws-graded="0" data-_box-val-attached="1" data-_col-adv-attached="1" aria-label="working ${k + 1}">`;
+        s.replaceWith(w.content.firstChild);
+    });
+    if (!graded.length) return null;
+    const wrap = document.createElement('div');
+    wrap.appendChild(tpl.content);
+    let mode = 'blank';
+    if (graded.length === 1) {
+        const b = document.createElement('span');
+        b.className = 'mq-kblank mq-kblank--box';
+        b.setAttribute('data-mq-blank', 'box');
+        graded[0].replaceWith(b);
+    } else {
+        graded.forEach((s, k) => {
+            const t = document.createElement('template');
+            t.innerHTML = cellSlot(digits, `product ${k + 1} of ${graded.length}`);
+            s.replaceWith(t.content.firstChild);
+        });
+        mode = 'slots';
+    }
+    const body = `<div class="ws-sheet ws-L ws-ican mq-kit mq-kittwin mq-chaintwin" data-mq-kit="equation" data-mq-kind="chain"${mode === 'slots' ? ' data-mq-join=", "' : ''}>${wrap.innerHTML}</div>`;
+    return { mode, html: body, instr: q.screenInstr || printInstructionFor(q, categoryId) || plainText(q.text), count: 0, kit: 'equation' };
+}
+
 export function kitCellTwin(q, { categoryId = '', typedOrder = false } = {}) {
     const c = q && q.cell;
     if (c && c.template === 'pv-times' && c.payload) return pvTimesTwin(q, categoryId);
     if (c && c.template === 'words' && c.payload) return wordsTwin(q, categoryId);
+    if (c && c.template === 'equation' && c.payload && c.payload.chain) return chainTwin(q, categoryId);
     const eqTwin = equationKitTwin(q, categoryId);
     if (eqTwin !== undefined) return eqTwin;
     if (!c || c.template !== 'pv' || !c.payload || typeof c.payload !== 'object') return null;

@@ -2,7 +2,7 @@
 // because the rows called ws-print-lint on the pilot skill directly, while `ws-precritic --skill <that skill>` never linted
 // its lesson page.) "A check that is not on the lane's path is not wired."
 //
-//   node tests/scripts/ws-precritic-plan.mjs              # every row of tests/fixtures/precritic/backtests.json
+//   node tests/scripts/ws-precritic-plan.mjs              # every row of tests/fixtures/precritic/backtests.json (--row a,b: only those)
 //   node tests/scripts/ws-precritic-plan.mjs --self-test  # the command reader + the ledger sweep on planted rows, no precritic run
 //   node tests/scripts/ws-precritic-plan.mjs --checks-from-critics   # ONLY the ledger sweep (below); also run by default
 //   node tests/scripts/ws-precritic-plan.mjs --no-sweep   # the path check without the ledger sweep
@@ -118,7 +118,8 @@ export const GR_FLAGS = ['--raster-fit'];
 // tools whose gate with NO --roles flag renders every offered role of the skill (ws-empty-band: "every offered role x
 // S/M/L + hosts"), so that line plans any one role R when no card roles are given (lf-placevalue checks pass, 2026-11-13)
 // (ws-role-cover, lf-checks 2026-11-14: with no --roles it runs every role the card offers, else every buildSheet role)
-const EVERY_ROLE_TOOLS = new Set(['ws-empty-band', 'ws-role-cover']);
+// (ws-page-rules, 2026-12-31: with no --roles it prints all its roles)
+const EVERY_ROLE_TOOLS = new Set(['ws-empty-band', 'ws-role-cover', 'ws-page-rules']);
 /** The plan lines of a dry run that run `tool` on every skill of `skills` (and on role R when given: `--roles` names R in its
  *  comma list, or the line has no --roles and so renders every role - `cardRoles` given: the roles the signed card offers,
  *  R among them; not given: any role, for an EVERY_ROLE_TOOLS tool), carrying every flag of `flags`. `roles` may itself be a
@@ -133,6 +134,7 @@ export function planHas(planText, { tool, skills, roles, flags = [], cardRoles =
         const cmd = l.slice(l.indexOf(`tests/scripts/${tool}.`));
         if (new RegExp(`--roles?[ =](?:[^\\s,]+,)*${esc(r)}(?:,|\\s|$)`).test(cmd)) return true;
         if (/--roles?[ =]/.test(cmd)) return false;
+        if (tool === 'ws-cell-checks') return !!cardRoles && /--card(\s|$)/.test(cmd) && cardRoles.includes(r);   // (--card: every role of the signed card)
         return cardRoles ? cardRoles.includes(r) : EVERY_ROLE_TOOLS.has(tool);
     };
     const want = String(roles).split(',').filter(Boolean);
@@ -169,6 +171,9 @@ function selfTest() {
     eq('every-role empty-band line plans a role', planHas(eb2, { tool: 'ws-empty-band', skills: ['placevalue:combine'], roles: 'test' }).length, 1);
     eq('role list held by a planned list', planHas(eb2, { tool: 'ws-empty-band', skills: ['placevalue:compare'], roles: 'more-practice' }).length, 1);
     eq('role list: a role the list lacks', planHas(eb2, { tool: 'ws-empty-band', skills: ['placevalue:compare'], roles: 'test' }).length, 0);
+    eq('cell-checks --card plans a card role', planHas('x node tests/scripts/ws-cell-checks.cjs --skills a:b --card --card-opts', { tool: 'ws-cell-checks', skills: ['a:b'], roles: 'test', cardRoles: ['test'] }).length, 1);
+    eq('cell-checks with neither --card nor --roles plans no role', planHas('x node tests/scripts/ws-cell-checks.cjs --skills a:b', { tool: 'ws-cell-checks', skills: ['a:b'], roles: 'test', cardRoles: ['test'] }).length, 0);
+    eq('page-rules with no --roles plans every role', planHas('x node tests/scripts/ws-page-rules.cjs --skill a:b', { tool: 'ws-page-rules', skills: ['a:b'], roles: 'guided' }).length, 1);
     eq('no every-role reading for print-lint', planHas('  x — node tests/scripts/ws-print-lint.cjs --source kit --skills a:b', { tool: 'ws-print-lint', skills: ['a:b'], roles: 'test' }).length, 0);
     eq('role list: every role needed', planHas(plan, { tool: 'ws-print-lint', skills: ['subtraction:sub_50_no_regroup'], roles: 'lesson,test' }).length, 0);
     eq('not planned for another skill', planHas(plan, { tool: 'ws-dealer-uniform', skills: ['addition:add'], roles: null }).length, 0);
@@ -382,12 +387,15 @@ function rowPathRaw(row, C) {
     // ws-empty-band line with no --roles renders every role the signed card offers; the row's rule flags must be carried.
     const flags = c.tool === 'ws-empty-band' ? EB_FLAGS.filter((f) => new RegExp(`${f}(\\s|$)`).test(row.command))
         : c.tool === 'ws-grade-render' ? GR_FLAGS.filter((f) => new RegExp(`${f}(\\s|$)`).test(row.command)) : [];
-    const cr = c.tool === 'ws-empty-band' ? cardRolesOf(c.skills) : null;
+    const cr = c.tool === 'ws-empty-band' || c.tool === 'ws-cell-checks' ? cardRolesOf(c.skills) : null;
     const per = (c.roles ? c.roles.split(',') : [null]).map((r) => {
         const role = r && r !== 'lesson' && r !== 'independent' ? r : null;
         const p = plan(c.skills, role);
         const via = `ws-precritic --skill ${c.skills.join(',')}${role ? ` --role ${role}` : ''}`;
-        return { r, role, p, via, hit: p.ok ? planHas(p.text, { ...c, roles: r, flags, cardRoles: cr }) : [] };
+        let hit = p.ok ? planHas(p.text, { ...c, roles: r, flags, cardRoles: cr }) : [];
+        // (a tool whose --skill line draws every role draws role R there too: ws-page-rules, ws-cell-checks --card)
+        if (p.ok && !hit.length && role && ['ws-page-rules', 'ws-cell-checks'].includes(c.tool)) { const own = plan(c.skills, null); if (own.ok) hit = planHas(own.text, { ...c, roles: r, flags, cardRoles: cr }); }
+        return { r, role, p, via, hit };
     });
     const broken = per.find((x) => !x.p.ok);
     if (broken) return { status: 'FAIL', print: null, fail: `${row.id}: ${broken.via} --dry-run failed: ${broken.p.text.trim().split('\n').slice(-1)[0]}` };
@@ -510,7 +518,8 @@ else if (args.includes('--checks-from-critics')) {
     const C = ctx();
     const { table, live, plan } = C;
     const fails = []; const na = []; let checked = 0;
-    for (const row of table.rows || []) {
+    const oi = args.indexOf('--row'), onlyIds = oi >= 0 ? new Set(String(args[oi + 1] || '').split(',')) : null;   // ws-backtest --affected
+    for (const row of (table.rows || []).filter((r) => !onlyIds || onlyIds.has(r.id))) {
         const v = rowPath(row);
         if (v.status === 'NA') { na.push(v.na); continue; }
         checked++;

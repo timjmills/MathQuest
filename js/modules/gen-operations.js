@@ -1,6 +1,6 @@
 // gen-operations.js - Number & Operations + Integers question generation
 import { state } from './state.js';
-import { dealIndex, dealPick, onNewPage, blockPermutation, freshDeal } from './page-deal.js';
+import { dealIndex, dealTiered, dealPick, onNewPage, blockPermutation, freshDeal } from './page-deal.js';
 import { randInt, shuffle, pick, buildNumericOptions, pickName, pickTwoNames, pickNoun } from './utils.js';
 import { DEFAULT_TABLES, getSkillGrade, maxOperandForGrade, multCapsForGrade, divCapsForGrade } from './data.js';
 import { createBase10Blocks, createCountingDots, createDotArray, createNumberLine, createHopNumberLine } from './svg-base10.js';
@@ -471,7 +471,7 @@ function _msc_addWordProblem(rng) {
     const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
     const name = pickName();
     const a = rng(2, 25);
-    const b = rng(2, 25);
+    const b0 = rng(2, 25), b = b0 !== a ? b0 : a < 25 ? a + 1 : a - 1;   // the two numbers are two choices, never alike
     const used = new Set([a, b]);
     const ageD = _pickDistractor(used, 5, 12);
     const blocksD = _pickDistractor(used, 2, 9);
@@ -538,7 +538,7 @@ function _msc_multWordProblem(rng) {
     const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
     const name = pickName();
     const groups = rng(2, 9);
-    const per = rng(2, 9);
+    const per0 = rng(2, 9), per = per0 !== groups ? per0 : groups < 9 ? groups + 1 : groups - 1;   // two choices, never alike
     const used = new Set([groups, per]);
     const ageD = _pickDistractor(used, 5, 12);
     const blocksD = _pickDistractor(used, 2, 10);
@@ -598,7 +598,7 @@ function _msc_multComparison(rng) {
     const namePair = pickTwoNames();
     const item = pickNoun();
     const base = rng(2, 9);
-    const mult = rng(2, 8);
+    const mult0 = rng(2, 8), mult = mult0 !== base ? mult0 : base < 8 ? base + 1 : base - 1;   // two choices, never alike
     const used = new Set([base, mult]);
     const ageD = _pickDistractor(used, 5, 12);
     const distractorMode = Math.floor(Math.random() * 3);
@@ -2899,6 +2899,8 @@ export function generateOperationsQuestion(q, mappedSkill, helpers) {
         if (q && typeof q.text === 'string') q.text = agreeWithOne(q.text);
         return q;
     }
+    // multiply_three_numbers (lane lf-algebra, card design/cards/multiply-three): its own deal, before the shared loop.
+    if (mappedSkill === 'multiply_three_numbers') { _genMultiplyThree(q, helpers); return q; }
     if (_generateSizedMultDiv(q, selected, helpers)) result = q;
     else {
         for (let t = 0; t < 60; t++) {
@@ -2917,6 +2919,127 @@ export function generateOperationsQuestion(q, mappedSkill, helpers) {
         _applyVerticalColumnInstruction(q, mappedSkill);
     }
     return result;
+}
+
+// ================================================================ MULTIPLY THREE NUMBERS
+// multiplication:multiply_three_numbers (3.OA.B.5, WRM Y4.B4.S13; card design/cards/multiply-three, signed 2026-11-20).
+// Three factors 1-9, never 0 (1 only on the 'within 30' band); the PRODUCT within the band (mtBand 30 / 60 / 100). mtPair
+// 'ten': one pair is 2 and 5; when it sits apart (5 × 7 × 2) the chain prints a 'turn it round' line (Q6). mtPair 'any': the easier
+// pair bracketed where it stands. mtForm: solve (default) / both (two groupings, the associative property) / missing (one
+// factor). mtBracket off: the pupil picks the pair ('= [ ] × [ ]'). The multisets of a band are DEALT across a page (no repeat
+// while the band has enough); the order and the group position are separate seeded draws.
+const _MT_CACHE = new Map();
+const _MT_EASY = 3;                                          // the highest cost that is still an easy second step
+/** How hard the step after a pair's product is: 10, another ten, a known fact (to 10, then 11 and 12); above _MT_EASY it is neither. */
+const _mtCost = (inner) => (inner === 10 ? 0 : inner % 10 === 0 ? 1 : inner <= 10 ? 2 : inner <= 12 ? 3 : 10 + inner / 10);
+const _mtPerms = ([a, b, c]) => {
+    const seen = new Set();
+    return [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]].filter((f) => { const k = f.join(','); if (seen.has(k)) return false; seen.add(k); return true; });
+};
+/** The places a missing factor can stand: the known pair's product is easy, and the answer is not a number the cell prints. */
+const _mtBlanks = (f) => [0, 1, 2].filter((i) => {
+    const known = f.filter((_, j) => j !== i);
+    return f[i] >= 2 && !known.includes(f[i]) && _mtCost(known[0] * known[1]) <= _MT_EASY;
+});
+/** The orders a set may print in for a task: each has an easy pair the drawing can bracket. */
+function _mtOrders(fs, form, turnOk) {
+    const cost = (f, i, j) => _mtCost(f[i] * f[j]);
+    const all = _mtPerms(fs);
+    if (form === 'missing') return all.filter((f) => _mtBlanks(f).length);
+    if (form === 'both') {
+        // (first and last alike make the two inner products alike, and the second way repeats the first)
+        const two = all.filter((f) => f[0] !== f[2]);
+        const both = two.filter((f) => cost(f, 0, 1) <= _MT_EASY && cost(f, 1, 2) <= _MT_EASY);
+        return both.length ? both : two.filter((f) => Math.min(cost(f, 0, 1), cost(f, 1, 2)) <= _MT_EASY);
+    }
+    return all.filter((f) => Math.min(cost(f, 0, 1), cost(f, 1, 2)) <= _MT_EASY || (turnOk && cost(f, 0, 2) <= 1));
+}
+/**
+ * The sets of a band, in the parts a page uses up in order (page-deal.js dealTiered): mtPair 'ten' - 2 and 5 with a third factor;
+ * then a pair that makes 20, 30 or 40; then any set with an easy pair, so a small band fills its page and repeats no set.
+ */
+function _mtTiers(band, pair, form) {
+    const k = `${band}:${pair}:${form}`;
+    if (_MT_CACHE.has(k)) return _MT_CACHE.get(k);
+    const lo = band <= 30 ? 1 : 2;
+    const tiers = pair === 'ten' ? [[], [], []] : [[]];
+    for (let a = lo; a <= 9; a++) for (let b = a; b <= 9; b++) for (let c = b; c <= 9; c++) {
+        const P = a * b * c;
+        const fs = [a, b, c];
+        if (P > band || fs.filter((v) => v === 1).length > 1 || fs.includes(P)) continue;   // the answer never equals a printed number
+        if (!_mtOrders(fs, form, false).length) continue;
+        const pairs = [a * b, b * c, a * c];
+        const ten = pairs.includes(10) ? 0 : pairs.some((v) => v % 10 === 0) ? 1 : 2;
+        tiers[pair === 'ten' ? ten : 0].push(fs);
+    }
+    const out = { list: tiers.flat(), sizes: tiers.map((t) => t.length).filter(Boolean) };
+    _MT_CACHE.set(k, out);
+    return out;
+}
+function _genMultiplyThree(q, helpers) {
+    const rng = helpers.rng;
+    const band = [30, 60, 100].includes(Number(_opt('mtBand'))) ? Number(_opt('mtBand')) : 100;
+    let form = _opt('mtForm');
+    if (!['solve', 'both', 'missing'].includes(form)) form = 'solve';
+    const pair = _opt('mtPair') === 'any' ? 'any' : 'ten';
+    const bracket = _opt('mtBracket') !== false;
+    const { list, sizes } = _mtTiers(band, pair, form);
+    const set = list[dealTiered(`mt3:${band}:${pair}:${form}`, sizes)];
+    // (a pair apart is turned round only for the tens the 'ten' step teaches, or where the pupil picks the pair)
+    const turnOk = form === 'solve' && (pair === 'ten' || !bracket);
+    const orders = _mtOrders(set, form, turnOk);
+    const f = orders[rng(0, orders.length - 1)].slice();
+    // The easiest pair where it stands; turned round only when the pair apart is easier than both pairs that stand together.
+    const [cL, cR, cT] = [_mtCost(f[0] * f[1]), _mtCost(f[1] * f[2]), _mtCost(f[0] * f[2])];
+    const turn = turnOk && cT <= 1 && cT < Math.min(cL, cR);
+    let group = cL < cR ? 'L' : cR < cL ? 'R' : rng(0, 1) ? 'R' : 'L';
+    const P = f[0] * f[1] * f[2];
+    const at = form === 'missing' ? (() => { const ok = _mtBlanks(f); return ok[rng(0, ok.length - 1)]; })() : 0;
+    // (a missing factor: the bracket holds the two known numbers, never the box; the box between them leaves no pair to bracket)
+    if (form === 'missing') group = at === 0 ? 'R' : at === 2 ? 'L' : null;
+    const payload = { chain: true, f, group, form: form === 'solve' && !bracket ? 'choose' : form, bracket, turn, ...(form === 'missing' ? { at } : {}) };
+    q.cell = { template: 'equation', v: 1, payload };
+    q.visual = _kitTwin('equation', payload);
+    q.selfAnswering = true;
+    // (no q.a / q.b: three factors are not a two-operand fact - ws-dealer-uniform read the first two as one)
+    q.factors = f.slice();
+    // (the same three numbers in another order, or with another one missing, are the same problem on a page)
+    q.dupKey = `mt3:${f.slice().sort((x, y) => x - y).join(',')}`;
+    // (the page's line follows the item's own task: a Test drops the bracket, so it never says 'the pair in brackets')
+    q.instructionKey = form === 'solve' ? (bracket ? 'mult3' : 'mult3-choose') : `mult3-${form}`;
+    q.skillLabel = 'Multiply Three Numbers';
+    const fx = `${f[0]} × ${f[1]} × ${f[2]}`;
+    if (form === 'missing') {
+        const shown = f.map((v, i) => (i === at ? '?' : v));
+        q.text = `${shown[0]} × ${shown[1]} × ${shown[2]} = ${P}`;
+        q.ans = f[at];
+        q.answerType = 'number';
+        q.screenInstr = 'Type the missing factor.';
+        q.printText = 'Write the missing factor.';
+        q.hint = `Multiply the two numbers you know: ${f.filter((_, i) => i !== at).join(' × ')}. What times that makes ${P}?`;
+        q.options = buildNumericOptions(f[at]);
+    } else if (form === 'both') {
+        q.text = `${fx}: multiply both ways.`;
+        q.ans = `${P}, ${P}`;
+        q.answerType = 'text';
+        q.screenInstr = 'Multiply both ways. Type each product.';
+        q.printText = 'Multiply both ways. Write each product.';
+        q.hint = `Multiply the pair in brackets first: ${f[0]} × ${f[1]}, then × ${f[2]}. Next ${f[1]} × ${f[2]}, then × ${f[0]}. The products match.`;
+    } else {
+        const pr = turn ? [f[0], f[2], f[1]] : group === 'R' ? [f[1], f[2], f[0]] : [f[0], f[1], f[2]];
+        q.text = `${fx} = ?`;
+        q.ans = P;
+        q.answerType = 'number';
+        q.screenInstr = bracket ? 'Multiply the pair in brackets first. Type the product.' : 'Pick an easy pair. Multiply it first. Type the product.';
+        q.printText = bracket ? 'Multiply the pair in brackets first.' : 'Pick an easy pair. Multiply it first.';
+        // (help on screen names the moves and never states a product: the pair's product and the answer are the pupil's to write -
+        // ws-hint-no-blank HINT-LEAK, SAYLESS)
+        q.hint = `Multiply the easy pair first: ${pr[0]} × ${pr[1]}. Then multiply by ${pr[2]}.`;
+        q.sayText = `${pr[0]} times ${pr[1]}, then times ${pr[2]}, is ___.`;
+        q.options = buildNumericOptions(P);
+    }
+    q.mtBand = band;
+    return q;
 }
 
 function _generateOperationsQuestionInner(q, mappedSkill, helpers) {

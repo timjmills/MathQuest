@@ -124,6 +124,11 @@
 //                      packet leaves free, judged by the other blank rules, not the 3 of the windows.
 //   STRIP-NUMBERS      a lesson sheet's Steps zone and strip name no number (11 and up) that is not printed in, or a key of, a
 //                      cell on its page (F5: "The number before is 109 ... Write 110." beside windows with no 109 or 110).
+//   PARTNER-RANGE      (critic mixed r2 F1) on a chart lesson to 20 / 30 / 40 / 50 no other problem goes past the chart (9 tens on a chart to 20).
+//   BAND-REASK         (F2) there no page asks the same few numbers again: the practice page each number once, the others twice at most,
+//                      1.5 empty squares for each different number, two windows of the charts to 40 / 50 share two answers at most.
+//   BAND-SOLVE         every empty square there is read by a printed Step, and its number is printed nowhere else on the page.
+//   BAND-FOOT          (F3) no page there leaves over a fifth of its body empty under the frame, or runs past it.
 //   LESSON-BANDS       a chart lesson to 20 / 30 / 40 / 50 prints its teaching, practice and Mixed windows (2026-12-31: the packet-wide
 //                      rules, met on the charts to 100 and 120, left the short charts a practice page with no problem on it).
 //   BUILD-TIME         no chart sheet takes over 8 s to build (2026-12-31: the dealer searched a full sheet 24 x 60 times a try, and
@@ -172,7 +177,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const tilesWant = tilesOpt || 5;
             const variantsOnly = vBand !== null;
             const on = (id) => !only || only.includes(id);
-            const pageRule = ['SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'BLANK-COUNT', 'LESSON-EMPTY-PAGE', 'GUIDED-TRY-COUNT', 'OPTION-ITEMS', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'LESSON-TWIN', 'ANSWER-VARIETY', 'CROSSING-IN-PLAY', 'STEP-COVER', 'SHEET-ANSWER-SET', 'ANSWER-REUSE', 'NEAR-TWIN', 'PRACTICE-FILL', 'LESSON-SECTIONS', 'SHEET-REASK', 'GRID-BLANK-FLOOR', 'COL-RUN', 'EDGE-SHARE', 'PAGE-COL-RUN', 'SKELETON-TWIN', 'MODEL-ROWS', 'LESSON-MIXED', 'LESSON-BANDS', 'BUILD-TIME', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE', 'KEY-CARRIES', 'MODEL-DIGITS', 'TRY-TRACED', 'STEP-INK', 'VOCAB-RING', 'TITLE-WHOLE', 'GUIDED-ONE-SHEET', 'VOCAB-ONE', 'CHART-ONE-STEP', 'EQ-WRAP', 'AREA-WHITE', 'HINT-WHOLE', 'STEP-SIDE', 'NUM-COMMA', 'WP-FRAME', 'RULE-DRAWN'].some(on);
+            const pageRule = ['PARTNER-RANGE', 'BAND-REASK', 'BAND-SOLVE', 'BAND-FOOT', 'SCORE-SLOTS', 'TF-FALSE', 'EA-PATTERN', 'CROSS-GIVEAWAY', 'BLANK-COUNT', 'LESSON-EMPTY-PAGE', 'GUIDED-TRY-COUNT', 'OPTION-ITEMS', 'STRIP-NUMBERS', 'CHART-SQUARE', 'MODEL-STATE-MARKS', 'SAY-AGREE', 'LESSON-TWIN', 'ANSWER-VARIETY', 'CROSSING-IN-PLAY', 'STEP-COVER', 'SHEET-ANSWER-SET', 'ANSWER-REUSE', 'NEAR-TWIN', 'PRACTICE-FILL', 'LESSON-SECTIONS', 'SHEET-REASK', 'GRID-BLANK-FLOOR', 'COL-RUN', 'EDGE-SHARE', 'PAGE-COL-RUN', 'SKELETON-TWIN', 'MODEL-ROWS', 'LESSON-MIXED', 'LESSON-BANDS', 'BUILD-TIME', 'EA-WORK-COHERENT', 'EA-WRONG-KIND', 'MODEL-FINAL-COMPLETE', 'COLUMN-NO-GROUP', 'MODEL-PAGES', 'WP-FILL', 'STEP-PARSE', 'STORY-ROLE', 'NUM-FMT', 'SIZE-TITLE', 'KEY-CARRIES', 'MODEL-DIGITS', 'TRY-TRACED', 'STEP-INK', 'VOCAB-RING', 'TITLE-WHOLE', 'GUIDED-ONE-SHEET', 'VOCAB-ONE', 'CHART-ONE-STEP', 'EQ-WRAP', 'AREA-WHITE', 'HINT-WHOLE', 'STEP-SIDE', 'NUM-COMMA', 'WP-FRAME', 'RULE-DRAWN'].some(on);
             // (the templates whose Model states draw their marks; absent on a tree without the export - every template then)
             let TRACE = null;
             try { const SMm = await import(new URL('js/modules/sheet/roles/scripted-model.js', location.href).href); TRACE = SMm.TRACE_TEMPLATES || null; } catch (e) { TRACE = null; }
@@ -183,7 +188,11 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
             const hasStepState = (id) => { try { return !!(REG && REG.hasCell(id) && typeof REG.getCell(id).stepState === 'function'); } catch (e) { return false; } };
             // MODEL-STATE-MARKS: states = [{text, drawn: Map(value -> ink)}] in order
             const writeVals = (t) => { const m = String(t).match(/\bWrite ((?:\d[\d,]*)(?:(?:, | and )\d[\d,]*)*)\./); return m ? m[1].split(/, | and /).map((x) => x.replace(/,/g, '')) : []; };
-            const drawnOf = (el) => { const d = new Map(); el.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { const v = e.textContent.replace(/[,\s]/g, ''); if (!v) return; const inkEl = e.hasAttribute('data-ws-ink') ? e : e.querySelector('[data-ws-ink]'); d.set(v, inkEl ? inkEl.getAttribute('data-ws-ink') : (/949494/i.test(e.getAttribute('style') || '') ? 'trace' : 'solid')); });
+            const drawnOf = (el) => { const d = new Map(), places = new Map(); Object.defineProperty(d, 'places', { value: places });
+                // (places: value -> [places it is written in, of them solid]: a number may be written again in a NEW place - the two ways of
+                // one product, a whole in the mixed number and then in its part - and that second place is rightly trace)
+                const put = (v, ink) => { const c = places.get(v) || [0, 0]; places.set(v, [c[0] + 1, c[1] + (ink === 'trace' ? 0 : 1)]); d.set(v, ink); };
+                el.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { const v = e.textContent.replace(/[,\s]/g, ''); if (!v) return; const inkEl = e.hasAttribute('data-ws-ink') ? e : e.querySelector('[data-ws-ink]'); put(v, inkEl ? inkEl.getAttribute('data-ws-ink') : (/949494/i.test(e.getAttribute('style') || '') ? 'trace' : 'solid')); });
                 // (lf-ops sizes r2: a stack / long-multiplication writes a step's digits as ink marks inside ONE slot - each digit in its
                 // own place box - so the marks are read too: every ink mark, the newest (trace) digits joined in reading order - "Write
                 // 13." over two place boxes - and the state's ink signature, which MODEL-STATE-CHANGE compares)
@@ -193,7 +202,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                 Object.defineProperty(d, 'sig', { value: inks.map(([v, ink]) => `${v}:${ink}`).join('|') });
                 return d; };
             const judgeStates = (label, states, stepTpl) => {
-                let prev = new Map();
+                let prev = new Map(); prev.places = new Map();
                 states.forEach((st, k) => {
                     // MODEL-STATE-CHANGE (stepState templates): a state whose step does arithmetic ("4 × 4 = 16", "Write ...")
                     // draws something the state before it did not - the Model's states change step by step
@@ -201,7 +210,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                     if (stepTpl && k > 0 && /=|\bWrite\b/.test(st.text) && sameAsPrev) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: "${st.text}" draws nothing new - its drawing is state ${k}'s`);
                     const miss = writeVals(st.text).filter((v) => !st.drawn.has(v) && !(st.drawn.inkVals && st.drawn.inkVals.has(v)) && !(st.drawn.traceJoin || '').includes(v));
                     if (miss.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: "${st.text}" but its drawing shows no ${miss.join(', ')}`);
-                    const oldGrey = [...st.drawn].filter(([v, ink]) => prev.has(v) && ink === 'trace').map(([v]) => v);
+                    const oldGrey = [...st.drawn].filter(([v]) => prev.has(v) && st.drawn.places.get(v)[1] < prev.places.get(v)[0]).map(([v]) => v);
                     const newSolid = [...st.drawn].filter(([v, ink]) => !prev.has(v) && ink !== 'trace' && writeVals(st.text).includes(v)).map(([v]) => v);
                     if (oldGrey.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: ${oldGrey.join(', ')} (written in an earlier state) is still trace grey - one new mark group a state, earlier marks solid`);
                     if (newSolid.length) out.push(`MODEL-STATE-MARKS ${label} state ${k + 1}: ${newSolid.join(', ')} is new in this state but not trace grey`);
@@ -622,15 +631,63 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                             if (Number(r.keyPageCount) > 0 && Number(r.pageCount) !== Number(r.keyPageCount)) out.push(`LESSON-EMPTY-PAGE ${key} lesson ${size} seed ${s}: ${r.pageCount} pupil page(s), ${r.keyPageCount} key page(s)`);
                         }
                         // LESSON-BANDS: every shorter chart's lesson still prints its windows (first seed; band 10 has one window)
-                        if (role === 'lesson' && on('LESSON-BANDS') && skillId === 'hundreds_chart_fill' && s === seedFrom) for (const b of [20, 30, 40, 50]) {
+                        if (role === 'lesson' && ['LESSON-BANDS', 'PARTNER-RANGE', 'BAND-REASK', 'BAND-SOLVE', 'BAND-FOOT'].some(on) && skillId === 'hundreds_chart_fill' && (s === seedFrom)) for (const b of [20, 30, 40, 50]) {
                             let rb = null; const t2 = performance.now();
                             try { rb = await window.buildSheet({ role, mixed: true, sections: [{ skills: [{ categoryId, skillId, opts: { band: b } }] }], size, paper: 'A4', seed: s, key: false }); slow(`${key} band ${b} lesson ${size} seed ${s}`, performance.now() - t2); } catch (e) { out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: not built (${String(e && e.message || e).slice(0, 120)})`); continue; }
                             const d = document.createElement('div'); d.innerHTML = rb.pupilHtml;
                             const same = (rb.partPlans || []).filter((x) => x.part === 'teach' || x.part === 'practice').flatMap((x) => (x.plans || []).flatMap((pl) => planPages(pl)).flatMap((pg) => { const ks = pupilWins(pg.items).map((w) => w.gaps.slice().sort((x1, y1) => x1 - y1).join(', ')); return ks.filter((k, i) => ks.indexOf(k) !== i); }));
-                            if (same.length) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: two windows of a page ask the same answers (${same.join(' ; ')})`);
+                            if (on('LESSON-BANDS') && same.length) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: two windows of a page ask the same answers (${same.join(' ; ')})`);
                             const cw = [...d.querySelectorAll('.ws-page')].map((p) => p.querySelectorAll('[data-ws-cell="chartwindow"]').length).slice(1);   // (after the chart page)
-                            const need = size === 'M' ? [3, 4, 2] : [2, 3, 2];
-                            if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
+                            const need = size === 'M' ? [3, 1, 2] : [2, 1, 2];   // (the practice page prints the whole chart in one or two pieces)
+                            if (on('LESSON-BANDS')) if (cw.length !== 3 || need.some((x, i) => cw[i] < x)) out.push(`LESSON-BANDS ${key} band ${b} lesson ${size} seed ${s}: ${cw.join(' / ')} chart windows on the teaching / practice / Mixed pages (at least ${need.join(' / ')}, one page each)`);
+                            // BAND-SOLVE (critic short r1): the chart page works every Step the pupil pages print
+                            if (on('BAND-SOLVE')) { const p1 = ((d.querySelector('.ws-page') || {}).textContent || ''); const miss = ['Look left', 'Look up', 'Look down'].filter((w) => !p1.includes(w)); if (miss.length) out.push(`BAND-SOLVE ${key} band ${b} lesson ${size} seed ${s} chart page: "${miss.join('", "')}" is a Step no panel works`); }
+                            // BAND-REASK (critic short r1 F3): "10 + 3 = __" and "10 + __ = 13" are one question; none comes twice, nor a Warm-up's again
+                            const asked = new Map(), taught = [];
+                            // PARTNER-RANGE / BAND-REASK / BAND-SOLVE (critic mixed r2 F1, F2): each page of the packet by itself
+                            const at = `${key} band ${b} lesson ${size} seed ${s}`;
+                            for (const x of (rb.partPlans || [])) if (['teach', 'practice', 'mixed'].includes(x.part)) for (const pl of x.plans || []) for (const pg0 of (pl && pl.pages) || []) {
+                                const its = []; const walk = (y) => { if (!y || typeof y !== 'object') return; if (Array.isArray(y)) { y.forEach(walk); return; } if (y.kind === 'grid') its.push(...(y.items || []).filter((it) => it && it.q && !it.anchor && !it.model)); for (const k of ['sections', 'parts', 'content', 'contents']) if (y[k]) walk(y[k]); }; walk(pg0);
+                                const ws = pupilWins(its), gaps = ws.flatMap((w) => w.gaps), diff = new Set(gaps), gapSet = diff;
+                                const others = its.filter((it) => !winOf(it.q));
+                                if (on('PARTNER-RANGE')) others.forEach((it) => { const n = (`${it.q.text || ''}`.match(/\d+/g) || []).map(Number).concat(Number(it.q.ans) || 0, /tens/.test(it.q.text || '') ? Number(it.q.ans) * 10 : 0); if (Math.max(...n) > b) out.push(`PARTNER-RANGE ${at} ${x.part}: "${it.q.text}" (${it.q.ans}) goes past the chart to ${b}`); });
+                                // (critic short r2 N1 / R1: the Mixed page reprinted a teaching window - over half of its answers again)
+                                if (x.part === 'teach') taught.push(...ws.map((w) => w.gaps));
+                                if (on('BAND-REASK') && x.part === 'mixed') ws.forEach((w) => { const g = taught.find((v) => v.filter((n) => w.gaps.includes(n)).length > v.length / 2); if (g) out.push(`BAND-REASK ${at} mixed: a window asks ${w.gaps.join(', ')}, the teaching page's ${g.join(', ')}`); });
+                                if (on('BAND-REASK')) others.forEach((it) => { const t = String(it.q.text || ''); const kd = /tens/.test(t) ? `${it.q.ans} tens` : /^10 \+/.test(t) ? `10 and ${Math.max(Number(it.q.ans), ...(t.match(/\d+/g) || []).map(Number)) - 10}` : ''; if (!kd) return; if (asked.has(kd)) out.push(`BAND-REASK ${at} ${x.part}: "${t}" was asked on the ${asked.get(kd)} page (${kd})`); asked.set(kd, x.part); });
+                                if (on('BAND-SOLVE')) others.forEach((it) => { if (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) - Number(it.q.ans) === 1) out.push(`BAND-SOLVE ${at} ${x.part}: "${it.q.text}" - no Step takes away 1`); });
+                                if (on('BAND-REASK')) {
+                                    const cnt = (n) => gaps.filter((y) => y === n).length, over = [...diff].filter((n) => cnt(n) > (x.part === 'practice' ? 1 : 2));
+                                    if (over.length) out.push(`BAND-REASK ${at} ${x.part}: ${over.map((n) => `${n} asked ${cnt(n)} times`).join(', ')}`);
+                                    if (gaps.length > 1.5 * diff.size) out.push(`BAND-REASK ${at} ${x.part}: ${gaps.length} empty squares, ${diff.size} different numbers (at most 1.5 for each)`);
+                                    if (b >= 40) ws.forEach((w, i) => ws.slice(i + 1).forEach((v) => { const sh = w.gaps.filter((n) => v.gaps.includes(n)); if (sh.length > 2) out.push(`BAND-REASK ${at} ${x.part}: two windows both ask ${sh.join(', ')}`); }));
+                                    const use = others.filter((it) => /more_less/.test(it.q.skillId || it.q.requestedSkillId || '')).map((it) => Number(it.q.ans)), twice = use.filter((n, i) => use.indexOf(n) !== i || gapSet.has(n));
+                                    if (twice.length) out.push(`BAND-REASK ${at} ${x.part}: a sentence asks ${twice.join(', ')} again`);
+                                    // (found on 50 at L: "10 more than 23", then "10 less than 33" - the second line prints the first one's answer)
+                                    const sents = others.filter((it) => /more_less/.test(it.q.skillId || '')).map((it) => [Number(it.q.pv && it.q.pv.given), Number(it.q.ans)]), undo = sents.filter(([n, a], i) => sents.slice(i + 1).some(([m, c]) => m === a && c === n));
+                                    if (undo.length > sents.length / 6) out.push(`BAND-REASK ${at} ${x.part}: ${undo.length} of ${sents.length} sentences are undone by another (${undo.map(([n, a]) => `${n} and ${a}`).join(', ')})`);
+                                }
+                                if (on('BAND-SOLVE')) {
+                                    const inW = (w, n) => w.rows.includes(Math.floor((n - 1) / 10)) && w.cols.includes((n - 1) % 10), pr = (w, n) => inW(w, n) && !w.gaps.includes(n);
+                                    ws.forEach((w) => w.gaps.forEach((n) => { const top = Math.floor((n - 1) / 10) === Math.min(...w.rows), left = (n - 1) % 10 > 0; if (!((left && pr(w, n - 1)) || pr(w, n - 10) || (top && pr(w, n + 10)))) out.push(`BAND-SOLVE ${at} ${x.part}: no Step reads ${n} from a printed neighbour`); }));
+                                    [...diff].forEach((n) => { if (ws.some((w) => pr(w, n)) || others.some((it) => (`${it.q.text || ''}`.match(/\d+/g) || []).map(Number).some((y) => y > 10 && y === n) || (/more_less/.test(it.q.skillId || '') && Number(it.q.pv && it.q.pv.given) === n))) out.push(`BAND-SOLVE ${at} ${x.part}: ${n} is empty in a window and printed elsewhere on the page`); });
+                                }
+                            }
+                            // BAND-FOOT (critic mixed r2 F3, LR-13): the paper under a page's frame, as printed, is at most a fifth of the body
+                            if (on('BAND-FOOT')) {
+                                const fr = document.createElement('iframe'); fr.style.cssText = 'position:absolute;left:0;top:0;width:900px;height:1200px;visibility:hidden'; document.body.appendChild(fr);
+                                fr.contentDocument.open(); fr.contentDocument.write(window.sheetDocument(rb.pupilHtml, 'x')); fr.contentDocument.close();
+                                await new Promise((ok) => setTimeout(ok, 250)); await fr.contentDocument.fonts.ready;
+                                [...fr.contentDocument.querySelectorAll('.ws-page')].forEach((p, pi) => {
+                                    const body = p.querySelector('.ws-body'); if (!pi || !body) return;
+                                    const bb = body.getBoundingClientRect(), foot = p.querySelector('.ws-foot'), end = foot ? Math.min(bb.bottom, foot.getBoundingClientRect().top) : bb.bottom;
+                                    const last = Math.max(...[...body.querySelectorAll('.ws-cell, .ws-grid, .ws-band')].map((e) => e.getBoundingClientRect().bottom)), mm = 25.4 / 96;
+                                    const share = Math.round(100 * (end - last) * mm / 236);
+                                    if (share > 20) out.push(`BAND-FOOT ${at} page ${pi + 1}: ${share} % of the page is empty under the frame (at most 20 %)`);
+                                    if (last > bb.bottom + 1.5) out.push(`BAND-FOOT ${at} page ${pi + 1}: the frame runs ${((last - bb.bottom) * mm).toFixed(1)} mm past the page body`);
+                                });
+                                fr.remove();
+                            }
                         }
                         // LESSON-MIXED (lead ruling A11): the same lesson built with mixed:true; its Mixed practice page judged by the lesson rules
                         // (hundreds_chart_fill is also built at band 100 - the critic's hcf100 packet - unless --mixed-band names one band)
@@ -822,6 +879,12 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
                                 // places. A number the key prints as a label - a rounding line's midpoint, a compared number its boxed digit
                                 // splits - is not work left empty.)
                                 const all = toks(rd), have = toks(fin), want = new Map();
+                                // (two ways of one product, a chart panel pair a way: what the second way's last panel does not draw stands worked in
+                                // the first way's last panel, so the panels before the last count too)
+                                if (role === 'lesson' && q.cell.payload && q.cell.payload.chain && q.cell.payload.form === 'both') {
+                                    const ps = [...d.querySelectorAll('.mq-cstate:not(.mq-ctailp) .mq-cdraw')];
+                                    if (ps.length === 4) for (const [t, n] of toks(ps[1])) have.set(t, (have.get(t) || 0) + n);
+                                }
                                 rd.querySelectorAll('[data-ws-slot], [data-ws-aslot]').forEach((e) => { if (!(e.parentElement && e.parentElement.closest('[data-ws-slot], [data-ws-aslot]'))) for (const [t] of toks(e)) want.set(t, all.get(t)); });
                                 const miss = [];
                                 for (const [t, n] of want) if ((have.get(t) || 0) < n) miss.push(n - (have.get(t) || 0) > 1 ? `${t} x${n - (have.get(t) || 0)}` : t);
@@ -1030,7 +1093,7 @@ const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boole
       res.out = res.out.filter((f) => !/^MODEL-AT /.test(f));
       for (const [k, rows] of at) { const d = [...new Set(rows)].sort((x, y) => x - y); res.out.push(`MODEL-ROWS-INFO ${k}: ${rows.length} seeds, Model rows ${d.join(', ')}`); if (rows.length >= 10 && d.length < 3) res.out.push(`MODEL-ROWS ${k}: the Model sits on ${d.length} distinct row(s) over ${rows.length} seeds (at least 3)`); } }
     for (const f of res.out) console.log('  ' + f);
-    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|BLANK-COUNT|LESSON-EMPTY-PAGE|GUIDED-TRY-COUNT|OPTION-ITEMS|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|LESSON-TWIN|ANSWER-VARIETY|CROSSING-IN-PLAY|STEP-COVER|SHEET-ANSWER-SET|ANSWER-REUSE|NEAR-TWIN|PRACTICE-FILL|LESSON-SECTIONS|SHEET-REASK|GRID-BLANK-FLOOR|COL-RUN|EDGE-SHARE|PAGE-COL-RUN|SKELETON-TWIN|MODEL-ROWS|LESSON-MIXED|LESSON-BANDS|LESSON-L-SCORE|BUILD-TIME|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE|KEY-CARRIES|MODEL-DIGITS|TRY-TRACED|STEP-INK|VOCAB-RING|TITLE-WHOLE|GUIDED-ONE-SHEET|VOCAB-ONE|CHART-ONE-STEP|EQ-WRAP|AREA-WHITE|HINT-WHOLE|STEP-SIDE|NUM-COMMA|WP-FRAME|RULE-DRAWN) /.test(f));
+    const bad = res.out.filter((f) => /^(GUIDED-MODEL-ECHO|SCORE-SLOTS|TF-FALSE|EA-PATTERN|CROSS-GIVEAWAY|BLANK-COUNT|LESSON-EMPTY-PAGE|GUIDED-TRY-COUNT|OPTION-ITEMS|STRIP-NUMBERS|CHART-SQUARE|MODEL-STATE-MARKS|SAY-AGREE|LESSON-TWIN|ANSWER-VARIETY|CROSSING-IN-PLAY|STEP-COVER|SHEET-ANSWER-SET|ANSWER-REUSE|NEAR-TWIN|PRACTICE-FILL|LESSON-SECTIONS|SHEET-REASK|GRID-BLANK-FLOOR|COL-RUN|EDGE-SHARE|PAGE-COL-RUN|SKELETON-TWIN|MODEL-ROWS|LESSON-MIXED|LESSON-BANDS|PARTNER-RANGE|BAND-REASK|BAND-SOLVE|BAND-FOOT|LESSON-L-SCORE|BUILD-TIME|EA-WORK-COHERENT|EA-WRONG-KIND|MODEL-FINAL-COMPLETE|COLUMN-NO-GROUP|MODEL-PAGES|WP-FILL|STEP-PARSE|STORY-ROLE|NUM-FMT|SIZE-TITLE|KEY-CARRIES|MODEL-DIGITS|TRY-TRACED|STEP-INK|VOCAB-RING|TITLE-WHOLE|GUIDED-ONE-SHEET|VOCAB-ONE|CHART-ONE-STEP|EQ-WRAP|AREA-WHITE|HINT-WHOLE|STEP-SIDE|NUM-COMMA|WP-FRAME|RULE-DRAWN) /.test(f));
     const notComposed = res.out.filter((f) => / not composed /.test(f)).length;
     // (a run that composed no page judged nothing: never OK)
     if (!res.pages && notComposed) bad.push(`NOT-COMPOSED: ${notComposed} sheet(s), 0 pages judged`);

@@ -4,6 +4,7 @@
 //   OVERFLOW  a cell, the body or the page overflowing; an element leaving its cell or the page (check 2: Reason It
 //             arrays and count rows ran out of the A / B boxes and off the page on all three skills, and precritic's
 //             ws-grade-render --gate ran lesson / test / independent only)
+//   WAYS-GAP  two ways of one problem stand clearly apart (lf-algebra r1 D8)
 //   TAGINK    tag over the slot's answer (check 9)               KEYJOIN   one slot, two answers, on the key (check 8)
 //   SIZE-S    S = M layout with smaller drawings (check 4)
 //
@@ -32,7 +33,7 @@ const arg = (k, d) => { const i = argv.indexOf('--' + k); return i > -1 ? argv[i
 const has = (k) => argv.includes('--' + k);
 const ROOT = H.ROOT;
 const list = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boolean);
-const RULES = list(arg('rules', 'OVERFLOW,TAGINK,KEYJOIN,SIZE-S,PUPILTAG,SIGNMATCH,EA-ROWX,EA-PAD,RI-DISTINCT,KEYFIT,LONE-PAGE,ABTAG,TITLE-RANGE,SENTENCE-FRAME,SM-STATE-PARITY'));
+const RULES = list(arg('rules', 'OVERFLOW,TAGINK,KEYJOIN,SIZE-S,PUPILTAG,SIGNMATCH,EA-ROWX,EA-PAD,RI-DISTINCT,KEYFIT,LONE-PAGE,ABTAG,TITLE-RANGE,SENTENCE-FRAME,SM-STATE-PARITY,WAYS-GAP'));
 // SM-STATE-PARITY (lf-ops critic cbt r3 m3, P-1): a Scripted Model draws as many states (.mq-smstate) at L as at M, for the same
 // skill, options and seed - count_by_tables at L merged steps 2 and 3 into one state (3 at L, 4 at M) to save a page.
 // SENTENCE-FRAME (lf-ops critic cbt r3 m2): an instruction that says "Finish the sentence" needs a sentence frame on the page - a
@@ -143,6 +144,8 @@ function selfTest() {
         { name: 'a miscount under its own sign (SIGNMATCH control)', html: page(cell({ h: 36, val: '' }).replace('</div></div>', '<div class="mq-abbox">11 − 2 = 8</div></div></div>')), want: null, role: 'reason-it', rules: ['SIGNMATCH'] },
         { name: 'a key word past its line (KEYFIT)', html: page(cell({ h: 36, val: '' }).replace('</div></div>', '<span data-ws-slot="x" class="ws-line" style="display:inline-block;width:8mm;white-space:nowrap;overflow:visible">hundreds</span></div></div>')), want: 'KEYFIT', key: true },
         { name: 'a key word on its line (KEYFIT control)', html: page(cell({ h: 36, val: '' }).replace('</div></div>', '<span data-ws-slot="x" class="ws-line" style="display:inline-block;width:40mm;white-space:nowrap">hundreds</span></div></div>')), want: null, key: true, rules: ['KEYFIT'] },
+        ...[4, 24].map((gap) => ({ name: `two ways ${gap} px apart (WAYS-GAP${gap > 9 ? ' control' : ''})`, want: gap > 9 ? null : 'WAYS-GAP', rules: ['WAYS-GAP'],
+            html: page(`<div data-ws-chain="both">${[0, gap].map((g) => `<div class="ws-mt-chain" style="margin-top:${g}px">${'<div class="ws-mt-expr" style="height:40px">2</div>'.repeat(3)}</div>`).join('')}</div>`) })),
         { name: 'one answer a key slot (KEYJOIN control)', html: page(cell({ h: 36, val: '15' })), want: null, key: true, rules: ['KEYJOIN'] },
         // (cell 60 mm: dots 20 mm + gap 2 + slot 9 = 31 mm of ink, a 29 mm band >= 0.30 x 60 = 18 mm; the 36 mm control: 5 mm < 10.8 mm)
         { name: 'empty band under the lowest ink (H13-ABS, opt-in)', html: page(cell({ h: 60, val: '7' })), want: 'H13-ABS', h13abs: true },

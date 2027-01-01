@@ -23,8 +23,9 @@
 // app's print branches.
 
 import { generateQuestionFor as _generateQuestionFor, configuredItem } from './generate-question.js';
-import { resetPageDeals, setDealPin } from './page-deal.js';
-import { chartOfQ, cwKey, cwExt, chartGivesAway, setChartSheet, setChartEdge, setChartPageGrid, setChartLesson, setChartPart, setChartAsked } from './chart-giveaway.js';
+import { resetPageDeals, setDealPin, retryPlace, clickAllKey } from './page-deal.js';
+import { rng as seededRng } from './sheet/rng.js';
+import { chartOfQ, cwKey, cwExt, chartGivesAway, setChartSheet, setChartEdge, setChartPageGrid, setChartLesson, setChartPart, setChartAsked, setChartPiece, setChartPrior, chartSentences, setChartSentence } from './chart-giveaway.js';
 import { solvePracticeFromPack } from './lessons/pack-solve.js';
 import { repeatKeysOf as dlRepeatKeys, practiceUnits as dlPracticeUnits } from './sheet/lesson-rules.js';
 // Print keeps a review item's asked-for pair (critic nl-r5 D1: live items carry their real category).
@@ -93,6 +94,12 @@ const PAGE_CAP = Object.freeze({
     // longer ends over a 17 % strip (fill 0.83)
     'addition:number_families_add': { S: 12, M: 9, L: 6 },
     'multiplication:number_families_mult': { S: 8, M: 9, L: 6 },
+    // (multiply-three card Q8: two short lines a cell, M 10 / L 8 in generous rows; `?mtForm=` names the host skill's option)
+    'multiplication:mult_three_missing_factor': { S: 10, M: 10, L: 8 },
+    'multiplication:multiply_three_numbers?mtForm=missing': { S: 10, M: 10, L: 8 },
+    // (the two ways stand one under the other, clearly apart: two rows a page, card Q8)
+    'multiplication:mult_three_two_ways': { S: 4, M: 4, L: 4 },
+    'multiplication:multiply_three_numbers?mtForm=both': { S: 4, M: 4, L: 4 },
 });
 /**
  * A div_facts across fact printed over its answer line (equation.js acrossBelow reads the payload's `mix`: paper only,
@@ -180,7 +187,11 @@ function divFactsPlainSection(sec) {
 /** The page ceiling of a section (Infinity when its skill has none). */
 function pageCapOf(sec, size) {
     const sk = sec && Array.isArray(sec.skills) && sec.skills.length === 1 ? sec.skills[0] : null;
-    const c = sk && PAGE_CAP[`${sk.categoryId}:${sk.skillId}`];
+    const id = sk && `${sk.categoryId}:${sk.skillId}`;
+    // (the three-number presets: the ceiling follows the form the page prints, not the preset's name - "both ways" set to one way kept
+    // its one problem a row, ws-options-verify --render H13)
+    const form3 = sk && sk.opts && sk.opts.mtForm && /^multiplication:(multiply_three_numbers|mult_three_(two_ways|missing_factor))$/.test(id) ? sk.opts.mtForm : null;
+    const c = sk && (form3 ? PAGE_CAP[`multiplication:multiply_three_numbers?mtForm=${form3}`] : PAGE_CAP[id]);
     const v = c && Number(c[String(size || 'L').toUpperCase()]);
     return v > 0 ? v : Infinity;
 }
@@ -467,7 +478,8 @@ export function signature(q) {
         if (dk) return `dk|${dk}`;
     } catch (e) { /* fall through to the drawn identity */ }
     const payload = q.cell && q.cell.payload ? JSON.stringify(q.cell.payload) : '';
-    const ans = typeof q.ans === 'object' ? JSON.stringify(q.ans) : String(q.ans);
+    // (a "click ALL" item's answer is the ids of its places: the same choices in another order are the same item)
+    const ans = clickAllKey(q) || (typeof q.ans === 'object' ? JSON.stringify(q.ans) : String(q.ans));
     return `${String(q.text || '').replace(/\s+/g, ' ').trim()}|${ans}|${payload}`;
 }
 
@@ -997,6 +1009,14 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
     const cwRun = `${_cwPart}|${baseSeed}:${startIndex}`;
     _cwSheet.set(cwRun, new Set());
     const slots = dealSkills(skills, startIndex + count).slice(startIndex);
+    // (a short chart's practice page: its sentences are planned together, against the squares the chart leaves empty)
+    let _sentences = null;
+    const sentenceAt = (sk, i) => {
+        if (!_sentences) {
+            _sentences = chartSentences({ top: Number(sk.chartTop), gaps: shortGaps(seen), count: Number(sk.chartCount), step: Number(sk.opts && sk.opts.step) || 0, rnd: seededRng((baseSeed ^ 0x5bd1e995) >>> 0) });
+        }
+        return _sentences[i % _sentences.length];
+    };
     // S2: a ticked support LEVEL fades down the page. With the section's count known it is dealt
     // in equal blocks of that count; otherwise two items a level (supports.js fadeRung). The same
     // count for the probe and the final run, so an item is the same item in both.
@@ -1063,7 +1083,7 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
                 // slot whose choice the page already holds (a number family's block of 6 pairs dealt a second
                 // time: critic r5 D5-1) repeats however the seed moves. After half the retries the item is
                 // asked for at a later page position, which deals from a fresh block.
-                const at = k >= tries / 2 ? itemIndex + 6 * (k - Math.floor(tries / 2) + 1) + (k % 5) : itemIndex;
+                const at = retryPlace(itemIndex, k, tries / 2);
                 // (`pageFresh`, lesson 2 R1 - see dealOne1: each try opens its own page, so a page constant - the story
                 // schema, the story's person and noun walk - is drawn from the try's seed, not held from the slot's first)
                 if (sk.pageFresh && k > 0) resetPageDeals();
@@ -1076,10 +1096,14 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
                 // window the sheet deals after it keeps its gaps off the example's squares; pickExample takes the pinned item)
                 if (_cwForceFirst && i === 0 && _cwPart === 'sheet' && key === _cwForceFirst.key) return Object.assign({}, _cwForceFirst.q, { cwExample: true });
                 setChartSheet(_cwAll(seen));
+                setChartPiece(sk.chartPiece);
+                if (sk.chartUse) setChartSentence(sentenceAt(sk, i));
                 if (_cwMixPrior) setChartAsked(k < 200 ? _cwMixAsked : null);
-                try { cand = generateQuestionFor(Object.assign({ category: sk.categoryId, skill: sk.skillId, opts: CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && (_cwRoleTiles || (_cwEdge && _cw120(sk))) ? Object.assign({}, sk.opts, { tiles: _cwRoleTiles || 3 }) : _cwLessonFew && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && !(sk.opts && sk.opts.tiles) ? Object.assign({}, sk.opts, { tiles: _cwLessonFew }) : sk.opts, seed, itemIndex: edgeWant || rotate ? itemIndex + k : at, itemCount: perSkill ? perSkill.get(key) : undefined }, sk.range ? { range: sk.range } : {})); } catch (e) { cand = null; if (e && /rows-of-ten grid/.test(String(e.message))) _rowsErr = String(e.message); } finally { if (pin) setDealPin(null); setChartSheet(null); }
+                try { cand = generateQuestionFor(Object.assign({ category: sk.categoryId, skill: sk.skillId, opts: CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && (_cwRoleTiles || (_cwEdge && _cw120(sk))) ? Object.assign({}, sk.opts, { tiles: _cwRoleTiles || 3 }) : _cwLessonFew && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && !(sk.opts && sk.opts.tiles) ? Object.assign({}, sk.opts, { tiles: _cwLessonFew }) : sk.opts, seed, itemIndex: edgeWant || rotate ? itemIndex + k : at, itemCount: perSkill ? perSkill.get(key) : undefined }, sk.range ? { range: sk.range } : {})); } catch (e) { cand = null; if (e && /rows-of-ten grid/.test(String(e.message))) _rowsErr = String(e.message); } finally { if (pin) setDealPin(null); setChartSheet(null); setChartPiece(null); setChartSentence(null); }
                 if (!cand) continue;
                 if (!_cwMixOk(cand, seen, k)) continue;
+                if (sk.chartTop && !chartPartnerOk(cand, sk, seen)) continue;
+                if (_cwModelGaps && k < tries && _cwModelGaps === String((chartOfQ(cand) || { gaps: [] }).gaps)) continue;
                 // A lesson's skill ref (lessons r2-r3): floors on what the packet deals. Not skill
                 // options - the packet's; the last try takes what it gets (a hard bound excepted).
                 const skR = edgeAt >= 0 ? Object.assign({}, sk, { edge: true }, edgeWant ? { edgeTest: edgeWant } : {}) : sk;
@@ -1153,7 +1177,8 @@ function generateRun(skills, count, baseSeed, { startIndex = 0, seen = new Set()
         // (`sectionLabel` on the ref: the Mixed page names the item's band by it - the detailed lesson maker)
         if (sk.sectionLabel) q = Object.assign({}, q, { sectionLabel: String(sk.sectionLabel) });
         seen.add(signature(q));
-        { const cw = chartOfQ(q); if (cw) { const k = cwKey(cw, !!q.cwExample || (_cwShowFirst && !_cwAll(seen).size)); seen.add(k); _cwSheet.get(cwRun).add(k); } }
+        if (sk.chartTop && !sk.chartUse) { const id = partnerKey(q, sk); if (id) seen.add(id); }
+        { const cw = chartOfQ(q); if (cw && !(q.cwExample && _cwModelGaps)) { const k = cwKey(cw, !!q.cwExample || (_cwShowFirst && !_cwAll(seen).size)); seen.add(k); _cwSheet.get(cwRun).add(k); } }
         // (an `lr6Names` ref counts a story person twice on the page as relaxed too, so the next seed is tried)
         if (lr6Run && sk.lr6 && lr6Of(q).op && !refAccepts(sk, q, key, seen, kept, pg, rowK, sk.lr6Names ? 'names' : false)) relaxedAt.push(j);
         refRecord(sk, q, key, seen, kept, pg, rowK);
@@ -1404,6 +1429,23 @@ export function legacyKeyFill(html, q, key, { ink = 'solid', shown = false } = {
 
     // 1. A stacked answer row: one `.blank` per digit track, filled right-aligned (VA-3).
     const stacks = html.match(/<div class="stack-answer"[^>]*>[\s\S]*?<\/div>/g) || [];
+    // 1a. The same row with a printed point (decimals in columns): the digits line up on the point, every place after it filled
+    // (4.18 + 6.32 is written 10.50). Right-aligned without the point, the key wrote 5.2 + 4.8 = 10 as "1.0".
+    const pointRow = stacks.length === 1 && /data-ws-point="1"/.test(stacks[0]);
+    if (pointRow) {
+        const row = stacks[0];
+        const [left, right] = row.split(/<span class="digit" data-ws-point="1">/);
+        const count = (s) => (s.match(/<span class="blank"[^>]*><\/span>/g) || []).length;
+        const nInt = count(left), nDec = count(right);
+        const [ip, fp = ''] = digits.split('.');
+        if (!/^\d+(?:\.\d+)?$/.test(digits) || ip.length > nInt || fp.length > nDec) return null;
+        const chars = (ip.padStart(nInt, ' ') + fp.padEnd(nDec, '0')).split('');
+        let k = 0;
+        return html.replace(row, row.replace(/<span class="blank"([^>]*)><\/span>/g, (m, attrs) => {
+            const d = chars[k++].trim();
+            return d ? `<span class="blank"${attrs} data-ws-ink="${inkAttr}" style="${INK_STYLE}">${d}</span>` : m;
+        }));
+    }
     if (stacks.length === 1 && /^\d+$/.test(digits)) {
         const row = stacks[0];
         const blanks = row.match(/<span class="blank"[^>]*><\/span>/g) || [];
@@ -1894,7 +1936,7 @@ function hostItem(g, sectionIndex, size, { supports: withSupports = true, mix = 
             if (ink === 'trace' && v === answer) st = 'traced';
             else { st = 'wrong'; wrong = { value: v, slots: Object.assign({}, shownSlots || {}) }; }
         }
-        const ctx = Object.assign({}, atL(c), { state: legacy && hasShown ? 'blank' : st, wrong, columns: cols, wrapToCell: !!item.wrapToCell, tightRows: !!item.tightRows, guided: !!item.guided, options: Object.assign({}, c.options || {}, { factColumns: cols }) });
+        const ctx = Object.assign({}, atL(c), { state: legacy && hasShown ? 'blank' : st, wrong, columns: cols, wrapToCell: !!item.wrapToCell, tightRows: !!item.tightRows, guided: !!item.guided, ...(item.lessonSheet ? { lessonSheet: true } : {}), ...(item.reviewSheet ? { reviewSheet: true } : {}), ...(item.openerSheet ? { openerSheet: true } : {}), options: Object.assign({}, c.options || {}, { factColumns: cols }) });
         // `payload`: a role asks the template for a variant of this cell (Error analysis asks a drawn
         // model for its redraw zone, `fix: 'draw'`); the item itself is never changed. S2: the
         // item's supports ride in the payload the same way (`supports`), so the pupil page, the key
@@ -2378,9 +2420,9 @@ function measureItems(items, { size, look, colsList, serial = false, noCache = f
         const ctxCache = new Map();
         // (an item's own drawing flags - wrapToCell, tightRows - are part of its context and its key)
         const ctxOf = (state, level, it = null) => {
-            const wrap = !!(it && it.wrapToCell), tight = !!(it && it.tightRows), guided = !!(it && it.guided);
-            const k = `${state}|${level}|${wrap ? 1 : 0}${tight ? 1 : 0}${guided ? 1 : 0}`;
-            if (!ctxCache.has(k)) ctxCache.set(k, Object.assign(resolveCtx({ mode: 'print', look, size, paper: 'A4', scaffoldLevel: level, state }), wrap ? { wrapToCell: true } : {}, tight ? { tightRows: true } : {}, guided ? { guided: true } : {}));
+            const wrap = !!(it && it.wrapToCell), tight = !!(it && it.tightRows), guided = !!(it && it.guided), sheet = !!(it && it.lessonSheet), review = !!(it && it.reviewSheet), opener = !!(it && it.openerSheet);
+            const k = `${state}|${level}|${wrap ? 1 : 0}${tight ? 1 : 0}${guided ? 1 : 0}${sheet ? 1 : 0}${review ? 1 : 0}${opener ? 1 : 0}`;
+            if (!ctxCache.has(k)) ctxCache.set(k, Object.assign(resolveCtx({ mode: 'print', look, size, paper: 'A4', scaffoldLevel: level, state }), wrap ? { wrapToCell: true } : {}, tight ? { tightRows: true } : {}, guided ? { guided: true } : {}, sheet ? { lessonSheet: true } : {}, review ? { reviewSheet: true } : {}, opener ? { openerSheet: true } : {}));
             return ctxCache.get(k);
         };
         // every drawing, at every column count and state (string work, no layout)
@@ -2955,7 +2997,8 @@ function nameDealtLevels(skills, items) {
     });
 }
 
-const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups']);
+// (+ mixed_numbers_intro, lf-algebra 2026-11-20: its title and instruction follow mnTask - compose / name write the mixed number)
+const TITLE_FROM_OPTS = new Set(['count_by_tables', 'mult_properties', 'arrays_groups', 'mixed_numbers_intro']);
 /** Skill metadata the frame prints: label, level, and the strings the role reads. */
 function skillMeta(sk, q) {
     // A ranged + / − id whose band (or regrouping, on a _mixed id) is set below its own name
@@ -2988,7 +3031,8 @@ function skillMeta(sk, q) {
         } catch (e) { titleOpts = {}; }
     }
     // chart_120 (card chartwindow §3, L28): the chart's I Can follows its band (band 120: "a chart to 120"), read from the options
-    if (sk.skillId === 'hundreds_chart_fill' && sk.opts && Number(sk.opts.band) === 120) titleOpts = { opts: { band: 120 } };
+    // (and the charts to 20, 30, 40 and 50: no hundreds chart is on the page)
+    if (sk.skillId === 'hundreds_chart_fill' && sk.opts && [20, 30, 40, 50, 120].includes(Number(sk.opts.band))) titleOpts = { opts: { band: Number(sk.opts.band) } };
     const words = skillWords(Object.assign({ answerType: q && q.answerType, printFormat: q && q.printFormat }, meta, titleOpts, { skillId: nameId }));
     meta.iCan = sk.iCan || optionTitle(sk, words.iCan) || words.iCan;
     meta.instructionKey = q ? instructionKeyFor(q, words) : words.instructionKey;
@@ -3196,6 +3240,9 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
     let eligible = null;
     let post = null;            // (side by side: measures fresh twins in their pairs, measureSide2)
     const base = ((n.seed ^ 0x2545F491) + si * 65537) >>> 0;
+    const isShort = (a) => !!(a.source.footprint && a.source.footprint.exampleShort);
+    // (and one whose wholes and top number differ, and shaded and white parts too, so the pupil sees which number goes where: 1 3/4 before 1 1/2, 1 2/4)
+    const short = (a) => { const p = isShort(a) && a.source.q.cell && a.source.q.cell.payload; return p ? 2 * Math.round(anchorHeightMm(a, 1) / 2) + (p.w === p.n || 2 * p.n === p.d ? 1 : 0) : 0; };
     const grow = (want) => {
         const fresh = [];
         while (cands.length < Math.min(want, ANCHOR_MAX) && next < ANCHOR_MAX * 3) {
@@ -3215,9 +3262,12 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
         if (fresh.length) measureItems(fresh, { size: n.size, look: n.look, colsList });
         if (fresh.length && post) post(fresh);
         // Easy numbers first; a stable order, so the same seed reprints the same examples.
-        cands.sort((x, y) => easeScore(x.source.q) - easeScore(y.source.q) || signature(x.source.q).localeCompare(signature(y.source.q)));
+        // (`exampleShort` on a template's footprint, opt-in: a mixed number with more wholes draws more bars, and the band kept the height of
+        // the tallest of its first three while the shortest printed - 30 mm white under it and one problem a page; ws-page-rules EXAMPLE-ONE)
+        cands.sort((x, y) => short(x) - short(y) || easeScore(x.source.q) - easeScore(y.source.q) || signature(x.source.q).localeCompare(signature(y.source.q)));
     };
     grow(ANCHOR_FIRST);
+    if (cands.length && cands.every(isShort)) grow(ANCHOR_FIRST * 3);   // (enough short ones that a pupil problem never takes the last)
     return {
         get eligible() { return !!eligible; },
         get items() { return cands; },
@@ -3227,7 +3277,7 @@ function anchorSet(sk, si, n, { variant, colsList, twinCols, level }) {
         /** The band height every candidate fits in (mm). */
         // The easiest few are the ones a page uses; a later, taller one is never picked into a
         // band that cannot hold it (see `take` callers).
-        heightMm: (cols = 1) => Math.max(0, ...cands.slice(0, 3).map((a) => anchorHeightMm(a, cols))),
+        heightMm: (cols = 1) => Math.max(0, ...(cands.length && cands.every(isShort) ? cands.filter((a) => anchorHeightMm(a, cols) <= anchorHeightMm(cands[0], cols) + 2) : cands.slice(0, 3)).map((a) => anchorHeightMm(a, cols))),
         /** `count` examples that are none of the pupil items (cycled if the skill runs out). */
         take(pupil, count) {
             const sigs = new Set(pupil.filter((it) => it && it.q).map((it) => signature(it.q)));
@@ -3708,7 +3758,11 @@ async function buildSheetDeal(req = {}) {
     const build = (sectionIdx, sec, count, baseSeed, extra = {}) => {
         const gen0 = generateRun(sec.skills, count, baseSeed, Object.assign({ itemCount: sec.count || null }, extra));
         const gen1 = sec.divFade ? gen0.map((g, _i, all) => factFade(g, sec, fadeFactEm(all))) : gen0.map((g) => (sec.divUnder ? factUnder(g, { plain: true }) : KEEPOUT_ROLES.has(n.role) ? factKeepout(g) : g));
-        const gen = divUnderTabSection(sec, n.size) ? gen1.map(factUnderTab) : gen1;
+        const gen2 = divUnderTabSection(sec, n.size) ? gen1.map(factUnderTab) : gen1;
+        // (an example above the problems: the two ways of mult_three_two_ways side by side, one problem a row - equation.js `beside`)
+        const besideOk = anchorMode === 'sections';
+        const gen = besideOk ? gen2.map((g) => { const cl = g && g.q && g.q.cell; return cl && cl.payload && cl.payload.chain && (cl.payload.form === 'both' || cl.payload.form === 'missing')
+            ? Object.assign({}, g, { q: Object.assign({}, g.q, { cell: Object.assign({}, cl, { payload: Object.assign({}, cl.payload, { beside: true }) }) }) }) : g; }) : gen2;
         const mix = { key: sectionIdx, count: n.sections.length, sheet: n.mix, alt: sec.supportAlt, stage: sec.fadeStage };
         return gen.map((g) => settlePrompts([hostItem(g, sectionIdx, n.size, { mix })], sec.instructionKey || metaOf(g.skill).instructionKey)[0]);
     };
@@ -3718,13 +3772,18 @@ async function buildSheetDeal(req = {}) {
     // band to the compact band; a pair taller than the page even so (a whole multiplication chart
     // above a chart) gets no example, and the dialog says so.
     const bandInstead = [];
+    const bandChosen = [];      // (of those: the band holds more problems, the twin is not too wide)
     anchorSets.forEach((set, si) => {
         if (!set || !set.items.length) return;
         const sec = n.sections[si];
         const G = (sec.gridH ? sec.gridH : bodyHeightMm(paper, layoutHeader) - instrMm) - 1;
         const probe = build(si, sec, 4, (n.seed + si * 100003) >>> 0);
         measureItems(probe, { size: n.size, look: n.look, colsList: [1] });
-        const pr = Math.max(0, ...probe.map((it) => (it.measured && it.measured[1] && Number.isFinite(it.measured[1].hMm) ? it.measured[1].hMm + 1 : 0)));
+        // (`exampleShort`: two problems must follow the example - one alone is copying, critic layouts-r2 LY6; at L two do not fit, so the
+        // page prints two problems without it and the note says so)
+        const least = set.items.every((a) => a.source.footprint && a.source.footprint.exampleShort) ? 2 : 1;
+        if (least > 1 && anchorMode === 'side') { bandInstead.push(metaOf(sec.skills[0]).label); return; }   // (its bars and diagram take the full width)
+        const pr = least * Math.max(0, ...probe.map((it) => (it.measured && it.measured[1] && Number.isFinite(it.measured[1].hMm) ? it.measured[1].hMm + 1 : 0)));
         if (!(pr > 0)) return;
         const twinMm = (s) => (anchorMode === 'side' ? Math.min(...s.items.map((a) => anchorHeightMm(a, 1))) : s.heightMm(1));
         if (twinMm(set) + pr <= G) {
@@ -3752,7 +3811,11 @@ async function buildSheetDeal(req = {}) {
                 const wideTwin = set.items.every((a) => a.measured && a.measured[2] && a.measured[2].fits === false);
                 const onePair = 2 * (twinMm(set) + pr) > G;
                 const sentenceStory = set.items.every((a) => { const cl = a.source && a.source.q && a.source.q.cell; return !!(cl && cl.template === 'word-work' && cl.payload && cl.payload.layout === 'sentence'); });
-                if ((!s4.ok && s4.band >= SIDE4_BAND) || SIDE_BAND_ONLY.includes(key) || (wideTwin && (onePair || sentenceStory))) bandInstead.push(metaOf(sec.skills[0]).label);
+                // (three numbers both ways: six lines beside a three-line example left half its cell white; the missing factor: the few easy
+                // number sets left over gave the same two examples again and again beside five problems - critic layouts-r1 LY5)
+                const chainBand = probe.every((it) => { const cl = it.q && it.q.cell; return !!(cl && cl.payload && cl.payload.chain && (cl.payload.form === 'both' || cl.payload.form === 'missing')); });
+                if (chainBand) bandChosen.push(metaOf(sec.skills[0]).label);
+                if (chainBand || (!s4.ok && s4.band >= SIDE4_BAND) || SIDE_BAND_ONLY.includes(key) || (wideTwin && (onePair || sentenceStory))) bandInstead.push(metaOf(sec.skills[0]).label);
             }
             return;
         }
@@ -3767,11 +3830,14 @@ async function buildSheetDeal(req = {}) {
         anchorSets[si] = null;
         if (anchorMode === 'side') sec.columns = askedCols[si].columns;
         else { sec.maxCols = askedCols[si].maxCols; delete sec.anchorMm; }
-        anchorNotes.push(`${metaOf(sec.skills[0]).label}: a worked example and its problem are too tall to share a page at size ${n.size}, so this page prints without examples.`);
+        anchorNotes.push(least > 1 ? `${metaOf(sec.skills[0]).label}: a worked example and two problems are too tall to share a page at size ${n.size}, so this page prints without examples.${n.size === 'L' ? ' Size M prints the example.' : ''}`
+            : `${metaOf(sec.skills[0]).label}: a worked example and its problem are too tall to share a page at size ${n.size}, so this page prints without examples.`);
     });
     if (anchorMode === 'side' && bandInstead.length) {
         const res = await buildSheetDeal(Object.assign({}, req, { anchors: 'sections' }));
-        const note = `${bandInstead.join(', ')}: the worked example is too wide to stand beside its problem, so it prints in a band above the problems.`;
+        const wide = bandInstead.filter((l) => !bandChosen.includes(l));
+        const note = [wide.length ? `${wide.join(', ')}: the worked example is too wide to stand beside its problem, so it prints in a band above the problems.` : '',
+            bandChosen.length ? `${bandChosen.join(', ')}: the worked example prints in a band above the problems, so that more problems fit on the page.` : ''].filter(Boolean).join(' ');
         res.anchors = Object.assign({}, res.anchors, { mode: 'sections', asked: 'side', notes: ((res.anchors && res.anchors.notes) || []).concat(note) });
         res.notes = [...new Set((res.notes || []).concat(anchorNotes, note))];
         return res;
@@ -3856,11 +3922,22 @@ async function buildSheetDeal(req = {}) {
             if (anchorMode !== 'side') {
                 const least0 = (si) => layouts[si].hMin + 1 + instr + (anchorMode === 'sections' && anchorSets[si] ? n.sections[si].anchorMm || 0 : 0);
                 const kinds0 = new Set(all.map((j) => (n.sections[j].skills || []).map((x) => `${x.categoryId}:${x.skillId}`).join(',')));
-                if (kinds0.size < 2 || all.reduce((a, si) => a + least0(si), 0) <= body) { pageGroups.push({ members: all, body }); continue; }
+                // (`ownPage` on a template's footprint, opt-in so no other template's page changes: rows so tall that two skills' rows and
+                // instruction lines leave a third of a shared page white - a mixed-number partition at M, three rows a page alone and
+                // two shared: print-lint sections L-DENSITY LONE / PAGEFILL)
+                const ownPage = (si) => { const its = probesOf(si) || []; return its.length > 0 && its.every((it) => it && it.footprint && it.footprint.ownPage); };
+                if (kinds0.size < 2 || !all.some(ownPage) && all.reduce((a, si) => a + least0(si), 0) <= body) { pageGroups.push({ members: all, body }); continue; }
                 const bodyCont0 = bodyHeightMm(paper, layoutHeader, { cont: true }) - 1;
                 let cur0 = [], used0 = 0, pb0 = body;
                 for (const si of all) {
                     const nd = least0(si);
+                    // (`ownPage`: the member prints on pages of its own, as a skill printed alone)
+                    if (ownPage(si)) {
+                        if (cur0.length) pageGroups.push({ members: cur0, body: pb0 });
+                        pageGroups.push({ members: [si], body: pageGroups.length || cur0.length ? bodyCont0 : body });
+                        cur0 = []; used0 = 0; pb0 = bodyCont0;
+                        continue;
+                    }
                     if (cur0.length && used0 + nd > pb0) { pageGroups.push({ members: cur0, body: pb0 }); cur0 = []; used0 = 0; pb0 = bodyCont0; }
                     cur0.push(si);
                     used0 += nd;
@@ -4006,6 +4083,13 @@ async function buildSheetDeal(req = {}) {
             // only grows as items are added, so the capacity can only fall; the loop settles.
             const pageCount = () => (shared[si] !== null ? shared[si] : capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, probe.items), n, lctx)));
             let want = sec.count || Math.min(MAX_ITEMS, pageCount() * pagesWanted);
+            // (a hint that fades down the sheet - q.keepDealOrder, a mixed number's bars on its first items: those are full-width rows
+            // and the rest stand two across, so the pages after the first hold twice the count that the full-width rows gave - page 2 of
+            // a two-page sheet held one row, print-lint sections PAGEFILL)
+            const fadeWide = pagesWanted > 1 && !sec.count && anchorMode === 'off' && probe.items.length > 1 && probe.items.every((it) => it && it.q && it.q.keepDealOrder)
+                ? probe.items.filter((it) => it.footprint && Number(it.footprint.maxCols) === 1).length : 0;
+            const fadeWant = fadeWide > 0 && fadeWide < probe.items.length && pageCount() >= fadeWide ? Math.min(MAX_ITEMS, fadeWide + (pageCount() * pagesWanted - fadeWide) * 2) : 0;
+            if (fadeWant) want = fadeWant;
             // (facts card F4: a later stage of a faded packet holds at most twice the first stage's page - every page of
             // the packet at least half used, PG-20 / DN-2 - so the bare last page is not a crowd beside a supported first)
             // (held to the cap, the count is the page's own: its rows are spread down the page, never half of it left bare)
@@ -4024,7 +4108,7 @@ async function buildSheetDeal(req = {}) {
                 if (anchorMode === 'side' && anchorSets[si]) anchorSets[si].grow(items.length + 2);
                 sec.floor = floorWith(si, pool ? items : probe.items.concat(items));
                 if (sec.count) break;
-                const again = shared[si] !== null ? want : Math.min(MAX_ITEMS, sec.fadeCap || MAX_ITEMS, capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, items), n, lctx)) * pagesWanted);
+                const again = shared[si] !== null || fadeWant ? want : Math.min(MAX_ITEMS, sec.fadeCap || MAX_ITEMS, capFromL(sec, si, layoutOf(n.role, sec, withTwins(si, items), n, lctx)) * pagesWanted);
                 if (pool) {
                     if (again >= want) fitBest = Math.max(fitBest, want);
                     if (again === want) break;
@@ -4616,6 +4700,11 @@ function settleMixedGrades(metas, items) {
 const EARLIER_STEPS = Object.freeze({
     // (critic cbt r2 m2: in boxes - number_seq_fill's default mixes circles and hexagons beside the count rows' boxes)
     'multiplication:count_by_tables': [{ categoryId: 'counting', skillId: 'number_seq_fill', opts: { dir: 'forward', shape: 'box' } }],
+    // (critic lf-algebra r1 D6: listed before it are the count-by strips, each printing the next one's answers)
+    'multiplication:multiply_three_numbers': [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }, { categoryId: 'multiplication', skillId: 'mult_properties', opts: { forms: [0] } }],
+    // (the two later tasks: a row of facts fits under their tall cells, a row of chains does not)
+    'multiplication:mult_three_missing_factor': [{ categoryId: 'multiplication', skillId: 'multiply_three_numbers' }, { categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }],
+    'multiplication:mult_three_two_ways': [{ categoryId: 'multiplication', skillId: 'mult_facts', opts: { band: 100 } }, { categoryId: 'multiplication', skillId: 'multiply_three_numbers' }],
     // (the skills listed just before it are the ten-times ones; its earlier step is the same compare on smaller numbers)
     'placevalue:compare_to_ten_million': [{ categoryId: 'placevalue', skillId: 'compare', opts: { band: [99999] } }, { categoryId: 'placevalue', skillId: 'identify', opts: { writeValue: false } }, { categoryId: 'placevalue', skillId: 'value' }],
 });
@@ -4855,6 +4944,12 @@ async function buildRoleSheet(n, metaOf) {
      * skipped and the run is extended; a last pass accepts an unshowable item, which then shows
      * its value on an answer line under the cell.
      */
+    // (`noTurnaround` refs - a lesson Warm-up of two sources of the same facts, multiply_three_numbers: 10 x 9 came from both. A later
+    // such pool keeps off the pairs an earlier one dealt; every pool without the flag deals as before)
+    // (`crossTurn`, set with a Warm-up entry's own flag only: every lesson's cells carry noTurnaround, and asking for that alone changed
+    // the stories of a live long lesson, g1-oa1-bar-model-wp-20; ws-lesson-baseline)
+    const turnFree = (p) => p.skills.length > 0 && p.skills.every((k) => k.crossTurn) && pools.filter((x) => x.skills.every((k) => k.crossTurn)).length > 1;
+    const turnedBefore = (p, dealt) => (turnFree(p) && dealt.some((its) => its && its.turnPairs) ? dealt.flatMap((its) => (its && its.turnPairs) || []) : null);
     const flagsFor = (count) => (typeof mod.wrongFlags === 'function' ? mod.wrongFlags(count, n.seed) : []);
     const dealPool = (pool, pi, want, seen0 = null, pageFam = null) => {
         const base = (n.seed + pi * 100003) >>> 0;
@@ -4961,6 +5056,15 @@ async function buildRoleSheet(n, metaOf) {
             // (lf-algebra, lead ruling 2026-11-14: a cell can tell a GUIDED page's Model and tries from the Opener's / Scripted
             // Model's at the same scaffold level - the two-step bar drops on Guided - so the Guided role marks its items; ctx.guided)
             if (mod.ROLE_ID === 'guided') prepared.guided = true;
+            // (the same for the LESSON sheet, a mixed-number partition only: its Guided row shares page 1 with the Vocabulary and Warm-up)
+            if (mod.ROLE_ID === 'lesson' && prepared.template === 'frac-model') prepared.lessonSheet = true;
+            // (page 1 teaches the bars: a lesson sheet's item whose bars faded with its place on the page has them back, gen-fractions.js)
+            const pwLesson = prepared.lessonSheet && prepared.q && prepared.q.cell && prepared.q.cell.payload;
+            if (pwLesson && pwLesson.faded) Object.assign(pwLesson, { model: 'bar', faded: undefined }, pwLesson.most >= 3 && pwLesson.form !== 'ones' ? { barGrid: true } : {});
+            // (and the Opener, whose Model, Steps, Say band and Guided row share one page)
+            if (mod.ROLE_ID === 'opener' && prepared.template === 'frac-model') prepared.openerSheet = true;
+            // (and for the Review, which shares its page with the Mixed Review row)
+            if (mod.ROLE_ID === 'review' && (prepared.template === 'frac-model' || (prepared.template === 'equation' && prepared.q && prepared.q.cell && prepared.q.cell.payload && prepared.q.cell.payload.chain))) prepared.reviewSheet = true;
             prepared.section = 0;
             if (rk) for (const x of rk) shareSeen.add(x);
             if (xk) for (const x of xk) { shareSeen.add(x); pageSeen.add(x); }
@@ -5030,6 +5134,7 @@ async function buildRoleSheet(n, metaOf) {
             }
         }
         if (noRepeat) { out.counts = counts; out.short = Math.max(0, want - out.length); }
+        if (turnFree(pool)) out.turnPairs = [...st.seen].filter((x) => String(x).startsWith('pair:'));
         return out;
     };
     // (lf-roles r9, Guided DRAWN-FIT: a role that measures at its tallest level - the Model's - may also ask, item by item
@@ -5061,7 +5166,7 @@ async function buildRoleSheet(n, metaOf) {
     const probe = {};
     pools.forEach((p, pi) => {
         // (a pool may ask a smaller probe - the Pre-skill Check's Quick review pools deal one item each, PSC-REVIEW)
-        probe[p.id] = dealPool(p, pi, p.probe || PROBE);
+        probe[p.id] = dealPool(p, pi, p.probe || PROBE, turnedBefore(p, Object.values(probe)));
         measure(probe[p.id]);
         input.floors[p.id] = floorOf(probe[p.id]);
     });
@@ -5233,7 +5338,7 @@ async function buildRoleSheet(n, metaOf) {
     } else pools.forEach((p, pi) => {
         const w = Math.max(0, Math.min(MAX_ITEMS, Math.floor(Number(want[p.id]) || 0)));
         let its = w <= probe[p.id].length && !mod.wrongFlags && !(pageLr6 && pi > 0) ? coverSlice(p, probe[p.id], w) : null;
-        if (!its) { its = dealPool(p, pi, w, pageLr6 && pi > 0 ? pageLr6 : null); measure(its); }
+        if (!its) { its = dealPool(p, pi, w, pageLr6 && pi > 0 ? pageLr6 : turnedBefore(p, pools.slice(0, pi).map((x) => probe[x.id]))); measure(its); }
         if (pageLr6) for (const it of its) { lr6Record(it.q, `pool:${pi}`, pageLr6); pageLr6.add(`ansAll:${dlAns(it.q).replace(/[^0-9a-z<>=]/gi, '')}`); }
         items = items.concat(its);
     });
@@ -5471,7 +5576,10 @@ async function buildLesson(n, metaOf) {
     // (lf-partopts: `partOpts.prereq.n` - the first n questions; the routing table routes only the printed ones)
     const po = n.partOpts || null;
     const prereqs = prereqsAll && po && po.prereq && Number.isFinite(po.prereq.n) ? prereqsAll.slice(0, Math.max(1, Math.min(prereqsAll.length, po.prereq.n))) : prereqsAll;
-    const warmSkills = prereqs ? [] : data ? data.skills.map(skillRef) : earlierSkills(sk, 2);
+    // (PARTNER-RANGE: on a lesson whose chart stops at 20 to 50, the earlier skills beside it stop there too)
+    const chartBand = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? Number(sk.opts && sk.opts.band) : 0;
+    const withinChart = (list) => (chartBand > 0 && chartBand < 100 ? list.map((w) => Object.assign({}, w, { chartTop: chartBand })) : list);
+    const warmSkills = prereqs ? [] : data ? data.skills.map(skillRef) : withinChart(earlierSkills(sk, 2));
     let st = { ccss: [], ee: [], approx: false };
     try { if (standardsMod) st = standardsMod.standardsFor(sk.categoryId, sk.skillId); } catch (e) { /* no tags */ }
     // The lesson's tags: the PRIMARY CCSS code (an approximate mapping is no tag) and its EEs.
@@ -5496,6 +5604,8 @@ async function buildLesson(n, metaOf) {
     // (lf-partopts: the counts the lesson role reads - chart examples, vocabulary words, Remember, We Do cells, rows)
     const partN = lessonPartN(po);
     if (partN) lessonInput.partN = partN;
+    // (the chart to 30 holds three windows whose answers barely repeat: one Guided and a row of two, as the chart to 20 prints)
+    if (sk.skillId === 'hundreds_chart_fill' && chartBand === 30 && size === 'M' && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter' && !(partN && partN.wedo !== undefined)) lessonInput.partN = Object.assign({}, partN, { wedo: 1 });
     // THE PARTS (LR-18): what prints, what is built, and each part's seed. Without `parts` or `lessonSeeds` the
     // request's practicePages / mixed decide, exactly as before. A part printed alone is the same page it is in the
     // whole packet, so the parts before it are built too (they are what it avoids); a REFRESHED part (its seed not the
@@ -5514,7 +5624,11 @@ async function buildLesson(n, metaOf) {
     // the practice page came out with no window on it. There each PAGE is its own sheet: no window gives another on its page away)
     const _cwb = Number(sk.opts && sk.opts.band);
     const cwShort = CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && _cwb > 0 && _cwb < 100;
-    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? (_cwb === 20 ? 4 : 3) : 0; }
+    if (cwShort) { setChartLesson('page'); _cwLessonFew = n.size === 'L' ? (_cwb >= 20 && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter' ? 4 : _cwb === 20 ? 4 : 3) : 0; }
+    // (its pages are dealt as pieces of the chart that share no square: gen-counting.js SHORT_CHART. A run or a pattern keeps its own windows)
+    const cwPieces = cwShort && _cwb >= 20 && ((sk.opts && sk.opts.gaps) || 'scatter') === 'scatter';
+    _cwOwnOnly = cwPieces;
+    if (cwPieces) setChartPart('model');
     // 1. The anchor chart (always L) and the teaching sheet: Vocabulary, Warm-up, Guided, Independent.
     let chart = await buildRoleSheet(Object.assign({}, nz, {
         size: 'L', role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'chart' }),
@@ -5526,10 +5640,13 @@ async function buildLesson(n, metaOf) {
     { const ex = chartEx.map(chartOfQ).filter(Boolean); if (cwShort) _cwSheet.clear(); else if (ex.length) _cwSheet.set('lesson-examples', new Set(ex.map((c) => cwKey(c, true)))); }
     // (B2: the teaching sheet works the chart page's own example - one shown window for the packet, dealt before any pupil
     // window of the sheet, so none of them leaves a square of it empty; band 120's 30 squares cannot spare two shown windows)
-    _cwForceFirst = !cwShort && chartEx[0] && chartOfQ(chartEx[0]) && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? { key: `${sk.categoryId}:${sk.skillId}`, q: chartEx[0] } : null;
+    _cwForceFirst = (!cwShort || cwPieces) && chartEx[0] && chartOfQ(chartEx[0]) && CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) ? { key: `${sk.categoryId}:${sk.skillId}`, q: chartEx[0] } : null;
+    // (short charts: the Model is the chart page's; its answers are not the pupil's, and it bars none of their squares)
+    _cwModelGaps = cwPieces && _cwForceFirst ? String(chartOfQ(chartEx[0]).gaps) : '';
     _cwEdge = !!_cwForceFirst && _cw120(sk); setChartEdge(_cwEdge);
     let teach;
-    setChartPart('teach');
+    // (at L three rows leave no room for Independent: the charts to 30 and 50 cut two-row windows there, as the chart to 40 does)
+    setChartPart(cwPieces && (_cwb === 30 || _cwb === 50) && size === 'L' ? 'teach-two' : 'teach');
     try {
         teach = await buildRoleSheet(Object.assign({}, nz, {
             role: 'lesson', header, look: 'ican', lessonInput: Object.assign({}, lessonInput, { part: 'sheet' }),
@@ -5603,7 +5720,7 @@ async function buildLesson(n, metaOf) {
     const besideCap = [4, 3, 2].find((c) => !reflow(c)) || 1;
     // The practice section and its grid shapes (sheet/lesson-pages/practice.js, the shared builder, §8c).
     const section = practiceSection({ skill: practiceSk, facts, rounding, divFactsOnly, besideCap });
-    const stackShapes = practiceStackShapes(data);
+    const stackShapes = practiceStackShapes(data, size);
     // Lessons r3: fifteen rounding cells fill an M page with cells three times their content (a
     // 33 % empty band); the same fifteen print at L type, which fills them - the page holds the
     // same count either way, so the pupil gets the bigger digits.
@@ -5611,8 +5728,18 @@ async function buildLesson(n, metaOf) {
     // `practiceBlocks` (lesson data, 1-3 blocks [{shape: [count, cols], opts?}]): the Practice page prints one section per
     // block, in order - the lesson's practice skill with the block's opts merged over its own, the block's own grid
     // shape, the step strip once at the top (sheet/lesson-pages/practice.js practiceBlockSections). Absent: as before.
-    const blocks = practiceBlocksOf(data);
-    const practiceReq = (pages, withStrip, shape = stackShapes[stackShapes.length - 1], seed = (n.seed + 7919) >>> 0, sec = section, blocks = practiceBlocksOf(data)) => practiceRequest({
+    // (a lesson on a chart of 20 to 50, critic mixed r2 F2 / F3: the whole chart once, in rows of ten, then the three moves
+    // as sentences - 1 more, 10 more, 10 less - which the pupil reads off it, so the page is full and no number is asked twice)
+    // [rows of sentences, across]: what is left of the page under the charts holds
+    const useShape = size === 'L' ? { 20: [6, 1], 30: [6, 1], 40: [4, 1], 50: [2, 1] }[_cwb] : { 20: [4, 3], 30: [4, 3], 40: [3, 4], 50: [2, 4] }[_cwb];
+    const chartUse = { categoryId: 'placevalue', skillId: 'more_less_10', chartTop: _cwb, chartUse: true, chartCount: useShape ? useShape[0] * useShape[1] : 0, iCan: metaOf(sk).iCan,
+        opts: { band: _cwb <= 20 ? 20 : 50, ...(useShape && useShape[0] * useShape[1] < 4 ? { step: 10 } : {}) } };
+    // (at 50 the pieces are three rows and two: a block each, so the shorter one's cell is no taller than its rows)
+    const gridBlocks = _cwb === 50 ? [0, 1].map((k) => ({ shape: [1, 1], skill: Object.assign({}, practiceSk, { chartPiece: k }) })) : [{ shape: [_cwb >= 40 ? 2 : 1, 1] }];
+    const blocks = cwPieces ? [...gridBlocks, { shape: [useShape[0] * useShape[1], useShape[1]], skill: chartUse }]
+        : practiceBlocksOf(data);
+    const ownBlocks = blocks;   // (the default of practiceReq's own `blocks`)
+    const practiceReq = (pages, withStrip, shape = stackShapes[stackShapes.length - 1], seed = (n.seed + 7919) >>> 0, sec = section, blocks = ownBlocks) => practiceRequest({
         common, size, practiceSize, lessonNo, section: sec, facts, pages, withStrip, shape,
         seed, strip, stripH, stripHtml,
         ...(blocks ? { blocks: practiceBlockSections(blocks, sec.skills[0]) } : {}),
@@ -5699,7 +5826,7 @@ async function buildLesson(n, metaOf) {
         let res = null;
         // (`practiceBlocksNext`, lesson data: the same blocks in fewer columns, tried in order when the numbers are too wide for
         // the first ones - 4-digit to 7-digit compare lines left four half-empty Practice pages without their Steps)
-        for (const bl of blocks && Array.isArray(data.practiceBlocksNext) ? [data.practiceBlocks, ...data.practiceBlocksNext] : []) {
+        for (const bl of blocks && data && Array.isArray(data.practiceBlocksNext) ? [data.practiceBlocks, ...data.practiceBlocksNext] : []) {
             const r = await buildSheetInner(practiceReq(practicePages, true, undefined, seed, sec, practiceBlocksOf({ practiceBlocks: bl })));
             const cut = ((r.fits && r.fits.sections) || []).some((f) => f && f.clamped === true);
             practiceTried.push({ blocks: bl.map((b) => b.shape), pages: r.pageCount, clamped: cut });
@@ -5727,6 +5854,7 @@ async function buildLesson(n, metaOf) {
         // (critic blanks r4 F2: the band-100 lesson's practice page prints rows of ten too - 1-30, 71-100 and one more - on the
         // bands its teaching windows leave fresh)
         const cw100 = (CW_SKILLS.has(`${sk.categoryId}:${sk.skillId}`) && !_cw120(sk) && (!sk.opts || !sk.opts.band || Number(sk.opts.band) === 100));
+        if (cwPieces) setChartPageGrid('rows');
         if ((_cwEdge && _cw120(sk)) || cw100) {
             setChartPageGrid('rows', n.size === 'L' ? 6 : 9);   // (DN-1: at most 20 answers a page at L)
             // (the grid is dealt against the windows the packet PRINTS - the worked examples, shown, and the pupil windows on its
@@ -5747,10 +5875,15 @@ async function buildLesson(n, metaOf) {
         if (packNums) packNums.push(...planKeys(res));
     }
 
+    // (a short chart's Mixed page: a chart to 20 or 30 has two or three tens to count, and the Warm-up counts one of them, so it
+    // takes the teen numbers alone; no question of the Warm-up comes back - critic short r1 F3)
+    const warmAsked = [];
+    if (cwPieces) for (const pl of teach.keyPlans || [teach.plan]) walkItems(pl, (it) => { const id = it.q && !chartOfQ(it.q) && partnerKey(it.q, { skillId: it.q.requestedSkillId || it.q.skillId }); if (id) warmAsked.push(id); });
+    const shortPartners = (list) => (_cwb <= 30 ? list.filter((w) => w.skillId !== 'tens_foundation_visual') : list).map((w) => Object.assign({}, w, { partnerAvoid: warmAsked }));
     // 3. Mixed practice (optional): the lesson skill with EARLIER skills only (lessons r1), each
     // skill its own section, the page filled in one frame per section.
     const buildMixed = (seed, avoid = (r) => r, avoidTexts = practiceTexts) => {
-        const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef) : earlierSkills(sk, 2));
+        const withSkills0 = n.mixedSkills || (data && data.mixWith ? data.mixWith.map(skillRef) : withinChart(cwPieces ? shortPartners(earlierSkills(sk, 2)) : earlierSkills(sk, 2)));
         const withSkills = (packNums ? withSkills0.map((w) => Object.assign({}, w, { avoidKeys: packNums.slice(), tries: Math.max(200, Number(w.tries) || 0), lr6: true })) : withSkills0).map(avoid);
         // The mixed page (sheet/lesson-pages/mixed.js, the shared builder, §8c).
         const mixedOf = (partners) => buildSheetInner(mixedRequest({
@@ -5758,8 +5891,11 @@ async function buildLesson(n, metaOf) {
             mixedLattice: n.mixedLattice, mixedLeadDrop: n.mixedLeadDrop, seed,
             stripHtml, stripH, packTab: n.packTab, lessonFit: !n.lessonData,
             // (a chart lesson at L: with the Steps strip a second row of windows missed the page by 3 to 8 mm and left a quarter of it empty)
-            mixedStrip: n.size === 'L' && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
+            // (the chart to 40's windows are two rows tall: there the strip fits; the charts to 20 and 30 need its room)
+            mixedStrip: (cwPieces && _cwb === 40 ? false : n.size === 'L' || (cwPieces && _cwb <= 30)) && CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`) ? false : n.mixedStrip,
             leadDropAlways: CW_SKILLS.has(`${practiceSk.categoryId}:${practiceSk.skillId}`),
+            // (a chart of 20 or 30 holds two windows that share no square: their 8 to 10 answers are the lesson's half of the page)
+            leadHalf: !(cwPieces && _cwb <= 30),
         }));
         // (`mixedOnePage`, lesson data - lf-ops sizes critic r3: a second partner that only starts a second page, most of it blank,
         // gives way: the lesson skill and its nearest partner fill one page)
@@ -5789,8 +5925,9 @@ async function buildLesson(n, metaOf) {
         _cwMixAsked = _cwMixPrior ? new Set(_cwMixPrior.flatMap((w) => w.gaps)) : null;
         _cwSheet.clear();
         _cwEdge = false; setChartEdge(false); setChartPart('mixed');
+        if (cwPieces) { const pw = []; for (const pl of teach.keyPlans || [teach.plan]) walkItems(pl, (it) => { const w = it.q && !it.anchor && !it.model && chartOfQ(it.q); if (w) pw.push(w.gaps); }); setChartPrior(pw); }
         let res;
-        try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwLessonFew = few0; _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
+        try { res = await buildMixed(lessonPartSeed(n.seed, 'mixed'), undefined, preTexts.length ? practiceTexts.concat(preTexts) : practiceTexts); } finally { _cwLessonFew = few0; _cwEdge = edge0; setChartEdge(edge0); setChartPart(null); setChartPrior(null); _cwMixPrior = null; _cwMixAsked = null; setChartAsked(null); _cwSheet.clear(); for (const [k, v] of sheet0) _cwSheet.set(k, v); }
         parts.push({ part: 'mixed', role: 'mixed-practice', res });
         // (lf-partopts §8a: `partOpts.mixed.n` is the total - a whole number of Mixed pages, each its own sheet that fills its page,
         // each dealt avoiding the pages before it)
@@ -6884,6 +7021,33 @@ let _cwLessonPractice = false;
 // (lead ruling (a) 2026-11-14: a Guided page's chart windows hold 3 blanks - a scaffold step below Independent's 5; the role
 // overrides the skill's "Numbers to fill in")
 let _cwRoleTiles = null;
+let _cwModelGaps = '';   // (a short chart's lesson: the Model's answers, never a pupil window's whole answer set)
+/** PARTNER-RANGE: does an item beside a short chart's windows (`sk.chartTop`, the chart's last number) stay on the chart, and print
+ * no number a window of the page leaves empty? (`chartUse`, the practice page's 1 / 10 more and less, is planned: sentenceAt.) */
+const shortGaps = (seen) => new Set([..._cwAll(seen, true)].map((k) => cwParse(k.replace(/:x$/, ''))).filter((w) => w && !w.shows).flatMap((w) => w.gaps));
+/** Every grid item a plan prints. */
+function walkItems(plan, fn) {
+    const walk = (x) => { if (!x || typeof x !== 'object') return; if (x.kind === 'grid') (x.items || []).forEach((it) => it && fn(it)); if (x.content) walk(x.content); (x.contents || []).forEach(walk); (x.parts || []).forEach(walk); };
+    for (const pg of (plan && plan.pages) || []) (pg.sections || []).forEach(walk);
+}
+/** What a short chart's partner asks, by its numbers: "10 + 3 = __" and "10 + __ = 13" are one question. */
+function partnerKey(q, sk) {
+    const id = q.skillId || sk.skillId, n = Number(q.ans);
+    if (id === 'tens_foundation_visual' || sk.skillId === 'tens_foundation_visual') return `partner:tens:${n}`;
+    if (sk.skillId === 'teen_compose') return `partner:teen:${Math.max(n, ...(String(q.text || '').match(/\d+/g) || []).map(Number))}`;
+    return null;
+}
+function chartPartnerOk(q, sk, seen) {
+    const top = Number(sk.chartTop), ans = Number(q.ans);
+    const said = (String(q.text || '').match(/\d+/g) || []).map(Number);
+    const value = q.skillId === 'tens_foundation_visual' || sk.skillId === 'tens_foundation_visual' ? ans * 10 : ans;
+    if (!(value >= 1 && value <= top) || said.some((v) => v > top)) return false;
+    const id = partnerKey(q, sk);
+    if (id && (seen.has(id) || (sk.partnerAvoid || []).includes(id))) return false;
+    const gaps = shortGaps(seen);
+    const given = q.pv && q.pv.kind === 'moreless' ? [q.pv.given] : said.filter((v) => v > 10);
+    return !given.some((v) => gaps.has(v));
+}
 // (critic blanks B2: a lesson's chart-page worked example {key, q}, dealt as the teaching sheet's first main item - its example)
 let _cwForceFirst = null;
 // (lead ruling (a) 2026-11-14, critic blanks B2: a band-120 LESSON's pupil windows - teaching sheet and practice pages - hold 3
@@ -6917,14 +7081,18 @@ const CW_SKILLS = new Set(['composing:hundreds_chart_fill', 'composing:chart_to_
 // (the sheet's chart windows across ALL its runs - a lesson deals its anchor and each practice section in runs of their own)
 // (keyed by run - its seed and first place - so a run dealt again, a probe then the final deal, replaces its own windows)
 const _cwSheet = new Map();
-const _cwAll = (seen) => { const u = new Set(); for (const ks of _cwSheet.values()) for (const k of ks) u.add(seen.has(k) ? k : cwExt(k)); for (const k of seen) if (typeof k === 'string' && k.startsWith('cw:')) u.add(k); return u; };
+// (`_cwOwnOnly`, a short chart's lesson: each page is a sheet of its own, so a window is judged against its own page's alone)
+let _cwOwnOnly = false;
+const _cwAll = (seen, all = !_cwOwnOnly) => { if (!all) return new Set([...seen].filter((k) => typeof k === 'string' && k.startsWith('cw:'))); const u = new Set(); for (const ks of _cwSheet.values()) for (const k of ks) u.add(seen.has(k) ? k : cwExt(k)); for (const k of seen) if (typeof k === 'string' && k.startsWith('cw:')) u.add(k); return u; };
 export function buildSheet(req = {}) {
     // (not a lesson: its first window is a pupil's; its worked examples are anchor items, kept off the pupil gaps in anchorSet.take)
     _cwShowFirst = !!(req && ['guided', 'scripted-model'].includes(req.role));
     _cwRoleTiles = req && req.role === 'guided' ? 3 : null;
     _cwForceFirst = null;
+    _cwModelGaps = '';
+    _cwOwnOnly = false;
     _cwLessonFew = 0;
-    _cwEdge = false; setChartEdge(false); setChartPageGrid(null); setChartPart(null); setChartLesson(!!(req && req.role === 'lesson'));
+    _cwEdge = false; setChartEdge(false); setChartPageGrid(null); setChartPart(null); setChartPrior(null); setChartLesson(!!(req && req.role === 'lesson'));
     _cwSheet.clear();
     // The DETAILED lesson maker (V22, 2026-10-16): a whole teacher + pupil pack of its own (outside the
     // queue: it builds its pages through buildSheet itself).
@@ -7412,11 +7580,15 @@ async function buildSheetFill0(req = {}) {
             // dealt 22 from a pool of 20 facts): the fill stops at the skill's distinct problems.
             const dup = (x) => { const m = new Set(); return (x.items || []).some((it) => { const k = it.sig || it.text; if (m.has(k)) return true; m.add(k); return false; }); };
             const noStretchPage = (x) => (x.items || []).length > 0 && x.items.every((it) => it && it.noStretch);
+            const exampleCount = (x) => ((x.anchors && x.anchors.examples) || []).length;
             const tried = [r];
             for (let k = 0; k < 4 && best.items.length < 40 && best.items.length + 1 <= ceil() * wanted; k++) {
                 const more = await buildSheetOnce(Object.assign({}, req, { sections: [Object.assign({}, s, { count: best.items.length + 1 })] }));
                 if (!(more.pageCount <= wanted) || more.items.length <= best.items.length) break;
                 if (dup(more) && !dup(best)) break;
+                // (examples asked for: a problem more never uses up the last one left to show - mult_three_missing_factor at L printed
+                // 8 problems and no example, and the note still said the example stands above them)
+                if (exampleCount(best) && !exampleCount(more)) break;
                 // (critic r8 D8-4) one problem more never trades a filled page for a strip (missing_add_sub
                 // M: 16 in 2 x 8 at 93 % grew to 18 in 3 x 6 at 72 %)
                 if (fillOf(best) >= 0.85 && fillOf(more) < 0.85) break;

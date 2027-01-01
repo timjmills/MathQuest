@@ -1327,6 +1327,10 @@ The two judge wordings are not interchangeable. A page where the pupil then writ
 | `grow-next` | Draw Term 4. Write how many it has. | growing_shape_patterns: the next term (screen: Make Term 4 on the grid. Type how many it has.) |
 | `grow-rule` | Draw Term 4. Write how many it has. Write the rule. | growing_shape_patterns: the next term and the rule |
 | `grow-far` | Find the rule. Write how many Term 10 has. | growing_shape_patterns: a later term |
+| `mult3` | Multiply the pair in brackets first. | multiply_three_numbers: the three-factor chain, the bracketed pair first (lane lf-algebra, added 2026-11-20) |
+| `mult3-choose` | Pick an easy pair. Multiply it first. | multiply_three_numbers, bracket off: the pupil writes the pair's product and the number left |
+| `mult3-both` | Multiply both ways. Write each product. | mult_three_two_ways: the two groupings, a product each (associative property) |
+| `mult3-missing` | Write the missing factor. | mult_three_missing_factor: one box in a three-factor fact |
 | `default-write` | Solve. Write the answer. | default adapter: skills with no provider, number or text answer |
 | `default-circle` | Circle the answer. | default adapter: choice items |
 | `default-circle-all` | Circle all the correct answers. | default adapter: multi-select items |
@@ -1344,6 +1348,11 @@ The two judge wordings are not interchangeable. A page where the pupil then writ
 | `turn-look` | Look at the turned array. Write the new fact. | the turned array is drawn; write its fact (added 2026-10-17, detailed lesson 3a) |
 | `turn-fact` | Turn the fact. Write the new fact. | a fact with no picture; write its turn (added 2026-10-17, detailed lesson 3a) |
 | `array-total` | Write the rows, the number in each row and the total. | read an array: rows, columns, total (added 2026-10-17, detailed lesson 3a prerequisite) |
+| `mixed-partition` | Write the mixed number as wholes and a fraction. | a mixed number in a part-whole diagram: write the wholes and the fraction in the part boxes (added 2026-11-20, lane lf-algebra, fractions:mixed_numbers_intro) |
+| `mixed-ones` | Write the mixed number as ones and a fraction. | the same, one part box per whole (2 3/4 = 1 + 1 + 3/4) (added 2026-11-20) |
+| `mixed-compose` | Write the mixed number. | the wholes and the fraction printed; write the mixed number in the whole box (added 2026-11-20) |
+| `mixed-name` | Write the mixed number. Then split it into wholes and a fraction. | every box empty: read the bars, write the mixed number, then its wholes and fraction (added 2026-11-20, lead ruling A18) |
+| `mixed-eq` | Write the wholes and the fraction. | the equation form: 2 3/4 = [ ] + [ ]/[ ] (added 2026-11-20) |
 
 | Id | Rule |
 |---|---|

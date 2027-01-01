@@ -811,7 +811,9 @@ function resolveSectionLayoutCore(section = {}, items = [], paper = DEFAULT_PAPE
         if (tallMix || nearMix) {
             // (a div_facts Mix section keeps its dealt order - groupByHeight - so its rows are
             // the rows it will print, not the tall-first ones)
-            const keepOrder = nearMix || (items || []).every((it) => it && it.q && it.q.divMix);
+            // (fractions:mixed_numbers_intro, lane lf-algebra 2026-11-20: `q.keepDealOrder` - the bar model is a hint on the page's
+            // FIRST items and fades after them, so the rows print in the dealt order)
+            const keepOrder = nearMix || (items || []).every((it) => it && it.q && (it.q.divMix || it.q.keepDealOrder));
             mixKeep = keepOrder && !nearMix;
             const sorted = keepOrder ? [] : hs.slice().sort((a, b) => b - a);
             if (keepOrder) for (let i = 0; i < hs.length; i += cols) sorted.push(Math.max(...hs.slice(i, i + cols)), ...Array(Math.max(0, Math.min(cols, hs.length - i) - 1)).fill(0));
@@ -1131,6 +1133,8 @@ export function groupByHeight(items, cols) {
     // Fraction, one third each in every block of three. Tall-first would sort the brackets and
     // fractions to the top and every Standard fact to the foot - or onto a page of its own.
     if (items.every((it) => it && it.q && it.q.divMix)) return items;
+    // A hint that fades down the page (q.keepDealOrder: mixed_numbers_intro's bar model on its first two items) keeps the deal order.
+    if (items.every((it) => it && it.q && it.q.keepDealOrder)) return items;
     // Height CLASSES, tallest class first; within a class the dealt order stands (critic
     // guided-r1, L10: a fine sort by height put a count page's answers in falling order,
     // 20, 16, 19, 18, 15 ... 3, 5, 2). A class spans a 1.35 x height ratio.
@@ -1257,7 +1261,10 @@ export function rowShape(items, cols, rows, cellH, fillRefH = 0) {
     // the page's share: a 64 mm pair stood in a 106 mm row, 40 % empty, once the centring was gone)
     const noStr = items.every((it) => it && it.footprint && it.footprint.noStretch);
     if (noStr) {
-        const Hn = evenRows(w, w.map((x, r) => Math.max(x, Math.min(k * x, NO_STRETCH_ROOM * mins[r]))));
+        // (a partition row obeys the ROW-STRETCH CAP here too: rows of unequal height took a tenth of their own height, 4-5 mm past
+        // it - ws-empty-band EB-STRETCH, Review M of mixed_numbers_intro with "split into ones"; the other templates keep their pages)
+        const capped = items.every((it) => templateOf(it) === 'frac-model');
+        const Hn = evenRows(w, w.map((x, r) => Math.max(x, Math.min(k * x, NO_STRETCH_ROOM * mins[r], capped ? rowCapMm(x, items.slice(r * cols, (r + 1) * cols)) : Infinity))));
         const tn = Hn.reduce((a, b) => a + b, 0);
         return { rowsTpl: Hn.map((x) => `${Math.round(x * 10) / 10}fr`).join(' '), heightMm: Math.round(tn * 100) / 100 };
     }

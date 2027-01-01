@@ -45,6 +45,115 @@ const MULT_COLUMN_1DIGIT = Object.freeze({
 });
 
 export const ROUTINES = Object.freeze({
+    // ------------------------------------------------------------- Multiply three numbers (lane lf-algebra, 2026-11-20)
+    // multiply-three card (signed): Y4.B4.S13, 3.OA.B.5 associative property; lesson shape A2 / fact.
+    'mult-three-easy-pair': {
+        archetype: 'fact',
+        casesPending: 'Built with the multiply-three card (2026-11-20); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'pair', text: 'Find an easy pair: a 10, or a fact I know.' },
+            { id: 'first', text: 'Multiply the pair first.' },
+            { id: 'same', text: 'Any pair first gives the same product.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7', ring: '7' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '70' } },
+            { word: 'brackets', meaning: 'do this part first', picture: { kind: 'text', text: '(2 × 5) × 7' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Find an easy pair.' },
+            { icon: 'write', text: 'Multiply the pair.' },
+            { icon: 'check', text: 'Multiply by the number left.' },
+            { icon: 'say', text: 'Say it.' },
+        ],
+        // (densest first: the first that prints on its page wins; six chains left 27-46 % of the Practice page white)
+        practiceShapes: [[10, 2], [8, 2], [6, 2]],
+        chant: 'Easy pair first, then the number left.',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils add the last number or stop after the pair; the chant names both moves in order.',
+        },
+        example: { match: 'easy pair|make' },
+    },
+    // (the two presets of the same card, each its own task: both groupings; a missing factor - 2026-12-31)
+    'mult-three-two-ways': {
+        archetype: 'fact',
+        casesPending: 'Built with the multiply-three card (2026-12-31); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'first', text: 'The brackets show which pair to multiply first.' },
+            { id: 'move', text: 'Move the brackets. The numbers stay in order.' },
+            { id: 'same', text: 'Both ways make the same product.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4', ring: '4' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '24' } },
+            { word: 'brackets', meaning: 'do this part first', picture: { kind: 'text', text: '(2 × 3) × 4' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Multiply the pair in brackets.' },
+            { icon: 'write', text: 'Multiply by the last number.' },
+            { icon: 'turn', text: 'Move the brackets. Multiply the pair.' },
+            { icon: 'check', text: 'Multiply. Same product?' },
+        ],
+        practiceShapes: [[6, 2], [4, 2]],
+        chant: 'Brackets first. Two ways, one product.',
+        // (the bracket off: the page prints none, so its lesson names none - prereqs.js optionLesson)
+        byOption: {
+            mtBracket: {
+                false: {
+                    concepts: [
+                        { id: 'first', text: 'Multiply the first pair, then the last number.' },
+                        { id: 'move', text: 'Multiply the last pair, then the first number.' },
+                        { id: 'same', text: 'Both ways make the same product.' },
+                    ],
+                    vocab: [
+                        { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 3 × 4', ring: '4' } },
+                        { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '24' } },
+                        { word: 'pair', meaning: 'two numbers together', picture: { kind: 'text', text: '2 × 3' } },
+                    ],
+                    steps: [
+                        { icon: 'look', text: 'Multiply the first pair.' },
+                        { icon: 'write', text: 'Multiply by the last number.' },
+                        { icon: 'turn', text: 'Start again. Multiply the last pair.' },
+                        { icon: 'check', text: 'Multiply. Same product?' },
+                    ],
+                    chant: 'Two ways, one product.',
+                },
+            },
+        },
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils think a new grouping makes a new product; the last step checks that both products match.',
+        },
+        example: { match: '[\\s\\S]' },
+    },
+    'mult-three-missing': {
+        archetype: 'fact',
+        casesPending: 'Built with the multiply-three card (2026-12-31); its cases are declared when the lesson is carded (lessons-first).',
+        concepts: [
+            { id: 'known', text: 'Multiply the two numbers you know.' },
+            { id: 'think', text: 'Think: that number times what makes the product?' },
+            { id: 'missing', text: 'The answer is the missing factor.' },
+        ],
+        vocab: [
+            { word: 'factor', meaning: 'a number we multiply', picture: { kind: 'text', text: '2 × 5 × 7', ring: '7' } },
+            { word: 'product', meaning: 'the answer of a times fact', picture: { kind: 'text', text: '70' } },
+            { word: 'missing', meaning: 'not there: we find it', picture: { kind: 'text', text: '2 × ? = 10' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Multiply what you know.' },
+            { icon: 'decide', text: 'Think: times what?' },
+            { icon: 'write', text: 'Write the missing factor.' },
+            { icon: 'check', text: 'Check: multiply all three.' },
+        ],
+        practiceShapes: [[10, 2], [8, 2], [6, 2]],
+        chant: 'Multiply what you know. Then ask: times what?',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'Pupils subtract from the product or write the known pair; the chant asks the times question after the pair.',
+        },
+        example: { match: '[\\s\\S]' },
+    },
     // ------------------------------------------------------------- Division facts (3)
     // Ported from master's lessons/prereqs.js (Lane D R4 prep, node-lint LESSON-DATA): div_facts divides by thinking
     // of the times fact (3.OA.6, 3.OA.7).
@@ -470,6 +579,12 @@ export const ROUTINES = Object.freeze({
     },
 });
 
+// (the host's lesson printed for another task teaches THAT task: the preset's own routine - prereqs.js optionLesson)
+{
+    const pick = ({ concepts, vocab, steps, chant, format, practiceShapes }) => ({ concepts, vocab, steps, chant, format, practiceShapes, example: undefined });
+    ROUTINES['mult-three-easy-pair'].byOption = { mtForm: { both: pick(ROUTINES['mult-three-two-ways']), missing: pick(ROUTINES['mult-three-missing']) } };
+}
+
 export const LESSONS = Object.freeze({
     'skill:division:div_facts': {
         routine: 'div-think-times',
@@ -511,6 +626,36 @@ export const LESSONS = Object.freeze({
             { key: 'multiplication:mult_facts', opts: { constant: [2], notation: ['across'], band: 100 }, why: 'A known times fact: the fact an array is named by.' },
         ],
         mixWith: [{ key: 'multiplication:arrays_groups', opts: { forms: [0] } }, { key: 'counting:number_seq_fill', opts: { step: 5, dir: 'forward' } }],
+    },
+    'skill:multiplication:multiply_three_numbers': {
+        routine: 'mult-three-easy-pair',
+        practice: { skill: 'multiplication:multiply_three_numbers' },
+        prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { band: 100 }, why: 'The times facts each step of the chain uses.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { constant: [10], band: 100 }, why: 'Times 10: the pair that makes 10 turns the chain into a ten fact.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
+    },
+    'skill:multiplication:mult_three_two_ways': {
+        routine: 'mult-three-two-ways',
+        practice: { skill: 'multiplication:mult_three_two_ways' },
+        prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { band: 100 }, why: 'The times facts each step of the two chains uses.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { constant: [10], band: 100 }, why: 'Times 10: many of the pairs in brackets make 10.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
+    },
+    'skill:multiplication:mult_three_missing_factor': {
+        routine: 'mult-three-missing',
+        practice: { skill: 'multiplication:mult_three_missing_factor' },
+        prereqsPending: 'Lane lf-algebra (multiply-three card): a Warm-up of the facts it multiplies until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { band: 100 }, why: 'The times fact of the two numbers it shows.' },
+            { key: 'multiplication:mult_facts', noTurnaround: true, opts: { constant: [10], band: 100 }, why: 'Times 10: many of the known pairs make 10 or a ten.' },
+        ],
+        mixWith: [{ key: 'multiplication:mult_facts', opts: { band: 100 } }, { key: 'multiplication:mult_properties', opts: { forms: [0] } }],
     },
     'skill:vocabulary:vocab_grade_pictures': {
         routine: 'vocab-picture-words',

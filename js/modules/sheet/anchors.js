@@ -57,7 +57,7 @@ export function workedStepsOf(it) {
         if (!p || !Array.isArray(p.real) || !p.real.includes('workedSteps') || typeof p.workedSteps !== 'function') return [];
         const st = p.workedSteps(q);
         return (Array.isArray(st) ? st : [])
-            .map((s) => ({ text: String((s && s.text) || '').trim(), marks: Array.isArray(s && s.marks) ? s.marks : [] }))
+            .map((s) => ({ text: String((s && s.text) || '').trim(), marks: Array.isArray(s && s.marks) ? s.marks : [], ...(s && s.head ? { head: s.head, sum: s.sum } : {}) }))
             .filter((s) => s.text).slice(0, 6);
     } catch (e) { return []; }
 }
@@ -181,7 +181,7 @@ function stateHtml(it, merged, k, c, twinCols, whole, size, level = 3) {
         const payload = Object.assign({}, it.q.cell.payload || {});
         // A fact's digit size follows the fact ladder, not the preset: pin it to the anchor's size.
         if (it.q.cell.template === 'fact' && !payload.pt) payload.pt = ctx.metrics.digitPt;
-        return unslot(t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k })));
+        return unslot(t.stepState(payload, merged, k, Object.assign({}, ctx, { step: k, exampleBand: true })));
     }
     const ans = answerText(it);
     let html;
@@ -238,8 +238,12 @@ const stepsList = (steps, idx, style = '') => `<ol class="mq-anchor-steps"${styl
  *        only restates the answer (S5 side twin, owner ruling C)
  */
 export function anchorHtml(it, c, { variant = 'band', twinCols = 2, level = 3, greyNewest = false } = {}) {
-    const steps = workedStepsOf(it);
     const say = sayLineOf(it);
+    // (`exampleShort`, frac-model's partition: the Say line under the example says it once, so its "Say:" step drops; a mixed number's words
+    // and the number after a colon stay on one line - critic layouts-mixed-r1 MX2)
+    const oneSay = !!(it && it.footprint && it.footprint.exampleShort);
+    const steps = !oneSay ? workedStepsOf(it) : workedStepsOf(it).filter((s) => !(say && /^Say:/.test(s.text || ''))).map((s) => Object.assign({}, s, { text: String(s.text || '')
+        .replace(/(\d+) and (\d+) ([a-z]+)/g, '$1\u00a0and\u00a0$2\u00a0$3').replace(/(\d+) (wholes?) and (\d+) ([a-z]+)/g, '$1\u00a0$2\u00a0and\u00a0$3\u00a0$4').replace(/ (in|beside) the (\d+)/g, ' $1\u00a0the\u00a0$2').replace(/ (\d+) ([a-z]+) (in|beside)/g, ' $1\u00a0$2 $3').replace(/: (\d+)\./g, ':\u00a0$1.') }));
     let whole = !stepTemplateOf(it);
     let groups = whole ? [{ steps: steps.map((_, i) => i), marks: [] }] : anchorGroups(steps);
     if (!whole && variant === 'band') {
@@ -291,7 +295,7 @@ export function anchorHtml(it, c, { variant = 'band', twinCols = 2, level = 3, g
         const list = stepsList(steps, steps.map((_, i) => i), ` style="flex:1 1 ${BESIDE_MIN_MM}mm;min-width:${BESIDE_MIN_MM}mm"`);
         // The state and its numbered steps side by side (the twin keeps its height close to the
         // pupil's problem beside it); the Say line closes it.
-        const body = `<div class="mq-anchor-one mq-anchor-beside" style="flex-wrap:wrap">${st}${list}</div>`;
+        const body = `<div class="mq-anchor-one mq-anchor-beside" style="flex-wrap:wrap${oneSay ? ';padding-bottom:1.5mm' : ''}">${st}${list}</div>`;
         // A side twin is centred in its cell at its own width (lead pilot E3, H13: never pinned to
         // one side of the pair's cell with an empty band beside it); a band keeps the full width.
         const centre = variant === 'side' ? ' style="width:auto;max-width:100%;align-self:center"' : '';

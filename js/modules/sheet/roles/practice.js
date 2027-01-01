@@ -363,8 +363,10 @@ const CATEGORY_VERB = Object.freeze({
     fractions: ['work with fractions', /\b(?:fractions?)\b/g],
     decimals: ['work with decimals', /\b(?:decimals?)\b/g],
 });
+/** A label that opens with a naming word ("Adding Decimals") reads "I Can add decimals" where the category's own verb is only "work with". */
+const GERUND_VERB = Object.freeze({ adding: 'add', subtracting: 'subtract', multiplying: 'multiply', dividing: 'divide', comparing: 'compare', ordering: 'order', rounding: 'round' });
 /** Leading words that are already a verb: the label then reads "I Can <label>". */
-const LEAD_VERB_RE = /^(?:add|subtract|multiply|divide|count|compare|order|round|estimate|read|write|tell|measure|find|make|build|show|solve|name|use|draw|skip|identify|sort|pick|fill|complete|match|share|split|fix|check|place)\b/;
+const LEAD_VERB_RE = /^(?:add|subtract|multiply|divide|count|compare|order|round|estimate|read|write|tell|measure|find|make|build|show|solve|name|use|draw|skip|identify|sort|pick|fill|complete|circle|match|share|split|fix|check|place)\b/;
 
 /**
  * "I Can work on addition facts (within 20)" -> "I Can add facts within 20";
@@ -377,6 +379,12 @@ export function iCanFromCategory(skill = {}, rest = '') {
     if (LEAD_VERB_RE.test(r)) return `I Can ${r}`;
     if (!cv) return '';
     const [verb, restate] = cv;
+    if (/^work with /.test(verb)) {
+        const lead = /^(\w+) /.exec(r);
+        if (lead && GERUND_VERB[lead[1]]) return `I Can ${GERUND_VERB[lead[1]]}${r.slice(lead[1].length)}`;
+        // (the noun keeps its place: "equivalent fractions", never "fractions equivalent"; a label that opens with it is as before)
+        if (!r.match(/^(?:fractions?|decimals?)\b/) && r.match(restate)) return `I Can work with ${r}`;
+    }
     r = r.replace(restate, ' ').replace(/\s+/g, ' ').replace(/^(?:basic|simple)\s+/, '').trim();
     if (!r) return `I Can ${verb} numbers`;
     if (/^(?:chart|table|grid)\b/.test(r)) return `I Can ${verb} with a ${r}`;
@@ -866,7 +874,8 @@ function layoutSheet(role, sectionsIn, itemsBySection, { size, look, paper, head
         });
     }
     const pages = placeSections(
-        layouts.map((L, si) => ({ layout: L, chunks: chunksBySection[si], instrMm: instr, sharesWith: sectionsIn[si].splitOf })),
+        // (`fillRest`: only the part that follows its full-width group - wideFirst, a hint that fades down the page; paginate.js)
+        layouts.map((L, si) => ({ layout: L, chunks: chunksBySection[si], instrMm: instr, sharesWith: sectionsIn[si].splitOf, ...(sectionsIn[si].wideFirst ? { fillRest: true } : {}) })),
         { bodyFirstMm: body, bodyContMm: bodyHeightMm(paper, headerFirst, { cont: true }) },
     );
     return { layouts, chunksBySection, pages };
@@ -1025,6 +1034,17 @@ export function splitWide(role, norm, sheetItems, { availableWidthMm = LIVE_W_MM
         // The narrow part keeps the section's floor: print-sheet.js measures it over the skill's
         // narrow problems only (floorOf), so the columns the page was counted for are the columns
         // it prints, whichever of the skill's problems this page happens to hold (PT-ENG-9).
+        // (lane lf-algebra 2026-11-20, owner ruling above "at the top or the bottom": a section whose hint fades down the page -
+        // `q.keepDealOrder`, mixed_numbers_intro's bar model on its first items - and whose full-width problems ARE its first
+        // ones prints them at the TOP, in the dealt order; the narrow part follows and shares the instruction)
+        const firstNarrow = its.findIndex((it) => !one(it));
+        if (its.every((it) => it && it.q && it.q.keepDealOrder) && its.slice(firstNarrow).every((it) => !one(it))) {
+            sections.push(Object.assign({}, sec, { columns: 1, floor: null, srcIndex: si }));
+            items.push(wide);
+            sections.push(Object.assign({}, sec, { srcIndex: si, splitOf: sections.length - 1, wideFirst: true }));
+            items.push(narrow);
+            return;
+        }
         sections.push(Object.assign({}, sec, { srcIndex: si }));
         items.push(narrow);
         sections.push(Object.assign({}, sec, { columns: 1, floor: null, splitOf: sections.length - 1, srcIndex: si }));
@@ -1444,10 +1464,12 @@ function composeSheet(role, input, norm0, sheetItems0, { tabId, seed, form }) {
         requested: L.requested, clamped: L.clamped, overflow: !!L.overflow,
         // The dialog's line tells the truth about a split-off group (splitWide).
         note: norm.sections[si].fineSplit ? [`${sheetItems[si].length} column problems in ${L.cols} columns.`, L.note].filter(Boolean).join(' ')
+            : norm.sections[si].wideFirst ? [`${sheetItems[si].length} problem${sheetItems[si].length === 1 ? '' : 's'} in ${L.cols} columns under the full-width ones.`, L.note].filter(Boolean).join(' ')
             : norm.sections[si].splitOf !== undefined
             ? [`${sheetItems[si].length} problem${sheetItems[si].length === 1 ? ' is' : 's are'} too wide for ${layouts[norm.sections[si].splitOf].cols} columns: full width, at the bottom.`, L.note].filter(Boolean).join(' ')
             : L.note,
         line: norm.sections[si].fineSplit ? `${fitsLine(L)} ${sheetItems[si].length} column problems in ${L.cols} columns.`
+            : norm.sections[si].wideFirst ? `${fitsLine(L)} ${sheetItems[si].length} problem${sheetItems[si].length === 1 ? '' : 's'} under the full-width ones.`
             : norm.sections[si].splitOf !== undefined
             ? `${fitsLine(L)} ${sheetItems[si].length} full-width problem${sheetItems[si].length === 1 ? '' : 's'} at the bottom.` : fitsLine(L),
         cls: L.cls, digitPt: L.digitPt,

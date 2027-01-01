@@ -138,7 +138,9 @@ let lastUserScroll = 0;
 function revealSettled(active) {
     if (Date.now() - activeSince > 4000) return;
     if (lastTap.t > activeSince || lastUserScroll > activeSince) return;
-    if (onScreen(active) && !underPinnedBar(active)) return;
+    // (a mixed number's part-whole box is tall: its middle can be on screen while its foot is past the fold - ws-phone-card INVIEW)
+    const cut = !!active.closest('.fm-pw') && active.getBoundingClientRect().bottom > innerHeight;
+    if (!cut && onScreen(active) && !underPinnedBar(active)) return;
     try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { /* ignore */ }
 }
 

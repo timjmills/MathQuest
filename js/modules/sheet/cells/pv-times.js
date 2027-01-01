@@ -13,6 +13,9 @@
 // the lowest, with a decimal-point column between ones and tenths when a row has one. The choices
 // are the payload's (`choices`), so "100 times / one hundredth of" needs no new code.
 //
+// A story item (`story`, 4.NBT.A.1's 700 ÷ 70 = 10) prints the story over the same chart of ITS two numbers and a
+// division to fill, [700] ÷ [70] = [10], in place of the values and the ring (slots b0, b1, b2).
+//
 // Slots: v0, v1 (the values, boxes) and rel (the ring). `stepState` draws the chart's steps: the
 // marks of earlier steps black, the newest grey (P-LC-9). Pure module (SCC-01).
 
@@ -36,6 +39,20 @@ function digitsOf(s) {
 function slotState(p, ctx, id) {
     if (p._show) return Object.assign({}, ctx, { state: p._show[id] || 'blank' });
     return ctx;
+}
+
+const grouped = (v) => (/^\d{4,}$/.test(String(v)) ? Number(v).toLocaleString('en-US') : String(v));
+/**
+ * A finished item shown by True or False?, Reason It or Error Analysis comes as ONE value ("30, 300, one tenth of"), or with
+ * some slots named: each part goes in its own place (the two worth boxes, the ring), never the whole answer in every box.
+ */
+function splitShown(p, ctx) {
+    if (ctx.state !== 'wrong' || p.story) return ctx;
+    const w = ctx.wrong || {};
+    const ids = [...(p.values ? ['v0', ...(p.oneValue ? [] : ['v1'])] : []), 'rel'];
+    const parts = String(w.value ?? '').split(/,\s+/);
+    const own = parts.length === ids.length ? Object.fromEntries(ids.map((id, i) => [id, grouped(parts[i])])) : {};
+    return Object.assign({}, ctx, { wrong: Object.assign({}, w, { slots: Object.assign({}, own, w.slots || {}) }) });
 }
 
 function chartHTML(p, ctx) {
@@ -81,6 +98,9 @@ function ringHTML(p, ctx) {
     const choice = (w) => `<span class="pv-choice" data-ws-slot="rel" data-ws-shape="ring" style="display:inline-block;white-space:nowrap;padding:0.6mm 2.4mm;margin:0 1mm;border-radius:999px;`
         + `${on === w ? `border:1.5pt solid ${grey ? 'var(--ws-grey)' : '#000'};` : 'border:1.5pt solid transparent;'}">${esc(w)}</span>`;
     const text = (t) => `<span style="font-weight:400;">${esc(t)}</span>`;
+    // (four choices in a cell drawn three or more across - Reason It's A / B panels - stand two and two: one line is wider than the panel)
+    const all = p.choices || [];
+    const lines = all.length > 2 && Number(ctx.columns) >= 3 ? [all.slice(0, 2), all.slice(2)] : [all];
     const d = esc(p.digit);
     const [a, b] = (p.rows || []).map((r) => esc(Number(r.n).toLocaleString('en-US', { maximumFractionDigits: 6 })));
     return `<div class="pv-times-say" style="font-size:${pt(ctx.metrics.textPt + (p.sayTwo ? 0 : 1))};line-height:1.3;text-align:left;">`
@@ -89,13 +109,29 @@ function ringHTML(p, ctx) {
             // stands beside the chart in four short lines)
             ? `<div style="white-space:nowrap;">${text('The')} <b>${d}</b> ${text('in')} <b>${a}</b> ${text('is')}</div>`
               + (p.choices || []).map((w) => `<div style="font-weight:700;white-space:nowrap;margin-left:-2.4mm;">${choice(w)}</div>`).join('')
-            : `<div>${text('The')} <b>${d}</b> ${text('in')} <b>${a}</b> ${text('is')}</div><div style="font-weight:700;white-space:nowrap;margin-left:-2.4mm;">${(p.choices || []).map(choice).join('')}</div>`)
+            : `<div>${text('The')} <b>${d}</b> ${text('in')} <b>${a}</b> ${text('is')}</div>${lines.map((l) => `<div style="font-weight:700;white-space:nowrap;margin-left:-2.4mm;">${l.map(choice).join('')}</div>`).join('')}`)
         + `<div>${text('the')} <b>${d}</b> ${text('in')} <b>${b}</b>.</div></div>`;
 }
 
-function renderTimes(p, ctx) {
+/** The division of a story item (`p.story`): [700] ÷ [70] = [10]. The boxes are one width on every item
+ *  (in a half-width Model cell they narrow together, never past the cell). */
+function divisionHTML(p, ctx) {
+    const box = (id, i, digits) => blank({ id, kind: 'number', shape: 'box', digits, graded: true, order: i, scopes: ['full', 'answer-only'] }, slotState(p, ctx, id), (p.keys || {})[id]);
+    const sign = (t) => `<span style="font-weight:400;">${t}</span>`;
+    return `<div class="pv-times-div" style="display:flex;align-items:center;gap:1.5mm;max-width:82mm;white-space:nowrap;font-size:${pt(ctx.metrics.digitPt)};font-weight:700;line-height:1.25;">`
+        + `${box('b0', 0, 4)}${sign('÷')}${box('b1', 1, 3)}${sign('=')}${box('b2', 2, 2)}</div>`;
+}
+
+function renderTimes(p, ctx0) {
+    const ctx = splitShown(p, ctx0);
+    if (p.story) {
+        // (6 mm in from the left: the number tab stands in the cell's corner)
+        // The story over its own two numbers in the place chart, the division beside them.
+        return `<div class="pv-cell pv-times pv-times-story"><div class="pv-times-text" style="font-size:${pt(ctx.metrics.textPt + 1)};line-height:1.35;text-align:left;margin:0 0 3mm 6mm;">${esc(p.story)}</div>`
+            + `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10mm;row-gap:3mm;"><div>${chartHTML(p, ctx)}</div>${divisionHTML(p, ctx)}</div></div>`;
+    }
     // The chart and its sentence side by side: one full-width row (the sentence is three short lines).
-    return `<div class="pv-cell pv-times" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:${p.sayTwo ? 4 : 7}mm;row-gap:2mm;">`
+    return `<div class="pv-cell pv-times" style="display:flex;${p.stacked ? 'flex-direction:column' : 'flex-wrap:wrap'};align-items:center;justify-content:center;column-gap:${p.sayTwo ? 4 : 7}mm;row-gap:2mm;">`
         + `<div>${chartHTML(p, ctx)}</div>${ringHTML(p, ctx)}</div>`;
 }
 
@@ -103,6 +139,10 @@ register('pv-times', {
     render(p, ctx) { return renderTimes(p, ctx); },
     answerKey(p) {
         const k = p.keys || {};
+        if (p.story) {
+            const v = String(p.keyValue);
+            return { value: v, display: v, slots: Object.fromEntries(['b0', 'b1', 'b2'].map((id) => [id, { value: String(k[id]), graded: true }])) };
+        }
         const slots = { rel: { value: String(k.rel || ''), graded: true } };
         if (p.values) { slots.v0 = { value: String(k.v0), graded: true }; if (!p.oneValue) slots.v1 = { value: String(k.v1), graded: true }; }
         const value = p.keyValue !== undefined ? String(p.keyValue) : String(k.rel || '');
@@ -113,6 +153,7 @@ register('pv-times', {
     },
     inputs(p) {
         const out = [];
+        if (p && p.story) return ['b0', 'b1', 'b2'].map((id, order) => ({ id, kind: 'number', shape: 'box', graded: true, order, scopes: ['full', 'answer-only'] }));
         if (p && p.values) { out.push({ id: 'v0', kind: 'number', shape: 'box', graded: true, order: 0, scopes: ['full', 'answer-only'] }); if (!p.oneValue) out.push({ id: 'v1', kind: 'number', shape: 'box', graded: true, order: 1, scopes: ['full', 'answer-only'] }); }
         out.push({ id: 'rel', kind: 'text', shape: 'ring', graded: true, order: out.length, scopes: ['full', 'answer-only'] });
         return out;

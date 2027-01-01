@@ -391,11 +391,48 @@ export function answerListOf(v) {
 // (inline, not in the engine stylesheet: the stylesheet travels on every page, and a page with no list stays byte-identical)
 export const answerFrameCls = (place, maxMm = 0) => (place.kind === 'list' || place.word
     ? `mq-frame mq-framelist" style="flex-wrap:wrap;row-gap:3mm;white-space:normal${maxMm ? `;max-width:${maxMm}mm` : ''}` : 'mq-frame');
+/**
+ * An answer that ends in a RING of two printed choices (the ten-times items: "30, 300, one tenth of"): its numbers and its
+ * choices, or null. The pupil fixes it the way the item asks - a number in each place, one choice ringed - never by copying
+ * the words onto a line.
+ */
+export function ringPartsOf(it, correct) {
+    const p = (it && it.template === 'pv-times' && it.q && it.q.cell && it.q.cell.payload) || null;
+    if (!p || p.story || !Array.isArray(p.choices) || !p.choices.length) return null;
+    const parts = String(correct).split(/,\s+/);
+    const ring = parts.pop();
+    if (!p.choices.includes(ring)) return null;
+    const comma = (v) => (/^\d{4,}$/.test(v) ? Number(v).toLocaleString('en-US') : v);
+    // (one width for every number of the item: the line never tells how long its value is)
+    const digits = Math.max(2, ...(p.rows || []).map((r) => String(r.n).replace(/\D/g, '').length));
+    return { numbers: parts.map(comma), digits, choices: p.choices.map(String), ring };
+}
+/** The ring choices of `ringPartsOf` as printed words, each its own place (`<id>-c0` ...). */
+export const ringChoicesHtml = (ring, id, ctx, key) => ring.choices.map((w, i) => {
+    const on = ctx.state === 'answered' && String(((slotOnly(key, `${id}-c${i}`) || {}).slots || {})[`${id}-c${i}`]?.value || '') === w;
+    return `<span data-ws-slot="${id}-c${i}" data-ws-shape="ring" data-ws-graded="0"${on ? ' data-ws-ink="solid"' : ''} style="display:inline-block;white-space:nowrap;font-weight:700;padding:0.6mm 2.4mm;border-radius:999px;border:1.5pt solid ${on ? '#000' : 'transparent'};">${esc(w)}</span>`;
+}).join('');
+
 export function answerPlace(id, correct, it = null, others = []) {
+    const ring = ringPartsOf(it, correct);
+    if (ring) {
+        const slots = Object.fromEntries(ring.numbers.map((v, i) => [`${id}-${i}`, v]));
+        ring.choices.forEach((w, i) => { slots[`${id}-c${i}`] = w === ring.ring ? w : ''; });
+        return { kind: 'list', slots, parts: ring.numbers, digits: ring.numbers.map(() => ring.digits), ring };
+    }
     // (a WORD answer - "hundreds", "tens" - takes the widest line, the same for every word so the line never tells which; it was 2
     // digits wide and the key's "hundreds" ran past it: lf-roles r10, identify Reason It key)
     const width = (v) => (/[0-9]/.test(String(v)) || !/[a-z]/i.test(String(v)) ? Math.max(2, Math.min(6, String(v).replace(/[^0-9]/g, '').length || 2)) : 6);
     if (isProseAnswer(correct)) return { kind: 'none', slots: {}, parts: null };
+    // (a mixed-number partition, lead ruling 2026-12-31 on critic r1 D5 / MN6: "3 + 1/2" or "1 3/4 = 1 + 3/4" is written in boxes, the
+    // shape Error Analysis fixes it in - on a 20 mm line the pupil had no room and the key's fraction was 9 pt)
+    const pwCell = it && it.q && it.q.cell && it.q.cell.template === 'frac-model' && it.q.cell.payload && it.q.cell.payload.task === 'partition';
+    if (pwCell) {
+        const v = [...String(correct).matchAll(/([=+])?\s*(\d+)(?:\s*\/\s*(\d+))?/g)].map((m) => ({ sign: m[1] || '', a: m[2], b: m[3] || '' }));
+        const slots = {};
+        v.forEach((t, i) => { slots[`${id}-${i}`] = t.a; if (t.b) slots[`${id}-${i}d`] = t.b; });
+        return { kind: 'one', slots, parts: null, boxes: v };
+    }
     const parts = answerListOf(correct);
     // numbers joined by unit words ("2 hundreds 9 tens 7 ones"): a line a number, its word printed after it - one value a
     // line (critic precritic r2: unit_form Reason It key wrote the whole unit form on one 2-digit line, off the cell)
@@ -424,12 +461,38 @@ export function answerPlace(id, correct, it = null, others = []) {
     return { kind: 'list', slots, parts, digits: parts.map(width), tail };
 }
 
+/** Every "n/d" in the TEXT of `html` (never in a tag or attribute) stacked over its bar (TY-7) at 0.7 of the line's size (the class's
+ * 0.55 em printed the key's digits at 7.1 pt, TY-11); html with none is returned as is. */
+export function stackSlashFracs(html) {
+    const s = String(html);
+    if (!/>[^<]*\d\s*\/\s*\d/.test(s)) return s;
+    return s.replace(/>([^<]*)</g, (m, t) => `>${t.replace(/(\d+)\s*\/\s*(\d+)/g, '<span class="mq-frac" style="font-size:.7em;vertical-align:middle;margin:0 .3mm"><span>$1</span><span>$2</span></span>')}<`);
+}
+
 /** The write line(s) of an `answerPlace` ('' for 'none'); a list carries its own closing full stop. */
 export function answerPlaceHtml(place, id, ctx, key) {
     if (place.kind === 'none') return '';
-    if (place.kind === 'one') return writeLine(id, ctx, key, place.digits);
+    if (place.boxes) {
+        // (a row of ones and the fraction, four boxes at L: 15 mm each, so the row stays one line)
+        const w = place.boxes.length > 3 ? 15 : { M: 16, L: 18 }[ctx.size] || 16;
+        const box = (sid) => blank({ id: sid, kind: 'number', shape: 'box', widthMm: w, graded: false }, ctx, slotOnly(key, sid));
+        const html = place.boxes.map((t, i) => (t.sign ? `<span class="mq-fixglue mq-fixsym">${t.sign}</span>` : '')
+            + (t.b ? `<span class="mq-frac mq-fixfrac"><span>${box(`${id}-${i}`)}</span><span>${box(`${id}-${i}d`)}</span></span>` : box(`${id}-${i}`)));
+        // one line, but "1 3/4 | = 1 + 3/4" may break before its "=" and a row of ones before a "+"
+        const groups = [];
+        const ones = place.boxes.length > 3 && !place.boxes.some((t) => t.sign === '=');
+        place.boxes.forEach((t, i) => { if (!groups.length || t.sign === '=' || (ones && t.sign)) groups.push(html[i]); else groups[groups.length - 1] += html[i]; });
+        return `<span class="mq-boxans" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:3mm 1.5mm;min-width:0">${groups.map((g) => `<span class="mq-fixpat">${g}</span>`).join('')}</span>`;
+    }
+    // (TY-7, lf-algebra mixed_numbers_intro r3: a key answer that holds a fraction - "3 + 1/2" - prints it stacked over its bar,
+    // never with a slash; a line with no slash fraction in its text is unchanged, byte for byte)
+    if (place.kind === 'one') return stackSlashFracs(writeLine(id, ctx, key, place.digits));
     // a part and its comma never part; the list wraps under the frame's words in a narrow cell (.mq-framelist)
     const n = place.parts.length;
+    if (place.ring) {
+        return place.parts.map((_, i) => `<span class="mq-framepart" style="display:inline-flex;align-items:flex-end;gap:0.5mm;white-space:nowrap">${writeLine(`${id}-${i}`, ctx, key, place.digits[i])},</span>`).join('')
+            + `<span class="mq-framepart" style="display:inline-flex;align-items:center;white-space:nowrap">${ringChoicesHtml(place.ring, id, ctx, key)}</span>`;
+    }
     if (place.tail) {
         const k = n - 1;
         const terms = place.parts.slice(0, k).map((_, i) => `<span class="mq-framepart" style="display:inline-flex;align-items:flex-end;gap:0.5mm;white-space:nowrap">${writeLine(`${id}-${i}`, ctx, key, place.digits[i])}${i < k - 1 ? ',' : '.'}</span>`).join('');
