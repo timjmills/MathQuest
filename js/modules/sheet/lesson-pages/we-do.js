@@ -277,7 +277,9 @@ function weDoBandOwn(env) {
     // takes the strip over the cells and two full-width rows (cell 1 the Model's case).
     // (`guidedRows: 1` - lf-algebra: ONE full-width row when the lesson asks for it; 2-4 as before, 2 when absent)
     // (or a compare line whose own ink is wider than its cell beside the Steps: 6-digit numbers at L beside 2-digit ones)
-    const inkWide = weDo.some((it) => it.footprint && it.footprint.inkHMm && Number(it.footprint.inkWMm) > 124 / gcols * (stackRows ? 2 : 1) - 4);
+    const inkWide = weDo.some((it) => it.footprint && it.footprint.inkHMm && Number(it.footprint.inkWMm) > 124 / gcols * (stackRows ? 2 : 1) - 4)
+        // (`guidedFull`, a footprint's opt-in: a drawing no narrower than this stands under the Steps at full width - three 6-digit parts at L)
+        || weDo.some((it) => it.footprint && Number(it.footprint.guidedFull) > 124 / gcols * (stackRows ? 2 : 1) - 8);
     // (or one-line compare cells that a long Steps list beside them pulls past 26 mm a row, a third of each empty; critic r9 D1)
     const pulled = stackRows > 0 && zH / stackRows > 26 && weDo.every((it) => it.footprint && it.footprint.inkHMm);
     const wideG = !!(data && data.chartWide) || gfit.strip || inkWide || pulled;

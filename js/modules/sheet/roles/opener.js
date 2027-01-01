@@ -15,7 +15,7 @@
 // bodyH - 4, and a row gains at most 8 mm from the spare height. Pure module (SCC-01).
 
 import {
-    ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, fitsAt, bestCols, planItem, gridPart,
+    ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, inPane, fitsAt, bestCols, planItem, gridPart,
     instructionKeyOf, instructionText, generalSteps, stepsHtml, stringsOf, oralFrameOf, assemble,
     poolItems, answerOf, labelStyleOf, stripExtraMm, oneKindFirst, stepsKindOf,
 } from './compose.js';
@@ -97,7 +97,7 @@ function geometry(items, input, cap = {}) {
     const inkOver = !!first && !!first.footprint && !!first.footprint.inkHMm && Number(first.footprint.inkWMm) > 80;
     const modelFull = !twoModels && !!first && (ownFull || inkOver || (steps.length > 0 && first.template === 'count-row' && !fitsAt([first], 2, ctx)) || halfOver);
     const mc = twoModels ? 4 : modelFull ? 1 : 2;
-    const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1), mc, ctx) + (first && first.footprint && first.footprint.inkHMm ? 7 : 0);   // (a compare Model carries its digit counts over the line)
+    const modelH = hMinAt(items.slice(0, twoModels ? 2 : 1).map(inPane), mc, ctx) + (first && first.footprint && first.footprint.inkHMm ? 7 : 0);   // (a compare Model carries its digit counts over the line)
     // (SPILL: under a full-width word-work Model the Steps print in two columns, 1 2 / 3 4 - the guided Steps band's mq-steps-rows -
     // so the Model, its Steps and the Say band share page 1: one column of four steps cost 45 mm and ran page 1 over at L)
     const stepPairs = (halfOver || ownFull) && steps.length > 2;

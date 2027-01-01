@@ -214,6 +214,13 @@ export function hMinAt(items, cols, ctx) {
     return L.cols === cols ? L.hMin + 1 : Infinity;
 }
 
+/**
+ * The item as a MODEL's pane holds it (a footprint's opt-in, `paneCols`: the part-whole cell): its numbers are read or traced there, so
+ * its boxes may close to their numbers and it takes that many columns; where a pupil writes, its own cap (maxCols, hardCap) stands.
+ */
+export const inPane = (it) => (it && it.footprint && it.footprint.paneCols
+    ? Object.assign({}, it, { footprint: Object.assign({}, it.footprint, { hardCap: false, maxCols: it.footprint.paneCols }) }) : it);
+
 /** Do all these items fit `cols` columns of the live width (measured, DN-10)? */
 export function fitsAt(items, cols, ctx) {
     return items.every((it) => {

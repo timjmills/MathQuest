@@ -46,7 +46,7 @@ import { gridSlots } from '../cells/mult-grid.js';
 import { getProvider, resolveCtx, getCell, hasCell } from '../index.js';
 
 /** Templates whose fix-it letters stand outside the answer box (critic lf-ops r1 D-MP-5 / D-AG-3). */
-const TAG_OUTSIDE = new Set(['arrays', 'arrays-turn']);
+const TAG_OUTSIDE = new Set(['arrays', 'arrays-turn', 'part-whole']);
 
 export const ROLE_ID = 'error-analysis';
 // The item and its judgement centre in a cell the page's row stretches (the cell's height is the page's, not the item's): the

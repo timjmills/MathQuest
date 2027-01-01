@@ -255,6 +255,35 @@ export const ROUTINES = Object.freeze({
         ],
         practiceShapes: [[12, 3], [9, 3]],
     },
+    // ------------------------------------------------ Partition a number in different ways (lane flexpart, 2027-01-01)
+    // One method for every size and task: the whole, the part you have, what is left, check. The four steps are the provider's.
+    'flex-partition': {
+        archetype: 'pv',
+        ruleFromItems: true,   // (two parts, three parts or many ways: providers/part-whole.js lessonSteps)
+        casesPending: 'New with lane flexpart (2027-01-01): its cases are declared when the lesson passes its critic.',
+        concepts: [
+            { id: 'same', text: 'The parts change. The whole stays the same.' },
+            { id: 'move', text: 'A ten can move from one part to the other.' },
+            { id: 'check', text: 'The parts must make the whole.' },
+        ],
+        vocab: [
+            { word: 'whole', meaning: 'all of the number', picture: { kind: 'bar', whole: '45', a: '30', b: '15', mark: 'whole' } },
+            { word: 'part', meaning: 'some of the number', picture: { kind: 'bar', whole: '45', a: '30', b: '15', mark: 'parts' } },
+            { word: 'partition', meaning: 'to split into parts', picture: { kind: 'text', text: '45 = 30 + 15' } },
+        ],
+        steps: [
+            { icon: 'look', text: 'Read the whole number.' },
+            { icon: 'find', text: 'Look at the part you have.' },
+            { icon: 'write', text: 'What is left? Write it.' },
+            { icon: 'check', text: 'Check: do the parts make the whole?' },
+        ],
+        chant: 'What is left?',
+        format: {
+            kind: 'numbered steps with icons + a chant',
+            why: 'The same four moves split a number of any size; the chant is the question pupils skip when they write only the ones.',
+        },
+        practiceShapes: [[8, 2], [6, 2], [4, 2], [4, 1], [3, 1]],
+    },
 });
 
 export const LESSONS = Object.freeze({
@@ -377,6 +406,74 @@ export const LESSONS = Object.freeze({
             { key: 'placevalue:unit_form', opts: { band: 999 }, why: 'A 3-digit number is hundreds, tens and ones.' },
         ],
         mixWith: [{ key: 'placevalue:unit_form' }, { key: 'placevalue:expand' }],
+    },
+    // lane flexpart (2027-01-01, WRM Y2.B1.S7): a number split into parts in different ways; skill: id.
+    'skill:placevalue:flexible_partition': {
+        routine: 'flex-partition',
+        practice: { skill: 'placevalue:flexible_partition' },
+        defaultFor: true,
+        prereqsPending: 'New with lane flexpart: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:unit_form', opts: { band: 99 }, why: 'A 2-digit number is tens and ones.' },
+            { key: 'placevalue:expand', opts: { band: 99 }, why: 'The usual split comes first: 45 = 40 + 5.' },
+        ],
+        mixWith: [{ key: 'placevalue:expand', opts: { band: 99 } }, { key: 'placevalue:unit_form', opts: { band: 99 } }],
+    },
+    // its five presets: the same routine, the step before as the Warm-up
+    'skill:placevalue:flex_partition_1000': {
+        routine: 'flex-partition',
+        practice: { skill: 'placevalue:flex_partition_1000' },
+        defaultFor: true,
+        prereqsPending: 'New with lane flexpart: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:expand', opts: { band: 999 }, why: 'The usual split comes first: 245 = 200 + 40 + 5.' },
+            { key: 'placevalue:flexible_partition', why: 'The same work with a 2-digit number.' },
+        ],
+        mixWith: [{ key: 'placevalue:expand', opts: { band: 999 } }, { key: 'placevalue:flexible_partition' }],
+    },
+    'skill:placevalue:flex_partition_10000': {
+        routine: 'flex-partition',
+        practice: { skill: 'placevalue:flex_partition_10000' },
+        defaultFor: true,
+        prereqsPending: 'New with lane flexpart: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:expand', opts: { band: 9999 }, why: 'The usual split comes first.' },
+            { key: 'placevalue:flexible_partition', why: 'The same work with a 2-digit number.' },
+        ],
+        mixWith: [{ key: 'placevalue:expand', opts: { band: 9999 } }, { key: 'placevalue:flexible_partition' }],
+    },
+    'skill:placevalue:flex_partition_million': {
+        routine: 'flex-partition',
+        practice: { skill: 'placevalue:flex_partition_million' },
+        defaultFor: true,
+        prereqsPending: 'New with lane flexpart: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:expand', opts: { band: 99999 }, why: 'The usual split comes first.' },
+            { key: 'placevalue:flexible_partition', why: 'The same work with a 2-digit number.' },
+        ],
+        mixWith: [{ key: 'placevalue:expand', opts: { band: 99999 } }, { key: 'placevalue:flexible_partition' }],
+    },
+    'skill:placevalue:flex_partition_three': {
+        routine: 'flex-partition',
+        practice: { skill: 'placevalue:flex_partition_three' },
+        defaultFor: true,
+        prereqsPending: 'New with lane flexpart: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:expand', opts: { band: 999 }, why: 'The usual split of a 3-digit number has three parts.' },
+            { key: 'placevalue:flexible_partition', why: 'Two parts come before three.' },
+        ],
+        mixWith: [{ key: 'placevalue:expand', opts: { band: 999 } }, { key: 'placevalue:flexible_partition' }],
+    },
+    'skill:placevalue:flex_partition_ways': {
+        routine: 'flex-partition',
+        practice: { skill: 'placevalue:flex_partition_ways' },
+        defaultFor: true,
+        prereqsPending: 'New with lane flexpart: its Warm-up until its Prerequisite Check is written (LR-17).',
+        warmup: [
+            { key: 'placevalue:expand', opts: { band: 99 }, why: 'The usual split is the first way.' },
+            { key: 'placevalue:flexible_partition', why: 'One way comes before many.' },
+        ],
+        mixWith: [{ key: 'placevalue:expand', opts: { band: 99 } }, { key: 'placevalue:flexible_partition' }],
     },
 });
 

@@ -14,7 +14,7 @@
 // Pure module (SCC-01).
 
 import {
-    ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, fitsAt, planItem, gridPart, providerWorkedSteps,
+    ctxOf, frameOf, layoutHeader, bandMetrics, hMinAt, inPane, fitsAt, planItem, gridPart, providerWorkedSteps,
     generalSteps, oralFrameOf, assemble, poolItems, answerOf, instructionText, esc, factRows, operandsOf,
 } from './compose.js';
 import { isWideRow } from '../cells/count-row.js';
@@ -465,7 +465,7 @@ export function supports(items) {
 
 export function plan(input = {}) {
     const ctx = ctxOf(input);
-    const it = poolItems(input, 'main')[0];
+    const it = inPane(poolItems(input, 'main')[0]);
     const frame = frameOf({ skills: input.skills || [], input, tabId: 'Model', score: 0 });
     if (!it) return assemble(ROLE_ID, input, frame, [{ sections: [] }], { nothingToAnswer: true });
     const m = bandMetrics(ctx, layoutHeader(frame.header));

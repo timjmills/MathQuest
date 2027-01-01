@@ -43,13 +43,15 @@ const STRINGS = Object.fromEntries(Object.entries(BY_TASK).map(([k, d]) => [k, s
 // (a page that mixes the tasks: one title, and one line that is true of every cell)
 const MIXED = Object.fromEntries(Object.entries(BY_TASK).map(([k, d]) => [k, strings({ ...d, iCan: BY_TASK.part.iCan, instructionKey: 'part-missing-each' })]));
 
+/** What a preset carries when a page's options do not say it (skill-presets.js). */
+const OWN = { flex_partition_1000: { band: 999 }, flex_partition_10000: { band: 9999 }, flex_partition_million: { band: 999999 }, flex_partition_three: { task: 'three', band: 999 }, flex_partition_ways: { task: 'ways', band: 99 } };
 /** The task of a page: the item's; else the option's (one ticked); else the first item's printFormat; else two parts. */
 function partStrings(ref = {}) {
     const p = partsOf(ref && ref.q);
     const o = ref && ref.opts && ref.opts.fpTask;
     const own = Array.isArray(o) ? (o.length === 1 ? o[0] : null) : o;
     const f = /^part-whole-(\w+)$/.exec(String((ref && (ref.printFormat || (ref.q && ref.q.printFormat))) || ''));
-    const preset = { flex_partition_three: 'three', flex_partition_ways: 'ways' }[ref && ref.skillId];
+    const preset = (OWN[ref && ref.skillId] || {}).task;
     const t = [p && p.task, own, f && f[1], preset].find((x) => x && STRINGS[x]) || 'part';
     const mixed = (Array.isArray(o) && o.length > 1) || (f && f[1] === 'mixed');
     return (mixed ? MIXED : STRINGS)[t](ref);
@@ -70,7 +72,8 @@ const areLeft = (v) => `${inWords(v)} ${/^1 (one|ten|hundred|thousand)$/.test(in
 function partSteps(q) {
     const p = partsOf(q);
     if (!p) return [];
-    const whole = step(`The whole is ${fmt(p.n)}.`);
+    // (`hint`: the grey line under a first try, BD-7 - the question of the method, never a number)
+    const whole = Object.assign(step(`The whole is ${fmt(p.n)}.`), { hint: p.task === 'ways' ? 'Do one line at a time. What is left?' : p.task === 'three' ? 'You have two parts. What is left?' : 'You have one part. What is left?' });
     if (p.task === 'ways') {
         const line = (i) => { const [a, b] = p.lines[i], g = p.lines[i][1 - p.blank], m = p.lines[i][p.blank];
             return step(`${['Line 1', 'Line 2', 'Line 3'][i]}: you have ${fmt(g)}. Write ${fmt(m)}.${i ? '' : ` ${fmt(a)} and ${fmt(b)} make ${fmt(p.n)}.`}`, [{ slot: `b${i}`, value: String(m) }]); };
@@ -101,12 +104,13 @@ function wrongsFor(n, parts, blank) {
         const word = (PLACE.find(([P]) => P === lead) || [])[1];
         if (moved && tail) put(tail, 'forgets-moved', `Forgot the ${word} that is left over. ${all}`);
         if (moved && lead >= 10) put(tail + top * (lead / 10), 'wrong-place', `Put the ${word} that is left in the wrong place. ${all}`);
-        if (!moved) put(miss * 10, 'wrong-place', `Put ${fmt(miss)} one place too high. ${all}`);
-        put(n, 'whole-again', `Wrote the whole again. ${fmt(n)} is the whole, not a part. ${all}`);
+        if (!moved && miss * 10 < n) put(miss * 10, 'wrong-place', `Put ${fmt(miss)} one place too high. ${all}`);
+        if (!c.length) put(n, 'whole-again', `Wrote the whole again. ${fmt(n)} is the whole, not a part. ${all}`);
     } else {
         // a round part: its digit for its value, or the whole's tens with none moved
         const digit = miss / 10 ** ((String(miss).match(/0+$/) || [''])[0].length);
-        put(miss + lead, 'forgets-moved', `Did not see that ${fmt(parts[parts.length - 1])} has more than its ones. ${all}`);
+        const rest = parts[parts.length - 1], unit = PLACE.find(([P]) => P <= rest);
+        if (unit[0] > 1 && miss + unit[0] <= n && (miss / unit[0]) % 1 === 0) put(miss + unit[0], 'forgets-moved', `Did not see the ${unit[1]} inside ${fmt(rest)}. ${all}`);
         if (lead > 1) put(digit, 'splits-digits', `Wrote ${digit}, not its value ${fmt(miss)}. ${all}`);
         if (miss >= 100) put(miss / 10, 'wrong-place', `Wrote ${fmt(miss)} one place too low. ${all}`);
     }
@@ -148,13 +152,24 @@ function partOpen(q) {
 registerSkill('placevalue:flexible_partition', {
     strings: partStrings,
     groupText: true,
+    modelFit: true,
     misconceptions: ['splits-digits', 'forgets-moved', 'wrong-place', 'only-standard', 'whole-again'],
     workedSteps: partSteps,
     wrongAnswer: (q) => chooseWrong(q, partWrongs(q)),
     wrongAnswers: (q) => partWrongs(q).map((c) => chooseWrong(q, [c], { rotate: false })).filter(Boolean),
     open: partOpen,
     // (the blocks are help: a Test, a quiz and the judging pages - Error Analysis, True or False?, Reason It - never draw them)
-    roleOpts: (role, opts) => (/^(test|error-analysis|check-it|true-false|reason)/.test(String(role)) ? Object.assign({}, opts, { fpHelp: 'none' }) : null),
+    // (a judging page past 1,000 judges ONE line: three lines of 4 to 6 digits need three correction boxes of 30 to 48 mm beside them, and
+    // the page held one item that ran out of its cell. Reason It past 10,000 judges two parts, not three, for the same reason: A and B do
+    // not stand side by side. Every writing page keeps its own task at every size)
+    roleOpts: (role, opts, { skillId = '' } = {}) => {
+        const judge = /^(error-analysis|check-it|true-false|reason)/.test(String(role));
+        if (!judge && !/^test/.test(String(role))) return null;
+        const o = Object.assign({}, opts, { fpHelp: 'none' }), own = OWN[skillId] || {}, band = Number(o.band || own.band || 99);
+        const t = [].concat(o.fpTask || own.task || 'part'), wide = (x) => (x === 'ways' && band > 999) || (x === 'three' && band > 9999 && /^reason/.test(String(role)));
+        if (judge && t.some(wide)) o.fpTask = [...new Set(t.map((x) => (wide(x) ? 'part' : x)))];
+        return o;
+    },
     preSkills: () => [
         { categoryId: 'placevalue', skillId: 'expand', opts: { band: 99 } },
         { categoryId: 'placevalue', skillId: 'unit_form', opts: { band: 99 } },
