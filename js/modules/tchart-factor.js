@@ -7,6 +7,12 @@ import {
     markAllCorrectFired,
 } from './widget-retry.js';
 
+/** The first try, saved as every other answer kind saves it: the skill's progress and today's practice row. */
+function saveSortAnswer(ok) {
+    if (typeof window.trackSkillAnswer === 'function') window.trackSkillAnswer(ok);
+    if (typeof window.recordPracticeLog === 'function') window.recordPracticeLog((state.currentQ && state.currentQ.skillId) || state.skill || 'unknown', ok, state.questionStartTime ? Date.now() - state.questionStartTime : 0);
+}
+
 const tchartState = {};
 
 // ---- TOUCH support (mobile/tablet) ----
@@ -371,6 +377,7 @@ export function handleTchartCompletion(isCorrect) {
         if (firstSubmit) {
             state.streak++;
             state.maxStreak = Math.max(state.maxStreak, state.streak);
+            saveSortAnswer(firstAttemptCorrect);
             if (typeof window.bannerRecordAnswer === 'function') {
                 window.bannerRecordAnswer(firstAttemptCorrect);
             }
@@ -405,6 +412,7 @@ export function handleTchartCompletion(isCorrect) {
         feedback.innerHTML = "Keep trying! Check the rows with ✗";
         if (firstSubmit) {
             state.streak = 0;
+            saveSortAnswer(false);
             if (typeof window.bannerRecordAnswer === 'function') window.bannerRecordAnswer(false);
         }
         if (typeof updateStats === 'function') updateStats();
