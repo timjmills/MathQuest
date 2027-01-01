@@ -867,6 +867,7 @@ function genTimesTen(q, skill, o) {
     const decChart = !!small && op === '/';
     const support = o.support === 'none' || !(whole || decChart) ? 'none' : 'shift';
     q.pv = { kind: 'x10', n, op, power, support };
+    if (decChart) q.hint += n >= 10 && power === 10 ? ' The point comes after the ones.' : ' Write 0 in an empty place next to the point.';
     if (small) { q.pv.digits = o.digits; q.pv.one = powers.length === 1 && o.op !== 'both'; }
     if (support === 'shift') {
         // TX-1 … TX-4: the shift chart (PV-15) — the number in the top row, an empty answer row

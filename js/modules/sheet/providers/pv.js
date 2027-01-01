@@ -706,6 +706,8 @@ const X10_BASE = {
 };
 // A page whose first number has a named size (`digits`) says so: "I Can divide a 1-digit number by 10". Only when the page
 // holds one operation and one power (the generator stamps `one`); any other mix keeps the skill's own words.
+/** The last step of a ÷ on the decimal chart: the 0s the answer needs, by the places the power can leave empty. */
+const x10Zero = (p) => (p.digits === '2' && p.power === 10 ? 'The point comes after the ones.' : p.power === 10 ? 'No digit in the ones? Write 0 there.' : p.power === 100 ? 'Empty ones or tenths? Write 0 there.' : 'Empty ones, tenths or hundredths? Write 0 there.');
 const X10_SMALL = {};
 function x10Small(p) {
     if (!p || !p.digits) return null;
@@ -714,7 +716,7 @@ function x10Small(p) {
         const size = { 1: 'a 1-digit number', 2: 'a 2-digit number', '1-2': 'a 1- or 2-digit number' }[p.digits];
         X10_SMALL[key] = { ...X10_BASE,
             ...(p.one ? { iCan: `I Can ${p.op === 'x' ? 'multiply' : 'divide'} ${size} by ${f(p.power)}` } : {}),
-            ...(p.one && p.op === '/' ? { steps: ['Count the zeros.', 'Divide: each digit moves right one place for each zero.', p.digits === '2' && p.power === 10 ? 'The point comes after the ones.' : p.power === 10 ? 'No digit in the ones? Write 0 there.' : p.power === 100 ? 'Empty ones or tenths? Write 0 there.' : 'Empty ones, tenths or hundredths? Write 0 there.'] } : {}) };
+            ...(p.one && p.op === '/' ? { steps: ['Count the zeros.', 'Divide: each digit moves right one place for each zero.', x10Zero(p)] } : {}) };
     }
     return X10_SMALL[key];
 }
@@ -741,7 +743,7 @@ registerSkill('placevalue:place_value_10x', {
             const PLACE = ['tenths', 'hundredths', 'thousandths'];
             return [step(`${f(p.power)} has ${k} zero${k === 1 ? '' : 's'}.`),
                 step(`Divide: every digit moves ${k} place${k === 1 ? '' : 's'} to the right.`, [{ slot: 'digits', value: moved }]),
-                zeros === undefined ? step(`${Math.trunc(ans)} is in the ones now. The point comes after it.`)
+                zeros === undefined ? step(`${Math.trunc(ans)} is in the ones now. The point comes after it.`, [{ slot: 'ones', value: String(Math.trunc(ans)) }])
                     : step(zeros ? `The ones and ${PLACE.slice(0, zeros.length).join(' and ')} are empty. Write 0 in each.` : 'No digit is left in the ones. Write 0 there.', [{ slot: 'zeros', value: `0.${zeros}` }]),
                 step(`Write ${text}.`, [{ slot: 'answer', value: text }])];
         }
@@ -1825,7 +1827,8 @@ function x10Screen(q) {
     const times = p.op === 'x' || p.op === '×';
     return {
         steps: [`${f(p.power)} has ${PLACE_ZEROS[zeros]}.`, `${times ? 'Times' : 'Divide'}: each digit moves ${zeros === 1 ? 'one place' : `${PLACE_ZEROS[zeros].replace(/ zeros?$/, '')} places`} to the ${times ? 'left' : 'right'}.`,
-            `Write ${f(p.n)} with its digits moved.${times ? ' Fill the empty places with 0.' : ''}`],
+            // (the page's own third step: a missing 0 is marked wrong on the chart, so the help names it)
+            !times && p.digits ? x10Zero(p) : `Write ${f(p.n)} with its digits moved.${times ? ' Fill the empty places with 0.' : ''}`],
         say: `${f(p.n)} ${times ? 'times' : 'divided by'} ${f(p.power)} equals ___.`,
     };
 }

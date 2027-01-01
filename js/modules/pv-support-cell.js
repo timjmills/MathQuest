@@ -161,8 +161,8 @@ export function stripHTML(strip, { size = '1em' } = {}) {
  * an EMPTY answer row under it — with the place letters over the columns and the move named on
  * the arrow beside it. `showAnswer` writes the answer row (the key).
  */
-export function shiftChartHTML(shift, { size = '1em', showAnswer = false, answerText = null, answerSlot = false, marks = null } = {}) {
-    if (shift.dp > 0) return decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot, marks });
+export function shiftChartHTML(shift, { size = '1em', showAnswer = false, answerText = null, answerSlot = false, marks = null, headPt = 0 } = {}) {
+    if (shift.dp > 0) return decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot, marks, headPt });
     const n = Number(shift.n), ans = Number(shift.ans);
     const width = Math.max(String(Math.trunc(n)).length, String(Math.trunc(ans)).length);
     const places = Array.from({ length: width }, (_, i) => 10 ** (width - 1 - i));
@@ -190,7 +190,7 @@ export function shiftChartHTML(shift, { size = '1em', showAnswer = false, answer
  * chart: a second "÷ 10" beside it squeezed the columns at L. `marks` ([{value, ink}], a Model's states) write the
  * answer row step by step. On screen each column of the answer row is a one-digit box (screen-cell.js shiftTwin).
  */
-function decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot, marks = null }) {
+function decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot, marks = null, headPt = 0 }) {
     const LET = { 1: 'T', 0: 'O', '-1': 'tth', '-2': 'hth', '-3': 'thth' };   // (the letters of the value_ten_times chart)
     const bd = `border:${HAIR_PT}pt solid #000;`;
     const cols = [];
@@ -200,14 +200,16 @@ function decimalShiftHTML(shift, { size, showAnswer, answerText, answerSlot, mar
         return ((e >= 0 ? ip[ip.length - 1 - e] : fp[-e - 1]) || '').trim();
     };
     const w = (em) => `width:${em}em;min-width:${em}em;height:1.5em;text-align:center;padding:0;`;
-    const row = (at, point) => cols.map((e) => (e === '.' ? `<td style="${bd}${w(0.5)}">${point ? '.' : ''}</td>` : `<td style="${bd}${w(1.3)}">${at(e)}</td>`)).join('');
-    const heads = cols.map((e) => `<td style="text-align:center;font-size:0.55em;padding:0 0 0.2em;">${e === '.' ? '' : LET[e] || ''}</td>`).join('');
+    // (the outline is the heavier line, RP-40)
+    const edge = (i, top) => `${top ? 'border-top' : 'border-bottom'}:${AXIS_PT}pt solid #000;${i === 0 ? `border-left:${AXIS_PT}pt solid #000;` : ''}${i === cols.length - 1 ? `border-right:${AXIS_PT}pt solid #000;` : ''}`;
+    const row = (at, point) => cols.map((e, i) => (e === '.' ? `<td style="${bd}${edge(i, !point)}${w(0.5)}">${point ? '.' : ''}</td>` : `<td style="${bd}${edge(i, !point)}${w(1.3)}">${at(e)}</td>`)).join('');
+    const heads = cols.map((e) => `<td style="text-align:center;font-size:${headPt ? `max(0.55em, ${headPt}pt)` : '0.55em'};padding:0 0 0.2em;">${e === '.' ? '' : LET[e] || ''}</td>`).join('');
     const own = answerText !== null && answerText !== undefined && answerText !== '';
     // (finished work that is a whole number fills its tenths: 80.0, never a bare "80.")
     const ownText = own && !/\.\d/.test(String(answerText)) ? `${String(answerText).replace(/\.$/, '')}.0` : answerText;
     const marked = (e) => {
         let d = '', grey = false;
-        for (const mk of marks) { const x = digitAt(mk.value, e); if (x && x !== d) { d = x; grey = mk.ink === 'trace'; } }
+        for (const mk of marks) { const x = digitAt(mk.value, e); if (x && (x !== d || mk.slot === 'ones')) { d = x; grey = mk.ink === 'trace'; } }
         return d && grey ? `<span class="ws-trace" data-ws-ink="trace" style="color:${INK.grey};">${d}</span>` : d;
     };
     const answer = row(marks ? marked : (e) => (showAnswer || own ? digitAt(own ? ownText : shift.ans, e) : ''), true);
@@ -300,8 +302,8 @@ register('pv-support', {
             const wrongText = ctx.state === 'wrong' ? String(w.slots && w.slots.answer !== undefined ? w.slots.answer : (w.value === undefined ? '' : w.value)) : null;
             const eq = String((p.base && p.base.frame) || '').replace(/_+\s*$/, '').trim();
             const eqHtml = `<div class="ws-eq pv-frame" style="font-weight:700;justify-content:center;font-size:${pt(m.digitPt)};">${esc(eq)}</div>`;
-            const chart = shiftChartHTML(p.shift || {}, { size: pt(m.digitPt * 0.8), showAnswer: answered(ctx), answerText: wrongText, answerSlot: true, marks: ctx.shiftMarks || null });
-            return `<div class="pv-cell">${eqHtml}<div style="text-align:center;margin:2mm 0 1mm;">${chart}</div></div>`;
+            const chart = shiftChartHTML(p.shift || {}, { size: pt(m.digitPt * 0.8), showAnswer: answered(ctx), answerText: wrongText, answerSlot: true, marks: ctx.shiftMarks || null, headPt: m.zonePt });
+            return `<div class="pv-cell">${eqHtml}<div style="text-align:center;margin:2mm 0 ${p.shift && p.shift.dp > 0 ? 2 : 1}mm;">${chart}</div></div>`;
         }
         // more / less and the sort: the picture above the `pv` cell, unchanged.
         return `<div class="pv-cell">${pic}${renderCell(baseOf(p), ctx)}</div>`;

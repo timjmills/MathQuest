@@ -23,6 +23,7 @@ await imp('pv-support-cell.js');
 const S = await imp('sheet/index.js');
 const C = await imp('sheet/contract.js');
 await imp('sheet/providers/pv.js');
+const L = await imp('support-ladder.js');
 const { sizeTurns } = await imp('sheet/lesson-pages/common.js').catch(() => ({}));
 console.log = log;
 const fails = new Map();
@@ -47,6 +48,9 @@ for (const [digits, power] of [['1', 10], ['2', 10], ['1', 100], ['2', 100], ['1
     const worked = P.workedSteps(q);
     const words = worked.map((s) => s.text).join(' ');
     const steps = P.strings({ categoryId: 'placevalue', skillId: 'place_value_10x', q }).steps.join(' ');
+    const help = L.workedStepsFor(q).map((x) => (x && x.text) || x).join(' ');
+    if (added.length && !/Write 0/.test(help)) fail('ZERO', `${at}: the screen's help never says to write the 0`);
+    if (added.length && !/Write 0/.test(L.hintFor(q))) fail('ZERO', `${at}: the hint never says to write the 0`);
     for (const pl of added) { if (!words.includes(pl)) fail('ZERO', `${at}: the worked steps never name the empty ${pl}`); if (!steps.includes(pl)) fail('ZERO', `${at}: the Steps never name the empty ${pl}`); }
     const t = S.getCell('pv-support');
     const ctx = S.resolveCtx({ mode: 'print', size: 'L', look: 'ican', state: 'blank' });
@@ -54,13 +58,15 @@ for (const [digits, power] of [['1', 10], ['2', 10], ['1', 100], ['2', 100], ['1
     if (typeof t.stepState !== 'function') fail('STATE', `${at}: the chart draws no states`);
     else {
         const rows = worked.map((_, k) => rowOf(t.stepState(q.cell.payload, worked, k, ctx)));
-        if (rows[1] === rows[0]) fail('STATE', `${at}: "${worked[1].text}" changes nothing`);
-        if (added.length && rows[2] === rows[1]) fail('STATE', `${at}: "${worked[2].text}" changes nothing`);
+        const inked = worked.map((_, k) => t.stepState(q.cell.payload, worked, k, ctx));
+        for (let k = 1; k < 4; k++) if (inked[k] === inked[k - 1]) fail('STATE', `${at}: "${worked[k].text}" changes nothing`);
         if (rows[3].replace(/\|/g, '') !== text) fail('STATE', `${at}: the last state reads ${rows[3]}`);
     }
     const w = P.wrongAnswer(q);
     if (w) { const r = rowOf(S.renderCell(q.cell, { ...ctx, state: 'wrong', wrong: { value: w.value } })); if (/\.\|*$/.test(r)) fail('POINT', `${at}: finished work reads ${r}`); }
     const html = S.renderCell(q.cell, ctx);
+    if (!html.includes(`max(0.55em, ${ctx.metrics.zonePt}pt)`)) fail('WIDTH', `${at}: the place letters may fall under the label size`);
+    if (!/border-top:1\.5pt/.test(html)) fail('WIDTH', `${at}: the chart has no 1.5 pt outline`);
     if ((html.match(/min-width:1\.3em/g) || []).length < 8) fail('WIDTH', `${at}: a column has no minimum width`);
 }
 if (process.argv.includes('--screen')) {
